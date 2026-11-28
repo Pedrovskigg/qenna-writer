@@ -101,7 +101,9 @@ const QHash<QString, QStringList>& recommended()
                                           QStringLiteral("desk-mahogany"), QStringLiteral("cloud-sea"),
                                           // os melhores das levas 15 a 19, escolhidos pelo Pe em 17/11
                                           QStringLiteral("barbizon"), QStringLiteral("gilt-frame"), QStringLiteral("old-growth"),
-                                          QStringLiteral("windward"), QStringLiteral("instant-film"), QStringLiteral("path-of-neo") } },
+                                          QStringLiteral("windward"), QStringLiteral("instant-film"), QStringLiteral("path-of-neo"),
+                                          // leva 21, escolha do Pe em 27/11
+                                          QStringLiteral("red-leaves"), QStringLiteral("shan-shui"), QStringLiteral("hundred-birds") } },
         { QStringLiteral("warm"),       { QStringLiteral("gruvbox-dark"), QStringLiteral("cafe"), QStringLiteral("lamparina"),
                                           QStringLiteral("fig-preserve"), QStringLiteral("acafrao") } },
         { QStringLiteral("colorful"),   { QStringLiteral("blacklight"), QStringLiteral("rose-pine"), QStringLiteral("outrun"),

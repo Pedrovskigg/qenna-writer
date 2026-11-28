@@ -17544,6 +17544,273 @@ void Manager::loadBundled()
         m_themes.append(t);
     }
 
+    // ---- Theme Lab, leva 21 (2026-11-27): "vibe chinesa", cinco obras de museu do Unsplash; o bordado dos cem pássaros é papel de parede ----
+    // Hundred Birds: O bordado chinês dos cem pássaros (seda, dinastia Qing, Cleveland Museum of Art) virou papel de parede: a copa dos pinheiros e os pássaros se repetem pela janela inteira, espelhados como um brocado. O tema é a própria seda: creme, tinta castanha e o azul do pássaro de cauda longa. Foto de The Cleveland Museum of Art.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("hundred-birds");
+        t.name = QStringLiteral("Hundred Birds");
+        t.bundled = true;
+        t.panelRadius = 8;
+        t.appBackground = QStringLiteral("#e6dcc6");
+        t.panelBackground = QStringLiteral("#f4eee0");
+        t.panelBorder = QStringLiteral("#bfb293");
+        t.textPrimary = QStringLiteral("#3b3428");
+        t.textMuted = QStringLiteral("#7b7160");
+        t.textBright = QStringLiteral("#1f1a12");
+        t.hoverOverlay = QStringLiteral("rgba(59,52,40,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(59,52,40,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(59,52,40,0.1)");
+        t.accentDefault = QStringLiteral("#35628f");
+        t.hoverStrong = QStringLiteral("rgba(59,52,40,0.12)");
+        t.borderStrong = QStringLiteral("rgba(59,52,40,0.22)");
+        t.focusBorder = QStringLiteral("rgba(59,52,40,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.05)");
+        t.disabledText = QStringLiteral("rgba(59,52,40,0.3)");
+        t.selectionRing = QStringLiteral("#1f1a12");
+        t.accentSuccess = QStringLiteral("#4f7a3e");
+        t.accentSuccessSoft = QStringLiteral("rgba(79,122,62,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(79,122,62,0.5)");
+        t.accentDanger = QStringLiteral("#b4423a");
+        t.accentDangerSoft = QStringLiteral("rgba(180,66,58,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(180,66,58,0.5)");
+        t.accentWarning = QStringLiteral("#a2701c");
+        t.accentInfo = QStringLiteral("#35628f");
+        t.accentInfoSoft = QStringLiteral("rgba(53,98,143,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(53,98,143,0.55)");
+        t.editorBackground = QStringLiteral("#f7f2e6");
+        t.editorTextColor = QStringLiteral("#3b3428");
+        t.editorOpacity = 100;
+        t.panelOpacity = 84;
+        t.panelBlur = 14;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(60,45,20,0.22)");
+        t.pageShadowRadius = 26;
+        t.pageShadowOffset = 6;
+        t.pageGlowEnabled = false;
+        t.iconColor = QStringLiteral("#5d5547");
+        t.docHeaderColor = QStringLiteral("#35628f");
+        t.docHeaderFont = QStringLiteral("Cormorant Garamond");
+        t.backgroundMode = BgTile;   // papel de parede: repete sem esticar
+        t.backgroundImage = bundledImagePath(QStringLiteral("derived-hundred-birds@2x.jpg"));
+        t.imageCredit = QStringLiteral("The Cleveland Museum of Art");
+        t.imageSource = QStringLiteral("Unsplash");
+        t.imageSourceUrl = QStringLiteral("https://unsplash.com/photos/dmJLRuKfNvU");
+        m_themes.append(t);
+    }
+    // 山水: "Montanha e água", a pintura de paisagem chinesa: picos no nevoeiro, a aldeia entre os salgueiros e um barquinho no rio. Interface em papel de arroz e tinta de nanquim, com o verde mineral das montanhas no destaque. Foto de The Cleveland Museum of Art.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("shan-shui");
+        t.name = QStringLiteral("山水");
+        t.bundled = true;
+        t.panelRadius = 8;
+        t.appBackground = QStringLiteral("#d8d5ca");
+        t.panelBackground = QStringLiteral("#ecebe3");
+        t.panelBorder = QStringLiteral("#a9ab9f");
+        t.textPrimary = QStringLiteral("#2f3433");
+        t.textMuted = QStringLiteral("#71766f");
+        t.textBright = QStringLiteral("#141716");
+        t.hoverOverlay = QStringLiteral("rgba(47,52,51,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(47,52,51,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(47,52,51,0.1)");
+        t.accentDefault = QStringLiteral("#4a7a6e");
+        t.hoverStrong = QStringLiteral("rgba(47,52,51,0.12)");
+        t.borderStrong = QStringLiteral("rgba(47,52,51,0.22)");
+        t.focusBorder = QStringLiteral("rgba(47,52,51,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.05)");
+        t.disabledText = QStringLiteral("rgba(47,52,51,0.3)");
+        t.selectionRing = QStringLiteral("#141716");
+        t.accentSuccess = QStringLiteral("#4a7a4e");
+        t.accentSuccessSoft = QStringLiteral("rgba(74,122,78,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(74,122,78,0.5)");
+        t.accentDanger = QStringLiteral("#ad4038");
+        t.accentDangerSoft = QStringLiteral("rgba(173,64,56,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(173,64,56,0.5)");
+        t.accentWarning = QStringLiteral("#9a6c1a");
+        t.accentInfo = QStringLiteral("#476f8a");
+        t.accentInfoSoft = QStringLiteral("rgba(71,111,138,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(71,111,138,0.55)");
+        t.editorBackground = QStringLiteral("#f2f1ea");
+        t.editorTextColor = QStringLiteral("#2f3433");
+        t.editorOpacity = 100;
+        t.panelOpacity = 84;
+        t.panelBlur = 14;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(60,45,20,0.22)");
+        t.pageShadowRadius = 26;
+        t.pageShadowOffset = 6;
+        t.pageGlowEnabled = false;
+        t.iconColor = QStringLiteral("#565b56");
+        t.docHeaderColor = QStringLiteral("#4a7a6e");
+        t.docHeaderFont = QStringLiteral("Cormorant Garamond");
+        t.backgroundMode = BgZoom;
+        t.backgroundImage = bundledImagePath(QStringLiteral("derived-shan-shui.jpg"));
+        t.imageCredit = QStringLiteral("The Cleveland Museum of Art");
+        t.imageSource = QStringLiteral("Unsplash");
+        t.imageSourceUrl = QStringLiteral("https://unsplash.com/photos/htniLGkTwLM");
+        m_themes.append(t);
+    }
+    // Red Leaves: O escuro da leva: a montanha de outono pintada na seda, escurecida como se a noite tivesse caído no rolo. A seda vira cacau e só as folhas vermelhas continuam acesas, e esse vermelho é o destaque. Foto de The Cleveland Museum of Art.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("red-leaves");
+        t.name = QStringLiteral("Red Leaves");
+        t.bundled = true;
+        t.panelRadius = 8;
+        t.appBackground = QStringLiteral("#1d1510");
+        t.panelBackground = QStringLiteral("#271c15");
+        t.panelBorder = QStringLiteral("#5a3a28");
+        t.textPrimary = QStringLiteral("#b8a594");
+        t.textMuted = QStringLiteral("#7a685a");
+        t.textBright = QStringLiteral("#efe3d6");
+        t.hoverOverlay = QStringLiteral("rgba(184,165,148,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(184,165,148,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(184,165,148,0.1)");
+        t.accentDefault = QStringLiteral("#e0714f");
+        t.hoverStrong = QStringLiteral("rgba(184,165,148,0.12)");
+        t.borderStrong = QStringLiteral("rgba(184,165,148,0.22)");
+        t.focusBorder = QStringLiteral("rgba(184,165,148,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.25)");
+        t.disabledText = QStringLiteral("rgba(184,165,148,0.3)");
+        t.selectionRing = QStringLiteral("#efe3d6");
+        t.accentSuccess = QStringLiteral("#9cc8a8");
+        t.accentSuccessSoft = QStringLiteral("rgba(156,200,168,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(156,200,168,0.5)");
+        t.accentDanger = QStringLiteral("#ec8a8c");
+        t.accentDangerSoft = QStringLiteral("rgba(236,138,140,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(236,138,140,0.5)");
+        t.accentWarning = QStringLiteral("#eac084");
+        t.accentInfo = QStringLiteral("#98b0e8");
+        t.accentInfoSoft = QStringLiteral("rgba(152,176,232,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(152,176,232,0.55)");
+        t.editorBackground = QStringLiteral("#2a1f18");
+        t.editorTextColor = QStringLiteral("#b8a594");
+        t.editorOpacity = 100;
+        t.panelOpacity = 84;
+        t.panelBlur = 16;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(0,0,0,0.5)");
+        t.pageShadowRadius = 30;
+        t.pageShadowOffset = 7;
+        t.pageGlowEnabled = false;
+        t.iconColor = QStringLiteral("#a8937f");
+        t.docHeaderColor = QStringLiteral("#e0714f");
+        t.docHeaderFont = QStringLiteral("Cormorant Garamond");
+        t.backgroundMode = BgZoom;
+        t.backgroundImage = bundledImagePath(QStringLiteral("derived-red-leaves.jpg"));
+        t.imageCredit = QStringLiteral("The Cleveland Museum of Art");
+        t.imageSource = QStringLiteral("Unsplash");
+        t.imageSourceUrl = QStringLiteral("https://unsplash.com/photos/tkfq2N57-qw");
+        m_themes.append(t);
+    }
+    // 松下高士: O letrado de branco no penhasco, olhando o mar de névoa, com o pinheiro torto por cima e um pavilhão vermelho flutuando nas nuvens (Walters Art Museum). Quase tudo é névoa: a interface é esse branco quente, e o vermelho do pavilhão vira o destaque. Foto de The Walters Art Museum.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("scholars-pine");
+        t.name = QStringLiteral("松下高士");
+        t.bundled = true;
+        t.panelRadius = 8;
+        t.appBackground = QStringLiteral("#e4e0d4");
+        t.panelBackground = QStringLiteral("#f2efe6");
+        t.panelBorder = QStringLiteral("#b8b3a3");
+        t.textPrimary = QStringLiteral("#33352f");
+        t.textMuted = QStringLiteral("#76786e");
+        t.textBright = QStringLiteral("#16170f");
+        t.hoverOverlay = QStringLiteral("rgba(51,53,47,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(51,53,47,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(51,53,47,0.1)");
+        t.accentDefault = QStringLiteral("#b4442e");
+        t.hoverStrong = QStringLiteral("rgba(51,53,47,0.12)");
+        t.borderStrong = QStringLiteral("rgba(51,53,47,0.22)");
+        t.focusBorder = QStringLiteral("rgba(51,53,47,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.05)");
+        t.disabledText = QStringLiteral("rgba(51,53,47,0.3)");
+        t.selectionRing = QStringLiteral("#16170f");
+        t.accentSuccess = QStringLiteral("#4c7a45");
+        t.accentSuccessSoft = QStringLiteral("rgba(76,122,69,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(76,122,69,0.5)");
+        t.accentDanger = QStringLiteral("#b4442e");
+        t.accentDangerSoft = QStringLiteral("rgba(180,68,46,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(180,68,46,0.5)");
+        t.accentWarning = QStringLiteral("#9a6c1a");
+        t.accentInfo = QStringLiteral("#4f6f7f");
+        t.accentInfoSoft = QStringLiteral("rgba(79,111,127,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(79,111,127,0.55)");
+        t.editorBackground = QStringLiteral("#efebe1");
+        t.editorTextColor = QStringLiteral("#33352f");
+        t.editorOpacity = 100;
+        t.panelOpacity = 80;
+        t.panelBlur = 16;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(60,45,20,0.22)");
+        t.pageShadowRadius = 26;
+        t.pageShadowOffset = 6;
+        t.pageGlowEnabled = false;
+        t.iconColor = QStringLiteral("#55574e");
+        t.docHeaderColor = QStringLiteral("#b4442e");
+        t.docHeaderFont = QStringLiteral("Cormorant Garamond");
+        t.backgroundMode = BgZoom;
+        t.backgroundImage = bundledImagePath(QStringLiteral("derived-scholars-pine.jpg"));
+        t.imageCredit = QStringLiteral("The Walters Art Museum");
+        t.imageSource = QStringLiteral("Unsplash");
+        t.imageSourceUrl = QStringLiteral("https://unsplash.com/photos/17cN3tYHJrI");
+        m_themes.append(t);
+    }
+    // Fell Road: A intrusa da leva: uma aquarela inglesa (Birmingham Museums Trust) com o lago, a estrada de terra e os montes com os contornos a bico de pena. Interface no azul-ardósia do céu e do lago, e o sépia do traço no destaque. Foto de Birmingham Museums Trust.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("fell-road");
+        t.name = QStringLiteral("Fell Road");
+        t.bundled = true;
+        t.panelRadius = 8;
+        t.appBackground = QStringLiteral("#d4dade");
+        t.panelBackground = QStringLiteral("#ecefef");
+        t.panelBorder = QStringLiteral("#a6b0b6");
+        t.textPrimary = QStringLiteral("#343a40");
+        t.textMuted = QStringLiteral("#737b82");
+        t.textBright = QStringLiteral("#14181c");
+        t.hoverOverlay = QStringLiteral("rgba(52,58,64,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(52,58,64,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(52,58,64,0.1)");
+        t.accentDefault = QStringLiteral("#8a5a2b");
+        t.hoverStrong = QStringLiteral("rgba(52,58,64,0.12)");
+        t.borderStrong = QStringLiteral("rgba(52,58,64,0.22)");
+        t.focusBorder = QStringLiteral("rgba(52,58,64,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.05)");
+        t.disabledText = QStringLiteral("rgba(52,58,64,0.3)");
+        t.selectionRing = QStringLiteral("#14181c");
+        t.accentSuccess = QStringLiteral("#4c7a50");
+        t.accentSuccessSoft = QStringLiteral("rgba(76,122,80,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(76,122,80,0.5)");
+        t.accentDanger = QStringLiteral("#ad4038");
+        t.accentDangerSoft = QStringLiteral("rgba(173,64,56,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(173,64,56,0.5)");
+        t.accentWarning = QStringLiteral("#9a6c1a");
+        t.accentInfo = QStringLiteral("#4d6b86");
+        t.accentInfoSoft = QStringLiteral("rgba(77,107,134,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(77,107,134,0.55)");
+        t.editorBackground = QStringLiteral("#f4f2ec");
+        t.editorTextColor = QStringLiteral("#343a40");
+        t.editorOpacity = 100;
+        t.panelOpacity = 82;
+        t.panelBlur = 14;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(60,45,20,0.22)");
+        t.pageShadowRadius = 26;
+        t.pageShadowOffset = 6;
+        t.pageGlowEnabled = false;
+        t.iconColor = QStringLiteral("#5a6268");
+        t.docHeaderColor = QStringLiteral("#8a5a2b");
+        t.docHeaderFont = QStringLiteral("Cormorant Garamond");
+        t.backgroundMode = BgZoom;
+        t.backgroundImage = bundledImagePath(QStringLiteral("derived-fell-road.jpg"));
+        t.imageCredit = QStringLiteral("Birmingham Museums Trust");
+        t.imageSource = QStringLiteral("Unsplash");
+        t.imageSourceUrl = QStringLiteral("https://unsplash.com/photos/-IAS_N85adA");
+        m_themes.append(t);
+    }
+
     // ---- Temas Animados (2026-10-14): clima na mesa, pintado pelo AnimBackground ----
     // Paletas e cenas aprovadas no Weather Lab (C:/mira-writing/anim-lab). animScene diz o
     // que a mesa desenha; animTod/animRain/animExtras são o padrão de fábrica do Personalizar.
@@ -21051,6 +21318,11 @@ void Manager::loadBundled()
         { QStringLiteral("path-of-neo"), QStringLiteral("estampados") },
         { QStringLiteral("violet-hour"), QStringLiteral("estampados") },
         { QStringLiteral("fog-hour"), QStringLiteral("estampados") },
+        { QStringLiteral("hundred-birds"), QStringLiteral("estampados") },
+        { QStringLiteral("shan-shui"), QStringLiteral("estampados") },
+        { QStringLiteral("red-leaves"), QStringLiteral("estampados") },
+        { QStringLiteral("scholars-pine"), QStringLiteral("estampados") },
+        { QStringLiteral("fell-road"), QStringLiteral("estampados") },
         { QStringLiteral("ash-rose"), QStringLiteral("estampados") },
         { QStringLiteral("fog-pine"), QStringLiteral("estampados") },
         { QStringLiteral("pewter-squall"), QStringLiteral("estampados") },

@@ -294,6 +294,19 @@ Unsplash by the institutions named below.
   - Windward: photo by Birmingham Museums Trust, https://unsplash.com/photos/yRDu4_w4g4A
   - Zone System: photo by Ashish Kumar Senapati, https://unsplash.com/photos/uqHSe-zZN4A
 
+## Theme background images (2.8)
+
+The background images of these themes are derived from public-domain artwork
+scans shared on Unsplash by the museums named below (cropped, mirrored, tiled
+or darkened).
+
+- **License:** Unsplash License (https://unsplash.com/license)
+  - Fell Road: photo by Birmingham Museums Trust, https://unsplash.com/photos/-IAS_N85adA
+  - Hundred Birds: photo by The Cleveland Museum of Art, https://unsplash.com/photos/dmJLRuKfNvU
+  - Red Leaves: photo by The Cleveland Museum of Art, https://unsplash.com/photos/tkfq2N57-qw
+  - Scholar's Pine (松下高士): photo by The Walters Art Museum, https://unsplash.com/photos/17cN3tYHJrI
+  - Shan Shui (山水): photo by The Cleveland Museum of Art, https://unsplash.com/photos/htniLGkTwLM
+
 ## Theme background photos (Tony Silva)
 
 The background image of these themes is a photograph by Tony Silva, sent
