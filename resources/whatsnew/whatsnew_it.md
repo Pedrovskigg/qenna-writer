@@ -69,6 +69,16 @@ E non è finita: le segnalazioni sono pubbliche. Tutti vedono le segnalazioni di
 
 È davvero utile! E ora potete aiutare a migliorare Qenna in modo più diretto! Anche se è uno strumento che spero davvero non vi serva mai. Ma se serve, è lì.
 
+*E visto che siamo nel menu principale...*
+
+**• Nuova vista nella Biblioteca: In evidenza**
+
+La Biblioteca ha guadagnato la settima vista, accanto a Continua, Vetrina, Cinema, La tua giornata, Scaffale e Pila.
+Il progetto in evidenza compare con la copertina grande e, accanto, il titolo, il genere, le parole, la sinossi, dove ti eri fermato e il pulsante Continua. A destra c'è La tua giornata: l'anello dell'obiettivo, la serie, le parole della settimana e il promemoria di oggi.
+Sotto, il prossimo della fila e la fila degli altri progetti.
+E i libri sono libri veri, in 3D, con copertina, dorso e il blocco delle pagine: quello in evidenza e il prossimo fluttuano leggermente, e tutti si inclinano dove li spinge il mouse. Girare la rotellina cambia quello in evidenza, cliccare su un libro lo porta davanti, e cliccare su quello in evidenza apre il progetto.
+Con le animazioni dell'interfaccia disattivate nelle Impostazioni, i libri smettono di fluttuare.
+
 *Ora, passiamo alla mappa...*
 
 **• La Mappa a un altro livello**
@@ -82,6 +92,7 @@ Abbiamo cucinato un sacco di novità visive e la cosa è scalata parecchio, guar
 4. Biomi con transizione naturale: la linea della neve ondeggia invece di essere una retta, e tra la neve e il resto compare una fascia di taiga o di tundra.
 5. Montagne con texture di pietra: crepe, granulosità e roccia che spunta in mezzo alla neve.
 6. Nomi con un alone morbido dietro, leggibili sopra qualsiasi rilievo.
+7. Montagne disegnate nell'Atlante: le catene, che erano quasi lisce, ora sono in rilievo nello stile dell'Inchiostro, con il tratteggio sui versanti e la linea delle creste, sopra i colori dell'Atlante.
 
 E per i computer più deboli, c'è l'opzione Rotazione leggera nelle Impostazioni della mappa, con la rotazione di prima.
 
@@ -94,6 +105,8 @@ Nelle Impostazioni della mappa ora ci sono due selettori: qualità del terreno e
 Il guadagno di prestazioni è assurdo. Su Bassa, il terreno è pronto da due a tre volte più in fretta. Perfino sul mio PC, che ha sempre fatto girare bene la mappa, si è sentita la differenza.
 E non diventa brutta, eh? Nell'aspetto normale, si nota solo con molto zoom. Nelle viste Inchiostro e compagnia, le foreste diventano pixelate e la mappa prende un'aria da gioco del Super Nintendo che io, sinceramente, ho trovato adorabile.
 Dettaglio importante: il numero di alberi e costruzioni non cambia mai, solo la nitidezza. E il PNG esportato esce sempre alla qualità piena, quindi la mappa del tuo libro resta bellissima.
+
+E, per chi ama provare cose nuove: in Impostazioni > Avanzate c'è "OpenGL della Mappa (sperimentale)", disattivato di default. Attivandolo, la scheda video disegna il terreno mentre la mappa ruota o si inclina, e la rotazione diventa molto più fluida. Quando lasci andare, torna la solita pittura nitida. È sperimentale sul serio, quindi ha delle sicure: se qualcosa va storto, chiudere l'app tenendo premuto Shift lo disattiva, e se l'app si chiude all'improvviso, alla volta successiva si apre con l'OpenGL disattivato.
 
 Ah, e l'aspetto "Mira" del terreno è stato tolto. Era una vista ereditata da Mira Writing. Non valeva più la pena tenerla e, a dirla tutta, l'opzione non funzionava nemmeno più e l'app crashava quando la cliccavi AHAHAHAHAHAH.
 
@@ -135,6 +148,9 @@ Quindi abbiamo una serie in stile cinese, fatta a partire da opere di museo:
 - Fell Road: l'intrusa della serie, un acquerello inglese di lago e strada.
 
 *E ora, i ritocchi di tutti i giorni:*
+
+**• Le viste della Biblioteca in un'unica icona**
+I sette pulsanti delle viste sono diventati un'icona discreta accanto a "Biblioteca", che apre l'elenco. La vista ha guadagnato lo spazio che occupava la fila di pulsanti.
 
 **• Parole della selezione**
 Selezioni un passaggio nell'editor e il contatore mostra quante parole contiene.

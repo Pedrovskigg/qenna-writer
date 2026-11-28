@@ -69,6 +69,16 @@ E tem mais: os relatos são públicos. Todo mundo vê os relatos de todo mundo, 
 
 Isso é muito útil! E agora vocês podem ajudar a melhorar o Qenna mais diretamente! Apesar de ser uma ferramenta que eu torço muito para você nunca precisar usar. Mas se precisar, lá está.
 
+*E já que estamos no menu principal...*
+
+**• Vista nova na Biblioteca: Destaque**
+
+A Biblioteca ganhou a sétima vista, ao lado de Continuar, Vitrine, Cinema, Seu dia, Estante e Pilha.
+O projeto em destaque aparece com a capa grande e, do lado, o título, o gênero, as palavras, a sinopse, onde você parou e o botão Continuar. Na direita fica o Seu dia: o anel da meta, a sequência, as palavras da semana e o lembrete de hoje.
+Embaixo, o próximo da fila e a fileira dos outros projetos.
+E os livros são livros mesmo, em 3D, com capa, lombada e o bloco das páginas: o destaque e o próximo flutuam de leve, e todos se inclinam para onde o mouse empurra. Rolar a roda troca o destaque, clicar num livro traz ele para a frente, e clicar no destaque abre o projeto.
+Com as animações da interface desligadas nas Configurações, os livros param de flutuar.
+
 *Agora, vamos ao mapa...*
 
 **• O Mapa no próximo nível**
@@ -82,6 +92,7 @@ Cozinhamos muita coisa nova visualmente e a coisa escalou bem, se liga:
 4. Biomas com transição natural: a linha da neve ondula em vez de ser uma reta, e entre a neve e o resto aparece uma faixa de taiga ou de tundra.
 5. Montanhas com textura de pedra: rachaduras, granulado e rocha aparecendo no meio da neve.
 6. Nomes com um halo suave por trás, legíveis em cima de qualquer relevo.
+7. Montanhas desenhadas no Atlas: a serra, que era quase lisa, agora vem em relevo no estilo da Tinta, com hachura nas encostas e o traço das cristas, por cima das cores do Atlas.
 
 E para computador mais fraco, tem a opção Giro leve nos Ajustes do mapa, com o giro antigo.
 
@@ -94,6 +105,8 @@ Nos Ajustes do mapa, agora tem dois seletores: Qualidade do terreno e Qualidade 
 O ganho de desempenho é absurdo. Na Baixa, o terreno fica pronto duas a três vezes mais rápido. Até no meu PC, que sempre rodou o mapa bem, deu para sentir a diferença.
 E não fica feio, viu? No visual normal, só dá para notar com muito zoom. Nas vistas de Tinta e companhia, as florestas ficam pixeladas e o mapa ganha uma cara de jogo de Super Nintendo que eu, sinceramente, achei um charme.
 Detalhe importante: a quantidade de árvores e construções nunca muda, só a nitidez. E o PNG exportado sai sempre na qualidade cheia, então o mapa do seu livro continua lindo.
+
+E, para quem gosta de testar coisa nova: em Configurações > Avançado tem o "OpenGL do Mapa (experimental)", desligado por padrão. Ligado, a placa de vídeo desenha o terreno enquanto o mapa gira ou inclina, e o giro fica bem mais liso. Quando você solta, volta a pintura nítida de sempre. É experimental mesmo, então tem trava: se der problema, fechar o app segurando Shift desliga, e se o app fechar de repente, ele abre com o OpenGL desligado na próxima vez.
 
 Ah, e o visual "Mira" do terreno saiu. Era uma visualização legado do Mira Writing. Não valia mais a pena manter e, sendo bem sincero, a opção nem funcionava mais e o app crashava quando clicava nela KKKKKKKKKK.
 
@@ -135,6 +148,9 @@ Então, temos uma leva com vibe chinesa, feita a partir de obras de museu:
 - Fell Road: a intrusa da leva, uma aquarela inglesa de lago e estrada.
 
 *E agora, os ajustes do dia a dia:*
+
+**• As vistas da Biblioteca num ícone só**
+Os sete botões das vistas viraram um ícone discreto ao lado de "Biblioteca", que abre a lista. A vista ganhou o espaço que a fileira de botões ocupava.
 
 **• Palavras da seleção**
 Selecionou um trecho no editor, o contador mostra quantas palavras tem nele.

@@ -69,6 +69,16 @@ Et ce n'est pas tout : les signalements sont publics. Tout le monde voit les sig
 
 C'est vraiment utile ! Et maintenant, vous pouvez aider à améliorer Qenna plus directement ! Même si c'est un outil dont j'espère sincèrement que vous n'aurez jamais besoin. Mais si besoin, il est là.
 
+*Et puisqu'on est dans le menu principal...*
+
+**• Nouvelle vue dans la Bibliothèque : À la une**
+
+La Bibliothèque a gagné sa septième vue, à côté de Continuer, Vitrine, Cinéma, Votre journée, Étagère et Pile.
+Le projet à la une apparaît avec une grande couverture et, à côté, le titre, le genre, le nombre de mots, le synopsis, l'endroit où vous vous êtes arrêté et le bouton Continuer. À droite se trouve Votre journée : l'anneau de l'objectif, la série, les mots de la semaine et le rappel du jour.
+En dessous, le suivant dans la file et la rangée de vos autres projets.
+Et les livres sont de vrais livres, en 3D, avec couverture, dos et le bloc des pages : celui à la une et le suivant flottent doucement, et tous s'inclinent là où la souris les pousse. Faire tourner la molette change le livre à la une, cliquer sur un livre le fait passer devant, et cliquer sur celui à la une ouvre le projet.
+Avec les animations de l'interface désactivées dans les Réglages, les livres arrêtent de flotter.
+
 *Maintenant, passons à la carte...*
 
 **• La Carte passe à la vitesse supérieure**
@@ -82,6 +92,7 @@ On a mijoté plein de nouveautés visuelles et ça a pris de l'ampleur, regardez
 4. Biomes avec une transition naturelle : la limite des neiges ondule au lieu d'être une ligne droite, et entre la neige et le reste apparaît une bande de taïga ou de toundra.
 5. Montagnes avec une texture de pierre : fissures, grain et roche qui ressort au milieu de la neige.
 6. Noms avec un halo doux derrière, lisibles sur n'importe quel relief.
+7. Montagnes dessinées dans l'Atlas : les chaînes, qui étaient presque lisses, apparaissent maintenant en relief dans le style de l'Encre, avec des hachures sur les versants et le trait des crêtes, par-dessus les couleurs de l'Atlas.
 
 Et pour les ordinateurs plus faibles, il y a l'option Rotation légère dans les Réglages de la carte, avec l'ancienne rotation.
 
@@ -94,6 +105,8 @@ Dans les Réglages de la carte, il y a maintenant deux sélecteurs : qualité du
 Le gain de performance est absurde. En Basse, le terrain est prêt deux à trois fois plus vite. Même sur mon PC, qui a toujours bien fait tourner la carte, j'ai senti la différence.
 Et ce n'est pas moche, hein ? Avec l'aspect normal, on ne le remarque qu'avec beaucoup de zoom. Dans les vues Encre et compagnie, les forêts deviennent pixelisées et la carte prend un air de jeu Super Nintendo que j'ai, honnêtement, trouvé plein de charme.
 Détail important : le nombre d'arbres et de constructions ne change jamais, seulement la netteté. Et le PNG exporté sort toujours en pleine qualité, donc la carte de votre livre reste magnifique.
+
+Et, pour ceux qui aiment essayer des nouveautés : dans Réglages > Avancé, il y a « OpenGL de la Carte (expérimental) », désactivé par défaut. Activé, la carte graphique dessine le terrain pendant que la carte tourne ou s'incline, et la rotation devient beaucoup plus fluide. Quand vous lâchez, la peinture nette habituelle revient. C'est vraiment expérimental, alors il y a des sécurités : si quelque chose se passe mal, fermer l'appli en maintenant Shift le désactive, et si l'appli se ferme brusquement, elle s'ouvre avec l'OpenGL désactivé la fois suivante.
 
 Ah, et l'aspect « Mira » du terrain a disparu. C'était une vue héritée de Mira Writing. Ça ne valait plus la peine de la garder et, pour être tout à fait honnête, l'option ne marchait même plus et l'appli plantait quand on cliquait dessus MDRRRRRR.
 
@@ -135,6 +148,9 @@ Alors voici une série d'inspiration chinoise, faite à partir d'œuvres de mus�
 - Fell Road : l'intruse de la série, une aquarelle anglaise de lac et de route.
 
 *Et maintenant, les retouches du quotidien :*
+
+**• Les vues de la Bibliothèque en une seule icône**
+Les sept boutons des vues sont devenus une icône discrète à côté de « Bibliothèque », qui ouvre la liste. La vue a gagné la place qu'occupait la rangée de boutons.
 
 **• Mots de la sélection**
 Sélectionnez un passage dans l'éditeur et le compteur affiche combien de mots il contient.

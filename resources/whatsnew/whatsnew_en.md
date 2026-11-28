@@ -69,6 +69,16 @@ And there's more: reports are public. Everyone sees everyone's reports, with the
 
 This is really useful! And now you can help improve Qenna more directly! Even though it's a tool I really hope you never need. But if you do, there it is.
 
+*And since we're in the main menu...*
+
+**• A new Library view: Spotlight**
+
+The Library got its seventh view, next to Continue, Showcase, Cinema, Your day, Shelf and Stack.
+The spotlighted project shows up with a big cover and, beside it, the title, genre, word count, synopsis, where you stopped and the Continue button. On the right sits Your day: the goal ring, the streak, the week's words and today's reminder.
+Below, the next one in line and the row of your other projects.
+And the books are real books, in 3D, with cover, spine and the block of pages: the spotlighted one and the next one float gently, and all of them tilt wherever the mouse pushes. Scrolling the wheel switches the spotlight, clicking a book brings it to the front, and clicking the spotlighted one opens the project.
+With Interface animations turned off in Settings, the books stop floating.
+
 *Now, on to the map...*
 
 **• The Map at a whole new level**
@@ -82,6 +92,7 @@ We cooked up a lot of new visual stuff and things escalated nicely, check it out
 4. Biomes with natural transitions: the snow line ripples instead of being a straight line, and between the snow and the rest there's a band of taiga or tundra.
 5. Mountains with rock texture: cracks, grain and rock showing through the snow.
 6. Names with a soft halo behind them, readable over any relief.
+7. Mountains drawn in the Atlas: the ranges, which used to be almost flat, now come in relief in the style of the Ink view, with hatching on the slopes and the line of the ridges, on top of the Atlas colors.
 
 And for weaker computers, there's the Light rotation option in the Map settings, with the old rotation.
 
@@ -94,6 +105,8 @@ In the Map settings, there are now two selectors: Terrain quality and Sprite qua
 The performance gain is absurd. On Low, the terrain is ready two to three times faster. Even on my PC, which always ran the map well, I could feel the difference.
 And it doesn't look ugly, okay? In the normal look, you can only notice it with a lot of zoom. In the Ink views and company, the forests get pixelated and the map takes on a Super Nintendo game vibe that I, honestly, found charming.
 Important detail: the number of trees and buildings never changes, only the sharpness. And the exported PNG always comes out at full quality, so the map in your book stays beautiful.
+
+And, for those who like trying new things: in Settings > Advanced there's "Map OpenGL (experimental)", off by default. Turned on, your graphics card draws the terrain while the map rotates or tilts, and rotating gets much smoother. When you let go, the usual sharp painting comes back. It really is experimental, so it has safety locks: if something goes wrong, closing the app while holding Shift turns it off, and if the app closes suddenly, it opens with OpenGL off the next time.
 
 Oh, and the "Mira" terrain look is gone. It was a legacy view from Mira Writing. It wasn't worth keeping anymore and, to be completely honest, the option didn't even work anymore and the app crashed when you clicked it LMAOOOOO.
 
@@ -135,6 +148,9 @@ So we have a batch with a Chinese vibe, made from museum works:
 - Fell Road: the odd one out, an English watercolor of a lake and a road.
 
 *And now, the everyday tweaks:*
+
+**• The Library views in a single icon**
+The seven view buttons became a discreet icon next to "Library" that opens the list. The view got the space the row of buttons used to take.
 
 **• Words in the selection**
 Select a passage in the editor and the counter shows how many words it has.
