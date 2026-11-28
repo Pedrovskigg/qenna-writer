@@ -3,6 +3,7 @@
     {
       "id": "2026-12-linux",
       "date": "2026-11-28",
+      "version": "2.8",
       "title": {
         "pt": "O Qenna chegou ao Linux",
         "en": "Qenna is now on Linux",
@@ -25,6 +26,7 @@
     {
       "id": "2026-12-mural",
       "date": "2026-11-28",
+      "version": "2.8",
       "title": {
         "pt": "Agora o Qenna tem um Mensageiro",
         "en": "Qenna now has a Messenger",
