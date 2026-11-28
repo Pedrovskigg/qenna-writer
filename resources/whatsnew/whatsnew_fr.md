@@ -1,150 +1,173 @@
-**Qenna Writer - Update 2.5**
+**Qenna Writer - Update 2.8**
 
 ![Le Dingo de Qenna qui défonce la porte : "IT'S QENNA UPDATE TIME!"](qrc:/whatsnew/update-time.png)
 
-La version 2.5 de Qenna Writer arrive pour polir quelques angles des versions précédentes et, comme toujours, apporter des nouveautés !
-On redouble d'attention sur les versions Mac ! Et d'autres bugs y ont été corrigés.
-Mais sans tourner autour du pot, allons-y :
+Bonjour, mes chers, comment vont les objectifs ?
+
+Avant de commencer ce patch note, je voudrais vous remercier !
+La dernière version de Qenna Writer (2.5) a battu le RECORD de téléchargements de l'histoire du projet et elle est devenue la version de Qenna la plus téléchargée de tous les temps. Même en comptant l'époque sombre de Mira Writing.
+Et ce record a été atteint le jour de mon anniversaire (24/11), alors merci infiniment pour ce cadeau incroyable ! J'ai été sincèrement heureux de voir Qenna grandir, et j'ai encore un grand sourire jusqu'aux oreilles.
+
+Et tant qu'on y est, si vous avez une minute, pourriez-vous laisser un avis positif à Qenna sur AlternativeTo ? J'ai pour plan de le faire grimper de quelques places sur le site pour affronter les géants et bon... c'est un peu difficile de percer là-bas.
+Alors si vous avez l'occasion d'offrir aussi ce cadeau d'anniversaire à votre pseudo-dev fatigué et opprimé, je vous en remercie du fond du cœur !
+https://alternativeto.net/software/qenna-writer/about/
+
+Et autre chose... *prend une grande inspiration*
+**SUIVEZ L'INSTAGRAM DE QENNAAAAAAA**
+Je suis plus actif là-bas maintenant et j'ai très envie de créer ce lien avec vous : https://www.instagram.com/qennawriter/  (@qennawriter)
+P.-S. : Si vous m'envoyez un DM en disant que vous venez de l'appli, je vous suis en retour, hein ?
+
+Mais passons à ce qui compte vraiment, c'est parti !
+
+La version 2.8 de Qenna Writer est arrivée en défonçant la porte et, cette fois, elle a amené un pingouin avec elle.
+Cette mise à jour est grosse : un nouveau système d'exploitation, la carte passée à la vitesse supérieure, une nouvelle façon de me parler directement depuis l'appli et beaucoup de travail sur les performances pour ceux qui écrivent sur des ordinateurs plus modestes.
+Sans plus tarder, allons-y :
 
 ## Nouveautés
 
-Je vais commencer cette section par une nouvelle fonction dont j'avoue tout de suite que personne ne l'a demandée.
-C'est une fonction que j'ai décidé de mettre dans Qenna parce qu'écrire de cette manière et avoir cette liberté me manquaient.
+*Chose promise, chose due...*
 
-*Alors... je vous présente :*
+**• Qenna Writer sur Linux !**
 
-**• Manuscrit complet**
+Oui ! Qenna tourne maintenant sous Linux.
+La version est un AppImage : un seul fichier. Vous le téléchargez, vous lui donnez la permission de s'exécuter et vous l'ouvrez. Rien à installer, aucun mal de tête.
+Il tourne sur Ubuntu 22.04 ou plus récent, Mint 21 ou plus récent, Debian 12, Fedora, Arch et leurs dérivées, avec n'importe quel bureau (GNOME, KDE, XFCE, Cinnamon).
+Et la mise à jour automatique est arrivée avec : comme sous Windows, Qenna télécharge la nouvelle version, remplace l'ancien fichier et se rouvre tout seul.
 
-Avec cette fonction activée, vous pouvez lire, modifier, écrire et même travailler depuis le début, si vous voulez, en voyant le livre entier dans l'éditeur. Plus besoin de passer d'un chapitre à l'autre par les tiroirs ou les raccourcis. Tout est à l'écran. Il suffit de faire défiler.
-Voici quelques informations en plus sur ce jouet :
-1. Écrire, coller, chercher, annuler, rétablir, etc. Tout fonctionne sur le livre entier et chaque chose reste dans son chapitre. Ce mode s'active et se désactive, et vos modifications sont toujours enregistrées dans les chapitres auxquels elles appartiennent.
-2. Les ouvertures de chapitre sont protégées. Autrement dit, les chapitres ne se collent jamais les uns aux autres, en aucun cas.
-3. Avec ce mode activé, le Tiroir devient une table des matières. Cliquer sur un chapitre fait défiler l'éditeur jusqu'à lui. Maj+PgPréc/PgSuiv sautent de l'un à l'autre.
+À mes amis qui compilaient l'appli pour Linux à la main parce qu'il n'y avait pas de portage officiel... désolé pour le retard, mais me voilà !
 
-L'optimisation est bonne. Un de mes plus gros projets, un roman brut de 192 000 mots, s'ouvre dans ce mode en environ 1 seconde. C'est fluide. Bien sûr, ça peut varier selon votre machine et tout ça, mais ça va bien couler. L'éditeur lui-même n'a subi aucun impact sur les performances et reste aussi fluide et agréable pour écrire qu'il l'a toujours été et le sera toujours.
+Maintenant, ils sont trois : Windows, Mac et Linux. Comme il se doit.
 
-*Et qui arrive aussi maintenant...*
+*Et maintenant, une chose que je voulais vraiment...*
 
-**• Personnalisation : les barres de Qenna**
+**• Messager**
 
-J'en ai eu marre de la barre d'outils (la barre du haut). Tout simplement. Je commençais à la trouver trop chargée, avec trop de boutons et beaucoup trop longue. Et après avoir essayé de la refaire encore et encore, je suis tombé sur plusieurs options différentes, qui répondaient à des besoins et à des goûts différents.
-Et bien sûr, je me suis dit : « Pourquoi pas ? »
+Le menu principal a gagné le Messager : une fine bande juste au-dessus de la Bibliothèque, avec le dernier message que je vous ai écrit. Cliquez sur « Lire » et le message complet s'ouvre.
+C'est par là que je vous annoncerai les nouveautés, que je vous raconterai ce qui arrive, que je vous demanderai votre avis ou qu'on bavardera, tout simplement. Et les messages arrivent sans avoir besoin d'une nouvelle version : je les écris sur le site, ils apparaissent dans l'appli.
+Vous voulez la bande hors du chemin ? Le petit bouton dans le coin droit la range, et le même bouton la fait revenir (avec un point quand il y a un message que vous n'avez pas encore lu). Et il y a une clochette en haut de la colonne du menu qui ouvre le Messager à tout moment.
 
-Qenna propose maintenant **7 styles différents** de barre du haut. Des barres qui ressemblent à Word, par exemple. Classiques, minimalistes et la rotative (qui est devenue la nouvelle barre par défaut).
-Pas d'inquiétude : si la nouvelle ne vous plaît pas, la barre classique peut revenir dans les réglages.
+*Rappel : laisser les posts du dev en « vu » porte sept ans de malheur, hein ?*
 
-C'est pareil pour la barre d'exploration (la barre de gauche) : elle a maintenant elle aussi **4 nouveaux styles**, à changer dans la section apparence des réglages. Je n'ai pas trop touché à la barre d'exploration parce que, contrairement à la barre d'outils, elle est bien. Elle a toujours bien fonctionné et n'a jamais posé de problème.
+Et le meilleur : **on peut répondre !**
+Sous chaque message, il y a des commentaires, des réactions, et vous pouvez répondre à d'autres commentaires et échanger entre vous. Pas de compte, pas d'e-mail, aucune donnée personnelle : juste le nom que vous voulez utiliser. Et j'y réponds aussi, directement depuis mon appli, avec le badge AUTEUR et la signature que vous connaissez déjà (P.H. Lobato).
+Les mêmes commentaires apparaissent sur le Blog du site, donc ceux qui sont là-bas rejoignent aussi la conversation !
 
-Et aussi, ceci est nouveau :
+Bien sûr, il y a des règles de la maison, qui apparaissent la première fois que vous allez commenter. "Rules. Without them, we'd live with the animals." — Winston (des films John Wick). Mais je sais que je n'ai pas besoin de vous le dire, vous êtes polis et beaux.
 
-**Barre du monde (barre de droite)**
-Pour soulager le dos de la barre d'outils, j'ai choisi une nouvelle option : une barre à droite. Elle est petite, discrète et... eh bien, elle est à droite (waouh, qui l'eût cru ?).
-Le Menu Référence, le Pensarium, les Rappels, le Créateur de Mondes, l'Assistant IA et les Statistiques y ont déménagé.
+*Et puisqu'on parle de me parler...*
 
-Et bien sûr, avec toutes les barres de Qenna, vous pouvez maintenant aussi changer leur longueur à l'écran.
+**• Signaler un bug**
 
-Et ce n'est pas tout :
-1. Carrousel
-Les icônes des barres défilent quand il n'y a pas assez de place pour toutes les afficher.
-2. Barres en relief
-À activer dans les réglages d'apparence : les barres deviennent translucides, avec les boutons en relief, très discrets. L'interface reste plus épurée quand vous êtes concentré uniquement sur le texte. Je vous le conseille, c'est très confortable.
+Avant, les bugs, c'était uniquement par e-mail. Vous me les envoyiez, je les voyais, je répondais et on se tenait la main jusqu'à ce que ce soit réglé.
+Maintenant, il y a une nouvelle section dans les Réglages rien que pour ça !
+Vous racontez ce qui s'est passé, comment le reproduire (si vous le savez) et vous envoyez. La version de l'appli et le système partent avec, automatiquement. Le thème ne part que si vous indiquez que c'est un bug visuel.
+Chaque signalement reçoit un numéro de protocole, du genre QW-7K2MP. Vous avez une capture ou une vidéo du problème ? Envoyez-la à qennawriter@gmail.com avec le protocole dans l'objet, et je la retrouve tout de suite.
 
-Et maintenant, toujours côté interface, nous avons :
-*Le seul qui n'avait pas encore été touché par les dernières vagues de refontes visuelles... jusqu'à maintenant.*
+Et on peut tout suivre. Chaque signalement passe par trois étapes : Envoyé (rouge), En cours (jaune, quand je réponds) et Résolu dans la version X (vert).
 
-**• NOUVEAU PANNEAU DE SON IMMERSIF**
+Et ce n'est pas tout : les signalements sont publics. Tout le monde voit les signalements de tout le monde, avec l'étape et ma réponse. Ainsi, avant de signaler, vous voyez déjà si quelqu'un a raconté le même problème (l'appli montre même ceux qui se ressemblent pendant que vous tapez le titre). Et, en prime, tout le monde voit le travail se faire.
 
-Oui, il est là !
-Le nouveau panneau de Son immersif est disponible dans cette version. Interface refaite, jolie, illustrée et facile à parcourir.
-Et en plus, il apporte un nouvel outil incroyable :
+C'est vraiment utile ! Et maintenant, vous pouvez aider à améliorer Qenna plus directement ! Même si c'est un outil dont j'espère sincèrement que vous n'aurez jamais besoin. Mais si besoin, il est là.
 
-**Mode Mix**
-Désormais, dans le Son immersif, vous pouvez réunir deux sons et les mixer vite et facilement pour créer des ambiances encore plus douillettes !
-Une pluie avec un piano d'horreur en fond ?
-Une jolie guitare d'Ebunny sur le crépitement d'un feu de camp ?
-La circulation de la ville près de la plage ?
+*Maintenant, passons à la carte...*
 
-Tout ça est facile à faire et ne demande que quelques clics. Le Son immersif est maintenant VRAIMENT à un autre niveau ! Et croyez-moi, c'est génial.
+**• La Carte passe à la vitesse supérieure**
 
-*Et toujours côté interface*
+La Carte a reçu sa plus grosse mise à jour visuelle depuis sa naissance. Oui.
+On a mijoté plein de nouveautés visuelles et ça a pris de l'ampleur, regardez :
 
-**• Nouveau panneau du Compteur**
-Notre panneau de progression quotidienne et le compteur font peau neuve !
-Le nouveau panneau est plus joli et plus facile à parcourir. Il est maintenant divisé en onglets, pour voir vos objectifs, lancer des sprints et suivre votre calendrier du mois.
+1. Terrain net de près. En zoomant, le terrain est repeint avec jusqu'à 4 fois plus de résolution. Fini les côtes en escalier.
+2. Tourner et incliner, c'est maintenant de la vraie 3D. Le relief tourne avec, arbres, maisons, routes et noms à leur place.
+3. Nouvelle eau : turquoise sur le rivage, bleu pétrole au large, écume sur le sable et lignes de vagues. Et fini ce halo néon autour des îles.
+4. Biomes avec une transition naturelle : la limite des neiges ondule au lieu d'être une ligne droite, et entre la neige et le reste apparaît une bande de taïga ou de toundra.
+5. Montagnes avec une texture de pierre : fissures, grain et roche qui ressort au milieu de la neige.
+6. Noms avec un halo doux derrière, lisibles sur n'importe quel relief.
 
-Aux habitués, pas d'inquiétude : les petites étoiles du calendrier sont toujours intactes.
+Et pour les ordinateurs plus faibles, il y a l'option Rotation légère dans les Réglages de la carte, avec l'ancienne rotation.
 
-**• Panneau d'export refait**
-Le panneau d'export de Qenna a lui aussi été refait. Avec un aperçu désormais, plus facile à parcourir et pour choisir ce qui est exporté.
+*Et toujours sur la carte...*
 
-Et maintenant, place aux réglages de l'éditeur :
+**• Qualité de la Carte**
 
-**• Onglets de documents**
-Une navigation encore plus rapide et directe !
-Vous pouvez maintenant passer d'un document ouvert à l'autre dans l'éditeur. Vous pouvez revenir aux documents qui étaient ouverts, vite et facilement.
-Alt + flèche gauche/droite : revient en arrière ou avance parmi les documents ouverts.
-Ou vous pouvez amener la souris dans le coin inférieur droit et parcourir les onglets des documents ouverts. Ah ! Ça marche aussi avec les boutons latéraux de la souris, si la vôtre en a.
+Celle-ci est née d'un test que j'ai fait (je vous raconte ça dans une seconde).
+Dans les Réglages de la carte, il y a maintenant deux sélecteurs : qualité du terrain et qualité des sprites, chacun avec Basse, Moyenne, Haute et Ultra. Ils sont séparés, donc vous pouvez garder un beau terrain et économiser sur les arbres, ou l'inverse.
+Le gain de performance est absurde. En Basse, le terrain est prêt deux à trois fois plus vite. Même sur mon PC, qui a toujours bien fait tourner la carte, j'ai senti la différence.
+Et ce n'est pas moche, hein ? Avec l'aspect normal, on ne le remarque qu'avec beaucoup de zoom. Dans les vues Encre et compagnie, les forêts deviennent pixelisées et la carte prend un air de jeu Super Nintendo que j'ai, honnêtement, trouvé plein de charme.
+Détail important : le nombre d'arbres et de constructions ne change jamais, seulement la netteté. Et le PNG exporté sort toujours en pleine qualité, donc la carte de votre livre reste magnifique.
 
-**• Retouche du menu de sélection**
-Le menu de sélection de l'éditeur (celui qui apparaît quand vous sélectionnez un passage) était énorme.
-J'ai ajouté une nouvelle fonction qui le rend plus petit, avec les boutons qui défilent à l'intérieur comme un carrousel.
+Ah, et l'aspect « Mira » du terrain a disparu. C'était une vue héritée de Mira Writing. Ça ne valait plus la peine de la garder et, pour être tout à fait honnête, l'option ne marchait même plus et l'appli plantait quand on cliquait dessus MDRRRRRR.
 
-**• Page et marges**
-Les réglages de page et de marges ont été ramenés dans la barre du haut.
+*Et maintenant, l'histoire que je vous ai promise...*
 
-**• Marque de chapitre**
-Le titre des chapitres dans la bande du haut a reçu de nouveaux designs, à changer d'un clic droit. Ils apparaissent aussi pour séparer les chapitres en mode livre entier.
+**• Un éditeur plus léger sur les ordinateurs faibles**
 
-Et maintenant, passons à la carte...
+Pour tester la version Linux, j'ai déterré un portable de 2008. Pentium, 4 Go de RAM DDR2, sans le capot arrière et avec l'écran détruit parce que mon chat l'a fait tomber il y a des années. J'y ai branché un écran, j'ai installé Linux Mint et j'ai ouvert Qenna pour faire les tests Linux dessus.
+Il s'est ouvert et l'interface marchait plutôt bien, mais taper était laborieux, cette sensation d'écrire en nageant dans le lag.
+Je suis allé chercher pourquoi avec un chronomètre dans l'appli et j'ai trouvé : pendant que vous écriviez, le minuteur de l'objectif quotidien enregistrait la progression une fois par seconde, et chaque enregistrement faisait reconstruire entièrement la liste des chapitres. Sur un PC rapide, ça passe inaperçu. Sur ce portable, qui a vu naître et mourir Windows 7, ça devenait moche.
+On s'est battus et c'est corrigé. Et, au passage, quelques autres petites choses qui pesaient sont parties avec. Sur le portable de 2008, l'éditeur est devenu une autre appli.
+Ça vaut pour tous les systèmes : si votre ordinateur est plutôt modeste, vous sentirez la différence.
 
-**• NOUVEAU : créer une carte à partir d'une image**
-Une suggestion reçue, et elle avait du sens. Si vous avez déjà une carte de votre histoire et que vous voulez utiliser les outils de carte, c'est possible ! Vous pouvez maintenant charger une carte sous forme d'image. Certains outils ne fonctionnent pas dans ce mode, mais tous les principaux, si.
+Et, pour que personne ne soit déçu, j'ai mis la configuration requise de la Carte sur le site. L'éditeur tourne sur pratiquement n'importe quel ordinateur, mais la carte est la partie la plus lourde de Qenna, et c'est normal que vous le sachiez avant de télécharger l'appli.
 
-**• Nouveaux sprites sur la carte**
-De nouveaux sprites ajoutés : châteaux, statues, constructions et pinceaux.
+*Et on continue avec les nouveautés...*
 
-**• Nouveau : échelle du monde encore plus petite**
-Il y a maintenant une nouvelle option pour rendre l'échelle du monde ENCORE PLUS PETITE que l'ancien minimum.
-Le monde devient immense, même sur les cartes moyennes. Sur un supercontinent ? On peut reconstruire le Brésil entier et il reste encore des dizaines de kilomètres vides.
+Ah, j'adore ce moment...
 
 **• NOUVEAUX THEMES**
-*Parce qu'il n'y en a jamais trop !*
-On a 45 nouveaux Themes ! Ça en fait un paquet, hein ?
-Mais ceux que je mets en avant sont :
-Barbizon, Windward, Old Growth, Gilt Frame, Instant Film et **Path of Neo**, un Theme inspiré de l'esthétique et de la palette de couleurs de Matrix (une sacrée bonne franchise).
 
-Et ah ! Ça vaut la peine de le souligner : Qenna apporte aussi quelque chose de nouveau.
-Le Theme Dark Knight, créé par l'utilisateur Gabriel Tobias, inspiré de l'esthétique géniale de The Batman. Quel theme GÉNIAL.
+Cette fois, les animés sont arrivés en force :
+1. Relay Normandy et Relay Citadel (inspirés de Mass Effect) : le Mass Relay qui tourne dans l'espace et, de temps en temps, un vaisseau qui saute dans un trait de lumière.
+2. Echelon (inspiré de Splinter Cell) : une cour industrielle en pleine nuit, des projecteurs, un garde qui fait sa ronde... et trois petits points verts dans un coin sombre. Quand vous changez de chapitre, l'écran allume la vision nocturne pendant deux secondes. C'EST LE FUCKING SAM FISHER, BABY ! DONNE-MOI ! DONNE-MOI UN NOUVEAU SPLINTER CELL, UBISOFT !
+3. Optimus Write (inspiré de Transformers, et oui, le jeu de mots du nom est trop bon MDRRRRRR) : le bureau en acier se démonte en pièces, montre le mécanisme en dessous, puis tout se remboîte.
+4. Sunset in Vice : une baie façon Miami années 80 au coucher du soleil. Inspiré par la sortie du jeu le plus attendu, GTA VI ! Auquel je n'ai pas encore joué, parce que Rockstar est l'ennemie du PC. Quelle rage.
 
-Et autre chose, ne soyez pas timides, hein ? Si vous avez des themes que vous aimez beaucoup et que vous voulez les partager dans l'app, il suffit de les exporter et de me les envoyer par e-mail !
+Et ce n'est pas tout :
+- Du métal dans le Créateur de thèmes : panneaux et bureau en acier brossé, plaque de blindage, tôle peinte usée, chrome et titane bleui à la chaleur. Avec cinq nouveaux thèmes, un pour chacun.
+- Violet Hour et Fog Hour, avec la photo d'un ciel crépusculaire prise par Tony Silva (qui a choisi les deux).
+- Les bordures du thème peuvent maintenant avoir des dégradés !
 
-Et maintenant, pour le ménage de la semaine :
+Je suis dans un trip chinois en ce moment, je n'ai pas résisté.
+Alors voici une série d'inspiration chinoise, faite à partir d'œuvres de musée :
+- Hundred Birds : une broderie chinoise de cent oiseaux devient papier peint, répétée sur toute la fenêtre comme un brocart. C'est le premier thème de Qenna avec un fond à motif.
+- 山水 (Shan Shui) : montagne et eau, papier de riz et encre de Chine.
+- Red Leaves : une montagne d'automne peinte sur soie, dans le noir, avec seulement les feuilles rouges allumées.
+- 松下高士 (Scholar's Pine) : le lettré sous le pin, contemplant la mer de brume.
+- Fell Road : l'intruse de la série, une aquarelle anglaise de lac et de route.
+
+*Et maintenant, les retouches du quotidien :*
+
+**• Mots de la sélection**
+Sélectionnez un passage dans l'éditeur et le compteur affiche combien de mots il contient.
+
+**• Recherche dans la barre elle-même**
+Cliquer sur Rechercher ouvre le champ juste là, dans la barre du haut, au lieu d'une fenêtre. La case « Livre entier » cherche dans tout le projet.
+
+**• Choix du thème au premier projet**
+Ceux qui viennent d'installer Qenna choisissent l'apparence parmi 8 thèmes dès le premier projet. Pas de « passer » : « Ignorer » en tire un au sort sur une petite roulette.
+
+**• L'aperçu de l'EPUB est devenu une liseuse**
+Choisissez l'appareil (liseuse, téléphone ou tablette), la couleur du papier et la police, et voyez votre livre tel qu'il apparaîtra sur Kindle. Il y a aussi la salle de lecture en plein écran (F8, ou « Lire comme e-book » dans le menu du Q), qui se souvient de l'endroit où vous vous êtes arrêté.
+Et l'EPUB exporté a gagné la lettrine (facultative), l'ouverture de chapitre du livre et le texte justifié.
+
+Et maintenant, le ménage de la semaine :
 
 ## Corrections et petits ajustements
 
-1. Correction d'un bug dans le créateur de Themes où la couleur du texte de l'interface ne s'appliquait pas.
-2. Chaque document enregistre maintenant exactement où votre curseur s'est arrêté.
-3. Correction d'une erreur de design MONUMENTALE où la barre de gauche ne touchait tout simplement pas le coin de l'écran ; elle a aussi été affinée pour une interface plus épurée (taille des boutons inchangée).
-4. Nouvelle icône de l'éditeur concentré.
-5. Toujours dans l'éditeur concentré, correction d'un bug où la barre de gauche pouvait disparaître même avec la souris dessus.
-6. Correction du chargement des documents : maintenant, ils s'ouvrent tous plus vite, même les énormes.
-7. Les textes des cartes pouvaient être pixelisés à l'export de la carte. Corrigé.
-8. Photos des themes floues sur Mac (conflit avec Retina) ou sur Windows (conflit avec les interfaces au-dessus de 125 %). Corrigé.
-9. En utilisant des images dans les chapitres, la bande du titre pouvait garder la couleur du chapitre précédent. Corrigé.
-10. Traînées dans l'interface sur Mac en ouvrant, fermant ou déplaçant des éléments à l'écran. Corrigé.
-11. BUG MONUMENTAL : si le texte était très long, on pouvait « dépasser » la limite du défilement. En bref, même avec l'écran défilé jusqu'en bas, il pouvait encore y avoir du texte en dessous. Corrigé.
-12. Correction d'un bug du mode page où Ctrl+Z pouvait enlever la marge.
-13. En parcourant les réglages, la molette de la souris pouvait changer des réglages par accident. Corrigé.
+1. Les villes générées par la Carte avaient des noms en portugais même avec l'appli dans une autre langue. Maintenant, elles sortent dans la langue de l'appli.
+2. Ceux qui avaient Qenna depuis avant la 0.17.0 voyaient des sons en double dans le Son immersif. Corrigé, et la mise à jour supprime les anciens fichiers : ça libère environ 500 Mo sur le disque.
+3. Le texte de l'éditeur pouvait trembler légèrement pendant que vous tapiez (la faute à l'ombre de la feuille). Corrigé.
+4. Le bouton « À propos » du menu principal est devenu une icône dessinée (l'ancien devenait un petit carré avec certaines polices).
+5. La barre de droite et la barre avec les noms reçoivent maintenant aussi l'effet verre dans les thèmes avec verre.
+6. Le menu du Q a gagné le raccourci « Thèmes ».
 
-Et ah ! Qenna a un nouveau logo, fait avec les illustrations de la lettre Q du menu. Je le trouve vraiment mignon, vous savez ? Mieux que l'ancien.
+**• Qenna a déménagé (sur GitHub)**
+Un petit mot de la maison : jusqu'ici, le code de Qenna habitait dans un dépôt et les installeurs dans un autre. Ça coupait tout en deux, même les étoiles. À partir de cette version, tout est au même endroit : github.com/Pedrovskigg/qenna-writer
+Si vous utilisez l'appli, vous n'avez rien à faire : Qenna se met à jour tout seul et connaît déjà le nouveau chemin. Si vous téléchargez depuis GitHub ou si vous aviez l'ancien dépôt en favori, remplacez-le simplement par le nouveau. L'ancien reste en ligne, archivé, pour que personne ne se perde.
+Et si vous pouvez, laissez une étoile sur le nouveau. Les étoiles de l'ancien ne suivent pas le déménagement et moi, j'aime les petites étoiles :c sérieusement, elles aident beaucoup la visibilité de l'appli sur GitHub. Alors, si vous pouvez, j'adorerais !
 
-Eh oui... on a encore cuisiné !
+Je crois que je n'ai rien oublié.
 
-Bon, c'est tout pour aujourd'hui, d'accord ?
+Encore une fois, merci pour tous vos retours. Et maintenant, en plus de l'e-mail, vous avez le Messager et les signalements de bugs pour me parler. Usez-en et abusez-en... au sens figuré.
 
-Encore une fois, merci pour tous les retours et suggestions que je reçois par e-mail ! Sérieusement, vos messages illuminent ma journée. Et savoir qu'il y a des gens qui aiment tellement mon app qu'ils prennent le temps de m'écrire me donne énormément de motivation pour continuer.
-
-Vous êtes tous beaux et vous sentez bon !
-
-*Avec tendresse, mais pas trop pour ne pas vous gâter,*
+*Fatigué, mais trop jeune pour prendre ma retraite,*
 **— P.H. Lobato, Gardien des Terres de Qenna**

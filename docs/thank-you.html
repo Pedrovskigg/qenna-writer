@@ -409,6 +409,10 @@
   html.mac [data-os="mac"] { display: block; }
   html.mac span[data-os="mac"] { display: inline; }
   html.mac [data-os="win"] { display: none; }
+  [data-os="linux"] { display: none; }
+  html.linux [data-os="linux"] { display: block; }
+  html.linux span[data-os="linux"] { display: inline; }
+  html.linux [data-os="win"] { display: none; }
 </style>
 <script data-goatcounter="https://qennawriter.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -429,8 +433,8 @@
   <div class="thanks-in">
     <p class="started">Your download has started</p>
     <h1>Thank you. While it downloads, read this.</h1>
-    <p class="sub">Two things: what <span data-os="win">Windows</span><span data-os="mac">macOS</span> is about to tell you, and why this program exists.</p>
-    <p class="fallback"><span class="ver">v2.5.0</span> &middot; <span data-os="win">~355 MB</span><span data-os="mac">~500 MB &middot; macOS 12 or later</span> &middot; didn't start? <a id="dl" href="https://github.com/Pedrovskigg/Qenna-Writer-releases/releases/latest/download/qenna-writer-setup.exe">download again</a></p>
+    <p class="sub">Two things: what <span data-os="win">Windows</span><span data-os="mac">macOS</span><span data-os="linux">Linux</span> is about to tell you, and why this program exists.</p>
+    <p class="fallback"><span class="ver">v2.8.0</span> &middot; <span data-os="win">~360 MB</span><span data-os="mac">~500 MB &middot; macOS 12 or later</span><span data-os="linux">~410 MB &middot; Ubuntu 22.04+, Mint 21+, Debian 12, Fedora, Arch</span> &middot; didn't start? <a id="dl" href="https://github.com/Pedrovskigg/qenna-writer/releases/latest/download/qenna-writer-setup.exe">download again</a></p>
   </div>
 
   <div class="warnbox" data-os="mac">
@@ -441,6 +445,19 @@
     </div>
     <p>You only need to do it once. If macOS says the app <strong>"is damaged and can't be opened"</strong>, open Terminal, paste this line and press Enter:</p>
     <code>xattr -cr "/Applications/Qenna Writer.app"</code>
+    <p>A reminder: if you have any doubts, Qenna's source code can always be read and inspected <a href="https://github.com/Pedrovskigg/qenna-writer">here</a>.</p>
+  </div>
+  <div class="warnbox" data-os="linux">
+    <h3>Before you open it</h3>
+    <p>Qenna for Linux is an <strong>AppImage</strong>: a single file, nothing to install. Linux only needs your permission to run it, once:</p>
+    <div class="keyseq">
+      <b>Right-click the file</b><span>&rarr;</span><b>Properties</b><span>&rarr;</span><b>Permissions</b><span>&rarr;</span><b>Allow executing file as program</b>
+    </div>
+    <p>Then double-click it. Prefer the terminal?</p>
+    <code>chmod +x qenna-writer-linux.AppImage &amp;&amp; ./qenna-writer-linux.AppImage</code>
+    <p>If nothing happens, your system is missing <strong>FUSE</strong>, which AppImages use. On Ubuntu 24.04 and Mint 22:</p>
+    <code>sudo apt install libfuse2t64</code>
+    <p>On Ubuntu 22.04 and Mint 21: <strong>sudo apt install libfuse2</strong>. Keep the file in a folder that belongs to you (your home folder, for example) and Qenna will update itself.</p>
     <p>A reminder: if you have any doubts, Qenna's source code can always be read and inspected <a href="https://github.com/Pedrovskigg/qenna-writer">here</a>.</p>
   </div>
   <div class="warnbox" data-os="win">
@@ -485,7 +502,7 @@
   <div class="flinks">
     <a href="/">Home</a>
     <a href="https://github.com/Pedrovskigg/qenna-writer">Source</a>
-    <a href="https://github.com/Pedrovskigg/Qenna-Writer-releases/releases/latest">Releases</a>
+    <a href="https://github.com/Pedrovskigg/qenna-writer/releases/latest">Releases</a>
     <a href="https://www.instagram.com/qennawriter/">Instagram</a>
     <a href="/pt/obrigado.html">Português</a>
   </div>
@@ -496,30 +513,39 @@
   // Dentro do Artifact o sandbox bloqueia download iniciado pela página,
   // então aqui fica só o link manual acima.
   (function () {
-    var EXE = 'https://github.com/Pedrovskigg/Qenna-Writer-releases/releases/latest/download/qenna-writer-setup.exe';
-    var DMG = 'https://github.com/Pedrovskigg/Qenna-Writer-releases/releases/latest/download/qenna-writer-mac.dmg';
-    var mac = location.hash === '#mac';
-    if (mac) {
-      document.documentElement.classList.add('mac');
+    var BASE = 'https://github.com/Pedrovskigg/qenna-writer/releases/latest/download/';
+    var FILES = { win: 'qenna-writer-setup.exe', mac: 'qenna-writer-mac.dmg', linux: 'qenna-writer-linux.AppImage' };
+    var NAMES = { win: 'Windows', mac: 'Mac', linux: 'Linux' };
+    var os = location.hash === '#mac' ? 'mac' : (location.hash === '#linux' ? 'linux' : 'win');
+    var url = BASE + FILES[os];
+    // ref do anúncio, guardado pela landing (?ref=ig-...): o evento de download leva o ref no nome.
+    var ref = '';
+    try { ref = sessionStorage.getItem('qenna-ref') || ''; } catch (e) {}
+    if (os !== 'win') {
+      document.documentElement.classList.add(os);
       var dl = document.getElementById('dl');
-      if (dl) dl.href = DMG;
-      document.querySelectorAll('a[href$="obrigado.html"], a[href$="thank-you.html"]').forEach(function (a) { a.href += '#mac'; });
+      if (dl) dl.href = url;
+      document.querySelectorAll('a[href$="obrigado.html"], a[href$="thank-you.html"]').forEach(function (a) { a.href += '#' + os; });
     }
     if (location.hostname.indexOf('qennawriter') !== -1) {
       var f = document.createElement('iframe');
       f.style.display = 'none';
-      f.src = mac ? DMG : EXE;
+      f.src = url;
       // Conta o download no GoatCounter (o script carrega async; espera até 10 s).
       var tries = 0, ev = setInterval(function () {
         if (window.goatcounter && window.goatcounter.count) {
           clearInterval(ev);
-          window.goatcounter.count({ path: mac ? 'download-mac' : 'download-windows', title: mac ? 'Download Mac' : 'Download Windows', event: true });
+          window.goatcounter.count({
+            path: 'download-' + (os === 'win' ? 'windows' : os) + (ref ? '-' + ref : ''),
+            title: 'Download ' + NAMES[os] + (ref ? ' (' + ref + ')' : ''),
+            event: true
+          });
         } else if (++tries > 50) clearInterval(ev);
       }, 200);
       document.body.appendChild(f);
     }
     try {
-      fetch('https://api.github.com/repos/Pedrovskigg/Qenna-Writer-releases/releases/latest')
+      fetch('https://api.github.com/repos/Pedrovskigg/qenna-writer/releases/latest')
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !d.tag_name) return;

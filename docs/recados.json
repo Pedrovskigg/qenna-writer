@@ -2,7 +2,7 @@
   "recados": [
     {
       "id": "2026-12-linux",
-      "date": "2026-12-01",
+      "date": "2026-11-28",
       "title": {
         "pt": "O Qenna chegou ao Linux",
         "en": "Qenna is now on Linux",
@@ -24,7 +24,7 @@
     },
     {
       "id": "2026-12-mural",
-      "date": "2026-12-01",
+      "date": "2026-11-28",
       "title": {
         "pt": "Agora o Qenna tem um Mensageiro",
         "en": "Qenna now has a Messenger",
@@ -33,11 +33,11 @@
         "fr": "Qenna a maintenant un Messager"
       },
       "body": {
-        "pt": "De vez em quando, vou passar por aqui para contar o que está chegando, pedir sua opinião sobre alguma ideia ou só agradecer. As mensagens aparecem nesta faixa e também no blog do site. Quando quiser, é só fechar no ×: ela some e volta apenas quando houver mensagem nova.",
-        "en": "Every now and then I'll stop by here to share what's coming, ask your opinion on an idea, or just say thank you. Messages show up in this strip and on the website's blog. Whenever you like, close it with the ×: it goes away and only comes back when there's a new message.",
-        "es": "De vez en cuando pasaré por aquí para contar lo que viene, pedir tu opinión sobre alguna idea o simplemente dar las gracias. Los mensajes aparecen en esta franja y también en el blog del sitio. Cuando quieras, ciérrala con la ×: desaparece y solo vuelve cuando hay un mensaje nuevo.",
-        "it": "Ogni tanto passerò di qui per raccontare cosa sta arrivando, chiedere la tua opinione su un'idea o semplicemente ringraziare. I messaggi compaiono in questa striscia e anche sul blog del sito. Quando vuoi, chiudila con la ×: sparisce e torna solo quando c'è un messaggio nuovo.",
-        "fr": "De temps en temps, je passerai ici pour vous dire ce qui arrive, vous demander votre avis sur une idée ou simplement vous remercier. Les messages apparaissent dans cette bande et aussi sur le blog du site. Quand vous voulez, fermez-la avec le × : elle disparaît et ne revient qu’avec un nouveau message."
+        "pt": "De vez em quando, vou passar por aqui para contar o que está chegando, pedir sua opinião sobre alguma ideia ou só agradecer. As mensagens aparecem nesta faixa e também no blog do site. Quando quiser, recolha a faixa no botão do canto direito: ela volta sozinha quando houver mensagem nova (ou quando você clicar no botão de novo).",
+        "en": "Every now and then I'll stop by here to share what's coming, ask your opinion on an idea, or just say thank you. Messages show up in this strip and on the website's blog. Whenever you like, tuck the strip away with the button in the right corner: it comes back on its own when there's a new message (or when you click the button again).",
+        "es": "De vez en cuando pasaré por aquí para contar lo que viene, pedir tu opinión sobre alguna idea o simplemente dar las gracias. Los mensajes aparecen en esta franja y también en el blog del sitio. Cuando quieras, recoge la franja con el botón de la esquina derecha: vuelve sola cuando hay un mensaje nuevo (o cuando vuelves a hacer clic en el botón).",
+        "it": "Ogni tanto passerò di qui per raccontare cosa sta arrivando, chiedere la tua opinione su un'idea o semplicemente ringraziare. I messaggi compaiono in questa striscia e anche sul blog del sito. Quando vuoi, ritira la striscia con il pulsante nell'angolo destro: torna da sola quando c'è un messaggio nuovo (o quando clicchi di nuovo il pulsante).",
+        "fr": "De temps en temps, je passerai ici pour vous dire ce qui arrive, vous demander votre avis sur une idée ou simplement vous remercier. Les messages apparaissent dans cette bande et aussi sur le blog du site. Quand vous voulez, rangez la bande avec le bouton du coin droit : elle revient d’elle-même à chaque nouveau message (ou quand vous cliquez à nouveau sur le bouton)."
       }
     }
   ]

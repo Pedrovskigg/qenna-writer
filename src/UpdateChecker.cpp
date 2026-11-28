@@ -20,7 +20,7 @@ const QLatin1String kInstallerSuffix(".AppImage");
 #else
 const QLatin1String kInstallerSuffix(".exe");
 #endif
-const char* kLatestReleaseUrl     = "https://api.github.com/repos/Pedrovskigg/Qenna-Writer-releases/releases/latest";
+const char* kLatestReleaseUrl     = "https://api.github.com/repos/Pedrovskigg/qenna-writer/releases/latest";
 }
 
 UpdateChecker::UpdateChecker(QObject* parent)

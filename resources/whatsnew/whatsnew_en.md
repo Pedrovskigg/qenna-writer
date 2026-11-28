@@ -1,150 +1,173 @@
-**Qenna Writer - Update 2.5**
+**Qenna Writer - Update 2.8**
 
 ![Qenna's Goofy kicking the door down: "IT'S QENNA UPDATE TIME!"](qrc:/whatsnew/update-time.png)
 
-Version 2.5 of Qenna Writer is here to smooth out some rough edges from past versions and, as always, bring new stuff too!
-We're paying extra attention to the Mac versions! And more bugs were fixed over there.
-But without further ado, let's go:
+Hello, my lovelies, how are the goals going?
+
+Before I start this patch note, I'd like to say thank you!
+The last version of Qenna Writer (2.5) broke the download RECORD in the project's history and became the most downloaded version of Qenna of all time. Even counting the dark ages of Mira Writing.
+And that record was hit on my birthday (11/24), so thank you so much for this incredible gift! I was genuinely happy to watch Qenna grow, and I'm still grinning ear to ear.
+
+And while we're at it, if you have a minute, would you consider giving Qenna a positive review on AlternativeTo? I'm planning to climb a few positions there to take on the giants and, well... it's kind of hard to grow over there.
+So if you get the chance to give your tired and oppressed pseudo-dev this birthday present too, I'll thank you from the bottom of my heart!
+https://alternativeto.net/software/qenna-writer/about/
+
+And one more thing... *takes a deep breath*
+**FOLLOW QENNA ON INSTAGRAAAAAAAM**
+I'm more active there now and I really want to build that connection with you: https://www.instagram.com/qennawriter/  (@qennawriter)
+P.S.: If you DM me saying you came from the app, I'll follow you back, okay?
+
+But let's get to what really matters, here we go!
+
+Version 2.8 of Qenna Writer kicked the door down and, this time, it brought a penguin along.
+This update is a big one: a new operating system, the map at a whole new level, a new way to talk to me straight from the app, and lots of performance work for those who write on more modest computers.
+Without further ado, let's go:
 
 ## What's new
 
-I'll start this section with a new feature that I'll admit right away: nobody asked for it.
-It's a feature I decided to put in Qenna because I missed writing this way and having this freedom.
+*A promise is a promise...*
 
-*So... I give you:*
+**• Qenna Writer on Linux!**
 
-**• Full Manuscript**
+Yes! Qenna now runs on Linux.
+It comes as an AppImage: a single file. You download it, give it permission to run, and open it. Nothing to install, no headaches.
+It runs on Ubuntu 22.04 or later, Mint 21 or later, Debian 12, Fedora, Arch and derivatives, on any desktop (GNOME, KDE, XFCE, Cinnamon).
+And automatic updates came along: just like on Windows, Qenna downloads the new version, swaps out the old file and reopens on its own.
 
-With this on, you can read, edit, write and even work from the very beginning, if you want, seeing the whole book in the editor. No need to keep switching between chapters through the drawers or shortcuts. It's all on screen. Just scroll.
-Here's some extra info about this toy:
-1. Writing, pasting, searching, undo, redo, etc. Everything works across the whole book and each thing stays in its own chapter. This mode can be toggled, and your edits are still saved in the individual chapters they belong to.
-2. Chapter openings are protected. In other words, chapters never merge into each other, no matter what.
-3. With this mode on, the Drawer becomes a table of contents. Clicking a chapter scrolls the editor to it. Shift+PgUp/PgDown jump between them.
+To my friends who were compiling the app for Linux by hand because there was no official port... sorry for the wait, but I'm here!
 
-The optimization is good. One of my biggest projects, a raw novel with 192 thousand words, opens in this mode in about 1 second. It's smooth. Of course, that may vary depending on your machine and all that, but it'll flow well. The editor itself took no performance hit and is still as fluid and nice to write in as it's always been and always will be.
+Now there are three: Windows, Mac and Linux. The way it should be.
 
-*And also arriving now...*
+*And now, something I really wanted...*
 
-**• Customization: Qenna's Bars**
+**• Messenger**
 
-I got tired of the toolbar (the top bar). Simple as that. It started looking way too cluttered to me, with too many buttons and way too long. And after trying to redo it over and over, I ended up with several different options that served different needs and looks.
-And of course, I thought: "Why not?"
+The main menu got the Messenger: a thin strip right above the Library, with the latest message I wrote to you. Click "Read" and the whole message opens.
+That's where I'll announce what's new, tell you what's coming, ask for your opinion, or just chat. And messages arrive without needing a new version: I write them on the website, they show up in the app.
+Want the strip out of the way? The little button in the right corner tucks it away, and the same button brings it back (with a dot when there's a message you haven't read yet). And there's a bell at the top of the menu column that opens the Messenger anytime.
 
-Qenna now has **7 different styles** of top bars. Bars that look like Word, for example. Traditional, minimalist, and the rotating one (which became the new default bar).
-Don't worry, if you don't like the new one, the classic bar can still be brought back in the settings.
+*Remember: leaving the dev's posts on read brings seven years of bad luck, okay?*
 
-The same goes for the explorer bar (the left bar): it now has **4 new styles** too, switchable in the appearance section of the settings. I didn't touch the explorer bar as much because, unlike the toolbar, it's good. It always worked well and never caused trouble.
+And the best part: **you can reply!**
+Under each message there are comments, reactions, and you can reply to other comments and talk to each other. No account, no e-mail, no personal data at all: just whatever name you want to use. And I reply there too, straight from my app, with the AUTHOR badge and the signature you already know (P.H. Lobato).
+The same comments show up on the website's Blog, so whoever is over there joins the conversation too!
 
-And also, this is new:
+Of course, there are house rules, which show up the first time you go to comment. "Rules. Without them, we'd live with the animals." — Winston (from the John Wick movies). But I know I don't need to tell you that, you're polite and good-looking.
 
-**World bar (right bar)**
-To take some weight off the toolbar's back, I went with a new alternative: a right bar. It's small, discreet and... well, it's on the right (wow, who would've thought?).
-Reference Menu, Pensarium, Reminders, World Builder, AI Assistant and Statistics were moved to it.
+*And speaking of talking to me...*
 
-And of course, along with all of Qenna's bars, you can now change how long they are on screen too.
+**• Report a bug**
 
-On top of that, there's more:
-1. Carousel
-The bar icons scroll when there isn't room for all of them to fit.
-2. Embossed bars
-Turn it on in the appearance settings: the bars become translucent, with the buttons embossed and very discreet. It keeps the UI cleaner when your focus is only on the text. I recommend it, it's really comfortable.
+Before, bugs were e-mail only. You'd send them, I'd see them, reply, and we'd hold hands until it was fixed.
+Now there's a new section in Settings just for that!
+You tell me what happened, how to reproduce it (if you know) and send it. The app version and your system go along automatically. The theme only goes if you mark it as a visual bug.
+Each report gets a protocol number, like QW-7K2MP. Got a screenshot or video of the problem? Send it to qennawriter@gmail.com with the protocol in the subject, and I'll find it right away.
 
-And now, still on the UI, we have:
-*The only one that hadn't been touched by the latest waves of visual reworks... until now.*
+And you can follow everything. Each report goes through three stages: Sent (red), In progress (yellow, when I reply) and Resolved in version X (green).
 
-**• NEW IMMERSIVE SOUND PANEL**
+And there's more: reports are public. Everyone sees everyone's reports, with the stage and my reply. So, before reporting, you can already see if someone told me about the same problem (the app even shows similar ones while you type the title). And, as a bonus, everyone sees the work getting done.
 
-Yes, it's here!
-The new Immersive Sound panel is available in this version. A redone UI, pretty, illustrated and easy to navigate.
-And on top of that, it brought an amazing new tool:
+This is really useful! And now you can help improve Qenna more directly! Even though it's a tool I really hope you never need. But if you do, there it is.
 
-**Mix Mode**
-Now, in Immersive Sound, you can put two sounds together and mix them quick and easy to build even cozier atmospheres!
-Rain with a horror piano in the background?
-A pretty guitar by Ebunny over the crackling of a campfire?
-City traffic near the beach?
+*Now, on to the map...*
 
-All of it is easy to do and takes a few clicks. Immersive Sound is now on the next level FOR REAL! And believe me, it's amazing.
+**• The Map at a whole new level**
 
-*And still on the UI*
+The Map got its biggest visual update since it was born. Yes.
+We cooked up a lot of new visual stuff and things escalated nicely, check it out:
 
-**• New Counter Panel**
-Our daily progress panel and the counter got a makeover!
-The new panel is prettier and easier to navigate. It's now split into tabs, to see your goals, start sprints and follow your month calendar.
+1. Sharp terrain up close. When you zoom in, the terrain is repainted at up to 4 times the resolution. No more staircase coastlines.
+2. Rotating and tilting is now real 3D. The relief turns along with it, with trees, houses, roads and names in place.
+3. New water: turquoise at the shore, petrol blue in the deep, foam on the sand and wave lines. And that neon halo around the islands is gone.
+4. Biomes with natural transitions: the snow line ripples instead of being a straight line, and between the snow and the rest there's a band of taiga or tundra.
+5. Mountains with rock texture: cracks, grain and rock showing through the snow.
+6. Names with a soft halo behind them, readable over any relief.
 
-To the veterans, don't worry: the calendar stars are still untouched.
+And for weaker computers, there's the Light rotation option in the Map settings, with the old rotation.
 
-**• Export Panel redone**
-Qenna's export panel was redone too. Now with a preview, easier to navigate and to choose what gets exported.
+*And still on the map...*
 
-And now, to the editor tweaks:
+**• Map Quality**
 
-**• Document Tabs**
-Even faster and more direct navigation!
-Your open documents in the editor can now be navigated between. You can go back to documents that were open, quick and easy.
-Alt + left/right arrow: go back or forward through the open documents.
-Or you can move the mouse to the bottom right corner and browse the tabs of the open documents. Oh! It also works with your mouse's side buttons, if yours has them.
+This one was born from a test I did (I'll tell you about it in a sec).
+In the Map settings, there are now two selectors: Terrain quality and Sprite quality, each with Low, Medium, High and Ultra. They're separate, so you can keep the terrain pretty and save on the trees, or the other way around.
+The performance gain is absurd. On Low, the terrain is ready two to three times faster. Even on my PC, which always ran the map well, I could feel the difference.
+And it doesn't look ugly, okay? In the normal look, you can only notice it with a lot of zoom. In the Ink views and company, the forests get pixelated and the map takes on a Super Nintendo game vibe that I, honestly, found charming.
+Important detail: the number of trees and buildings never changes, only the sharpness. And the exported PNG always comes out at full quality, so the map in your book stays beautiful.
 
-**• Selection menu tweak**
-The editor's selection menu (the one that shows up when you select some text) was huge.
-I added a new feature that makes it smaller, with the buttons moving inside it like a carousel.
+Oh, and the "Mira" terrain look is gone. It was a legacy view from Mira Writing. It wasn't worth keeping anymore and, to be completely honest, the option didn't even work anymore and the app crashed when you clicked it LMAOOOOO.
 
-**• Page and Margins**
-The page and margin settings were brought to the top bar.
+*And now, the story I promised...*
 
-**• Chapter marker**
-The chapter title in the top strip got new designs, switchable with a right-click. They also show up separating the chapters in full book mode.
+**• A lighter editor on weak computers**
 
-And now, moving on to the map...
+To test the Linux version, I dug up a 2008 laptop. Pentium, 4 GB of DDR2 RAM, no back cover, and a destroyed screen because my cat knocked it over years ago. I plugged a monitor into it, installed Linux Mint and opened Qenna to run the Linux tests on it.
+It opened and the interface worked pretty well, but typing was stiff, that feeling of writing while swimming through lag.
+I went after the why with a stopwatch inside the app and found it: while you were writing, the daily goal timer saved your progress once per second, and every save made the chapter list rebuild itself entirely. On a fast PC, you never notice. On that laptop, which saw Windows 7 be born and die, things got ugly.
+We fought and it got fixed. And, as a bonus, a few more little things that weighed it down went away too. On the 2008 laptop, the editor became a different app.
+This applies to every system: if your computer is on the modest side, you'll feel the difference.
 
-**• NEW: Create a map from an image**
-A suggestion I got, and it made sense. If you already have a map of your story and want to use the map tools, you can! You can now load a map as an image. Some tools don't work in this mode, but all the main ones do.
+And, so nobody gets disappointed, I put the Map requirements on the website. The editor runs on practically any computer, but the map is the heaviest part of Qenna, and it's fair for you to know that before downloading the app.
 
-**• New sprites on the map**
-New sprites added: castles, statues, buildings and brushes.
+*And moving on with the new stuff...*
 
-**• New: even smaller world scale**
-There's now a new option to make the world scale EVEN SMALLER than the previous minimum.
-That makes the world huge, even on medium maps. On a supercontinent? You can rebuild all of Brazil and still have dozens of empty kilometers left over.
+Oh, I love this part...
 
 **• NEW THEMES**
-*Because you can never have too many!*
-We've got 45 new Themes! That's a heck of a lot, huh?
-But my highlights are:
-Barbizon, Windward, Old Growth, Gilt Frame, Instant Film and **Path of Neo**, a Theme inspired by the look and color palette of The Matrix (one damn good franchise).
 
-Oh, and worth pointing out: Qenna brought something new too.
-The Dark Knight Theme, made by user Gabriel Tobias, inspired by the amazing look of The Batman. What an AMAZING theme.
+This time, the animated ones came in hot:
+1. Relay Normandy and Relay Citadel (inspired by Mass Effect): the Mass Relay spinning in space and, every now and then, a ship jumps away in a streak of light.
+2. Echelon (inspired by Splinter Cell): an industrial yard in the dead of night, searchlights, a guard on patrol... and three little green dots in a dark corner. When you switch chapters, the screen turns on night vision for two seconds. IT'S THE FUCKING SAM FISHER, BABY! GIVE ME! GIVE ME A NEW SPLINTER CELL, UBISOFT!
+3. Optimus Write (inspired by Transformers, and yes, the pun in the name is really good LMAOOOOO): the steel desk comes apart into pieces, shows the machinery underneath, and then snaps everything back together.
+4. Sunset in Vice: an 80s Miami-style bay at sunset. Inspired by the release of the most anticipated game, GTA VI! Which I haven't played yet, because Rockstar is the enemy of PC. So mad.
 
-And hey, don't be shy, okay? If you have themes you really like and want to share them in the app, just export them and send them to me by email!
+And there's more:
+- Metal in the Theme Creator: panels and desk in brushed steel, armor plate, chipped paint, chrome and heat-tinted titanium. With five new themes, one of each.
+- Violet Hour and Fog Hour, with a photo of a twilight sky taken by Tony Silva (who picked both).
+- Theme borders can now have gradients!
 
-And now, for the weekly housekeeping:
+I've been on a Chinese vibe lately, couldn't resist.
+So we have a batch with a Chinese vibe, made from museum works:
+- Hundred Birds: a Chinese embroidery of a hundred birds becomes wallpaper, repeating across the whole window like a brocade. It's Qenna's first theme with a patterned background.
+- 山水 (Shan Shui): mountain and water, rice paper and ink.
+- Red Leaves: an autumn mountain painted on silk, in the dark, with only the red leaves lit.
+- 松下高士 (Scholar's Pine): the scholar under the pine, gazing at the sea of mist.
+- Fell Road: the odd one out, an English watercolor of a lake and a road.
 
-## Fixes and smaller tweaks
+*And now, the everyday tweaks:*
 
-1. Fixed a bug in the Theme creator where the UI text color wasn't sticking.
-2. Each document now saves exactly where your text cursor stopped.
-3. Fixed a COLOSSAL design flaw where the left bar simply didn't touch the corner of the screen, and it was also slimmed down for a cleaner interface (button size untouched).
-4. New focused editor icon.
-5. Still in focused editor, fixed a bug where the left bar could disappear even with your mouse on it.
-6. Fixed how documents load, so now all of them open faster, even the huge ones.
-7. Map text could get pixelated when the map was exported. Fixed.
-8. Blurry theme photos on Mac (Retina conflict) or on Windows (conflict with interfaces above 125% size). Fixed.
-9. When using images in chapters, the title strip could keep the color of the previous chapter. Fixed.
-10. Interface trails on Mac when opening, closing or moving things around the screen. Fixed.
-11. COLOSSAL BUG: if the text was very long, you could "overflow" the scroll limit. In short, even with the screen scrolled all the way down, there could still be text below. Fixed.
-12. Fixed a bug in page mode where Ctrl+Z could remove the margin.
-13. While browsing the settings, the mouse wheel could change settings by accident. Fixed.
+**• Words in the selection**
+Select a passage in the editor and the counter shows how many words it has.
 
-Oh, and! Qenna got a new logo, made with the art from the menu's letter Q. I think it's really cute, you know? Better than the old one.
+**• Search right in the bar**
+Clicking Search opens the field right there, in the top bar, instead of a window. The "Whole book" checkbox searches the entire project.
 
-Yep... we cooked again!
+**• Pick a theme on your first project**
+Whoever just installed Qenna picks the look from 8 themes right on the first project. There's no "skip": "Ignore" picks one at random on a little roulette wheel.
 
-Well, that's it for today, right?
+**• The EPUB preview became a reader**
+Choose the device (e-reader, phone or tablet), the paper color and the font, and see your book the way it'll look on a Kindle. There's also the full-screen reading room (F8, or "Read as e-book" in the Q menu), which remembers where you stopped.
+And the exported EPUB got drop caps (optional), the book's chapter opening and justified text.
 
-Once again, thank you for all the feedback and suggestions I've been getting by email! Seriously, the messages you send make my day. And knowing there are people out there who like my app so much that they take the time to write to me gives me a lot of motivation to keep going.
+And now, the weekly cleanup:
 
-You're all beautiful and smell wonderful!
+## Fixes and minor tweaks
 
-*With love, but not too much so I don't spoil you,*
+1. The cities the Map generates had Portuguese names even with the app in another language. Now they come out in the app's language.
+2. Anyone who had Qenna since before 0.17.0 saw duplicate sounds in Immersive Sound. Fixed, and the update deletes the old files: it frees up about 500 MB of disk.
+3. The editor text could shake slightly while you typed (the page shadow's fault). Fixed.
+4. The "About" button in the main menu became a drawn icon (the old one turned into a little square in some fonts).
+5. The right bar and the bar with names now also get the glass effect in themes with glass.
+6. The Q menu got a "Themes" shortcut.
+
+**• Qenna moved (on GitHub)**
+A little house note: until now, Qenna's code lived in one repository and the installers in another. That split everything in two, even the stars. Starting with this version, everything is in one place: github.com/Pedrovskigg/qenna-writer
+If you use the app, you don't need to do anything: Qenna updates itself and already knows the new path. If you download from GitHub or bookmarked the old repository, just swap it for the new one. The old one stays up, archived, so nobody gets lost.
+And if you can, leave a star on the new one. The old one's stars don't come along in the move and I like the little stars :c seriously, they help the app's reach on GitHub a lot. So, if you can, I'd love it!
+
+I think I didn't forget anything.
+
+Once again, thank you for all the feedback. And now, besides e-mail, you have the Messenger and the bug reports to talk to me. Use and abuse them... figuratively.
+
+*Tired, but too young to retire,*
 **— P.H. Lobato, Guardian of the Lands of Qenna**
