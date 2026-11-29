@@ -37,6 +37,7 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
+#include <QSplitter>
 #include <QTextBlock>
 #include <QTextDocument>
 #include <QTextEdit>
@@ -964,13 +965,20 @@ void TerritorioWindow::buildUi()
         else sistemaMenu(id, g);
     });
 
+    // A divisória amplia a ficha sem comprimir a coluna mínima do documento.
+    auto* contentSplitter = new QSplitter(Qt::Horizontal, this);
+    contentSplitter->setObjectName(QStringLiteral("encContentSplitter"));
+    contentSplitter->setChildrenCollapsible(false);
+    contentSplitter->setHandleWidth(5);
+    body->addWidget(contentSplitter, 1);
     // Meio: o verbete.
     m_pageScroll = new QScrollArea(this);
     m_pageScroll->setObjectName(QStringLiteral("encPageScroll"));
     m_pageScroll->setFrameShape(QFrame::NoFrame);
     m_pageScroll->setWidgetResizable(true);
     m_pageScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    body->addWidget(m_pageScroll, 1);
+    m_pageScroll->setMinimumWidth(408); // coluna de leitura (360) + margens (48)
+    contentSplitter->addWidget(m_pageScroll);
 
     // Direita: margem / ficha.
     m_marginScroll = new QScrollArea(this);
@@ -978,8 +986,15 @@ void TerritorioWindow::buildUi()
     m_marginScroll->setFrameShape(QFrame::NoFrame);
     m_marginScroll->setWidgetResizable(true);
     m_marginScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    m_marginScroll->setFixedWidth(300);
-    body->addWidget(m_marginScroll);
+    m_marginScroll->setMinimumWidth(240);
+    m_marginScroll->setMaximumWidth(600);
+    contentSplitter->addWidget(m_marginScroll);
+    contentSplitter->setStretchFactor(0, 1);
+    contentSplitter->setStretchFactor(1, 0);
+    contentSplitter->handle(1)->setToolTip(tr("Arraste para ajustar a largura da ficha"));
+    connect(contentSplitter, &QSplitter::splitterMoved, this, [this]() {
+        if (m_marginScroll->isVisible()) QSettings().setValue(QStringLiteral("worldEncyclopedia/marginWidth"), m_marginScroll->width());
+    });
 
     // Busca: lista solta sob o campo.
     m_searchResults = new QListWidget(this);
@@ -1064,6 +1079,13 @@ void TerritorioWindow::applyTheme()
 
         #encPageScroll, #encMarginScroll { background: transparent; border: none; }
         #encPage { background: %1; }
+        QSplitter#encContentSplitter::handle { background: %3; }
+        QSplitter#encContentSplitter::handle:hover { background: %8; }
+        #encProfile { background: transparent; }
+        QToolButton#encProfileToggle { background: transparent; color: %5; border: none; padding: 5px 0; font-size: 12px; font-weight: 600; text-align: left; }
+        QToolButton#encProfileToggle:hover { color: %8; }
+        QLineEdit#encProfileValue, QTextEdit#encProfileValue { background: transparent; color: %4; border: none; border-bottom: 1px solid %3; border-radius: 0; padding: 6px 2px; font-size: 12px; }
+        QLineEdit#encProfileValue:focus, QTextEdit#encProfileValue:focus { border-color: %8; }
         #encMargin { background: %2; border-left: 1px solid %3; }
         QLabel#encKick { color: %6; }
         QLineEdit#encTitle { background: transparent; color: %5; border: 1px solid transparent; border-radius: @radius-item; padding: 0 6px; }
@@ -1559,11 +1581,168 @@ void TerritorioWindow::rebuildPage()
     else m_pageScroll->verticalScrollBar()->setValue(0);
 }
 
+// Same document-layout sizing pattern as EncSection and CharacterSheetPanel.
+// Values stay plain text and grow up to eight lines, then scroll internally.
+class TerritoryProfileValueEdit final : public QTextEdit {
+public:
+    explicit TerritoryProfileValueEdit(QWidget* parent) : QTextEdit(parent) {
+        setObjectName(QStringLiteral("encProfileValue"));
+        setAcceptRichText(false);
+        setTabChangesFocus(true);
+        setLineWrapMode(QTextEdit::WidgetWidth);
+        setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+        document()->setDocumentMargin(2);
+        setFixedHeight(30);
+        connect(document()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged,
+                this, [this]() { scheduleFit(); });
+        connect(this, &QTextEdit::textChanged, this, [this]() { scheduleFit(); });
+        connect(this, &QTextEdit::cursorPositionChanged, this, [this]() { scheduleFit(); });
+        scheduleFit();
+    }
+    QSize minimumSizeHint() const override { return QSize(40, minimumHeight()); }
+protected:
+    void resizeEvent(QResizeEvent* e) override { QTextEdit::resizeEvent(e); scheduleFit(); }
+    void changeEvent(QEvent* e) override { QTextEdit::changeEvent(e); scheduleFit(); }
+    void showEvent(QShowEvent* e) override { QTextEdit::showEvent(e); scheduleFit(); }
+    void wheelEvent(QWheelEvent* e) override {
+        const int delta = e->pixelDelta().y() ? e->pixelDelta().y() : e->angleDelta().y();
+        auto* bar = verticalScrollBar();
+        if ((delta < 0 && bar->value() < bar->maximum()) || (delta > 0 && bar->value() > bar->minimum()))
+            QTextEdit::wheelEvent(e);
+        else e->ignore(); // at either end, let the outer margin continue scrolling
+    }
+private:
+    void scheduleFit() {
+        if (m_pending) return;
+        m_pending = true;
+        QTimer::singleShot(0, this, [this]() {
+            document()->setTextWidth(qMax(1, viewport()->width()));
+            const int chrome = height() - viewport()->height();
+            const int widthBefore = viewport()->width();
+            const int maximum = qMax(30, fontMetrics().lineSpacing() * 8 + qCeil(document()->documentMargin() * 2) + chrome);
+            const int desired = qBound(30, qCeil(document()->size().height()) + chrome, maximum);
+            if (height() != desired) { setFixedHeight(desired); updateGeometry(); }
+            horizontalScrollBar()->setValue(0);
+            m_pending = false;
+            if (viewport()->width() != widthBefore) scheduleFit(); // scrollbar changes wrapping width
+            if (hasFocus()) QTimer::singleShot(0, this, [this]() {
+                if (!hasFocus()) return;
+                ensureCursorVisible();
+                for (QWidget* p = parentWidget(); p; p = p->parentWidget()) {
+                    if (auto* scroll = qobject_cast<QScrollArea*>(p)) {
+                        const QPoint caret = viewport()->mapTo(scroll->widget(), cursorRect().center());
+                        scroll->ensureVisible(caret.x(), caret.y(), 8, 16);
+                        break;
+                    }
+                }
+            });
+        });
+    }
+    bool m_pending = false;
+};
+
+QWidget* TerritorioWindow::buildTerritorioProfile(QWidget* parent)
+{
+    const QString id = m_currentId;
+    const auto territory = *m_store->territorio(id); // never retain pointers across store writes
+    auto* sheet = new QWidget(parent);
+    sheet->setObjectName(QStringLiteral("encProfile"));
+    sheet->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+    auto* layout = new QVBoxLayout(sheet);
+    layout->setContentsMargins(12, 14, 12, 14);
+    layout->setSpacing(12);
+    auto write = [this](const std::function<void()>& fn) {
+        const bool previous = m_selfWriting;
+        m_selfWriting = true; fn(); m_selfWriting = previous;
+    };
+    auto section = [&](const QString& title, const QString& key) {
+        auto* toggle = new QToolButton(sheet);
+        toggle->setObjectName(QStringLiteral("encProfileToggle"));
+        toggle->setText(title);
+        toggle->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        toggle->setCheckable(true);
+        const bool expanded = QSettings().value(QStringLiteral("worldEncyclopedia/profile/") + key, true).toBool();
+        toggle->setChecked(expanded);
+        toggle->setArrowType(expanded ? Qt::DownArrow : Qt::RightArrow);
+        layout->addWidget(toggle);
+        auto* content = new QWidget(sheet);
+        auto* fields = new QVBoxLayout(content);
+        fields->setContentsMargins(0, 0, 0, 4); fields->setSpacing(10);
+        content->setVisible(expanded);
+        layout->addWidget(content);
+        connect(toggle, &QToolButton::toggled, content, [toggle, content, key](bool on) {
+            content->setVisible(on); toggle->setArrowType(on ? Qt::DownArrow : Qt::RightArrow);
+            QSettings().setValue(QStringLiteral("worldEncyclopedia/profile/") + key, on);
+        });
+        return fields;
+    };
+    auto field = [&](QVBoxLayout* fields, const QString& key, const QString& label, const QString& hint) {
+        fields->addWidget(kick(label, sheet));
+        auto* edit = new TerritoryProfileValueEdit(sheet);
+        edit->setAccessibleName(label); edit->setPlaceholderText(hint);
+        edit->setPlainText(territory.profile.value(key));
+        fields->addWidget(edit);
+        connect(edit, &QTextEdit::textChanged, sheet, [=, this]() {
+            write([&]() { m_store->setProfileValue(id, key, edit->toPlainText()); });
+        });
+    };
+    auto* people = section(tr("População e governo"), QStringLiteral("people"));
+    field(people, "population", tr("População"), tr("Quantos vivem aqui?"));
+    field(people, "cultures", tr("Povos e culturas"), tr("Quem vive aqui?"));
+    field(people, "government", tr("Governo"), tr("Forma de governo"));
+    field(people, "leadership", tr("Liderança"), tr("Quem governa?"));
+    auto* resources = section(tr("Território e recursos"), QStringLiteral("resources"));
+    field(resources, "climate", tr("Clima"), tr("Clima predominante"));
+    field(resources, "economy", tr("Economia"), tr("Produção, comércio e recursos"));
+    field(resources, "military", tr("Forças militares"), tr("Tropas, defesa e organização"));
+    auto* custom = new QVBoxLayout;
+    custom->setSpacing(12); layout->addLayout(custom);
+    auto appendCustom = [=, this](const TerritorioStore::ProfileField& f) {
+        auto* container = new QWidget(sheet);
+        auto* box = new QVBoxLayout(container); box->setContentsMargins(0, 0, 0, 0); box->setSpacing(5);
+        auto* header = new QHBoxLayout;
+        auto* name = new QLineEdit(f.name, container);
+        name->setObjectName(QStringLiteral("encProfileValue"));
+        name->setPlaceholderText(tr("Nome do campo")); name->setAccessibleName(tr("Nome do campo personalizado"));
+        auto* remove = new QPushButton(QStringLiteral("×"), container);
+        remove->setObjectName(QStringLiteral("encDangerBtn")); remove->setFixedWidth(24);
+        remove->setToolTip(tr("Remover campo")); remove->setAccessibleName(tr("Remover campo"));
+        header->addWidget(name, 1); header->addWidget(remove); box->addLayout(header);
+        auto* value = new TerritoryProfileValueEdit(container);
+        value->setPlainText(f.value);
+        value->setPlaceholderText(tr("Preencher…")); value->setAccessibleName(tr("Valor do campo personalizado"));
+        box->addWidget(value); custom->addWidget(container);
+        auto save = [=, this]() { write([&]() { m_store->updateProfileField(id, f.id, name->text(), value->toPlainText()); }); };
+        connect(name, &QLineEdit::textEdited, container, [save]() { save(); });
+        connect(value, &QTextEdit::textChanged, container, save);
+        connect(remove, &QPushButton::clicked, container, [=, this]() {
+            if (QMessageBox::question(this, tr("Remover campo"), tr("Remover este campo e seu conteúdo?")) != QMessageBox::Yes) return;
+            write([&]() { m_store->removeProfileField(id, f.id); });
+            container->hide(); container->deleteLater();
+        });
+        return name;
+    };
+    for (const auto& f : territory.customFields) appendCustom(f);
+    auto* add = new QPushButton(tr("+ Adicionar campo"), sheet);
+    add->setObjectName(QStringLiteral("encAddBtn")); layout->addWidget(add);
+    connect(add, &QPushButton::clicked, sheet, [=, this]() {
+        QString fieldId; write([&]() { fieldId = m_store->addProfileField(id); });
+        if (!fieldId.isEmpty()) appendCustom({fieldId, QString(), QString()})->setFocus();
+    });
+    return sheet;
+}
+
 // ── Margem / ficha (direita) ─────────────────────────────────────────────────
 
 void TerritorioWindow::rebuildMargin()
 {
     if (!m_marginScroll) return;
+    const QString marginKey = QString::number(int(m_kind)) + QLatin1Char('/') + m_currentId;
+    const int previousScroll = m_marginScroll->property("encOwner").toString() == marginKey
+        ? m_marginScroll->verticalScrollBar()->value() : 0;
+    m_marginScroll->setProperty("encOwner", marginKey);
     auto* m = new QWidget;
     m->setObjectName(QStringLiteral("encMargin"));
     auto* col = new QVBoxLayout(m);
@@ -1767,6 +1946,7 @@ void TerritorioWindow::rebuildMargin()
             }
             banner->onClick = [this, tid]() { QTimer::singleShot(0, this, [this, tid]() { changeTerritorioImage(tid); }); };
             bl->addWidget(banner);
+            bl->addWidget(buildTerritorioProfile(box));
 
             auto infoRow = [&](const QString& label, QWidget* value) {
                 auto* r = new QFrame(box);
@@ -1981,7 +2161,17 @@ void TerritorioWindow::rebuildMargin()
     QWidget* old = m_marginScroll->takeWidget();
     m_marginScroll->setWidget(m);
     if (old) old->deleteLater();
+    const bool restoringWidth = m_marginScroll->isHidden() && m_kind != Kind::None;
     m_marginScroll->setVisible(m_kind != Kind::None);
+    if (restoringWidth) QTimer::singleShot(0, m, [this]() {
+        auto* splitter = findChild<QSplitter*>(QStringLiteral("encContentSplitter"));
+        if (!splitter) return;
+        const int saved = qBound(240, QSettings().value(QStringLiteral("worldEncyclopedia/marginWidth"), 300).toInt(), 600);
+        splitter->setSizes({qMax(408, splitter->width() - saved - splitter->handleWidth()), saved});
+    });
+    QTimer::singleShot(0, m, [this, previousScroll]() {
+        m_marginScroll->verticalScrollBar()->setValue(previousScroll);
+    });
 }
 
 // ── Salvar ───────────────────────────────────────────────────────────────────

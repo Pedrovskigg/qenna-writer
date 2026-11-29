@@ -33549,6 +33549,102 @@ Questa azione non può essere annullata.</translation>
         <source>Entre</source>
         <translation>Tra</translation>
     </message>
+    <message>
+        <source>População e governo</source>
+        <translation>Popolazione e governo</translation>
+    </message>
+    <message>
+        <source>População</source>
+        <translation>Popolazione</translation>
+    </message>
+    <message>
+        <source>Quantos vivem aqui?</source>
+        <translation>Quanti vivono qui?</translation>
+    </message>
+    <message>
+        <source>Povos e culturas</source>
+        <translation>Popoli e culture</translation>
+    </message>
+    <message>
+        <source>Quem vive aqui?</source>
+        <translation>Chi vive qui?</translation>
+    </message>
+    <message>
+        <source>Governo</source>
+        <translation>Governo</translation>
+    </message>
+    <message>
+        <source>Forma de governo</source>
+        <translation>Forma di governo</translation>
+    </message>
+    <message>
+        <source>Liderança</source>
+        <translation>Leadership</translation>
+    </message>
+    <message>
+        <source>Quem governa?</source>
+        <translation>Chi governa?</translation>
+    </message>
+    <message>
+        <source>Território e recursos</source>
+        <translation>Territorio e risorse</translation>
+    </message>
+    <message>
+        <source>Clima</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>Clima predominante</source>
+        <translation>Clima predominante</translation>
+    </message>
+    <message>
+        <source>Economia</source>
+        <translation>Economia</translation>
+    </message>
+    <message>
+        <source>Produção, comércio e recursos</source>
+        <translation>Produzione, commercio e risorse</translation>
+    </message>
+    <message>
+        <source>Forças militares</source>
+        <translation>Forze militari</translation>
+    </message>
+    <message>
+        <source>Tropas, defesa e organização</source>
+        <translation>Truppe, difesa e organizzazione</translation>
+    </message>
+    <message>
+        <source>Nome do campo</source>
+        <translation>Nome del campo</translation>
+    </message>
+    <message>
+        <source>Nome do campo personalizado</source>
+        <translation>Nome del campo personalizzato</translation>
+    </message>
+    <message>
+        <source>Remover campo</source>
+        <translation>Rimuovi campo</translation>
+    </message>
+    <message>
+        <source>Preencher…</source>
+        <translation>Compila…</translation>
+    </message>
+    <message>
+        <source>Valor do campo personalizado</source>
+        <translation>Valore del campo personalizzato</translation>
+    </message>
+    <message>
+        <source>Remover este campo e seu conteúdo?</source>
+        <translation>Rimuovere questo campo e il suo contenuto?</translation>
+    </message>
+    <message>
+        <source>+ Adicionar campo</source>
+        <translation>+ Aggiungi campo</translation>
+    </message>
+    <message>
+        <source>Arraste para ajustar a largura da ficha</source>
+        <translation>Trascina per regolare la larghezza della scheda</translation>
+    </message>
 </context>
 <context>
     <name>ThemeCard</name>

@@ -155,6 +155,14 @@ bool TerritorioStore::load()
         t.id            = o.value(QStringLiteral("id")).toString();
         t.name          = o.value(QStringLiteral("name")).toString();
         t.content       = o.value(QStringLiteral("content")).toString();
+        const auto profile = o.value(QStringLiteral("profile")).toObject();
+        for (auto it = profile.begin(); it != profile.end(); ++it)
+            if (it.value().isString()) t.profile.insert(it.key(), it.value().toString());
+        for (const auto& fv : o.value(QStringLiteral("customFields")).toArray()) {
+            const auto f = fv.toObject();
+            ProfileField field{f.value("id").toString(), f.value("name").toString(), f.value("value").toString()};
+            if (!field.id.isEmpty()) t.customFields.append(field);
+        }
         t.avatarDataUrl = o.value(QStringLiteral("avatarDataUrl")).toString();
         t.createdAt     = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
         t.updatedAt     = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
@@ -185,6 +193,17 @@ bool TerritorioStore::save() const
         QJsonObject o;
         o.insert(QStringLiteral("id"),        t.id);
         o.insert(QStringLiteral("name"),      t.name);
+        if (!t.profile.isEmpty()) {
+            QJsonObject profile;
+            for (auto it = t.profile.cbegin(); it != t.profile.cend(); ++it) profile.insert(it.key(), it.value());
+            o.insert(QStringLiteral("profile"), profile);
+        }
+        if (!t.customFields.isEmpty()) {
+            QJsonArray fields;
+            for (const auto& f : t.customFields)
+                fields.append(QJsonObject{{"id", f.id}, {"name", f.name}, {"value", f.value}});
+            o.insert(QStringLiteral("customFields"), fields);
+        }
         if (!t.content.isEmpty())
             o.insert(QStringLiteral("content"), t.content);
         if (!t.avatarDataUrl.isEmpty())
@@ -532,4 +551,49 @@ bool TerritorioStore::removeLinksForTerritorio(const QString& territorioId)
     save();
     emit changed();
     return true;
+}
+
+// Profile shares the territory identity and sidecar with maps and the encyclopedia.
+bool TerritorioStore::setProfileValue(const QString& id, const QString& key, const QString& value)
+{
+    auto* t = findTerritorio(id);
+    if (!t || key.isEmpty() || t->profile.value(key) == value) return false;
+    if (value.isEmpty()) t->profile.remove(key); else t->profile.insert(key, value);
+    t->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    save(); emit changed(); return true;
+}
+
+QString TerritorioStore::addProfileField(const QString& id)
+{
+    auto* t = findTerritorio(id);
+    if (!t) return {};
+    const QString fieldId = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    t->customFields.append({fieldId, QString(), QString()});
+    t->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    save(); emit changed(); return fieldId;
+}
+
+bool TerritorioStore::updateProfileField(const QString& id, const QString& fieldId, const QString& name, const QString& value)
+{
+    auto* t = findTerritorio(id);
+    if (!t) return false;
+    for (auto& f : t->customFields) if (f.id == fieldId) {
+        if (f.name == name && f.value == value) return false;
+        f.name = name; f.value = value;
+        t->updatedAt = QDateTime::currentMSecsSinceEpoch();
+        save(); emit changed(); return true;
+    }
+    return false;
+}
+
+bool TerritorioStore::removeProfileField(const QString& id, const QString& fieldId)
+{
+    auto* t = findTerritorio(id);
+    if (!t) return false;
+    for (int i = 0; i < t->customFields.size(); ++i) if (t->customFields[i].id == fieldId) {
+        t->customFields.removeAt(i);
+        t->updatedAt = QDateTime::currentMSecsSinceEpoch();
+        save(); emit changed(); return true;
+    }
+    return false;
 }

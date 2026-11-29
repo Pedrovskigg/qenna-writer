@@ -30694,6 +30694,102 @@ Essa ação não pode ser desfeita.</source>
         <source>Nada encontrado.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>População e governo</source>
+        <translation>População e governo</translation>
+    </message>
+    <message>
+        <source>População</source>
+        <translation>População</translation>
+    </message>
+    <message>
+        <source>Quantos vivem aqui?</source>
+        <translation>Quantos vivem aqui?</translation>
+    </message>
+    <message>
+        <source>Povos e culturas</source>
+        <translation>Povos e culturas</translation>
+    </message>
+    <message>
+        <source>Quem vive aqui?</source>
+        <translation>Quem vive aqui?</translation>
+    </message>
+    <message>
+        <source>Governo</source>
+        <translation>Governo</translation>
+    </message>
+    <message>
+        <source>Forma de governo</source>
+        <translation>Forma de governo</translation>
+    </message>
+    <message>
+        <source>Liderança</source>
+        <translation>Liderança</translation>
+    </message>
+    <message>
+        <source>Quem governa?</source>
+        <translation>Quem governa?</translation>
+    </message>
+    <message>
+        <source>Território e recursos</source>
+        <translation>Território e recursos</translation>
+    </message>
+    <message>
+        <source>Clima</source>
+        <translation>Clima</translation>
+    </message>
+    <message>
+        <source>Clima predominante</source>
+        <translation>Clima predominante</translation>
+    </message>
+    <message>
+        <source>Economia</source>
+        <translation>Economia</translation>
+    </message>
+    <message>
+        <source>Produção, comércio e recursos</source>
+        <translation>Produção, comércio e recursos</translation>
+    </message>
+    <message>
+        <source>Forças militares</source>
+        <translation>Forças militares</translation>
+    </message>
+    <message>
+        <source>Tropas, defesa e organização</source>
+        <translation>Tropas, defesa e organização</translation>
+    </message>
+    <message>
+        <source>Nome do campo</source>
+        <translation>Nome do campo</translation>
+    </message>
+    <message>
+        <source>Nome do campo personalizado</source>
+        <translation>Nome do campo personalizado</translation>
+    </message>
+    <message>
+        <source>Remover campo</source>
+        <translation>Remover campo</translation>
+    </message>
+    <message>
+        <source>Preencher…</source>
+        <translation>Preencher…</translation>
+    </message>
+    <message>
+        <source>Valor do campo personalizado</source>
+        <translation>Valor do campo personalizado</translation>
+    </message>
+    <message>
+        <source>Remover este campo e seu conteúdo?</source>
+        <translation>Remover este campo e seu conteúdo?</translation>
+    </message>
+    <message>
+        <source>+ Adicionar campo</source>
+        <translation>+ Adicionar campo</translation>
+    </message>
+    <message>
+        <source>Arraste para ajustar a largura da ficha</source>
+        <translation>Arraste para ajustar a largura da ficha</translation>
+    </message>
 </context>
 <context>
     <name>ThemeEditorDialog</name>

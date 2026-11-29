@@ -97,6 +97,7 @@ private:
     void buildUi();
     void rebuildSidebar();
     void rebuildPage();       // verbete inteiro (título, resumo, seções)
+    QWidget* buildTerritorioProfile(QWidget* parent);
     void rebuildMargin();     // coluna da direita
     void openTerritorio(const QString& id, const QString& nodeId = QString());
     void openLink(const QString& linkId);

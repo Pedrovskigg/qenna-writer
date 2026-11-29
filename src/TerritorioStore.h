@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QList>
+#include <QMap>
 #include <QObject>
 #include <QString>
 #include <QStringList>
@@ -47,11 +48,19 @@ public:
         qint64  createdAt = 0;
     };
 
+    struct ProfileField {
+        QString id;
+        QString name;
+        QString value;
+    };
+
     struct Territorio {
         QString id;
         QString name;
         QString content;       // lore/resumo — dobra como corpo da página e
                                 // como texto do tooltip (truncado) do Seletor
+        QMap<QString, QString> profile; // optional built-in fields, stable keys
+        QList<ProfileField> customFields;
         QString avatarDataUrl; // imagem do círculo do Seletor (data URL)
         qint64  createdAt = 0;
         qint64  updatedAt = 0;
@@ -92,6 +101,10 @@ public:
     bool updateTerritorio(const QString& id, const QString& name);
     bool updateTerritorioContent(const QString& id, const QString& content);
     bool updateTerritorioAvatar(const QString& id, const QString& avatarDataUrl);
+    bool setProfileValue(const QString& id, const QString& key, const QString& value);
+    QString addProfileField(const QString& id);
+    bool updateProfileField(const QString& id, const QString& fieldId, const QString& name, const QString& value);
+    bool removeProfileField(const QString& id, const QString& fieldId);
     bool removeTerritorio(const QString& id);
     bool setTerritorioTags(const QString& id, const QStringList& tags);
 
