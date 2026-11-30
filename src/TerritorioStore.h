@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QHash>
 #include <QList>
 #include <QMap>
 #include <QObject>
@@ -143,6 +144,10 @@ private:
     static Node* findNode(QList<Node>& nodes, const QString& id);
     static bool removeNodeRecursive(QList<Node>& nodes, const QString& id);
     QString sidecarPath() const;
+    // 3.0: a imagem do território mora em territorio-images/<id>.<ext>, não mais embutida no JSON.
+    // Em memória continua data URL (quem desenha não muda). Guarda o que já está no disco pra não regravar.
+    QString writeAvatarFile(const Territorio& t) const;   // "" = não deu, fica embutida
+    mutable QHash<QString, QPair<size_t, QString>> m_avatarOnDisk;   // id → (hash da data URL, caminho relativo)
 
     QString m_root;
     QList<Territorio> m_territorios;

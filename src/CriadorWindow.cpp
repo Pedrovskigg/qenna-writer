@@ -3,6 +3,7 @@
 #include "ArticlePane.h"
 #include "WorldViews.h"
 #include "ColorPopover.h"
+#include "ImageCropDialog.h"
 #include <QStackedWidget>
 #include <QSet>
 #include <QSettings>
@@ -14,6 +15,10 @@
 #include "Theme.h"
 
 #include <QApplication>
+#include <QBuffer>
+#include <QFileDialog>
+#include <QImageReader>
+#include <QStandardPaths>
 #include <QComboBox>
 #include <QEvent>
 #include <QGraphicsOpacityEffect>
@@ -425,6 +430,28 @@ void CriadorWindow::buildUi()
         if (m_view != QStringLiteral("ficha")) rebuildView();
     });
     ll->addWidget(m_list, 1);
+    m_trashBtn = new QToolButton(m_listPane);
+    m_trashBtn->setObjectName(QStringLiteral("crTrash"));
+    m_trashBtn->setCursor(Qt::PointingHandCursor);
+    m_trashBtn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    connect(m_trashBtn, &QToolButton::clicked, this, &CriadorWindow::showTrashMenu);
+    ll->addWidget(m_trashBtn);
+    // botão direito numa ficha própria: mandar pra lixeira (nada se apaga de vez)
+    m_list->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(m_list, &QListWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+        QListWidgetItem* it = m_list->itemAt(pos);
+        if (!it || !WorldStore::isOwnKind(m_kind)) return;
+        const QString id = it->data(Qt::UserRole).toString();
+        QMenu menu(m_list);
+        menu.addAction(tr("Mandar pra lixeira"), this, [this, id]() {
+            if (auto* w = m_catalog.sources().world) {
+                if (m_selected == id) m_selected.clear();
+                w->trashEntity(id);
+                flash(tr("Foi pra lixeira. Dá pra trazer de volta pelo botão Lixeira, embaixo da lista."));
+            }
+        });
+        menu.exec(m_list->viewport()->mapToGlobal(pos));
+    });
     hl->addWidget(m_listPane);
 
     // ---- conteúdo
@@ -617,6 +644,7 @@ void CriadorWindow::setCollapsed(bool collapsed)
     animate(m_railAnim, m_rail, collapsed ? kRailShut : kRailOpen);
     animate(m_listAnim, m_listPane, collapsed ? kListShut : kListOpen);
     m_listHead->setVisible(!collapsed);
+    refreshTrashButton();
     for (auto* b : m_rail->findChildren<QToolButton*>(QStringLiteral("crKind")))
         b->setToolButtonStyle(collapsed ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
     for (auto* t : m_list->findChildren<QWidget*>(QStringLiteral("crRowText"))) t->setVisible(!collapsed);
@@ -656,6 +684,8 @@ void CriadorWindow::applyTheme()
         "QToolButton#crReader:hover{color:%3;}"
         "QToolButton#crReader:checked{color:#f0c3cf;border-color:rgba(217,143,165,0.5);background:rgba(217,143,165,0.12);}"
         "QToolButton#crLock{background:transparent;border:0;padding:4px 0 0 0;}"
+        "QToolButton#crTrash{background:transparent;border:0;border-top:1px solid %5;color:%4;font-size:12.5px;padding:8px 12px;text-align:left;}"
+        "QToolButton#crTrash:hover{color:%3;}"
         "QLabel#crToast{background:%2;color:%3;border:1px solid %10;border-radius:10px;padding:10px 14px;font-size:13.5px;}"
         "#crWorldPanel{background:%2;border:1px solid %6;border-radius:12px;}"
         "#crAlert{background:%2;border:1px solid %5;border-radius:12px;}"
@@ -1792,7 +1822,7 @@ void CriadorWindow::rebuildCoherence()
     auto* title = new QLabel(open.isEmpty() ? tr("Tudo bate") : (open.size() == 1 ? tr("1 coisa não bate") : tr("%1 coisas não batem").arg(open.size())), head);
     title->setObjectName(QStringLiteral("crViewTitle"));
     title->setFont(serif(24));
-    auto* sub = new QLabel(tr("O Qenna cruza fichas, família e eventos. Ele avisa, não trava nada."), head);
+    auto* sub = new QLabel(tr("O Qenna cruza fichas, família, eventos e o manuscrito. Ele avisa, não trava nada."), head);
     sub->setObjectName(QStringLiteral("crSub"));
     hl->addWidget(title);
     hl->addStretch(1);
@@ -1819,7 +1849,7 @@ void CriadorWindow::rebuildCoherence()
         rl->addStretch(1);
         vl->addWidget(row);
     }
-    auto* rules = new QLabel(tr("<b>O que é conferido</b><br>• Reinado, liderança ou posse fora da vida da pessoa<br>• Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe<br>• Participante de evento que ainda não tinha nascido ou já tinha morrido<br>• Lugares de dentro somando mais gente que o lugar (ou o mundo)"), page);
+    auto* rules = new QLabel(tr("<b>O que é conferido</b><br>• Reinado, liderança ou posse fora da vida da pessoa<br>• Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe<br>• Participante de evento que ainda não tinha nascido ou já tinha morrido<br>• Lugares de dentro somando mais gente que o lugar (ou o mundo)<br>• Personagem que aparece num capítulo que se passa antes de nascer ou depois de morrer (pelo “quando se passa” do capítulo)"), page);
     rules->setObjectName(QStringLiteral("crRules"));
     rules->setWordWrap(true);
     vl->addSpacing(8);
@@ -1977,9 +2007,60 @@ void CriadorWindow::selectKind(K kind)
     rebuildPage();
 }
 
+void CriadorWindow::refreshTrashButton()
+{
+    int trashed = 0;
+    if (auto* w = m_catalog.sources().world)
+        for (const auto& t : w->trashedEntities()) if (t.kind == m_kind) ++trashed;
+    m_trashBtn->setVisible(trashed > 0 && !m_collapsed);
+    m_trashBtn->setText(tr("Lixeira (%1)").arg(trashed));
+    m_trashBtn->setToolTip(tr("Fichas mandadas pra lixeira. Clique pra restaurar."));
+}
+
+void CriadorWindow::showTrashMenu()
+{
+    WorldStore* w = m_catalog.sources().world;
+    if (!w) return;
+    QMenu menu(m_trashBtn);
+    int n = 0;
+    for (const auto& e : w->trashedEntities()) {
+        if (e.kind != m_kind) continue;
+        ++n;
+        const QString id = e.id;
+        menu.addAction(tr("Restaurar “%1”").arg(e.name), this, [this, w, id]() { w->restoreEntity(id); m_selected = id; });
+    }
+    if (!n) return;
+    menu.exec(m_trashBtn->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
+}
+
+void CriadorWindow::changeImage(const WorldCatalog::Entry& e)
+{
+    const QString start = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+    const QString file = QFileDialog::getOpenFileName(this, tr("Escolher imagem"), start, tr("Imagens (*.png *.jpg *.jpeg *.webp *.bmp)"));
+    if (file.isEmpty()) return;
+    QImageReader reader(file);
+    reader.setAutoTransform(true);
+    const QImage src = reader.read();
+    if (src.isNull()) { flash(tr("Não consegui abrir essa imagem.")); return; }
+    // recorte livre: a mesma imagem serve de faixa larga e de medalhão (o centro)
+    QImage img = ImageCropDialog::cropRegion(src, this, tr("Recortar imagem"));
+    if (img.isNull()) return;
+    if (img.width() > 1800) img = img.scaledToWidth(1800, Qt::SmoothTransformation);
+    QByteArray jpg;
+    QBuffer buf(&jpg);
+    buf.open(QIODevice::WriteOnly);
+    img.convertToFormat(QImage::Format_RGB32).save(&buf, "JPG", 86);
+    if (WorldStore::isOwnKind(e.kind)) {
+        if (auto* w = m_catalog.sources().world) w->setEntityImage(e.id, jpg);
+    } else if (e.kind == K::Place) {
+        if (auto* p = m_catalog.sources().places) p->updateTerritorioAvatar(e.id, QStringLiteral("data:image/jpeg;base64,") + QString::fromLatin1(jpg.toBase64()));
+    }
+}
+
 void CriadorWindow::rebuildList()
 {
     m_newBtn->setVisible(WorldCatalog::canCreate(m_kind));
+    refreshTrashButton();
     m_newBtn->setToolTip(tr("Nova ficha: %1").arg(WorldCatalog::kindSingular(m_kind).toLower()));
     const auto all = m_catalog.entries(m_kind);
     if (m_selected.isEmpty() && !all.isEmpty()) m_selected = all.first().id;
@@ -2089,6 +2170,12 @@ void CriadorWindow::navigate(const QString& ownerKey)
 void CriadorWindow::openEntry(K kind, const QString& id)
 {
     navigate(WorldStore::ownerKey(kind, id));
+}
+
+void CriadorWindow::openPlaceArticle(const QString& placeId, const QString& nodeId)
+{
+    navigate(WorldStore::ownerKey(K::Place, placeId));
+    if (!nodeId.isEmpty() && m_article) m_article->openArticle(QStringLiteral("p:") + nodeId);
 }
 
 void CriadorWindow::createNew()
@@ -2543,6 +2630,26 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
         const QString dk = e.drawerKey, id = e.id;
         connect(open, &QToolButton::clicked, this, [this, dk, id]() { emit openCharacterSheetRequested(dk, id); });
         sl->addWidget(open);
+    }
+    if (WorldStore::isOwnKind(e.kind) || e.kind == K::Place) {
+        auto* img = new QToolButton(subRow);
+        img->setObjectName(QStringLiteral("crAdd"));
+        img->setText(bannerImg.isNull() ? tr("pôr imagem") : tr("trocar imagem"));
+        img->setCursor(Qt::PointingHandCursor);
+        const WorldCatalog::Entry copy = e;
+        connect(img, &QToolButton::clicked, this, [this, copy]() { changeImage(copy); });
+        sl->addWidget(img);
+        if (!bannerImg.isNull()) {
+            auto* rm = new QToolButton(subRow);
+            rm->setObjectName(QStringLiteral("crAdd"));
+            rm->setText(tr("tirar imagem"));
+            rm->setCursor(Qt::PointingHandCursor);
+            connect(rm, &QToolButton::clicked, this, [this, copy]() {
+                if (WorldStore::isOwnKind(copy.kind)) { if (auto* w = m_catalog.sources().world) w->clearEntityImage(copy.id); }
+                else if (auto* p = m_catalog.sources().places) p->updateTerritorioAvatar(copy.id, QString());
+            });
+            sl->addWidget(rm);
+        }
     }
     if (e.kind == K::Place) {
         auto* map = new QToolButton(subRow);

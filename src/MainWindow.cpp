@@ -2393,11 +2393,7 @@ void MainWindow::setupEditor()
             if (sep < 0) return;
             const QString territorioId = itemId.left(sep);
             const QString nodeId       = itemId.mid(sep + 1);
-            TerritorioWindow* w = ensureTerritorioWindow();
-            w->show();
-            w->raise();
-            w->activateWindow();
-            w->openNode(territorioId, nodeId);
+            openCriadorPlace(territorioId, nodeId);   // Criador de Mundos 3.0
             return;
         }
         if (refMenuPanel)
@@ -3576,11 +3572,7 @@ void MainWindow::setupEditor()
                     } });
                 }
         const QString criador = tr("Criador de Mundos");
-        auto openPlace = [this](const QString& placeId, const QString& nodeId) {
-            TerritorioWindow* w = ensureTerritorioWindow();
-            w->openNode(placeId, nodeId);
-            w->show(); w->raise(); w->activateWindow();
-        };
+        auto openPlace = [this](const QString& placeId, const QString& nodeId) { openCriadorPlace(placeId, nodeId); };
         auto openSystem = [this](const QString& systemId, const QString& nodeId) {
             TerritorioWindow* w = ensureTerritorioWindow();
             w->openConstrutorNode(systemId, nodeId);
@@ -11479,7 +11471,19 @@ void MainWindow::syncCriadorSources()
     s.spell = spellChecker;
     // Calendário do mundo: "+ novo evento neste dia" cria o evento na Timeline (fonte única).
     s.createEvent = [this](const QString& marker) { return ensureTimelinePanel()->promptWorldEvent(marker); };
+    s.presence = m_presenceProvider;
     criadorWindow->setSources(s);
+}
+
+// Lugar e artigo de lugar abrem no Criador de Mundos novo (sistemas continuam no antigo até virarem tipo).
+void MainWindow::openCriadorPlace(const QString& placeId, const QString& nodeId)
+{
+    CriadorWindow* w = ensureCriadorWindow();
+    if (rightBar) rightBar->watchPanel(RightBar::Construtor, w);
+    w->show();
+    w->raise();
+    w->activateWindow();
+    w->openPlaceArticle(placeId, nodeId);
 }
 
 CriadorWindow* MainWindow::ensureCriadorWindow()
@@ -11573,11 +11577,7 @@ void MainWindow::connectCartoProject()
         editorHost->setViewMode(vm);
         raise(); activateWindow();
     };
-    l.openPlace = [this](const QString& placeId, const QString& nodeId) {
-        TerritorioWindow* w = ensureTerritorioWindow();
-        w->openNode(placeId, nodeId);
-        w->show(); w->raise(); w->activateWindow();
-    };
+    l.openPlace = [this](const QString& placeId, const QString& nodeId) { openCriadorPlace(placeId, nodeId); };
     // a folha da Criação Livre usa o mesmo corretor, sinônimos, glossário, leitura em voz alta e fontes
     l.spell = spellChecker;
     l.synonyms = [this](const QString& w) -> QStringList { return editor && editor->synonymProvider() ? editor->synonymProvider()(w) : QStringList(); };

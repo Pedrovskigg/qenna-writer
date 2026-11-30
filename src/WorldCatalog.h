@@ -12,10 +12,12 @@
 // a frase de situação ("Em 316: vive, 15 anos") e as ligações que o mundo
 // fez sozinho, juntando o índice do WorldStore com os donos de fora.
 
+#include "PresenceTypes.h"
 #include "WorldSchema.h"
 #include "WorldStore.h"
 
 #include <QColor>
+#include <QElapsedTimer>
 #include <QHash>
 #include <QImage>
 #include <QPixmap>
@@ -62,6 +64,8 @@ public:
         class MemoriesStore* memories = nullptr;          // Memória → Pensário
         class SpellChecker* spell = nullptr;
         std::function<QString(const QString& marker)> createEvent;   // calendário: novo evento na Timeline
+        // Coerência com o manuscrito: o mesmo detector de presença da Timeline e das Estatísticas.
+        std::function<void(const QStringList&, QHash<QString, CharPresenceResult>*, int*, int*)> presence;
     };
 
     struct Back {                    // uma ligação que o mundo fez sozinho
@@ -144,6 +148,9 @@ public:
     // Coerência: o que não bate entre fichas, família e eventos. Avisa, não trava.
     struct Alert { QString kind; QString title; QString detail; QStringList keys; QString id; };
     QList<Alert> alerts() const;                 // todos, inclusive os ignorados
+    // Ano escrito no "quando se passa" do capítulo: "Ano 318", "318 EC" (sigla de era), "05/07/1990" ou só "318".
+    // "Dia 5" e afins não contam (não é ano).
+    std::optional<int> markerYear(const QString& marker) const;
     bool isIgnored(const Alert& a) const;
     void setIgnored(const Alert& a, bool ignored);
     void clearIgnored();
@@ -158,4 +165,8 @@ private:
 
     Sources m;
     mutable QHash<QString, QImage> m_imageCache;
+    // presença por capítulo custa ler o manuscrito inteiro: guarda por alguns segundos
+    mutable QHash<QString, QStringList> m_presenceCache;   // nome em minúsculas → ids de capítulo
+    mutable QStringList m_presenceNames;
+    mutable QElapsedTimer m_presenceAge;
 };

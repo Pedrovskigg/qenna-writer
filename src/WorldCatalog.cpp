@@ -933,7 +933,78 @@ QList<WorldCatalog::Alert> WorldCatalog::alerts() const
             if (bb && *bb > b) put(tr("Evento"), tr("%1 em “%2”").arg(who, ev.name), tr("O evento é de %1, mas %2 só nasce em %3.").arg(*a).arg(who).arg(*bb), {WorldStore::ownerKey(K::Character, pid), ev.key()});
         }
     }
+
+    // personagem presente num capítulo que se passa fora da vida dele
+    if (m.presence && m.project) {
+        QHash<QString, std::pair<int, QString>> chYear;   // id do capítulo → (ano, título)
+        for (const Chapter& ch : m.project->chapters()) {
+            std::optional<int> y = markerYear(ch.timeMarker);
+            if (!y) for (const Scene& sc : ch.scenes) if ((y = markerYear(sc.timeMarker))) break;
+            if (y) chYear.insert(ch.id, {*y, ch.title.isEmpty() ? tr("Capítulo %1").arg(ch.order + 1) : ch.title});
+        }
+        if (!chYear.isEmpty()) {
+            QList<std::pair<QString, QString>> people;   // (id, nome)
+            for (const auto& e : entries(K::Character))
+                if (birth(e.id) || death(e.id)) people.append({e.id, e.name.trimmed()});
+            QStringList names;
+            for (const auto& p : people) if (!p.second.isEmpty()) names << p.second;
+            names.sort();
+            if (names != m_presenceNames || !m_presenceAge.isValid() || m_presenceAge.elapsed() > 4000) {
+                m_presenceCache.clear();
+                m_presenceNames = names;
+                m_presenceAge.start();
+                if (!names.isEmpty()) {
+                    QHash<QString, CharPresenceResult> res;
+                    int scenes = 0, chapters = 0;
+                    m.presence(names, &res, &scenes, &chapters);
+                    for (auto it = res.cbegin(); it != res.cend(); ++it) {
+                        QStringList ids;
+                        for (const auto& c : it->chapters) ids << c.id;
+                        m_presenceCache.insert(it.key(), ids);
+                    }
+                }
+            }
+            for (const auto& p : people) {
+                const auto d = death(p.first), bb = birth(p.first);
+                for (const QString& cid : m_presenceCache.value(p.second.toLower())) {
+                    const auto it = chYear.constFind(cid);
+                    if (it == chYear.cend()) continue;
+                    const int y = it->first;
+                    const QStringList keys{WorldStore::ownerKey(K::Character, p.first)};
+                    if (d && y > *d)
+                        put(tr("Manuscrito"), tr("%1 em “%2”").arg(p.second, it->second),
+                            tr("O capítulo se passa em %1, mas %2 morreu em %3. Se é lembrança ou flashback, pode ignorar.").arg(y).arg(p.second).arg(*d), keys);
+                    else if (bb && y < *bb)
+                        put(tr("Manuscrito"), tr("%1 em “%2”").arg(p.second, it->second),
+                            tr("O capítulo se passa em %1, mas %2 só nasce em %3.").arg(y).arg(p.second).arg(*bb), keys);
+                }
+            }
+        }
+    }
     return out;
+}
+
+std::optional<int> WorldCatalog::markerYear(const QString& marker) const
+{
+    const QString t = marker.trimmed();
+    if (t.isEmpty()) return std::nullopt;
+    static const QRegularExpression word(QStringLiteral("(?<![\\p{L}])(?:ano|year|año|anno|année|an)\\s+(-?\\d{1,6})"),
+                                         QRegularExpression::CaseInsensitiveOption | QRegularExpression::UseUnicodePropertiesOption);
+    static const QRegularExpression date(QStringLiteral("^\\d{1,2}[/.-]\\d{1,2}[/.-](-?\\d{1,6})$"));
+    static const QRegularExpression bare(QStringLiteral("^(-?\\d{1,6})$"));
+    for (const auto* rx : {&word, &date, &bare}) {
+        const auto mm = rx->match(t);
+        if (mm.hasMatch()) return mm.captured(1).toInt();
+    }
+    if (m.world)
+        for (const auto& era : m.world->world().calendar.eras) {
+            if (era.abbr.trimmed().isEmpty()) continue;
+            const QRegularExpression rx(QStringLiteral("(-?\\d{1,6})\\s*%1(?![\\p{L}])").arg(QRegularExpression::escape(era.abbr.trimmed())),
+                                        QRegularExpression::UseUnicodePropertiesOption);
+            const auto mm = rx.match(t);
+            if (mm.hasMatch()) return mm.captured(1).toInt();
+        }
+    return std::nullopt;
 }
 
 bool WorldCatalog::isIgnored(const Alert& a) const

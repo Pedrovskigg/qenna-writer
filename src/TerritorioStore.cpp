@@ -5,6 +5,8 @@
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
+#include <QHash>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -133,9 +135,32 @@ QString TerritorioStore::sidecarPath() const
     return QDir::cleanPath(m_root + QStringLiteral("/territorios.json"));
 }
 
+QString TerritorioStore::writeAvatarFile(const Territorio& t) const
+{
+    const size_t h = qHash(t.avatarDataUrl);
+    const auto known = m_avatarOnDisk.constFind(t.id);
+    if (known != m_avatarOnDisk.cend() && known->first == h && QFile::exists(QDir::cleanPath(m_root + QLatin1Char('/') + known->second)))
+        return known->second;
+    // data:image/<tipo>;base64,<bytes>
+    const int comma = t.avatarDataUrl.indexOf(QLatin1Char(','));
+    const QString head = t.avatarDataUrl.left(comma);
+    if (comma < 0 || !head.startsWith(QLatin1String("data:image/")) || !head.endsWith(QLatin1String(";base64"))) return {};
+    const QString type = head.mid(11, head.size() - 11 - 7).toLower();
+    const QString ext = type == QLatin1String("png") ? QStringLiteral("png") : type == QLatin1String("webp") ? QStringLiteral("webp") : QStringLiteral("jpg");
+    const QByteArray bytes = QByteArray::fromBase64(t.avatarDataUrl.mid(comma + 1).toLatin1());
+    if (bytes.isEmpty()) return {};
+    const QString rel = QStringLiteral("territorio-images/%1.%2").arg(t.id, ext);
+    if (!QDir(m_root).mkpath(QStringLiteral("territorio-images"))) return {};
+    QSaveFile f(QDir::cleanPath(m_root + QLatin1Char('/') + rel));
+    if (!f.open(QIODevice::WriteOnly) || f.write(bytes) != bytes.size() || !f.commit()) return {};
+    m_avatarOnDisk.insert(t.id, {h, rel});
+    return rel;
+}
+
 bool TerritorioStore::load()
 {
     m_territorios.clear();
+    m_avatarOnDisk.clear();
     m_links.clear();
     const QString path = sidecarPath();
     if (path.isEmpty()) return false;
@@ -163,7 +188,19 @@ bool TerritorioStore::load()
             ProfileField field{f.value("id").toString(), f.value("name").toString(), f.value("value").toString()};
             if (!field.id.isEmpty()) t.customFields.append(field);
         }
-        t.avatarDataUrl = o.value(QStringLiteral("avatarDataUrl")).toString();
+        t.avatarDataUrl = o.value(QStringLiteral("avatarDataUrl")).toString();   // projetos antigos (migra no próximo save)
+        const QString avatarFile = o.value(QStringLiteral("avatarFile")).toString();
+        if (!avatarFile.isEmpty() && !avatarFile.contains(QStringLiteral(".."))) {
+            QFile img(QDir::cleanPath(m_root + QLatin1Char('/') + avatarFile));
+            if (img.open(QIODevice::ReadOnly)) {
+                const QString ext = QFileInfo(avatarFile).suffix().toLower();
+                const QString mime = ext == QLatin1String("png") ? QStringLiteral("image/png")
+                                   : ext == QLatin1String("webp") ? QStringLiteral("image/webp")
+                                                                  : QStringLiteral("image/jpeg");
+                t.avatarDataUrl = QStringLiteral("data:%1;base64,").arg(mime) + QString::fromLatin1(img.readAll().toBase64());
+                m_avatarOnDisk.insert(t.id, {qHash(t.avatarDataUrl), avatarFile});
+            }
+        }
         t.createdAt     = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
         t.updatedAt     = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
         for (const auto& nv : o.value(QStringLiteral("nodes")).toArray())
@@ -206,8 +243,11 @@ bool TerritorioStore::save() const
         }
         if (!t.content.isEmpty())
             o.insert(QStringLiteral("content"), t.content);
-        if (!t.avatarDataUrl.isEmpty())
-            o.insert(QStringLiteral("avatarDataUrl"), t.avatarDataUrl);
+        if (!t.avatarDataUrl.isEmpty()) {
+            const QString file = writeAvatarFile(t);
+            if (!file.isEmpty()) o.insert(QStringLiteral("avatarFile"), file);
+            else o.insert(QStringLiteral("avatarDataUrl"), t.avatarDataUrl);   // formato estranho: fica como estava
+        }
         if (!t.tags.isEmpty())
             o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(t.tags));
         o.insert(QStringLiteral("createdAt"), t.createdAt);

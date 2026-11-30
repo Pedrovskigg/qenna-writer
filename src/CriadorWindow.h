@@ -38,6 +38,7 @@ public:
 
     void setSources(const WorldCatalog::Sources& sources);   // troca de projeto
     void openEntry(WorldStore::Kind kind, const QString& id);
+    void openPlaceArticle(const QString& placeId, const QString& nodeId);   // atalhos do Mapa, da Busca e das menções
     int year() const { return m_year; }
     void flash(const QString& msg);   // aviso rápido no canto de cima
 
@@ -66,6 +67,9 @@ private:
     void selectKind(WorldStore::Kind kind);
     void navigate(const QString& ownerKey);
     void createNew();
+    void changeImage(const WorldCatalog::Entry& e);
+    void showTrashMenu();
+    void refreshTrashButton();
     QWidget* buildFicha(const WorldCatalog::Entry& e);
     QWidget* buildHeader(const WorldCatalog::Entry& e);
     QWidget* buildField(const WorldCatalog::Entry& e, const WorldSchema::FieldDef& def);
@@ -132,6 +136,7 @@ private:
     QWidget* m_listHead = nullptr;
     QLineEdit* m_search = nullptr;
     QToolButton* m_newBtn = nullptr;
+    QToolButton* m_trashBtn = nullptr;
     QListWidget* m_list = nullptr;
     QWidget* m_main = nullptr;
     QScrollArea* m_scroll = nullptr;
