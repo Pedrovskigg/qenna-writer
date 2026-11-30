@@ -1,6 +1,32 @@
 {
   "recados": [
     {
+      "id": "2026-11-criador-3",
+      "date": "2026-11-30",
+      "tag": {
+        "pt": "Em construção",
+        "en": "In the works",
+        "es": "En construcción",
+        "it": "In lavorazione",
+        "fr": "En chantier"
+      },
+      "image": "https://qennawriter.com/img/criador-3-preview.webp",
+      "title": {
+        "pt": "Novas ferramentas de worldbuilding chegando em breve!",
+        "en": "New worldbuilding tools coming soon!",
+        "es": "¡Nuevas herramientas de worldbuilding muy pronto!",
+        "it": "Nuovi strumenti di worldbuilding in arrivo!",
+        "fr": "De nouveaux outils de worldbuilding bientôt !"
+      },
+      "body": {
+        "pt": "*bate no microfone*, Hello? Is this working?\nPessoal, passando aqui para dizer que estou trabalhando em uma reconstrução do painel do Criador de Mundos. Quero torná-lo uma ferramenta de worldbuilding ainda mais completa, aprofundada e que permita você realizar realmente construções de mundo em diferentes escalas e profundidades. Economia, religião, política, populações e até guerras!\nAinda estou vendo onde isso vai levar e não quero me precipitar, mas já me precipitando... a coisa está boa. De verdade.\nAviso vocês quando tiver novidades!",
+        "en": "*taps the mic*, Hello? Is this working?\nHey everyone, just stopping by to say I'm working on a rebuild of the World Builder panel. I want to make it an even more complete, in-depth worldbuilding tool, one that lets you truly build worlds at different scales and depths. Economy, religion, politics, populations and even wars!\nI'm still figuring out where this is going and I don't want to get ahead of myself, but, getting ahead of myself anyway... it's looking good. Really.\nI'll let you know when there's news!",
+        "es": "*golpea el micrófono*, Hello? Is this working?\n¡Hola a todos! Paso por aquí para contarles que estoy trabajando en una reconstrucción del panel del Creador de Mundos. Quiero convertirlo en una herramienta de worldbuilding todavía más completa y profunda, que te permita construir mundos de verdad en distintas escalas y profundidades. ¡Economía, religión, política, poblaciones y hasta guerras!\nTodavía estoy viendo hacia dónde va esto y no quiero precipitarme, pero, precipitándome ya... está quedando bien. De verdad.\n¡Les aviso cuando haya novedades!",
+        "it": "*batte sul microfono*, Hello? Is this working?\nCiao a tutti! Passo di qui per dirvi che sto lavorando a una ricostruzione del pannello del Creatore di Mondi. Voglio renderlo uno strumento di worldbuilding ancora più completo e profondo, che ti permetta di costruire davvero mondi a scale e profondità diverse. Economia, religione, politica, popolazioni e perfino guerre!\nSto ancora capendo dove porterà tutto questo e non voglio correre troppo, ma, correndo già... sta venendo bene. Davvero.\nVi avviso quando ci saranno novità!",
+        "fr": "*tapote le micro*, Hello? Is this working?\nSalut tout le monde ! Je passe vous dire que je travaille sur une refonte du panneau du Créateur de Mondes. Je veux en faire un outil de worldbuilding encore plus complet et approfondi, qui vous permette de vraiment construire des mondes à différentes échelles et profondeurs. Économie, religion, politique, populations et même guerres !\nJe vois encore où tout ça va mener et je ne veux pas m'emballer, mais, en m'emballant déjà... c'est vraiment prometteur. Sincèrement.\nJe vous préviens dès qu'il y a du nouveau !"
+      }
+    },
+    {
       "id": "2026-12-linux",
       "date": "2026-11-28",
       "version": "2.8",
@@ -20,7 +46,13 @@
       },
       "link": {
         "url": "https://qennawriter.com/",
-        "label": { "pt": "Ver no site", "en": "See on the website", "es": "Ver en el sitio", "it": "Vedi sul sito", "fr": "Voir sur le site" }
+        "label": {
+          "pt": "Ver no site",
+          "en": "See on the website",
+          "es": "Ver en el sitio",
+          "it": "Vedi sul sito",
+          "fr": "Voir sur le site"
+        }
       }
     },
     {
