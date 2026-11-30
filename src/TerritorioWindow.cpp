@@ -44,6 +44,7 @@
 #include <QTextFragment>
 #include <QTextImageFormat>
 #include <QTimer>
+#include <utility>
 #include <QToolButton>
 #include <QTreeWidget>
 #include <QTreeWidgetItemIterator>
@@ -748,6 +749,7 @@ TerritorioWindow::TerritorioWindow(TerritorioStore* store, QWidget* parent)
 
 void TerritorioWindow::setStore(TerritorioStore* store)
 {
+    flushProfile();
     if (m_store != store) {
         if (m_store) disconnect(m_store, nullptr, this, nullptr);
         m_store = store;
@@ -1275,6 +1277,30 @@ void TerritorioWindow::showEmptyPage()
 void TerritorioWindow::flushAll()
 {
     for (EncSection* s : std::as_const(m_sections)) s->flush();
+    flushProfile();
+}
+
+void TerritorioWindow::queueProfileWrite(const QString& key, std::function<void()> fn)
+{
+    m_profilePending.insert(key, std::move(fn));
+    if (!m_profileTimer) {
+        m_profileTimer = new QTimer(this);
+        m_profileTimer->setSingleShot(true);
+        m_profileTimer->setInterval(600);   // a mesma pausa do texto da Enciclopédia
+        connect(m_profileTimer, &QTimer::timeout, this, &TerritorioWindow::flushProfile);
+    }
+    m_profileTimer->start();
+}
+
+void TerritorioWindow::flushProfile()
+{
+    if (m_profileTimer) m_profileTimer->stop();
+    if (m_profilePending.isEmpty() || !m_store) { m_profilePending.clear(); return; }
+    const auto pending = std::exchange(m_profilePending, {});
+    const bool previous = m_selfWriting;
+    m_selfWriting = true;
+    for (const auto& fn : pending) fn();
+    m_selfWriting = previous;
 }
 
 void TerritorioWindow::scrollToSection(const QString& nodeId)
@@ -1685,7 +1711,8 @@ QWidget* TerritorioWindow::buildTerritorioProfile(QWidget* parent)
         edit->setPlainText(territory.profile.value(key));
         fields->addWidget(edit);
         connect(edit, &QTextEdit::textChanged, sheet, [=, this]() {
-            write([&]() { m_store->setProfileValue(id, key, edit->toPlainText()); });
+            const QString text = edit->toPlainText();   // copia agora: o campo pode sumir antes da gravação
+            queueProfileWrite(id + QLatin1Char('/') + key, [this, id, key, text]() { m_store->setProfileValue(id, key, text); });
         });
     };
     auto* people = section(tr("População e governo"), QStringLiteral("people"));
@@ -1714,11 +1741,16 @@ QWidget* TerritorioWindow::buildTerritorioProfile(QWidget* parent)
         value->setPlainText(f.value);
         value->setPlaceholderText(tr("Preencher…")); value->setAccessibleName(tr("Valor do campo personalizado"));
         box->addWidget(value); custom->addWidget(container);
-        auto save = [=, this]() { write([&]() { m_store->updateProfileField(id, f.id, name->text(), value->toPlainText()); }); };
+        auto save = [=, this]() {
+            const QString n = name->text(), v = value->toPlainText();
+            const QString fid = f.id;
+            queueProfileWrite(id + QStringLiteral("/field/") + fid, [this, id, fid, n, v]() { m_store->updateProfileField(id, fid, n, v); });
+        };
         connect(name, &QLineEdit::textEdited, container, [save]() { save(); });
         connect(value, &QTextEdit::textChanged, container, save);
         connect(remove, &QPushButton::clicked, container, [=, this]() {
             if (QMessageBox::question(this, tr("Remover campo"), tr("Remover este campo e seu conteúdo?")) != QMessageBox::Yes) return;
+            m_profilePending.remove(id + QStringLiteral("/field/") + f.id);
             write([&]() { m_store->removeProfileField(id, f.id); });
             container->hide(); container->deleteLater();
         });
@@ -1739,6 +1771,7 @@ QWidget* TerritorioWindow::buildTerritorioProfile(QWidget* parent)
 void TerritorioWindow::rebuildMargin()
 {
     if (!m_marginScroll) return;
+    flushProfile();
     const QString marginKey = QString::number(int(m_kind)) + QLatin1Char('/') + m_currentId;
     const int previousScroll = m_marginScroll->property("encOwner").toString() == marginKey
         ? m_marginScroll->verticalScrollBar()->value() : 0;

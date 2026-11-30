@@ -105,6 +105,8 @@ private:
     void showEmptyPage();
     void scrollToSection(const QString& nodeId);
     void flushAll();          // salva o que estiver pendente em qualquer trecho
+    void queueProfileWrite(const QString& key, std::function<void()> fn); // ficha: grava depois da pausa
+    void flushProfile();      // grava já o que a ficha tem pendente
     QString pageSignature() const; // estrutura do verbete aberto (ids, nomes, tipos)
 
     // Ações
@@ -165,5 +167,10 @@ private:
     QWidget* m_margin = nullptr;
 
     bool m_selfWriting = false;   // a mudança na store veio daqui: não refazer a página
+    // Ficha do território: cada tecla só guarda o texto aqui; 600 ms depois da
+    // última, tudo vai pra store de uma vez (antes, cada tecla regravava o
+    // territorios.json inteiro e avisava o app todo).
+    QHash<QString, std::function<void()>> m_profilePending;
+    class QTimer* m_profileTimer = nullptr;
     bool m_rebuilding = false;
 };
