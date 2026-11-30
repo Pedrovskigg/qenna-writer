@@ -3582,3 +3582,18 @@ void TimelinePanel::openLaneColor(const QString& laneId, const QPoint& globalPos
     });
     pop->popupAt(globalPos);
 }
+
+// Criador de Mundos 3.0: o calendário do mundo cria o evento aqui (fonte única).
+QString TimelinePanel::promptWorldEvent(const QString& marker)
+{
+    TimelineEventPopup dlg(m_timelines, m_projectModel, m_territorioStore, this);
+    dlg.setDocTextResolver(m_docTextResolver);
+    TimelineEvent seed;
+    seed.timeMarker = marker;
+    dlg.setEventData(seed);
+    if (dlg.exec() != QDialog::Accepted) return QString();
+    const QPointF c = m_view ? m_view->mapToScene(m_view->viewport()->rect().center()) : QPointF(0, 0);
+    TimelineEvent e = dlg.eventData();
+    e.origin = QStringLiteral("world");
+    return commitEvent(e, c);
+}

@@ -552,6 +552,17 @@ void Explorer::selectGroup(const QString& groupId, bool fly)
     if (fly) flyToGroup(groupId);
 }
 
+// Criador de Mundos 3.0: a ficha do lugar pede "ver no mapa". Falso se o território não está neste mapa.
+bool Explorer::revealPlace(const QString& placeId)
+{
+    const int r = realmOfPlace(placeId);
+    if (r < 0) return false;
+    const QString g = groupOf(r, false);
+    if (g.isEmpty()) return false;
+    selectGroup(g, true);
+    return true;
+}
+
 // leva o mapa até o grupo: o mapa inteiro, o território ou a construção (social: o lugar de cima)
 void Explorer::flyToGroup(const QString& gid)
 {

@@ -8,6 +8,8 @@
 #include <functional>
 #include "ConstrutorStore.h"
 #include "TerritorioStore.h"
+class WorldStore;
+class CriadorWindow;
 #include "DialogueStore.h"
 #include "EditorHost.h"
 #include "MemoriesStore.h"
@@ -408,6 +410,10 @@ private:
     // stores/provider injetados — o Construtor mora embutido nela, não tem
     // mais janela própria.
     TerritorioWindow* ensureTerritorioWindow();
+    // Criador de Mundos 3.0 (janela nova, em construção na branch criador-3).
+    CriadorWindow* ensureCriadorWindow();
+    void syncCriadorSources();
+    CriadorWindow* criadorWindow = nullptr;
     void showCartoPanel();
     void connectCartoProject();
     // A sala de leitura do e-book (EbookRoom): "Ler como e-book" no menu do Q,
@@ -654,6 +660,9 @@ private:
     ConstrutorMentionAddPopup *construtorMentionAddPopup = nullptr;
     TerritorioMentionAddPopup *territorioMentionAddPopup = nullptr;
     TerritorioStore *territorioStore = nullptr;
+    // Criador de Mundos 3.0: facções, espécies, religiões, idiomas, dados do
+    // mundo e os campos de mundo dos donos de fora (world.json).
+    WorldStore *worldStore = nullptr;
     TerritorioWindow *territorioWindow = nullptr;
     // Memória sendo criada: preenchida em addSelectionToMemory() (texto + fonte)
     // e completada no confirmed do popup (nome + destino).

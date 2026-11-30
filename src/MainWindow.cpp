@@ -158,6 +158,8 @@
 #include "ConstrutorStore.h"
 #include "TerritorioMentionAddPopup.h"
 #include "TerritorioStore.h"
+#include "WorldStore.h"
+#include "CriadorWindow.h"
 #include "TerritorioWindow.h"
 #include "HelpPanel.h"
 #include "StatsPanel.h"
@@ -2481,6 +2483,9 @@ void MainWindow::setupEditor()
     // territorios.json). Fase 1 — só o dado, a janela chega no próximo
     // milestone.
     territorioStore = new TerritorioStore(this);
+    // Criador de Mundos 3.0: o que ainda não tinha casa (world.json). Grava com
+    // espera de 600 ms; troca de projeto e fechamento gravam o pendente.
+    worldStore = new WorldStore(this);
     if (mentionPopup) mentionPopup->setTerritorioStore(territorioStore);
 
     // Menções ao Território: popup de "Salvar como menção ao Território..."
@@ -3488,7 +3493,9 @@ void MainWindow::setupEditor()
     // O botão Construtor da TopToolbar abre o Criador de Mundos (a
     // Enciclopédia), no modo em que foi usado por último: Lugares ou Sistemas.
     connect(toolbar, &TopToolbar::construtorToggleRequested, this, [this]() {
-        TerritorioWindow* w = ensureTerritorioWindow();
+        // Criador de Mundos 3.0: o botão abre a janela nova. A antiga continua
+        // abrindo pelos atalhos de dentro (mapa, menções) até os artigos virem.
+        CriadorWindow* w = ensureCriadorWindow();
         if (rightBar) rightBar->watchPanel(RightBar::Construtor, w);
         w->show();
         w->raise();
@@ -6174,6 +6181,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
     // O editor do mapa grava com calma: antes de decidir se há o que salvar, o que está na espera entra.
     if (cartoPanel) cartoPanel->flushPending();
+    if (worldStore) worldStore->flush();
     if (!projectSaver) {
         QMainWindow::closeEvent(event);
         return;
@@ -7496,6 +7504,11 @@ void MainWindow::applyProjectRoot(const QString& root)
         territorioStore->load();
         if (territorioWindow) territorioWindow->setStore(territorioStore);
     }
+    if (worldStore) {
+        worldStore->setProjectRoot(root);   // grava o pendente do projeto anterior antes
+        worldStore->load();
+    }
+    if (criadorWindow) syncCriadorSources();
     if (lousaPanel) {
         lousaPanel->setProjectModel(projectModel);
         lousaPanel->setElementsStore(elementsStore);
@@ -8319,6 +8332,7 @@ void MainWindow::launchDownloadedInstaller(const QString& destPath)
     // O quit() lá embaixo NÃO passa pelo closeEvent — sem isto, o que o
     // autosave ainda não tinha gravado se perdia no update. Mesmo salvamento
     // do fechamento normal; se falhar, não fecha o app.
+    if (worldStore) worldStore->flush();
     if (projectSaver) {
         if (editorHost) editorHost->syncEditorToCache();
         if ((projectSaver->hasDirtyContent() || projectSaver->isSaving())
@@ -11432,6 +11446,68 @@ TimelinePanel* MainWindow::ensureTimelinePanel()
             timelinePanel->setProjectRoot(projectRoot);
     }
     return timelinePanel;
+}
+
+void MainWindow::syncCriadorSources()
+{
+    if (!criadorWindow) return;
+    WorldCatalog::Sources s;
+    s.world = worldStore;
+    s.places = territorioStore;
+    s.project = projectModel;
+    s.elements = elementsStore;
+    // Eventos = os da Timeline (fonte única).
+    s.events = [this]() {
+        QList<WorldCatalog::EventRef> out;
+        for (const auto& ev : ensureTimelinePanel()->allEvents()) out.append({ev.id, ev.title, ev.placeId});
+        return out;
+    };
+    // Artigos: o texto do personagem é o documento da gaveta. Mesmo caminho do
+    // Explorar do Mapa: o editor descarrega no cache, o cache recebe o texto
+    // novo, o editor recarrega se estiver mostrando aquele documento.
+    s.cache = docCache;
+    s.root = projectRoot;
+    s.syncEditor = [this]() { if (editorHost) editorHost->syncEditorToCache(); };
+    s.itemEdited = [this](const QString& itemId) {
+        if (editorHost) {
+            const auto vm = editorHost->viewMode();
+            if (vm.type == EditorHost::DrawerDoc && vm.itemId == itemId) editorHost->reloadFromCache();
+        }
+        if (projectSaver) projectSaver->saveProject();
+    };
+    s.memories = memoriesStore;
+    s.spell = spellChecker;
+    // Calendário do mundo: "+ novo evento neste dia" cria o evento na Timeline (fonte única).
+    s.createEvent = [this](const QString& marker) { return ensureTimelinePanel()->promptWorldEvent(marker); };
+    criadorWindow->setSources(s);
+}
+
+CriadorWindow* MainWindow::ensureCriadorWindow()
+{
+    if (!criadorWindow) {
+        criadorWindow = new CriadorWindow(WorldCatalog::Sources{}, this);
+        connect(criadorWindow, &CriadorWindow::openCharacterSheetRequested, this,
+                [this](const QString& drawerKey, const QString& itemId) {
+                    if (refMenuPanel) refMenuPanel->openForDrawer(drawerKey, itemId);
+                });
+        // Porta pro Mapa (decisão do Pe, 30/11): abre o Explorar já no território.
+        connect(criadorWindow, &CriadorWindow::openOnMapRequested, this, [this](const QString& placeId) {
+            // Projeto sem mapa nenhum: nem abre o Mapa, o Criador avisa.
+            carto::Store maps;
+            maps.setProjectRoot(projectRoot);
+            maps.loadManifest();
+            if (maps.maps().isEmpty()) {
+                criadorWindow->flash(tr("Este projeto ainda não tem mapa. Crie um no Mapa e desenhe os territórios pra usar o \"ver no mapa\"."));
+                return;
+            }
+            showCartoPanel();
+            QTimer::singleShot(0, this, [this, placeId]() {
+                if (cartoPanel) cartoPanel->revealPlace(placeId);   // se não achar, o Mapa avisa
+            });
+        });
+        syncCriadorSources();
+    }
+    return criadorWindow;
 }
 
 TerritorioWindow* MainWindow::ensureTerritorioWindow()

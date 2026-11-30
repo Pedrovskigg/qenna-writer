@@ -338,6 +338,20 @@ qt_add_executable(qenna-writer
     src/ConstrutorMentionAddPopup.h
     src/TerritorioStore.cpp
     src/TerritorioStore.h
+    src/WorldStore.cpp
+    src/WorldStore.h
+    src/WorldSchema.cpp
+    src/WorldSchema.h
+    src/WorldCatalog.cpp
+    src/WorldCatalog.h
+    src/CriadorWindow.cpp
+    src/CriadorWindow.h
+    src/WorldArticles.cpp
+    src/WorldArticles.h
+    src/ArticlePane.cpp
+    src/ArticlePane.h
+    src/WorldViews.cpp
+    src/WorldViews.h
     src/WorldContentEditor.cpp
     src/WorldContentEditor.h
     src/TerritorioWindow.cpp

@@ -50,6 +50,7 @@ public:
     explicit Panel(QWidget* parent = nullptr);
     ~Panel() override;
     void setProjectRoot(const QString& root);
+    bool revealPlace(const QString& placeId);   // Criador de Mundos 3.0: abre o Explorar no território
     void setProjectLink(const ProjectLink& link);   // Explorar: o projeto (gavetas, grupos, Criador de Mundos)
     void flushPending();                            // grava já o que estava esperando (o programa vai fechar)
 

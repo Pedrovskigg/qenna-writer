@@ -1498,3 +1498,20 @@ bool Panel::eventFilter(QObject* o, QEvent* e)
 }
 
 } // namespace carto
+
+// Criador de Mundos 3.0: "ver no mapa" na ficha de um lugar.
+bool carto::Panel::revealPlace(const QString& placeId)
+{
+    // Só liga o Explorar se o território está mesmo neste mapa (o Pe achou o Explorar
+    // aberto em cima de um mapa vazio quando o projeto não tinha mapa).
+    if (!m_explore || !m_hasWorld || !m_doc.hasContent()) {
+        flash(tr("Este mapa ainda está vazio. Desenhe o território aqui pra usar o \"ver no mapa\"."));
+        return false;
+    }
+    if (!m_explore->hasPlace(placeId)) {
+        flash(tr("Esse território não está no mapa aberto. Abra o mapa onde ele foi desenhado."));
+        return false;
+    }
+    setTool(QStringLiteral("explore"));
+    return m_explore->revealPlace(placeId);
+}

@@ -103,6 +103,8 @@ public:
     std::function<QString()> mapName;               // o nome do mapa (o grupo-raiz leva esse nome)
 
     void selectGroup(const QString& groupId, bool fly);   // a árvore escolhe; o mapa vai junto
+    bool revealPlace(const QString& placeId);              // Criador de Mundos 3.0: "ver no mapa"
+    bool hasPlace(const QString& placeId) { return realmOfPlace(placeId) >= 0; }
 
     // um documento da lista do território
     struct XDoc {

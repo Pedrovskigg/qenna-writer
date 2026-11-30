@@ -37,6 +37,11 @@ public:
     // Eventos com placeId == territorioId — usado pelo "O que aconteceu
     // aqui" do Criador de Mundos (filtro puro, não duplica dado).
     QList<TimelineEvent> eventsForPlace(const QString& territorioId) const;
+    // Criador de Mundos 3.0: a lista de eventos pro tipo Evento (fonte única com a Timeline).
+    QList<TimelineEvent> allEvents() const { return m_events; }
+    // Criador de Mundos 3.0: "+ novo evento neste dia". Abre a janela de novo evento
+    // com o marcador de tempo preenchido; devolve o id ou vazio se cancelou.
+    QString promptWorldEvent(const QString& marker);
     // Zera placeId de todo evento que apontava pro território excluído —
     // chamado pelo MainWindow ao excluir um Território no Criador de Mundos,
     // pra não deixar placeId órfão apontando pra um território inexistente.
