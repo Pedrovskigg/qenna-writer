@@ -151,6 +151,14 @@ void ChapterSheet::build()
             m_marker->setPlaceholderText(tr("ex.: Dia 17, 20 anos antes, Verão de 1999"));
         m_marker->installEventFilter(this);
         g->addWidget(m_marker);
+        if (chapter && !s.editMode && !s.startMarker.trimmed().isEmpty()) {
+            auto* startHint = new QLabel(tr("Marcação de início da história: %1").arg(s.startMarker), card);
+            startHint->setObjectName(QStringLiteral("sheetDim"));
+            startHint->setTextFormat(Qt::PlainText);
+            startHint->setFont(uiFont(10.5));
+            startHint->setWordWrap(true);
+            g->addWidget(startHint);
+        }
         auto* under = new QHBoxLayout;
         under->setSpacing(6);
         m_reading = new QLabel(card);

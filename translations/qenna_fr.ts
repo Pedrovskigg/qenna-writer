@@ -2498,6 +2498,10 @@ Profitez-en.</translation>
         <source>deixe vazio pra usar o padrão</source>
         <translation>laissez vide pour utiliser le nom par défaut</translation>
     </message>
+    <message>
+        <source>Marcação de início da história: %1</source>
+        <translation>Repère de début de l’histoire : %1</translation>
+    </message>
 </context>
 <context>
     <name>ChapterStatsDialog</name>

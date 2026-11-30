@@ -2498,6 +2498,10 @@ Buon divertimento.</translation>
         <source>deixe vazio pra usar o padrão</source>
         <translation>lascia vuoto per usare il predefinito</translation>
     </message>
+    <message>
+        <source>Marcação de início da história: %1</source>
+        <translation>Indicatore di inizio della storia: %1</translation>
+    </message>
 </context>
 <context>
     <name>ChapterStatsDialog</name>

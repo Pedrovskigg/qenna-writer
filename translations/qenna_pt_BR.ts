@@ -2368,6 +2368,10 @@ Aproveite.</source>
         <source>deixe vazio pra usar o padrão</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Marcação de início da história: %1</source>
+        <translation>Marcação de início da história: %1</translation>
+    </message>
 </context>
 <context>
     <name>ChapterStatsDialog</name>
