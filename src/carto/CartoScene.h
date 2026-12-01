@@ -33,6 +33,7 @@ struct SceneState {
     bool namesTool = false;
     QString selName;
     std::vector<QRectF> avoid;    // lugares ocupados (a Cartela no PNG): nome não senta ali
+    double labelScale = 1;        // tamanho dos nomes (o mapa pequeno da faixa do Criador usa menos)
     double cull = 60;             // folga fora da tela onde ainda se desenha (a camada guardada desenha além da tela)
     bool quick = false;           // a mão está mexendo a vista: vale o carimbo de letra mais perto (o certo vem quando parar)
     bool spin = false;            // girando em 3D (desenho direto, a cada quadro): estrada num traço só, sem tracejado

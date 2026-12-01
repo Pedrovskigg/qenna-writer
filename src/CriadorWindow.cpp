@@ -1,4 +1,5 @@
 #include "CriadorWindow.h"
+#include "CriadorMap.h"
 
 #include "ArticlePane.h"
 #include "WorldViews.h"
@@ -21,6 +22,8 @@
 #include <QStandardPaths>
 #include <QComboBox>
 #include <QEvent>
+#include <QEnterEvent>
+#include <QResizeEvent>
 #include <QGraphicsOpacityEffect>
 #include <QLocale>
 #include <QGridLayout>
@@ -138,15 +141,30 @@ public:
     {
         setMinimumHeight(m_img.isNull() ? 0 : 250);
     }
+    // o mapa da faixa: full = toma a faixa inteira; senão fica à direita da arte e se desfaz nela
+    void setMap(CriadorMap* map, bool full)
+    {
+        m_map = map;
+        m_full = full;
+        setMinimumHeight(270);
+        map->setParent(this);
+        map->setTitleInset(full ? 0.32 : 0.16);
+        map->lower();
+        map->show();
+        placeMap();
+    }
+    QWidget* toggle = nullptr;   // Mapa | Imagem (aparece com o mouse em cima)
 protected:
+    void resizeEvent(QResizeEvent*) override { placeMap(); }
+    void enterEvent(QEnterEvent*) override { if (toggle) toggle->show(); }
+    void leaveEvent(QEvent*) override { if (toggle && !toggle->underMouse()) toggle->hide(); }
     void paintEvent(QPaintEvent*) override
     {
-        if (m_img.isNull()) return;
+        if (m_img.isNull() || (m_map && m_full)) return;
         QPainter p(this);
         p.setRenderHint(QPainter::SmoothPixmapTransform);
-        const QSize target = size() * devicePixelRatioF();
-        const QImage s = m_img.scaled(target, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-        const QRect src((s.width() - target.width()) / 2, (s.height() - target.height()) / 3, target.width(), target.height());
+        QRect src;
+        const QImage s = scaledArt(&src);
         p.drawImage(rect(), s, src);
         const QColor bg = tc(th().appBackground);
         QLinearGradient g(0, 0, 0, height());
@@ -160,7 +178,42 @@ protected:
         p.fillRect(rect(), g);
     }
 private:
+    // a arte cobrindo a faixa (o recorte fica um terço pra cima do meio, como sempre)
+    QImage scaledArt(QRect* src) const
+    {
+        const QSize target = size() * devicePixelRatioF();
+        if (m_scaled.isNull() || m_scaledFor != target) {
+            m_scaled = m_img.scaled(target, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+            m_scaledFor = target;
+        }
+        *src = QRect((m_scaled.width() - target.width()) / 2, (m_scaled.height() - target.height()) / 3, target.width(), target.height());
+        return m_scaled;
+    }
+    void placeMap()
+    {
+        if (toggle) { toggle->adjustSize(); toggle->move(width() - toggle->width() - 92, 12); toggle->raise(); }
+        if (!m_map || width() < 10) return;
+        m_map->setPageColor(tc(th().appBackground));
+        if (m_full || m_img.isNull()) {
+            m_map->setGeometry(rect());
+            m_map->setBackdrop(QImage());
+            return;
+        }
+        const int w = std::min(int(width() * 0.54), 500);
+        const QRect r(width() - w, 0, w, height());
+        m_map->setGeometry(r);
+        QRect src;
+        const QImage s = scaledArt(&src);
+        const qreal dpr = devicePixelRatioF();
+        QImage behind = s.copy(src.x() + int(r.x() * dpr), src.y(), int(r.width() * dpr), int(r.height() * dpr));
+        behind.setDevicePixelRatio(dpr);
+        m_map->setBackdrop(behind);
+    }
     QImage m_img;
+    mutable QImage m_scaled;
+    mutable QSize m_scaledFor;
+    CriadorMap* m_map = nullptr;
+    bool m_full = false;
 };
 
 // ---------------------------------------------------------------- barra de reinado
@@ -297,6 +350,7 @@ void CriadorWindow::setSources(const WorldCatalog::Sources& sources)
 {
     if (m_article) { m_article->flush(); m_article->setOwner(QString()); }
     m_catalog.setSources(sources);
+    if (m_map) { m_map->hide(); m_map->setParent(this); m_map->setProject(sources.root, sources.places); }
     m_book.invalidateNames();
     connectSources();
     m_selected.clear();
@@ -323,9 +377,26 @@ void CriadorWindow::scheduleRefresh()
     if (isVisible()) m_refreshTimer->start();
 }
 
+void CriadorWindow::changeEvent(QEvent* event)
+{
+    QWidget::changeEvent(event);
+    // voltou pro Criador (o Mapa grande pode ter gravado): o mapa da faixa lê de novo se mudou
+    if (event->type() == QEvent::ActivationChange && isActiveWindow() && m_map) {
+        const bool before = m_map->available();
+        m_map->reloadIfChanged();
+        if (m_map->available() != before) QTimer::singleShot(0, this, &CriadorWindow::rebuildPage);
+    }
+}
+
 void CriadorWindow::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
+    if (m_map) {
+        // o Mapa pode ter gravado enquanto o Criador estava fechado
+        const bool before = m_map->available();
+        m_map->reloadIfChanged();
+        if (m_map->available() != before) QTimer::singleShot(0, this, &CriadorWindow::rebuildPage);
+    }
     if (!m_splitInit) {
         m_splitInit = true;
         // Sem posição salva: o texto ganha um pouco mais que a ficha.
@@ -716,6 +787,9 @@ void CriadorWindow::applyTheme()
         "QLabel#crNow{color:%10;font-size:11px;font-weight:700;}"
         "QToolButton#crAdd{background:transparent;border:0;color:%10;font-weight:600;font-size:13.5px;padding:2px 0;}"
         "QToolButton#crAdd:hover{text-decoration:underline;}"
+        "#crHeroSeg{background:rgba(20,20,19,.72);border-radius:7px;}"
+        "#crHeroSeg QToolButton{background:transparent;border:0;border-radius:5px;color:rgba(236,233,225,.62);font-size:12px;font-weight:600;padding:3px 9px;}"
+        "#crHeroSeg QToolButton:checked{background:rgba(64,62,58,.95);color:#ece9e1;}"
         "QComboBox#crCombo,QSpinBox#crSpin{background:%9;color:%3;border:1px solid %6;border-radius:6px;padding:2px 6px;}"
         "QLabel#crEmpty{color:%4;font-size:14px;padding:30px;}"
         "QSplitter#crSplit::handle{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 transparent,stop:0.44 transparent,stop:0.45 %5,stop:0.55 %5,stop:0.56 transparent,stop:1 transparent);}"
@@ -2140,6 +2214,7 @@ void CriadorWindow::rebuildPage()
     m_scroll->setWidget(page);
     if (old) old->deleteLater();
     m_scroll->verticalScrollBar()->setValue(keep);
+    if (m_map && m_map->parentWidget() != this) { m_map->hide(); m_map->setParent(this); }   // a faixa velha vai embora; o mapa não
     if (m_header) { m_header->hide(); m_header->deleteLater(); m_header = nullptr; }
     if (e) { m_header = buildHeader(*e); m_headerLayout->addWidget(m_header); }
     const QString owner = e ? e->key() : QString();
@@ -2570,14 +2645,43 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
     // ---- cabeçalho: faixa + retrato + nome + situação no ano
     const QImage bannerImg = m_catalog.bannerImage(e);
     auto* banner = new Banner(bannerImg, nullptr);
+    // o mapa mora na faixa (Lab B3Me1fiSgwasnCoAhFWNEG): inteiro, ou à direita da arte (botão Mapa | Imagem)
+    const std::optional<QString> mapAt = mapPlaceFor(e);
+    const bool onMap = mapAt.has_value();
+    if (onMap) {
+        const bool full = heroShow(e, !bannerImg.isNull()) == QLatin1String("map");
+        banner->setMap(m_map, full);
+        m_mapFocus = *mapAt;
+        m_map->focusPlace(*mapAt, QString(), true);
+        if (!bannerImg.isNull()) {
+            auto* seg = new QWidget(banner);
+            seg->setObjectName(QStringLiteral("crHeroSeg"));
+            auto* sgl = new QHBoxLayout(seg);
+            sgl->setContentsMargins(2, 2, 2, 2);
+            sgl->setSpacing(0);
+            const WorldCatalog::Entry copy = e;
+            for (const auto& [k, label] : { std::pair<QString, QString>{ QStringLiteral("map"), tr("Mapa") }, { QStringLiteral("image"), tr("Imagem") } }) {
+                auto* b = new QToolButton(seg);
+                b->setText(label);
+                b->setCheckable(true);
+                b->setChecked((k == QLatin1String("map")) == full);
+                b->setCursor(Qt::PointingHandCursor);
+                const QString kk = k;
+                connect(b, &QToolButton::clicked, this, [this, copy, kk]() { setHeroShow(copy, kk); });
+                sgl->addWidget(b);
+            }
+            seg->hide();
+            banner->toggle = seg;
+        }
+    }
     auto* bl = new QVBoxLayout(banner);
-    bl->setContentsMargins(26, bannerImg.isNull() ? 22 : 0, 26, 8);
+    bl->setContentsMargins(26, bannerImg.isNull() && !onMap ? 22 : 0, 26, 8);
     bl->addStretch(1);
     auto* head = new QWidget(banner);
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(16);
-    const bool showAvatar = e.kind == K::Character || bannerImg.isNull();
+    const bool showAvatar = e.kind == K::Character || (bannerImg.isNull() && !onMap);
     if (showAvatar) {
         const int px = e.kind == K::Character ? 88 : 64;
         auto* av = new QLabel(head);
@@ -2675,8 +2779,60 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
         tl->addWidget(st);
     }
     hl->addWidget(texts, 1);
-    bl->addWidget(head);
+    // com o mapa na faixa, o título ocupa só a largura dele: o resto da faixa é do mapa (arrastar, clicar).
+    // (WA_TransparentForMouseEvents não serve: ele desliga o mouse dos botões de dentro também)
+    if (onMap) bl->addWidget(head, 0, Qt::AlignLeft | Qt::AlignBottom);
+    else bl->addWidget(head);
     return banner;
+}
+
+CriadorMap* CriadorWindow::ensureMap()
+{
+    if (!m_map) {
+        m_map = new CriadorMap(this);
+        m_map->hide();
+        connect(m_map, &CriadorMap::placeClicked, this, [this](const QString& pid) { navigate(WorldStore::ownerKey(K::Place, pid)); });
+        connect(m_map, &CriadorMap::expandRequested, this, [this]() { emit openOnMapRequested(m_mapFocus); });
+    }
+    m_map->setProject(m_catalog.sources().root, m_catalog.sources().places);
+    return m_map;
+}
+
+std::optional<QString> CriadorWindow::mapPlaceFor(const WorldCatalog::Entry& e)
+{
+    QString pid;
+    if (e.kind == K::Place) pid = e.id;
+    else if (e.kind == K::Character) pid = m_catalog.characterOrigin(e.id);
+    else if (e.kind == K::Event) pid = m_catalog.eventPlace(e.id);
+    else return std::nullopt;
+    if (!ensureMap()->available()) return std::nullopt;
+    // sobe pelo "Fica em" até achar um território que está no mapa (Alta Vela → Reino de Valdren)
+    QSet<QString> seen;
+    for (QString cur = pid; !cur.isEmpty() && !seen.contains(cur);) {
+        if (m_map->hasPlace(cur)) return cur;
+        seen.insert(cur);
+        const auto* w = m_catalog.sources().world;
+        cur = w ? w->field(WorldStore::ownerKey(K::Place, cur), QStringLiteral("parent")).toString() : QString();
+    }
+    return QString();
+}
+
+QString CriadorWindow::heroShow(const WorldCatalog::Entry& e, bool hasImage) const
+{
+    if (!hasImage) return QStringLiteral("map");
+    QString v;
+    if (const auto* w = m_catalog.sources().world) v = w->field(e.key(), QStringLiteral("_heroShow")).toString();
+    else v = m_heroShowMem.value(e.key());
+    if (v == QLatin1String("map") || v == QLatin1String("image")) return v;
+    // personagem começa pelo retrato; o resto pelo mapa
+    return e.kind == K::Character ? QStringLiteral("image") : QStringLiteral("map");
+}
+
+void CriadorWindow::setHeroShow(const WorldCatalog::Entry& e, const QString& show)
+{
+    if (auto* w = m_catalog.sources().world) w->setField(e.key(), QStringLiteral("_heroShow"), show);
+    else m_heroShowMem.insert(e.key(), show);
+    rebuildPage();
 }
 
 QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)

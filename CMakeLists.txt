@@ -345,7 +345,9 @@ qt_add_executable(qenna-writer
     src/WorldCatalog.cpp
     src/WorldCatalog.h
     src/CriadorWindow.cpp
+    src/CriadorMap.cpp
     src/CriadorWindow.h
+    src/CriadorMap.h
     src/WorldArticles.cpp
     src/WorldArticles.h
     src/ArticlePane.cpp

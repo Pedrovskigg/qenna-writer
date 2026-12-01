@@ -1261,7 +1261,7 @@ static bool drawName(QPainter& p, const Layout& L, const std::pair<QColor, QColo
     const double dpr = p.device() ? p.device()->devicePixelRatioF() : 1.0;
     const double fq = quantSize(L.fs);
     const double lw = std::max(2.6, fq / kNameScale * 0.24), k1 = std::max(9.0, fq * 0.95), k2 = std::max(5.0, fq * 0.5);
-    const QString base = QStringLiteral("g|%1|%2|%3|%4|%5|").arg(L.caps).arg(L.it).arg(colorKey(pal.second), colorKey(pal.first)).arg(knock.isValid() ? colorKey(knock) : QStringLiteral("-")).arg(dpr);
+    const QString base = QStringLiteral("g|%1|%2|%3|%4|%5|%6|").arg(L.caps).arg(L.it).arg(colorKey(pal.second), colorKey(pal.first)).arg(knock.isValid() ? colorKey(knock) : QStringLiteral("-")).arg(dpr);
     const QTransform t0 = p.worldTransform();
     for (int pass = 0; pass < 2; pass++) {
         for (const Glyph& g : L.glyphs) {
@@ -1314,6 +1314,9 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
     const QColor knock = P ? rgbOf(P->paper) : QColor();
     const bool washed = st.mode == QLatin1String("parch") || st.mode == QLatin1String("aqua");   // reino com a cor dele (aquarela)
     const double k = clampd(st.zoom / st.fitZoom, 0.8, 2.4);
+    // mapa pequeno (a faixa do Criador): nomes menores, e os miúdos só aparecem chegando perto
+    const bool compact = st.labelScale < 0.99;
+    const double zr = st.fitZoom > 0 ? st.zoom / st.fitZoom : 1;
     HitGrid hash;
     hash.add(st.avoid);
     struct Job { FontEntry* font; double ls; QString txt; double x, y; bool center; double lw; QColor stroke, fill; double fs; bool caps = false, it = false; };
@@ -1339,7 +1342,8 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
         if (!r.area) continue;
         const auto g = ground(st, r.x, r.y);
         if (!g) continue;
-        const double size = std::max(13.0, std::min(34.0, std::sqrt(double(r.area)) * 0.42 * k)) * (flat ? 1.0 : kNameScale);
+        double size = std::max(13.0, std::min(34.0, std::sqrt(double(r.area)) * 0.42 * k)) * (flat ? 1.0 : kNameScale) * st.labelScale;
+        if (compact) size = std::max(9.5, size);
         const QString txt = r.name.toUpper();
         const double ls = jsRound(size * 0.28);
         FontEntry& font = fontAt(true, false, size, ls);
@@ -1383,7 +1387,9 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
         }
         if (a.name.isEmpty() || (!g->vis && !flat)) continue;
         const bool castle = a.kind == QLatin1String("castle");
-        const double fs = (castle ? 14 : 12) * std::min(1.5, k) * (flat ? 1.0 : kNameScale);
+        if (compact && !castle && zr < 1.6) continue;
+        double fs = (castle ? 14 : 12) * std::min(1.5, k) * (flat ? 1.0 : kNameScale) * st.labelScale;
+        if (compact) fs = std::max(8.5, fs);
         FontEntry& font = fontAt(castle, !castle, fs);
         const double w = font.fm.horizontalAdvance(a.name);
         const QPointF at = freeSpot(g->X, g->Y, (flat ? 9 : 16) * k, (flat ? 4 : 8) * k, w, fs);
@@ -1400,7 +1406,9 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
             hash.add({ box(g->X - 6 * k, g->Y - 12 * k, g->X + 6 * k, g->Y + 4 * k) });
         }
         if (!g->vis && !flat) continue;
-        const double fs = (tw.capital ? 14 : 12) * std::min(1.5, k) * (flat ? 1.0 : kNameScale);
+        if (compact && !tw.capital && zr < 2.2) continue;
+        double fs = (tw.capital ? 14 : 12) * std::min(1.5, k) * (flat ? 1.0 : kNameScale) * st.labelScale;
+        if (compact) fs = std::max(8.5, fs);
         FontEntry& font = fontAt(tw.capital, !tw.capital, fs);
         const double off = flat ? (tw.capital ? 11 : 6) : (tw.capital ? 16 : 10);
         const double w = font.fm.horizontalAdvance(tw.name);
@@ -1429,6 +1437,7 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
         const Label& lab = m_lastNames[oi];
         const NSty* sty = nameStyle(lab.kind);
         if (!sty) continue;
+        if (compact && !lab.forced() && zr < 2.5) continue;   // relevo e mar: só chegando perto
         double fs;
         if (!sty->base) fs = std::max(sty->min, std::min(sty->max, sty->min * std::min(1.35, zk)));
         else {
@@ -1436,7 +1445,8 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
             if (!lab.forced() && lab.kind != QLatin1String("ocean") && raw < sty->min * 0.62 && !(st.namesTool && st.selName == lab.ref)) continue;   // pequeno demais nesse zoom
             fs = std::max(sty->min, std::min(sty->max, raw));
         }
-        fs = jsRound(fs * lab.size * (flat ? 1.0 : kNameScale) * 10) / 10;
+        fs = jsRound(fs * lab.size * (flat ? 1.0 : kNameScale) * st.labelScale * 10) / 10;
+        if (compact) fs = std::max(8.5, fs);
         const bool ghost = lab.hidden;
         if (ghost && !st.namesTool) continue;
         const bool sel = st.namesTool && st.selName == lab.ref;

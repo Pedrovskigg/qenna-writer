@@ -13,8 +13,11 @@
 #include "WorldArticles.h"
 #include "WorldCatalog.h"
 
+#include <QHash>
 #include <QPointer>
 #include <QWidget>
+
+#include <optional>
 
 class QLabel;
 class QLineEdit;
@@ -30,6 +33,7 @@ class QSplitter;
 class QStackedWidget;
 class FamilyView;
 class FactionWeb;
+class CriadorMap;
 
 class CriadorWindow : public QWidget {
     Q_OBJECT
@@ -50,6 +54,7 @@ protected:
     void hideEvent(QHideEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
     void showEvent(QShowEvent* event) override;
+    void changeEvent(QEvent* event) override;
 
 private:
     void buildUi();
@@ -72,6 +77,11 @@ private:
     void refreshTrashButton();
     QWidget* buildFicha(const WorldCatalog::Entry& e);
     QWidget* buildHeader(const WorldCatalog::Entry& e);
+    // o mapa da faixa (CriadorMap): um só, muda de faixa a cada ficha
+    CriadorMap* ensureMap();
+    std::optional<QString> mapPlaceFor(const WorldCatalog::Entry& e);   // nada = essa ficha não tem mapa; "" = o mapa inteiro
+    QString heroShow(const WorldCatalog::Entry& e, bool hasImage) const; // "map" | "image"
+    void setHeroShow(const WorldCatalog::Entry& e, const QString& show);
     QWidget* buildField(const WorldCatalog::Entry& e, const WorldSchema::FieldDef& def);
     QWidget* buildBacklinks(const WorldCatalog::Entry& e);
     QWidget* buildChronology(const WorldCatalog::Entry& e);
@@ -91,6 +101,9 @@ private:
     void connectSources();
 
     WorldCatalog m_catalog;
+    CriadorMap* m_map = nullptr;
+    QString m_mapFocus;
+    QHash<QString, QString> m_heroShowMem;   // sem WorldStore: a escolha fica só na memória
     WorldArticles m_book{&m_catalog};
     ArticlePane* m_article = nullptr;
     QSplitter* m_split = nullptr;

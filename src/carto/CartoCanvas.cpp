@@ -1391,6 +1391,7 @@ SceneState Canvas::sceneState() const
     st.vw = width(); st.vh = height();
     if (m_doc) { st.namesAuto = m_doc->labels.autoOn; st.density = m_doc->labels.density; }
     st.namesTool = m_tool == Tool::Names; st.selName = m_selName;
+    st.labelScale = m_opts.labelScale;
     return st;
 }
 

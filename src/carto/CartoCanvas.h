@@ -75,6 +75,7 @@ struct ToolOpts {
     // Alta é o desenho de sempre. Nada some do mapa: só muda em quantos pixels se pinta.
     int terrainQ = 2;
     int spriteQ = 2;
+    double labelScale = 1;   // tamanho dos nomes (a faixa do Criador de Mundos usa um mapa pequeno)
 };
 
 struct GlTerrain;   // CartoGl.h
