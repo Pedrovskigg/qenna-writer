@@ -9,6 +9,7 @@
 // O widget é um só e muda de faixa a cada ficha (a faixa é refeita, o mapa não).
 
 #include <QDateTime>
+#include <QIcon>
 #include <QWidget>
 
 #include <memory>
@@ -41,6 +42,21 @@ public:
     void setBackdrop(const QImage& behind);
     // o arquivo do mapa mudou desde que foi lido (o Mapa grande gravou): lê de novo
     void reloadIfChanged();
+    // Casa nova (Lab E9jSjuCogW3dJ4YWGbX5CT, 01/12): o mapa sai da faixa e vira o minimapa
+    // embaixo da lista (ou a Mesa do cartógrafo). Encaixado: sem véu, sem caminho e sem os
+    // botões do canto (quem tem os botões é o cabeçalho do minimapa).
+    void setDocked(bool on);
+    // quanto da esquerda está coberto por cima do mapa (a lista flutuando na Mesa do cartógrafo)
+    void setCover(int leftPx) { m_cover = leftPx; }
+    // a vista do mapa no Criador (Completo, Atlas, Tinta e as de arte), escolhida no olho do minimapa
+    // (Pe, 01/12). Gravada só no Criador: a vista do Mapa grande fica como está. Vazio = igual ao Mapa
+    void showViewMenu(QWidget* anchor);
+    void setViewMode(const QString& mode);
+    // a Vinheta do minimapa (01/12): o nome do lugar e o subtítulo embaixo; as cores do painel onde ela se desfaz
+    void setCaption(const QString& name, const QString& sub);
+    void setFrameColors(const QColor& page, const QColor& text, const QColor& muted);
+    // os desenhos dos botões do minimapa: "expand", "full", "up", "down", "back", "eye"
+    static QIcon glyph(const QString& name, const QColor& color, qreal dpr);
 
 signals:
     void placeClicked(const QString& placeId);
@@ -58,6 +74,13 @@ private:
     void layoutOverlays();
     void syncCrumb();
     void flyNow(bool animate);
+    QString pickMode(const QString& fileMode) const;
+    QString m_fileMode;   // a vista gravada no arquivo do mapa
+    void syncVignette();
+    QWidget* m_vig = nullptr;
+    QWidget* m_compassHit = nullptr;          // a mão na rosa: gira o mapa / volta o norte
+    class QVariantAnimation* m_northAnim = nullptr;
+    QString m_capName, m_capSub;
 
     carto::Canvas* m_canvas = nullptr;
     std::unique_ptr<carto::Doc> m_doc;
@@ -69,6 +92,8 @@ private:
     int m_sel = -1;
     double m_inset = 0.32;
     bool m_side = false;
+    bool m_docked = false;
+    int m_cover = 0;
     bool m_pendingFly = false;
     bool m_flown = false;
     QWidget* m_shade = nullptr;

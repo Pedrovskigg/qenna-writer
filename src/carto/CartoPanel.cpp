@@ -1183,6 +1183,12 @@ void Panel::deleteSelected()
     }
 }
 
+void Panel::useTool(const QString& id)
+{
+    if (!m_canvas || id.isEmpty()) return;
+    setTool(id);
+}
+
 void Panel::setTool(const QString& id)
 {
     m_tool = id;

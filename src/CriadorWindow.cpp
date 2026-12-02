@@ -40,6 +40,7 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSpinBox>
+#include <QTextDocumentFragment>
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -62,6 +63,52 @@ QString fmtNumber(qint64 n) { return QLocale().toString(n); }
 // ---------------------------------------------------------------- régua do ano
 
 } // namespace
+
+// a alça do canto do minimapa (Pe, 01/12: "coloca um resize no canto dele"): arrasta largura e altura juntas
+class MapGrip : public QWidget {
+public:
+    std::function<void()> onPress, onRelease, onReset;
+    std::function<void(QPoint)> onDrag;
+    bool up = false;   // o minimapa em cima: a alça mora embaixo, à direita; embaixo: em cima, à direita
+    explicit MapGrip(QWidget* parent) : QWidget(parent)
+    {
+        setFixedSize(18, 18);
+        setToolTip(QCoreApplication::translate("CriadorWindow", "Arraste pra mudar o tamanho do minimapa (dois cliques: volta ao padrão)"));
+    }
+    void setUp(bool u) { up = u; setCursor(u ? Qt::SizeFDiagCursor : Qt::SizeBDiagCursor); update(); }
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        // um cantinho escuro e três riscos claros na diagonal do canto
+        QPainterPath bg;
+        if (up) { bg.moveTo(width(), 0); bg.lineTo(width(), height()); bg.lineTo(0, height()); }
+        else { bg.moveTo(0, 0); bg.lineTo(width(), 0); bg.lineTo(width(), height()); }
+        bg.closeSubpath();
+        p.fillPath(bg, QColor(10, 12, 14, m_hover || m_drag ? 170 : 120));
+        p.setPen(QPen(QColor(240, 236, 226, m_hover || m_drag ? 235 : 170), 1.3, Qt::SolidLine, Qt::RoundCap));
+        for (int i = 0; i < 3; i++) {
+            const double o = 5 + i * 4.0;
+            if (up) p.drawLine(QPointF(width() - 2, height() - o), QPointF(width() - o, height() - 2));
+            else p.drawLine(QPointF(width() - o, 2), QPointF(width() - 2, o));
+        }
+    }
+    void enterEvent(QEnterEvent*) override { m_hover = true; update(); }
+    void leaveEvent(QEvent*) override { m_hover = false; update(); }
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        if (e->button() != Qt::LeftButton) return;
+        m_drag = true; m_from = e->globalPosition().toPoint();
+        if (onPress) onPress();
+    }
+    void mouseMoveEvent(QMouseEvent* e) override { if (m_drag && onDrag) onDrag(e->globalPosition().toPoint() - m_from); }
+    void mouseReleaseEvent(QMouseEvent*) override { if (m_drag) { m_drag = false; update(); if (onRelease) onRelease(); } }
+    void mouseDoubleClickEvent(QMouseEvent*) override { if (onReset) onReset(); }
+private:
+    bool m_hover = false, m_drag = false;
+    QPoint m_from;
+};
 
 class YearRuler : public QWidget {
 public:
@@ -137,30 +184,15 @@ namespace {
 
 class Banner : public QWidget {
 public:
+    // Casa nova (01/12): a faixa volta a ser só da imagem; o mapa mora no minimapa.
     Banner(const QImage& img, QWidget* parent) : QWidget(parent), m_img(img)
     {
         setMinimumHeight(m_img.isNull() ? 0 : 250);
     }
-    // o mapa da faixa: full = toma a faixa inteira; senão fica à direita da arte e se desfaz nela
-    void setMap(CriadorMap* map, bool full)
-    {
-        m_map = map;
-        m_full = full;
-        setMinimumHeight(270);
-        map->setParent(this);
-        map->setTitleInset(full ? 0.32 : 0.16);
-        map->lower();
-        map->show();
-        placeMap();
-    }
-    QWidget* toggle = nullptr;   // Mapa | Imagem (aparece com o mouse em cima)
 protected:
-    void resizeEvent(QResizeEvent*) override { placeMap(); }
-    void enterEvent(QEnterEvent*) override { if (toggle) toggle->show(); }
-    void leaveEvent(QEvent*) override { if (toggle && !toggle->underMouse()) toggle->hide(); }
     void paintEvent(QPaintEvent*) override
     {
-        if (m_img.isNull() || (m_map && m_full)) return;
+        if (m_img.isNull()) return;
         QPainter p(this);
         p.setRenderHint(QPainter::SmoothPixmapTransform);
         QRect src;
@@ -189,31 +221,9 @@ private:
         *src = QRect((m_scaled.width() - target.width()) / 2, (m_scaled.height() - target.height()) / 3, target.width(), target.height());
         return m_scaled;
     }
-    void placeMap()
-    {
-        if (toggle) { toggle->adjustSize(); toggle->move(width() - toggle->width() - 92, 12); toggle->raise(); }
-        if (!m_map || width() < 10) return;
-        m_map->setPageColor(tc(th().appBackground));
-        if (m_full || m_img.isNull()) {
-            m_map->setGeometry(rect());
-            m_map->setBackdrop(QImage());
-            return;
-        }
-        const int w = std::min(int(width() * 0.54), 500);
-        const QRect r(width() - w, 0, w, height());
-        m_map->setGeometry(r);
-        QRect src;
-        const QImage s = scaledArt(&src);
-        const qreal dpr = devicePixelRatioF();
-        QImage behind = s.copy(src.x() + int(r.x() * dpr), src.y(), int(r.width() * dpr), int(r.height() * dpr));
-        behind.setDevicePixelRatio(dpr);
-        m_map->setBackdrop(behind);
-    }
     QImage m_img;
     mutable QImage m_scaled;
     mutable QSize m_scaledFor;
-    CriadorMap* m_map = nullptr;
-    bool m_full = false;
 };
 
 // ---------------------------------------------------------------- barra de reinado
@@ -350,7 +360,7 @@ void CriadorWindow::setSources(const WorldCatalog::Sources& sources)
 {
     if (m_article) { m_article->flush(); m_article->setOwner(QString()); }
     m_catalog.setSources(sources);
-    if (m_map) { m_map->hide(); m_map->setParent(this); m_map->setProject(sources.root, sources.places); }
+    if (m_map) m_map->setProject(sources.root, sources.places);
     m_book.invalidateNames();
     connectSources();
     m_selected.clear();
@@ -396,6 +406,10 @@ void CriadorWindow::showEvent(QShowEvent* event)
         const bool before = m_map->available();
         m_map->reloadIfChanged();
         if (m_map->available() != before) QTimer::singleShot(0, this, &CriadorWindow::rebuildPage);
+    }
+    if (!m_leftInit) {
+        m_leftInit = true;
+        QTimer::singleShot(0, this, &CriadorWindow::applyLeftSizes);   // a altura gravada do minimapa
     }
     if (!m_splitInit) {
         m_splitInit = true;
@@ -456,17 +470,30 @@ void CriadorWindow::buildUi()
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(0);
 
+    // ---- coluna da esquerda: [barra dos tipos + lista] e o minimapa (casa nova, 01/12),
+    //      um em cima do outro numa divisória que arrasta
+    m_leftSplit = new QSplitter(Qt::Vertical, body);
+    m_leftSplit->setObjectName(QStringLiteral("crLeftSplit"));
+    m_leftSplit->setChildrenCollapsible(false);
+    m_leftSplit->setHandleWidth(7);
+    m_nav = new QWidget(m_leftSplit);
+    m_nav->setObjectName(QStringLiteral("crNav"));
+    m_nav->setMinimumHeight(200);
+    auto* navl = new QHBoxLayout(m_nav);
+    navl->setContentsMargins(0, 0, 0, 0);
+    navl->setSpacing(0);
+
     // ---- barra dos tipos
-    m_rail = new QWidget(body);
+    m_rail = new QWidget(m_nav);
     m_rail->setObjectName(QStringLiteral("crRail"));
     m_rail->setFixedWidth(kRailOpen);
     m_railLayout = new QVBoxLayout(m_rail);
     m_railLayout->setContentsMargins(8, 10, 8, 10);
     m_railLayout->setSpacing(2);
-    hl->addWidget(m_rail);
+    navl->addWidget(m_rail);
 
     // ---- lista
-    m_listPane = new QWidget(body);
+    m_listPane = new QWidget(m_nav);
     m_listPane->setObjectName(QStringLiteral("crList"));
     m_listPane->setFixedWidth(kListOpen);
     auto* ll = new QVBoxLayout(m_listPane);
@@ -523,7 +550,21 @@ void CriadorWindow::buildUi()
         });
         menu.exec(m_list->viewport()->mapToGlobal(pos));
     });
-    hl->addWidget(m_listPane);
+    navl->addWidget(m_listPane);
+    m_leftSplit->addWidget(m_nav);
+    buildMapDock(m_leftSplit);
+    m_leftSplit->addWidget(m_mapDock);
+    m_leftSplit->setStretchFactor(0, 1);
+    m_leftSplit->setStretchFactor(1, 0);
+    connect(m_leftSplit, &QSplitter::splitterMoved, this, [this]() {
+        if (m_mapDock->isVisible()) QSettings().setValue(QStringLiteral("criador/minimapH"), m_mapDock->height());
+    });
+    // dois cliques: o minimapa volta ao tamanho padrão (as duas alças: a ordem troca com "em cima")
+    m_leftSplit->handle(0)->installEventFilter(this);
+    m_leftSplit->handle(1)->installEventFilter(this);
+    m_mapUp = QSettings().value(QStringLiteral("criador/minimapUp"), false).toBool();
+    setMapUp(m_mapUp);
+    hl->addWidget(m_leftSplit);
 
     // ---- conteúdo
     m_main = new QWidget(body);
@@ -572,7 +613,9 @@ void CriadorWindow::buildUi()
     m_split->setStretchFactor(1, 1);
     const QByteArray state = QSettings().value(QStringLiteral("criador/split")).toByteArray();
     if (!state.isEmpty()) m_split->restoreState(state);
-    connect(m_split, &QSplitter::splitterMoved, this, [this]() { QSettings().setValue(QStringLiteral("criador/split"), m_split->saveState()); });
+    connect(m_split, &QSplitter::splitterMoved, this, [this]() {
+        if (!m_inCarto) QSettings().setValue(QStringLiteral("criador/split"), m_split->saveState());   // o dossiê (em pé) não grava por cima
+    });
     m_split->handle(1)->installEventFilter(this);   // dois cliques voltam ao meio a meio
     fl->addWidget(m_split, 1);
 
@@ -687,11 +730,20 @@ void CriadorWindow::hideEvent(QHideEvent* event)
 bool CriadorWindow::eventFilter(QObject* watched, QEvent* event)
 {
     if (m_split && watched == m_split->handle(1) && event->type() == QEvent::MouseButtonDblClick) {
+        if (m_inCarto) { m_split->setSizes({ 1, 1 }); return true; }
         const int total = m_split->width();
         m_split->setSizes({total / 2, total - total / 2});
         QSettings().setValue(QStringLiteral("criador/split"), m_split->saveState());
         return true;
     }
+    if (m_leftSplit && (watched == m_leftSplit->handle(0) || watched == m_leftSplit->handle(1)) && event->type() == QEvent::MouseButtonDblClick) {
+        QSettings().remove(QStringLiteral("criador/minimapH"));
+        applyLeftSizes();
+        return true;
+    }
+    if (watched == m_cartoMapHost && event->type() == QEvent::Resize) layoutCarto();
+    if ((watched == m_mapDock || watched == m_mapBody) && (event->type() == QEvent::Resize || event->type() == QEvent::Move || event->type() == QEvent::Show)) placeMapGrip();
+    if (event->type() == QEvent::Enter && (m_minimapOn || m_inCarto)) return QWidget::eventFilter(watched, event);   // nada recolhe
     if (event->type() == QEvent::Enter) {
         if (watched == m_main) { m_pendingCollapse = true; m_collapseTimer->start(260); }
         else if (watched == m_rail || watched == m_listPane) { m_pendingCollapse = false; m_collapseTimer->start(110); }
@@ -701,6 +753,7 @@ bool CriadorWindow::eventFilter(QObject* watched, QEvent* event)
 
 void CriadorWindow::setCollapsed(bool collapsed)
 {
+    if (m_minimapOn || m_inCarto) collapsed = false;   // com minimapa a coluna fica como no Lab
     if (m_collapsed == collapsed) return;
     m_collapsed = collapsed;
     const auto animate = [this](QPropertyAnimation*&, QWidget* w, int to) {
@@ -726,6 +779,7 @@ void CriadorWindow::applyTheme()
 {
     if (m_article) m_article->applyTheme();
     const Theme::MiraTheme& t = th();
+    if (m_map) m_map->setFrameColors(tc(t.appBackground), tc(t.textPrimary), tc(t.textMuted));
     setStyleSheet(QStringLiteral(
         "#crWindow{background:%1;}"
         "#crBar{background:%2;border-bottom:1px solid %5;}"
@@ -787,9 +841,21 @@ void CriadorWindow::applyTheme()
         "QLabel#crNow{color:%10;font-size:11px;font-weight:700;}"
         "QToolButton#crAdd{background:transparent;border:0;color:%10;font-weight:600;font-size:13.5px;padding:2px 0;}"
         "QToolButton#crAdd:hover{text-decoration:underline;}"
-        "#crHeroSeg{background:rgba(20,20,19,.72);border-radius:7px;}"
-        "#crHeroSeg QToolButton{background:transparent;border:0;border-radius:5px;color:rgba(236,233,225,.62);font-size:12px;font-weight:600;padding:3px 9px;}"
-        "#crHeroSeg QToolButton:checked{background:rgba(64,62,58,.95);color:#ece9e1;}"
+        // minimapa e Mesa do cartógrafo (casa nova, 01/12)
+        "#crMapDock,#crMapHead,#crMapBody{background:%1;}"
+        "QLabel#crMapTitle{color:%4;font-size:12.5px;font-weight:600;}"
+        "QToolButton#crMapBtn2{background:transparent;border:1px solid %6;border-radius:6px;color:%4;font-size:12.5px;padding:2px 6px;}"
+        "QToolButton#crMapBtn2:hover{color:%3;border-color:%10;}"
+        "QSplitter#crLeftSplit::handle{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 %1,stop:0.42 %1,stop:0.43 %5,stop:0.57 %5,stop:0.58 %1,stop:1 %1);}"
+        "QSplitter#crLeftSplit::handle:hover{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 %1,stop:0.36 %1,stop:0.37 %10,stop:0.63 %10,stop:0.64 %1,stop:1 %1);}"
+        "#crNav[floating=\"true\"]{background:%1;border:1px solid %6;border-radius:12px;}"
+        "#crCartoHost{background:#1d1c1a;}"
+        "#crCartoBar{background:rgba(20,20,19,.82);border-radius:10px;}"
+        "#crCartoBar QToolButton{background:transparent;border:0;border-radius:7px;color:rgba(236,233,225,.7);font-size:13px;padding:6px 10px;}"
+        "#crCartoBar QToolButton:hover{color:#ece9e1;background:rgba(64,62,58,.9);}"
+        "#crCartoBar QToolButton:checked{color:%10;background:%8;}"
+        "QToolButton#crCartoBtn{background:rgba(20,20,19,.82);border:1px solid rgba(236,233,225,.18);border-radius:8px;color:#ece9e1;font-size:13px;padding:5px 10px;}"
+        "QToolButton#crCartoBtn:hover{border-color:%10;}"
         "QComboBox#crCombo,QSpinBox#crSpin{background:%9;color:%3;border:1px solid %6;border-radius:6px;padding:2px 6px;}"
         "QLabel#crEmpty{color:%4;font-size:14px;padding:30px;}"
         "QSplitter#crSplit::handle{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 transparent,stop:0.44 transparent,stop:0.45 %5,stop:0.55 %5,stop:0.56 transparent,stop:1 transparent);}"
@@ -839,9 +905,10 @@ void CriadorWindow::rebuildTabs()
     }
     int open = 0;
     for (const auto& a : m_catalog.alerts()) if (!m_catalog.isIgnored(a)) ++open;
-    const QList<QPair<QString, QString>> tabs{{QStringLiteral("ficha"), tr("Ficha")}, {QStringLiteral("fam"), tr("Família")},
-                                              {QStringLiteral("fac"), tr("Facções")}, {QStringLiteral("cal"), tr("Calendário")},
-                                              {QStringLiteral("coer"), tr("Coerência")}};
+    QList<QPair<QString, QString>> tabs{{QStringLiteral("ficha"), tr("Ficha")}, {QStringLiteral("fam"), tr("Família")},
+                                        {QStringLiteral("fac"), tr("Facções")}, {QStringLiteral("cal"), tr("Calendário")},
+                                        {QStringLiteral("coer"), tr("Coerência")}};
+    if (m_minimapOn) tabs.append({ QStringLiteral("mapa"), tr("Mapa") });   // = Expandir: a Mesa do cartógrafo
     for (const auto& t : tabs) {
         auto* b = new QToolButton(m_tabs);
         b->setObjectName(QStringLiteral("crTab"));
@@ -868,6 +935,11 @@ void CriadorWindow::setView(const QString& view)
 
 void CriadorWindow::rebuildView()
 {
+    if (m_view == QStringLiteral("mapa")) {
+        if (m_minimapOn) { enterCarto(); return; }
+        m_view = QStringLiteral("ficha");
+    }
+    leaveCarto();
     if (m_view == QStringLiteral("coer")) {
         m_stack->setCurrentWidget(m_coerPage);
         rebuildCoherence();
@@ -2047,7 +2119,7 @@ void CriadorWindow::rebuildRail()
     }
     auto* title = new QLabel(tr("Seu mundo"), m_rail);
     title->setObjectName(QStringLiteral("crRailTitle"));
-    title->setVisible(!m_collapsed);
+    title->setVisible(!railIcons());
     m_railLayout->addWidget(title);
     const qreal dpr = devicePixelRatioF();
     for (K k : WorldCatalog::railKinds()) {
@@ -2056,7 +2128,7 @@ void CriadorWindow::rebuildRail()
         b->setCheckable(true);
         b->setChecked(k == m_kind);
         b->setCursor(Qt::PointingHandCursor);
-        b->setToolButtonStyle(m_collapsed ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
+        b->setToolButtonStyle(railIcons() ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
         const QColor ic = k == m_kind ? tc(th().accentDefault) : tc(th().textMuted);
         b->setIcon(QIcon(WorldCatalog::kindIcon(k, ic, 18, dpr)));
@@ -2214,7 +2286,7 @@ void CriadorWindow::rebuildPage()
     m_scroll->setWidget(page);
     if (old) old->deleteLater();
     m_scroll->verticalScrollBar()->setValue(keep);
-    if (m_map && m_map->parentWidget() != this) { m_map->hide(); m_map->setParent(this); }   // a faixa velha vai embora; o mapa não
+    updateMinimap(e);   // antes da faixa: ela olha se o minimapa está à vista
     if (m_header) { m_header->hide(); m_header->deleteLater(); m_header = nullptr; }
     if (e) { m_header = buildHeader(*e); m_headerLayout->addWidget(m_header); }
     const QString owner = e ? e->key() : QString();
@@ -2232,7 +2304,7 @@ void CriadorWindow::navigate(const QString& ownerKey)
     m_kind = kind;
     m_selected = id;
     m_search->clear();
-    m_view = QStringLiteral("ficha");
+    if (m_view != QStringLiteral("mapa")) m_view = QStringLiteral("ficha");   // na Mesa do cartógrafo, o dossiê troca e o mapa fica
     m_relFormOpen = false;
     rebuildRail();
     rebuildList();
@@ -2645,43 +2717,15 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
     // ---- cabeçalho: faixa + retrato + nome + situação no ano
     const QImage bannerImg = m_catalog.bannerImage(e);
     auto* banner = new Banner(bannerImg, nullptr);
-    // o mapa mora na faixa (Lab B3Me1fiSgwasnCoAhFWNEG): inteiro, ou à direita da arte (botão Mapa | Imagem)
-    const std::optional<QString> mapAt = mapPlaceFor(e);
-    const bool onMap = mapAt.has_value();
-    if (onMap) {
-        const bool full = heroShow(e, !bannerImg.isNull()) == QLatin1String("map");
-        banner->setMap(m_map, full);
-        m_mapFocus = *mapAt;
-        m_map->focusPlace(*mapAt, QString(), true);
-        if (!bannerImg.isNull()) {
-            auto* seg = new QWidget(banner);
-            seg->setObjectName(QStringLiteral("crHeroSeg"));
-            auto* sgl = new QHBoxLayout(seg);
-            sgl->setContentsMargins(2, 2, 2, 2);
-            sgl->setSpacing(0);
-            const WorldCatalog::Entry copy = e;
-            for (const auto& [k, label] : { std::pair<QString, QString>{ QStringLiteral("map"), tr("Mapa") }, { QStringLiteral("image"), tr("Imagem") } }) {
-                auto* b = new QToolButton(seg);
-                b->setText(label);
-                b->setCheckable(true);
-                b->setChecked((k == QLatin1String("map")) == full);
-                b->setCursor(Qt::PointingHandCursor);
-                const QString kk = k;
-                connect(b, &QToolButton::clicked, this, [this, copy, kk]() { setHeroShow(copy, kk); });
-                sgl->addWidget(b);
-            }
-            seg->hide();
-            banner->toggle = seg;
-        }
-    }
+    // o mapa saiu da faixa (casa nova, 01/12): mora no minimapa
     auto* bl = new QVBoxLayout(banner);
-    bl->setContentsMargins(26, bannerImg.isNull() && !onMap ? 22 : 0, 26, 8);
+    bl->setContentsMargins(26, bannerImg.isNull() ? 22 : 0, 26, 8);
     bl->addStretch(1);
     auto* head = new QWidget(banner);
     auto* hl = new QHBoxLayout(head);
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(16);
-    const bool showAvatar = e.kind == K::Character || (bannerImg.isNull() && !onMap);
+    const bool showAvatar = e.kind == K::Character || bannerImg.isNull();
     if (showAvatar) {
         const int px = e.kind == K::Character ? 88 : 64;
         auto* av = new QLabel(head);
@@ -2755,7 +2799,7 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
             sl->addWidget(rm);
         }
     }
-    if (e.kind == K::Place) {
+    if (e.kind == K::Place && !m_minimapOn) {   // com minimapa, o "Edição" dele faz isso
         auto* map = new QToolButton(subRow);
         map->setObjectName(QStringLiteral("crAdd"));
         map->setText(tr("ver no mapa"));
@@ -2779,23 +2823,395 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
         tl->addWidget(st);
     }
     hl->addWidget(texts, 1);
-    // com o mapa na faixa, o título ocupa só a largura dele: o resto da faixa é do mapa (arrastar, clicar).
-    // (WA_TransparentForMouseEvents não serve: ele desliga o mouse dos botões de dentro também)
-    if (onMap) bl->addWidget(head, 0, Qt::AlignLeft | Qt::AlignBottom);
-    else bl->addWidget(head);
+    bl->addWidget(head);
     return banner;
 }
 
 CriadorMap* CriadorWindow::ensureMap()
 {
     if (!m_map) {
-        m_map = new CriadorMap(this);
+        m_map = new CriadorMap(m_mapBody);
+        m_map->setDocked(true);
+        m_map->setFrameColors(tc(th().appBackground), tc(th().textPrimary), tc(th().textMuted));
         m_map->hide();
         connect(m_map, &CriadorMap::placeClicked, this, [this](const QString& pid) { navigate(WorldStore::ownerKey(K::Place, pid)); });
-        connect(m_map, &CriadorMap::expandRequested, this, [this]() { emit openOnMapRequested(m_mapFocus); });
+        connect(m_map, &CriadorMap::expandRequested, this, [this]() { setView(QStringLiteral("mapa")); });
     }
     m_map->setProject(m_catalog.sources().root, m_catalog.sources().places);
     return m_map;
+}
+
+// ---------------------------------------------------------------- minimapa (casa nova, 01/12)
+
+void CriadorWindow::buildMapDock(QWidget* parent)
+{
+    m_mapDock = new QWidget(parent);
+    m_mapDock->setObjectName(QStringLiteral("crMapDock"));
+    auto* v = new QVBoxLayout(m_mapDock);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(0);
+    auto* head = new QWidget(m_mapDock);
+    head->setObjectName(QStringLiteral("crMapHead"));
+    auto* h = new QHBoxLayout(head);
+    h->setContentsMargins(12, 6, 8, 6);
+    h->setSpacing(5);
+    m_mapTitle = new QLabel(tr("Mapa"), head);
+    m_mapTitle->setObjectName(QStringLiteral("crMapTitle"));
+    h->addWidget(m_mapTitle);
+    h->addStretch(1);
+    const qreal dpr = devicePixelRatioF();
+    const QColor ic = tc(th().textMuted);
+    // o olho: a vista do mapa (Completo, Atlas, Tinta...), pedido do Pe em 01/12
+    auto* eye = new QToolButton(head);
+    eye->setObjectName(QStringLiteral("crMapBtn2"));
+    eye->setIcon(CriadorMap::glyph(QStringLiteral("eye"), ic, dpr));
+    eye->setToolTip(tr("Vista do mapa: Completo, Atlas, Tinta..."));
+    eye->setCursor(Qt::PointingHandCursor);
+    connect(eye, &QToolButton::clicked, this, [this, eye]() { if (m_map) m_map->showViewMenu(eye); });
+    h->addWidget(eye);
+    m_mapPosBtn = new QToolButton(head);
+    m_mapPosBtn->setObjectName(QStringLiteral("crMapBtn2"));
+    m_mapPosBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_mapPosBtn, &QToolButton::clicked, this, [this]() { setMapUp(!m_mapUp); });
+    h->addWidget(m_mapPosBtn);
+    auto* expand = new QToolButton(head);
+    expand->setObjectName(QStringLiteral("crMapBtn2"));
+    expand->setText(tr("Expandir"));
+    expand->setIcon(CriadorMap::glyph(QStringLiteral("expand"), ic, dpr));
+    expand->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    expand->setToolTip(tr("Mesa do cartógrafo: o mapa grande, com a ficha ao lado"));
+    expand->setCursor(Qt::PointingHandCursor);
+    connect(expand, &QToolButton::clicked, this, [this]() { setView(QStringLiteral("mapa")); });
+    h->addWidget(expand);
+    // "Edição" (Pe, 01/12): era "Tela inteira", mas é onde o mapa se edita (no minimapa e na Mesa, não)
+    auto* full = new QToolButton(head);
+    full->setObjectName(QStringLiteral("crMapBtn2"));
+    full->setText(tr("Edição"));
+    full->setIcon(CriadorMap::glyph(QStringLiteral("edit"), ic, dpr));
+    full->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    full->setToolTip(tr("Edição: o Mapa na janela dele, com todas as ferramentas de editar"));
+    full->setCursor(Qt::PointingHandCursor);
+    connect(full, &QToolButton::clicked, this, [this]() { emit openOnMapRequested(m_mapFocus); });
+    h->addWidget(full);
+    v->addWidget(head);
+    m_mapBody = new QWidget(m_mapDock);
+    m_mapBody->setObjectName(QStringLiteral("crMapBody"));
+    m_mapBody->setMinimumHeight(90);
+    auto* bl = new QVBoxLayout(m_mapBody);
+    bl->setContentsMargins(0, 0, 0, 0);
+    v->addWidget(m_mapBody, 1);
+    m_listW = qBound(220, QSettings().value(QStringLiteral("criador/minimapW"), kListOpen).toInt(), 440);
+    auto* grip = new MapGrip(m_mapDock);
+    m_mapGrip = grip;
+    struct Start { int w = 0, h = 0; };
+    auto start = std::make_shared<Start>();
+    grip->onPress = [this, start]() { start->w = m_listW; start->h = m_mapDock->height(); };
+    grip->onDrag = [this, start](QPoint d) {
+        m_listW = qBound(220, start->w + d.x(), 440);
+        m_listPane->setFixedWidth(m_listW);
+        const int total = m_leftSplit->height() - m_leftSplit->handleWidth();
+        const int mh = qBound(140, start->h + (m_mapUp ? d.y() : -d.y()), qMax(140, total - 200));
+        if (m_leftSplit->widget(0) == m_mapDock) m_leftSplit->setSizes({ mh, total - mh });
+        else m_leftSplit->setSizes({ total - mh, mh });
+    };
+    grip->onRelease = [this]() {
+        QSettings().setValue(QStringLiteral("criador/minimapW"), m_listW);
+        QSettings().setValue(QStringLiteral("criador/minimapH"), m_mapDock->height());
+    };
+    grip->onReset = [this]() {
+        QSettings().remove(QStringLiteral("criador/minimapW"));
+        QSettings().remove(QStringLiteral("criador/minimapH"));
+        m_listW = kListOpen;
+        m_listPane->setFixedWidth(m_listW);
+        applyLeftSizes();
+    };
+    m_mapDock->installEventFilter(this);
+    m_mapBody->installEventFilter(this);
+    m_mapDock->hide();
+}
+
+// a alça no canto livre do mapa: embaixo à direita (minimapa em cima) ou em cima à direita, logo abaixo do cabeçalho
+void CriadorWindow::placeMapGrip()
+{
+    auto* grip = static_cast<MapGrip*>(m_mapGrip);
+    if (!grip || !m_mapBody) return;
+    grip->setUp(m_mapUp);
+    const QRect b = m_mapBody->geometry();
+    grip->move(b.right() + 1 - grip->width(), m_mapUp ? b.bottom() + 1 - grip->height() : b.top());
+    grip->raise();
+}
+
+void CriadorWindow::setMapUp(bool up)
+{
+    m_mapUp = up;
+    QSettings().setValue(QStringLiteral("criador/minimapUp"), up);
+    if (m_mapPosBtn) {
+        m_mapPosBtn->setIcon(CriadorMap::glyph(up ? QStringLiteral("down") : QStringLiteral("up"), tc(th().textMuted), devicePixelRatioF()));
+        m_mapPosBtn->setToolTip(up ? tr("Levar o minimapa pra baixo da lista") : tr("Levar o minimapa pro canto de cima"));
+    }
+    if (!m_leftSplit || m_inCarto) return;
+    m_leftSplit->insertWidget(up ? 0 : 1, m_mapDock);
+    applyLeftSizes();
+    placeMapGrip();
+}
+
+// a altura do minimapa (gravada) com o resto pra lista
+void CriadorWindow::applyLeftSizes()
+{
+    if (!m_leftSplit || m_leftSplit->count() < 2) return;
+    const int total = qMax(400, m_leftSplit->height());
+    const int mh = qBound(110, QSettings().value(QStringLiteral("criador/minimapH"), 400).toInt(), qMax(110, total - 200));
+    if (m_leftSplit->widget(0) == m_mapDock) m_leftSplit->setSizes({ mh, total - mh });
+    else m_leftSplit->setSizes({ total - mh, mh });
+}
+
+void CriadorWindow::applyRailMode()
+{
+    if (m_minimapOn) {
+        // o Lab aprovado: barra só de ícones, lista aberta, nada recolhe (o minimapa fica sempre à vista)
+        m_collapseTimer->stop();
+        m_collapsed = false;
+        m_rail->setFixedWidth(kRailShut);
+        m_listPane->setFixedWidth(m_listW);   // a largura da alça do minimapa (o mapa ocupa barra + lista)
+    } else {
+        m_rail->setFixedWidth(m_collapsed ? kRailShut : kRailOpen);
+        m_listPane->setFixedWidth(m_collapsed ? kListShut : kListOpen);
+    }
+    m_listHead->setVisible(!m_collapsed);
+    for (auto* b : m_rail->findChildren<QToolButton*>(QStringLiteral("crKind")))
+        b->setToolButtonStyle(railIcons() ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
+    if (auto* t = m_rail->findChild<QLabel*>(QStringLiteral("crRailTitle"))) t->setVisible(!railIcons());
+    refreshTrashButton();
+}
+
+void CriadorWindow::updateMinimap(const std::optional<WorldCatalog::Entry>& e)
+{
+    CriadorMap* map = ensureMap();
+    const bool avail = map->available();
+    if (avail != m_minimapOn) {
+        m_minimapOn = avail;
+        applyRailMode();
+        rebuildRail();
+        QTimer::singleShot(0, this, &CriadorWindow::rebuildTabs);   // a aba Mapa aparece ou some
+    }
+    m_mapDock->setVisible(avail && !m_inCarto);
+    if (!avail) {
+        map->hide();
+        if (m_inCarto) QTimer::singleShot(0, this, [this]() { setView(QStringLiteral("ficha")); });
+        return;
+    }
+    QWidget* host = m_inCarto ? m_cartoMapHost : m_mapBody;
+    if (map->parentWidget() != host) map->setParent(host);
+    if (!m_inCarto && host->layout()->indexOf(map) < 0) host->layout()->addWidget(map);   // nasce filho da caixa, mas fora da arrumação
+    map->show();
+    if (m_inCarto) { map->lower(); layoutCarto(); }
+    QString title = tr("Mapa"), focus;
+    if (e) {
+        if (const auto p = mapPlaceFor(*e); p && !p->isEmpty()) {
+            focus = *p;
+            title = e->kind == K::Place ? tr("Onde fica") : e->kind == K::Character ? tr("De onde vem") : tr("Onde aconteceu");
+        }
+    }
+    m_mapTitle->setText(title);
+    m_mapFocus = focus;
+    // a Vinheta: o nome do lugar embaixo do minimapa e a linha dele no ano do mundo ("Em 316: governado por...")
+    if (focus.isEmpty()) map->setCaption(QString(), QString());
+    else if (const auto pe = m_catalog.entry(K::Place, focus))
+    {
+        // "Em 316: governado por Ilyra Valdren, sob Casa Valdren." vira "governado por Ilyra Valdren, sob Casa Valdren"
+        // (o ano já está na régua de cima; embaixo do mapa cabe pouco)
+        QString sub = QTextDocumentFragment::fromHtml(m_catalog.statusHtml(*pe, m_year)).toPlainText().trimmed();
+        const int colon = sub.indexOf(QLatin1Char(':'));
+        if (colon > 0 && colon < 14) sub = sub.mid(colon + 1).trimmed();
+        if (sub.endsWith(QLatin1Char('.'))) sub.chop(1);
+        map->setCaption(pe->name, sub);
+    }
+    else map->setCaption(m_catalog.name(K::Place, focus), QString());
+    map->focusPlace(focus, QString(), true);
+}
+
+// ---------------------------------------------------------------- Mesa do cartógrafo (aba Mapa)
+
+void CriadorWindow::buildCartoPage()
+{
+    m_cartoPage = new QWidget(m_stack);
+    auto* l = new QHBoxLayout(m_cartoPage);
+    l->setContentsMargins(0, 0, 0, 0);
+    m_cartoSplit = new QSplitter(Qt::Horizontal, m_cartoPage);
+    m_cartoSplit->setObjectName(QStringLiteral("crSplit"));
+    m_cartoSplit->setChildrenCollapsible(false);
+    m_cartoSplit->setHandleWidth(9);
+    m_cartoMapHost = new QWidget(m_cartoSplit);
+    m_cartoMapHost->setObjectName(QStringLiteral("crCartoHost"));
+    m_cartoMapHost->setMinimumWidth(360);
+    m_cartoMapHost->installEventFilter(this);
+    m_cartoSplit->addWidget(m_cartoMapHost);
+    connect(m_cartoSplit, &QSplitter::splitterMoved, this, [this]() {
+        if (m_cartoSplit->count() > 1) QSettings().setValue(QStringLiteral("criador/cartoDossier"), m_cartoSplit->sizes().value(1));
+        layoutCarto();
+    });
+    l->addWidget(m_cartoSplit);
+    m_stack->addWidget(m_cartoPage);
+
+    const qreal dpr = devicePixelRatioF();
+    const QColor ic(236, 233, 225, 200);
+    // a lista flutuando: botão de recolher
+    m_navShut = new QToolButton(m_cartoMapHost);
+    m_navShut->setObjectName(QStringLiteral("crCartoBtn"));
+    m_navShut->setText(QStringLiteral("‹"));
+    m_navShut->setToolTip(tr("Recolher a lista"));
+    m_navShut->setCursor(Qt::PointingHandCursor);
+    connect(m_navShut, &QToolButton::clicked, this, [this]() {
+        m_navHidden = !m_navHidden;
+        m_navShut->setText(m_navHidden ? QStringLiteral("›") : QStringLiteral("‹"));
+        m_navShut->setToolTip(m_navHidden ? tr("Mostrar a lista") : tr("Recolher a lista"));
+        layoutCarto();
+        if (m_map) QTimer::singleShot(0, m_map, [this]() { m_map->focusPlace(m_mapFocus, QString(), true); });
+    });
+    // as ferramentas do Mapa: Explorar fica aqui; as de pintar abrem o Mapa em tela inteira já com elas
+    m_cartoBar = new QWidget(m_cartoMapHost);
+    m_cartoBar->setObjectName(QStringLiteral("crCartoBar"));
+    auto* tb = new QHBoxLayout(m_cartoBar);
+    tb->setContentsMargins(4, 4, 4, 4);
+    tb->setSpacing(2);
+    const QList<QPair<QString, QString>> tools{ { QStringLiteral("explore"), tr("Explorar") }, { QStringLiteral("brush"), tr("Terreno") },
+                                                { QStringLiteral("realm"), tr("Territórios") }, { QStringLiteral("build"), tr("Construções") },
+                                                { QStringLiteral("names"), tr("Nomes") } };
+    for (const auto& t : tools) {
+        auto* b = new QToolButton(m_cartoBar);
+        b->setText(t.second);
+        b->setCheckable(true);
+        b->setChecked(t.first == QLatin1String("explore"));
+        b->setCursor(Qt::PointingHandCursor);
+        const QString id = t.first;
+        if (id == QLatin1String("explore")) {
+            b->setToolTip(tr("Explorar: clique num território pra abrir a ficha"));
+            connect(b, &QToolButton::clicked, b, [b]() { b->setChecked(true); });
+        } else {
+            b->setToolTip(tr("Abre o Mapa em tela inteira com essa ferramenta"));
+            connect(b, &QToolButton::clicked, this, [this, b, id]() { b->setChecked(false); emit openMapToolRequested(m_mapFocus, id); });
+        }
+        tb->addWidget(b);
+    }
+    // embaixo: voltar ao minimapa e tela inteira
+    m_cartoBtns = new QWidget(m_cartoMapHost);
+    m_cartoBtns->setObjectName(QStringLiteral("crCartoBtns"));
+    auto* bb = new QHBoxLayout(m_cartoBtns);
+    bb->setContentsMargins(0, 0, 0, 0);
+    bb->setSpacing(6);
+    auto* back = new QToolButton(m_cartoBtns);
+    back->setObjectName(QStringLiteral("crCartoBtn"));
+    back->setText(tr("Voltar ao minimapa"));
+    back->setIcon(CriadorMap::glyph(QStringLiteral("back"), ic, dpr));
+    back->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    back->setCursor(Qt::PointingHandCursor);
+    connect(back, &QToolButton::clicked, this, [this]() { setView(QStringLiteral("ficha")); });
+    auto* full = new QToolButton(m_cartoBtns);
+    full->setObjectName(QStringLiteral("crCartoBtn"));
+    full->setText(tr("Edição"));
+    full->setIcon(CriadorMap::glyph(QStringLiteral("edit"), ic, dpr));
+    full->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    full->setToolTip(tr("Edição: o Mapa na janela dele, com todas as ferramentas de editar"));
+    full->setCursor(Qt::PointingHandCursor);
+    connect(full, &QToolButton::clicked, this, [this]() { emit openOnMapRequested(m_mapFocus); });
+    auto* eye = new QToolButton(m_cartoBtns);
+    eye->setObjectName(QStringLiteral("crCartoBtn"));
+    eye->setText(tr("Vista"));
+    eye->setIcon(CriadorMap::glyph(QStringLiteral("eye"), ic, dpr));
+    eye->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    eye->setToolTip(tr("Vista do mapa: Completo, Atlas, Tinta..."));
+    eye->setCursor(Qt::PointingHandCursor);
+    connect(eye, &QToolButton::clicked, this, [this, eye]() { if (m_map) m_map->showViewMenu(eye); });
+    bb->addWidget(back);
+    bb->addWidget(full);
+    bb->addWidget(eye);
+}
+
+void CriadorWindow::enterCarto()
+{
+    if (!m_cartoPage) buildCartoPage();
+    if (!m_inCarto) {
+        m_inCarto = true;
+        // a lista sai da coluna e flutua por cima do mapa
+        m_leftSplit->hide();
+        m_nav->setParent(m_cartoMapHost);
+        m_nav->setProperty("floating", true);
+        m_nav->show();
+        m_navHidden = false;
+        m_navShut->setText(QStringLiteral("‹"));
+        // a ficha vira o dossiê da direita: faixa, artigo em cima, campos embaixo
+        m_stack->removeWidget(m_fichaPage);
+        m_cartoSplit->addWidget(m_fichaPage);
+        m_fichaPage->show();
+        m_split->setOrientation(Qt::Vertical);
+        m_split->insertWidget(0, m_article);
+        // as larguras só depois que a página se acomoda (antes disso a largura é a de nascença)
+        QTimer::singleShot(0, this, [this]() {
+            if (!m_inCarto) return;
+            const int total = m_cartoSplit->width();
+            const int dw = qBound(360, QSettings().value(QStringLiteral("criador/cartoDossier"), 500).toInt(), qMax(360, total - 420));
+            m_cartoSplit->setSizes({ total - dw, dw });
+            const int th = m_split->height();
+            m_split->setSizes({ th * 55 / 100, th - th * 55 / 100 });
+            layoutCarto();
+            if (m_map) m_map->focusPlace(m_mapFocus, QString(), false);
+        });
+        // o mapa vai junto
+        if (m_map) { m_map->setParent(m_cartoMapHost); m_map->show(); m_map->lower(); }
+        style()->unpolish(m_nav);
+        style()->polish(m_nav);
+    }
+    m_stack->setCurrentWidget(m_cartoPage);
+    layoutCarto();
+    if (m_map) QTimer::singleShot(0, m_map, [this]() { m_map->focusPlace(m_mapFocus, QString(), false); });
+}
+
+void CriadorWindow::leaveCarto()
+{
+    if (!m_inCarto) return;
+    m_inCarto = false;
+    m_split->setOrientation(Qt::Horizontal);
+    m_split->insertWidget(0, m_scroll);
+    const QByteArray state = QSettings().value(QStringLiteral("criador/split")).toByteArray();
+    if (!state.isEmpty()) m_split->restoreState(state);
+    else { const int t = qMax(800, m_split->width()); m_split->setSizes({ t * 45 / 100, t - t * 45 / 100 }); }
+    m_stack->insertWidget(0, m_fichaPage);
+    m_nav->setProperty("floating", false);
+    m_leftSplit->insertWidget(m_mapUp ? 1 : 0, m_nav);
+    m_nav->show();
+    style()->unpolish(m_nav);
+    style()->polish(m_nav);
+    m_leftSplit->show();
+    if (m_map) {
+        m_map->setCover(0);   // no minimapa nada flutua por cima
+        m_map->setParent(m_mapBody);
+        m_mapBody->layout()->addWidget(m_map);
+        m_map->show();
+    }
+    m_mapDock->setVisible(m_minimapOn);
+    applyLeftSizes();
+    if (m_map) QTimer::singleShot(0, m_map, [this]() { m_map->focusPlace(m_mapFocus, QString(), false); });
+}
+
+void CriadorWindow::layoutCarto()
+{
+    if (!m_inCarto || !m_cartoMapHost) return;
+    const QRect r = m_cartoMapHost->rect();
+    if (m_map && m_map->parentWidget() == m_cartoMapHost) { m_map->setGeometry(r); m_map->lower(); }
+    const int navW = kRailShut + m_listW;
+    m_nav->setGeometry(10, 10, navW, qMax(200, r.height() - 20));
+    m_nav->setVisible(!m_navHidden);
+    m_nav->raise();
+    m_navShut->adjustSize();
+    m_navShut->move(m_navHidden ? 10 : navW + 18, 10);
+    m_navShut->raise();
+    m_cartoBar->adjustSize();
+    m_cartoBar->move(qMax(m_navHidden ? 50 : navW + 60, r.width() - m_cartoBar->width() - 12), 10);
+    m_cartoBar->raise();
+    m_cartoBtns->adjustSize();
+    m_cartoBtns->move(m_navHidden ? 10 : navW + 18, r.height() - m_cartoBtns->height() - 12);
+    m_cartoBtns->raise();
+    if (m_map) m_map->setCover(m_navHidden ? 0 : navW + 14);
 }
 
 std::optional<QString> CriadorWindow::mapPlaceFor(const WorldCatalog::Entry& e)
@@ -2815,24 +3231,6 @@ std::optional<QString> CriadorWindow::mapPlaceFor(const WorldCatalog::Entry& e)
         cur = w ? w->field(WorldStore::ownerKey(K::Place, cur), QStringLiteral("parent")).toString() : QString();
     }
     return QString();
-}
-
-QString CriadorWindow::heroShow(const WorldCatalog::Entry& e, bool hasImage) const
-{
-    if (!hasImage) return QStringLiteral("map");
-    QString v;
-    if (const auto* w = m_catalog.sources().world) v = w->field(e.key(), QStringLiteral("_heroShow")).toString();
-    else v = m_heroShowMem.value(e.key());
-    if (v == QLatin1String("map") || v == QLatin1String("image")) return v;
-    // personagem começa pelo retrato; o resto pelo mapa
-    return e.kind == K::Character ? QStringLiteral("image") : QStringLiteral("map");
-}
-
-void CriadorWindow::setHeroShow(const WorldCatalog::Entry& e, const QString& show)
-{
-    if (auto* w = m_catalog.sources().world) w->setField(e.key(), QStringLiteral("_heroShow"), show);
-    else m_heroShowMem.insert(e.key(), show);
-    rebuildPage();
 }
 
 QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)

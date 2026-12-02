@@ -432,7 +432,9 @@ void ArticlePane::applyTheme()
         "QToolButton#apSecret:hover{color:%2;} QToolButton#apSecret:checked{background:rgba(217,143,165,0.16);color:#f0c3cf;}"
         "#apNote{color:%3;font-size:13px;padding:4px 0;}"
         "#apReader{color:#f0c3cf;background:rgba(217,143,165,0.10);border:1px solid rgba(217,143,165,0.35);border-radius:8px;padding:6px 10px;font-size:13px;}"
-        "QTextEdit#apEditor{background:transparent;color:%2;border:0;selection-background-color:%7;}"
+        // padding:0px: a regra global `QTextEdit { padding: 80px 100px }` (Theme) vale aqui também,
+        // porque o Criador é filho da janela principal; sem isso o artigo virava uma coluninha
+        "QTextEdit#apEditor{background:transparent;color:%2;border:0;padding:0px;selection-background-color:%7;}"
         "#apPanel{border-left:1px solid %4;}"
         "#apPanelTitle{color:%3;font-size:12.5px;font-weight:600;padding:0 4px 6px;}"
         "#apStrip{border-left:1px solid %4;}"
@@ -452,7 +454,7 @@ void ArticlePane::applyTheme()
         "#apSelMenu,#apCommentBox,#apCard{background:%8;border:1px solid %4;border-radius:10px;}"
         "QToolButton#apSelBtn{background:transparent;border:0;border-radius:6px;color:%2;font-size:12px;font-weight:600;padding:4px 8px;}"
         "QToolButton#apSelBtn:hover{background:%6;}"
-        "QTextEdit#apCommentEdit{background:%1;border:1px solid %4;border-radius:7px;color:%2;font-size:14px;}"
+        "QTextEdit#apCommentEdit{background:%1;border:1px solid %4;border-radius:7px;color:%2;font-size:14px;padding:4px 6px;}"
         "QToolButton#apBtn{background:%5;color:#1c1b19;border:0;border-radius:7px;padding:5px 12px;font-weight:700;}"
         "QToolButton#apLink{background:transparent;border:0;color:%5;font-weight:600;}"
         "#apToast{background:rgba(199,163,217,0.18);color:#ecdcf4;border:1px solid rgba(199,163,217,0.45);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;}"

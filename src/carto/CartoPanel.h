@@ -51,6 +51,7 @@ public:
     ~Panel() override;
     void setProjectRoot(const QString& root);
     bool revealPlace(const QString& placeId);   // Criador de Mundos 3.0: abre o Explorar no território
+    void useTool(const QString& id);            // Mesa do cartógrafo do Criador: abre já com a ferramenta (brush, realm, build, names...)
     void setProjectLink(const ProjectLink& link);   // Explorar: o projeto (gavetas, grupos, Criador de Mundos)
     void flushPending();                            // grava já o que estava esperando (o programa vai fechar)
 

@@ -503,6 +503,7 @@ void Canvas::presentRect(int x0, int y0, int x1, int y1)
         src = m_lit.data();
     }
     const QImage wrap(src, g.W, g.H, g.W * 4, QImage::Format_RGBA8888);
+    ++m_presentRev;
     QPainter p(&m_present);
     p.setCompositionMode(QPainter::CompositionMode_Source);
     const QRect rc(x0, y0, x1 - x0, y1 - y0);
@@ -553,9 +554,13 @@ void Canvas::fitTarget(double& z, double& px, double& py) const
         x0 = std::min(x0, p[0]); x1 = std::max(x1, p[0]); y0 = std::min(y0, p[1]); y1 = std::max(y1, p[1]);
     }
     const double bw = x1 - x0, bh = (y1 - y0) * s;
-    z = std::min(width() / (bw * 1.06), (height() - 150) / (bh * 1.1));
+    // a janela do Mapa guarda 150 px pros botões (70 em cima). Numa tela baixa (o minimapa do Criador) isso dava
+    // altura zero ou negativa: zoom 0 e o app caía ao redimensionar (crash do Pe, 01/12). Abaixo de 375 px a
+    // folga encolhe na mesma proporção; acima, fica como sempre foi
+    const double H = height(), ah = std::max({ H * 0.6, H - 150.0, 1.0 }), top = (H - ah) * (70.0 / 150.0);
+    z = std::max(1e-6, std::min(width() / (bw * 1.06), ah / (bh * 1.1)));
     px = width() / 2.0 - z * (x0 + x1) / 2;
-    py = 70 + (height() - 150) / 2.0 - z * s * (y0 + y1) / 2;
+    py = top + ah / 2.0 - z * s * (y0 + y1) / 2;
 }
 
 void Canvas::fit()
@@ -571,7 +576,7 @@ void Canvas::fit()
 void Canvas::zoomBy(double f, QPointF at)
 {
     if (at.x() < 0) at = QPointF(width() / 2.0, height() / 2.0);
-    const double nz = std::max(m_fitZoom * 0.35, std::min(std::max(m_fitZoom * 14, 7.0), m_zoom * f));
+    const double nz = std::max(m_fitZoom * m_opts.minZoomFit, std::min(std::max(m_fitZoom * 14, 7.0), m_zoom * f));
     m_panX = at.x() - (at.x() - m_panX) * (nz / m_zoom);
     m_panY = at.y() - (at.y() - m_panY) * (nz / m_zoom);
     m_zoom = nz;
@@ -776,7 +781,31 @@ void Canvas::paintMap(QPainter& p, QSize sz, bool exporting)
     p.save();
     p.setTransform(baseTransform(), true);
     p.setRenderHint(QPainter::SmoothPixmapTransform);
-    p.drawImage(QPointF(0, 0), m_present);
+    // minimapa: a pintura vem bem maior que a tela; encolhida por média de área (guardada) fica nítida sem granulado
+    bool mipped = false;
+    if (!exporting && m_opts.lodBias > 1 && m_base->g.ang == m_ang && !m_present.isNull()) {
+        const double dpr = devicePixelRatioF(), s = m_base->g.step;
+        const double sx = m_zoom * s * dpr, sy = m_zoom * sq() * s * dpr;
+        if (sx < 0.85 && sy > 0) {
+            const int mw = std::max(1, int(std::ceil(m_present.width() * sx))), mh = std::max(1, int(std::ceil(m_present.height() * sy)));
+            const bool fresh = m_mipRev == m_presentRev && m_mip.width() == mw && m_mip.height() == mh;
+            if (!fresh && m_lastMove.elapsed() >= 130) {
+                m_mip = m_present.scaled(mw, mh, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+                m_mipRev = m_presentRev;
+            }
+            if (m_mipRev == m_presentRev && m_mip.width() == mw && m_mip.height() == mh) {
+                p.save();
+                p.scale(double(m_present.width()) / mw, double(m_present.height()) / mh);
+                p.drawImage(QPointF(0, 0), m_mip);
+                p.restore();
+                mipped = true;
+            } else if (!m_mipPoke) {   // parou de mexer: volta nítido
+                m_mipPoke = true;
+                QTimer::singleShot(150, this, [this]() { m_mipPoke = false; update(); });
+            }
+        }
+    }
+    if (!mipped) p.drawImage(QPointF(0, 0), m_present);
     if (m_showClimate && !m_climate.isNull()) p.drawImage(QPointF(0, 0), m_climate);
     p.restore();
     }
@@ -943,6 +972,7 @@ QString Canvas::groundKey(bool withUser) const
                     .arg(m_mode).arg(m_showClimate).arg(m_opts.sprites).arg(m_doc && m_doc->info ? m_doc->infoVer : -1)
         + QStringLiteral("|%1|%2|%3|%4|%5").arg(in ? in->user.showGen : true)
               .arg(m_world ? worldScale(*m_world) : 1).arg(sun.L[0], 0, 'f', 3).arg(sun.L[1], 0, 'f', 3).arg(devicePixelRatioF());
+    if (m_opts.spriteSize != 1) k += QStringLiteral("|s%1").arg(m_opts.spriteSize, 0, 'f', 2);   // azulejos refeitos quando o tamanho muda
     if (withUser) k += QStringLiteral("|v%1|u%2|r%3").arg(m_doc ? m_doc->ver : -1).arg(in ? in->user.ver : -1).arg(m_sceneRev);
     return k;
 }
@@ -1188,7 +1218,7 @@ bool Canvas::baseMatches() const
 
 int Canvas::lodStep() const
 {
-    const double k = m_zoom * devicePixelRatioF();   // px da tela por px do mundo
+    const double k = m_zoom * devicePixelRatioF() * m_opts.lodBias;   // px da tela por px do mundo (o minimapa pede mais)
     return k >= 0.75 ? 1 : k >= 0.42 ? 2 : k >= 0.28 ? 3 : 4;
 }
 
@@ -1392,6 +1422,7 @@ SceneState Canvas::sceneState() const
     if (m_doc) { st.namesAuto = m_doc->labels.autoOn; st.density = m_doc->labels.density; }
     st.namesTool = m_tool == Tool::Names; st.selName = m_selName;
     st.labelScale = m_opts.labelScale;
+    st.spriteSize = m_opts.spriteSize;
     return st;
 }
 

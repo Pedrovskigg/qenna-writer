@@ -11509,6 +11509,15 @@ CriadorWindow* MainWindow::ensureCriadorWindow()
                 if (cartoPanel) cartoPanel->revealPlace(placeId);   // se não achar, o Mapa avisa
             });
         });
+        // Mesa do cartógrafo: as ferramentas de pintar abrem o Mapa em tela inteira já com elas
+        connect(criadorWindow, &CriadorWindow::openMapToolRequested, this, [this](const QString& placeId, const QString& tool) {
+            showCartoPanel();
+            QTimer::singleShot(0, this, [this, placeId, tool]() {
+                if (!cartoPanel) return;
+                if (!placeId.isEmpty()) cartoPanel->revealPlace(placeId);
+                cartoPanel->useTool(tool);
+            });
+        });
         syncCriadorSources();
     }
     return criadorWindow;

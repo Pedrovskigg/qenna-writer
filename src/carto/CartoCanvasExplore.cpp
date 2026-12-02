@@ -60,7 +60,7 @@ void Canvas::flyTo(double wx, double wy, double zoomFit, QPointF at)
     const auto n = worldToPlane(*m_world, m_ang, wx, wy);
     // o relevo levanta o ponto na tela (proporcional ao zoom): mede agora e desconta no alvo
     QPointF lift(0, 0);
-    if (const auto g = worldOnScreen(wx, wy)) lift = (*g - QPointF(m_panX + m_zoom * n[0], m_panY + m_zoom * sq() * n[1])) / m_zoom;
+    if (const auto g = m_zoom > 0 ? worldOnScreen(wx, wy) : std::nullopt) lift = (*g - QPointF(m_panX + m_zoom * n[0], m_panY + m_zoom * sq() * n[1])) / m_zoom;
     flyStart(z, at.x() - z * (n[0] + lift.x()), at.y() - z * (n[1] * sq() + lift.y()), n[0], n[1]);
 }
 
@@ -183,9 +183,9 @@ void Canvas::drawExploreOutlines(QPainter& p, const SceneState& st)
             path.moveTo(a->X, a->Y); path.lineTo(b->X, b->Y);
         }
         p.setBrush(Qt::NoBrush);
-        p.setPen(QPen(QColor(10, 12, 14, 120), 5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.setPen(QPen(QColor(10, 12, 14, 120), 5 * m_opts.outlineScale, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
         p.drawPath(path);
-        p.setPen(QPen(m_explore.actsColor.isValid() ? m_explore.actsColor.lighter(130) : QColor(240, 236, 226), 2.2, Qt::DotLine, Qt::RoundCap, Qt::RoundJoin));
+        p.setPen(QPen(m_explore.actsColor.isValid() ? m_explore.actsColor.lighter(130) : QColor(240, 236, 226), 2.2 * m_opts.outlineScale, Qt::DotLine, Qt::RoundCap, Qt::RoundJoin));
         p.drawPath(path);
     }
     // contornos: o do mouse tracejado na cor do território, o escolhido cheio e claro
@@ -203,10 +203,10 @@ void Canvas::drawExploreOutlines(QPainter& p, const SceneState& st)
         const bool chosen = k == 1;
         const RGB c = in.defs[r].color;
         p.setBrush(Qt::NoBrush);
-        p.setPen(QPen(QColor(10, 12, 14, 140), chosen ? 6 : 4.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.setPen(QPen(QColor(10, 12, 14, 140), (chosen ? 6 : 4.5) * m_opts.outlineScale, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
         p.drawPath(path);
         QPen pen(chosen ? QColor(252, 248, 238) : QColor(static_cast<int>(std::min(255.0, c[0] + 70)), static_cast<int>(std::min(255.0, c[1] + 70)), static_cast<int>(std::min(255.0, c[2] + 70)), 242),
-                 chosen ? 2.4 : 1.7, chosen ? Qt::SolidLine : Qt::DashLine, Qt::RoundCap, Qt::RoundJoin);
+                 (chosen ? 2.4 : 1.7) * m_opts.outlineScale, chosen ? Qt::SolidLine : Qt::DashLine, Qt::RoundCap, Qt::RoundJoin);
         p.setPen(pen);
         p.drawPath(path);
     }

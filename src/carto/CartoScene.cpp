@@ -311,7 +311,7 @@ spr::Cam Scene::cam(const SceneState& st, double L) const
 
 spr::Cam Scene::camAt(const SceneState& st, double L, double ox, double oy, double sc, bool withGround) const
 {
-    const double k = worldScale(st.doc->world) * sc;
+    const double k = worldScale(st.doc->world) * sc * st.spriteSize;
     spr::Cam c = cam(st, L);
     if (withGround) {
         // gz: altura do chão em (x, y), no sistema do sprite, em relação ao pé dele (o castelo no Penhasco assenta no relevo)
@@ -619,13 +619,15 @@ void Scene::drawRoads(QPainter& p, const SceneState& st)
         if (clipA.isValid() && !r.bb.adjusted(-m, -m, m, m).intersects(clipA)) continue;
         runs.push_back(&r);
     }
+    // o minimapa do Criador (spriteSize < 1) afina as estradas também: as larguras mínimas são pensadas pra janela inteira
+    const double rs = st.spriteSize < 1 ? st.spriteSize * 0.75 : 1.0, kzr = kz * rs;
     auto mk = [](const QColor& c, double w) { QPen pen(c, w); pen.setCapStyle(Qt::RoundCap); pen.setJoinStyle(Qt::RoundJoin); return pen; };
     if (st.spin) {
         // girando: um traço só por estrada, sem borda nem tracejado (o tracejado suavizado é o caro); soltou, volta inteira
         p.setRenderHint(QPainter::Antialiasing, false);
         for (const RoadPlan::Run* rp : runs) {
             if (rp->n < 2) continue;
-            p.strokePath(rp->path, mk(inkM ? inkC : atlas ? rp->s->aFill : rp->s->fill, inkM ? 1.2 * kz : atlas ? 1.5 * kz : rp->inner));
+            p.strokePath(rp->path, mk(inkM ? inkC : atlas ? rp->s->aFill : rp->s->fill, inkM ? 1.2 * kzr : atlas ? 1.5 * kzr : (rp->inner * rs)));
         }
         p.restore();
         return;
@@ -634,30 +636,30 @@ void Scene::drawRoads(QPainter& p, const SceneState& st)
     for (const RoadPlan::Run* rp : runs) {
         const RoadPlan::Run& r = *rp;
         if (r.n < 2) continue;
-        const double lw = inkM ? (r.kind == QLatin1String("royal") ? 5.2 : 3.4) * kz : r.inner + std::max(1.6 * std::min(kz, 1.4), r.inner * 0.35);
+        const double lw = inkM ? (r.kind == QLatin1String("royal") ? 5.2 : 3.4) * kzr : (r.inner * rs) + std::max(1.6 * std::min(kzr, 1.4), (r.inner * rs) * 0.35);
         p.strokePath(r.path, mk(inkM ? rgbA(P->paper, 0.85) : atlas ? r.s->aEdge : r.s->edge, lw));
     }
     for (const RoadPlan::Run* rp : runs) {
         const RoadPlan::Run& r = *rp;
         if (r.n < 2) continue;
         const bool trail = r.kind == QLatin1String("trail"), royal = r.kind == QLatin1String("royal");
-        const double lw = inkM ? (royal ? 3.2 : trail ? 0.9 : 1.2) * kz : atlas ? (royal ? 2.4 : trail ? 1.1 : 1.5) * kz : r.inner;
+        const double lw = inkM ? (royal ? 3.2 : trail ? 0.9 : 1.2) * kzr : atlas ? (royal ? 2.4 : trail ? 1.1 : 1.5) * kzr : (r.inner * rs);
         QPen pen = mk(inkM ? inkC : atlas ? r.s->aFill : r.s->fill, lw);
         // trilha é sempre tracejada; a estrada, só de longe (o símbolo de sempre); na Tinta, traço de pena
         QVector<qreal> dash;
-        if (inkM) { if (trail) dash = { 1 * kz, 2.6 * kz }; else if (!royal) dash = { 5 * kz, 3 * kz }; }
-        else if (trail) dash = { 2.4 * kz, 2.2 * kz };
-        else if (!royal && !near && !atlas) dash = { 5 * kz, 3 * kz };
+        if (inkM) { if (trail) dash = { 1 * kzr, 2.6 * kzr }; else if (!royal) dash = { 5 * kzr, 3 * kzr }; }
+        else if (trail) dash = { 2.4 * kzr, 2.2 * kzr };
+        else if (!royal && !near && !atlas) dash = { 5 * kzr, 3 * kzr };
         if (!dash.isEmpty()) { for (qreal& d : dash) d /= std::max(0.01, lw); pen.setDashPattern(dash); pen.setCapStyle(Qt::RoundCap); }
         p.strokePath(r.path, pen);
-        if (inkM && royal) p.strokePath(r.path, mk(paperC, 1.3 * kz));   // estrada real: linha dupla
+        if (inkM && royal) p.strokePath(r.path, mk(paperC, 1.3 * kzr));   // estrada real: linha dupla
     }
     if (near && !flat) {
         for (const RoadPlan::Run* rp : runs) {
             const RoadPlan::Run& r = *rp;
             if (r.n < 2 || r.kind == QLatin1String("trail")) continue;
-            if (r.kind == QLatin1String("royal")) p.strokePath(r.path, mk(QColor(250, 246, 236, 82), r.inner * 0.42));   // calçada abaulada: o meio mais claro
-            else p.strokePath(r.path, mk(QColor(150, 118, 80, 128), std::max(0.6, r.inner * 0.22)));             // sulco das carroças no meio
+            if (r.kind == QLatin1String("royal")) p.strokePath(r.path, mk(QColor(250, 246, 236, 82), (r.inner * rs) * 0.42));   // calçada abaulada: o meio mais claro
+            else p.strokePath(r.path, mk(QColor(150, 118, 80, 128), std::max(0.6, (r.inner * rs) * 0.22)));             // sulco das carroças no meio
         }
     }
     p.restore();
@@ -841,12 +843,12 @@ void Scene::drawSprites(QPainter& p, const SceneState& st)
                 if (inkStride > 1 && static_cast<int>(std::floor(o.v * 997)) % inkStride) continue;
                 const auto g = ground(st, o.x, o.y, 7);
                 if (!g || !g->vis || out(*g)) continue;
-                spr::inkGlyph(p, o.type, g->X, g->Y, k * (topoM ? 1.1 : 1.35) * std::sqrt(ks), o.v, pen ? &*pen : nullptr);
+                spr::inkGlyph(p, o.type, g->X, g->Y, k * (topoM ? 1.1 : 1.35) * std::sqrt(ks) * st.spriteSize, o.v, pen ? &*pen : nullptr);
                 continue;
             }
             const auto g = ground(st, o.x, o.y, 7);
             if (!g || !g->vis || out(*g)) continue;
-            if (atlas) { spr::atlasGlyph(p, o.type, g->X, g->Y, k); continue; }
+            if (atlas) { spr::atlasGlyph(p, o.type, g->X, g->Y, k * st.spriteSize); continue; }
             // carimbo já no tamanho da tela, colado no pixel inteiro (sem esticar: o caminho rápido do Qt)
             const double ppw = st.zoom * o.s * ks;
             const spr::FloraImg& img = spr::floraStamp(o.type, o.v, st.pitch, ppw * dpr, sun.mirror);
