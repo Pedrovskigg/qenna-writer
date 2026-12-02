@@ -1,6 +1,31 @@
 {
   "recados": [
     {
+      "id": "2026-12-estrelas",
+      "date": "2026-12-02",
+      "tag": {
+        "pt": "Em construção",
+        "en": "In the works",
+        "es": "En construcción",
+        "it": "In lavorazione",
+        "fr": "En chantier"
+      },
+      "title": {
+        "pt": "World Builder: Agora é a vez das estrelas!",
+        "en": "World Builder: Now it's the stars' turn!",
+        "es": "World Builder: ¡Ahora es el turno de las estrellas!",
+        "it": "World Builder: Ora tocca alle stelle!",
+        "fr": "World Builder : C'est au tour des étoiles !"
+      },
+      "body": {
+        "pt": "Amigos, o novo Criador de Mundos já está praticamente pronto para projetos de fantasia. Inclusive, a integração dele com os mapas foi um SUCESSO ABSOLUTO: está lindo e funcional. Talvez uma ou outra aresta para lixar, mas está incrível. Mal posso esperar para vocês verem!\nAgora, o foco do resto da semana será o mapa galáctico. A ideia é integrá-lo também ao Criador de Mundos, com a mesma profundidade e liberdade criativa que o novo Criador tem, mas sem abrir mão, claro, da diversão que só o mapa galáctico tem.\nAinda estou avaliando como as coisas vão girar (hehehe, não resisti), mas acreditem: vai dar muito bom!\nAh! A versão 2.8 do Qenna alcançou o recorde de downloads da 2.5, ou seja, a versão atual provavelmente será a mais baixada da história do Qenna... INSANO! Agradeço a todos pelo apoio e pelas mensagens de carinho, de verdade. Construir o Qenna por si só já é algo ótimo, mas construir com vocês é ainda mais especial ❤️\nBeijos e cheiros,",
+        "en": "Friends, the new World Builder is pretty much ready for fantasy projects. And its integration with the maps was an ABSOLUTE SUCCESS: it's beautiful and it works. Maybe a rough edge or two left to sand down, but it's amazing. I can't wait for you to see it!\nNow, the focus for the rest of the week will be the galaxy map. The idea is to bring it into the World Builder too, with the same depth and creative freedom the new World Builder has, without giving up, of course, the fun that only the galaxy map has.\nI'm still figuring out how things will turn out (hehehe, couldn't resist), but trust me: it's going to be great!\nOh! Qenna 2.8 has matched the download record of 2.5, which means the current version will probably be the most downloaded in Qenna's history... INSANE! Thank you all for the support and the kind messages, truly. Building Qenna is great on its own, but building it with you is even more special ❤️\nHugs and kisses,",
+        "es": "Amigos, el nuevo Creador de Mundos ya está prácticamente listo para proyectos de fantasía. Además, su integración con los mapas fue un ÉXITO ABSOLUTO: está precioso y funciona. Tal vez quede alguna que otra arista por pulir, pero está increíble. ¡No veo la hora de que lo vean!\nAhora, el foco del resto de la semana será el mapa galáctico. La idea es integrarlo también al Creador de Mundos, con la misma profundidad y libertad creativa que tiene el nuevo Creador, pero sin renunciar, claro, a la diversión que solo el mapa galáctico tiene.\nTodavía estoy viendo cómo van a girar las cosas (jejeje, no pude resistirme), pero créanme: ¡va a salir muy bien!\n¡Ah! La versión 2.8 de Qenna alcanzó el récord de descargas de la 2.5, o sea, la versión actual probablemente será la más descargada de la historia de Qenna... ¡UNA LOCURA! Gracias a todos por el apoyo y por los mensajes de cariño, de verdad. Construir Qenna ya es algo genial por sí solo, pero construirlo con ustedes es todavía más especial ❤️\nBesos y abrazos,",
+        "it": "Amici, il nuovo Creatore di Mondi è praticamente pronto per i progetti fantasy. Anzi, la sua integrazione con le mappe è stata un SUCCESSO ASSOLUTO: è bellissima e funziona. Forse c'è ancora qualche spigolo da limare, ma è incredibile. Non vedo l'ora che lo vediate!\nOra, il resto della settimana sarà dedicato alla mappa galattica. L'idea è integrarla anche nel Creatore di Mondi, con la stessa profondità e libertà creativa del nuovo Creatore, ma senza rinunciare, ovviamente, al divertimento che solo la mappa galattica sa dare.\nSto ancora valutando come gireranno le cose (eheh, non ho resistito), ma credetemi: verrà benissimo!\nAh! La versione 2.8 di Qenna ha raggiunto il record di download della 2.5, quindi la versione attuale sarà probabilmente la più scaricata della storia di Qenna... PAZZESCO! Grazie a tutti per il supporto e per i messaggi affettuosi, davvero. Costruire Qenna è già bellissimo di per sé, ma costruirlo con voi è ancora più speciale ❤️\nBaci e abbracci,",
+        "fr": "Les amis, le nouveau Créateur de Mondes est pratiquement prêt pour les projets de fantasy. D'ailleurs, son intégration avec les cartes a été un SUCCÈS TOTAL : c'est beau et ça marche. Il reste peut-être une ou deux aspérités à poncer, mais c'est incroyable. J'ai hâte que vous voyiez ça !\nMaintenant, le reste de la semaine sera consacré à la carte galactique. L'idée est de l'intégrer elle aussi au Créateur de Mondes, avec la même profondeur et la même liberté créative que le nouveau Créateur, sans renoncer, bien sûr, au plaisir que seule la carte galactique offre.\nJe suis encore en train de voir comment les choses vont tourner (héhé, je n'ai pas pu résister), mais croyez-moi : ça va être génial !\nAh ! La version 2.8 de Qenna a égalé le record de téléchargements de la 2.5, autrement dit la version actuelle sera probablement la plus téléchargée de l'histoire de Qenna... DINGUE ! Merci à tous pour votre soutien et vos messages adorables, vraiment. Construire Qenna est déjà génial en soi, mais le construire avec vous, c'est encore plus spécial ❤️\nBisous,"
+      }
+    },
+    {
       "id": "2026-11-criador-3",
       "date": "2026-11-30",
       "tag": {
