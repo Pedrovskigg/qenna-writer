@@ -53,7 +53,7 @@ void Doc::generate(const GalOpts& o)
     placeIds.clear(); userNames.clear(); regions.clear(); groups.clear(); docs.clear(); builds.clear(); labels.clear(); hidden.clear();
     addedBatches.clear();
     veiled.clear(); autoSys.clear();
-    solo.clear(); ghosts.clear(); capitals.clear(); fichas.clear(); fichasGen.clear(); linkTypes.clear();
+    solo.clear(); ghosts.clear(); capitals.clear(); fichas.clear(); fichasGen.clear(); linkTypes.clear(); casa.clear();
     seq = 1;
     simT = 0;
     if (!o.preset.isEmpty()) applyPreset();
@@ -101,7 +101,7 @@ void Doc::rekey(const QString& from, const QString& to)
         h = out;
     };
     const auto remapSet = [&](QSet<QString>& s) { QSet<QString> out; for (const QString& k : s) out.insert(map(k)); s = out; };
-    remapHash(userNames); remapHash(placeIds); remapHash(fichas); remapHash(fichasGen);
+    remapHash(userNames); remapHash(placeIds); remapHash(fichas); remapHash(fichasGen); remapHash(casa);
     remapSet(hidden); remapSet(ghosts); remapSet(capitals);
     for (auto& d : docs) d->owner = map(d->owner);
     for (auto& g : groups) g->parent = map(g->parent);

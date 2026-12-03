@@ -7,6 +7,7 @@
 #include "GalaxyCanvas.h"
 #include "../carto/CartoExplore.h"
 
+#include <QDateTime>
 #include <QFrame>
 #include <QHash>
 #include <QPixmap>
@@ -49,6 +50,8 @@ public:
     QString displayName() { return m_doc.gal ? m_doc.labelOf(QStringLiteral("GAL")) : QString(); }
     void closeMap();                                               // salva e larga
     void saveNow();
+    void revealPlace(const QString& placeId);                      // vai até o astro desse lugar ("" = fica onde está)
+    void reloadIfChanged();                                        // o Criador de Mundos mexe no mesmo arquivo
     void applyTheme();
     QString mapPath() const { return m_path; }
     bool isOpen() const { return m_doc.gal != nullptr; }
@@ -59,6 +62,11 @@ public:
     void beginRename() { renameGalaxy(); }
     void forgetFile() { m_saveTimer->stop(); m_path.clear(); }   // o arquivo vai ser apagado: não grava mais
     bool handleKey(QKeyEvent* e);
+    // Morando na aba Galáxia do Criador de Mundos (só o Navegador): sem a lista de mapas, e com a porta pra ficha.
+    void setEmbedded();
+    QString selectedKey() const;
+    void revealKey(const QString& key);
+    std::function<void(const QString& key, bool near)> openSheet;
 
     // o painel do Mapa preenche: a lista de mapas do projeto e o que fazer com ela
     std::function<void(QMenu&)> fillMapMenu;
@@ -71,8 +79,13 @@ protected:
     void resizeEvent(QResizeEvent*) override;
     void keyPressEvent(QKeyEvent*) override;
     bool eventFilter(QObject* o, QEvent* e) override;
+    void changeEvent(QEvent* e) override;
+    void showEvent(QShowEvent* e) override;
+    void hideEvent(QHideEvent* e) override;
 
 private:
+    void stampFile();
+    bool diskChanged() const;   // outra janela gravou por cima do que este painel leu
     friend class Caderno;
     friend class Livre;
     // montagem (GalaxyPanel.cpp)
@@ -260,6 +273,9 @@ private:
     carto::ProjectLink m_link;
     Canvas* m_canvas = nullptr;
     QTimer* m_saveTimer = nullptr;
+    QDateTime m_stamp;          // a cara do arquivo na última vez que este painel leu ou gravou
+    qint64 m_stampSize = -1;
+    bool m_unsaved = false;
     QTimer* m_uiTimer = nullptr;
     QString m_tool = QStringLiteral("pan");
     QString m_ui = QStringLiteral("astro");
@@ -271,6 +287,7 @@ private:
     QLabel* m_sub = nullptr;
     QLineEdit* m_titleEdit = nullptr;
     QToolButton* m_menuBtn = nullptr;
+    bool m_embedded = false;
     QFrame* m_cbar = nullptr;
     QFrame* m_cbarSep = nullptr;
     QToolButton *m_panBtn = nullptr, *m_fitBtn = nullptr, *m_rulerBtn = nullptr, *m_cadernoBtn = nullptr, *m_exportBtn = nullptr, *m_setBtn = nullptr, *m_helpBtn = nullptr;

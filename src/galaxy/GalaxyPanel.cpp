@@ -1,4 +1,5 @@
 #include "GalaxyPanel.h"
+#include "../carto/CartoPanel.h"
 #include "GalaxyCaderno.h"
 #include "GalaxyLivre.h"
 
@@ -587,7 +588,7 @@ void Panel::applyTheme()
 {
     const QColor a = Theme::toColor(Theme::accentDefault());
     const QString soft = QStringLiteral("rgba(%1,%2,%3,0.18)").arg(a.red()).arg(a.green()).arg(a.blue());
-    setStyleSheet(Theme::qss(QStringLiteral(
+    setStyleSheet((m_embedded ? carto::Panel::chromeQss() : QString()) + Theme::qss(QStringLiteral(
         "QWidget#galaxyPanel { background: %8; }"
         "QFrame#gmPeek { background: %1; border: 1px solid %2; border-radius: 12px; }"
         "QPushButton#gmHabRow { background: transparent; border: none; border-radius: 8px; text-align: left; }"
@@ -683,6 +684,9 @@ bool Panel::openFile(const QString& path, const QString& name)
     if (!opened) return false;
     m_path = path;
     m_name = name;
+    stampFile();
+    const QString given = m_doc.userNames.value(QStringLiteral("GAL"));   // o Criador de Mundos também dá nome à galáxia
+    if (!given.isEmpty() && given != m_name) setMapName(given);
     afterOpen();
     if (m_doc.opts.free) openLivre(QString());
     const QJsonObject v = root[QStringLiteral("ui")].toObject();
@@ -698,6 +702,8 @@ void Panel::startNew(const GalOpts& opts, const QString& path, const QString& na
     if (!name.isEmpty()) m_doc.userNames.insert(QStringLiteral("GAL"), name);
     m_path = path;
     m_name = name;
+    m_stamp = QDateTime();
+    m_stampSize = -1;
     afterOpen();
     saveNow();
     if (opts.organic) emit m_canvas->toast(tr("Semeação Orgânica: abra Territórios e semeie o primeiro sistema."), false);
@@ -773,20 +779,90 @@ void Panel::flushDocSave()
     if (m_docProjectDirty && m_link.save) m_link.save();
     m_docProjectDirty = false;
 }
+void Panel::stampFile()
+{
+    m_unsaved = false;
+    const QFileInfo fi(m_path);
+    m_stamp = fi.lastModified();
+    m_stampSize = fi.size();
+}
+bool Panel::diskChanged() const
+{
+    if (!m_stamp.isValid()) return false;
+    const QFileInfo fi(m_path);
+    return !fi.exists() || fi.lastModified() != m_stamp || fi.size() != m_stampSize;
+}
+// O mesmo arquivo abre no Criador de Mundos. Quem sai de foco grava e quem entra lê de novo, então os dois nunca
+// têm coisa por gravar ao mesmo tempo.
+void Panel::changeEvent(QEvent* e)
+{
+    QWidget::changeEvent(e);
+    if (e->type() != QEvent::ActivationChange || !isOpen() || !isVisible()) return;
+    if (isActiveWindow()) QTimer::singleShot(0, this, &Panel::reloadIfChanged);   // o Qt avisa quem entra antes de quem sai
+    else if (m_saveTimer->isActive()) saveNow();
+}
+void Panel::showEvent(QShowEvent* e) { QWidget::showEvent(e); reloadIfChanged(); }
+void Panel::hideEvent(QHideEvent* e)
+{
+    QWidget::hideEvent(e);
+    if (isOpen() && m_unsaved) saveNow();
+}
+void Panel::revealPlace(const QString& placeId)
+{
+    const QString key = isOpen() && !placeId.isEmpty() ? keyOfPlace(placeId) : QString();
+    if (key.isEmpty()) return;
+    if (livreShown()) openLivre(key);
+    else m_canvas->select(key, true);
+}
+void Panel::setEmbedded()
+{
+    m_embedded = true;
+    m_menuBtn->hide();
+    if (auto* l = m_titlePill->layout()) l->setContentsMargins(14, 6, 14, 6);
+    applyTheme();
+    positionOverlays();
+}
+QString Panel::selectedKey() const { return isOpen() ? m_canvas->sel : QString(); }
+void Panel::revealKey(const QString& key)
+{
+    if (!isOpen() || !m_doc.resolve(key)) return;
+    m_canvas->select(key, true);
+    if (key == QLatin1String("GAL")) return;
+    // chega com o painel do astro aberto
+    if (m_tool == QLatin1String("pan")) setTool(QStringLiteral("explore"));
+    openPanel();
+}
+void Panel::reloadIfChanged()
+{
+    if (!isOpen() || m_path.isEmpty() || m_unsaved || !diskChanged() || !QFileInfo::exists(m_path)) return;
+    const QString path = m_path, name = m_name, sel = m_canvas->sel;
+    const Canvas::Cam cam = m_canvas->cam;
+    const bool livre = livreShown();
+    if (!openFile(path, name)) return;
+    m_canvas->cam = cam;
+    if (m_doc.resolve(sel)) m_canvas->select(sel, false);
+    if (livre) openLivre(m_doc.resolve(sel) ? sel : QString());
+    else if (livreShown()) closeLivre();
+    m_canvas->docChanged();
+}
 void Panel::saveNow()
 {
+    const bool dirty = m_unsaved;
     m_saveTimer->stop();
+    m_unsaved = false;
     flushDocSave();
     if (!m_doc.gal || m_path.isEmpty()) return;
+    // nada mudou aqui (ou quem está na frente é a outra janela) e mudou no disco: o disco manda
+    if (diskChanged() && (!dirty || !isActiveWindow())) return;
     QJsonObject o = m_doc.toJson();
     QJsonObject ui;
     ui[QStringLiteral("view")] = m_canvas->view;
     o[QStringLiteral("ui")] = ui;
     QSaveFile f(m_path);
-    if (f.open(QIODevice::WriteOnly)) { f.write(QJsonDocument(o).toJson(QJsonDocument::Compact)); f.commit(); }
+    if (f.open(QIODevice::WriteOnly)) { f.write(QJsonDocument(o).toJson(QJsonDocument::Compact)); if (f.commit()) stampFile(); }
 }
 // Toda edição do documento passa aqui: o que mudou também precisa aparecer, mesmo com o mapa parado.
-void Panel::scheduleSave() { m_saveTimer->start(); if (m_canvas) m_canvas->markDirty(); }
+void Panel::scheduleSave() { m_unsaved = true; m_saveTimer->start(); if (m_canvas) m_canvas->markDirty(); }
 void Panel::setProjectLink(const carto::ProjectLink& link) { m_link = link; }
 int Panel::systemCount() const
 {
@@ -964,6 +1040,8 @@ void Panel::syncScale()
         m_scaleText->setText(tr("Órbitas em esquema"));
         m_scaleBar->hide();
         m_scale->adjustSize();
+        m_scale->move(width() - 20 - m_scale->width(), m_scale->y());
+        m_scale->setVisible(!m_scale->geometry().intersects(m_cbar->geometry()));   // janela baixa: a barra da direita manda
         return;
     }
     const double target = 110 / z * ly, p = std::pow(10, std::floor(std::log10(target)));
@@ -974,6 +1052,7 @@ void Panel::syncScale()
     m_scaleText->setText(v >= 1000 ? tr("%1 mil anos-luz").arg(nf(v / 1000, 0)) : tr("%1 anos-luz").arg(nf(v, 0)));
     m_scale->adjustSize();
     m_scale->move(width() - 20 - m_scale->width(), m_scale->y());
+    m_scale->setVisible(!m_scale->geometry().intersects(m_cbar->geometry()));
 }
 void Panel::syncFocusBar()
 {

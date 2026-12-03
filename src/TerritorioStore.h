@@ -99,6 +99,12 @@ public:
 
     // CRUD — territórios
     QString addTerritorio(const QString& name);
+    // Lugar provisório (Criador, galáxia): o astro que só foi clicado. Existe pra ficha abrir, mas não vai pro disco
+    // nem aparece em territorios(); a primeira coisa escrita nele faz virar de verdade (promoted).
+    QString addProvisional(const QString& name);
+    void renameProvisional(const QString& id, const QString& name);
+    bool isProvisional(const QString& id) const;
+    void promote(const QString& id) { findTerritorio(id); save(); emit changed(); }
     bool updateTerritorio(const QString& id, const QString& name);
     bool updateTerritorioContent(const QString& id, const QString& content);
     bool updateTerritorioAvatar(const QString& id, const QString& avatarDataUrl);
@@ -138,6 +144,7 @@ public:
 
 signals:
     void changed();
+    void promoted(const QString& id);   // o lugar provisório virou de verdade
 
 private:
     Territorio* findTerritorio(const QString& id);
@@ -151,5 +158,6 @@ private:
 
     QString m_root;
     QList<Territorio> m_territorios;
+    QList<Territorio> m_provisional;
     QList<TerritorioLink> m_links;
 };

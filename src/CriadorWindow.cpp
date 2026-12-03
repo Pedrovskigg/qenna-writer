@@ -1,5 +1,8 @@
 #include "CriadorWindow.h"
+#include "CriadorGalaxy.h"
 #include "CriadorMap.h"
+#include "CriadorStrip.h"
+#include "CriadorTree.h"
 
 #include "ArticlePane.h"
 #include "WorldViews.h"
@@ -8,6 +11,7 @@
 #include <QStackedWidget>
 #include <QSet>
 #include <QSettings>
+#include <QShortcut>
 #include <QSplitter>
 
 #include "FlowLayout.h"
@@ -351,6 +355,7 @@ CriadorWindow::CriadorWindow(const WorldCatalog::Sources& sources, QWidget* pare
     m_collapseTimer->setSingleShot(true);
     connect(m_collapseTimer, &QTimer::timeout, this, [this]() { setCollapsed(m_pendingCollapse); });
     buildUi();
+    setupGalaxy();
     applyTheme();
     connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, [this]() { applyTheme(); refreshAll(); });
     setSources(sources);
@@ -359,6 +364,8 @@ CriadorWindow::CriadorWindow(const WorldCatalog::Sources& sources, QWidget* pare
 void CriadorWindow::setSources(const WorldCatalog::Sources& sources)
 {
     if (m_article) { m_article->flush(); m_article->setOwner(QString()); }
+    flushGalaxy();
+    closeLive(sources.root);
     m_catalog.setSources(sources);
     if (m_map) m_map->setProject(sources.root, sources.places);
     m_book.invalidateNames();
@@ -366,6 +373,9 @@ void CriadorWindow::setSources(const WorldCatalog::Sources& sources)
     m_selected.clear();
     m_yearTouched = false;
     m_year = m_catalog.defaultYear();
+    m_treeRow.clear();
+    m_galaxy->setProject(sources.root, sources.places, sources.world);
+    syncGalaxyMode();
     refreshAll();
 }
 
@@ -390,6 +400,11 @@ void CriadorWindow::scheduleRefresh()
 void CriadorWindow::changeEvent(QEvent* event)
 {
     QWidget::changeEvent(event);
+    // a galáxia é dos dois: quem sai de foco grava, quem entra lê de novo
+    if (event->type() == QEvent::ActivationChange && m_galaxy) {
+        if (!isActiveWindow()) m_galaxy->flush();
+        else QTimer::singleShot(0, this, [this]() { m_galaxy->refresh(); syncGalaxyMode(); });   // o Qt avisa quem entra antes de quem sai
+    }
     // voltou pro Criador (o Mapa grande pode ter gravado): o mapa da faixa lê de novo se mudou
     if (event->type() == QEvent::ActivationChange && isActiveWindow() && m_map) {
         const bool before = m_map->available();
@@ -401,6 +416,7 @@ void CriadorWindow::changeEvent(QEvent* event)
 void CriadorWindow::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
+    if (m_galaxy) { m_galaxy->refresh(); syncGalaxyMode(); }
     if (m_map) {
         // o Mapa pode ter gravado enquanto o Criador estava fechado
         const bool before = m_map->available();
@@ -466,6 +482,7 @@ void CriadorWindow::buildUi()
     root->addWidget(bar);
 
     auto* body = new QWidget(this);
+    m_body = body;
     auto* hl = new QHBoxLayout(body);
     hl->setContentsMargins(0, 0, 0, 0);
     hl->setSpacing(0);
@@ -724,6 +741,7 @@ void CriadorWindow::buildUi()
 void CriadorWindow::hideEvent(QHideEvent* event)
 {
     if (m_article) m_article->flush();
+    if (m_galaxy) m_galaxy->flush();
     QWidget::hideEvent(event);
 }
 
@@ -741,9 +759,13 @@ bool CriadorWindow::eventFilter(QObject* watched, QEvent* event)
         applyLeftSizes();
         return true;
     }
+    if (m_strip && (watched == m_body || watched == m_stripSlot) && (event->type() == QEvent::Resize || event->type() == QEvent::Move || event->type() == QEvent::Show || event->type() == QEvent::Hide)) {
+        if (watched == m_body) placeStrip();
+        QTimer::singleShot(0, this, &CriadorWindow::placeStrip);   // depois que o layout se acomoda
+    }
     if (watched == m_cartoMapHost && event->type() == QEvent::Resize) layoutCarto();
     if ((watched == m_mapDock || watched == m_mapBody) && (event->type() == QEvent::Resize || event->type() == QEvent::Move || event->type() == QEvent::Show)) placeMapGrip();
-    if (event->type() == QEvent::Enter && (m_minimapOn || m_inCarto)) return QWidget::eventFilter(watched, event);   // nada recolhe
+    if (event->type() == QEvent::Enter && (fixedLeft() || m_inCarto)) return QWidget::eventFilter(watched, event);   // nada recolhe
     if (event->type() == QEvent::Enter) {
         if (watched == m_main) { m_pendingCollapse = true; m_collapseTimer->start(260); }
         else if (watched == m_rail || watched == m_listPane) { m_pendingCollapse = false; m_collapseTimer->start(110); }
@@ -753,7 +775,7 @@ bool CriadorWindow::eventFilter(QObject* watched, QEvent* event)
 
 void CriadorWindow::setCollapsed(bool collapsed)
 {
-    if (m_minimapOn || m_inCarto) collapsed = false;   // com minimapa a coluna fica como no Lab
+    if (fixedLeft() || m_inCarto) collapsed = false;   // com minimapa a coluna fica como no Lab
     if (m_collapsed == collapsed) return;
     m_collapsed = collapsed;
     const auto animate = [this](QPropertyAnimation*&, QWidget* w, int to) {
@@ -778,6 +800,7 @@ void CriadorWindow::setCollapsed(bool collapsed)
 void CriadorWindow::applyTheme()
 {
     if (m_article) m_article->applyTheme();
+    applyGalaxyTheme();
     const Theme::MiraTheme& t = th();
     if (m_map) m_map->setFrameColors(tc(t.appBackground), tc(t.textPrimary), tc(t.textMuted));
     setStyleSheet(QStringLiteral(
@@ -856,6 +879,19 @@ void CriadorWindow::applyTheme()
         "#crCartoBar QToolButton:checked{color:%10;background:%8;}"
         "QToolButton#crCartoBtn{background:rgba(20,20,19,.82);border:1px solid rgba(236,233,225,.18);border-radius:8px;color:#ece9e1;font-size:13px;padding:5px 10px;}"
         "QToolButton#crCartoBtn:hover{border-color:%10;}"
+        // a casa da galáxia
+        "#crTree{background:transparent;border:0;}"
+        "QToolButton#crAstro{background:%2;border:1px solid %5;border-radius:9px;color:%3;font-size:14px;padding:3px 10px 3px 5px;}"
+        "QToolButton#crAstro:hover{border-color:%10;}"
+        "QToolButton#crAstroAdd{background:transparent;border:1px dashed %6;border-radius:9px;color:%4;font-size:14px;padding:6px 10px;}"
+        "QToolButton#crAstroAdd:hover{border-color:%10;color:%3;}"
+        "#crNearPage{background:%1;border-left:1px solid %6;}"
+        "#crNearTabs{background:%2;border-bottom:1px solid %5;}"
+        "QToolButton#crNearTab{background:transparent;border:0;border-radius:8px;color:%4;font-size:14px;padding:7px 14px;}"
+        "QToolButton#crNearTab:hover{color:%3;} QToolButton#crNearTab:checked{color:%3;background:%7;border-bottom:2px solid %10;}"
+        "QToolButton#crSwText{background:transparent;border:1px solid %6;border-radius:9px;color:%3;font-size:13px;padding:0 10px;}"
+        "QToolButton#crSwText:hover{background:%7;} QToolButton#crSwText:checked{border-color:%10;background:%8;}"
+        "QToolButton#crTech{background:transparent;border:0;color:%10;font-weight:600;font-size:12px;padding:6px 0 0 0;}"
         "QComboBox#crCombo,QSpinBox#crSpin{background:%9;color:%3;border:1px solid %6;border-radius:6px;padding:2px 6px;}"
         "QLabel#crEmpty{color:%4;font-size:14px;padding:30px;}"
         "QSplitter#crSplit::handle{background:qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 transparent,stop:0.44 transparent,stop:0.45 %5,stop:0.55 %5,stop:0.56 transparent,stop:1 transparent);}"
@@ -866,20 +902,39 @@ void CriadorWindow::applyTheme()
              t.accentDefault));
 }
 
-void CriadorWindow::flash(const QString& msg)
+void CriadorWindow::flash(const QString& msg, const QString& action, std::function<void()> onAction)
 {
     if (!m_toast) {
+        m_toastTimer = new QTimer(this);
+        m_toastTimer->setSingleShot(true);
         m_toast = new QLabel(this);
         m_toast->setObjectName(QStringLiteral("crToast"));
         m_toast->setWordWrap(true);
         m_toast->setMaximumWidth(420);
+        connect(m_toastTimer, &QTimer::timeout, m_toast, &QWidget::hide);
+        connect(m_toast, &QLabel::linkActivated, this, [this]() {
+            m_toast->hide();
+            const auto fn = m_toastAction;
+            m_toastAction = {};
+            if (fn) fn();
+        });
     }
-    m_toast->setText(msg);
+    m_toastAction = onAction;
+    m_toast->setTextFormat(action.isEmpty() ? Qt::AutoText : Qt::RichText);
+    m_toast->setText(action.isEmpty() ? msg : QStringLiteral("%1 <a href=\"x\" style=\"color:%2;font-weight:600;text-decoration:none;\">%3</a>").arg(msg.toHtmlEscaped(), th().accentDefault, action.toHtmlEscaped()));
+    m_toast->setMinimumWidth(0);
+    {   // o Qt quebra cedo demais: usa a largura até 420
+        m_toast->ensurePolished();
+        m_toast->setMinimumWidth(qMin(420, QFontMetrics(m_toast->font()).horizontalAdvance(msg + QLatin1Char(' ') + action) + 48));
+    }
     m_toast->adjustSize();
-    m_toast->move(width() - m_toast->width() - 20, 62);
+    // de perto, no alto e no meio do que está à vista: o canto é da Página
+    const bool near = m_strip && m_strip->isVisible() && m_strip->isNear();
+    if (near) m_toast->move(m_body->mapTo(this, QPoint((m_body->width() - (m_pageIn ? m_pageW : 0) - m_toast->width()) / 2, 18)));
+    else m_toast->move(width() - m_toast->width() - 20, 62);
     m_toast->show();
     m_toast->raise();
-    QTimer::singleShot(4500, m_toast, &QWidget::hide);
+    m_toastTimer->start(action.isEmpty() ? 4500 : 7000);
 }
 
 void CriadorWindow::setReaderMode(bool on)
@@ -908,6 +963,7 @@ void CriadorWindow::rebuildTabs()
     QList<QPair<QString, QString>> tabs{{QStringLiteral("ficha"), tr("Ficha")}, {QStringLiteral("fam"), tr("Família")},
                                         {QStringLiteral("fac"), tr("Facções")}, {QStringLiteral("cal"), tr("Calendário")},
                                         {QStringLiteral("coer"), tr("Coerência")}};
+    if (m_galaxyOn) tabs.append({ QStringLiteral("gal"), tr("Galáxia") });
     if (m_minimapOn) tabs.append({ QStringLiteral("mapa"), tr("Mapa") });   // = Expandir: a Mesa do cartógrafo
     for (const auto& t : tabs) {
         auto* b = new QToolButton(m_tabs);
@@ -940,6 +996,16 @@ void CriadorWindow::rebuildView()
         m_view = QStringLiteral("ficha");
     }
     leaveCarto();
+    if (m_view == QStringLiteral("gal") && !m_galaxyOn) m_view = QStringLiteral("ficha");
+    if (m_view != QStringLiteral("ficha") && m_strip) { m_strip->setNear(false, true); m_strip->hide(); }
+    if (m_view != QStringLiteral("gal")) leaveLive();
+    if (m_esc) m_esc->setEnabled((m_view == QStringLiteral("gal") && !liveMode()) || m_strip->isNear());   // no Navegador, o Esc é do mapa
+    if (m_galaxyOn) m_leftSplit->setVisible(m_view != QStringLiteral("gal"));   // a galáxia fica com a largura toda
+    if (m_view == QStringLiteral("gal")) {
+        m_stack->setCurrentWidget(m_galPage);
+        enterLive();
+        return;
+    }
     if (m_view == QStringLiteral("coer")) {
         m_stack->setCurrentWidget(m_coerPage);
         rebuildCoherence();
@@ -976,6 +1042,7 @@ void CriadorWindow::rebuildView()
         return;
     }
     m_stack->setCurrentWidget(m_fichaPage);
+    placeStrip();
 }
 
 QWidget* CriadorWindow::buildAlertCard(const WorldCatalog::Alert& a, bool compact)
@@ -2133,8 +2200,9 @@ void CriadorWindow::rebuildRail()
         const QColor ic = k == m_kind ? tc(th().accentDefault) : tc(th().textMuted);
         b->setIcon(QIcon(WorldCatalog::kindIcon(k, ic, 18, dpr)));
         b->setIconSize(QSize(18, 18));
-        b->setText(QStringLiteral("%1   %2").arg(WorldCatalog::kindPlural(k)).arg(m_catalog.entries(k).size()));
-        b->setToolTip(WorldCatalog::kindPlural(k));
+        const QString plural = m_galaxyOn && k == K::Place ? tr("Astros") : WorldCatalog::kindPlural(k);
+        b->setText(QStringLiteral("%1   %2").arg(plural).arg(m_catalog.entries(k).size()));
+        b->setToolTip(plural);
         connect(b, &QToolButton::clicked, this, [this, k]() { selectKind(k); });
         m_railLayout->addWidget(b);
     }
@@ -2208,6 +2276,14 @@ void CriadorWindow::rebuildList()
     m_newBtn->setVisible(WorldCatalog::canCreate(m_kind));
     refreshTrashButton();
     m_newBtn->setToolTip(tr("Nova ficha: %1").arg(WorldCatalog::kindSingular(m_kind).toLower()));
+    m_tree->setVisible(treeShown());
+    m_list->setVisible(!treeShown());
+    if (treeShown()) {
+        m_newBtn->setToolTip(tr("Criar um território, sistema, mundo..."));
+        if (m_selected.isEmpty()) m_selected = m_galaxy->placeOf(QStringLiteral("GAL"));   // nada aberto = a galáxia
+        rebuildTree();
+        return;
+    }
     const auto all = m_catalog.entries(m_kind);
     if (m_selected.isEmpty() && !all.isEmpty()) m_selected = all.first().id;
     const int keep = m_list->verticalScrollBar()->value();
@@ -2264,10 +2340,14 @@ void CriadorWindow::rebuildList()
 void CriadorWindow::rebuildPage()
 {
     const int keep = m_scroll->verticalScrollBar()->value();
+    // quem estava digitando termina antes: o campo vai embora e levaria o texto junto (e o foco cairia no nome da ficha nova)
+    if (QWidget* was = QApplication::focusWidget(); treeShown() && was && m_scroll->widget() && m_scroll->widget()->isAncestorOf(was)) was->clearFocus();
     const auto e = m_catalog.entry(m_kind, m_selected);
     QWidget* page = nullptr;
     if (e) {
         page = buildFicha(*e);
+    } else if (treeShown()) {
+        page = new QWidget;   // a galáxia ainda está abrindo
     } else {
         page = new QWidget;
         auto* l = new QVBoxLayout(page);
@@ -2288,10 +2368,12 @@ void CriadorWindow::rebuildPage()
     m_scroll->verticalScrollBar()->setValue(keep);
     updateMinimap(e);   // antes da faixa: ela olha se o minimapa está à vista
     if (m_header) { m_header->hide(); m_header->deleteLater(); m_header = nullptr; }
-    if (e) { m_header = buildHeader(*e); m_headerLayout->addWidget(m_header); }
+    if (e && !m_galaxyOn) { m_header = buildHeader(*e); m_headerLayout->addWidget(m_header); }   // na galáxia, o título mora na ficha
+    updateStrip(e);
     const QString owner = e ? e->key() : QString();
     m_article->setYear(m_year);
-    m_article->setVisible(e.has_value());
+    if (m_pageIn) syncPage();
+    else m_article->setVisible(e.has_value());
     if (owner != m_article->owner()) m_article->setOwner(owner);
     else m_article->externalChanged();
 }
@@ -2327,6 +2409,7 @@ void CriadorWindow::openPlaceArticle(const QString& placeId, const QString& node
 
 void CriadorWindow::createNew()
 {
+    if (treeShown()) { if (m_galaxy->loaded()) astroNewMenu(); return; }
     const QString base = tr("Nova ficha");
     const QString id = m_catalog.create(m_kind, base);
     if (id.isEmpty()) return;
@@ -2392,7 +2475,7 @@ QWidget* CriadorWindow::addButton(const QString& text, K target, std::function<v
     connect(b, &QToolButton::clicked, this, [this, b, target, onPick]() {
         QMenu menu(b);
         const auto options = m_catalog.entries(target);
-        if (options.isEmpty()) {
+        if (options.isEmpty() && !(target == K::Place && m_galaxyOn)) {
             menu.addAction(tr("Nenhum %1 ainda").arg(WorldCatalog::kindSingular(target).toLower()))->setEnabled(false);
         }
         const qreal dpr = devicePixelRatioF();
@@ -2402,6 +2485,7 @@ QWidget* CriadorWindow::addButton(const QString& text, K target, std::function<v
             const QString id = o.id;
             connect(a, &QAction::triggered, this, [onPick, id]() { onPick(id); });
         }
+        if (target == K::Place) addAstroOptions(&menu, onPick);
         menu.exec(b->mapToGlobal(QPoint(0, b->height())));
     });
     return b;
@@ -2967,7 +3051,7 @@ void CriadorWindow::applyLeftSizes()
 
 void CriadorWindow::applyRailMode()
 {
-    if (m_minimapOn) {
+    if (fixedLeft()) {
         // o Lab aprovado: barra só de ícones, lista aberta, nada recolhe (o minimapa fica sempre à vista)
         m_collapseTimer->stop();
         m_collapsed = false;
@@ -2987,7 +3071,7 @@ void CriadorWindow::applyRailMode()
 void CriadorWindow::updateMinimap(const std::optional<WorldCatalog::Entry>& e)
 {
     CriadorMap* map = ensureMap();
-    const bool avail = map->available();
+    const bool avail = !m_galaxyOn && map->available();
     if (avail != m_minimapOn) {
         m_minimapOn = avail;
         applyRailMode();
@@ -3248,8 +3332,16 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     vl->setContentsMargins(26, 10, 26, 0);
     vl->setSpacing(8);
     WorldStore* w = m_catalog.sources().world;
+    const QString astro = selfAstro(e);
+    if (m_galaxyOn && !m_pageIn) vl->addWidget(buildGalaxyTitle(e));   // na Página, o título já está por cima do planeta
     for (const auto& a : m_catalog.alerts())
         if (a.keys.contains(e.key()) && !m_catalog.isIgnored(a)) vl->addWidget(buildAlertCard(a, true));
+    const auto astroKind = m_galaxy->kindOf(astro);
+    if (!astro.isEmpty() && astroKind != GalaxyWorld::Kind::Region && astroKind != GalaxyWorld::Kind::Galaxy) vl->addWidget(buildAstroFacts(astro));
+    if (astroKind == GalaxyWorld::Kind::Galaxy) {
+        vl->addWidget(buildRealms());
+        vl->addWidget(buildInside(astro, tr("Fora de território"), m_galaxy->looseMine()));
+    }
     for (const auto& section : sections(e.kind)) {
         auto* sec = new QWidget(body);
         sec->setObjectName(QStringLiteral("crSection"));
@@ -3267,6 +3359,9 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
         int row = 0;
         for (const auto& def : section.fields) {
             if (def.type == FieldType::CalendarDate && (!w || w->world().calendar.isEmpty())) continue;
+            // num astro, onde fica e o tipo a galáxia já sabe; clima só onde tem chão
+            if (!astro.isEmpty() && (def.key == QStringLiteral("parent") || def.key == QStringLiteral("type"))) continue;
+            if (!astro.isEmpty() && def.key == QStringLiteral("climate") && !m_galaxy->isWorld(astro) && astroKind != GalaxyWorld::Kind::Place) continue;
             if (e.kind == K::Character && def.key == QStringLiteral("spouse")) continue;   // entra junto com os vínculos
             const bool stored = def.type != FieldType::External;
             const bool secret = stored && w && w->isSecret(e.key(), def.key);
@@ -3307,6 +3402,10 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     }
     if (e.kind == K::Faction) if (QWidget* dip = buildDiplomacy(e)) vl->addWidget(dip);
     if (QWidget* chron = buildChronology(e)) vl->addWidget(chron);
+    if (!astro.isEmpty()) {
+        if (QWidget* tech = buildTech(astro)) vl->addWidget(tech);
+        if (astroKind != GalaxyWorld::Kind::Build && astroKind != GalaxyWorld::Kind::Galaxy) vl->addWidget(buildInside(astro, tr("Aqui dentro"), m_galaxy->children(astro)));
+    }
     vl->addWidget(buildBacklinks(e));
     pl->addWidget(body);
     pl->addStretch(1);

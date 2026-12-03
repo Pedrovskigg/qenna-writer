@@ -6173,6 +6173,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
     // O editor do mapa grava com calma: antes de decidir se há o que salvar, o que está na espera entra.
     if (cartoPanel) cartoPanel->flushPending();
+    if (criadorWindow) criadorWindow->flushGalaxy();
     if (worldStore) worldStore->flush();
     if (!projectSaver) {
         QMainWindow::closeEvent(event);
@@ -11473,6 +11474,7 @@ void MainWindow::syncCriadorSources()
     s.createEvent = [this](const QString& marker) { return ensureTimelinePanel()->promptWorldEvent(marker); };
     s.presence = m_presenceProvider;
     criadorWindow->setSources(s);
+    criadorWindow->setGalaxyLink(cartoProjectLink());
 }
 
 // Lugar e artigo de lugar abrem no Criador de Mundos novo (sistemas continuam no antigo até virarem tipo).
@@ -11557,7 +11559,10 @@ TerritorioWindow* MainWindow::ensureTerritorioWindow()
 // o cache recebe o texto novo, o editor recarrega se estiver mostrando ele.
 void MainWindow::connectCartoProject()
 {
-    if (!cartoPanel) return;
+    if (cartoPanel) cartoPanel->setProjectLink(cartoProjectLink());
+}
+carto::ProjectLink MainWindow::cartoProjectLink()
+{
     carto::ProjectLink l;
     l.model = projectModel;
     l.elements = elementsStore;
@@ -11612,7 +11617,7 @@ void MainWindow::connectCartoProject()
     };
     l.save = [this]() { if (projectSaver) projectSaver->saveProject(); };
     l.openHelp = [this](const QString& topic) { if (helpPanel) helpPanel->openTopic(topic); };
-    cartoPanel->setProjectLink(l);
+    return l;
 }
 
 // O Mapa (Qenna Map): a mesma janela pela LeftBar e pelo Criador de Mundos.

@@ -47,6 +47,7 @@ QString buildKindName(const QString& kind);   // "Castelo", "Vila", "Estrada"...
 class Panel : public QWidget {
     Q_OBJECT
 public:
+    static QString chromeQss();   // o visual das peças flutuantes (o Navegador do Criador de Mundos usa também)
     explicit Panel(QWidget* parent = nullptr);
     ~Panel() override;
     void setProjectRoot(const QString& root);

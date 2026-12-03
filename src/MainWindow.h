@@ -115,7 +115,7 @@ class QToolButton;
 class FindBar;
 class GlobalSearchPanel;
 
-namespace carto { class Panel; }
+namespace carto { class Panel; struct ProjectLink; }
 
 class MainWindow : public QMainWindow
 {
@@ -417,6 +417,7 @@ private:
     CriadorWindow* criadorWindow = nullptr;
     void showCartoPanel();
     void connectCartoProject();
+    carto::ProjectLink cartoProjectLink();
     // A sala de leitura do e-book (EbookRoom): "Ler como e-book" no menu do Q,
     // F8 e o botão de e-reader do Manuscrito. Salva o projeto antes de abrir,
     // pro disco refletir as edições (mesmo racional do onExportRequested).

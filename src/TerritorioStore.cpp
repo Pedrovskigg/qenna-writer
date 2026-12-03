@@ -126,6 +126,7 @@ void TerritorioStore::setProjectRoot(const QString& root)
     if (m_root == root) return;
     m_root = root;
     m_territorios.clear();
+    m_provisional.clear();
     m_links.clear();
 }
 
@@ -282,12 +283,43 @@ TerritorioStore::Territorio* TerritorioStore::findTerritorio(const QString& id)
 {
     for (Territorio& t : m_territorios)
         if (t.id == id) return &t;
+    // quem pede pra mexer num provisório faz ele virar de verdade
+    for (int i = 0; i < m_provisional.size(); ++i)
+        if (m_provisional[i].id == id) {
+            m_territorios.append(m_provisional.takeAt(i));
+            emit promoted(id);
+            return &m_territorios.last();
+        }
     return nullptr;
+}
+
+QString TerritorioStore::addProvisional(const QString& name)
+{
+    Territorio t;
+    t.id        = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    t.name      = name;
+    t.createdAt = QDateTime::currentMSecsSinceEpoch();
+    t.updatedAt = t.createdAt;
+    m_provisional.append(t);
+    return t.id;
+}
+
+void TerritorioStore::renameProvisional(const QString& id, const QString& name)
+{
+    for (Territorio& t : m_provisional) if (t.id == id) t.name = name;
+}
+
+bool TerritorioStore::isProvisional(const QString& id) const
+{
+    for (const Territorio& t : m_provisional) if (t.id == id) return true;
+    return false;
 }
 
 const TerritorioStore::Territorio* TerritorioStore::territorio(const QString& id) const
 {
     for (const Territorio& t : m_territorios)
+        if (t.id == id) return &t;
+    for (const Territorio& t : m_provisional)
         if (t.id == id) return &t;
     return nullptr;
 }

@@ -681,11 +681,11 @@ void Panel::buildSettings()
     m_settings->hide();
 }
 
-void Panel::applyTheme()
+QString Panel::chromeQss()
 {
     const QColor a = Theme::toColor(Theme::accentDefault());
     const QString soft = QStringLiteral("rgba(%1,%2,%3,0.18)").arg(a.red()).arg(a.green()).arg(a.blue());
-    setStyleSheet(Theme::qss(QStringLiteral(
+    return Theme::qss(QStringLiteral(
         "QWidget#cartoPanel { background: %8; }"
         "QFrame[cartoFloat=\"true\"], QFrame#cartoCard { background: %1; border: 1px solid %2; border-radius: 12px; }"
         "QFrame#cartoDock { background: transparent; border: none; }"
@@ -745,7 +745,12 @@ void Panel::applyTheme()
         "QSlider::handle:horizontal { background: %1; border: 2px solid %5; width: 12px; height: 12px; margin: -6px 0; border-radius: 8px; }"
     ).arg(Theme::panelBackground(), Theme::panelBorder(), Theme::textPrimary(), Theme::hoverOverlay(), Theme::accentDefault(),
           Theme::textMuted(), Theme::textBright(), QStringLiteral("#1a3d58"), soft)
-     .arg(Theme::disabledText(), Theme::inputBackground(), Theme::readableTextOn(a).name())));
+     .arg(Theme::disabledText(), Theme::inputBackground(), Theme::readableTextOn(a).name()));
+}
+void Panel::applyTheme()
+{
+    const QColor a = Theme::toColor(Theme::accentDefault());
+    setStyleSheet(chromeQss());
     const QColor muted = Theme::toColor(Theme::textMuted()), ink = Theme::toColor(Theme::textPrimary());
     for (const auto& [btn, name] : m_icons) btn->setIcon(icon(name, muted, a));
     if (m_toolBtn) m_toolBtn->setIcon(icon(QStringLiteral("ring"), ink, a));
@@ -1508,6 +1513,7 @@ bool Panel::eventFilter(QObject* o, QEvent* e)
 // Criador de Mundos 3.0: "ver no mapa" na ficha de um lugar.
 bool carto::Panel::revealPlace(const QString& placeId)
 {
+    if (m_galaxy && m_galaxy->isOpen()) { m_galaxy->revealPlace(placeId); return true; }   // galáxia: vai até o astro do lugar
     // Só liga o Explorar se o território está mesmo neste mapa (o Pe achou o Explorar
     // aberto em cima de um mapa vazio quando o projeto não tinha mapa).
     if (!m_explore || !m_hasWorld || !m_doc.hasContent()) {

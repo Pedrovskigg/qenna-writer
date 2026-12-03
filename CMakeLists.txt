@@ -346,6 +346,17 @@ qt_add_executable(qenna-writer
     src/WorldCatalog.h
     src/CriadorWindow.cpp
     src/CriadorMap.cpp
+    src/CriadorGalaxy.cpp
+    src/CriadorGalaxy.h
+    src/CriadorStrip.cpp
+    src/CriadorStripNear.cpp
+    src/CriadorStripTools.cpp
+    src/CriadorNearTools.cpp
+    src/CriadorNearTools.h
+    src/CriadorStrip.h
+    src/CriadorTree.cpp
+    src/CriadorTree.h
+    src/CriadorWindowGalaxy.cpp
     src/CriadorWindow.h
     src/CriadorMap.h
     src/WorldArticles.cpp
@@ -515,6 +526,8 @@ qt_add_executable(qenna-writer
     src/galaxy/GalaxyCanvasTraffic.cpp
     src/galaxy/GalaxyCanvasTools.cpp
     src/galaxy/GalaxyWidgets.cpp
+    src/galaxy/GalaxyGlobe.cpp
+    src/galaxy/GalaxyGlobe.h
     src/galaxy/GalaxyPanel.cpp
     src/galaxy/GalaxyPanelBuild.cpp
     src/galaxy/GalaxyPanelLinks.cpp
@@ -633,7 +646,7 @@ qt_add_executable(qenna-writer
 )
 
 # O Galaxy Maps gera a galáxia e pinta esferas e modelos pixel a pixel: otimizado mesmo no Debug
-set_source_files_properties(src/galaxy/GalaxyBlackHole.cpp src/galaxy/GalaxyCanvasSpace.cpp src/galaxy/GalaxyCore.cpp src/galaxy/GalaxyTexture.cpp src/galaxy/GalaxyNames.cpp src/galaxy/GalaxyModels.cpp src/galaxy/GalaxyStructures.cpp src/galaxy/GalaxyViews.cpp src/galaxy/GalaxyPresets.cpp src/galaxy/GalaxyDoc.cpp src/galaxy/GalaxyCanvas.cpp src/galaxy/GalaxyCanvasArt.cpp src/galaxy/GalaxyCanvasRegions.cpp src/galaxy/GalaxyCanvasTraffic.cpp src/galaxy/GalaxyCanvasTools.cpp src/galaxy/GalaxyWidgets.cpp PROPERTIES COMPILE_OPTIONS "-O2")
+set_source_files_properties(src/galaxy/GalaxyBlackHole.cpp src/galaxy/GalaxyCanvasSpace.cpp src/galaxy/GalaxyCore.cpp src/galaxy/GalaxyTexture.cpp src/galaxy/GalaxyNames.cpp src/galaxy/GalaxyModels.cpp src/galaxy/GalaxyStructures.cpp src/galaxy/GalaxyViews.cpp src/galaxy/GalaxyPresets.cpp src/galaxy/GalaxyDoc.cpp src/galaxy/GalaxyCanvas.cpp src/galaxy/GalaxyCanvasArt.cpp src/galaxy/GalaxyCanvasRegions.cpp src/galaxy/GalaxyCanvasTraffic.cpp src/galaxy/GalaxyCanvasTools.cpp src/galaxy/GalaxyWidgets.cpp src/galaxy/GalaxyGlobe.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 
 # O planeta do Citadel é pintado pixel a pixel na montagem do tema: otimizado mesmo no Debug, senão trava ~1 s ao trocar de tema
 set_source_files_properties(src/AnimGenresB.cpp PROPERTIES COMPILE_OPTIONS "-O2")

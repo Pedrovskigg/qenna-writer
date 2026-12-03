@@ -758,6 +758,22 @@ void Panel::renderPanel(bool keepScroll)
         }
         acts->addStretch();
         head->addLayout(acts);
+        if (openSheet && (o.kind == RefKind::Galaxy || o.kind == RefKind::Region || o.kind == RefKind::Planet || o.kind == RefKind::Moon || o.kind == RefKind::Group || o.kind == RefKind::Build || (o.kind == RefKind::System && !o.sys->isCore))) {
+            auto* row = new QHBoxLayout();
+            row->setSpacing(6);
+            const auto go = [&](const QString& label, const char* name, bool close) {
+                auto* b = new QPushButton(label, headW);
+                b->setObjectName(QString::fromLatin1(name));
+                b->setCursor(Qt::PointingHandCursor);
+                b->setFocusPolicy(Qt::NoFocus);
+                connect(b, &QPushButton::clicked, this, [this, k, close]() { QTimer::singleShot(0, this, [this, k, close]() { if (openSheet) openSheet(k, close); }); });
+                row->addWidget(b);
+            };
+            go(tr("Abrir ficha"), "gmMPri", false);
+            if (o.kind == RefKind::System || o.kind == RefKind::Planet || o.kind == RefKind::Moon) go(tr("Ver de perto"), "gmMBtn", true);
+            row->addStretch();
+            head->addLayout(row);
+        }
         auto* w = new QPushButton(tr("Escrever sobre %1…").arg(m_doc.labelOf(k)), headW);
         w->setObjectName(QStringLiteral("gmWrite"));
         w->setIcon(carto::icon(QStringLiteral("galWrite"), Theme::toColor(Theme::textMuted()), a, 16));

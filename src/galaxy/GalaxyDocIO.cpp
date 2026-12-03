@@ -260,6 +260,17 @@ QJsonObject Doc::toJson() const
     QJsonObject plc;
     for (auto it = placeIds.constBegin(); it != placeIds.constEnd(); ++it) plc[it.key()] = it.value();
     if (!plc.isEmpty()) o["places"] = plc;
+    QJsonObject cs;
+    for (auto it = casa.constBegin(); it != casa.constEnd(); ++it) {
+        if (it.value().empty() || !resolve(it.key())) continue;
+        const Casa& c = it.value();
+        QJsonObject q;
+        if (c.orb) { q["r"] = c.r; q["a"] = c.a; }
+        if (c.s != 1) q["s"] = c.s;
+        if (c.pin) { q["lat"] = c.lat; q["lon"] = c.lon; }
+        cs[it.key()] = q;
+    }
+    if (!cs.isEmpty()) o["casa"] = cs;
     QJsonArray edited, gone;
     for (const auto& s : gal->systems) {
         if (s->gone && !veiled.contains(s->id)) gone.push_back(s->id);
@@ -310,6 +321,16 @@ bool Doc::fromJson(const QJsonObject& o)
     userNames.clear(); labels.clear();
     placeIds.clear();
     { const QJsonObject plc = o["places"].toObject(); for (auto it = plc.constBegin(); it != plc.constEnd(); ++it) placeIds.insert(it.key(), it.value().toString()); }
+    {
+        const QJsonObject cs = o["casa"].toObject();
+        for (auto it = cs.constBegin(); it != cs.constEnd(); ++it) {
+            const QJsonObject q = it.value().toObject();
+            Casa c;
+            c.orb = q.contains("a"); c.r = q["r"].toDouble(); c.a = q["a"].toDouble(); c.s = q["s"].toDouble(1);
+            c.pin = q.contains("lat"); c.lat = q["lat"].toDouble(); c.lon = q["lon"].toDouble();
+            casa.insert(it.key(), c);
+        }
+    }
     const QJsonArray batches = o["batches"].toArray();
     for (const QJsonValue& v : batches) { const int n = v.toInt(); addSystems(*gal, n); addedBatches.push_back(n); }
     const QJsonObject nm = o["names"].toObject();

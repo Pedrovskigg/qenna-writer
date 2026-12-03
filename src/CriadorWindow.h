@@ -13,10 +13,12 @@
 #include "WorldArticles.h"
 #include "WorldCatalog.h"
 
+#include <memory>
 #include <QHash>
 #include <QPointer>
 #include <QWidget>
 
+#include <functional>
 #include <optional>
 
 class QLabel;
@@ -34,6 +36,15 @@ class QStackedWidget;
 class FamilyView;
 class FactionWeb;
 class CriadorMap;
+class GalaxyWorld;
+class StripView;
+class NearTools;
+class AstroTree;
+class QMenu;
+class QShortcut;
+class PageEdge;
+namespace galaxy { class Globes; class Panel; }
+namespace carto { struct ProjectLink; }
 
 class CriadorWindow : public QWidget {
     Q_OBJECT
@@ -41,10 +52,12 @@ public:
     explicit CriadorWindow(const WorldCatalog::Sources& sources, QWidget* parent = nullptr);
 
     void setSources(const WorldCatalog::Sources& sources);   // troca de projeto
+    void setGalaxyLink(const carto::ProjectLink& link);      // o que o Navegador precisa do projeto (o mesmo do Mapa)
+    void flushGalaxy();                                      // grava a galáxia, já (fechar o app)
     void openEntry(WorldStore::Kind kind, const QString& id);
     void openPlaceArticle(const QString& placeId, const QString& nodeId);   // atalhos do Mapa, da Busca e das menções
     int year() const { return m_year; }
-    void flash(const QString& msg);   // aviso rápido no canto de cima
+    void flash(const QString& msg, const QString& action = QString(), std::function<void()> onAction = {});   // aviso rápido no canto de cima
 
 signals:
     void openCharacterSheetRequested(const QString& drawerKey, const QString& itemId);
@@ -88,7 +101,8 @@ private:
     void buildCartoPage();
     void updateMinimap(const std::optional<WorldCatalog::Entry>& e);
     void applyRailMode();          // com minimapa: barra só de ícones e lista aberta, sem recolher
-    bool railIcons() const { return m_collapsed || m_minimapOn; }
+    bool railIcons() const { return m_collapsed || fixedLeft(); }
+    bool fixedLeft() const { return m_minimapOn || m_galaxyOn; }   // coluna sempre aberta, nada recolhe
     void setMapUp(bool up);
     void applyLeftSizes();
     void placeMapGrip();
@@ -112,6 +126,87 @@ private:
                   const QString& label = QString(), std::function<void()> onClick = {});
     QWidget* addButton(const QString& text, WorldStore::Kind target, std::function<void(const QString&)> onPick);
     void connectSources();
+
+    // A casa da galáxia (Lab GXY97B1tJwUpwj2zXuuTsQ, 03/12; CriadorWindowGalaxy.cpp): com o mapa ativo sendo uma
+    // galáxia, a faixa no lugar do cabeçalho e a árvore dos astros no lugar da lista de Lugares.
+    void setupGalaxy();
+    void syncGalaxyMode();
+    void placeStrip();
+    void applyGalaxyTheme();
+    void buildNearPage();
+    void syncPage();                  // põe a Página onde deve estar (ou devolve a ficha pro lugar dela)
+    void onNear(bool on);
+    void renameEntry(const WorldCatalog::Entry& e, const QString& name);
+    QString headKind(const WorldCatalog::Entry& e) const;
+    QStringList headHtml(const WorldCatalog::Entry& e) const;
+    void openLink(const QString& href);
+    QString astroOf(const WorldCatalog::Entry& e) const;    // onde a ficha fica na galáxia
+    QString selfAstro(const WorldCatalog::Entry& e) const;  // a ficha É esse astro
+    void updateStrip(const std::optional<WorldCatalog::Entry>& e);
+    void pickAstro(const QString& key, bool keepSearch = false);
+    void rebuildTree();
+    bool treeShown() const { return m_galaxyOn && m_kind == WorldStore::Kind::Place; }
+    void createAstro(int kind, const QString& parent, const QString& form = QString());
+    void focusName();
+    void fillAstroAdd(QMenu* menu, const QString& key);
+    void fillBuildMenu(QMenu* menu, const QString& key);
+    void astroNewMenu();
+    void astroMenu(const QString& row, const QPoint& global);
+    QPixmap astroIcon(const QString& key, int px) const;
+    QWidget* buildGalaxyTitle(const WorldCatalog::Entry& e);
+    class QToolButton* astroButton(const QString& key, QWidget* parent);
+    QWidget* buildInside(const QString& key, const QString& title, const QStringList& kids);
+    QWidget* buildAstroFacts(const QString& key);
+    QWidget* buildTech(const QString& key);
+    QWidget* buildRealms();
+    void addAstroOptions(QMenu* menu, std::function<void(const QString&)> onPick);
+
+    GalaxyWorld* m_galaxy = nullptr;
+    galaxy::Globes* m_globes = nullptr;
+    StripView* m_strip = nullptr;
+    NearTools* m_tools = nullptr;     // o painel da ferramenta aberta de perto
+    void setupTools();
+    void syncTools();
+    void removeAstro(const QString& key);
+    void undoAstro(int id);           // 0 = a última
+    void afterUndo(const QStringList& path);
+    QShortcut* m_undoKey = nullptr;
+    // aba Galáxia
+    QWidget* m_galPage = nullptr;
+    StripView* m_galMap = nullptr;
+    // Navegador: a aba Galáxia é o mapa vivo, com exploração e criação (o Astrônomo fica com a galáxia do Lab)
+    void enterLive();
+    void leaveLive();
+    void closeLive(const QString& nextRoot);
+    bool liveMode() const;
+    bool liveShown() const;
+    void liveSheet(const QString& key, bool close);
+    galaxy::Panel* m_live = nullptr;
+    std::shared_ptr<carto::ProjectLink> m_liveLink;
+    QString m_livePick;               // astro escolhido no mapa, esperando a galáxia reler o arquivo
+    QString m_liveSel;                // a ficha aberta na hora de entrar
+    bool m_liveNear = false;
+    // ver de perto: a Página (artigo e ficha) por cima da direita
+    QWidget* m_page = nullptr;
+    QWidget* m_pageBody = nullptr;
+    PageEdge* m_pageEdge = nullptr;
+    QShortcut* m_esc = nullptr;
+    QToolButton* m_pageArt = nullptr;
+    QToolButton* m_pageFic = nullptr;
+    bool m_pageIn = false;            // o artigo e a ficha estão morando na Página
+    bool m_pageOpen = false;          // a escolha da pessoa
+    bool m_pageFicha = false;
+    int m_pageW = 380;
+    bool m_always = false;
+    int m_gripH = 0;
+    QWidget* m_stripSlot = nullptr;   // o lugar da faixa; ela mesma é solta no m_body
+    AstroTree* m_tree = nullptr;
+    QWidget* m_body = nullptr;
+    QString m_treeRow;
+    int m_stripH = 0;                 // 0 = automática
+    bool m_galaxyOn = false;
+    std::function<void()> m_toastAction;
+    QTimer* m_toastTimer = nullptr;
 
     WorldCatalog m_catalog;
     CriadorMap* m_map = nullptr;
