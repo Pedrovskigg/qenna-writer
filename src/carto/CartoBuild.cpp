@@ -67,7 +67,7 @@ QString tipOf(const QString& k)
         { "village", QT_TRANSLATE_NOOP("carto::Panel", "Pincel de vila: casas brotam em terra firme") }, { "fields", QT_TRANSLATE_NOOP("carto::Panel", "Pincel de plantação") },
         { "wall", QT_TRANSLATE_NOOP("carto::Panel", "Muralha: desenhe o traço; ela sobe e desce com o chão") },
         { "road", QT_TRANSLATE_NOOP("carto::Panel", "Estrada: ligue dois pontos (ela acha o caminho pelo vale) ou desenhe à mão") },
-        { "erase", QT_TRANSLATE_NOOP("carto::Panel", "Apaga o que você construiu") },
+        { "erase", QT_TRANSLATE_NOOP("carto::Panel", "Apaga o que você construiu e as árvores do mapa") },
         { "statue", QT_TRANSLATE_NOOP("carto::Panel", "Estátua de bronze sobre pedestal") }, { "ship", QT_TRANSLATE_NOOP("carto::Panel", "Navio de três mastros: clique no mar") },
         { "colosseum", QT_TRANSLATE_NOOP("carto::Panel", "Coliseu de pedra com arena") }, { "cave", QT_TRANSLATE_NOOP("carto::Panel", "Entrada de caverna numa rocha") },
         { "mine", QT_TRANSLATE_NOOP("carto::Panel", "Mina escorada, com trilhos e vagonete") }, { "mage", QT_TRANSLATE_NOOP("carto::Panel", "Torre do mago com cristal flutuante") },

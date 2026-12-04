@@ -14,6 +14,7 @@
 #include <QWheelEvent>
 
 #include <algorithm>
+#include <iterator>
 #include <chrono>
 #include <cstdlib>
 #include <thread>
@@ -1040,6 +1041,12 @@ bool userDiff(const UserLayer& a, const UserLayer& b, std::vector<Pt>& pts)
          [&](const Field& x) { const double r = std::max(x.w, x.d); pts.push_back({ x.x - r, x.y - r }); pts.push_back({ x.x + r, x.y + r }); pts.push_back({ x.x - r, x.y + r }); pts.push_back({ x.x + r, x.y - r }); });
     each(a.bridges, b.bridges, [](const Path& x, const Path& y) { return x == y; }, path);
     each(a.roads, b.roads, [](const Road& x, const Road& y) { return x.kind == y.kind && x.pts == y.pts; }, [&](const Road& x) { path(x.pts); });
+    // clareira aberta ou desfeita: a árvore do clima daquela casinha some ou volta
+    if (a.clear != b.clear) {
+        std::vector<int> d;
+        std::set_symmetric_difference(a.clear.begin(), a.clear.end(), b.clear.begin(), b.clear.end(), std::back_inserter(d));
+        for (int k : d) pts.push_back({ ((k & 0xffff) + 0.5) * kClearCell, ((k >> 16) + 0.5) * kClearCell });
+    }
     return true;
 }
 QString roadsSig(const UserLayer& U)
@@ -1524,7 +1531,7 @@ void Canvas::endStroke()
     m_doc->touch();
     if (floraFresh) {
         const auto& fb = *s->box;
-        updateFloraBox(*m_world, m_doc->flora, fb[0], fb[1], fb[2], fb[3]);
+        updateFloraBox(*m_world, m_doc->flora, fb[0], fb[1], fb[2], fb[3], m_doc->info ? &m_doc->info->user : nullptr);
         m_doc->floraVer = m_doc->ver;
     }
     if (m_terrainDirty && m_terrainDirty->to == verFrom) {

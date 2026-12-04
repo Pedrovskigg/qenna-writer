@@ -1,5 +1,6 @@
 #include "WorldArticles.h"
 
+#include "ConstrutorStore.h"
 #include "DocCache.h"
 #include "DocPreview.h"
 #include "ProjectModel.h"
@@ -119,6 +120,15 @@ QList<WorldArticles::Node> WorldArticles::tree(const QString& owner) const
         return out;
     }
 
+    if (kind == K::System && src.systems && src.systems->system(id)) {
+        // a "Visão geral" do sistema É o resumo do Construtor (fonte única)
+        Node main;
+        main.id = kMain;
+        main.name = tr("Visão geral");
+        main.secret = secretFlag(kMain);
+        out.append(main);
+    }
+
     if ((kind == K::Character || kind == K::Item) && src.project) {
         if (const DrawerItem* it = src.project->findDrawerItem(id)) {
             Node main;
@@ -196,6 +206,10 @@ QString WorldArticles::html(const QString& owner, const QString& art) const
             const auto* t = src.places ? src.places->territorio(id) : nullptr;
             return t ? t->content : QString();
         }
+        if (kind == K::System && src.systems) {
+            const auto* sy = src.systems->system(id);
+            return sy ? sy->content : QString();
+        }
         if ((kind == K::Character || kind == K::Item) && src.project) {
             if (src.syncEditor) src.syncEditor();
             const DrawerItem* it = src.project->findDrawerItem(id);
@@ -241,6 +255,8 @@ QString WorldArticles::setHtml(const QString& owner, const QString& art, const Q
     if (art == kMain) {
         if (kind == K::Place && src.places) {
             src.places->updateTerritorioContent(id, html);
+        } else if (kind == K::System && src.systems) {
+            src.systems->updateSystemContent(id, html);
         } else if ((kind == K::Character || kind == K::Item) && src.cache) {
             // Mesmo caminho do Explorar do Mapa: descarrega o editor, grava no cache, avisa.
             if (src.syncEditor) src.syncEditor();

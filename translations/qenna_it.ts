@@ -1088,6 +1088,303 @@ Buon divertimento.</translation>
     </message>
 </context>
 <context>
+    <name>ArticlePane</name>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="281"/>
+        <source>Negrito</source>
+        <translation>Grassetto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="282"/>
+        <source>Itálico</source>
+        <translation>Corsivo</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="283"/>
+        <source>Sublinhado</source>
+        <translation>Sottolineato</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="290"/>
+        <source>Título</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="291"/>
+        <source>Lista</source>
+        <translation>Elenco</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="327"/>
+        <source>Vendo como o leitor vê. Segredos ficam de fora da bíblia exportada.</source>
+        <translation>Vista come la vede il lettore. I segreti restano fuori dalla bibbia esportata.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="345"/>
+        <source>Escreva a lore aqui.</source>
+        <translation>Scrivi qui il lore.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="402"/>
+        <source>Marcador</source>
+        <translation>Marcatore</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="403"/>
+        <source>Comentário</source>
+        <translation>Commento</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="404"/>
+        <source>Memória</source>
+        <translation>Memoria</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="405"/>
+        <location filename="../src/ArticlePane.cpp" line="687"/>
+        <location filename="../src/ArticlePane.cpp" line="1113"/>
+        <source>Segredo</source>
+        <translation>Segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="504"/>
+        <source>Regras</source>
+        <translation>Regole</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="504"/>
+        <source>Artigos</source>
+        <translation>Articoli</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="683"/>
+        <source>Clique pra renomear</source>
+        <translation>Clicca per rinominare</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="687"/>
+        <source>Secreto</source>
+        <translation>Segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="689"/>
+        <source>Artigo secreto: fica fora das exportações</source>
+        <translation>Articolo segreto: resta fuori dalle esportazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="689"/>
+        <source>Marcar o artigo inteiro como segredo</source>
+        <translation>Segna l&apos;intero articolo come segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="856"/>
+        <source>Artigos e pastas</source>
+        <translation>Articoli e cartelle</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="857"/>
+        <location filename="../src/ArticlePane.cpp" line="859"/>
+        <location filename="../src/ArticlePane.cpp" line="992"/>
+        <source>Novo artigo</source>
+        <translation>Nuovo articolo</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="868"/>
+        <location filename="../src/ArticlePane.cpp" line="869"/>
+        <location filename="../src/ArticlePane.cpp" line="997"/>
+        <source>Nova pasta</source>
+        <translation>Nuova cartella</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="883"/>
+        <source>Marcadores</source>
+        <translation>Marcatori</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="884"/>
+        <source>Comentários</source>
+        <translation>Commenti</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="885"/>
+        <source>Memórias (Pensário)</source>
+        <translation>Memorie (Pensarium)</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="914"/>
+        <source>Artigos de %1</source>
+        <translation>Articoli di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="963"/>
+        <source>Mandar pra lixeira</source>
+        <translation>Sposta nel cestino</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="984"/>
+        <source>+ Artigo</source>
+        <translation>+ Articolo</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="988"/>
+        <source>+ Pasta</source>
+        <translation>+ Cartella</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1004"/>
+        <source>Novos itens entram na raiz. Dois cliques renomeiam; o botão direito manda pra lixeira.</source>
+        <translation>I nuovi elementi vanno nella radice. Doppio clic per rinominare; il clic destro li manda nel cestino.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1005"/>
+        <source>Novos itens entram em “%1”. Dois cliques renomeiam.</source>
+        <translation>I nuovi elementi vanno in “%1”. Doppio clic per rinominare.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1014"/>
+        <source>Marcadores de %1</source>
+        <translation>Marcatori di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1014"/>
+        <source>Comentários de %1</source>
+        <translation>Commenti su %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1014"/>
+        <source>Memórias de %1</source>
+        <translation>Memorie di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1053"/>
+        <source>Tira a marca. A memória continua no Pensário.</source>
+        <translation>Toglie il segno. La memoria resta nel Pensarium.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1053"/>
+        <source>Tirar a marca</source>
+        <translation>Togli il segno</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1066"/>
+        <source>Selecione um trecho do artigo e escolha Memória. Ela vai pro Pensário.</source>
+        <translation>Seleziona un passaggio dell&apos;articolo e scegli Memoria. Andrà nel Pensarium.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1067"/>
+        <source>Selecione um trecho do artigo e escolha Marcador.</source>
+        <translation>Seleziona un passaggio dell&apos;articolo e scegli Marcatore.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1068"/>
+        <source>Selecione um trecho do artigo e escolha Comentário.</source>
+        <translation>Seleziona un passaggio dell&apos;articolo e scegli Commento.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1075"/>
+        <source>%1 memórias no Pensário do projeto.</source>
+        <translation>%1 memorie nel Pensarium del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1113"/>
+        <source>Tirar segredo</source>
+        <translation>Togli segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1144"/>
+        <source>Deixou de ser segredo</source>
+        <translation>Non è più segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1160"/>
+        <source>Criador de Mundos · %1 › %2</source>
+        <translation>Creatore di Mondi · %1 › %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1164"/>
+        <source>Guardado no Pensário</source>
+        <translation>Salvato nel Pensarium</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1166"/>
+        <source>Marcador criado</source>
+        <translation>Marcatore creato</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1166"/>
+        <source>Marcado como segredo</source>
+        <translation>Segnato come segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1217"/>
+        <source>Seu comentário</source>
+        <translation>Il tuo commento</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1232"/>
+        <source>Excluir</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1239"/>
+        <source>Cancelar</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1248"/>
+        <source>Salvar</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <location filename="../src/ArticlePane.cpp" line="1322"/>
+        <source>Abrir ficha →</source>
+        <translation>Apri scheda →</translation>
+    </message>
+</context>
+<context>
+    <name>AstroTree</name>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="54"/>
+        <source>Vazio. Pinte na galáxia</source>
+        <translation>Vuoto. Dipingi sulla galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="54"/>
+        <source>Escolher mundos (%1)</source>
+        <translation>Scegli mondi (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="70"/>
+        <source>Novo território</source>
+        <translation>Nuovo territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="72"/>
+        <source>Fora da galáxia</source>
+        <translation>Fuori dalla galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="221"/>
+        <source>Nada com esse nome.</source>
+        <translation>Niente con questo nome.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="271"/>
+        <source>Pintar território</source>
+        <translation>Dipingi territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="274"/>
+        <source>sistema %1</source>
+        <translation>sistema %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorTree.cpp" line="276"/>
+        <source>Lugares do projeto que não estão em nenhum astro da galáxia</source>
+        <translation>Luoghi del progetto che non sono su nessun astro della galassia</translation>
+    </message>
+</context>
+<context>
     <name>BackupService::Job</name>
     <message>
         <location filename="../src/BackupService.cpp" line="104"/>
@@ -2359,7 +2656,7 @@ Buon divertimento.</translation>
     </message>
     <message>
         <location filename="../src/ChapterSheet.cpp" line="148"/>
-        <location filename="../src/ChapterSheet.cpp" line="317"/>
+        <location filename="../src/ChapterSheet.cpp" line="325"/>
         <source>herda do capítulo</source>
         <translation>eredita dal capitolo</translation>
     </message>
@@ -2374,87 +2671,87 @@ Buon divertimento.</translation>
         <translation>es.: Giorno 17, 20 anni prima, Estate 1999</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="177"/>
+        <location filename="../src/ChapterSheet.cpp" line="185"/>
         <source>Mesmo momento do capítulo anterior</source>
         <translation>Stesso momento del capitolo precedente</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="177"/>
+        <location filename="../src/ChapterSheet.cpp" line="185"/>
         <source>Mesmo momento da cena anterior</source>
         <translation>Stesso momento della scena precedente</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="180"/>
+        <location filename="../src/ChapterSheet.cpp" line="188"/>
         <source>Um dia depois do capítulo anterior</source>
         <translation>Un giorno dopo il capitolo precedente</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="180"/>
+        <location filename="../src/ChapterSheet.cpp" line="188"/>
         <source>Um dia depois da cena anterior</source>
         <translation>Un giorno dopo la scena precedente</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="191"/>
+        <location filename="../src/ChapterSheet.cpp" line="199"/>
         <source>Resumo (opcional)</source>
         <translation>Riassunto (facoltativo)</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="201"/>
+        <location filename="../src/ChapterSheet.cpp" line="209"/>
         <source>herda do capítulo: %1</source>
         <translation>eredita dal capitolo: %1</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="202"/>
+        <location filename="../src/ChapterSheet.cpp" line="210"/>
         <source>Uma ou duas frases. Aparecem na Timeline no nível Resumos.</source>
         <translation>Una o due frasi. Compaiono nella Timeline al livello Riassunti.</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="212"/>
+        <location filename="../src/ChapterSheet.cpp" line="220"/>
         <source>Fundo da folha (opcional)</source>
         <translation>Sfondo del foglio (facoltativo)</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="223"/>
+        <location filename="../src/ChapterSheet.cpp" line="231"/>
         <source>Este capítulo é de outro POV (não do narrador)</source>
         <translation>Questo capitolo è da un altro POV (non del narratore)</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="224"/>
+        <location filename="../src/ChapterSheet.cpp" line="232"/>
         <source>Esta cena é de outro POV (não do narrador)</source>
         <translation>Questa scena è da un altro POV (non del narratore)</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="230"/>
+        <location filename="../src/ChapterSheet.cpp" line="238"/>
         <source>+ outro POV</source>
         <translation>+ altro POV</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="231"/>
+        <location filename="../src/ChapterSheet.cpp" line="239"/>
         <source>Marca que quem conta este trecho não é o narrador (ajuda a Timeline a separar as linhas)</source>
         <translation>Indica che questo tratto non è raccontato dal narratore (aiuta la Timeline a separare le linee)</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="253"/>
+        <location filename="../src/ChapterSheet.cpp" line="261"/>
         <source>Não perguntar isso a cada cena nova</source>
         <translation>Non chiederlo a ogni nuova scena</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="256"/>
+        <location filename="../src/ChapterSheet.cpp" line="264"/>
         <source>O tempo e o resumo da cena passam a ser definidos pelo clique direito nela. Dá pra religar em Configurações → Timeline.</source>
         <translation>Il tempo e il riassunto della scena si impostano col clic destro su di essa. Puoi riattivarlo in Impostazioni → Timeline.</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="264"/>
+        <location filename="../src/ChapterSheet.cpp" line="272"/>
         <source>salva</source>
         <translation>salva</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="264"/>
+        <location filename="../src/ChapterSheet.cpp" line="272"/>
         <source>cria e abre</source>
         <translation>crea e apre</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="264"/>
+        <location filename="../src/ChapterSheet.cpp" line="272"/>
         <source>cria</source>
         <translation>crea</translation>
     </message>
@@ -2463,42 +2760,43 @@ Buon divertimento.</translation>
         <translation type="vanished">Annulla</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="263"/>
+        <location filename="../src/ChapterSheet.cpp" line="271"/>
         <source>Salvar</source>
         <translation>Salva</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="263"/>
+        <location filename="../src/ChapterSheet.cpp" line="271"/>
         <source>Criar</source>
         <translation>Crea</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="267"/>
+        <location filename="../src/ChapterSheet.cpp" line="275"/>
         <source>Enter cria e abre · Ctrl+Enter cria e continua no capítulo atual</source>
         <translation>Invio crea e apre · Ctrl+Invio crea e resta nel capitolo attuale</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="214"/>
-        <location filename="../src/ChapterSheet.cpp" line="295"/>
+        <location filename="../src/ChapterSheet.cpp" line="222"/>
+        <location filename="../src/ChapterSheet.cpp" line="303"/>
         <source>Título do capítulo</source>
         <translation>Titolo del capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="295"/>
+        <location filename="../src/ChapterSheet.cpp" line="303"/>
         <source>Título da cena</source>
         <translation>Titolo della scena</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="300"/>
+        <location filename="../src/ChapterSheet.cpp" line="308"/>
         <source>na gaveta: %1</source>
         <translation>in Manoscritti: %1</translation>
     </message>
     <message>
-        <location filename="../src/ChapterSheet.cpp" line="305"/>
+        <location filename="../src/ChapterSheet.cpp" line="313"/>
         <source>deixe vazio pra usar o padrão</source>
         <translation>lascia vuoto per usare il predefinito</translation>
     </message>
     <message>
+        <location filename="../src/ChapterSheet.cpp" line="155"/>
         <source>Marcação de início da história: %1</source>
         <translation>Indicatore di inizio della storia: %1</translation>
     </message>
@@ -3307,6 +3605,1590 @@ Questa azione non può essere annullata.</translation>
     <message>
         <source>Excluir</source>
         <translation type="vanished">Elimina</translation>
+    </message>
+</context>
+<context>
+    <name>CriadorMap</name>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="182"/>
+        <source>N</source>
+        <comment>bússola: norte</comment>
+        <translation>N</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="182"/>
+        <source>L</source>
+        <comment>bússola: leste</comment>
+        <translation>E</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="183"/>
+        <source>S</source>
+        <comment>bússola: sul</comment>
+        <translation>S</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="183"/>
+        <source>O</source>
+        <comment>bússola: oeste</comment>
+        <translation>O</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="274"/>
+        <source>Arraste em volta pra girar o mapa · clique pra voltar o norte pra cima</source>
+        <translation>Trascina attorno per ruotare la mappa · clic per riportare il nord in alto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="372"/>
+        <source>Abrindo o mapa...</source>
+        <translation>Apertura della mappa...</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="391"/>
+        <location filename="../src/CriadorMap.cpp" line="787"/>
+        <source>Ver o mapa inteiro</source>
+        <translation>Vedi la mappa intera</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="397"/>
+        <source>Abrir o mapa grande</source>
+        <translation>Apri la mappa grande</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="593"/>
+        <source>Igual ao Mapa</source>
+        <translation>Come la Mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="595"/>
+        <source>Completo</source>
+        <translation>Completo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorMap.cpp" line="596"/>
+        <source>Atlas</source>
+        <translation>Atlante</translation>
+    </message>
+</context>
+<context>
+    <name>CriadorWindow</name>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="85"/>
+        <source>Arraste pra mudar o tamanho do minimapa (dois cliques: volta ao padrão)</source>
+        <translation>Trascina per ridimensionare la minimappa (doppio clic: torna al predefinito)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="130"/>
+        <source>Arraste pra mudar o ano do mundo</source>
+        <translation>Trascina per cambiare l&apos;anno del mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="400"/>
+        <source>Criador de Mundos</source>
+        <translation>Creatore di Mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="516"/>
+        <source>Dados do mundo</source>
+        <translation>Dati del mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="579"/>
+        <source>Buscar</source>
+        <translation>Cerca</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="584"/>
+        <source>+ Novo</source>
+        <translation>+ Nuovo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="620"/>
+        <source>Mandar pra lixeira</source>
+        <translation>Sposta nel cestino</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="625"/>
+        <location filename="../src/CriadorWindow.cpp" line="632"/>
+        <source>Foi pra lixeira. Dá pra trazer de volta pelo botão Lixeira, embaixo da lista.</source>
+        <translation>È finito nel cestino. Puoi recuperarlo con il pulsante Cestino, sotto l&apos;elenco.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="644"/>
+        <source>Este mundo ainda não tem mapa.</source>
+        <translation>Questo mondo non ha ancora una mappa.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="649"/>
+        <location filename="../src/CriadorWindow.cpp" line="1102"/>
+        <source>Criar mapa</source>
+        <translation>Crea mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="735"/>
+        <source>Árvore da família</source>
+        <translation>Albero genealogico</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="758"/>
+        <source>Apagado: já morreu no ano escolhido. Tracejado: ainda não nasceu. &quot;?&quot; na linha: falta a data de nascimento pra saber quem é o pai ou a mãe; um clique inverte.</source>
+        <translation>Sbiadito: già morto nell&apos;anno scelto. Tratteggiato: non ancora nato. &quot;?&quot; sulla linea: manca la data di nascita per sapere chi è il padre o la madre; un clic la inverte.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1051"/>
+        <source>Como o leitor vê</source>
+        <translation>Come lo vede il lettore</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1051"/>
+        <source>Segredos à vista</source>
+        <translation>Segreti visibili</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1053"/>
+        <source>Mostrando o mundo como o leitor vê, sem os segredos. Clique pra voltar.</source>
+        <translation>Mostra il mondo come lo vede il lettore, senza i segreti. Clicca per tornare.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1054"/>
+        <source>Ver o mundo como o leitor vê, sem os segredos (é assim que ele sai na bíblia exportada).</source>
+        <translation>Vedi il mondo come lo vede il lettore, senza i segreti (è così che esce nella bibbia esportata).</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1071"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="529"/>
+        <source>Ficha</source>
+        <translation>Scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1071"/>
+        <source>Família</source>
+        <translation>Famiglia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1072"/>
+        <source>Facções</source>
+        <translation>Fazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1072"/>
+        <source>Perfil do mundo</source>
+        <translation>Profilo del mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1073"/>
+        <source>Calendário</source>
+        <translation>Calendario</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1074"/>
+        <source>Coerência</source>
+        <translation>Coerenza</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1075"/>
+        <source>Galáxia</source>
+        <translation>Galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1076"/>
+        <location filename="../src/CriadorWindow.cpp" line="3100"/>
+        <location filename="../src/CriadorWindow.cpp" line="3250"/>
+        <source>Mapa</source>
+        <translation>Mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1101"/>
+        <source>Trocar de mapa ou criar outro</source>
+        <translation>Cambia mappa o creane un&apos;altra</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1101"/>
+        <source>Criar o mapa deste mundo</source>
+        <translation>Crea la mappa di questo mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1182"/>
+        <source>Ainda não há família ligada. Crie vínculos de família (pai, mãe, filho, cônjuge) nas fichas da gaveta e a árvore se monta sozinha.</source>
+        <translation>Nessuna famiglia collegata. Crea legami di famiglia (padre, madre, figlio, coniuge) nelle schede del cassetto e l&apos;albero si costruisce da solo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1183"/>
+        <source>%1 ainda não tem família ligada. Crie vínculos de família na gaveta e a árvore se monta sozinha.</source>
+        <translation>%1 non ha ancora una famiglia collegata. Crea legami di famiglia nel cassetto e l&apos;albero si costruisce da solo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1185"/>
+        <source>A partir de &lt;a href=&quot;go:%1&quot; style=&quot;color:%2;font-weight:600;&quot;&gt;%3&lt;/a&gt;. Montada pelos vínculos da gaveta.</source>
+        <translation>A partire da &lt;a href=&quot;go:%1&quot; style=&quot;color:%2;font-weight:600;&quot;&gt;%3&lt;/a&gt;. Costruito dai legami del cassetto.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1221"/>
+        <source>Abrir %1</source>
+        <translation>Apri %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1229"/>
+        <source>abrir Coerência</source>
+        <translation>apri Coerenza</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1236"/>
+        <source>É de propósito, ignorar</source>
+        <translation>È voluto, ignora</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1248"/>
+        <source>Facções em %1</source>
+        <translation>Fazioni nel %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1257"/>
+        <source>Nenhuma relação em vigor neste ano. Arraste o ano e a teia muda.</source>
+        <translation>Nessuna relazione in vigore quest&apos;anno. Trascina l&apos;anno e la rete cambia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1258"/>
+        <source>%1. Arraste o ano e a teia muda.</source>
+        <translation>%1. Trascina l&apos;anno e la rete cambia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1264"/>
+        <source>Todas as relações</source>
+        <translation>Tutte le relazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1268"/>
+        <source>Crie pelo menos duas facções e ligue uma à outra na seção Diplomacia da ficha.</source>
+        <translation>Crea almeno due fazioni e collegale nella sezione Diplomazia della scheda.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1269"/>
+        <source>Nenhuma relação ainda. Abra uma facção e use a seção Diplomacia.</source>
+        <translation>Nessuna relazione ancora. Apri una fazione e usa la sezione Diplomazia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1284"/>
+        <location filename="../src/CriadorWindow.cpp" line="1335"/>
+        <source>em vigor</source>
+        <translation>in vigore</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1284"/>
+        <source>ainda não começou</source>
+        <translation>non è ancora iniziata</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1284"/>
+        <source>já acabou</source>
+        <translation>già finita</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1294"/>
+        <location filename="../src/CriadorWindow.cpp" line="1333"/>
+        <location filename="../src/CriadorWindow.cpp" line="1393"/>
+        <location filename="../src/CriadorWindow.cpp" line="2757"/>
+        <source>hoje</source>
+        <translation>oggi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1315"/>
+        <source>Diplomacia</source>
+        <translation>Diplomazia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1328"/>
+        <source>Vassala de</source>
+        <translation>Vassalla di</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1328"/>
+        <source>Suserana de</source>
+        <translation>Signora di</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1329"/>
+        <source>%1 com</source>
+        <translation>%1 con</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1339"/>
+        <source>editar</source>
+        <translation>modifica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1346"/>
+        <source>Desfazer a relação</source>
+        <translation>Annulla la relazione</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1357"/>
+        <source>+ nova relação</source>
+        <translation>+ nuova relazione</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1385"/>
+        <source>Nome (opcional), ex.: Guerra das Cinzas</source>
+        <translation>Nome (facoltativo), es.: Guerra delle Ceneri</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1396"/>
+        <source>Com</source>
+        <translation>Con</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1398"/>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1400"/>
+        <location filename="../src/CriadorWindow.cpp" line="1902"/>
+        <location filename="../src/CriadorWindowSystems.cpp" line="643"/>
+        <source>Nome</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1402"/>
+        <source>De</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1408"/>
+        <source>até</source>
+        <translation>fino a</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1418"/>
+        <location filename="../src/CriadorWindowSystems.cpp" line="681"/>
+        <source>Cancelar</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1422"/>
+        <source>Criar</source>
+        <translation>Crea</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1422"/>
+        <source>Salvar</source>
+        <translation>Salva</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1442"/>
+        <source>Crie outra facção primeiro: relação é sempre entre duas.</source>
+        <translation>Crea prima un&apos;altra fazione: una relazione è sempre tra due.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1472"/>
+        <source>Passou %1 do total</source>
+        <translation>Supera il totale di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1473"/>
+        <source>Fora desses lugares: %1</source>
+        <translation>Fuori da questi luoghi: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1500"/>
+        <source>População em %1, o ano de referência. Fica guardada na ficha do território.</source>
+        <translation>Popolazione nel %1, l&apos;anno di riferimento. Resta salvata nella scheda del territorio.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1510"/>
+        <location filename="../src/CriadorWindow.cpp" line="1600"/>
+        <source>em %1, ano de referência</source>
+        <translation>nel %1, anno di riferimento</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1512"/>
+        <location filename="../src/CriadorWindow.cpp" line="1600"/>
+        <source>em %1: &lt;b&gt;%2&lt;/b&gt;</source>
+        <translation>nel %1: &lt;b&gt;%2&lt;/b&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1543"/>
+        <source>%1% de %2</source>
+        <translation>%1% di %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1570"/>
+        <source>Nome do mundo</source>
+        <translation>Nome del mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1573"/>
+        <location filename="../src/CriadorWindow.cpp" line="2280"/>
+        <location filename="../src/CriadorWindow.cpp" line="2332"/>
+        <source>Seu mundo</source>
+        <translation>Il tuo mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1578"/>
+        <source>Ano de referência</source>
+        <translation>Anno di riferimento</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1579"/>
+        <source>População total nesse ano</source>
+        <translation>Popolazione totale in quell&apos;anno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1583"/>
+        <source>O ano em que os números digitados valem. A régua abre nele.</source>
+        <translation>L&apos;anno in cui valgono i numeri inseriti. Il righello si apre lì.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1610"/>
+        <source>Os números digitados valem pro ano de referência. Nos outros anos eles oscilam sozinhos, um pouco pra cima e pra baixo, e as guerras pesam onde acontecem. Territórios sem &quot;Fica em&quot; contam direto no mundo.</source>
+        <translation>I numeri inseriti valgono per l&apos;anno di riferimento. Negli altri anni oscillano da soli, un po&apos; su e un po&apos; giù, e le guerre pesano dove avvengono. I territori senza &quot;Si trova in&quot; contano direttamente nel mondo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1634"/>
+        <location filename="../src/CriadorWindow.cpp" line="1704"/>
+        <source>%1 de %2 de %3 %4</source>
+        <translation>%1 %2 %3 %4</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1640"/>
+        <source>Fechar o dia</source>
+        <translation>Chiudi il giorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1653"/>
+        <source>cheia</source>
+        <translation>piena</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1653"/>
+        <source>nova</source>
+        <translation>nuova</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1653"/>
+        <source>minguante</source>
+        <translation>calante</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1653"/>
+        <source>crescente</source>
+        <translation>crescente</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1656"/>
+        <source>(dia %1 de %2)</source>
+        <translation>(giorno %1 di %2)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1669"/>
+        <source>em %1</source>
+        <translation>nel %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1679"/>
+        <source>Neste dia</source>
+        <translation>In questo giorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1690"/>
+        <source>Nenhum evento marcado neste dia.</source>
+        <translation>Nessun evento in questo giorno.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1692"/>
+        <source>Em curso</source>
+        <translation>In corso</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1701"/>
+        <source>+ novo evento neste dia</source>
+        <translation>+ nuovo evento in questo giorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1763"/>
+        <source>Começar de um modelo</source>
+        <translation>Parti da un modello</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1767"/>
+        <location filename="../src/CriadorWindow.cpp" line="1957"/>
+        <source>Como o nosso</source>
+        <translation>Come il nostro</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1767"/>
+        <location filename="../src/CriadorWindow.cpp" line="1957"/>
+        <source>Simples</source>
+        <translation>Semplice</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1777"/>
+        <source>Troca o calendário inteiro. As datas dos eventos ficam como estão.</source>
+        <translation>Sostituisce l&apos;intero calendario. Le date degli eventi restano come sono.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1781"/>
+        <source>Meses</source>
+        <translation>Mesi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1781"/>
+        <source>Ano de %1 dias</source>
+        <translation>Anno di %1 giorni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1797"/>
+        <source>dias</source>
+        <translation>giorni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1806"/>
+        <source>+ mês</source>
+        <translation>+ mese</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1807"/>
+        <source>Mês %1</source>
+        <translation>Mese %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1810"/>
+        <source>Dias fora dos meses</source>
+        <translation>Giorni fuori dai mesi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1815"/>
+        <source>Nome (ex.: Dias de festa)</source>
+        <translation>Nome (es.: Giorni di festa)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1821"/>
+        <source>dias, no fim do ano</source>
+        <translation>giorni, alla fine dell&apos;anno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1826"/>
+        <source>Semana</source>
+        <translation>Settimana</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1826"/>
+        <location filename="../src/CriadorWindow.cpp" line="2145"/>
+        <source>%1 dias</source>
+        <translation>%1 giorni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1846"/>
+        <source>+ dia</source>
+        <translation>+ giorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1847"/>
+        <source>Dia %1</source>
+        <translation>Giorno %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1851"/>
+        <source>Luas</source>
+        <translation>Lune</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1861"/>
+        <location filename="../src/CriadorWindow.cpp" line="1863"/>
+        <source>Cor da lua</source>
+        <translation>Colore della luna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1874"/>
+        <source>ciclo</source>
+        <translation>ciclo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1874"/>
+        <source>dias · cheia no dia</source>
+        <translation>giorni · piena il giorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1884"/>
+        <source>Nenhuma lua. Um mundo sem lua também vale.</source>
+        <translation>Nessuna luna. Va bene anche un mondo senza luna.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1887"/>
+        <source>+ lua</source>
+        <translation>+ luna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1888"/>
+        <source>Lua nova</source>
+        <translation>Luna nuova</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1890"/>
+        <source>&quot;Cheia no dia&quot; é o dia da primeira lua cheia, contado desde o começo do ano zero.</source>
+        <translation>&quot;Piena il giorno&quot; è il giorno della prima luna piena, contato dall&apos;inizio dell&apos;anno zero.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1895"/>
+        <source>Eras</source>
+        <translation>Ere</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1904"/>
+        <source>Sigla</source>
+        <translation>Sigla</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1914"/>
+        <source>a partir do ano</source>
+        <translation>dall&apos;anno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1924"/>
+        <source>+ era</source>
+        <translation>+ era</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1926"/>
+        <source>Nova era</source>
+        <translation>Nuova era</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1926"/>
+        <source>NE</source>
+        <translation>NE</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1928"/>
+        <source>A contagem dos anos segue reta; a era muda a sigla que aparece ao lado do ano.</source>
+        <translation>Il conteggio degli anni prosegue dritto; l&apos;era cambia la sigla accanto all&apos;anno.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1946"/>
+        <source>Seu mundo ainda não tem calendário</source>
+        <translation>Il tuo mondo non ha ancora un calendario</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1950"/>
+        <source>Meses com nomes e tamanhos próprios, a semana do seu mundo, luas e eras. Comece de um modelo e mude o que quiser.</source>
+        <translation>Mesi con nomi e durate propri, la settimana del tuo mondo, lune ed ere. Parti da un modello e cambia ciò che vuoi.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1996"/>
+        <source>Mês anterior</source>
+        <translation>Mese precedente</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="1996"/>
+        <source>Próximo mês</source>
+        <translation>Mese successivo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2016"/>
+        <source>%1 em curso</source>
+        <translation>%1 in corso</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2022"/>
+        <source>Pronto</source>
+        <translation>Fatto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2022"/>
+        <source>Editar calendário</source>
+        <translation>Modifica calendario</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2076"/>
+        <source>&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; %2 cheia &amp;nbsp; &lt;span style=&apos;color:%1&apos;&gt;○&lt;/span&gt; %2 nova</source>
+        <translation>&lt;span style=&apos;color:%1&apos;&gt;●&lt;/span&gt; %2 piena &amp;nbsp; &lt;span style=&apos;color:%1&apos;&gt;○&lt;/span&gt; %2 nuova</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2083"/>
+        <source>Prévia ao vivo: a grade muda enquanto você edita.</source>
+        <translation>Anteprima dal vivo: la griglia cambia mentre modifichi.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2097"/>
+        <source>Meses de %1</source>
+        <translation>Mesi del %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2124"/>
+        <source>Neste ano</source>
+        <translation>Quest&apos;anno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2128"/>
+        <source>Nenhum evento com data em %1.</source>
+        <translation>Nessun evento datato nel %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2138"/>
+        <source>Calendário do mundo</source>
+        <translation>Calendario del mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2144"/>
+        <source>Ano de %1 dias: %2 meses de %3%4</source>
+        <translation>Anno di %1 giorni: %2 mesi di %3%4</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2145"/>
+        <source>%1 a %2 dias</source>
+        <translation>da %1 a %2 giorni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2146"/>
+        <source> e %1 %2 no fim</source>
+        <translation> e %1 %2 alla fine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2147"/>
+        <source>Semana de %1 dias: %2</source>
+        <translation>Settimana di %1 giorni: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2149"/>
+        <source>%1 (%2 dias)</source>
+        <translation>%1 (%2 giorni)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2150"/>
+        <source>Sem luas</source>
+        <translation>Senza lune</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2150"/>
+        <source>Luas: %1</source>
+        <translation>Lune: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2150"/>
+        <source> e </source>
+        <translation> e </translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2151"/>
+        <source>%1 (%2) a partir do ano %3</source>
+        <translation>%1 (%2) dall&apos;anno %3</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2180"/>
+        <source>Tudo bate</source>
+        <translation>Tutto torna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2180"/>
+        <source>1 coisa não bate</source>
+        <translation>1 cosa non torna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2180"/>
+        <source>%1 coisas não batem</source>
+        <translation>%1 cose non tornano</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2183"/>
+        <source>O Qenna cruza fichas, família, eventos e o manuscrito. Ele avisa, não trava nada.</source>
+        <translation>Qenna incrocia schede, famiglia, eventi e il manoscritto. Avvisa, non blocca nulla.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2190"/>
+        <source>Nenhuma contradição entre datas, reinados, família e eventos.</source>
+        <translation>Nessuna contraddizione tra date, regni, famiglia ed eventi.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2199"/>
+        <source>1 aviso ignorado.</source>
+        <translation>1 avviso ignorato.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2199"/>
+        <source>%1 avisos ignorados.</source>
+        <translation>%1 avvisi ignorati.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2203"/>
+        <source>mostrar de novo</source>
+        <translation>mostra di nuovo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2210"/>
+        <source>&lt;b&gt;O que é conferido&lt;/b&gt;&lt;br&gt;• Reinado, liderança ou posse fora da vida da pessoa&lt;br&gt;• Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe&lt;br&gt;• Participante de evento que ainda não tinha nascido ou já tinha morrido&lt;br&gt;• Lugares de dentro somando mais gente que o lugar (ou o mundo)&lt;br&gt;• Personagem que aparece num capítulo que se passa antes de nascer ou depois de morrer (pelo “quando se passa” do capítulo)&lt;br&gt;• Quem usa um sistema sem ser de um povo que pode usar, ou que morreu antes de o sistema existir</source>
+        <translation>&lt;b&gt;Cosa viene controllato&lt;/b&gt;&lt;br&gt;• Regno, comando o possesso fuori dalla vita della persona&lt;br&gt;• Padre o madre troppo giovani, o figlio nato dopo la morte del padre o della madre&lt;br&gt;• Partecipante a un evento non ancora nato o già morto&lt;br&gt;• Luoghi interni che sommano più persone del luogo (o del mondo)&lt;br&gt;• Personaggio che compare in un capitolo ambientato prima della nascita o dopo la morte (secondo il “quando si svolge” del capitolo)&lt;br&gt;• Chi usa un sistema senza appartenere a un popolo che può usarlo, o che è morto prima che il sistema esistesse</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2230"/>
+        <source>Cronologia</source>
+        <translation>Cronologia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2246"/>
+        <source>ano escolhido</source>
+        <translation>anno scelto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2270"/>
+        <source>Montada sozinha com datas, reinados, família e eventos. Arraste o ano e o marcador anda.</source>
+        <translation>Costruita da sola con date, regni, famiglia ed eventi. Trascina l&apos;anno e il segnalino si sposta.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2313"/>
+        <source>Ano %1</source>
+        <translation>Anno %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2314"/>
+        <source>Ano %1 &lt;span style=&apos;font-size:12px;font-family:sans-serif;color:%3&apos;&gt;%2&lt;/span&gt;</source>
+        <translation>Anno %1 &lt;span style=&apos;font-size:12px;font-family:sans-serif;color:%3&apos;&gt;%2&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2348"/>
+        <source>Astros</source>
+        <translation>Astri</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2376"/>
+        <source>Lixeira (%1)</source>
+        <translation>Cestino (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2377"/>
+        <source>Fichas mandadas pra lixeira. Clique pra restaurar.</source>
+        <translation>Schede mandate nel cestino. Clicca per ripristinare.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2388"/>
+        <location filename="../src/CriadorWindow.cpp" line="2401"/>
+        <source>Restaurar “%1”</source>
+        <translation>Ripristina “%1”</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2410"/>
+        <source>Escolher imagem</source>
+        <translation>Scegli immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2410"/>
+        <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
+        <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2415"/>
+        <source>Não consegui abrir essa imagem.</source>
+        <translation>Non sono riuscita ad aprire questa immagine.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2417"/>
+        <source>Recortar imagem</source>
+        <translation>Ritaglia immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2437"/>
+        <source>Nova ficha: %1</source>
+        <translation>Nuova scheda: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2441"/>
+        <source>Criar um território, sistema, mundo...</source>
+        <translation>Crea un territorio, sistema, mondo...</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2462"/>
+        <source>† %1 · %2</source>
+        <translation>† %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2463"/>
+        <source>nasce em %1 · %2</source>
+        <translation>nasce nel %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2467"/>
+        <source>surge em %1 · %2</source>
+        <translation>compare nel %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2467"/>
+        <source>até %1 · %2</source>
+        <translation>fino al %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2494"/>
+        <source>Nada aqui ainda. Clique em &quot;+ Novo&quot; pra criar.</source>
+        <translation>Ancora niente qui. Clicca su &quot;+ Nuovo&quot; per creare.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2495"/>
+        <source>Os eventos vêm da Timeline. Crie um lá e ele aparece aqui.</source>
+        <translation>Gli eventi arrivano dalla Timeline. Creane uno lì e comparirà qui.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2496"/>
+        <source>Esses nascem nas gavetas. Crie lá e eles aparecem aqui.</source>
+        <translation>Questi nascono nei cassetti. Creali lì e compariranno qui.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2563"/>
+        <source>Nova ficha</source>
+        <translation>Nuova scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2602"/>
+        <source>Segredo: fica fora das exportações</source>
+        <translation>Segreto: resta fuori dalle esportazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2609"/>
+        <source>Desligar</source>
+        <translation>Scollega</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2629"/>
+        <source>Nenhum %1 ainda</source>
+        <translation>Nessun %1 ancora</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2680"/>
+        <source>aos %1</source>
+        <translation>a %1 anni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2682"/>
+        <source>%1 anos em %2</source>
+        <translation>%1 anni nel %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2710"/>
+        <location filename="../src/CriadorWindowSystems.cpp" line="460"/>
+        <source>+ ligar</source>
+        <translation>+ collega</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2756"/>
+        <source>%1 a %2</source>
+        <translation>da %1 a %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2760"/>
+        <source>agora</source>
+        <translation>ora</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2768"/>
+        <source>Remover</source>
+        <translation>Rimuovi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2780"/>
+        <source>+ novo a partir de %1</source>
+        <translation>+ nuovo da %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2831"/>
+        <source>Vem da ficha do território</source>
+        <translation>Viene dalla scheda del territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2839"/>
+        <source>A origem se escolhe na ficha da gaveta</source>
+        <translation>L&apos;origine si sceglie nella scheda del cassetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2850"/>
+        <source>Nenhum vínculo de família ainda (os vínculos se criam na gaveta)</source>
+        <translation>Nessun legame di famiglia ancora (i legami si creano nel cassetto)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2861"/>
+        <source>O lugar do evento se escolhe na Timeline</source>
+        <translation>Il luogo dell&apos;evento si sceglie nella Timeline</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2880"/>
+        <source>Ligações que o mundo fez sozinho</source>
+        <translation>Collegamenti che il mondo ha fatto da solo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2884"/>
+        <source>Nada aponta pra cá ainda. Quando outra ficha ligar em %1, aparece aqui, sem ninguém digitar.</source>
+        <translation>Ancora niente punta qui. Quando un&apos;altra scheda si collega a %1, compare qui, senza che nessuno scriva.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2900"/>
+        <source>Mencionado em</source>
+        <translation>Citato in</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="2943"/>
+        <source>Ninguém escreveu isto nesta ficha: vem dos campos das outras.</source>
+        <translation>Nessuno l&apos;ha scritto in questa scheda: viene dai campi delle altre.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3012"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1114"/>
+        <source>abrir na gaveta</source>
+        <translation>apri nel cassetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3021"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1118"/>
+        <source>pôr imagem</source>
+        <translation>metti immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3021"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1118"/>
+        <source>trocar imagem</source>
+        <translation>cambia immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3029"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1119"/>
+        <source>tirar imagem</source>
+        <translation>togli immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3042"/>
+        <source>ver no mapa</source>
+        <translation>vedi sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3110"/>
+        <location filename="../src/CriadorWindow.cpp" line="3364"/>
+        <source>Vista do mapa: Completo, Atlas, Tinta...</source>
+        <translation>Vista della mappa: Completa, Atlante, Inchiostro...</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3121"/>
+        <source>Expandir</source>
+        <translation>Espandi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3124"/>
+        <source>Mesa do cartógrafo: o mapa grande, com a ficha ao lado</source>
+        <translation>Tavolo del cartografo: la mappa grande, con la scheda accanto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3131"/>
+        <location filename="../src/CriadorWindow.cpp" line="3353"/>
+        <source>Edição</source>
+        <translation>Modifica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3134"/>
+        <location filename="../src/CriadorWindow.cpp" line="3356"/>
+        <source>Edição: o Mapa na janela dele, com todas as ferramentas de editar</source>
+        <translation>Modifica: la Mappa nella sua finestra, con tutti gli strumenti di modifica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3192"/>
+        <source>Levar o minimapa pra baixo da lista</source>
+        <translation>Sposta la minimappa sotto l&apos;elenco</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3192"/>
+        <source>Levar o minimapa pro canto de cima</source>
+        <translation>Sposta la minimappa nell&apos;angolo in alto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3254"/>
+        <source>Onde fica</source>
+        <translation>Si trova in</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3254"/>
+        <source>De onde vem</source>
+        <translation>Viene da</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3254"/>
+        <source>Onde aconteceu</source>
+        <translation>Dove è successo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3304"/>
+        <location filename="../src/CriadorWindow.cpp" line="3309"/>
+        <source>Recolher a lista</source>
+        <translation>Comprimi l&apos;elenco</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3309"/>
+        <source>Mostrar a lista</source>
+        <translation>Mostra l&apos;elenco</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3319"/>
+        <source>Explorar</source>
+        <translation>Esplora</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3319"/>
+        <source>Terreno</source>
+        <translation>Terreno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3320"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1381"/>
+        <source>Territórios</source>
+        <translation>Territori</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3320"/>
+        <source>Construções</source>
+        <translation>Costruzioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3321"/>
+        <source>Nomes</source>
+        <translation>Nomi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3330"/>
+        <source>Explorar: clique num território pra abrir a ficha</source>
+        <translation>Esplora: clicca un territorio per aprire la scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3333"/>
+        <source>Abre o Mapa em tela inteira com essa ferramenta</source>
+        <translation>Apre la Mappa a schermo intero con questo strumento</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3346"/>
+        <source>Voltar ao minimapa</source>
+        <translation>Torna alla minimappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3361"/>
+        <source>Vista</source>
+        <translation>Vista</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3502"/>
+        <location filename="../src/CriadorWindow.cpp" line="3579"/>
+        <source>Aqui dentro</source>
+        <translation>Qui dentro</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3511"/>
+        <source>Fora de território</source>
+        <translation>Fuori da territori</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3540"/>
+        <source>Vínculos</source>
+        <translation>Legami</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3559"/>
+        <source>Segredo: fica fora das exportações. Clique pra tornar público.</source>
+        <translation>Segreto: resta fuori dalle esportazioni. Clicca per renderlo pubblico.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3559"/>
+        <source>Marcar como segredo</source>
+        <translation>Segna come segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindow.cpp" line="3579"/>
+        <source>Mundos na história</source>
+        <translation>Mondi nella storia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="86"/>
+        <source>Arraste a borda. Dois cliques voltam ao tamanho de antes.</source>
+        <translation>Trascina il bordo. Doppio clic torna alla dimensione precedente.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="446"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="494"/>
+        <source>Desfazer</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="475"/>
+        <source>Desfeito.</source>
+        <translation>Annullato.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="494"/>
+        <source>%1 saiu da galáxia. O que você escreveu na ficha continua no projeto.</source>
+        <translation>%1 è uscito dalla galassia. Ciò che hai scritto nella scheda resta nel progetto.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="528"/>
+        <source>Artigo</source>
+        <translation>Articolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="534"/>
+        <source>Fechar a página</source>
+        <translation>Chiudi la pagina</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="726"/>
+        <source>Não deu pra gravar o mapa novo na pasta do projeto.</source>
+        <translation>Impossibile salvare la nuova mappa nella cartella del progetto.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="765"/>
+        <source>Novo mapa…</source>
+        <translation>Nuova mappa…</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="946"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1202"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1218"/>
+        <source>Sistema</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="947"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1202"/>
+        <source>Mundo solto</source>
+        <translation>Mondo sparso</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="949"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1203"/>
+        <source>Planeta</source>
+        <translation>Pianeta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="951"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1204"/>
+        <source>Lua</source>
+        <translation>Luna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="952"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="956"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1204"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1205"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1218"/>
+        <source>Lugar</source>
+        <translation>Luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="953"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1204"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1218"/>
+        <source>Construção</source>
+        <translation>Costruzione</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="977"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="995"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1254"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1415"/>
+        <source>Território</source>
+        <translation>Territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="985"/>
+        <source>No espaço aberto</source>
+        <translation>Nello spazio aperto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="985"/>
+        <source>Em %1</source>
+        <translation>In %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="998"/>
+        <source>Abrir a ficha</source>
+        <translation>Apri la scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1002"/>
+        <source>Ver de perto</source>
+        <translation>Vedi da vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1008"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1406"/>
+        <source>Pintar território</source>
+        <translation>Dipingi territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1009"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1183"/>
+        <source>Escolher mundos</source>
+        <translation>Scegli mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1010"/>
+        <source>Renomear</source>
+        <translation>Rinomina</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1016"/>
+        <source>Criar dentro</source>
+        <translation>Crea dentro</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1020"/>
+        <source>Tirar da história</source>
+        <translation>Togli dalla storia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1021"/>
+        <source>Tirar da galáxia</source>
+        <translation>Togli dalla galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1110"/>
+        <source>pintar território</source>
+        <translation>dipingi territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1111"/>
+        <source>escolher mundos</source>
+        <translation>scegli mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1152"/>
+        <source>só no mapa</source>
+        <translation>solo sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1171"/>
+        <source>e mais %1 na árvore</source>
+        <translation>e altri %1 nell&apos;albero</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1176"/>
+        <source>Nenhum mundo na história ainda.</source>
+        <translation>Ancora nessun mondo nella storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1218"/>
+        <source>Mundo</source>
+        <translation>Mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1253"/>
+        <source>Estrela</source>
+        <translation>Stella</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1254"/>
+        <source>Nenhum</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1257"/>
+        <source>Mundos</source>
+        <translation>Mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1261"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1264"/>
+        <source>Orbita</source>
+        <translation>Orbita</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1261"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1265"/>
+        <source>Espaço aberto</source>
+        <translation>Spazio aperto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1262"/>
+        <source>Modelo</source>
+        <translation>Modello</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1265"/>
+        <source>Fica em</source>
+        <translation>Si trova in</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1285"/>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1318"/>
+        <source>Ficha técnica</source>
+        <translation>Scheda tecnica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1337"/>
+        <source>Está no mapa, mas não na sua história.</source>
+        <translation>È sulla mappa, ma non nella tua storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1337"/>
+        <source>Proclame para abrir a ficha, escrever sobre ele e vê-lo no explorador.</source>
+        <translation>Proclamalo per aprire la scheda, scriverne e vederlo nell&apos;esploratore.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1343"/>
+        <source>Proclamar %1</source>
+        <translation>Proclama %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1360"/>
+        <source>Sistema %1</source>
+        <translation>Sistema %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1363"/>
+        <source>1 mundo só no mapa</source>
+        <translation>1 mondo solo sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1363"/>
+        <source>%1 mundos só no mapa</source>
+        <translation>%1 mondi solo sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1398"/>
+        <source>1 sistema no mapa</source>
+        <translation>1 sistema sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1398"/>
+        <source>%1 sistemas no mapa</source>
+        <translation>%1 sistemi sulla mappa</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1398"/>
+        <source>%1 dentro</source>
+        <translation>%1 dentro</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowGalaxy.cpp" line="1426"/>
+        <source>Na galáxia</source>
+        <translation>Nella galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="396"/>
+        <source>Trocar a área não mexe nas regras que você já escreveu.</source>
+        <translation>Cambiare l&apos;area non tocca le regole che hai già scritto.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="434"/>
+        <source>Favorece</source>
+        <translation>Favorisce</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="435"/>
+        <source>Exige</source>
+        <translation>Richiede</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="440"/>
+        <source>Mostrar menos</source>
+        <translation>Mostra meno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="440"/>
+        <source>Ver os %1 de cada</source>
+        <translation>Vedi tutti i %1 di ciascuno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="467"/>
+        <source>Vazio = vale no mundo todo</source>
+        <translation>Vuoto = vale in tutto il mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="480"/>
+        <source>No manuscrito</source>
+        <translation>Nel manoscritto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="487"/>
+        <source>Nenhum trecho ligado ainda.</source>
+        <translation>Nessun passaggio collegato ancora.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="511"/>
+        <source>o sistema todo</source>
+        <translation>l&apos;intero sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="522"/>
+        <source>No editor, selecione um trecho e escolha “Salvar como menção ao sistema”. Dá pra ligar ao sistema todo ou a uma regra.</source>
+        <translation>Nell&apos;editor, seleziona un passaggio e scegli “Salva come menzione al sistema”. Puoi collegarlo all&apos;intero sistema o a una regola.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="526"/>
+        <source>Ver no Perfil do mundo →</source>
+        <translation>Vedi nel Profilo del mondo →</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="547"/>
+        <source>seu mundo</source>
+        <translation>il tuo mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="549"/>
+        <source>Perfil de %1</source>
+        <translation>Profilo di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="557"/>
+        <source>1 sistema</source>
+        <translation>1 sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="557"/>
+        <source>%1 sistemas</source>
+        <translation>%1 sistemi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="558"/>
+        <source>em %1 das %2 áreas. Cada ponto é um sistema seu, na posição do espectro.</source>
+        <translation>in %1 delle %2 aree. Ogni punto è un tuo sistema, nella sua posizione sullo spettro.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="587"/>
+        <source>Ponto tracejado: o sistema ainda não existe ou já deixou de valer no ano escolhido. As religiões continuam em Religiões; um sistema de Religião descreve as regras da fé (clero, dogma, punição).</source>
+        <translation>Punto tratteggiato: il sistema non esiste ancora o ha già smesso di valere nell&apos;anno scelto. Le religioni restano in Religioni; un sistema di Religione descrive le regole della fede (clero, dogma, punizione).</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="621"/>
+        <source>Novo sistema</source>
+        <translation>Nuovo sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="625"/>
+        <source>Escolha a área. O espectro e o modelo vêm dela.</source>
+        <translation>Scegli l&apos;area. Lo spettro e il modello derivano da essa.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="648"/>
+        <source>Ex.: A Chama Viva, Lei da Coroa</source>
+        <translation>Es.: La Fiamma Viva, Legge della Corona</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="653"/>
+        <source>Área</source>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="666"/>
+        <source>Começar com o modelo de %1 (%2 regras com perguntas)</source>
+        <translation>Inizia con il modello di %1 (%2 regole con domande)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="677"/>
+        <source>Criar sistema</source>
+        <translation>Crea sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="688"/>
+        <source>Sistema novo</source>
+        <translation>Nuovo sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="722"/>
+        <source>O modelo de %1</source>
+        <translation>Il modello di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="738"/>
+        <source>As perguntas aparecem dentro de cada regra vazia e somem quando você escreve. Tudo dá pra renomear, mover ou apagar.</source>
+        <translation>Le domande compaiono dentro ogni regola vuota e spariscono quando scrivi. Tutto si può rinominare, spostare o eliminare.</translation>
     </message>
 </context>
 <context>
@@ -5677,6 +7559,22 @@ Non chiudere il programma se smette di rispondere.</translation>
     </message>
 </context>
 <context>
+    <name>FactionWeb</name>
+    <message>
+        <location filename="../src/WorldViews.cpp" line="378"/>
+        <source>líder: %1</source>
+        <translation>leader: %1</translation>
+    </message>
+</context>
+<context>
+    <name>FamilyView</name>
+    <message>
+        <location filename="../src/WorldViews.cpp" line="256"/>
+        <source>A direção deste vínculo foi um palpite (faltam as datas de nascimento). Clique pra inverter quem é o pai ou a mãe.</source>
+        <translation>La direzione di questo legame era un&apos;ipotesi (mancano le date di nascita). Clicca per invertire chi è il padre o la madre.</translation>
+    </message>
+</context>
+<context>
     <name>FindBar</name>
     <message>
         <location filename="../src/FindBar.cpp" line="32"/>
@@ -5774,6 +7672,239 @@ Non chiudere il programma se smette di rispondere.</translation>
         <location filename="../src/FontPickerPopup.cpp" line="423"/>
         <source>Nenhuma fonte encontrada</source>
         <translation>Nessun font trovato</translation>
+    </message>
+</context>
+<context>
+    <name>GalaxyWorld</name>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="235"/>
+        <source>Espaço aberto</source>
+        <translation>Spazio aperto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="237"/>
+        <source>Sem nome</source>
+        <translation>Senza nome</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="242"/>
+        <source>Galáxia</source>
+        <translation>Galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="242"/>
+        <source>Território</source>
+        <translation>Territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="242"/>
+        <source>Sistema</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="242"/>
+        <source>Planeta</source>
+        <translation>Pianeta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="243"/>
+        <source>Lua</source>
+        <translation>Luna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="243"/>
+        <source>Lugar</source>
+        <translation>Luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="243"/>
+        <source>Construção</source>
+        <translation>Costruzione</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="262"/>
+        <source>Capital</source>
+        <translation>Capitale</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="262"/>
+        <source>capital</source>
+        <translation>capitale</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="479"/>
+        <source>%1 entrou na história.</source>
+        <translation>%1 è entrato nella storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="491"/>
+        <source>%1 saiu da história e continua no mapa. O que você escreveu fica guardado.</source>
+        <translation>%1 è uscito dalla storia e resta sulla mappa. Ciò che hai scritto resta salvato.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>%1, %2 e %3.</source>
+        <translation>%1, %2 e %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>território</source>
+        <translation>territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>territórios</source>
+        <translation>territori</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>sistema</source>
+        <translation>sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>sistemas</source>
+        <translation>sistemi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>mundo</source>
+        <translation>mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="598"/>
+        <source>mundos</source>
+        <translation>mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="602"/>
+        <source>Capital em %1.</source>
+        <translation>Capitale su %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="605"/>
+        <source>Espaço aberto, fora de qualquer território.</source>
+        <translation>Spazio aperto, fuori da qualsiasi territorio.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="607"/>
+        <source>Fica em %1</source>
+        <translation>Si trova in %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="607"/>
+        <source>Orbita %1</source>
+        <translation>Orbita attorno a %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="607"/>
+        <source>Em %1</source>
+        <translation>In %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="624"/>
+        <source>Tipo</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="626"/>
+        <location filename="../src/CriadorGalaxy.cpp" line="1276"/>
+        <source>Classe</source>
+        <translation>Classe</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="763"/>
+        <source>Território novo</source>
+        <translation>Nuovo territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="779"/>
+        <source>Sistema novo</source>
+        <translation>Nuovo sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="807"/>
+        <source>Planeta novo</source>
+        <translation>Nuovo pianeta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="808"/>
+        <location filename="../src/CriadorGalaxy.cpp" line="827"/>
+        <location filename="../src/CriadorGalaxy.cpp" line="836"/>
+        <location filename="../src/CriadorGalaxy.cpp" line="869"/>
+        <source>%1 nasceu.</source>
+        <translation>%1 è nato.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="826"/>
+        <source>Lua nova</source>
+        <translation>Luna nuova</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="835"/>
+        <source>Lugar novo</source>
+        <translation>Nuovo luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="868"/>
+        <source>%1 de %2</source>
+        <translation>%1 di %2</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="881"/>
+        <source>%1 saiu da galáxia.</source>
+        <translation>%1 è uscito dalla galassia.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1087"/>
+        <location filename="../src/CriadorGalaxy.cpp" line="1158"/>
+        <source>%1 agora é %2.</source>
+        <translation>%1 ora è %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1102"/>
+        <source>%1 ganhou anéis.</source>
+        <translation>%1 ha ottenuto degli anelli.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1102"/>
+        <source>%1 ficou sem anéis.</source>
+        <translation>%1 è rimasto senza anelli.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1117"/>
+        <source>%1 ganhou outra cara.</source>
+        <translation>%1 ha un nuovo aspetto.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1137"/>
+        <source>A estrela de %1 agora é %2.</source>
+        <translation>La stella di %1 ora è %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1258"/>
+        <source>%1 voltou ao que era.</source>
+        <translation>%1 è tornato com&apos;era.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1273"/>
+        <source>Temperatura</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1280"/>
+        <source>Eixo</source>
+        <translation>Asse</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1289"/>
+        <source>Do planeta</source>
+        <translation>Dal pianeta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorGalaxy.cpp" line="1290"/>
+        <source>Da estrela</source>
+        <translation>Dalla stella</translation>
     </message>
 </context>
 <context>
@@ -9881,8 +12012,8 @@ Non chiudere il programma se smette di rispondere.</translation>
     <message>
         <location filename="../src/LibraryViews.cpp" line="767"/>
         <location filename="../src/LibraryViews.cpp" line="1258"/>
-        <location filename="../src/LibraryViews.cpp" line="2121"/>
-        <location filename="../src/LibraryViews.cpp" line="2432"/>
+        <location filename="../src/LibraryViews.cpp" line="2131"/>
+        <location filename="../src/LibraryViews.cpp" line="2442"/>
         <source>Continuar  →</source>
         <translation>Continua  →</translation>
     </message>
@@ -9898,160 +12029,160 @@ Non chiudere il programma se smette di rispondere.</translation>
     </message>
     <message>
         <location filename="../src/LibraryViews.cpp" line="942"/>
-        <location filename="../src/LibraryViews.cpp" line="1777"/>
-        <location filename="../src/LibraryViews.cpp" line="2092"/>
+        <location filename="../src/LibraryViews.cpp" line="1787"/>
+        <location filename="../src/LibraryViews.cpp" line="2102"/>
         <source>Saga · %1 livros</source>
         <translation>Saga · %1 libri</translation>
     </message>
     <message>
         <location filename="../src/LibraryViews.cpp" line="957"/>
-        <location filename="../src/LibraryViews.cpp" line="2327"/>
+        <location filename="../src/LibraryViews.cpp" line="2337"/>
         <source>Você parou em %1</source>
         <translation>Ti sei fermato a %1</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1865"/>
+        <location filename="../src/LibraryViews.cpp" line="1875"/>
         <source>%1 de %2 projetos</source>
         <translation>%1 di %2 progetti</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1898"/>
+        <location filename="../src/LibraryViews.cpp" line="1908"/>
         <source>%1 min nesta semana</source>
         <translation>%1 min questa settimana</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1899"/>
+        <location filename="../src/LibraryViews.cpp" line="1909"/>
         <source>%1 palavras nesta semana</source>
         <translation>%1 parole questa settimana</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1909"/>
+        <location filename="../src/LibraryViews.cpp" line="1919"/>
         <source>Sua biblioteca</source>
         <translation>La tua biblioteca</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1913"/>
+        <location filename="../src/LibraryViews.cpp" line="1923"/>
         <source>palavras em 1 projeto</source>
         <translation>parole in 1 progetto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1914"/>
+        <location filename="../src/LibraryViews.cpp" line="1924"/>
         <source>palavras em %1 projetos</source>
         <translation>parole in %1 progetti</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1921"/>
+        <location filename="../src/LibraryViews.cpp" line="1931"/>
         <source>Lembrete de hoje: %1</source>
         <translation>Promemoria di oggi: %1</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2025"/>
+        <location filename="../src/LibraryViews.cpp" line="2035"/>
         <source>agora há pouco</source>
         <translation>poco fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2027"/>
+        <location filename="../src/LibraryViews.cpp" line="2037"/>
         <source>há 1 minuto</source>
         <translation>1 minuto fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2027"/>
+        <location filename="../src/LibraryViews.cpp" line="2037"/>
         <source>há %1 minutos</source>
         <translation>%1 minuti fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2029"/>
+        <location filename="../src/LibraryViews.cpp" line="2039"/>
         <source>há 1 hora</source>
         <translation>1 ora fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2029"/>
+        <location filename="../src/LibraryViews.cpp" line="2039"/>
         <source>há %1 horas</source>
         <translation>%1 ore fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2031"/>
+        <location filename="../src/LibraryViews.cpp" line="2041"/>
         <source>ontem</source>
         <translation>ieri</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2032"/>
+        <location filename="../src/LibraryViews.cpp" line="2042"/>
         <source>há %1 dias</source>
         <translation>%1 giorni fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2033"/>
+        <location filename="../src/LibraryViews.cpp" line="2043"/>
         <source>há 1 semana</source>
         <translation>1 settimana fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2033"/>
+        <location filename="../src/LibraryViews.cpp" line="2043"/>
         <source>há %1 semanas</source>
         <translation>%1 settimane fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2034"/>
+        <location filename="../src/LibraryViews.cpp" line="2044"/>
         <source>há 1 mês</source>
         <translation>1 mese fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2034"/>
+        <location filename="../src/LibraryViews.cpp" line="2044"/>
         <source>há %1 meses</source>
         <translation>%1 mesi fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2035"/>
+        <location filename="../src/LibraryViews.cpp" line="2045"/>
         <source>há 1 ano</source>
         <translation>1 anno fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2035"/>
+        <location filename="../src/LibraryViews.cpp" line="2045"/>
         <source>há %1 anos</source>
         <translation>%1 anni fa</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2041"/>
+        <location filename="../src/LibraryViews.cpp" line="2051"/>
         <source>1 palavra</source>
         <translation>1 parola</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2041"/>
+        <location filename="../src/LibraryViews.cpp" line="2051"/>
         <source>%1 palavras</source>
         <translation>%1 parole</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1771"/>
-        <location filename="../src/LibraryViews.cpp" line="2068"/>
+        <location filename="../src/LibraryViews.cpp" line="1781"/>
+        <location filename="../src/LibraryViews.cpp" line="2078"/>
         <source>Último projeto</source>
         <translation>Ultimo progetto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1771"/>
-        <location filename="../src/LibraryViews.cpp" line="2068"/>
+        <location filename="../src/LibraryViews.cpp" line="1781"/>
+        <location filename="../src/LibraryViews.cpp" line="2078"/>
         <source>Continuar de onde parou</source>
         <translation>Riprendi da dove eri rimasto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2105"/>
+        <location filename="../src/LibraryViews.cpp" line="2115"/>
         <source>%1 min hoje</source>
         <translation>%1 min oggi</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2106"/>
+        <location filename="../src/LibraryViews.cpp" line="2116"/>
         <source>%1 palavras hoje</source>
         <translation>%1 parole oggi</translation>
     </message>
     <message>
         <location filename="../src/LibraryViews.cpp" line="698"/>
-        <location filename="../src/LibraryViews.cpp" line="1893"/>
-        <location filename="../src/LibraryViews.cpp" line="2107"/>
+        <location filename="../src/LibraryViews.cpp" line="1903"/>
+        <location filename="../src/LibraryViews.cpp" line="2117"/>
         <source>%1 dia seguido</source>
         <translation>%1 giorno di fila</translation>
     </message>
     <message>
         <location filename="../src/LibraryViews.cpp" line="699"/>
-        <location filename="../src/LibraryViews.cpp" line="1894"/>
-        <location filename="../src/LibraryViews.cpp" line="2108"/>
+        <location filename="../src/LibraryViews.cpp" line="1904"/>
+        <location filename="../src/LibraryViews.cpp" line="2118"/>
         <source>%1 dias seguidos</source>
         <translation>%1 giorni di fila</translation>
     </message>
@@ -10060,98 +12191,98 @@ Non chiudere il programma se smette di rispondere.</translation>
         <translation type="vanished">%1 nel libro</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2110"/>
+        <location filename="../src/LibraryViews.cpp" line="2120"/>
         <source>Meta de hoje batida</source>
         <translation>Obiettivo di oggi raggiunto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2111"/>
+        <location filename="../src/LibraryViews.cpp" line="2121"/>
         <source>%1% da meta de hoje</source>
         <translation>%1% dell&apos;obiettivo di oggi</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2122"/>
+        <location filename="../src/LibraryViews.cpp" line="2132"/>
         <source>Abrir projeto</source>
         <translation>Apri progetto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2165"/>
+        <location filename="../src/LibraryViews.cpp" line="2175"/>
         <source>Outros projetos</source>
         <translation>Altri progetti</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2191"/>
+        <location filename="../src/LibraryViews.cpp" line="2201"/>
         <source>Buscar por nome, autor ou gênero</source>
         <translation>Cerca per titolo, autore o genere</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2202"/>
+        <location filename="../src/LibraryViews.cpp" line="2212"/>
         <source>Recentes</source>
         <translation>Recenti</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2203"/>
+        <location filename="../src/LibraryViews.cpp" line="2213"/>
         <source>A–Z</source>
         <translation>A–Z</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2204"/>
+        <location filename="../src/LibraryViews.cpp" line="2214"/>
         <source>Mais palavras</source>
         <translation>Più parole</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2250"/>
-        <location filename="../src/LibraryViews.cpp" line="2441"/>
+        <location filename="../src/LibraryViews.cpp" line="2260"/>
+        <location filename="../src/LibraryViews.cpp" line="2451"/>
         <source>Novo projeto</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1880"/>
-        <location filename="../src/LibraryViews.cpp" line="2142"/>
-        <location filename="../src/LibraryViews.cpp" line="2358"/>
+        <location filename="../src/LibraryViews.cpp" line="1890"/>
+        <location filename="../src/LibraryViews.cpp" line="2152"/>
+        <location filename="../src/LibraryViews.cpp" line="2368"/>
         <source>Seu dia</source>
         <translation>La tua giornata</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="1883"/>
-        <location filename="../src/LibraryViews.cpp" line="2145"/>
-        <location filename="../src/LibraryViews.cpp" line="2361"/>
+        <location filename="../src/LibraryViews.cpp" line="1893"/>
+        <location filename="../src/LibraryViews.cpp" line="2155"/>
+        <location filename="../src/LibraryViews.cpp" line="2371"/>
         <source>Meta de %1</source>
         <translation>Obiettivo di %1</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2152"/>
-        <location filename="../src/LibraryViews.cpp" line="2368"/>
+        <location filename="../src/LibraryViews.cpp" line="2162"/>
+        <location filename="../src/LibraryViews.cpp" line="2378"/>
         <source>Últimos 7 dias</source>
         <translation>Ultimi 7 giorni</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2372"/>
+        <location filename="../src/LibraryViews.cpp" line="2382"/>
         <source>Lembretes de hoje</source>
         <translation>Promemoria di oggi</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2375"/>
+        <location filename="../src/LibraryViews.cpp" line="2385"/>
         <source>Nada marcado pra hoje.</source>
         <translation>Niente in programma per oggi.</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2381"/>
+        <location filename="../src/LibraryViews.cpp" line="2391"/>
         <source>atrasado</source>
         <translation>in ritardo</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2421"/>
+        <location filename="../src/LibraryViews.cpp" line="2431"/>
         <source>Na mesa agora</source>
         <translation>Sulla scrivania ora</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2454"/>
+        <location filename="../src/LibraryViews.cpp" line="2464"/>
         <source>Bem-vindo ao Qenna</source>
         <translation>Benvenuto in Qenna</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2456"/>
+        <location filename="../src/LibraryViews.cpp" line="2466"/>
         <source>Toda história começa em algum lugar.</source>
         <translation>Ogni storia comincia da qualche parte.</translation>
     </message>
@@ -10160,52 +12291,52 @@ Non chiudere il programma se smette di rispondere.</translation>
         <translation type="vanished">Un editor pensato per chi scrive libri: capitoli e scene, cassetti per il tuo mondo, linea del tempo, e tutto sul tuo computer, senza account e senza cloud obbligatorio.</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2471"/>
+        <location filename="../src/LibraryViews.cpp" line="2481"/>
         <source>Começar um livro</source>
         <translation>Inizia un libro</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2472"/>
+        <location filename="../src/LibraryViews.cpp" line="2482"/>
         <source>Um projeto novo, com manuscrito e gavetas prontas.</source>
         <translation>Un nuovo progetto, con manoscritto e cassetti già pronti.</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2473"/>
+        <location filename="../src/LibraryViews.cpp" line="2483"/>
         <source>Anotar uma ideia</source>
         <translation>Annota un&apos;idea</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2474"/>
+        <location filename="../src/LibraryViews.cpp" line="2484"/>
         <source>Só um documento, sem montar nada. Vira livro depois, se quiser.</source>
         <translation>Solo un documento, senza preparare niente. Diventa un libro dopo, se vuoi.</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2475"/>
+        <location filename="../src/LibraryViews.cpp" line="2485"/>
         <source>Abrir um projeto</source>
         <translation>Apri un progetto</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2476"/>
+        <location filename="../src/LibraryViews.cpp" line="2486"/>
         <source>Já tem um projeto do Qenna numa pasta? Abra por aqui.</source>
         <translation>Hai già un progetto di Qenna in una cartella? Aprilo da qui.</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2505"/>
+        <location filename="../src/LibraryViews.cpp" line="2515"/>
         <source>Idioma</source>
         <translation>Lingua</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2524"/>
+        <location filename="../src/LibraryViews.cpp" line="2534"/>
         <source>Tema</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2539"/>
+        <location filename="../src/LibraryViews.cpp" line="2549"/>
         <source>+ %1 no painel de Temas</source>
         <translation>+ %1 nel pannello Temi</translation>
     </message>
     <message>
-        <location filename="../src/LibraryViews.cpp" line="2460"/>
+        <location filename="../src/LibraryViews.cpp" line="2470"/>
         <source>Para qualquer autor, qualquer história.
 Feito para que toda criação e ideia tome forma e alcance seu potencial máximo.
 Seja bem-vindo à família Qenna! Inicie o seu novo projeto abaixo.</source>
@@ -12997,328 +15128,328 @@ Vuoi installarlo adesso? (veloce, non serve internet)</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../src/MainWindow.cpp" line="871"/>
-        <location filename="../src/MainWindow.cpp" line="7540"/>
+        <location filename="../src/MainWindow.cpp" line="873"/>
+        <location filename="../src/MainWindow.cpp" line="7538"/>
         <source>Qenna Writer</source>
         <translation>Qenna Writer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1109"/>
+        <location filename="../src/MainWindow.cpp" line="1111"/>
         <source>Capítulo %1</source>
         <translation>Capitolo %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1219"/>
+        <location filename="../src/MainWindow.cpp" line="1221"/>
         <source>Baixando dicionário: %1…</source>
         <translation>Download del dizionario: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1224"/>
+        <location filename="../src/MainWindow.cpp" line="1226"/>
         <source>Dicionário pronto: %1</source>
         <translation>Dizionario pronto: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1227"/>
+        <location filename="../src/MainWindow.cpp" line="1229"/>
         <source>Não foi possível baixar o dicionário (%1)</source>
         <translation>Impossibile scaricare il dizionario (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1278"/>
+        <location filename="../src/MainWindow.cpp" line="1280"/>
         <source>Negrito</source>
         <translation>Grassetto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1285"/>
+        <location filename="../src/MainWindow.cpp" line="1287"/>
         <source>Itálico</source>
         <translation>Corsivo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1292"/>
+        <location filename="../src/MainWindow.cpp" line="1294"/>
         <source>Sublinhado</source>
         <translation>Sottolineato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1299"/>
+        <location filename="../src/MainWindow.cpp" line="1301"/>
         <source>Tachado</source>
         <translation>Barrato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1308"/>
+        <location filename="../src/MainWindow.cpp" line="1310"/>
         <source>Marcador</source>
         <translation>Marcatore</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1310"/>
+        <location filename="../src/MainWindow.cpp" line="1312"/>
         <source>Marcador com comentário</source>
         <translation>Marcatore con commento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1312"/>
+        <location filename="../src/MainWindow.cpp" line="1314"/>
         <source>Adicionar ao Glossário</source>
         <translation>Aggiungi al Glossario</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1328"/>
+        <location filename="../src/MainWindow.cpp" line="1330"/>
         <source>Criar documento disso...</source>
         <translation>Crea documento da questo...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1341"/>
+        <location filename="../src/MainWindow.cpp" line="1343"/>
         <source>Ler em voz alta</source>
         <translation>Leggi ad alta voce</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1330"/>
+        <location filename="../src/MainWindow.cpp" line="1332"/>
         <source>Criar evento da linha do tempo...</source>
         <translation>Crea evento nella timeline...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1332"/>
+        <location filename="../src/MainWindow.cpp" line="1334"/>
         <source>Adicionar à memória...</source>
         <translation>Aggiungi alla memoria...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1334"/>
+        <location filename="../src/MainWindow.cpp" line="1336"/>
         <source>Salvar como menção ao sistema...</source>
         <translation>Salva come menzione del sistema...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1336"/>
+        <location filename="../src/MainWindow.cpp" line="1338"/>
         <source>Salvar como menção ao Território...</source>
         <translation>Salva come menzione del Territorio...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1343"/>
+        <location filename="../src/MainWindow.cpp" line="1345"/>
         <source>Revisar com a %1</source>
         <translation>Rivedi con %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1338"/>
+        <location filename="../src/MainWindow.cpp" line="1340"/>
         <source>Gerar imagem disso...</source>
         <translation>Genera un&apos;immagine da questo...</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1347"/>
+        <location filename="../src/MainWindow.cpp" line="1349"/>
         <source>Alinhar à esquerda</source>
         <translation>Allinea a sinistra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1354"/>
+        <location filename="../src/MainWindow.cpp" line="1356"/>
         <source>Centralizar</source>
         <translation>Centra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1361"/>
+        <location filename="../src/MainWindow.cpp" line="1363"/>
         <source>Alinhar à direita</source>
         <translation>Allinea a destra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1368"/>
+        <location filename="../src/MainWindow.cpp" line="1370"/>
         <source>Justificar</source>
         <translation>Giustifica</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1412"/>
-        <location filename="../src/MainWindow.cpp" line="1440"/>
-        <location filename="../src/MainWindow.cpp" line="1671"/>
-        <location filename="../src/MainWindow.cpp" line="4241"/>
-        <location filename="../src/MainWindow.cpp" line="5031"/>
-        <location filename="../src/MainWindow.cpp" line="6715"/>
-        <location filename="../src/MainWindow.cpp" line="6814"/>
-        <location filename="../src/MainWindow.cpp" line="11750"/>
-        <location filename="../src/MainWindow.cpp" line="11815"/>
-        <location filename="../src/MainWindow.cpp" line="11872"/>
+        <location filename="../src/MainWindow.cpp" line="1414"/>
+        <location filename="../src/MainWindow.cpp" line="1442"/>
+        <location filename="../src/MainWindow.cpp" line="1673"/>
+        <location filename="../src/MainWindow.cpp" line="4232"/>
+        <location filename="../src/MainWindow.cpp" line="5022"/>
+        <location filename="../src/MainWindow.cpp" line="6708"/>
+        <location filename="../src/MainWindow.cpp" line="6807"/>
+        <location filename="../src/MainWindow.cpp" line="11844"/>
+        <location filename="../src/MainWindow.cpp" line="11909"/>
+        <location filename="../src/MainWindow.cpp" line="11966"/>
         <source>Cena %1</source>
         <translation>Scena %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1447"/>
-        <location filename="../src/MainWindow.cpp" line="3330"/>
-        <location filename="../src/MainWindow.cpp" line="9210"/>
+        <location filename="../src/MainWindow.cpp" line="1449"/>
+        <location filename="../src/MainWindow.cpp" line="3327"/>
+        <location filename="../src/MainWindow.cpp" line="9209"/>
         <source>(item sem título)</source>
         <translation>(elemento senza titolo)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1638"/>
+        <location filename="../src/MainWindow.cpp" line="1640"/>
         <source>Nova cena criada</source>
         <translation>Nuova scena creata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6716"/>
-        <location filename="../src/MainWindow.cpp" line="6815"/>
-        <location filename="../src/MainWindow.cpp" line="11751"/>
-        <location filename="../src/MainWindow.cpp" line="11816"/>
-        <location filename="../src/MainWindow.cpp" line="11873"/>
+        <location filename="../src/MainWindow.cpp" line="6709"/>
+        <location filename="../src/MainWindow.cpp" line="6808"/>
+        <location filename="../src/MainWindow.cpp" line="11845"/>
+        <location filename="../src/MainWindow.cpp" line="11910"/>
+        <location filename="../src/MainWindow.cpp" line="11967"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2299"/>
+        <location filename="../src/MainWindow.cpp" line="2301"/>
         <source>Leitura interrompida: o texto mudou.</source>
         <translation>Lettura interrotta: il testo è cambiato.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2474"/>
-        <location filename="../src/MainWindow.cpp" line="2498"/>
+        <location filename="../src/MainWindow.cpp" line="2468"/>
+        <location filename="../src/MainWindow.cpp" line="2495"/>
         <source>Menção salva</source>
         <translation>Menzione salvata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2475"/>
+        <location filename="../src/MainWindow.cpp" line="2469"/>
         <source>Trecho vinculado ao sistema do Construtor.</source>
         <translation>Passaggio collegato al sistema del Costruttore.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2499"/>
+        <location filename="../src/MainWindow.cpp" line="2496"/>
         <source>Trecho vinculado ao território.</source>
         <translation>Passaggio collegato al territorio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2537"/>
+        <location filename="../src/MainWindow.cpp" line="2534"/>
         <source>memória do personagem</source>
         <translation>memoria del personaggio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2537"/>
+        <location filename="../src/MainWindow.cpp" line="2534"/>
         <source>memória do projeto</source>
         <translation>memoria del progetto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2539"/>
+        <location filename="../src/MainWindow.cpp" line="2536"/>
         <source>Memória salva</source>
         <translation>Memoria salvata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2540"/>
+        <location filename="../src/MainWindow.cpp" line="2537"/>
         <source>Trecho guardado na %1.</source>
         <translation>Passaggio salvato in: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2598"/>
-        <location filename="../src/MainWindow.cpp" line="7528"/>
+        <location filename="../src/MainWindow.cpp" line="2595"/>
+        <location filename="../src/MainWindow.cpp" line="7526"/>
         <source>Lembrete</source>
         <translation>Promemoria</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7833"/>
+        <location filename="../src/MainWindow.cpp" line="7831"/>
         <source>Backup automático</source>
         <translation>Backup automatico</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7830"/>
+        <location filename="../src/MainWindow.cpp" line="7828"/>
         <source>Projeto salvo em:
 %1</source>
         <translation>Progetto salvato in:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7840"/>
+        <location filename="../src/MainWindow.cpp" line="7838"/>
         <source>Backup automático falhou</source>
         <translation>Backup automatico non riuscito</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2629"/>
+        <location filename="../src/MainWindow.cpp" line="2626"/>
         <source>Hora de fazer backup</source>
         <translation>È ora di fare un backup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2630"/>
+        <location filename="../src/MainWindow.cpp" line="2627"/>
         <source>Já faz um tempo desde o último backup de &quot;%1&quot;. Abra Configurações &gt; Backup para salvar uma cópia.</source>
         <translation>È passato un po&apos; di tempo dall&apos;ultimo backup di &quot;%1&quot;. Apri Impostazioni &gt; Backup per salvarne una copia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2711"/>
+        <location filename="../src/MainWindow.cpp" line="2708"/>
         <source>Erro ao salvar</source>
         <translation>Errore durante il salvataggio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2712"/>
+        <location filename="../src/MainWindow.cpp" line="2709"/>
         <source>Não foi possível salvar o projeto:
 %1</source>
         <translation>Impossibile salvare il progetto:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2815"/>
-        <location filename="../src/MainWindow.cpp" line="4079"/>
+        <location filename="../src/MainWindow.cpp" line="2812"/>
+        <location filename="../src/MainWindow.cpp" line="4070"/>
         <source>Nenhum manuscrito</source>
         <translation>Nessun manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="2816"/>
-        <location filename="../src/MainWindow.cpp" line="4080"/>
+        <location filename="../src/MainWindow.cpp" line="2813"/>
+        <location filename="../src/MainWindow.cpp" line="4071"/>
         <source>Você precisa criar um manuscrito antes de adicionar capítulos. Vamos criar um agora.</source>
         <translation>Devi creare un manoscritto prima di aggiungere capitoli. Creiamone uno adesso.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3479"/>
-        <location filename="../src/MainWindow.cpp" line="8496"/>
-        <location filename="../src/MainWindow.cpp" line="8528"/>
+        <location filename="../src/MainWindow.cpp" line="3476"/>
+        <location filename="../src/MainWindow.cpp" line="8495"/>
+        <location filename="../src/MainWindow.cpp" line="8527"/>
         <source>Erro ao abrir</source>
         <translation>Errore di apertura</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3480"/>
-        <location filename="../src/MainWindow.cpp" line="8497"/>
-        <location filename="../src/MainWindow.cpp" line="8529"/>
+        <location filename="../src/MainWindow.cpp" line="3477"/>
+        <location filename="../src/MainWindow.cpp" line="8496"/>
+        <location filename="../src/MainWindow.cpp" line="8528"/>
         <source>Não foi possível abrir o projeto:
 %1</source>
         <translation>Impossibile aprire il progetto:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4129"/>
-        <location filename="../src/MainWindow.cpp" line="4145"/>
-        <location filename="../src/MainWindow.cpp" line="4221"/>
-        <location filename="../src/MainWindow.cpp" line="4617"/>
+        <location filename="../src/MainWindow.cpp" line="4120"/>
+        <location filename="../src/MainWindow.cpp" line="4136"/>
+        <location filename="../src/MainWindow.cpp" line="4212"/>
+        <location filename="../src/MainWindow.cpp" line="4608"/>
         <source>(sem título)</source>
         <translation>(senza titolo)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4146"/>
+        <location filename="../src/MainWindow.cpp" line="4137"/>
         <source>Excluir manuscrito</source>
         <translation>Elimina manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4147"/>
+        <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>Excluir &quot;%1&quot;? Todos os capítulos serão removidos. Esta ação não pode ser desfeita.</source>
         <translation>Eliminare &quot;%1&quot;? Tutti i capitoli verranno rimossi. Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4222"/>
+        <location filename="../src/MainWindow.cpp" line="4213"/>
         <source>Excluir capítulo</source>
         <translation>Elimina capitolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4223"/>
+        <location filename="../src/MainWindow.cpp" line="4214"/>
         <source>Excluir &quot;%1&quot;? O texto do capítulo será removido. Esta ação não pode ser desfeita.</source>
         <translation>Eliminare &quot;%1&quot;? Il testo del capitolo verrà rimosso. Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4279"/>
-        <location filename="../src/MainWindow.cpp" line="4283"/>
+        <location filename="../src/MainWindow.cpp" line="4270"/>
+        <location filename="../src/MainWindow.cpp" line="4274"/>
         <source>Excluir cena</source>
         <translation>Elimina scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4280"/>
+        <location filename="../src/MainWindow.cpp" line="4271"/>
         <source>Não dá pra excluir a única cena de um capítulo. Apague o texto manualmente se quiser limpar.</source>
         <translation>Non puoi eliminare l&apos;unica scena di un capitolo. Cancella il testo a mano se vuoi svuotarla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4284"/>
+        <location filename="../src/MainWindow.cpp" line="4275"/>
         <source>Excluir esta cena? O texto da cena será removido.</source>
         <translation>Eliminare questa scena? Il testo della scena verrà rimosso.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4325"/>
-        <location filename="../src/MainWindow.cpp" line="11382"/>
+        <location filename="../src/MainWindow.cpp" line="4316"/>
+        <location filename="../src/MainWindow.cpp" line="11381"/>
         <source>Mover cena</source>
         <translation>Sposta scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4326"/>
-        <location filename="../src/MainWindow.cpp" line="11383"/>
+        <location filename="../src/MainWindow.cpp" line="4317"/>
+        <location filename="../src/MainWindow.cpp" line="11382"/>
         <source>Não dá pra mover a única cena de um capítulo. O capítulo ficaria sem texto.</source>
         <translation>Non si può spostare l&apos;unica scena di un capitolo: il capitolo resterebbe senza testo.</translation>
     </message>
@@ -13331,7 +15462,7 @@ Vuoi installarlo adesso? (veloce, non serve internet)</translation>
         <translation type="vanished">Nome dell&apos;elemento:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4434"/>
+        <location filename="../src/MainWindow.cpp" line="4425"/>
         <source>Nova pasta</source>
         <translation>Nuova cartella</translation>
     </message>
@@ -13340,7 +15471,7 @@ Vuoi installarlo adesso? (veloce, non serve internet)</translation>
         <translation type="vanished">Nome della cartella:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4554"/>
+        <location filename="../src/MainWindow.cpp" line="4545"/>
         <source>Adicionar elemento</source>
         <translation>Aggiungi elemento</translation>
     </message>
@@ -13349,102 +15480,102 @@ Vuoi installarlo adesso? (veloce, non serve internet)</translation>
         <translation type="vanished">Tipo di elemento:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4618"/>
+        <location filename="../src/MainWindow.cpp" line="4609"/>
         <source>Excluir item</source>
         <translation>Elimina elemento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4619"/>
+        <location filename="../src/MainWindow.cpp" line="4610"/>
         <source>Excluir &quot;%1&quot; da gaveta? Esta ação não pode ser desfeita.</source>
         <translation>Eliminare &quot;%1&quot; dal cassetto? Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4701"/>
+        <location filename="../src/MainWindow.cpp" line="4692"/>
         <source>Editar gaveta…</source>
         <translation>Modifica cassetto…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4713"/>
-        <location filename="../src/MainWindow.cpp" line="4718"/>
-        <location filename="../src/MainWindow.cpp" line="4723"/>
+        <location filename="../src/MainWindow.cpp" line="4704"/>
+        <location filename="../src/MainWindow.cpp" line="4709"/>
+        <location filename="../src/MainWindow.cpp" line="4714"/>
         <source>Excluir gaveta</source>
         <translation>Elimina cassetto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4719"/>
+        <location filename="../src/MainWindow.cpp" line="4710"/>
         <source>Esta gaveta não está vazia. Esvazie os itens e pastas antes de excluí-la.</source>
         <translation>Questo cassetto non è vuoto. Svuota elementi e cartelle prima di eliminarlo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4722"/>
-        <location filename="../src/MainWindow.cpp" line="11068"/>
-        <location filename="../src/MainWindow.cpp" line="11774"/>
-        <location filename="../src/MainWindow.cpp" line="12606"/>
+        <location filename="../src/MainWindow.cpp" line="4713"/>
+        <location filename="../src/MainWindow.cpp" line="11067"/>
+        <location filename="../src/MainWindow.cpp" line="11868"/>
+        <location filename="../src/MainWindow.cpp" line="12700"/>
         <source>(sem nome)</source>
         <translation>(senza nome)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4724"/>
+        <location filename="../src/MainWindow.cpp" line="4715"/>
         <source>Excluir a gaveta &quot;%1&quot;?</source>
         <translation>Eliminare il cassetto &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5984"/>
+        <location filename="../src/MainWindow.cpp" line="5975"/>
         <source>%1 advérbios em -mente neste trecho</source>
         <translation>%1 avverbi in -mente in questo passaggio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5987"/>
+        <location filename="../src/MainWindow.cpp" line="5978"/>
         <source>repete &quot;%1&quot;, %2 palavras atrás</source>
         <translation>ripete &quot;%1&quot;, %2 parole prima</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6026"/>
+        <location filename="../src/MainWindow.cpp" line="6017"/>
         <source>Parágrafo longo (%1 palavras). Considere dividir.</source>
         <translation>Paragrafo lungo (%1 parole). Valuta di dividerlo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6072"/>
+        <location filename="../src/MainWindow.cpp" line="6063"/>
         <source>Esta voz não marca palavra por palavra — o realce acompanha a frase.</source>
         <translation>Questa voce non segue parola per parola — l&apos;evidenziazione accompagna la frase.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6101"/>
+        <location filename="../src/MainWindow.cpp" line="6092"/>
         <source>Selecionar imagem</source>
         <translation>Seleziona immagine</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6103"/>
+        <location filename="../src/MainWindow.cpp" line="6094"/>
         <source>Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6116"/>
+        <location filename="../src/MainWindow.cpp" line="6107"/>
         <source>Inserir imagem</source>
         <translation>Inserisci immagine</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6117"/>
+        <location filename="../src/MainWindow.cpp" line="6108"/>
         <source>Não foi possível salvar a imagem recortada. A imagem original será inserida sem o recorte.</source>
         <translation>Non è stato possibile salvare l&apos;immagine ritagliata. Verrà inserita l&apos;immagine originale senza il ritaglio.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6192"/>
+        <location filename="../src/MainWindow.cpp" line="6185"/>
         <source>Descartar rascunho?</source>
         <translation>Scartare la bozza?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6193"/>
+        <location filename="../src/MainWindow.cpp" line="6186"/>
         <source>Você tem uma ideia não salva. Se sair agora, o texto será perdido. Descartar mesmo assim?</source>
         <translation>Hai un&apos;idea non salvata. Se esci adesso, il testo andrà perso. Scartarla comunque?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6211"/>
+        <location filename="../src/MainWindow.cpp" line="6204"/>
         <source>Salvar projeto</source>
         <translation>Salva progetto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6212"/>
+        <location filename="../src/MainWindow.cpp" line="6205"/>
         <source>Falha ao salvar o projeto:
 %1
 
@@ -13459,27 +15590,27 @@ Chiudere comunque?</translation>
         <translation type="vanished">Rileva la presenza per scena in tutti i capitoli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6545"/>
+        <location filename="../src/MainWindow.cpp" line="6538"/>
         <source>Escaneando… (%1/%2)</source>
         <translation>Analisi in corso… (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7088"/>
+        <location filename="../src/MainWindow.cpp" line="7081"/>
         <source>Escaneando diálogos… (%1/%2 capítulos)</source>
         <translation>Analisi dei dialoghi… (%1/%2 capitoli)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7529"/>
+        <location filename="../src/MainWindow.cpp" line="7527"/>
         <source>Lembretes (%1)</source>
         <translation>Promemoria (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7533"/>
+        <location filename="../src/MainWindow.cpp" line="7531"/>
         <source>+ %1 mais</source>
         <translation>+ altri %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7540"/>
+        <location filename="../src/MainWindow.cpp" line="7538"/>
         <source>Qenna Writer — %1</source>
         <translation>Qenna Writer — %1</translation>
     </message>
@@ -13488,39 +15619,39 @@ Chiudere comunque?</translation>
         <translation type="vanished">Modifiche non salvate</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7557"/>
+        <location filename="../src/MainWindow.cpp" line="7555"/>
         <source>Você tem uma ideia não salva. Salvar antes de continuar?</source>
         <translation>Hai un&apos;idea non salvata. Salvarla prima di continuare?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7558"/>
+        <location filename="../src/MainWindow.cpp" line="7556"/>
         <source>Há alterações no projeto atual. Salvar antes de continuar?</source>
         <translation>Ci sono modifiche nel progetto attuale. Salvarle prima di continuare?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7578"/>
+        <location filename="../src/MainWindow.cpp" line="7576"/>
         <source>Caminho do projeto vazio.</source>
         <translation>Percorso del progetto vuoto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7582"/>
+        <location filename="../src/MainWindow.cpp" line="7580"/>
         <source>Pasta do projeto não existe: %1</source>
         <translation>La cartella del progetto non esiste: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7588"/>
+        <location filename="../src/MainWindow.cpp" line="7586"/>
         <source>Esta pasta é %1, não um projeto — abri-la aqui criaria arquivos do Qenna Writer dentro dela e depois excluí-la apagaria tudo que já existe lá. Escolha (ou crie) uma subpasta dedicada ao projeto.</source>
         <translation>Questa cartella è %1, non un progetto — aprirla qui creerebbe file di Qenna Writer al suo interno e poi eliminarla cancellerebbe tutto ciò che già contiene. Scegli (o crea) una sottocartella dedicata al progetto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7619"/>
+        <location filename="../src/MainWindow.cpp" line="7617"/>
         <source>Carregando…</source>
         <translation>Caricamento…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7873"/>
-        <location filename="../src/MainWindow.cpp" line="8059"/>
-        <location filename="../src/MainWindow.cpp" line="11080"/>
+        <location filename="../src/MainWindow.cpp" line="7871"/>
+        <location filename="../src/MainWindow.cpp" line="8057"/>
+        <location filename="../src/MainWindow.cpp" line="11079"/>
         <source>Cancelar</source>
         <translation>Annulla</translation>
     </message>
@@ -13533,57 +15664,57 @@ Chiudere comunque?</translation>
         <translation type="vanished">Installare il Cover Creator (%1)?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8106"/>
+        <location filename="../src/MainWindow.cpp" line="8104"/>
         <source>A atualização pra %1 não terminou</source>
         <translation>L&apos;aggiornamento a %1 non è terminato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8107"/>
+        <location filename="../src/MainWindow.cpp" line="8105"/>
         <source>Nova versão disponível: %1</source>
         <translation>Nuova versione disponibile: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8144"/>
+        <location filename="../src/MainWindow.cpp" line="8142"/>
         <source>Baixar e instalar</source>
         <translation>Scarica e installa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8143"/>
+        <location filename="../src/MainWindow.cpp" line="8141"/>
         <source>Concluir instalação</source>
         <translation>Completa l&apos;installazione</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8143"/>
+        <location filename="../src/MainWindow.cpp" line="8141"/>
         <source>Baixar e concluir</source>
         <translation>Scarica e completa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8144"/>
+        <location filename="../src/MainWindow.cpp" line="8142"/>
         <source>Instalar</source>
         <translation>Installa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8183"/>
+        <location filename="../src/MainWindow.cpp" line="8181"/>
         <source>Tentar novamente</source>
         <translation>Riprova</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8232"/>
+        <location filename="../src/MainWindow.cpp" line="8230"/>
         <source>Baixando…</source>
         <translation>Download in corso…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8253"/>
+        <location filename="../src/MainWindow.cpp" line="8251"/>
         <source>Não foi possível salvar o instalador no disco.</source>
         <translation>Impossibile salvare il programma di installazione sul disco.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8299"/>
+        <location filename="../src/MainWindow.cpp" line="8297"/>
         <source>arquivo incompleto (conexão interrompida).</source>
         <translation>file incompleto (connessione interrotta).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8300"/>
+        <location filename="../src/MainWindow.cpp" line="8298"/>
         <source>Falha ao baixar atualização: %1</source>
         <translation>Download dell&apos;aggiornamento non riuscito: %1</translation>
     </message>
@@ -13596,7 +15727,7 @@ Chiudere comunque?</translation>
         <translation type="vanished">Ora puoi usare il pulsante &quot;Crea copertina&quot; nel Menu principale.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8326"/>
+        <location filename="../src/MainWindow.cpp" line="8325"/>
         <source>Não consegui salvar o projeto antes de atualizar: %1</source>
         <translation>Non sono riuscito a salvare il progetto prima di aggiornare: %1</translation>
     </message>
@@ -13609,44 +15740,44 @@ Chiudere comunque?</translation>
         <translation type="vanished">Impossibile scaricare il Cover Creator in questo momento. Controlla la connessione a internet e riprova dal pulsante &quot;Crea copertina&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8465"/>
+        <location filename="../src/MainWindow.cpp" line="8464"/>
         <source>Abertura automática ativada</source>
         <translation>Apertura automatica attivata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8466"/>
+        <location filename="../src/MainWindow.cpp" line="8465"/>
         <source>O app agora sempre abrirá esse projeto de forma automática. Caso queira desabilitar isso depois, basta desmarcar essa opção.</source>
         <translation>D&apos;ora in poi l&apos;app aprirà sempre questo progetto automaticamente. Se in futuro vuoi disattivarlo, basta togliere la spunta a questa opzione.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8490"/>
+        <location filename="../src/MainWindow.cpp" line="8489"/>
         <source>Abrir projeto</source>
         <translation>Apri progetto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8565"/>
+        <location filename="../src/MainWindow.cpp" line="8564"/>
         <source>Não é possível excluir</source>
         <translation>Impossibile eliminare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8566"/>
+        <location filename="../src/MainWindow.cpp" line="8565"/>
         <source>Este é o projeto aberto no momento. Feche-o antes de excluí-lo.</source>
         <translation>Questo è il progetto aperto in questo momento. Chiudilo prima di eliminarlo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8571"/>
+        <location filename="../src/MainWindow.cpp" line="8570"/>
         <source>Erro ao excluir</source>
         <translation>Errore durante l&apos;eliminazione</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8572"/>
+        <location filename="../src/MainWindow.cpp" line="8571"/>
         <source>Não foi possível mover o projeto para a lixeira.
 %1</source>
         <translation>Impossibile spostare il progetto nel cestino.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8595"/>
+        <location filename="../src/MainWindow.cpp" line="8594"/>
         <source>Tudo atualizado</source>
         <translation>Tutto aggiornato</translation>
     </message>
@@ -13655,127 +15786,127 @@ Chiudere comunque?</translation>
         <translation type="vanished">Qenna Writer e Cover Creator sono all&apos;ultima versione.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8954"/>
-        <location filename="../src/MainWindow.cpp" line="9072"/>
+        <location filename="../src/MainWindow.cpp" line="8953"/>
+        <location filename="../src/MainWindow.cpp" line="9071"/>
         <source>Pasta já existe</source>
         <translation>La cartella esiste già</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8955"/>
-        <location filename="../src/MainWindow.cpp" line="9073"/>
+        <location filename="../src/MainWindow.cpp" line="8954"/>
+        <location filename="../src/MainWindow.cpp" line="9072"/>
         <source>A pasta &apos;%1&apos; já existe e não está vazia. Usar mesmo assim?
 Conteúdo existente pode ser sobrescrito.</source>
         <translation>La cartella &apos;%1&apos; esiste già e non è vuota. Usarla comunque?
 Il contenuto esistente potrebbe essere sovrascritto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8963"/>
-        <location filename="../src/MainWindow.cpp" line="8995"/>
-        <location filename="../src/MainWindow.cpp" line="9081"/>
-        <location filename="../src/MainWindow.cpp" line="9122"/>
+        <location filename="../src/MainWindow.cpp" line="8962"/>
+        <location filename="../src/MainWindow.cpp" line="8994"/>
+        <location filename="../src/MainWindow.cpp" line="9080"/>
+        <location filename="../src/MainWindow.cpp" line="9121"/>
         <source>Erro</source>
         <translation>Errore</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8964"/>
-        <location filename="../src/MainWindow.cpp" line="9082"/>
+        <location filename="../src/MainWindow.cpp" line="8963"/>
+        <location filename="../src/MainWindow.cpp" line="9081"/>
         <source>Falha ao criar o projeto:
 %1</source>
         <translation>Creazione del progetto non riuscita:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8996"/>
+        <location filename="../src/MainWindow.cpp" line="8995"/>
         <source>Projeto criado, mas falha ao salvar índice inicial:
 %1</source>
         <translation>Progetto creato, ma il salvataggio dell&apos;indice iniziale non è riuscito:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9123"/>
+        <location filename="../src/MainWindow.cpp" line="9122"/>
         <source>Projeto criado, mas falha ao salvar o conteúdo:
 %1</source>
         <translation>Progetto creato, ma il salvataggio del contenuto non è riuscito:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9308"/>
+        <location filename="../src/MainWindow.cpp" line="9307"/>
         <source>Voltando para</source>
         <translation>Torno a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9308"/>
+        <location filename="../src/MainWindow.cpp" line="9307"/>
         <source>Avançando para</source>
         <translation>Avanti verso</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9557"/>
+        <location filename="../src/MainWindow.cpp" line="9556"/>
         <source>Nunca fez backup deste projeto.</source>
         <translation>Nessun backup ancora fatto per questo progetto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9559"/>
+        <location filename="../src/MainWindow.cpp" line="9558"/>
         <source>Último backup: agora mesmo.</source>
         <translation>Ultimo backup: proprio ora.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9560"/>
+        <location filename="../src/MainWindow.cpp" line="9559"/>
         <source>Último backup: há %1 min.</source>
         <translation>Ultimo backup: %1 min fa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9562"/>
+        <location filename="../src/MainWindow.cpp" line="9561"/>
         <source>Último backup: há %1h.</source>
         <translation>Ultimo backup: %1 h fa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9564"/>
+        <location filename="../src/MainWindow.cpp" line="9563"/>
         <source>Último backup: há %1 dia(s).</source>
         <translation>Ultimo backup: %1 giorno/i fa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9946"/>
+        <location filename="../src/MainWindow.cpp" line="9945"/>
         <source>Escolha uma pasta</source>
         <translation>Scegli una cartella</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9947"/>
+        <location filename="../src/MainWindow.cpp" line="9946"/>
         <source>Escolha primeiro uma pasta de destino para o backup.</source>
         <translation>Scegli prima una cartella di destinazione per il backup.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7835"/>
+        <location filename="../src/MainWindow.cpp" line="7833"/>
         <source>Backup concluído</source>
         <translation>Backup completato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7842"/>
+        <location filename="../src/MainWindow.cpp" line="7840"/>
         <source>Erro ao fazer backup</source>
         <translation>Errore durante il backup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10057"/>
+        <location filename="../src/MainWindow.cpp" line="10056"/>
         <source>Bíblia do universo exportada</source>
         <translation>Bibbia dell&apos;universo esportata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10029"/>
-        <location filename="../src/MainWindow.cpp" line="10059"/>
+        <location filename="../src/MainWindow.cpp" line="10028"/>
+        <location filename="../src/MainWindow.cpp" line="10058"/>
         <source>Exportar</source>
         <translation>Esporta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10012"/>
+        <location filename="../src/MainWindow.cpp" line="10011"/>
         <source>Exportado com sucesso</source>
         <translation>Esportato con successo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12533"/>
+        <location filename="../src/MainWindow.cpp" line="12627"/>
         <source>Salvar “%1” em</source>
         <translation>Salva «%1» in</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12606"/>
+        <location filename="../src/MainWindow.cpp" line="12700"/>
         <source>✓ Salvo em %1</source>
         <translation>✓ Salvato in %1</translation>
     </message>
@@ -13788,378 +15919,383 @@ Il contenuto esistente potrebbe essere sovrascritto.</translation>
         <translation type="vanished">Caricamento dell&apos;area Temi…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10877"/>
-        <location filename="../src/MainWindow.cpp" line="10920"/>
+        <location filename="../src/MainWindow.cpp" line="10876"/>
+        <location filename="../src/MainWindow.cpp" line="10919"/>
         <source>Excluir vínculo</source>
         <translation>Elimina legame</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10878"/>
-        <location filename="../src/MainWindow.cpp" line="10921"/>
+        <location filename="../src/MainWindow.cpp" line="10877"/>
+        <location filename="../src/MainWindow.cpp" line="10920"/>
         <source>Excluir este vínculo? Esta ação não pode ser desfeita.</source>
         <translation>Eliminare questo legame? Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11048"/>
+        <location filename="../src/MainWindow.cpp" line="11047"/>
         <source>Documento do vínculo</source>
         <translation>Documento del legame</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11056"/>
+        <location filename="../src/MainWindow.cpp" line="11055"/>
         <source>Nome do documento:</source>
         <translation>Nome del documento:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11062"/>
+        <location filename="../src/MainWindow.cpp" line="11061"/>
         <source>Gaveta de destino:</source>
         <translation>Cassetto di destinazione:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1327"/>
-        <location filename="../src/MainWindow.cpp" line="4411"/>
-        <location filename="../src/MainWindow.cpp" line="4435"/>
-        <location filename="../src/MainWindow.cpp" line="11081"/>
+        <location filename="../src/MainWindow.cpp" line="1329"/>
+        <location filename="../src/MainWindow.cpp" line="4402"/>
+        <location filename="../src/MainWindow.cpp" line="4426"/>
+        <location filename="../src/MainWindow.cpp" line="11080"/>
         <source>Criar</source>
         <translation>Crea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3571"/>
+        <location filename="../src/MainWindow.cpp" line="3570"/>
         <source>Criador de Mundos</source>
         <translation>Creatore di Mondi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3586"/>
+        <location filename="../src/MainWindow.cpp" line="3577"/>
         <source>Lugar · %1</source>
         <translation>Luogo · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3602"/>
+        <location filename="../src/MainWindow.cpp" line="3593"/>
         <source>Sistema · %1</source>
         <translation>Sistema · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3620"/>
+        <location filename="../src/MainWindow.cpp" line="3611"/>
         <source>Memória · Pensário</source>
         <translation>Memoria · Pensarium</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4014"/>
+        <location filename="../src/MainWindow.cpp" line="4005"/>
         <source>Abrindo o livro inteiro…</source>
         <translation>Apertura del libro intero…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4410"/>
+        <location filename="../src/MainWindow.cpp" line="4401"/>
         <source>Novo documento</source>
         <translation>Nuovo documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4410"/>
+        <location filename="../src/MainWindow.cpp" line="4401"/>
         <source>Nome do documento</source>
         <translation>Nome del documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4434"/>
+        <location filename="../src/MainWindow.cpp" line="4425"/>
         <source>Nome da pasta</source>
         <translation>Nome della cartella</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4554"/>
+        <location filename="../src/MainWindow.cpp" line="4545"/>
         <source>Adicionar</source>
         <translation>Aggiungi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5358"/>
+        <location filename="../src/MainWindow.cpp" line="5349"/>
         <source>Sequência %1</source>
         <translation>Sequenza %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6536"/>
+        <location filename="../src/MainWindow.cpp" line="6529"/>
         <source>Rodar</source>
         <translation>Avvia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6919"/>
+        <location filename="../src/MainWindow.cpp" line="6912"/>
         <source>Figurante</source>
         <translation>Comparsa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6920"/>
+        <location filename="../src/MainWindow.cpp" line="6913"/>
         <source>Sempre que o texto disser &quot;%1&quot;, quem fala é %2?</source>
         <translation>Ogni volta che il testo dice &quot;%1&quot;, a parlare è %2?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6921"/>
+        <location filename="../src/MainWindow.cpp" line="6914"/>
         <source>&quot;%1&quot; vira apelido de %2, e as outras falas com essa tag se resolvem sozinhas.</source>
         <translation>&quot;%1&quot; diventa un alias di %2, e le altre battute con quell&apos;inciso si sistemano da sole.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6923"/>
+        <location filename="../src/MainWindow.cpp" line="6916"/>
         <source>Sim, é %1</source>
         <translation>Sì, è %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6972"/>
+        <location filename="../src/MainWindow.cpp" line="6965"/>
         <source>Conhecendo o elenco… (%1/%2 capítulos)</source>
         <translation>Conoscendo il cast… (%1/%2 capitoli)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6990"/>
+        <location filename="../src/MainWindow.cpp" line="6983"/>
         <source>%1 · capítulo que não existe mais</source>
         <translation>%1 · capitolo che non esiste più</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7035"/>
+        <location filename="../src/MainWindow.cpp" line="7028"/>
         <source>Fechar</source>
         <translation>Chiudi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7092"/>
+        <location filename="../src/MainWindow.cpp" line="7085"/>
         <source>&lt;span style=&apos;color:%1&apos;&gt;+%2 novas&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 trocaram de locutor&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 saíram&lt;/span&gt;</source>
         <translation>&lt;span style=&apos;color:%1&apos;&gt;+%2 nuove&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 hanno cambiato chi parla&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 rimosse&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7125"/>
+        <location filename="../src/MainWindow.cpp" line="7118"/>
         <source>Personagem</source>
         <translation>Personaggio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7126"/>
+        <location filename="../src/MainWindow.cpp" line="7119"/>
         <source>%1 (provável)</source>
         <translation>%1 (probabile)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7128"/>
+        <location filename="../src/MainWindow.cpp" line="7121"/>
         <source>%1 (figurante)</source>
         <translation>%1 (comparsa)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7129"/>
+        <location filename="../src/MainWindow.cpp" line="7122"/>
         <source>sem locutor</source>
         <translation>senza chi parla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7183"/>
+        <location filename="../src/MainWindow.cpp" line="7176"/>
         <source>%1 → %2</source>
         <translation>%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7198"/>
+        <location filename="../src/MainWindow.cpp" line="7191"/>
         <source>%1 · versão antiga de uma fala editada</source>
         <translation>%1 · vecchia versione di una battuta modificata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7199"/>
+        <location filename="../src/MainWindow.cpp" line="7192"/>
         <source>%1 · saiu do texto</source>
         <translation>%1 · non è più nel testo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7207"/>
+        <location filename="../src/MainWindow.cpp" line="7200"/>
         <source>Pronto: %1 de %1 capítulos lidos</source>
         <translation>Fatto: %1 di %1 capitoli letti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7210"/>
+        <location filename="../src/MainWindow.cpp" line="7203"/>
         <source>Nada mudou: as falas salvas já batiam com o texto.</source>
         <translation>Non è cambiato nulla: le battute salvate corrispondevano già al testo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7821"/>
+        <location filename="../src/MainWindow.cpp" line="7819"/>
         <source>%1 de %2 arquivos · %3%</source>
         <translation>%1 di %2 file · %3%</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7846"/>
+        <location filename="../src/MainWindow.cpp" line="7844"/>
         <source>Fazendo backup…</source>
         <translation>Backup in corso…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7846"/>
+        <location filename="../src/MainWindow.cpp" line="7844"/>
         <source>Preparando os arquivos</source>
         <translation>Preparazione dei file</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8390"/>
+        <location filename="../src/MainWindow.cpp" line="8389"/>
         <source>Não consegui substituir o aplicativo pela versão nova.</source>
         <translation>Non sono riuscito a sostituire l&apos;app con la nuova versione.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8596"/>
+        <location filename="../src/MainWindow.cpp" line="8595"/>
         <source>O Qenna Writer está na versão mais recente.</source>
         <translation>Qenna Writer è alla versione più recente.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9051"/>
+        <location filename="../src/MainWindow.cpp" line="9050"/>
         <source>O sorteio escolheu %1.</source>
         <translation>Il sorteggio ha scelto %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9229"/>
+        <location filename="../src/MainWindow.cpp" line="9228"/>
         <source>Livro inteiro</source>
         <translation>Libro intero</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10353"/>
+        <location filename="../src/MainWindow.cpp" line="10352"/>
         <source>Estilo da abertura</source>
         <translation>Stile dell&apos;apertura</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10367"/>
+        <location filename="../src/MainWindow.cpp" line="10366"/>
         <source>Usar o nó na faixa de cima</source>
         <translation>Usa il nodo nella fascia in alto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10370"/>
+        <location filename="../src/MainWindow.cpp" line="10369"/>
         <source>Desligado, a faixa de cima volta a mostrar só o nome do documento.</source>
         <translation>Disattivato, la fascia in alto torna a mostrare solo il nome del documento.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10975"/>
+        <location filename="../src/MainWindow.cpp" line="10974"/>
         <source>Nesta cena</source>
         <translation>In questa scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10979"/>
+        <location filename="../src/MainWindow.cpp" line="10978"/>
         <source>Neste capítulo</source>
         <translation>In questo capitolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11099"/>
+        <location filename="../src/MainWindow.cpp" line="11098"/>
         <source>%1 — %2 de %3</source>
         <translation>%1 — %2 di %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11447"/>
+        <location filename="../src/MainWindow.cpp" line="11510"/>
+        <source>Este projeto ainda não tem mapa. Crie um no Mapa e desenhe os territórios pra usar o &quot;ver no mapa&quot;.</source>
+        <translation>Questo progetto non ha ancora una mappa. Creane una nella Mappa e disegna i territori per usare &quot;vedi sulla mappa&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="11546"/>
         <source>(evento sem título)</source>
         <translation>(evento senza titolo)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11559"/>
+        <location filename="../src/MainWindow.cpp" line="11653"/>
         <source>Escreva um capítulo pra ler como e-book</source>
         <translation>Scrivi un capitolo per leggerlo come e-book</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11572"/>
+        <location filename="../src/MainWindow.cpp" line="11666"/>
         <source>Manuscrito</source>
         <translation>Manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11573"/>
+        <location filename="../src/MainWindow.cpp" line="11667"/>
         <source>%1 · 1 capítulo</source>
         <translation>%1 · 1 capitolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11574"/>
+        <location filename="../src/MainWindow.cpp" line="11668"/>
         <source>%1 · %2 capítulos</source>
         <translation>%1 · %2 capitoli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11686"/>
-        <location filename="../src/MainWindow.cpp" line="11697"/>
+        <location filename="../src/MainWindow.cpp" line="11780"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
         <source>da cena</source>
         <translation>della scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11690"/>
-        <location filename="../src/MainWindow.cpp" line="11691"/>
-        <location filename="../src/MainWindow.cpp" line="11710"/>
+        <location filename="../src/MainWindow.cpp" line="11784"/>
+        <location filename="../src/MainWindow.cpp" line="11785"/>
+        <location filename="../src/MainWindow.cpp" line="11804"/>
         <source>Narrativa</source>
         <translation>Narrativa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11694"/>
+        <location filename="../src/MainWindow.cpp" line="11788"/>
         <source>sem capítulo: vai pros Soltos</source>
         <translation>senza capitolo: va in Sparsi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11695"/>
+        <location filename="../src/MainWindow.cpp" line="11789"/>
         <source>sem data: fica onde a cena está</source>
         <translation>senza data: resta dove si trova la scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11696"/>
+        <location filename="../src/MainWindow.cpp" line="11790"/>
         <source>quando: &lt;b&gt;%1&lt;/b&gt; · %2</source>
         <translation>quando: &lt;b&gt;%1&lt;/b&gt; · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11697"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
         <source>do capítulo</source>
         <translation>del capitolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11701"/>
+        <location filename="../src/MainWindow.cpp" line="11795"/>
         <source>Evento “%1” na linha</source>
         <translation>Evento «%1» sulla linea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11711"/>
+        <location filename="../src/MainWindow.cpp" line="11805"/>
         <source>✓ Na Timeline · %1</source>
         <translation>✓ Nella Timeline · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11712"/>
+        <location filename="../src/MainWindow.cpp" line="11806"/>
         <source>✓ Na Timeline · %1, %2</source>
         <translation>✓ Nella Timeline · %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11713"/>
+        <location filename="../src/MainWindow.cpp" line="11807"/>
         <source>ver</source>
         <translation>vedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11748"/>
-        <location filename="../src/MainWindow.cpp" line="11759"/>
-        <location filename="../src/MainWindow.cpp" line="11813"/>
-        <location filename="../src/MainWindow.cpp" line="11824"/>
-        <location filename="../src/MainWindow.cpp" line="11870"/>
-        <location filename="../src/MainWindow.cpp" line="11881"/>
+        <location filename="../src/MainWindow.cpp" line="11842"/>
+        <location filename="../src/MainWindow.cpp" line="11853"/>
+        <location filename="../src/MainWindow.cpp" line="11907"/>
+        <location filename="../src/MainWindow.cpp" line="11918"/>
+        <location filename="../src/MainWindow.cpp" line="11964"/>
+        <location filename="../src/MainWindow.cpp" line="11975"/>
         <source>Capítulo</source>
         <translation>Capitolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3564"/>
-        <location filename="../src/MainWindow.cpp" line="11764"/>
-        <location filename="../src/MainWindow.cpp" line="11829"/>
-        <location filename="../src/MainWindow.cpp" line="11886"/>
+        <location filename="../src/MainWindow.cpp" line="3563"/>
+        <location filename="../src/MainWindow.cpp" line="11858"/>
+        <location filename="../src/MainWindow.cpp" line="11923"/>
+        <location filename="../src/MainWindow.cpp" line="11980"/>
         <source>Documento</source>
         <translation>Documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12359"/>
+        <location filename="../src/MainWindow.cpp" line="12453"/>
         <source>Renomear</source>
         <translation>Rinomina</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12360"/>
+        <location filename="../src/MainWindow.cpp" line="12454"/>
         <source>Não foi possível renomear.</source>
         <translation>Impossibile rinominare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12391"/>
+        <location filename="../src/MainWindow.cpp" line="12485"/>
         <source>Capítulo sem título</source>
         <translation>Capitolo senza titolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12395"/>
+        <location filename="../src/MainWindow.cpp" line="12489"/>
         <source>Documento sem título</source>
         <translation>Documento senza titolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12421"/>
+        <location filename="../src/MainWindow.cpp" line="12515"/>
         <source>Salvar imagem gerada</source>
         <translation>Salva immagine generata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12422"/>
+        <location filename="../src/MainWindow.cpp" line="12516"/>
         <source>PNG (*.png)</source>
         <translation>PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12499"/>
+        <location filename="../src/MainWindow.cpp" line="12593"/>
         <source>Criar documento</source>
         <translation>Crea documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12500"/>
+        <location filename="../src/MainWindow.cpp" line="12594"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation>Crea un cassetto prima di usare questa funzione.</translation>
     </message>
@@ -14176,44 +16312,44 @@ Il contenuto esistente potrebbe essere sovrascritto.</translation>
         <translation type="vanished">Subito dopo si aprirà la registrazione dell&apos;oggetto (foto).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1277"/>
+        <location filename="../src/MainWindow.cpp" line="1279"/>
         <source>Formato</source>
         <translation>Formato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1307"/>
+        <location filename="../src/MainWindow.cpp" line="1309"/>
         <source>Anotar</source>
         <translation>Annota</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1340"/>
+        <location filename="../src/MainWindow.cpp" line="1342"/>
         <source>Ouvir e revisar</source>
         <translation>Ascolta e rivedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="1346"/>
+        <location filename="../src/MainWindow.cpp" line="1348"/>
         <source>Alinhar</source>
         <translation>Allinea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12132"/>
-        <location filename="../src/MainWindow.cpp" line="12142"/>
-        <location filename="../src/MainWindow.cpp" line="12172"/>
+        <location filename="../src/MainWindow.cpp" line="12226"/>
+        <location filename="../src/MainWindow.cpp" line="12236"/>
+        <location filename="../src/MainWindow.cpp" line="12266"/>
         <source>Editar fala</source>
         <translation>Modifica battuta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12133"/>
+        <location filename="../src/MainWindow.cpp" line="12227"/>
         <source>Esta fala mudou ou saiu do texto desde que o Pensário foi aberto. Atualize a lista e tente de novo.</source>
         <translation>Questa battuta è cambiata o è uscita dal testo da quando è stato aperto il Pensarium. Aggiorna l&apos;elenco e riprova.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12173"/>
+        <location filename="../src/MainWindow.cpp" line="12267"/>
         <source>Não foi possível abrir o texto de origem desta fala. Nada foi alterado.</source>
         <translation>Impossibile aprire il testo di origine di questa battuta. Non è stato modificato nulla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12143"/>
+        <location filename="../src/MainWindow.cpp" line="12237"/>
         <source>Não foi possível localizar esta fala com segurança no texto de origem. Ela não foi alterada; abra o texto para conferir a ocorrência.</source>
         <translation>Impossibile trovare con certezza questa battuta nel testo di origine. Non è stata modificata; apri il testo per controllare l&apos;occorrenza.</translation>
     </message>
@@ -16951,6 +19087,149 @@ Il contenuto esistente potrebbe essere sovrascritto.</translation>
         <location filename="../src/NameGenerator.cpp" line="539"/>
         <source>Fantasia</source>
         <translation>Fantasy</translation>
+    </message>
+</context>
+<context>
+    <name>NearTools</name>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="78"/>
+        <source>Renomear</source>
+        <translation>Rinomina</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="78"/>
+        <source>Tirar</source>
+        <translation>Togli</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="149"/>
+        <source>Anéis</source>
+        <translation>Anelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="155"/>
+        <source>Tirar os anéis</source>
+        <translation>Togli gli anelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="155"/>
+        <source>Pôr anéis</source>
+        <translation>Metti anelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="339"/>
+        <source>Tamanho: %1%</source>
+        <translation>Dimensione: %1%</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="394"/>
+        <source>Fechar</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="439"/>
+        <source>Aparência de %1</source>
+        <translation>Aspetto di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="441"/>
+        <source>Outra cara</source>
+        <translation>Nuovo aspetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="442"/>
+        <source>Mesmo tipo, outro desenho: continentes, nuvens e cores novos.</source>
+        <translation>Stesso tipo, altro disegno: continenti, nuvole e colori nuovi.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="444"/>
+        <source>Luas</source>
+        <translation>Lune</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="446"/>
+        <source>+ Lua</source>
+        <translation>+ Luna</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="451"/>
+        <source>Ver esta lua de perto</source>
+        <translation>Vedi questa luna da vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="453"/>
+        <source>Arraste a lua pra mudar a órbita.</source>
+        <translation>Trascina la luna per cambiare l&apos;orbita.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="456"/>
+        <source>Construções</source>
+        <translation>Costruzioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="459"/>
+        <source>Modelo</source>
+        <translation>Modello</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="459"/>
+        <source>Escolha e clique na órbita</source>
+        <translation>Scegli e clicca sull&apos;orbita</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="480"/>
+        <source>Pôr outra</source>
+        <translation>Aggiungine un&apos;altra</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="481"/>
+        <source>Arraste uma construção pra mudar a órbita.</source>
+        <translation>Trascina una costruzione per cambiarne l&apos;orbita.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="483"/>
+        <source>Lugares</source>
+        <translation>Luoghi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="486"/>
+        <source>Clique no mundo…</source>
+        <translation>Clicca sul mondo…</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="486"/>
+        <source>+ Lugar no mundo</source>
+        <translation>+ Luogo sul mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="489"/>
+        <source>Arraste o alfinete pra mudar de lugar.</source>
+        <translation>Trascina lo spillo per spostarlo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="491"/>
+        <source>Estrela de %1</source>
+        <translation>Stella di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="504"/>
+        <source>%1. Muda a luz e a temperatura de todos os mundos.</source>
+        <translation>%1. Cambia la luce e la temperatura di tutti i mondi.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="506"/>
+        <source>Planetas</source>
+        <translation>Pianeti</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="508"/>
+        <source>+ Planeta</source>
+        <translation>+ Pianeta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorNearTools.cpp" line="509"/>
+        <source>Arraste um planeta pra trocar a ordem das órbitas.</source>
+        <translation>Trascina un pianeta per cambiare l&apos;ordine delle orbite.</translation>
     </message>
 </context>
 <context>
@@ -19733,5998 +22012,5998 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <translation>Predefinito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="22"/>
+        <location filename="../src/ConstrutorStore.cpp" line="24"/>
         <source>Magia</source>
         <translation>Magia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="23"/>
+        <location filename="../src/ConstrutorStore.cpp" line="25"/>
         <source>Soft</source>
         <translation>Soft</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="23"/>
+        <location filename="../src/ConstrutorStore.cpp" line="25"/>
         <source>A magia é atmosférica e misteriosa. Sem regras explícitas — funciona por sentimento e narrativa.</source>
         <translation>La magia è atmosferica e misteriosa. Nessuna regola esplicita — funziona per sensazioni e narrazione.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Mistério</source>
         <translation>Mistero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Mais liberdade criativa</source>
         <translation>Più libertà creativa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Excelente para mundos enigmáticos</source>
         <translation>Eccellente per mondi enigmatici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Foco no impacto emocional em vez da mecânica</source>
         <translation>Punta sull&apos;impatto emotivo più che sulla meccanica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Permite reviravoltas surpreendentes sem preparação técnica</source>
         <translation>Permette colpi di scena sorprendenti senza preparazione tecnica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Reforça a sensação de maravilhoso e sagrado</source>
         <translation>Rafforza il senso del meraviglioso e del sacro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Ótimo para temas de fé, destino e o desconhecido</source>
         <translation>Ottima per temi di fede, destino e ignoto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Menos pesquisa e planejamento de regras antes de escrever</source>
         <translation>Meno ricerca e pianificazione delle regole prima di scrivere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Personagens podem reagir com espanto genuíno, não cálculo</source>
         <translation>I personaggi possono reagire con autentico stupore, non con calcolo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="24"/>
+        <location filename="../src/ConstrutorStore.cpp" line="26"/>
         <source>Aproxima a magia da experiência do leitor com o sobrenatural real</source>
         <translation>Avvicina la magia all&apos;esperienza reale del lettore con il soprannaturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Cuidado para não parecer arbitrário</source>
         <translation>Attenzione a non sembrare arbitraria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>O leitor pode ter dificuldade em prever consequências</source>
         <translation>Il lettore può faticare a prevedere le conseguenze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Pode gerar inconsistências se não for tratado com cuidado</source>
         <translation>Può generare incoerenze se non gestita con cura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Risco de deus ex machina em momentos de clímax</source>
         <translation>Rischio di deus ex machina nei momenti di climax</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Dificulta criar tensão através de limitações claras</source>
         <translation>Rende difficile creare tensione attraverso limiti chiari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Exige disciplina de tom para manter a magia crível mesmo sem regras</source>
         <translation>Richiede disciplina di tono per mantenere credibile la magia anche senza regole</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Resoluções de conflito por magia podem parecer batota</source>
         <translation>Risolvere i conflitti con la magia può sembrare un imbroglio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Menos satisfatório para leitores que gostam de antecipar soluções</source>
         <translation>Meno appagante per i lettori che amano anticipare le soluzioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Difícil sustentar duelos ou disputas mágicas com apostas claras</source>
         <translation>Difficile sostenere duelli o sfide magiche con una posta in gioco chiara</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="25"/>
+        <location filename="../src/ConstrutorStore.cpp" line="27"/>
         <source>Precisa de outras fontes de tensão (política, relacionamentos) para compensar a imprevisibilidade</source>
         <translation>Servono altre fonti di tensione (politica, relazioni) per compensare l&apos;imprevedibilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="26"/>
+        <location filename="../src/ConstrutorStore.cpp" line="28"/>
         <source>Branda</source>
         <translation>Leggera</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="26"/>
+        <location filename="../src/ConstrutorStore.cpp" line="28"/>
         <source>Existem algumas regras gerais, mas exceções são aceitas quando servem à história.</source>
         <translation>Esistono alcune regole generali, ma le eccezioni sono accettate quando servono alla storia.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Preserva parte do mistério com algum senso de lógica</source>
         <translation>Conserva parte del mistero con un certo senso logico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Flexibilidade para a trama sem parecer totalmente aleatória</source>
         <translation>Flessibilità per la trama senza sembrare del tutto casuale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Permite exceções que geram surpresa sem quebrar a confiança do leitor</source>
         <translation>Permette eccezioni che sorprendono senza tradire la fiducia del lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Boa para magia ligada a emoção, vontade ou intuição do personagem</source>
         <translation>Adatta a una magia legata a emozione, volontà o intuito del personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Espaço para lendas e variações regionais da magia</source>
         <translation>Spazio per leggende e varianti regionali della magia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Facilita introduzir poderes novos sem longas explicações</source>
         <translation>Facilita l&apos;introduzione di nuovi poteri senza lunghe spiegazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Ainda favorece atmosfera de encantamento</source>
         <translation>Favorisce ancora un&apos;atmosfera di incanto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Permite que mentores expliquem só o essencial</source>
         <translation>Permette ai mentori di spiegare solo l&apos;essenziale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Dá liberdade para ajustar a magia conforme a história evolui</source>
         <translation>Dà libertà di adattare la magia man mano che la storia evolve</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="27"/>
+        <location filename="../src/ConstrutorStore.cpp" line="29"/>
         <source>Serve bem a histórias com tom entre o épico e o intimista</source>
         <translation>Si adatta bene a storie dal tono tra l&apos;epico e l&apos;intimista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>As exceções precisam ser raras e bem justificadas</source>
         <translation>Le eccezioni devono essere rare e ben giustificate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Risco de o leitor sentir que as regras mudam para salvar o herói</source>
         <translation>Rischio che il lettore senta che le regole cambiano per salvare l&apos;eroe</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Exige coerência interna mesmo sem sistema formalizado</source>
         <translation>Richiede coerenza interna anche senza un sistema formalizzato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Cuidado para não acumular contradições entre capítulos</source>
         <translation>Attenzione a non accumulare contraddizioni tra i capitoli</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Precisa sinalizar com antecedência quando algo foge do padrão</source>
         <translation>Occorre segnalare in anticipo quando qualcosa esce dallo schema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Difícil equilibrar surpresa com credibilidade</source>
         <translation>Difficile bilanciare sorpresa e credibilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Menos eficaz para climaxes que dependem de regras claras</source>
         <translation>Meno efficace per climax che dipendono da regole chiare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Autor precisa lembrar decisões mágicas anteriores para não se contradizer</source>
         <translation>L&apos;autore deve ricordare le decisioni magiche precedenti per non contraddirsi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Personagens não podem usar a magia como atalho fácil demais</source>
         <translation>I personaggi non possono usare la magia come scorciatoia troppo facile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="28"/>
+        <location filename="../src/ConstrutorStore.cpp" line="30"/>
         <source>Exige um fio condutor mínimo (temas, custos, símbolos) para não virar caos</source>
         <translation>Serve un filo conduttore minimo (temi, costi, simboli) per non sfociare nel caos</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="29"/>
+        <location filename="../src/ConstrutorStore.cpp" line="31"/>
         <source>Equilibrada</source>
         <translation>Equilibrata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="29"/>
+        <location filename="../src/ConstrutorStore.cpp" line="31"/>
         <source>A magia tem regras claras, mas há margem para o inesperado e o inexplicável.</source>
         <translation>La magia ha regole chiare, ma c&apos;è margine per l&apos;inatteso e l&apos;inspiegabile.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Combina surpresa com previsibilidade</source>
         <translation>Unisce sorpresa e prevedibilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Boa para histórias que misturam mistério e resolução lógica</source>
         <translation>Adatta a storie che mescolano mistero e risoluzione logica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Permite momentos de assombro sem abandonar a lógica interna</source>
         <translation>Permette momenti di meraviglia senza abbandonare la logica interna</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Serve tanto a tramas de descoberta quanto a duelos estratégicos</source>
         <translation>Funziona sia per trame di scoperta sia per duelli strategici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Dá espaço para o inexplicável sem parecer descuido</source>
         <translation>Lascia spazio all&apos;inspiegabile senza sembrare trascuratezza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Funciona bem quando magia e mundo ainda estão sendo explorados pelos personagens</source>
         <translation>Funziona bene quando magia e mondo sono ancora in fase di esplorazione da parte dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Flexível para diferentes subtramas com necessidades distintas</source>
         <translation>Flessibile per sottotrame diverse con esigenze distinte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Permite ambiguidade proposital em pontos específicos da lore</source>
         <translation>Permette un&apos;ambiguità voluta in punti specifici della lore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Bom meio-termo para atrair leitores de fantasia soft e hard</source>
         <translation>Buona via di mezzo per attirare i lettori del fantasy soft e hard</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="30"/>
+        <location filename="../src/ConstrutorStore.cpp" line="32"/>
         <source>Dá margem para revelar regras aos poucos, como parte do enredo</source>
         <translation>Lascia margine per rivelare le regole a poco a poco, come parte della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Exige decidir com clareza o que é regra fixa e o que é mistério proposital</source>
         <translation>Richiede di decidere con chiarezza cosa è regola fissa e cosa è mistero voluto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>O leitor pode confundir inconsistência com mistério intencional</source>
         <translation>Il lettore può scambiare l&apos;incoerenza per mistero intenzionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Precisa de disciplina para não deslizar para o caos ao longo da série</source>
         <translation>Serve disciplina per non scivolare nel caos nel corso della serie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Cuidado ao introduzir exceções para não minar a lógica já estabelecida</source>
         <translation>Attenzione a introdurre eccezioni senza minare la logica già stabilita</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Exige um mapa mental (mesmo informal) de limites e custos</source>
         <translation>Richiede una mappa mentale (anche informale) di limiti e costi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Risco de zonas cinzentas mal definidas gerarem plot holes</source>
         <translation>Rischio che zone grigie mal definite generino buchi di trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Personagens espertos podem expor lacunas se as regras forem vagas demais</source>
         <translation>I personaggi astuti possono svelare le lacune se le regole sono troppo vaghe</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Precisa sinalizar ao leitor quais mistérios serão resolvidos e quais não</source>
         <translation>Occorre segnalare al lettore quali misteri verranno risolti e quali no</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Difícil manter esse equilíbrio em obras longas ou coletivas</source>
         <translation>Difficile mantenere questo equilibrio in opere lunghe o collettive</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="31"/>
+        <location filename="../src/ConstrutorStore.cpp" line="33"/>
         <source>Exige revisão constante para garantir que o &apos;inexplicável&apos; não vire desculpa</source>
         <translation>Richiede una revisione costante perché l&apos;&apos;inspiegabile&apos; non diventi una scusa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="32"/>
+        <location filename="../src/ConstrutorStore.cpp" line="34"/>
         <source>Estruturada</source>
         <translation>Strutturata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="32"/>
+        <location filename="../src/ConstrutorStore.cpp" line="34"/>
         <source>As regras são bem definidas e consistentes. Exceções são raras e precisam de justificativa.</source>
         <translation>Le regole sono ben definite e coerenti. Le eccezioni sono rare e vanno giustificate.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Cria previsibilidade que gera tensão genuína</source>
         <translation>Crea una prevedibilità che genera tensione autentica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Ótima para conflitos e duelos com apostas claras</source>
         <translation>Ottima per conflitti e duelli con una posta in gioco chiara</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Permite ao leitor antecipar soluções e se sentir recompensado</source>
         <translation>Permette al lettore di anticipare le soluzioni e sentirsi ripagato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Favorece protagonistas que resolvem problemas com inteligência</source>
         <translation>Favorisce protagonisti che risolvono i problemi con l&apos;intelligenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Boa base para academias de magia, treinos e progressão de poder</source>
         <translation>Buona base per accademie di magia, addestramento e progressione del potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Facilita construir hierarquias e especializações mágicas</source>
         <translation>Facilita la costruzione di gerarchie e specializzazioni magiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Sustenta arcos longos de aprendizado e maestria</source>
         <translation>Sostiene lunghi archi di apprendimento e maestria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Ajuda a evitar acusações de deus ex machina</source>
         <translation>Aiuta a evitare accuse di deus ex machina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Serve bem a narrativas com múltiplos usuários de magia competindo ou cooperando</source>
         <translation>Adatta a narrazioni con più utilizzatori di magia in competizione o in collaborazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="33"/>
+        <location filename="../src/ConstrutorStore.cpp" line="35"/>
         <source>Cria oportunidades de humor e ironia quando regras são usadas de forma criativa</source>
         <translation>Crea occasioni di umorismo e ironia quando le regole vengono usate in modo creativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Exceções são raras e precisam de justificativa</source>
         <translation>Le eccezioni sono rare e vanno giustificate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Exige planejamento prévio consistente das regras e seus limites</source>
         <translation>Richiede una pianificazione preventiva coerente delle regole e dei loro limiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Menos espaço para o mistério puro e o sobrenatural inexplicável</source>
         <translation>Meno spazio per il mistero puro e il soprannaturale inspiegabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Erros de continuidade ficam mais visíveis ao leitor atento</source>
         <translation>Gli errori di continuità diventano più visibili al lettore attento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Precisa documentar custos, limites e exceções para não se contradizer</source>
         <translation>Occorre documentare costi, limiti ed eccezioni per non contraddirsi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Corre o risco de a magia parecer mecânica ou fria demais</source>
         <translation>Rischia di far sembrare la magia troppo meccanica o fredda</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Exige mais texto explicativo, o que pode pesar o ritmo</source>
         <translation>Richiede più testo esplicativo, che può appesantire il ritmo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Personagens onisciente sobre a magia podem reduzir a surpresa</source>
         <translation>Personaggi onniscienti sulla magia possono ridurre la sorpresa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Difícil introduzir poderes novos sem alterar o sistema já estabelecido</source>
         <translation>Difficile introdurre nuovi poteri senza alterare il sistema già stabilito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="34"/>
+        <location filename="../src/ConstrutorStore.cpp" line="36"/>
         <source>Fãs tendem a testar e cobrar coerência linha a linha</source>
         <translation>I fan tendono a mettere alla prova e pretendere coerenza riga per riga</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="35"/>
+        <location filename="../src/ConstrutorStore.cpp" line="37"/>
         <source>Hard</source>
         <translation>Hard</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="35"/>
+        <location filename="../src/ConstrutorStore.cpp" line="37"/>
         <source>A magia funciona como uma ciência. Regras rígidas, custos claros e consequências previsíveis.</source>
         <translation>La magia funziona come una scienza. Regole rigide, costi chiari e conseguenze prevedibili.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Magia funciona como ferramenta de resolução de conflitos verificável</source>
         <translation>La magia funziona come strumento verificabile per risolvere i conflitti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Excelente para clímax construídos com lógica e antecipação</source>
         <translation>Eccellente per climax costruiti su logica e anticipazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Recompensa leitores atentos que deduzem soluções antes do personagem</source>
         <translation>Ripaga i lettori attenti che deducono le soluzioni prima del personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Ideal para tramas de mistério, investigação ou competição mágica</source>
         <translation>Ideale per trame di mistero, indagine o competizione magica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Reforça personagens que vencem pela inteligência, não sorte</source>
         <translation>Valorizza personaggi che vincono con l&apos;intelligenza, non con la fortuna</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Cria consistência que sustenta séries longas e worldbuilding denso</source>
         <translation>Crea una coerenza che sostiene serie lunghe e worldbuilding denso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Permite subverter expectativas dentro das próprias regras, de forma justa</source>
         <translation>Permette di sovvertire le aspettative in modo leale, dentro le regole stesse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Favorece economias, guerras e tecnologias baseadas na magia</source>
         <translation>Favorisce economie, guerre e tecnologie basate sulla magia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Dá ao leitor sensação de domínio e controle sobre o mundo</source>
         <translation>Dà al lettore una sensazione di padronanza e controllo sul mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="36"/>
+        <location filename="../src/ConstrutorStore.cpp" line="38"/>
         <source>Ótima para gêneros como fantasia científica ou litRPG</source>
         <translation>Ottima per generi come science fantasy o LitRPG</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Regras rígidas, custos claros e consequências previsíveis exigem planejamento extenso</source>
         <translation>Regole rigide, costi chiari e conseguenze prevedibili richiedono una pianificazione estesa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Qualquer inconsistência é facilmente notada e cobrada pelo leitor</source>
         <translation>Qualsiasi incoerenza viene notata e contestata facilmente dal lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Menos espaço para mistério, espanto ou o verdadeiramente inexplicável</source>
         <translation>Meno spazio per mistero, stupore o il davvero inspiegabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Exige diagramas, tabelas ou notas para manter tudo coerente</source>
         <translation>Richiede diagrammi, tabelle o appunti per mantenere tutto coerente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Cenas de resolução podem parecer cálculo técnico em vez de emoção</source>
         <translation>Le scene di risoluzione possono sembrare calcolo tecnico invece che emozione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Difícil introduzir poder novo sem reescrever ou remendar o sistema</source>
         <translation>Difficile introdurre un nuovo potere senza riscrivere o rattoppare il sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Sacrifica a sensação de sobrenatural em troca de lógica</source>
         <translation>Sacrifica la sensazione di soprannaturale in cambio della logica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Personagens limitados demais pelas regras podem parecer sem saída de forma artificial</source>
         <translation>Personaggi troppo limitati dalle regole possono sembrare in un vicolo cieco artificiale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Exige tempo de exposição para ensinar o sistema ao leitor</source>
         <translation>Richiede tempo di esposizione per insegnare il sistema al lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="37"/>
+        <location filename="../src/ConstrutorStore.cpp" line="39"/>
         <source>Risco de a magia competir com a trama por atenção, tornando-se o verdadeiro protagonista</source>
         <translation>Rischio che la magia competa con la trama per l&apos;attenzione, diventando la vera protagonista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="40"/>
+        <location filename="../src/ConstrutorStore.cpp" line="42"/>
         <source>Política</source>
         <translation>Politica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="41"/>
+        <location filename="../src/ConstrutorStore.cpp" line="43"/>
         <source>Anarquia</source>
         <translation>Anarchia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="41"/>
+        <location filename="../src/ConstrutorStore.cpp" line="43"/>
         <source>Ausência de governo central. Poder distribuído ou inexistente; organização emerge do coletivo.</source>
         <translation>Assenza di un governo centrale. Potere distribuito o inesistente; l&apos;organizzazione nasce dal collettivo.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Liberdade máxima para os personagens agirem sem amarras institucionais</source>
         <translation>Massima libertà per i personaggi di agire senza vincoli istituzionali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Excelente para explorar comunidades autônomas e experimentos sociais</source>
         <translation>Eccellente per esplorare comunità autonome ed esperimenti sociali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Facilita histórias sobre reconstrução após o colapso de um Estado</source>
         <translation>Facilita storie di ricostruzione dopo il crollo di uno Stato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Permite múltiplos centros de poder local competindo ou cooperando</source>
         <translation>Permette più centri di potere locale in competizione o in cooperazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Bom terreno para heróis que resolvem problemas por conta própria</source>
         <translation>Terreno fertile per eroi che risolvono i problemi da soli</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Realça temas de solidariedade, cooperativismo e autogestão</source>
         <translation>Mette in risalto temi di solidarietà, cooperazione e autogestione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Cria espaço narrativo para líderes informais carismáticos surgirem</source>
         <translation>Crea spazio narrativo per l&apos;emergere di leader informali carismatici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Favorece conflitos entre visões concorrentes de organização coletiva</source>
         <translation>Favorisce conflitti tra visioni concorrenti di organizzazione collettiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Permite contrastar comunidades anárquicas bem-sucedidas com o caos externo</source>
         <translation>Permette di contrapporre comunità anarchiche riuscite al caos esterno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="42"/>
+        <location filename="../src/ConstrutorStore.cpp" line="44"/>
         <source>Bom pano de fundo para críticas ao autoritarismo de outras facções</source>
         <translation>Buon sfondo per criticare l&apos;autoritarismo di altre fazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Explicar como bens públicos básicos (água, segurança) são providos sem Estado</source>
         <translation>Spiegare come vengono garantiti i beni pubblici essenziali (acqua, sicurezza) senza Stato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Risco de o cenário parecer caótico ou implausível sem regras claras</source>
         <translation>Rischio che l&apos;ambientazione sembri caotica o implausibile senza regole chiare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Exige mostrar mecanismos reais de resolução de conflitos entre indivíduos</source>
         <translation>Richiede di mostrare meccanismi reali di risoluzione dei conflitti tra individui</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Pode confundir leitores acostumados a associar ausência de governo a violência</source>
         <translation>Può confondere i lettori abituati ad associare l&apos;assenza di governo alla violenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Precisa distinguir anarquia organizada de mera desordem ou terra sem lei</source>
         <translation>Occorre distinguere l&apos;anarchia organizzata dal semplice disordine o dalla terra senza legge</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Difícil sustentar em larga escala sem soar ingênuo ou instável</source>
         <translation>Difficile da sostenere su larga scala senza sembrare ingenua o instabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Exige cuidado para não transformar a trama em apologia panfletária</source>
         <translation>Richiede attenzione per non trasformare la trama in un manifesto propagandistico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Vilões externos (Estados vizinhos) podem parecer necessários demais para gerar conflito</source>
         <translation>I nemici esterni (Stati vicini) possono sembrare troppo necessari per generare conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Requer worldbuilding econômico consistente sobre trocas e propriedade</source>
         <translation>Richiede un worldbuilding economico coerente su scambi e proprietà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="43"/>
+        <location filename="../src/ConstrutorStore.cpp" line="45"/>
         <source>Pode limitar cenas de poder político tradicional (cortes, ministérios, tronos)</source>
         <translation>Può limitare le scene di potere politico tradizionale (corti, ministeri, troni)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="44"/>
+        <location filename="../src/ConstrutorStore.cpp" line="46"/>
         <source>Democracia</source>
         <translation>Democrazia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="44"/>
+        <location filename="../src/ConstrutorStore.cpp" line="46"/>
         <source>O poder emana do povo. Eleições, pluralismo e direitos civis são os pilares.</source>
         <translation>Il potere emana dal popolo. Elezioni, pluralismo e diritti civili sono i pilastri.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Leitores reconhecem facilmente as regras do jogo político</source>
         <translation>I lettori riconoscono facilmente le regole del gioco politico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Rico terreno para intrigas eleitorais, campanhas e escândalos</source>
         <translation>Terreno ricco per intrighi elettorali, campagne e scandali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Permite personagens comuns influenciarem o destino coletivo pelo voto</source>
         <translation>Permette a personaggi comuni di influenzare il destino collettivo con il voto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Bom para explorar manipulação da opinião pública e mídia</source>
         <translation>Adatta a esplorare la manipolazione dell&apos;opinione pubblica e dei media</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Facilita arcos de ascensão e queda de líderes populares</source>
         <translation>Facilita archi di ascesa e caduta di leader popolari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Cria tensão natural entre maiorias e minorias dentro da trama</source>
         <translation>Crea una tensione naturale tra maggioranze e minoranze nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Permite múltiplos partidos como fontes de conflito secundário</source>
         <translation>Permette più partiti come fonti di conflitto secondario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Boa base para temas de corrupção institucional e accountability</source>
         <translation>Buona base per temi di corruzione istituzionale e responsabilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Favorece personagens ativistas, jornalistas e reformistas</source>
         <translation>Favorisce personaggi attivisti, giornalisti e riformisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="45"/>
+        <location filename="../src/ConstrutorStore.cpp" line="47"/>
         <source>Facilita crises de legitimidade quando resultados são contestados</source>
         <translation>Facilita crisi di legittimità quando i risultati vengono contestati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Exige coerência sobre quem vota e quem é excluído do processo</source>
         <translation>Richiede coerenza su chi vota e chi è escluso dal processo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Processos deliberativos podem desacelerar o ritmo da trama</source>
         <translation>I processi deliberativi possono rallentare il ritmo della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Corre risco de soar anacrônico em cenários pré-modernos sem justificativa</source>
         <translation>Rischia di sembrare anacronistica in ambientazioni premoderne senza giustificazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Precisa de instituições (parlamento, tribunais) minimamente detalhadas</source>
         <translation>Servono istituzioni (parlamento, tribunali) descritte almeno a grandi linee</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Exige explicar como decisões urgentes são tomadas sem lentidão excessiva</source>
         <translation>Richiede di spiegare come si prendono decisioni urgenti senza lentezze eccessive</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Pode diluir o protagonismo se o poder depender de consenso amplo</source>
         <translation>Può diluire il protagonismo se il potere dipende da un ampio consenso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Cuidado para não retratar a democracia como ingenuamente perfeita</source>
         <translation>Attenzione a non ritrarre la democrazia come ingenuamente perfetta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Exige verossimilhança sobre fraude, propaganda e polarização</source>
         <translation>Richiede verosimiglianza su brogli, propaganda e polarizzazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Grupos de interesse e lobbies precisam ser coerentes com o poder que têm</source>
         <translation>Gruppi di interesse e lobby devono essere coerenti con il potere che hanno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="46"/>
+        <location filename="../src/ConstrutorStore.cpp" line="48"/>
         <source>Pode exigir subtramas eleitorais que competem por espaço com o enredo principal</source>
         <translation>Può richiedere sottotrame elettorali che contendono spazio alla trama principale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="47"/>
+        <location filename="../src/ConstrutorStore.cpp" line="49"/>
         <source>República</source>
         <translation>Repubblica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="47"/>
+        <location filename="../src/ConstrutorStore.cpp" line="49"/>
         <source>Governo representativo com instituições formais e separação de poderes.</source>
         <translation>Governo rappresentativo con istituzioni formali e separazione dei poteri.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Equilíbrio entre estabilidade institucional e conflito político</source>
         <translation>Equilibrio tra stabilità istituzionale e conflitto politico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Separação de poderes cria múltiplos palcos para a trama (senado, tribunais, executivo)</source>
         <translation>La separazione dei poteri crea più palcoscenici per la trama (senato, tribunali, esecutivo)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Bom para tramas de conspiração dentro de instituições formais</source>
         <translation>Adatta a trame di cospirazione dentro istituzioni formali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Permite personagens ambiciosos disputando cargos por vias legítimas</source>
         <translation>Permette personaggi ambiziosi che si contendono cariche per vie legittime</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Facilita contrastar retórica pública com jogo de bastidores</source>
         <translation>Facilita il contrasto tra retorica pubblica e giochi di corridoio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Terreno fértil para dilemas entre lei e ambição pessoal</source>
         <translation>Terreno fertile per dilemmi tra legge e ambizione personale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Cria hierarquias de poder claras sem depender de um único governante</source>
         <translation>Crea gerarchie di potere chiare senza dipendere da un unico sovrano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Bom para explorar checks and balances como fonte de suspense</source>
         <translation>Adatta a esplorare pesi e contrappesi come fonte di suspense</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Favorece personagens-magistrados, senadores e burocratas como protagonistas</source>
         <translation>Favorisce magistrati, senatori e burocrati come protagonisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="48"/>
+        <location filename="../src/ConstrutorStore.cpp" line="50"/>
         <source>Permite crises constitucionais como grandes pontos de virada</source>
         <translation>Permette crisi costituzionali come grandi punti di svolta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Exige mapear claramente quem detém cada poder e seus limites</source>
         <translation>Richiede di mappare chiaramente chi detiene ciascun potere e i suoi limiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Pode parecer burocrático demais se as instituições não tiverem rosto humano</source>
         <translation>Può sembrare troppo burocratica se le istituzioni non hanno un volto umano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Precisa de nomes e funções consistentes para cargos e instituições</source>
         <translation>Servono nomi e funzioni coerenti per cariche e istituzioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Risco de o leitor se perder entre múltiplos órgãos e siglas</source>
         <translation>Rischio che il lettore si perda tra più organi e sigle</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Exige justificar por que a lei é respeitada mesmo por poderosos</source>
         <translation>Richiede di giustificare perché la legge sia rispettata anche dai potenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Corrupção institucional precisa ser plausível dentro das regras estabelecidas</source>
         <translation>La corruzione istituzionale deve essere plausibile entro le regole stabilite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Exige cuidado ao equilibrar tempo de tela entre diferentes poderes</source>
         <translation>Richiede attenzione nel bilanciare lo spazio tra i diversi poteri</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Reformas e emendas constitucionais pedem tempo narrativo para se desenrolar</source>
         <translation>Riforme ed emendamenti costituzionali richiedono tempo narrativo per svolgersi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Pode exigir pesquisa sobre sistemas reais para soar consistente</source>
         <translation>Può richiedere ricerche su sistemi reali per risultare coerente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="49"/>
+        <location filename="../src/ConstrutorStore.cpp" line="51"/>
         <source>Personagens fora das instituições podem parecer marginais à trama central</source>
         <translation>I personaggi fuori dalle istituzioni possono sembrare marginali rispetto alla trama centrale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="50"/>
+        <location filename="../src/ConstrutorStore.cpp" line="52"/>
         <source>Oligarquia</source>
         <translation>Oligarchia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="50"/>
+        <location filename="../src/ConstrutorStore.cpp" line="52"/>
         <source>Poder concentrado em um grupo seleto: elite econômica, nobre ou militar.</source>
         <translation>Potere concentrato in un gruppo ristretto: élite economica, nobiliare o militare.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Conflitos claros entre um punhado de famílias, casas ou corporações rivais</source>
         <translation>Conflitti chiari tra una manciata di famiglie, casate o corporazioni rivali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Excelente para intrigas de bastidores e alianças secretas</source>
         <translation>Eccellente per intrighi di corridoio e alleanze segrete</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Permite personagens poderosos com motivações pessoais muito nítidas</source>
         <translation>Permette personaggi potenti con motivazioni personali molto nitide</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Facilita tramas sobre desigualdade e exploração da maioria</source>
         <translation>Facilita trame su disuguaglianza e sfruttamento della maggioranza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Bom terreno para heróis que desafiam uma elite fechada</source>
         <translation>Terreno fertile per eroi che sfidano un&apos;élite chiusa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Cria dinastias e legados que atravessam gerações na trama</source>
         <translation>Crea dinastie ed eredità che attraversano generazioni nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Favorece cenários de guerra fria interna entre blocos de poder</source>
         <translation>Favorisce scenari di guerra fredda interna tra blocchi di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Permite mostrar como riqueza e política se entrelaçam</source>
         <translation>Permette di mostrare come ricchezza e politica si intrecciano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Bom para revelar hipocrisia entre discurso público e interesse privado</source>
         <translation>Adatta a svelare l&apos;ipocrisia tra discorso pubblico e interesse privato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="51"/>
+        <location filename="../src/ConstrutorStore.cpp" line="53"/>
         <source>Facilita reviravoltas quando um oligarca trai os próprios pares</source>
         <translation>Facilita colpi di scena quando un oligarca tradisce i suoi pari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Exige definir claramente quem compõe o grupo dominante e por quê</source>
         <translation>Richiede di definire chiaramente chi compone il gruppo dominante e perché</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Precisa mostrar como o grupo se mantém coeso apesar de interesses distintos</source>
         <translation>Occorre mostrare come il gruppo resta coeso nonostante interessi diversi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Risco de o povo comum virar cenário passivo em vez de força narrativa</source>
         <translation>Rischio che il popolo diventi uno sfondo passivo invece di una forza narrativa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Exige cuidado para não tornar todos os oligarcas intercambiáveis</source>
         <translation>Richiede attenzione per non rendere tutti gli oligarchi intercambiabili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Pode exigir subtramas econômicas (comércio, terras, monopólios) bem definidas</source>
         <translation>Può richiedere sottotrame economiche (commercio, terre, monopoli) ben definite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Precisa explicar como novos membros entram ou são excluídos do grupo</source>
         <translation>Occorre spiegare come nuovi membri entrano o vengono esclusi dal gruppo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Corre risco de simplificar demais a resistência popular contra a elite</source>
         <translation>Rischia di semplificare troppo la resistenza popolare contro l&apos;élite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Exige verossimilhança sobre como a elite reprime ou coopta opositores</source>
         <translation>Richiede verosimiglianza su come l&apos;élite reprime o coopta gli oppositori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Pode pedir múltiplos pontos de vista para não soar unilateral</source>
         <translation>Può richiedere più punti di vista per non risultare unilaterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="52"/>
+        <location filename="../src/ConstrutorStore.cpp" line="54"/>
         <source>Requer cuidado para que a ganância não pareça motivação rasa demais</source>
         <translation>Richiede attenzione perché l&apos;avidità non sembri una motivazione troppo superficiale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="53"/>
+        <location filename="../src/ConstrutorStore.cpp" line="55"/>
         <source>Monarquia</source>
         <translation>Monarchia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="53"/>
+        <location filename="../src/ConstrutorStore.cpp" line="55"/>
         <source>Poder centralizado em um governante hereditário, com ou sem representação popular.</source>
         <translation>Potere centralizzato in un sovrano ereditario, con o senza rappresentanza popolare.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Decisões rápidas e claras vindas de uma única autoridade</source>
         <translation>Decisioni rapide e chiare da un&apos;unica autorità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Centralização de poder facilita tramas de corte, sucessão e traição</source>
         <translation>La centralizzazione del potere facilita trame di corte, successione e tradimento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Excelente para conflitos de linhagem, herança e legitimidade</source>
         <translation>Eccellente per conflitti di stirpe, eredità e legittimità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Cria um símbolo humano (o monarca) para lealdade ou rebelião</source>
         <translation>Crea un simbolo umano (il monarca) per la lealtà o la ribellione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Favorece cerimônias, protocolo e hierarquia como recursos de ambientação</source>
         <translation>Favorisce cerimonie, protocollo e gerarchia come risorse di ambientazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Bom para explorar o fardo pessoal do poder absoluto</source>
         <translation>Adatta a esplorare il fardello personale del potere assoluto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Facilita alianças e casamentos políticos como mecanismos de trama</source>
         <translation>Facilita alleanze e matrimoni politici come meccanismi di trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Permite arcos claros de ascensão, reinado e queda de um governante</source>
         <translation>Permette archi chiari di ascesa, regno e caduta di un sovrano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Bom terreno para conselheiros, regentes e intrigas palacianas</source>
         <translation>Terreno fertile per consiglieri, reggenti e intrighi di palazzo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="54"/>
+        <location filename="../src/ConstrutorStore.cpp" line="56"/>
         <source>Cria tensão natural entre vontade do povo e vontade da coroa</source>
         <translation>Crea una tensione naturale tra volontà del popolo e volontà della corona</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Enredo pode depender demais da sorte ou caráter de um único personagem</source>
         <translation>La trama può dipendere troppo dalla fortuna o dal carattere di un solo personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Pouco espaço institucional para disputas fora da corte, salvo se criado</source>
         <translation>Poco spazio istituzionale per contese fuori dalla corte, a meno di crearlo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Depende de uma linha de sucessão clara e de suas regras de herança</source>
         <translation>Dipende da una linea di successione chiara e dalle sue regole di eredità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Exige justificar por que a nobreza aceita ou tolera o monarca atual</source>
         <translation>Richiede di giustificare perché la nobiltà accetta o tollera il monarca attuale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Risco de o reino parecer monolítico sem regiões e facções internas</source>
         <translation>Rischio che il regno sembri monolitico senza regioni e fazioni interne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Precisa mostrar como decisões do topo afetam a vida do povo comum</source>
         <translation>Occorre mostrare come le decisioni dall&apos;alto influenzano la vita della gente comune</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Exige cuidado para que a lealdade dos súditos não pareça automática</source>
         <translation>Richiede attenzione perché la lealtà dei sudditi non sembri automatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Pode exigir explicar a economia que sustenta corte, exército e nobreza</source>
         <translation>Può richiedere di spiegare l&apos;economia che sostiene corte, esercito e nobiltà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Sucessões e regências pedem timeline consistente de idades e parentescos</source>
         <translation>Successioni e reggenze richiedono una timeline coerente di età e parentele</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="55"/>
+        <location filename="../src/ConstrutorStore.cpp" line="57"/>
         <source>Corre risco de romantizar o absolutismo se não houver contraponto crítico</source>
         <translation>Rischia di idealizzare l&apos;assolutismo se manca un contrappunto critico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="56"/>
+        <location filename="../src/ConstrutorStore.cpp" line="58"/>
         <source>Totalitarismo</source>
         <translation>Totalitarismo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="56"/>
+        <location filename="../src/ConstrutorStore.cpp" line="58"/>
         <source>Controle absoluto do Estado sobre todos os aspectos da vida pública e privada.</source>
         <translation>Controllo assoluto dello Stato su ogni aspetto della vita pubblica e privata.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Antagonista sistêmico pronto, ideal para tramas de resistência e opressão</source>
         <translation>Antagonista sistemico già pronto, ideale per trame di resistenza e oppressione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Permite explorar vigilância, propaganda e controle da informação</source>
         <translation>Permette di esplorare sorveglianza, propaganda e controllo dell&apos;informazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Cria altíssima tensão para qualquer ato de desobediência</source>
         <translation>Crea una tensione altissima intorno a qualsiasi atto di disobbedienza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Bom terreno para heróis que arriscam tudo por pequenas liberdades</source>
         <translation>Terreno fertile per eroi che rischiano tutto per piccole libertà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Favorece contrastes fortes entre discurso oficial e realidade vivida</source>
         <translation>Favorisce forti contrasti tra discorso ufficiale e realtà vissuta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Facilita tramas sobre doutrinação, memória e reescrita da história</source>
         <translation>Facilita trame su indottrinamento, memoria e riscrittura della storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Cria estrutura clara de poder para o leitor entender rapidamente quem manda</source>
         <translation>Crea una struttura di potere chiara perché il lettore capisca subito chi comanda</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Bom para explorar cumplicidade, delação e sobrevivência moral</source>
         <translation>Adatta a esplorare complicità, delazione e sopravvivenza morale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Permite câmaras de eco e culto de personalidade como recursos dramáticos</source>
         <translation>Permette camere dell&apos;eco e culto della personalità come risorse drammatiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="57"/>
+        <location filename="../src/ConstrutorStore.cpp" line="59"/>
         <source>Favorece arcos de despertar de consciência política em personagens comuns</source>
         <translation>Favorisce archi di presa di coscienza politica in personaggi comuni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Exige cuidado para não banalizar sofrimento real associado a regimes históricos</source>
         <translation>Richiede attenzione per non banalizzare la sofferenza reale legata a regimi storici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Corre risco de o Estado parecer onisciente e onipotente demais para gerar suspense</source>
         <translation>Rischia di far sembrare lo Stato troppo onnisciente e onnipotente per generare suspense</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Precisa mostrar rachaduras internas para que a resistência pareça plausível</source>
         <translation>Occorre mostrare crepe interne perché la resistenza sembri plausibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Exige explicar como o regime mantém lealdade de seus próprios agentes</source>
         <translation>Richiede di spiegare come il regime mantiene la lealtà dei suoi stessi agenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Pode exigir pesquisa histórica para evitar clichês rasos de vilania</source>
         <translation>Può richiedere ricerche storiche per evitare cliché superficiali sui cattivi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Risco de personagens secundários virarem meros símbolos, sem humanidade</source>
         <translation>Rischio che i personaggi secondari diventino semplici simboli, senza umanità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Exige equilíbrio entre desesperança da opressão e esperança narrativa</source>
         <translation>Richiede equilibrio tra la disperazione dell&apos;oppressione e la speranza narrativa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Precisa justificar como o regime chegou ao poder e o que o sustenta</source>
         <translation>Occorre giustificare come il regime è arrivato al potere e cosa lo sostiene</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Pode pedir cuidado extra ao lidar com violência e trauma na narrativa</source>
         <translation>Può richiedere una cura particolare nel trattare violenza e trauma nella narrazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="58"/>
+        <location filename="../src/ConstrutorStore.cpp" line="60"/>
         <source>Corre risco de simplificar demais motivações dos que colaboram com o regime</source>
         <translation>Rischia di semplificare troppo le motivazioni di chi collabora con il regime</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="61"/>
+        <location filename="../src/ConstrutorStore.cpp" line="63"/>
         <source>Religião</source>
         <translation>Religione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="62"/>
+        <location filename="../src/ConstrutorStore.cpp" line="64"/>
         <source>Animista</source>
         <translation>Animista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="62"/>
+        <location filename="../src/ConstrutorStore.cpp" line="64"/>
         <source>Espiritualidade difusa. Forças da natureza e ancestrais sem estrutura formal.</source>
         <translation>Spiritualità diffusa. Forze della natura e antenati senza una struttura formale.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Atmosfera de mistério e reverência pela natureza</source>
         <translation>Atmosfera di mistero e rispetto per la natura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Liberdade para criar espíritos, tabus e rituais locais sem doutrina fixa</source>
         <translation>Libertà di creare spiriti, tabù e rituali locali senza una dottrina fissa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Fácil justificar magia, presságios e sincronicidades no enredo</source>
         <translation>Facile giustificare magia, presagi e sincronicità nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Cada vilarejo pode ter crenças únicas, enriquecendo o mapa cultural</source>
         <translation>Ogni villaggio può avere credenze uniche, arricchendo la mappa culturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Conflitos sutis entre tradição oral e mudança (ex: colonização, modernidade)</source>
         <translation>Conflitti sottili tra tradizione orale e cambiamento (es.: colonizzazione, modernità)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Personagens xamãs/curandeiros ganham autoridade narrativa orgânica</source>
         <translation>Sciamani e guaritori acquistano un&apos;autorità narrativa naturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Bom pano de fundo para temas ecológicos e ancestralidade</source>
         <translation>Buon sfondo per temi ecologici e legati agli antenati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Permite ambiguidade sobre o sobrenatural ser real ou simbólico</source>
         <translation>Permette ambiguità sul fatto che il soprannaturale sia reale o simbolico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Facilita fusão de crenças quando povos diferentes se encontram</source>
         <translation>Facilita la fusione di credenze quando popoli diversi si incontrano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="63"/>
+        <location filename="../src/ConstrutorStore.cpp" line="65"/>
         <source>Rituais de passagem e luto tornam-se ganchos emocionais fortes</source>
         <translation>Riti di passaggio e lutto diventano forti agganci emotivi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Sem textos sagrados, você precisa mostrar a crença por costume e comportamento, não por dogma citado</source>
         <translation>Senza testi sacri, devi mostrare la credenza attraverso usanze e comportamenti, non con dogmi citati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Risco de parecer genérico (&apos;espiritualidade indígena difusa&apos;) se não detalhar espíritos e tabus específicos</source>
         <translation>Rischio di sembrare generica (&quot;spiritualità indigena vaga&quot;) se non descrivi spiriti e tabù specifici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Difícil gerar conflito religioso institucional (não há instituição)</source>
         <translation>Difficile generare un conflitto religioso istituzionale (non c&apos;è istituzione)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Autoridade espiritual é informal, então cisões dependem de carisma pessoal, não de doutrina</source>
         <translation>L&apos;autorità spirituale è informale, quindi le scissioni dipendono dal carisma personale, non dalla dottrina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Consistência exige lembrar quais lugares/objetos são sagrados e por quê</source>
         <translation>La coerenza richiede di ricordare quali luoghi/oggetti sono sacri e perché</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Não há clero para antagonizar; vilões religiosos exigem outro tipo de ameaça (profanação, desequilíbrio)</source>
         <translation>Non c&apos;è un clero da contrastare; i cattivi religiosi richiedono un altro tipo di minaccia (profanazione, squilibrio)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Fácil escorregar em estereótipos de &apos;povo primitivo&apos; se não houver profundidade cultural</source>
         <translation>Facile scivolare negli stereotipi del &quot;popolo primitivo&quot; senza profondità culturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Sucessão de conhecimento (quem vira o próximo xamã) precisa de lógica própria</source>
         <translation>La trasmissione del sapere (chi diventa il prossimo sciamano) ha bisogno di una logica propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Leitor pode não perceber a crença como &apos;religião&apos; se for pouco explicitada</source>
         <translation>Il lettore può non percepire la credenza come &quot;religione&quot; se è poco esplicitata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="64"/>
+        <location filename="../src/ConstrutorStore.cpp" line="66"/>
         <source>Escalar o sistema para reinos grandes exige explicar por que não virou algo mais institucional</source>
         <translation>Estendere il sistema a grandi regni richiede di spiegare perché non sia diventato qualcosa di più istituzionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="65"/>
+        <location filename="../src/ConstrutorStore.cpp" line="67"/>
         <source>Popular</source>
         <translation>Popolare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="65"/>
+        <location filename="../src/ConstrutorStore.cpp" line="67"/>
         <source>Fé prática e cultural, mistura de crenças. Sem ortodoxia rígida.</source>
         <translation>Fede pratica e culturale, miscuglio di credenze. Nessuna ortodossia rigida.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Realismo: reflete como a maioria das pessoas realmente vive a fé, em camadas</source>
         <translation>Realismo: riflette come la maggior parte delle persone vive davvero la fede, a strati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Sincretismo permite misturar deuses, santos e superstições sem contradição grave</source>
         <translation>Il sincretismo permette di mescolare dèi, santi e superstizioni senza gravi contraddizioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Personagens podem ser devotos e céticos ao mesmo tempo, com nuance</source>
         <translation>I personaggi possono essere devoti e scettici allo stesso tempo, con sfumature</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Fácil inserir festas, feriados e costumes que dão textura ao mundo</source>
         <translation>Facile inserire feste, ricorrenze e usanze che danno spessore al mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Tensão natural entre fé &apos;oficial&apos; e fé &apos;de rua&apos; sem precisar de vilão</source>
         <translation>Tensione naturale tra fede &quot;ufficiale&quot; e fede &quot;di strada&quot; senza bisogno di un cattivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Bom para humor e calor humano (bênçãos caseiras, amuletos, ditados populares)</source>
         <translation>Adatta a umorismo e calore umano (benedizioni casalinghe, amuleti, detti popolari)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Múltiplas seitas e variações podem coexistir sem parecer inconsistência</source>
         <translation>Più sette e varianti possono coesistere senza sembrare incoerenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Facilita que cada região/família tenha seu &apos;jeito&apos; de praticar</source>
         <translation>Facilita che ogni regione/famiglia abbia il suo &quot;modo&quot; di praticare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Aproxima o leitor por familiaridade com religiosidade popular do mundo real</source>
         <translation>Avvicina il lettore grazie alla familiarità con la religiosità popolare del mondo reale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="66"/>
+        <location filename="../src/ConstrutorStore.cpp" line="68"/>
         <source>Permite crítica social leve (hipocrisia, comércio da fé) sem virar tese</source>
         <translation>Permette una critica sociale leggera (ipocrisia, commercio della fede) senza diventare una tesi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Falta de ortodoxia torna difícil criar heresia como conflito central</source>
         <translation>L&apos;assenza di ortodossia rende difficile usare l&apos;eresia come conflitto centrale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Precisa estabelecer limites: o que é aceitável variar e o que soa errado até para os fiéis populares</source>
         <translation>Occorre stabilire dei limiti: cosa è accettabile variare e cosa suona sbagliato perfino ai fedeli popolari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Risco de a fé virar só &apos;decoração de cena&apos; sem peso dramático real</source>
         <translation>Rischio che la fede diventi solo &quot;decorazione di scena&quot; senza vero peso drammatico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Autoridade religiosa (padres, pajés, benzedeiras) tem poder informal, difícil de medir em disputas de poder</source>
         <translation>L&apos;autorità religiosa (preti, sciamani, guaritrici) ha un potere informale, difficile da misurare nelle lotte di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Múltiplas crenças simultâneas podem confundir o leitor sobre o que o mundo &apos;realmente&apos; acredita</source>
         <translation>Più credenze simultanee possono confondere il lettore su cosa il mondo creda &quot;davvero&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Personagens religiosos podem parecer inconsistentes se a mistura de crenças não for coerente internamente</source>
         <translation>I personaggi religiosi possono sembrare incoerenti se il miscuglio di credenze non è coerente al suo interno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Menos previsível prever reação de uma comunidade a um evento sobrenatural</source>
         <translation>È più difficile prevedere la reazione di una comunità a un evento soprannaturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Difícil ancorar profecias ou magia em regras fixas vindas da fé</source>
         <translation>Difficile ancorare profezie o magia a regole fisse derivate dalla fede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Exige pesquisa ou criação cuidadosa de sincretismos para não soar arbitrário</source>
         <translation>Richiede ricerca o una creazione attenta dei sincretismi per non sembrare arbitraria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="67"/>
+        <location filename="../src/ConstrutorStore.cpp" line="69"/>
         <source>Menor grandiosidade épica comparado a religiões dogmáticas centralizadas</source>
         <translation>Minore grandiosità epica rispetto alle religioni dogmatiche centralizzate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="68"/>
+        <location filename="../src/ConstrutorStore.cpp" line="70"/>
         <source>Tradicional</source>
         <translation>Tradizionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="68"/>
+        <location filename="../src/ConstrutorStore.cpp" line="70"/>
         <source>Práticas e textos estabelecidos. Alguma hierarquia, abertura à interpretação local.</source>
         <translation>Pratiche e testi consolidati. Una certa gerarchia, apertura all&apos;interpretazione locale.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Equilíbrio entre estrutura reconhecível e espaço para variação regional</source>
         <translation>Equilibrio tra una struttura riconoscibile e spazio per variazioni regionali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Textos e práticas estabelecidos dão munição para citações, rituais e cenas de culto</source>
         <translation>Testi e pratiche consolidati offrono materiale per citazioni, rituali e scene di culto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Hierarquia moderada permite conflitos internos sem quebrar a fé toda</source>
         <translation>Una gerarchia moderata permette conflitti interni senza spezzare l&apos;intera fede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Fácil criar personagens que interpretam a doutrina de formas diferentes, gerando debate</source>
         <translation>Facile creare personaggi che interpretano la dottrina in modi diversi, alimentando il dibattito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Templos, sacerdócio e calendário religioso enriquecem worldbuilding sem exigir dogmatismo</source>
         <translation>Templi, sacerdozio e calendario religioso arricchiscono il worldbuilding senza richiedere dogmatismo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Boa base para arcos de fé pessoal (dúvida, reforma, redescoberta)</source>
         <translation>Buona base per archi di fede personale (dubbio, riforma, riscoperta)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Permite que reinos vizinhos compartilhem a religião mas a pratiquem diferente</source>
         <translation>Permette a regni vicini di condividere la religione ma praticarla in modo diverso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Serve de ponte crível entre um sistema caótico (popular) e um rígido (conservador)</source>
         <translation>Fa da ponte credibile tra un sistema caotico (popolare) e uno rigido (conservatore)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Autoridade religiosa pode mediar conflitos políticos sem dominar a trama</source>
         <translation>L&apos;autorità religiosa può mediare conflitti politici senza dominare la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="69"/>
+        <location filename="../src/ConstrutorStore.cpp" line="71"/>
         <source>Dá espaço para reformistas e tradicionalistas coexistirem sem cisma imediato</source>
         <translation>Lascia spazio a riformisti e tradizionalisti per coesistere senza uno scisma immediato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Precisa definir a textura da doutrina para não ficar genérica (&apos;uma religião com templos&apos;)</source>
         <translation>Occorre definire la trama della dottrina perché non resti generica (&quot;una religione con templi&quot;)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Abertura à interpretação local exige mostrar pelo menos duas leituras distintas do mesmo texto</source>
         <translation>L&apos;apertura all&apos;interpretazione locale richiede di mostrare almeno due letture distinte dello stesso testo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Hierarquia moderada pede clareza sobre até onde vai a autoridade central</source>
         <translation>Una gerarchia moderata richiede chiarezza su fin dove arriva l&apos;autorità centrale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Risco de ficar &apos;no meio do caminho&apos; sem tensão forte se não houver um gatilho de conflito</source>
         <translation>Rischio di restare &quot;a metà strada&quot; senza una tensione forte se manca un innesco di conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Exige worldbuilding de rituais e textos sagrados específicos, não apenas menção genérica</source>
         <translation>Richiede il worldbuilding di rituali e testi sacri specifici, non solo menzioni generiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Precisa estabelecer o que conta como desvio aceitável versus heresia real</source>
         <translation>Occorre stabilire cosa conta come deviazione accettabile rispetto a vera eresia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Sacerdotes/clero precisam de motivações e política interna, não só cenário</source>
         <translation>Sacerdoti e clero hanno bisogno di motivazioni e politica interna, non solo di fare da sfondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Fica fácil demais resolver conflitos religiosos sem custo real se a fé for complacente demais</source>
         <translation>Diventa troppo facile risolvere conflitti religiosi senza un costo reale se la fede è troppo accomodante</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Leitor pode achar a religião pouco relevante se ela não interferir em decisões dos personagens</source>
         <translation>Il lettore può trovare la religione poco rilevante se non influisce sulle decisioni dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="70"/>
+        <location filename="../src/ConstrutorStore.cpp" line="72"/>
         <source>Equilíbrio entre tradição e abertura exige manutenção constante ao longo da trama</source>
         <translation>L&apos;equilibrio tra tradizione e apertura richiede una manutenzione costante lungo la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="71"/>
+        <location filename="../src/ConstrutorStore.cpp" line="73"/>
         <source>Conservadora</source>
         <translation>Conservatrice</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="71"/>
+        <location filename="../src/ConstrutorStore.cpp" line="73"/>
         <source>Apego forte à doutrina e tradição. Mudanças são lentas e contestadas.</source>
         <translation>Forte attaccamento alla dottrina e alla tradizione. I cambiamenti sono lenti e contestati.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Gera atrito natural entre gerações e entre reforma e tradição</source>
         <translation>Genera attrito naturale tra generazioni e tra riforma e tradizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Boa fonte de antagonismo institucional sem precisar de vilão caricato</source>
         <translation>Buona fonte di antagonismo istituzionale senza bisogno di un cattivo caricaturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Personagens presos entre fé herdada e desejo de mudança ganham profundidade</source>
         <translation>I personaggi divisi tra fede ereditata e desiderio di cambiamento acquistano profondità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Mudanças lentas dão tempo narrativo para escaladas de tensão crível</source>
         <translation>I cambiamenti lenti danno tempo narrativo per un&apos;escalation di tensione credibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Facilita subtramas de heresia, dissidência e perseguição religiosa moderada</source>
         <translation>Facilita sottotrame di eresia, dissenso e persecuzione religiosa moderata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Instituição forte pode servir de obstáculo político-social recorrente</source>
         <translation>Un&apos;istituzione forte può fungere da ostacolo politico-sociale ricorrente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Rituais rígidos criam cenas visuais fortes (julgamentos, cerimônias, punições sociais)</source>
         <translation>I rituali rigidi creano scene visivamente forti (processi, cerimonie, punizioni sociali)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Contraste eficaz com personagens de fora que desafiam costumes</source>
         <translation>Contrasto efficace con personaggi esterni che sfidano le usanze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Dá peso real a escolhas de personagens que rompem com a tradição</source>
         <translation>Dà un peso reale alle scelte dei personaggi che rompono con la tradizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="72"/>
+        <location filename="../src/ConstrutorStore.cpp" line="74"/>
         <source>Boa base para explorar temas de identidade, pertencimento e exclusão</source>
         <translation>Buona base per esplorare temi di identità, appartenenza ed esclusione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Autoridade religiosa precisa de rosto e hierarquia claros para sustentar o conflito</source>
         <translation>L&apos;autorità religiosa ha bisogno di un volto e di una gerarchia chiari per sostenere il conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Mudança lenta exige paciência narrativa; reviravoltas religiosas rápidas soam inconsistentes</source>
         <translation>Il cambiamento lento richiede pazienza narrativa; svolte religiose rapide risultano incoerenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Contestação interna precisa de motivos concretos, não apenas &apos;personagem é rebelde&apos;</source>
         <translation>Il dissenso interno ha bisogno di motivi concreti, non solo di &quot;il personaggio è ribelle&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Risco de vilanizar a fé inteira em vez de mostrar nuance entre fiéis moderados e extremistas</source>
         <translation>Rischio di demonizzare l&apos;intera fede invece di mostrare sfumature tra fedeli moderati ed estremisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Exige mostrar consequências sociais reais para quem desafia a doutrina</source>
         <translation>Richiede di mostrare conseguenze sociali reali per chi sfida la dottrina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Precisa distinguir conservadorismo de crueldade gratuita para não soar unidimensional</source>
         <translation>Occorre distinguere il conservatorismo dalla crudeltà gratuita per non risultare unidimensionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Sistema de punição a desvios deve ser coerente e usado com peso dramático real</source>
         <translation>Il sistema di punizione delle deviazioni deve essere coerente e usato con vero peso drammatico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Facilmente cai em clichê de &apos;religião opressora&apos; se não houver fiéis genuinamente convictos e simpáticos</source>
         <translation>Cade facilmente nel cliché della &quot;religione oppressiva&quot; se mancano fedeli sinceramente convinti e simpatici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Exige estabelecer quem interpreta a doutrina e como isso muda com o tempo</source>
         <translation>Richiede di stabilire chi interpreta la dottrina e come questo cambia nel tempo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="73"/>
+        <location filename="../src/ConstrutorStore.cpp" line="75"/>
         <source>Precisa equilibrar crítica social com respeito à fé dos personagens que a vivem sinceramente</source>
         <translation>Occorre bilanciare la critica sociale con il rispetto per la fede dei personaggi che la vivono sinceramente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="74"/>
-        <location filename="../src/ConstrutorStore.cpp" line="200"/>
+        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="202"/>
         <source>Dogmática</source>
         <translation>Dogmatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="74"/>
+        <location filename="../src/ConstrutorStore.cpp" line="76"/>
         <source>Doutrina imutável e absoluta. Heresia é punida. Autoridade religiosa centralizada.</source>
         <translation>Dottrina immutabile e assoluta. L&apos;eresia viene punita. Autorità religiosa centralizzata.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Máxima clareza moral e institucional: certo e errado são definidos pela doutrina</source>
         <translation>Massima chiarezza morale e istituzionale: giusto e sbagliato sono definiti dalla dottrina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Excelente motor de conflito épico (guerra santa, inquisição, cisma)</source>
         <translation>Eccellente motore di conflitto epico (guerra santa, inquisizione, scisma)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Autoridade centralizada dá um antagonista institucional pronto e coerente</source>
         <translation>L&apos;autorità centralizzata offre un antagonista istituzionale già pronto e coerente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Perseguição a heresia cria apostas altas e urgência para os personagens</source>
         <translation>La persecuzione dell&apos;eresia crea una posta in gioco alta e urgenza per i personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Doutrina imutável facilita profecias, leis divinas e regras mágicas ligadas à fé</source>
         <translation>La dottrina immutabile facilita profezie, leggi divine e regole magiche legate alla fede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Bom para explorar fanatismo, dúvida e coragem de romper com o sistema</source>
         <translation>Adatta a esplorare fanatismo, dubbio e il coraggio di rompere con il sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Hierarquia rígida permite intrigas de poder dentro do próprio clero</source>
         <translation>Una gerarchia rigida permette intrighi di potere all&apos;interno del clero stesso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Símbolos, hinos e liturgia fixos dão identidade visual e sonora forte ao mundo</source>
         <translation>Simboli, inni e liturgia fissi danno al mondo una forte identità visiva e sonora</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Fácil justificar mobilização em massa (cruzadas, recrutamento, sacrifício)</source>
         <translation>Facile giustificare mobilitazioni di massa (crociate, reclutamento, sacrificio)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="75"/>
+        <location filename="../src/ConstrutorStore.cpp" line="77"/>
         <source>Contraste poderoso quando um personagem interno começa a duvidar da doutrina</source>
         <translation>Contrasto potente quando un personaggio interno comincia a dubitare della dottrina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Doutrina &apos;imutável&apos; exige justificar por que nunca mudou apesar de séculos de história</source>
         <translation>Una dottrina &quot;immutabile&quot; richiede di giustificare perché non sia mai cambiata in secoli di storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Risco de criar um vilão religioso raso se não houver fiéis sinceros e comovidos por dentro do sistema</source>
         <translation>Rischio di creare un cattivo religioso superficiale se mancano fedeli sinceri e toccati all&apos;interno del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Precisa definir claramente quem tem autoridade para declarar heresia e com que critério</source>
         <translation>Occorre definire chiaramente chi ha l&apos;autorità di dichiarare un&apos;eresia e con quale criterio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Punições precisam ser mostradas com peso real, não apenas mencionadas</source>
         <translation>Le punizioni devono essere mostrate con peso reale, non solo menzionate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Excesso de rigidez pode tornar o mundo previsível se toda desobediência tiver o mesmo desfecho</source>
         <translation>Troppa rigidità può rendere il mondo prevedibile se ogni disobbedienza ha lo stesso esito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Exige construir uma teologia coerente o bastante para resistir a perguntas do leitor</source>
         <translation>Richiede di costruire una teologia abbastanza coerente da resistere alle domande del lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Fácil recair em alegoria simplista de &apos;religião = opressão&apos; sem nuance</source>
         <translation>Facile ricadere nell&apos;allegoria semplicistica &quot;religione = oppressione&quot; senza sfumature</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Cismas e heresias precisam de lógica interna, não só servir à trama do herói</source>
         <translation>Scismi ed eresie hanno bisogno di una logica interna, non solo di servire la trama dell&apos;eroe</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Autoridade centralizada demanda mostrar como ela se mantém (exército, riqueza, medo, fé genuína)</source>
         <translation>L&apos;autorità centralizzata richiede di mostrare come si mantiene (esercito, ricchezza, paura, fede autentica)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="76"/>
+        <location filename="../src/ConstrutorStore.cpp" line="78"/>
         <source>Personagens devem lidar com o custo real de desafiar um sistema que controla vidas e mortes</source>
         <translation>I personaggi devono fare i conti con il costo reale di sfidare un sistema che controlla vita e morte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="79"/>
+        <location filename="../src/ConstrutorStore.cpp" line="81"/>
         <source>Social</source>
         <translation>Sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="80"/>
+        <location filename="../src/ConstrutorStore.cpp" line="82"/>
         <source>Igualitário</source>
         <translation>Egualitario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="80"/>
+        <location filename="../src/ConstrutorStore.cpp" line="82"/>
         <source>Todos têm direitos e oportunidades equivalentes. Hierarquias são mínimas.</source>
         <translation>Tutti hanno diritti e opportunità equivalenti. Le gerarchie sono minime.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Foco narrativo pode ficar em mérito, escolhas e caráter em vez de status herdado</source>
         <translation>Il fulcro narrativo può stare su merito, scelte e carattere invece che sullo status ereditato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Facilita protagonistas de qualquer origem ascenderem sem exigir explicação especial</source>
         <translation>Facilita l&apos;ascesa di protagonisti di qualsiasi origine senza bisogno di spiegazioni speciali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Bom pano de fundo para utopias, experimentos sociais ou pós-revolução</source>
         <translation>Buon sfondo per utopie, esperimenti sociali o scenari post-rivoluzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Conflitos internos (ambição, inveja, corrupção sutil) substituem opressão estrutural óbvia</source>
         <translation>I conflitti interni (ambizione, invidia, corruzione sottile) sostituiscono l&apos;oppressione strutturale evidente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Permite explorar como a igualdade formal ainda esconde desigualdades informais</source>
         <translation>Permette di esplorare come l&apos;uguaglianza formale nasconda ancora disuguaglianze informali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Dá espaço para personagens questionarem se a igualdade é real ou só discurso</source>
         <translation>Lascia spazio ai personaggi per chiedersi se l&apos;uguaglianza sia reale o solo retorica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Facilita relações entre personagens de &apos;classes&apos; diferentes sem tabu automático</source>
         <translation>Facilita relazioni tra personaggi di &quot;classi&quot; diverse senza tabù automatici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Bom terreno para mostrar como se chegou à igualdade (revolução, reforma, colapso do antigo regime)</source>
         <translation>Buon terreno per mostrare come si è arrivati all&apos;uguaglianza (rivoluzione, riforma, crollo del vecchio regime)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Permite comparação crítica com sociedades vizinhas mais hierárquicas</source>
         <translation>Permette un confronto critico con società vicine più gerarchiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="81"/>
+        <location filename="../src/ConstrutorStore.cpp" line="83"/>
         <source>Reduz a necessidade de explicar sistemas de título e precedência a cada cena social</source>
         <translation>Riduce la necessità di spiegare sistemi di titoli e precedenze in ogni scena sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Precisa mostrar mecanismos concretos que sustentam a igualdade (leis, cultura, economia), não só afirmar que existe</source>
         <translation>Occorre mostrare meccanismi concreti che sostengono l&apos;uguaglianza (leggi, cultura, economia), non solo affermare che esiste</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Risco de soar utópico e sem tensão se nenhuma desigualdade informal for explorada</source>
         <translation>Rischio di sembrare utopico e privo di tensione se non si esplora nessuna disuguaglianza informale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Conflito de poder precisa de outra fonte (ideologia, recursos, talento) já que hierarquia não é o motor óbvio</source>
         <translation>Il conflitto di potere ha bisogno di un&apos;altra fonte (ideologia, risorse, talento), dato che la gerarchia non è il motore ovvio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Exige cuidado para não tornar a sociedade chata por falta de estratificação dramática</source>
         <translation>Richiede attenzione per non rendere la società noiosa per mancanza di stratificazione drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Leitor pode estranhar se personagens carismáticos não acumulam vantagem alguma</source>
         <translation>Il lettore può trovare strano che i personaggi carismatici non accumulino alcun vantaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Precisa explicar como decisões coletivas são tomadas sem virar um vácuo de poder</source>
         <translation>Occorre spiegare come si prendono le decisioni collettive senza creare un vuoto di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Igualdade formal demais pode mascarar preguiça de worldbuilding se não houver nuance</source>
         <translation>Troppa uguaglianza formale può mascherare un worldbuilding pigro se mancano sfumature</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Exige mostrar tensões econômicas ou de recursos que a igualdade social não resolve sozinha</source>
         <translation>Richiede di mostrare tensioni economiche o di risorse che l&apos;uguaglianza sociale da sola non risolve</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Personagens ambiciosos precisam de outro caminho para poder além de status herdado</source>
         <translation>I personaggi ambiziosi hanno bisogno di un&apos;altra via verso il potere oltre allo status ereditato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="82"/>
+        <location filename="../src/ConstrutorStore.cpp" line="84"/>
         <source>Sistemas igualitários grandes historicamente exigem justificar como escalam sem burocracia opressora</source>
         <translation>I grandi sistemi egualitari richiedono storicamente di giustificare come si estendano senza una burocrazia oppressiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="83"/>
+        <location filename="../src/ConstrutorStore.cpp" line="85"/>
         <source>Meritocrático</source>
         <translation>Meritocratico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="83"/>
+        <location filename="../src/ConstrutorStore.cpp" line="85"/>
         <source>Status conquistado por desempenho e talento, não por nascimento.</source>
         <translation>Status conquistato con prestazioni e talento, non per nascita.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Motor natural para arcos de ascensão e provação do protagonista</source>
         <translation>Motore naturale per archi di ascesa e prova del protagonista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Justifica competições, provas, torneios e testes como estrutura de enredo</source>
         <translation>Giustifica competizioni, prove, tornei ed esami come struttura della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Permite personagens de origem humilde competirem de forma crível por poder</source>
         <translation>Permette a personaggi di umili origini di competere in modo credibile per il potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Cria tensão entre talento genuíno e acesso desigual a oportunidades</source>
         <translation>Crea tensione tra talento autentico e accesso diseguale alle opportunità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Bom para explorar o custo pessoal do sucesso (sacrifício, obsessão, isolamento)</source>
         <translation>Adatta a esplorare il costo personale del successo (sacrificio, ossessione, isolamento)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Vilões podem ser produtos legítimos do sistema, não apenas usurpadores</source>
         <translation>I cattivi possono essere prodotti legittimi del sistema, non solo usurpatori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Fácil gerar rivalidades entre personagens que competem pelo mesmo topo</source>
         <translation>Facile generare rivalità tra personaggi che competono per la stessa vetta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Permite crítica social sutil sobre quem define o que conta como &apos;mérito&apos;</source>
         <translation>Permette una critica sociale sottile su chi definisce cosa conta come &quot;merito&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Dá lógica interna a academias, guildas e ordens baseadas em desempenho</source>
         <translation>Dà una logica interna ad accademie, gilde e ordini basati sulle prestazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="84"/>
+        <location filename="../src/ConstrutorStore.cpp" line="86"/>
         <source>Facilita reviravoltas quando um personagem &apos;talentoso&apos; cai por escolhas próprias</source>
         <translation>Facilita colpi di scena quando un personaggio &quot;di talento&quot; cade per scelte proprie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Precisa definir quem avalia o mérito e com que critérios, ou o sistema soa arbitrário</source>
         <translation>Occorre definire chi valuta il merito e con quali criteri, altrimenti il sistema sembra arbitrario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Risco de ocultar privilégio disfarçado de talento (quem teve acesso a treino, recursos, mentores)</source>
         <translation>Rischio di nascondere privilegi travestiti da talento (chi ha avuto accesso ad addestramento, risorse, mentori)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Exige mostrar consequências para quem fracassa nas provas de mérito</source>
         <translation>Richiede di mostrare le conseguenze per chi fallisce le prove di merito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Fácil virar clichê de torneio se não houver apostas emocionais reais</source>
         <translation>Facile diventare un cliché da torneo se mancano poste emotive reali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Precisa de nuance: mérito puro raramente existe sem vantagens de partida — ignorar isso soa ingênuo</source>
         <translation>Servono sfumature: il merito puro esiste raramente senza vantaggi di partenza — ignorarlo sembra ingenuo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Sistemas de avaliação precisam ser consistentes ao longo da história para não parecer arbitrários por conveniência de trama</source>
         <translation>I sistemi di valutazione devono restare coerenti lungo la storia per non sembrare arbitrari per comodità di trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Personagens perdedores/eliminados merecem arcos próprios, não apenas desaparecer da trama</source>
         <translation>I personaggi sconfitti/eliminati meritano archi propri, non solo di sparire dalla trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Corrupção do sistema (nepotismo disfarçado de mérito) precisa ser plantada com cuidado se for revelada depois</source>
         <translation>La corruzione del sistema (nepotismo travestito da merito) va preparata con cura se verrà svelata in seguito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Exige equilíbrio entre celebrar conquista individual e mostrar custos coletivos da competição</source>
         <translation>Richiede equilibrio tra celebrare la conquista individuale e mostrare i costi collettivi della competizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="85"/>
+        <location filename="../src/ConstrutorStore.cpp" line="87"/>
         <source>Meritocracias em grande escala pedem instituições (exames, guildas) com história e peso próprios</source>
         <translation>Le meritocrazie su larga scala richiedono istituzioni (esami, gilde) con storia e peso propri</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="86"/>
+        <location filename="../src/ConstrutorStore.cpp" line="88"/>
         <source>Aristocrático</source>
         <translation>Aristocratico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="86"/>
+        <location filename="../src/ConstrutorStore.cpp" line="88"/>
         <source>Prestígio determinado por família, linhagem ou títulos. Mobilidade social limitada.</source>
         <translation>Prestigio determinato da famiglia, stirpe o titoli. Mobilità sociale limitata.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Rica fonte de intriga política: linhagem, casamento, honra e reputação como moeda de poder</source>
         <translation>Ricca fonte di intrighi politici: stirpe, matrimonio, onore e reputazione come moneta di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Justifica títulos, protocolos e etiqueta que dão textura e verossimilhança de época</source>
         <translation>Giustifica titoli, protocolli ed etichetta che danno spessore e verosimiglianza d&apos;epoca</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Cria tensão automática entre nascimento e mérito individual</source>
         <translation>Crea tensione automatica tra nascita e merito individuale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Bom terreno para romances proibidos, heranças disputadas e segredos de família</source>
         <translation>Terreno fertile per amori proibiti, eredità contese e segreti di famiglia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Vilões e aliados podem vir prontos com motivação (preservar ou romper a linhagem)</source>
         <translation>Cattivi e alleati possono arrivare già con una motivazione (preservare o spezzare la stirpe)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Facilita cortes, salões e cerimônias como palco narrativo recorrente</source>
         <translation>Facilita corti, salotti e cerimonie come palcoscenico narrativo ricorrente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Mobilidade limitada dá peso dramático real a qualquer ascensão social conquistada</source>
         <translation>La mobilità limitata dà un peso drammatico reale a qualsiasi ascesa sociale conquistata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Fácil ancorar conflitos regionais em rivalidades entre casas nobres</source>
         <translation>Facile ancorare i conflitti regionali a rivalità tra casate nobili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Sobrenomes e brasões funcionam como atalho narrativo para identidade e alianças</source>
         <translation>Cognomi e stemmi funzionano come scorciatoia narrativa per identità e alleanze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="87"/>
+        <location filename="../src/ConstrutorStore.cpp" line="89"/>
         <source>Permite explorar decadência e ascensão de famílias ao longo de gerações</source>
         <translation>Permette di esplorare decadenza e ascesa delle famiglie nel corso delle generazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Exige mapear ao menos as principais casas/famílias e suas relações para manter consistência</source>
         <translation>Richiede di mappare almeno le principali casate/famiglie e le loro relazioni per mantenere coerenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Mobilidade social limitada precisa de justificativa em cena, não apenas ser mencionada</source>
         <translation>La mobilità sociale limitata va giustificata in scena, non solo menzionata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Personagens de baixo nascimento enfrentam barreiras estruturais que a trama não pode ignorar sem explicação</source>
         <translation>I personaggi di bassa nascita affrontano barriere strutturali che la trama non può ignorare senza spiegazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Protocolo e etiqueta exigem pesquisa ou criação cuidadosa para soar autêntico e não decorativo</source>
         <translation>Protocollo ed etichetta richiedono ricerca o una creazione attenta per sembrare autentici e non decorativi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Risco de a nobreza virar cenário estático sem consequências reais para quem a desafia</source>
         <translation>Rischio che la nobiltà diventi uno sfondo statico senza conseguenze reali per chi la sfida</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Precisa decidir com clareza como títulos são herdados, revogados ou conferidos</source>
         <translation>Occorre decidere con chiarezza come i titoli vengono ereditati, revocati o conferiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Fácil recair em romantização da aristocracia sem mostrar o custo para quem está fora dela</source>
         <translation>Facile ricadere nell&apos;idealizzazione dell&apos;aristocrazia senza mostrare il costo per chi ne è escluso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Conflitos de honra e reputação exigem regras sociais claras sobre o que é aceitável ou vergonhoso</source>
         <translation>I conflitti di onore e reputazione richiedono regole sociali chiare su cosa è accettabile o vergognoso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Ascensão social conquistada precisa de caminho plausível (casamento, favor real, feito extraordinário)</source>
         <translation>L&apos;ascesa sociale conquistata ha bisogno di una via plausibile (matrimonio, favore reale, impresa straordinaria)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="88"/>
+        <location filename="../src/ConstrutorStore.cpp" line="90"/>
         <source>Exige equilíbrio entre glamour da corte e crítica às desigualdades que ela sustenta</source>
         <translation>Richiede equilibrio tra il fascino della corte e la critica alle disuguaglianze che sostiene</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="89"/>
+        <location filename="../src/ConstrutorStore.cpp" line="91"/>
         <source>Castas</source>
         <translation>Caste</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="89"/>
+        <location filename="../src/ConstrutorStore.cpp" line="91"/>
         <source>Divisão social rígida e hereditária. Mobilidade entre grupos é praticamente impossível.</source>
         <translation>Divisione sociale rigida ed ereditaria. La mobilità tra gruppi è praticamente impossibile.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Máxima clareza estrutural: cada personagem nasce com um papel e limite social definido</source>
         <translation>Massima chiarezza strutturale: ogni personaggio nasce con un ruolo e un limite sociale definiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Excelente motor para temas de opressão, resistência e revolução</source>
         <translation>Eccellente motore per temi di oppressione, resistenza e rivoluzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Justifica desigualdades extremas sem precisar de vilão individual — o sistema é o antagonista</source>
         <translation>Giustifica disuguaglianze estreme senza bisogno di un cattivo individuale — il sistema è l&apos;antagonista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Cria apostas altíssimas para qualquer transgressão de casta (amor proibido, ascensão ilegal)</source>
         <translation>Crea una posta in gioco altissima per qualsiasi trasgressione di casta (amore proibito, ascesa illegale)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Permite mundos com divisão de trabalho, magia ou função social muito clara e visual</source>
         <translation>Permette mondi con una divisione del lavoro, della magia o della funzione sociale molto chiara e visiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Bom para explorar solidariedade e cultura própria dentro de castas oprimidas</source>
         <translation>Adatta a esplorare solidarietà e cultura propria all&apos;interno delle caste oppresse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Facilita tramas de infiltração, disfarce e passagem entre mundos sociais</source>
         <translation>Facilita trame di infiltrazione, travestimento e passaggio tra mondi sociali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Rituais de nascimento, casamento e morte podem reforçar a casta visualmente</source>
         <translation>I rituali di nascita, matrimonio e morte possono rafforzare visivamente la casta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Dá peso dramático elevado a qualquer aliança entre castas diferentes</source>
         <translation>Dà un peso drammatico elevato a qualsiasi alleanza tra caste diverse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="90"/>
+        <location filename="../src/ConstrutorStore.cpp" line="92"/>
         <source>Permite crítica social contundente sobre hereditariedade e destino imposto</source>
         <translation>Permette una critica sociale incisiva su ereditarietà e destino imposto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Exige justificar a origem e manutenção do sistema (religião, lei, magia, medo) para não soar arbitrário</source>
         <translation>Richiede di giustificare origine e mantenimento del sistema (religione, legge, magia, paura) per non sembrare arbitrario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Risco de simplismo se todas as castas menos a protagonista forem rasas ou só vítimas/vilões</source>
         <translation>Rischio di semplicismo se tutte le caste tranne quella del protagonista sono superficiali o solo vittime/cattivi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Precisa mostrar mecanismos concretos de controle (leis, violência, crença) que impedem mobilidade</source>
         <translation>Occorre mostrare meccanismi concreti di controllo (leggi, violenza, credenze) che impediscono la mobilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Personagens de casta alta precisam de motivação real para manter ou desafiar o sistema</source>
         <translation>I personaggi di casta alta hanno bisogno di una motivazione reale per mantenere o sfidare il sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Fácil recair em alegoria didática demais se a crítica social abafar a história pessoal dos personagens</source>
         <translation>Facile ricadere in un&apos;allegoria troppo didascalica se la critica sociale soffoca la storia personale dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Exige cuidado redobrado ao inspirar-se em sistemas de castas reais para não reproduzir estereótipos ofensivos</source>
         <translation>Richiede doppia attenzione quando ci si ispira a sistemi di caste reali, per non riprodurre stereotipi offensivi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Transgressões de casta precisam de consequências palpáveis e consistentes ao longo da trama</source>
         <translation>Le trasgressioni di casta hanno bisogno di conseguenze tangibili e coerenti lungo la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Sistema precisa de nuances internas (castas não são blocos monolíticos) para evitar achatamento</source>
         <translation>Il sistema ha bisogno di sfumature interne (le caste non sono blocchi monolitici) per evitare l&apos;appiattimento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Requer mostrar como a economia e o trabalho cotidiano dependem da separação de castas</source>
         <translation>Richiede di mostrare come l&apos;economia e il lavoro quotidiano dipendano dalla separazione delle caste</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="91"/>
+        <location filename="../src/ConstrutorStore.cpp" line="93"/>
         <source>Qualquer final que resolva a opressão precisa parecer conquistado, não apenas decretado pelo enredo</source>
         <translation>Qualsiasi finale che risolva l&apos;oppressione deve sembrare conquistato, non solo decretato dalla trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="94"/>
+        <location filename="../src/ConstrutorStore.cpp" line="96"/>
         <source>Econômico</source>
         <translation>Economico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="95"/>
+        <location filename="../src/ConstrutorStore.cpp" line="97"/>
         <source>Livre Mercado</source>
         <translation>Libero mercato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="95"/>
+        <location filename="../src/ConstrutorStore.cpp" line="97"/>
         <source>Economia autorregulada. Preços, produção e distribuição pela oferta e demanda.</source>
         <translation>Economia autoregolata. Prezzi, produzione e distribuzione determinati da domanda e offerta.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Liberdade para personagens empreenderem e ascenderem rapidamente</source>
         <translation>Libertà per i personaggi di intraprendere e salire rapidamente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Contraste rico entre extrema riqueza e extrema pobreza</source>
         <translation>Ricco contrasto tra estrema ricchezza ed estrema povertà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Justifica ascensão meteórica de um protagonista humilde</source>
         <translation>Giustifica l&apos;ascesa fulminea di un protagonista umile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Corrupção e cartéis surgem organicamente como vilões</source>
         <translation>Corruzione e cartelli nascono in modo organico come antagonisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Cenários urbanos vibrantes, feiras e comércio pulsante</source>
         <translation>Ambientazioni urbane vivaci, fiere e commercio pulsante</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Boa base para sátira do capitalismo desenfreado</source>
         <translation>Buona base per la satira del capitalismo sfrenato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Personagens definidos pela ambição e pelo risco</source>
         <translation>Personaggi definiti dall&apos;ambizione e dal rischio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Desigualdade se justifica sozinha, sem precisar de decreto estatal</source>
         <translation>La disuguaglianza si giustifica da sola, senza bisogno di decreti statali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Espaço fértil para golpes, especulação e ruína súbita</source>
         <translation>Terreno fertile per truffe, speculazioni e rovine improvvise</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="96"/>
+        <location filename="../src/ConstrutorStore.cpp" line="98"/>
         <source>Dinamismo econômico realista sem exigir exposição sobre o Estado</source>
         <translation>Dinamismo economico realistico senza richiedere spiegazioni sullo Stato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Exige explicar por que o Estado não intervém nos abusos</source>
         <translation>Richiede di spiegare perché lo Stato non interviene contro gli abusi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Risco de romantizar exploração sem crítica</source>
         <translation>Rischio di idealizzare lo sfruttamento senza critica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Leitor vai esperar consequências sociais (greves, revoltas) visíveis</source>
         <translation>Il lettore si aspetterà conseguenze sociali visibili (scioperi, rivolte)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Precisa mostrar os perdedores do sistema, não só os vencedores</source>
         <translation>Occorre mostrare i perdenti del sistema, non solo i vincitori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Fácil cair em anacronismo se a época não sustenta mercado livre</source>
         <translation>Facile cadere nell&apos;anacronismo se l&apos;epoca non regge un libero mercato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Requer coerência entre preços, escassez e geografia do mundo</source>
         <translation>Richiede coerenza tra prezzi, scarsità e geografia del mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Pode exigir justificar a ausência de proteção trabalhista</source>
         <translation>Può richiedere di giustificare l&apos;assenza di tutele per i lavoratori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Corrupção e crime organizado precisam de lógica própria, não só pano de fundo</source>
         <translation>Corruzione e criminalità organizzata hanno bisogno di una logica propria, non solo di fare da sfondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Sem conflito de classe visível, o sistema vira cenário decorativo</source>
         <translation>Senza un conflitto di classe visibile, il sistema diventa scenografia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="97"/>
+        <location filename="../src/ConstrutorStore.cpp" line="99"/>
         <source>Precisa evitar que a riqueza pareça surgir sem esforço narrativo correspondente</source>
         <translation>Occorre evitare che la ricchezza sembri nascere senza uno sforzo narrativo corrispondente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="98"/>
+        <location filename="../src/ConstrutorStore.cpp" line="100"/>
         <source>Liberal</source>
         <translation>Liberale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="98"/>
+        <location filename="../src/ConstrutorStore.cpp" line="100"/>
         <source>Mercado livre com alguma regulação estatal para garantir concorrência e direitos básicos.</source>
         <translation>Libero mercato con una certa regolamentazione statale per garantire concorrenza e diritti di base.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Equilíbrio crível entre liberdade individual e proteção social</source>
         <translation>Equilibrio credibile tra libertà individuale e protezione sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Permite personagens de classes variadas coexistirem sem colapso social</source>
         <translation>Permette a personaggi di classi diverse di coesistere senza collasso sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Bom pano de fundo para conflitos entre reguladores e grandes empresas</source>
         <translation>Buon sfondo per conflitti tra autorità di regolamentazione e grandi aziende</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Sindicatos, imprensa livre e ONGs ganham papel narrativo natural</source>
         <translation>Sindacati, stampa libera e ONG acquistano un ruolo narrativo naturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Fácil ambientar em cenários urbanos modernos e reconhecíveis</source>
         <translation>Facile da ambientare in scenari urbani moderni e riconoscibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Permite crítica social sutil sem precisar de distopia</source>
         <translation>Permette una critica sociale sottile senza bisogno di distopia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Personagens podem prosperar por mérito sem soar implausível</source>
         <translation>I personaggi possono prosperare per merito senza sembrare implausibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Espaço para escândalos corporativos investigados por heróis</source>
         <translation>Spazio per scandali aziendali indagati dagli eroi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Sustenta arcos de ascensão social mais plausíveis que o livre mercado puro</source>
         <translation>Sostiene archi di ascesa sociale più plausibili del libero mercato puro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="99"/>
+        <location filename="../src/ConstrutorStore.cpp" line="101"/>
         <source>Facilita comparação com o mundo real, orientando o leitor rapidamente</source>
         <translation>Facilita il confronto con il mondo reale, orientando subito il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Exige mostrar onde termina a liberdade e começa a regulação</source>
         <translation>Richiede di mostrare dove finisce la libertà e inizia la regolamentazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Risco de parecer neutro demais se não houver tensão visível</source>
         <translation>Rischio di sembrare troppo neutro se non c&apos;è tensione visibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Leitor vai esperar instituições (justiça, imprensa) coerentes e funcionais</source>
         <translation>Il lettore si aspetterà istituzioni (giustizia, stampa) coerenti e funzionanti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Precisa justificar por que a regulação não elimina todos os abusos</source>
         <translation>Occorre giustificare perché la regolamentazione non elimina tutti gli abusi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Fácil deslizar para clichê de &apos;sistema atual com outro nome&apos;</source>
         <translation>Facile scivolare nel cliché del &quot;sistema attuale con un altro nome&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Exige coerência entre leis trabalhistas e o cotidiano dos personagens</source>
         <translation>Richiede coerenza tra leggi sul lavoro e vita quotidiana dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Burocracia regulatória, se aparecer, precisa ter lógica própria</source>
         <translation>La burocrazia di regolamentazione, se compare, deve avere una logica propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Corrupção em agências reguladoras precisa ser construída, não presumida</source>
         <translation>La corruzione nelle autorità di regolamentazione va costruita, non data per scontata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Um equilíbrio perfeito demais tira a tensão dramática do sistema</source>
         <translation>Un equilibrio troppo perfetto toglie tensione drammatica al sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="100"/>
+        <location filename="../src/ConstrutorStore.cpp" line="102"/>
         <source>Precisa decidir que setores são &apos;estratégicos&apos; o bastante para regulação</source>
         <translation>Occorre decidere quali settori sono abbastanza &quot;strategici&quot; da essere regolamentati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="101"/>
+        <location filename="../src/ConstrutorStore.cpp" line="103"/>
         <source>Misto</source>
         <translation>Misto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="101"/>
+        <location filename="../src/ConstrutorStore.cpp" line="103"/>
         <source>Equilíbrio entre iniciativa privada e participação do Estado em setores estratégicos.</source>
         <translation>Equilibrio tra iniziativa privata e partecipazione dello Stato nei settori strategici.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Permite conflito direto entre estatais e empresas privadas</source>
         <translation>Permette conflitti diretti tra aziende statali e private</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Rico terreno para tramas de licitações, contratos públicos e lobby</source>
         <translation>Terreno ricco per trame di appalti, contratti pubblici e lobbying</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Facilita personagens que transitam entre setor público e privado</source>
         <translation>Facilita personaggi che passano dal settore pubblico a quello privato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Bom para explorar a burocracia estatal como obstáculo ou aliada</source>
         <translation>Adatta a esplorare la burocrazia statale come ostacolo o alleata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Setores estratégicos (energia, saúde) dão ganchos de trama concretos</source>
         <translation>I settori strategici (energia, sanità) offrono agganci di trama concreti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Permite mostrar o Estado como provedor de rede de segurança social</source>
         <translation>Permette di mostrare lo Stato come fornitore di una rete di protezione sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Espaço para crítica à ineficiência estatal sem virar distopia</source>
         <translation>Spazio per criticare l&apos;inefficienza statale senza sfociare nella distopia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Sustenta enredos de privatização, nacionalização e seus escândalos</source>
         <translation>Sostiene trame di privatizzazioni, nazionalizzazioni e relativi scandali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Riqueza privada e serviço público coexistindo gera atrito social natural</source>
         <translation>La coesistenza di ricchezza privata e servizio pubblico genera un attrito sociale naturale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="102"/>
+        <location filename="../src/ConstrutorStore.cpp" line="104"/>
         <source>Boa base para thrillers político-econômicos de propina e cartéis estatais</source>
         <translation>Buona base per thriller politico-economici di tangenti e cartelli statali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Exige distinguir claramente o que é estatal e o que é privado</source>
         <translation>Richiede di distinguere chiaramente ciò che è statale da ciò che è privato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Risco de soar burocrático demais se explicado em excesso</source>
         <translation>Rischio di sembrare troppo burocratico se spiegato troppo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Leitor vai esperar tensão entre eficiência privada e função social do Estado</source>
         <translation>Il lettore si aspetterà tensione tra efficienza privata e funzione sociale dello Stato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Precisa justificar o critério de quais setores o Estado escolheu controlar</source>
         <translation>Occorre giustificare il criterio con cui lo Stato ha scelto i settori da controllare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Fácil cair em contradição se estatais competem sem explicar subsídios</source>
         <translation>Facile cadere in contraddizione se le aziende statali competono senza spiegare i sussidi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Exige mostrar as consequências de trocas de governo sobre a economia</source>
         <translation>Richiede di mostrare le conseguenze dei cambi di governo sull&apos;economia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Corrupção em contratos públicos precisa de mecanismo crível</source>
         <translation>La corruzione negli appalti pubblici ha bisogno di un meccanismo credibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Sem uma crise que teste o equilíbrio, ele vira decoração institucional</source>
         <translation>Senza una crisi che metta alla prova l&apos;equilibrio, questo diventa decorazione istituzionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Precisa lidar com a percepção pública de favoritismo estatal</source>
         <translation>Occorre gestire la percezione pubblica di favoritismi statali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="103"/>
+        <location filename="../src/ConstrutorStore.cpp" line="105"/>
         <source>Exige coerência de longo prazo entre política econômica e enredo</source>
         <translation>Richiede coerenza a lungo termine tra politica economica e trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="104"/>
+        <location filename="../src/ConstrutorStore.cpp" line="106"/>
         <source>Dirigido</source>
         <translation>Diretto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="104"/>
+        <location filename="../src/ConstrutorStore.cpp" line="106"/>
         <source>O Estado orienta fortemente a economia, definindo prioridades e controlando setores-chave.</source>
         <translation>Lo Stato orienta fortemente l&apos;economia, definendo priorità e controllando i settori chiave.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Estado como personagem coletivo com agenda e prioridades claras</source>
         <translation>Lo Stato come personaggio collettivo con un&apos;agenda e priorità chiare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Ótimo para tramas de planejamento industrial, metas e prazos</source>
         <translation>Ottimo per trame di pianificazione industriale, obiettivi e scadenze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Permite conflitos entre burocratas visionários e empresários resistentes</source>
         <translation>Permette conflitti tra burocrati visionari e imprenditori riluttanti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Justifica grandes projetos de infraestrutura movidos por decreto</source>
         <translation>Giustifica grandi progetti infrastrutturali portati avanti per decreto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Sustenta arcos de mobilização nacional (guerra, reconstrução, corrida espacial)</source>
         <translation>Sostiene archi di mobilitazione nazionale (guerra, ricostruzione, corsa allo spazio)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Corrupção e favoritismo na escolha de &apos;setores-chave&apos; viram fonte de tensão</source>
         <translation>Corruzione e favoritismi nella scelta dei &quot;settori chiave&quot; diventano fonte di tensione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Facilita antagonistas tecnocratas de boas intenções e métodos duros</source>
         <translation>Facilita antagonisti tecnocrati con buone intenzioni e metodi duri</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Bom terreno para o culto à eficiência e ao sacrifício coletivo</source>
         <translation>Terreno fertile per il culto dell&apos;efficienza e del sacrificio collettivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Permite contrastar o discurso oficial de progresso com o custo humano real</source>
         <translation>Permette di contrapporre il discorso ufficiale sul progresso al costo umano reale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="105"/>
+        <location filename="../src/ConstrutorStore.cpp" line="107"/>
         <source>Dá ao Estado poder visível de moldar cidades, empregos e destinos</source>
         <translation>Dà allo Stato un potere visibile di plasmare città, lavori e destini</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Exige um centro de poder claro que define as prioridades econômicas</source>
         <translation>Richiede un centro di potere chiaro che definisca le priorità economiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Risco de personagens comuns perderem agência diante do plano estatal</source>
         <translation>Rischio che i personaggi comuni perdano capacità d&apos;azione davanti al piano statale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Leitor vai querer ver o custo de quem fica fora das prioridades escolhidas</source>
         <translation>Il lettore vorrà vedere il costo pagato da chi resta fuori dalle priorità scelte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Precisa mostrar os mecanismos de controle (cotas, metas, fiscalização)</source>
         <translation>Occorre mostrare i meccanismi di controllo (quote, obiettivi, ispezioni)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Fácil soar didático se o &apos;plano&apos; for só pano de fundo sem consequência</source>
         <translation>Facile risultare didascalici se il &quot;piano&quot; è solo uno sfondo senza conseguenze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Exige coerência entre o discurso de progresso e a realidade cotidiana</source>
         <translation>Richiede coerenza tra il discorso sul progresso e la realtà quotidiana</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Dissidência ou mercado paralelo precisa de lógica própria</source>
         <translation>Il dissenso o il mercato parallelo hanno bisogno di una logica propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Um direcionamento infalível tira a credibilidade dramática do sistema</source>
         <translation>Una direzione infallibile toglie credibilità drammatica al sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Precisa justificar por que setores fora do foco estatal ainda funcionam</source>
         <translation>Occorre giustificare perché i settori fuori dal focus statale continuano a funzionare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="106"/>
+        <location filename="../src/ConstrutorStore.cpp" line="108"/>
         <source>Exige clareza sobre quem decide as prioridades e com que legitimidade</source>
         <translation>Richiede chiarezza su chi decide le priorità e con quale legittimità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="107"/>
+        <location filename="../src/ConstrutorStore.cpp" line="109"/>
         <source>Planificado</source>
         <translation>Pianificato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="107"/>
+        <location filename="../src/ConstrutorStore.cpp" line="109"/>
         <source>Economia totalmente controlada pelo Estado. Produção, distribuição e preços centralizados.</source>
         <translation>Economia interamente controllata dallo Stato. Produzione, distribuzione e prezzi centralizzati.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Cenário fértil para distopia, escassez e mercado negro</source>
         <translation>Scenario fertile per distopia, scarsità e mercato nero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Justifica racionamento, filas e burocracia como parte do cotidiano</source>
         <translation>Giustifica razionamento, code e burocrazia come parte della vita quotidiana</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Ótimo para tramas de dissidência, contrabando e economia paralela</source>
         <translation>Ottimo per trame di dissenso, contrabbando ed economia parallela</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Estado onipresente cria antagonista estrutural sem precisar de vilão único</source>
         <translation>Uno Stato onnipresente crea un antagonista strutturale senza bisogno di un unico cattivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Permite explorar o contraste entre propaganda oficial e vida real</source>
         <translation>Permette di esplorare il contrasto tra propaganda ufficiale e vita reale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Sustenta arcos de sobrevivência e improviso diante da escassez</source>
         <translation>Sostiene archi di sopravvivenza e arte di arrangiarsi davanti alla scarsità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Bom terreno para personagens que sobem na hierarquia do partido ou burocracia</source>
         <translation>Terreno fertile per personaggi che scalano la gerarchia del partito o della burocrazia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Facilita crítica social contundente sobre poder centralizado</source>
         <translation>Facilita una critica sociale incisiva sul potere centralizzato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>Rende conflitos claros entre lealdade ao sistema e sobrevivência pessoal</source>
         <translation>Produce conflitti chiari tra lealtà al sistema e sopravvivenza personale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="108"/>
+        <location filename="../src/ConstrutorStore.cpp" line="110"/>
         <source>O planejamento central dá à trama um &apos;relógio&apos; visível (metas, planos quinquenais)</source>
         <translation>La pianificazione centrale dà alla trama un &quot;orologio&quot; visibile (obiettivi, piani quinquennali)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Exige construir a burocracia que sustenta o controle central</source>
         <translation>Richiede di costruire la burocrazia che sostiene il controllo centrale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Risco de virar clichê de distopia genérica sem particularidade própria</source>
         <translation>Rischio di diventare un cliché da distopia generica senza particolarità proprie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Leitor vai esperar ver as rachaduras do sistema (mercado negro, corrupção interna)</source>
         <translation>Il lettore si aspetterà di vedere le crepe del sistema (mercato nero, corruzione interna)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Precisa explicar como preços e produção são de fato decididos</source>
         <translation>Occorre spiegare come vengono effettivamente decisi prezzi e produzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Fácil perder verossimilhança se a escassez não afetar ninguém importante</source>
         <translation>Facile perdere verosimiglianza se la scarsità non tocca nessuno di importante</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Exige mostrar o aparato de vigilância e punição por trás do controle</source>
         <translation>Richiede di mostrare l&apos;apparato di sorveglianza e punizione dietro il controllo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Personagens leais ao sistema precisam de motivação além do medo</source>
         <translation>I personaggi leali al sistema hanno bisogno di una motivazione oltre la paura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Se tudo funcionar bem demais, o sistema perde tensão dramática</source>
         <translation>Se tutto funziona troppo bene, il sistema perde tensione drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Precisa decidir se o colapso do sistema é destino inevitável da trama</source>
         <translation>Occorre decidere se il crollo del sistema sia il destino inevitabile della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="109"/>
+        <location filename="../src/ConstrutorStore.cpp" line="111"/>
         <source>Exige coerência entre a ideologia oficial e as decisões econômicas mostradas</source>
         <translation>Richiede coerenza tra ideologia ufficiale e decisioni economiche mostrate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="112"/>
+        <location filename="../src/ConstrutorStore.cpp" line="114"/>
         <source>Militar</source>
         <translation>Militare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="113"/>
+        <location filename="../src/ConstrutorStore.cpp" line="115"/>
         <source>Pacifista</source>
         <translation>Pacifista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="113"/>
+        <location filename="../src/ConstrutorStore.cpp" line="115"/>
         <source>Rejeição ativa da guerra. Conflitos resolvidos por diplomacia. Forças armadas mínimas.</source>
         <translation>Rifiuto attivo della guerra. Conflitti risolti con la diplomazia. Forze armate minime.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Realça a diplomacia, negociação e inteligência como armas principais</source>
         <translation>Mette in risalto diplomazia, negoziazione e intelligenza come armi principali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Bom contraste moral frente a facções vizinhas mais agressivas</source>
         <translation>Buon contrasto morale rispetto a fazioni vicine più aggressive</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Permite heróis que vencem por astúcia em vez de força bruta</source>
         <translation>Permette eroi che vincono con l&apos;astuzia invece che con la forza bruta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Favorece tramas sobre construção de alianças e tratados</source>
         <translation>Favorisce trame sulla costruzione di alleanze e trattati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Cria tensão quando a paz é testada por ameaças externas</source>
         <translation>Crea tensione quando la pace viene messa alla prova da minacce esterne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Bom terreno para explorar o custo humano da guerra pela ausência dela</source>
         <translation>Buon terreno per esplorare il costo umano della guerra attraverso la sua assenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Facilita personagens diplomatas, mediadores e negociadores como protagonistas</source>
         <translation>Facilita diplomatici, mediatori e negoziatori come protagonisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Permite mostrar sociedade civil forte e investimento em cultura, não em armas</source>
         <translation>Permette di mostrare una società civile forte e investimenti in cultura, non in armi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Cria dilemas éticos ricos quando a não-violência é posta à prova</source>
         <translation>Crea ricchi dilemmi etici quando la nonviolenza viene messa alla prova</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="114"/>
+        <location filename="../src/ConstrutorStore.cpp" line="116"/>
         <source>Bom para subverter expectativas em gêneros normalmente bélicos</source>
         <translation>Adatta a sovvertire le aspettative in generi normalmente bellici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Exige explicar como o grupo se defende de ameaças reais sem exército forte</source>
         <translation>Richiede di spiegare come il gruppo si difende da minacce reali senza un esercito forte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Risco de parecer ingênuo se nunca houver custo real pela fragilidade militar</source>
         <translation>Rischio di sembrare ingenuo se la debolezza militare non ha mai un costo reale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Pode exigir aliados poderosos ou geografia favorável como explicação plausível</source>
         <translation>Può richiedere alleati potenti o una geografia favorevole come spiegazione plausibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Precisa equilibrar idealismo com consequências práticas de decisões pacifistas</source>
         <translation>Occorre bilanciare l&apos;idealismo con le conseguenze pratiche delle decisioni pacifiste</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Exige cuidado para que a paz não pareça apenas ausência de conflito na trama</source>
         <translation>Richiede attenzione perché la pace non sembri solo assenza di conflitto nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Corre risco de reduzir tensão dramática se nunca houver ameaça crível</source>
         <translation>Rischia di ridurre la tensione drammatica se non c&apos;è mai una minaccia credibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Pode exigir subtramas sobre dissidentes internos que defendem militarização</source>
         <translation>Può richiedere sottotrame su dissidenti interni favorevoli alla militarizzazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Exige justificar como conflitos internos são resolvidos sem força armada</source>
         <translation>Richiede di giustificare come si risolvono i conflitti interni senza forza armata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Precisa mostrar preço histórico ou cultural que levou à escolha pacifista</source>
         <translation>Occorre mostrare il prezzo storico o culturale che ha portato alla scelta pacifista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="115"/>
+        <location filename="../src/ConstrutorStore.cpp" line="117"/>
         <source>Corre risco de personagens pacifistas parecerem passivos demais na trama</source>
         <translation>Rischia di far sembrare troppo passivi i personaggi pacifisti nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="116"/>
+        <location filename="../src/ConstrutorStore.cpp" line="118"/>
         <source>Defensivo</source>
         <translation>Difensivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="116"/>
+        <location filename="../src/ConstrutorStore.cpp" line="118"/>
         <source>Exército existe para proteger o território. Sem ambição expansionista.</source>
         <translation>L&apos;esercito esiste per proteggere il territorio. Nessuna ambizione espansionistica.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Equilíbrio entre segurança plausível e ausência de agressividade gratuita</source>
         <translation>Equilibrio tra una sicurezza plausibile e l&apos;assenza di aggressività gratuita</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Bom para heróis que lutam apenas quando o lar é ameaçado</source>
         <translation>Adatta a eroi che combattono solo quando la loro casa è minacciata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Facilita narrativas de cerco, invasão e resistência territorial</source>
         <translation>Facilita narrazioni di assedio, invasione e resistenza territoriale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Cria clareza moral: o grupo reage, não inicia o conflito</source>
         <translation>Crea chiarezza morale: il gruppo reagisce, non avvia il conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Favorece fortificações, muralhas e estratégias defensivas como cenário</source>
         <translation>Favorisce fortificazioni, mura e strategie difensive come ambientazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Bom terreno para explorar sacrifício coletivo pela proteção do território</source>
         <translation>Buon terreno per esplorare il sacrificio collettivo per la protezione del territorio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Permite mostrar exército como instituição respeitada, não temida</source>
         <translation>Permette di mostrare l&apos;esercito come istituzione rispettata, non temuta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Facilita alianças defensivas mútuas entre nações vizinhas</source>
         <translation>Facilita alleanze difensive reciproche tra nazioni vicine</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Cria tensão gradual conforme ameaças externas se aproximam das fronteiras</source>
         <translation>Crea una tensione graduale man mano che le minacce esterne si avvicinano ai confini</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="117"/>
+        <location filename="../src/ConstrutorStore.cpp" line="119"/>
         <source>Bom para arcos de personagens que se tornam soldados por necessidade, não ambição</source>
         <translation>Adatta ad archi di personaggi che diventano soldati per necessità, non per ambizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Exige justificar por que o grupo nunca expande apesar de ter força militar</source>
         <translation>Richiede di giustificare perché il gruppo non si espande mai pur avendo forza militare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Precisa de uma ameaça externa plausível para justificar a existência do exército</source>
         <translation>Serve una minaccia esterna plausibile per giustificare l&apos;esistenza dell&apos;esercito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Risco de parecer passivo demais se nunca entrar em ação</source>
         <translation>Rischio di sembrare troppo passivo se non entra mai in azione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Exige cuidado para não tornar toda guerra externa automaticamente injusta</source>
         <translation>Richiede attenzione per non rendere ogni guerra esterna automaticamente ingiusta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Pode exigir explicar limites claros entre defesa e retaliação ofensiva</source>
         <translation>Può richiedere di spiegare limiti chiari tra difesa e ritorsione offensiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Precisa de fronteiras e geografia bem definidas para justificar postura defensiva</source>
         <translation>Servono confini e geografia ben definiti per giustificare una postura difensiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Corre risco de personagens militares parecerem genéricos sem ambição própria</source>
         <translation>Rischia di far sembrare generici i personaggi militari, senza ambizioni proprie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Exige mostrar como recursos são mobilizados rapidamente em caso de ataque</source>
         <translation>Richiede di mostrare come le risorse vengono mobilitate rapidamente in caso di attacco</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Pode pedir subtramas sobre tentação interna de virar ofensiva</source>
         <translation>Può richiedere sottotrame sulla tentazione interna di passare all&apos;offensiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="118"/>
+        <location filename="../src/ConstrutorStore.cpp" line="120"/>
         <source>Precisa equilibrar cenas de tensão constante sem cansar o leitor</source>
         <translation>Occorre bilanciare scene di tensione costante senza stancare il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="119"/>
+        <location filename="../src/ConstrutorStore.cpp" line="121"/>
         <source>Intervencionista</source>
         <translation>Interventista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="119"/>
+        <location filename="../src/ConstrutorStore.cpp" line="121"/>
         <source>Disposto a usar força militar fora de seu território por causas políticas ou humanitárias.</source>
         <translation>Disposto a usare la forza militare fuori dal proprio territorio per cause politiche o umanitarie.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Justifica presença militar em múltiplos cenários e territórios da história</source>
         <translation>Giustifica la presenza militare in più scenari e territori della storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Bom para explorar dilemas morais entre ajudar e invadir</source>
         <translation>Adatta a esplorare dilemmi morali tra aiutare e invadere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Cria oportunidades de aliança com facções distantes que pedem socorro</source>
         <translation>Crea occasioni di alleanza con fazioni lontane che chiedono aiuto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Favorece personagens idealistas que defendem intervir por justiça</source>
         <translation>Favorisce personaggi idealisti che sostengono l&apos;intervento in nome della giustizia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Permite mostrar contradições entre motivos humanitários e interesses ocultos</source>
         <translation>Permette di mostrare contraddizioni tra motivi umanitari e interessi nascosti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Bom terreno para conflitos entre diferentes potências com a mesma bandeira de ajuda</source>
         <translation>Buon terreno per conflitti tra potenze diverse sotto la stessa bandiera dell&apos;aiuto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Facilita tramas sobre ocupação, reconstrução e suas consequências</source>
         <translation>Facilita trame su occupazione, ricostruzione e relative conseguenze</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Cria espaço para debates internos sobre até onde vale a pena intervir</source>
         <translation>Crea spazio per dibattiti interni su fin dove valga la pena intervenire</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Permite heróis e vilões nascerem do mesmo ato de intervenção, sob óticas opostas</source>
         <translation>Permette che eroi e cattivi nascano dallo stesso atto di intervento, visto da prospettive opposte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="120"/>
+        <location filename="../src/ConstrutorStore.cpp" line="122"/>
         <source>Bom para explorar imprensa, opinião pública e legitimação de intervenções</source>
         <translation>Adatta a esplorare stampa, opinione pubblica e legittimazione degli interventi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Exige justificar o critério usado para escolher onde e quando intervir</source>
         <translation>Richiede di giustificare il criterio con cui si sceglie dove e quando intervenire</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Risco de o grupo parecer hipócrita se os motivos declarados forem só fachada</source>
         <translation>Rischio che il gruppo sembri ipocrita se i motivi dichiarati sono solo una facciata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Precisa mostrar consequências de longo prazo das intervenções na trama</source>
         <translation>Occorre mostrare nella trama le conseguenze a lungo termine degli interventi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Exige cuidado ao tratar territórios intervencionados como cenário, não só pano de fundo</source>
         <translation>Richiede attenzione a trattare i territori oggetto di intervento come ambientazione vera, non solo sfondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Pode pedir vozes locais para não reduzir o intervencionismo a olhar externo</source>
         <translation>Può richiedere voci locali per non ridurre l&apos;interventismo a uno sguardo esterno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Precisa equilibrar sucesso e fracasso das intervenções ao longo da história</source>
         <translation>Occorre bilanciare successi e fallimenti degli interventi lungo la storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Exige explicar custo interno (recursos, vidas, opinião pública) de intervir constantemente</source>
         <translation>Richiede di spiegare il costo interno (risorse, vite, opinione pubblica) di intervenire di continuo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Corre risco de simplificar conflitos alheios como pano de fundo para o herói</source>
         <translation>Rischia di semplificare i conflitti altrui come semplice sfondo per l&apos;eroe</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Pode exigir subtramas diplomáticas para justificar cada nova intervenção</source>
         <translation>Può richiedere sottotrame diplomatiche per giustificare ogni nuovo intervento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="121"/>
+        <location filename="../src/ConstrutorStore.cpp" line="123"/>
         <source>Precisa cuidado para que a linha entre ajuda e dominação fique clara na trama</source>
         <translation>Serve attenzione perché il confine tra aiuto e dominio resti chiaro nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="122"/>
+        <location filename="../src/ConstrutorStore.cpp" line="124"/>
         <source>Expansionista</source>
         <translation>Espansionista</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="122"/>
+        <location filename="../src/ConstrutorStore.cpp" line="124"/>
         <source>A conquista territorial e o domínio militar são objetivos centrais.</source>
         <translation>La conquista territoriale e il dominio militare sono obiettivi centrali.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Motor natural de conflito: fronteiras sempre em disputa</source>
         <translation>Motore naturale di conflitto: confini sempre contesi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Bom para tramas épicas de conquista, campanha e território</source>
         <translation>Adatta a trame epiche di conquista, campagne e territorio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Favorece antagonistas ambiciosos com metas territoriais claras</source>
         <translation>Favorisce antagonisti ambiziosi con obiettivi territoriali chiari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Cria pressão constante sobre povos e nações vizinhas</source>
         <translation>Crea una pressione costante su popoli e nazioni vicini</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Facilita arcos de generais, estrategistas e conquistadores como protagonistas</source>
         <translation>Facilita archi di generali, strateghi e conquistatori come protagonisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Permite mostrar ascensão e queda de impérios ao longo da narrativa</source>
         <translation>Permette di mostrare ascesa e caduta di imperi nel corso della narrazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Bom terreno para explorar o custo humano da glória militar</source>
         <translation>Buon terreno per esplorare il costo umano della gloria militare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Cria dilemas entre lealdade ao império e resistência local</source>
         <translation>Crea dilemmi tra lealtà all&apos;impero e resistenza locale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Favorece riqueza narrativa em múltiplas culturas conquistadas ou anexadas</source>
         <translation>Favorisce ricchezza narrativa attraverso più culture conquistate o annesse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="123"/>
+        <location filename="../src/ConstrutorStore.cpp" line="125"/>
         <source>Permite tensão entre ambição do topo e exaustão das tropas na base</source>
         <translation>Permette tensione tra l&apos;ambizione dei vertici e lo sfinimento delle truppe alla base</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Exige justificar economicamente como conquistas contínuas são sustentadas</source>
         <translation>Richiede di giustificare economicamente come si sostengono conquiste continue</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Risco de o expansionismo parecer gratuito sem motivação política ou ideológica clara</source>
         <translation>Rischio che l&apos;espansionismo sembri gratuito senza una motivazione politica o ideologica chiara</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Precisa mostrar resistência interna e externa proporcional à ambição do grupo</source>
         <translation>Occorre mostrare una resistenza interna ed esterna proporzionata all&apos;ambizione del gruppo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Exige cuidado para não romantizar conquista sem mostrar seu custo humano</source>
         <translation>Richiede attenzione per non idealizzare la conquista senza mostrarne il costo umano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Pode exigir logística plausível de suprimento, exército e administração territorial</source>
         <translation>Può richiedere una logistica plausibile di rifornimenti, esercito e amministrazione territoriale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Precisa de limites geográficos ou políticos que expliquem onde a expansão para</source>
         <translation>Servono limiti geografici o politici che spieghino dove si ferma l&apos;espansione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Exige vozes dos povos conquistados para evitar visão unilateral do conflito</source>
         <translation>Richiede le voci dei popoli conquistati per evitare una visione unilaterale del conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Corre risco de o vilão expansionista soar raso sem motivações além do poder</source>
         <translation>Rischia di rendere superficiale il cattivo espansionista, senza motivazioni oltre al potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Pode pedir subtramas sobre rebeliões e revoltas em territórios anexados</source>
         <translation>Può richiedere sottotrame su ribellioni e rivolte nei territori annessi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="124"/>
+        <location filename="../src/ConstrutorStore.cpp" line="126"/>
         <source>Precisa equilibrar vitórias militares com desgaste político e social ao longo do tempo</source>
         <translation>Occorre bilanciare le vittorie militari con il logoramento politico e sociale nel tempo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="127"/>
+        <location filename="../src/ConstrutorStore.cpp" line="129"/>
         <source>Tecnologia</source>
         <translation>Tecnologia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="128"/>
+        <location filename="../src/ConstrutorStore.cpp" line="130"/>
         <source>Primitivo</source>
         <translation>Primitivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="128"/>
+        <location filename="../src/ConstrutorStore.cpp" line="130"/>
         <source>Ferramentas simples, sem escrita ou metalurgia avançada. Sociedade de subsistência.</source>
         <translation>Strumenti semplici, senza scrittura né metallurgia avanzata. Società di sussistenza.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Sobrevivência e escassez como motor natural de conflito</source>
         <translation>Sopravvivenza e scarsità come motore naturale di conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Aproxima personagens da natureza, com temas de respeito ou medo do desconhecido</source>
         <translation>Avvicina i personaggi alla natura, con temi di rispetto o paura dell&apos;ignoto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Bom para explorar comunidade, tradição oral e transmissão de conhecimento</source>
         <translation>Adatta a esplorare comunità, tradizione orale e trasmissione del sapere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Justifica isolamento geográfico e mundos pouco conectados</source>
         <translation>Giustifica isolamento geografico e mondi poco collegati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Permite explorar mito e superstição como resposta ao incompreendido</source>
         <translation>Permette di esplorare mito e superstizione come risposta all&apos;incomprensibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Cada ferramenta ou descoberta pode virar um evento narrativo significativo</source>
         <translation>Ogni strumento o scoperta può diventare un evento narrativo significativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Corpo e habilidade física ganham peso dramático maior que a tecnologia</source>
         <translation>Corpo e abilità fisica acquistano più peso drammatico della tecnologia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Bom terreno para histórias de origem de civilizações ou povos</source>
         <translation>Buon terreno per storie sulle origini di civiltà o popoli</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Ambientes hostis (clima, fauna) tornam-se antagonistas naturais</source>
         <translation>Ambienti ostili (clima, fauna) diventano antagonisti naturali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="129"/>
+        <location filename="../src/ConstrutorStore.cpp" line="131"/>
         <source>Facilita contraste forte se outro povo do mundo for mais avançado</source>
         <translation>Facilita un forte contrasto se un altro popolo del mondo è più avanzato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Exige coerência sobre o que a comunidade sabe e o que não sabe fazer</source>
         <translation>Richiede coerenza su ciò che la comunità sa e non sa fare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Risco de simplificar a cultura como &apos;primitiva&apos; em sentido pejorativo</source>
         <translation>Rischio di semplificare la cultura come &quot;primitiva&quot; in senso dispregiativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Leitor vai esperar explicações de como resolvem problemas básicos (comida, saúde, defesa)</source>
         <translation>Il lettore si aspetterà spiegazioni su come risolvono i problemi di base (cibo, salute, difesa)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Precisa evitar anacronismo de conhecimento que o povo não teria como ter</source>
         <translation>Occorre evitare l&apos;anacronismo di conoscenze che quel popolo non potrebbe avere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Fácil cair em estereótipo se a sociedade não tiver complexidade social própria</source>
         <translation>Facile cadere nello stereotipo se la società non ha una complessità sociale propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Exige pensar nos limites reais de comunicação e deslocamento</source>
         <translation>Richiede di riflettere sui limiti reali di comunicazione e spostamento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Doenças, fome e desastres naturais precisam ter peso condizente</source>
         <translation>Malattie, fame e disastri naturali devono avere un peso adeguato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Se magia ou sorte substituir toda limitação tecnológica, o cenário perde lógica</source>
         <translation>Se magia o fortuna sostituiscono ogni limite tecnologico, l&apos;ambientazione perde logica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Precisa decidir como o conhecimento se preserva sem escrita, se for o caso</source>
         <translation>Occorre decidere come si conserva il sapere senza scrittura, se è il caso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="130"/>
+        <location filename="../src/ConstrutorStore.cpp" line="132"/>
         <source>Exige cuidado para não infantilizar a cultura em contraste com o &apos;moderno&apos;</source>
         <translation>Richiede attenzione per non infantilizzare la cultura in contrasto con il &quot;moderno&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="131"/>
+        <location filename="../src/ConstrutorStore.cpp" line="133"/>
         <source>Medieval</source>
         <translation>Medievale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="131"/>
+        <location filename="../src/ConstrutorStore.cpp" line="133"/>
         <source>Metalurgia, agricultura organizada, primeiras cidades. Tecnologia limitada pela tradição.</source>
         <translation>Metallurgia, agricoltura organizzata, prime città. Tecnologia limitata dalla tradizione.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Estrutura social hierárquica pronta para conflitos de classe e poder</source>
         <translation>Struttura sociale gerarchica già pronta per conflitti di classe e potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Boa base para tramas de honra, lealdade e código de cavalaria</source>
         <translation>Buona base per trame di onore, lealtà e codice cavalleresco</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Cidades, feudos e castelos oferecem cenários ricos e variados</source>
         <translation>Città, feudi e castelli offrono ambientazioni ricche e varie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Religião organizada pode ser força política central na trama</source>
         <translation>La religione organizzata può essere una forza politica centrale nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Guerra, cerco e duelo têm peso ritual e dramático natural</source>
         <translation>Guerra, assedio e duello hanno un naturale peso rituale e drammatico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Comércio entre cidades cria rotas, rivalidades e intriga</source>
         <translation>Il commercio tra città crea rotte, rivalità e intrighi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Ofícios e guildas dão identidade e conflito a personagens comuns</source>
         <translation>Mestieri e gilde danno identità e conflitto ai personaggi comuni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Fácil justificar lendas e superstições coexistindo com a razão prática</source>
         <translation>Facile giustificare leggende e superstizioni che convivono con la ragione pratica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Sustenta arcos de ascensão social improvável, do camponês ao nobre</source>
         <translation>Sostiene archi di improbabile ascesa sociale, dal contadino al nobile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="132"/>
+        <location filename="../src/ConstrutorStore.cpp" line="134"/>
         <source>Tecnologia limitada torna cada avanço (pólvora, imprensa) um evento de peso</source>
         <translation>La tecnologia limitata rende ogni progresso (polvere da sparo, stampa) un evento di peso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Exige coerência entre a tecnologia disponível e o que os personagens conseguem fazer</source>
         <translation>Richiede coerenza tra la tecnologia disponibile e ciò che i personaggi riescono a fare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Risco de cair em clichê genérico de &apos;fantasia medieval europeia&apos;</source>
         <translation>Rischio di cadere nel cliché generico del &quot;fantasy medievale europeo&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Leitor vai esperar consequências realistas de guerra, fome e doença</source>
         <translation>Il lettore si aspetterà conseguenze realistiche di guerra, fame e malattie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Precisa justificar os limites de comunicação e viagem entre regiões</source>
         <translation>Occorre giustificare i limiti di comunicazione e viaggio tra le regioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Fácil ignorar o peso da tradição sobre decisões hoje consideradas simples</source>
         <translation>Facile trascurare il peso della tradizione su decisioni che oggi sembrano semplici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Exige pensar em como o conhecimento técnico se transmite (guildas, mosteiros)</source>
         <translation>Richiede di pensare a come si trasmette il sapere tecnico (gilde, monasteri)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>O papel da religião no cotidiano precisa ser mais que cenário</source>
         <translation>Il ruolo della religione nella vita quotidiana deve essere più che scenografia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Sem atrito, a hierarquia social vira decoração</source>
         <translation>Senza attrito, la gerarchia sociale diventa decorazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Precisa decidir o grau de mobilidade social realista para a época</source>
         <translation>Occorre decidere il grado di mobilità sociale realistico per l&apos;epoca</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="133"/>
+        <location filename="../src/ConstrutorStore.cpp" line="135"/>
         <source>Exige coerência entre a economia agrária e a escala dos eventos da trama</source>
         <translation>Richiede coerenza tra l&apos;economia agraria e la scala degli eventi della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="134"/>
+        <location filename="../src/ConstrutorStore.cpp" line="136"/>
         <source>Industrial</source>
         <translation>Industriale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="134"/>
+        <location filename="../src/ConstrutorStore.cpp" line="136"/>
         <source>Máquinas a vapor, produção em massa, urbanização acelerada.</source>
         <translation>Macchine a vapore, produzione di massa, urbanizzazione accelerata.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Urbanização acelerada cria contraste rico entre riqueza fabril e miséria operária</source>
         <translation>L&apos;urbanizzazione accelerata crea un ricco contrasto tra ricchezza industriale e miseria operaia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Ótimo pano de fundo para lutas de classe e movimentos trabalhistas</source>
         <translation>Ottimo sfondo per lotte di classe e movimenti operai</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Máquinas e fábricas dão à trama um ritmo de progresso tangível</source>
         <translation>Macchine e fabbriche danno alla trama un ritmo di progresso tangibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Ferrovias e navios a vapor abrem o mundo a viagens e conexões novas</source>
         <translation>Ferrovie e navi a vapore aprono il mondo a nuovi viaggi e collegamenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Poluição e degradação ambiental oferecem conflito moral concreto</source>
         <translation>Inquinamento e degrado ambientale offrono un conflitto morale concreto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Novas invenções podem ser motores de trama plausíveis</source>
         <translation>Le nuove invenzioni possono essere motori di trama plausibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Sustenta arcos de empreendedores ambiciosos e magnatas implacáveis</source>
         <translation>Sostiene archi di imprenditori ambiziosi e magnati spietati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Bom terreno para espionagem industrial e corrida tecnológica entre nações</source>
         <translation>Buon terreno per spionaggio industriale e corsa tecnologica tra nazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Cidades em expansão criam bairros, guetos e desigualdade visível</source>
         <translation>Le città in espansione creano quartieri, ghetti e disuguaglianze visibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="135"/>
+        <location filename="../src/ConstrutorStore.cpp" line="137"/>
         <source>Permite justificar mudança social rápida dentro da vida de um personagem</source>
         <translation>Permette di giustificare un rapido cambiamento sociale nell&apos;arco della vita di un personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Exige mostrar o custo humano da industrialização, não só o progresso</source>
         <translation>Richiede di mostrare il costo umano dell&apos;industrializzazione, non solo il progresso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Risco de romantizar a modernização sem examinar quem paga o preço</source>
         <translation>Rischio di idealizzare la modernizzazione senza esaminare chi ne paga il prezzo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Leitor vai esperar condições de trabalho, sindicatos e greves coerentes</source>
         <translation>Il lettore si aspetterà condizioni di lavoro, sindacati e scioperi coerenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Precisa justificar o ritmo de inovação tecnológica dentro do mundo</source>
         <translation>Occorre giustificare il ritmo dell&apos;innovazione tecnologica nel mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Fácil cair em anacronismo se avanços surgirem fora de ordem lógica</source>
         <translation>Facile cadere nell&apos;anacronismo se i progressi compaiono fuori da un ordine logico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Exige pensar em infraestrutura (energia, transporte) sustentando a trama</source>
         <translation>Richiede di pensare alle infrastrutture (energia, trasporti) che sostengono la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Poluição e saúde pública precisam de consequências narrativas reais</source>
         <translation>Inquinamento e salute pubblica hanno bisogno di conseguenze narrative reali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Se todos se beneficiam igualmente do progresso, perde-se a tensão social</source>
         <translation>Se tutti beneficiano allo stesso modo del progresso, la tensione sociale si perde</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Precisa decidir como o Estado reage, ou não, aos excessos da industrialização</source>
         <translation>Occorre decidere come lo Stato reagisce, o non reagisce, agli eccessi dell&apos;industrializzazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="136"/>
+        <location filename="../src/ConstrutorStore.cpp" line="138"/>
         <source>Exige coerência entre a escala das fábricas e o tamanho do mundo narrado</source>
         <translation>Richiede coerenza tra la scala delle fabbriche e le dimensioni del mondo narrato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="137"/>
+        <location filename="../src/ConstrutorStore.cpp" line="139"/>
         <source>Moderno</source>
         <translation>Moderno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="137"/>
+        <location filename="../src/ConstrutorStore.cpp" line="139"/>
         <source>Computação, energia elétrica, comunicação global e medicina avançada.</source>
         <translation>Informatica, energia elettrica, comunicazione globale e medicina avanzata.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Comunicação instantânea permite tramas globais e coordenação complexa</source>
         <translation>La comunicazione istantanea permette trame globali e coordinamento complesso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Medicina avançada abre espaço para dilemas éticos (transplantes, genética inicial)</source>
         <translation>La medicina avanzata apre spazio a dilemmi etici (trapianti, genetica agli esordi)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Mundo reconhecível facilita a imersão imediata do leitor</source>
         <translation>Un mondo riconoscibile facilita l&apos;immersione immediata del lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Redes de informação criam terreno fértil para investigação e conspiração</source>
         <translation>Le reti di informazione creano un terreno fertile per indagini e cospirazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Mobilidade urbana e viagens rápidas ampliam o alcance geográfico da trama</source>
         <translation>Mobilità urbana e viaggi rapidi ampliano la portata geografica della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Boa base para thrillers, espionagem e crimes tecnológicos</source>
         <translation>Buona base per thriller, spionaggio e crimini tecnologici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Diversidade de profissões especializadas enriquece o elenco de personagens</source>
         <translation>La varietà di professioni specializzate arricchisce il cast dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Vigilância e privacidade tornam-se temas narrativos naturais</source>
         <translation>Sorveglianza e privacy diventano temi narrativi naturali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Acesso fácil à informação torna a ignorância do personagem uma escolha, não uma limitação</source>
         <translation>L&apos;accesso facile all&apos;informazione rende l&apos;ignoranza del personaggio una scelta, non un limite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="138"/>
+        <location filename="../src/ConstrutorStore.cpp" line="140"/>
         <source>Permite ambientar crises (pandemias, colapsos financeiros) com verossimilhança atual</source>
         <translation>Permette di ambientare crisi (pandemie, crolli finanziari) con verosimiglianza attuale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Exige justificar por que a informação instantânea não resolve o conflito rápido demais</source>
         <translation>Richiede di giustificare perché l&apos;informazione istantanea non risolve il conflitto troppo in fretta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Risco de a tecnologia &apos;resolver&apos; problemas que deveriam ser dramáticos</source>
         <translation>Rischio che la tecnologia &quot;risolva&quot; problemi che dovrebbero essere drammatici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Leitor vai notar inconsistências com a tecnologia real se faltar pesquisa</source>
         <translation>Il lettore noterà incoerenze con la tecnologia reale se manca la ricerca</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Precisa decidir os limites de vigilância, dados e privacidade no seu mundo</source>
         <translation>Occorre decidere i limiti di sorveglianza, dati e privacy nel tuo mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Fácil datar a história rapidamente se depender de tecnologia específica</source>
         <translation>Facile che la storia invecchi in fretta se dipende da una tecnologia specifica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Exige coerência entre o acesso à informação e o que os personagens realmente sabem</source>
         <translation>Richiede coerenza tra l&apos;accesso all&apos;informazione e ciò che i personaggi sanno davvero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Celular e internet exigem explicação de por que não encurtam todo o conflito</source>
         <translation>Cellulari e internet richiedono di spiegare perché non accorciano tutto il conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Sem limitação de acesso à tecnologia entre personagens, perde-se tensão social</source>
         <translation>Senza limiti di accesso alla tecnologia tra i personaggi, la tensione sociale si perde</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Precisa pensar em como a burocracia moderna interfere nas ações dos personagens</source>
         <translation>Occorre pensare a come la burocrazia moderna interferisce con le azioni dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="139"/>
+        <location filename="../src/ConstrutorStore.cpp" line="141"/>
         <source>Exige cuidado para não sufocar o mistério com solução tecnológica fácil demais</source>
         <translation>Richiede attenzione per non soffocare il mistero con una soluzione tecnologica troppo facile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="140"/>
+        <location filename="../src/ConstrutorStore.cpp" line="142"/>
         <source>Pós-humano</source>
         <translation>Postumano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="140"/>
+        <location filename="../src/ConstrutorStore.cpp" line="142"/>
         <source>IA, engenharia genética, colonização espacial. Tecnologia transcende os limites biológicos.</source>
         <translation>IA, ingegneria genetica, colonizzazione spaziale. La tecnologia trascende i limiti biologici.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Permite questionar identidade, corpo e consciência de forma literal</source>
         <translation>Permette di interrogarsi su identità, corpo e coscienza in modo letterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>IA e engenharia genética dão margem a antagonistas ou aliados não humanos</source>
         <translation>IA e ingegneria genetica danno spazio ad antagonisti o alleati non umani</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Colonização espacial abre escala épica de mundo e civilizações</source>
         <translation>La colonizzazione spaziale apre una scala epica di mondi e civiltà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Ótimo terreno para explorar imortalidade, upload de mente e suas consequências éticas</source>
         <translation>Ottimo terreno per esplorare immortalità, upload della mente e relative conseguenze etiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Sustenta tramas sobre desigualdade entre aprimorados e não aprimorados</source>
         <translation>Sostiene trame sulla disuguaglianza tra potenziati e non potenziati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Tecnologia quase mágica permite reviravoltas de escala cósmica</source>
         <translation>Una tecnologia quasi magica permette colpi di scena su scala cosmica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Bom para questionar o que define &apos;humano&apos; através da narrativa</source>
         <translation>Adatta a interrogarsi su cosa definisce l&apos;&quot;umano&quot; attraverso la narrazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Espaço fértil para utopias ambíguas com custos ocultos</source>
         <translation>Terreno fertile per utopie ambigue con costi nascosti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Facilita antagonistas sistêmicos (IA, corporações pós-humanas) sem vilão único</source>
         <translation>Facilita antagonisti sistemici (IA, corporazioni postumane) senza un unico cattivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="141"/>
+        <location filename="../src/ConstrutorStore.cpp" line="143"/>
         <source>Permite explorar consequências de longo prazo (gerações, séculos) de decisões atuais</source>
         <translation>Permette di esplorare le conseguenze a lungo termine (generazioni, secoli) delle decisioni attuali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Exige regras claras sobre os limites da tecnologia para evitar deus ex machina</source>
         <translation>Richiede regole chiare sui limiti della tecnologia per evitare il deus ex machina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Risco de a onipotência tecnológica eliminar toda a tensão dramática</source>
         <translation>Rischio che l&apos;onnipotenza tecnologica elimini ogni tensione drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Leitor vai esperar consequências sociais e éticas da transcendência biológica</source>
         <translation>Il lettore si aspetterà conseguenze sociali ed etiche della trascendenza biologica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Precisa justificar por que problemas &apos;simples&apos; não são resolvidos instantaneamente</source>
         <translation>Occorre giustificare perché i problemi &quot;semplici&quot; non si risolvono istantaneamente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Fácil perder a identificação do leitor se os personagens deixarem de ser reconhecíveis</source>
         <translation>Facile perdere l&apos;immedesimazione del lettore se i personaggi smettono di essere riconoscibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Exige coerência entre o nível tecnológico e a escala política do mundo</source>
         <translation>Richiede coerenza tra il livello tecnologico e la scala politica del mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>IA avançada precisa de limites e motivações, não ser um recurso narrativo vago</source>
         <translation>Un&apos;IA avanzata ha bisogno di limiti e motivazioni, non di essere un espediente narrativo vago</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Se tudo for possível, é preciso ancorar a trama em uma limitação central clara</source>
         <translation>Se tutto è possibile, bisogna ancorare la trama a un limite centrale chiaro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Precisa decidir quem tem acesso à tecnologia pós-humana e quem fica de fora</source>
         <translation>Occorre decidere chi ha accesso alla tecnologia postumana e chi ne resta escluso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="142"/>
+        <location filename="../src/ConstrutorStore.cpp" line="144"/>
         <source>Exige cuidado para que temas filosóficos não substituam conflito e personagem</source>
         <translation>Richiede attenzione perché i temi filosofici non sostituiscano conflitto e personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="145"/>
+        <location filename="../src/ConstrutorStore.cpp" line="147"/>
         <source>Cosmologia</source>
         <translation>Cosmologia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="146"/>
+        <location filename="../src/ConstrutorStore.cpp" line="148"/>
         <source>Caótico</source>
         <translation>Caotico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="146"/>
+        <location filename="../src/ConstrutorStore.cpp" line="148"/>
         <source>O universo não tem ordem ou propósito. Forças imprevisíveis dominam a existência.</source>
         <translation>L&apos;universo non ha ordine né scopo. Forze imprevedibili dominano l&apos;esistenza.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Imprevisibilidade genuína</source>
         <translation>Imprevedibilità autentica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Ótimo para tons de horror cósmico e desespero existencial</source>
         <translation>Ottimo per toni di orrore cosmico e disperazione esistenziale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Libera o autor de explicar por que coisas ruins acontecem</source>
         <translation>Libera l&apos;autore dal dover spiegare perché accadono cose brutte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Favorece heróis que criam sentido próprio num universo indiferente</source>
         <translation>Favorisce eroi che creano un senso proprio in un universo indifferente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Bom para temas de sobrevivência e resiliência humana</source>
         <translation>Adatta a temi di sopravvivenza e resilienza umana</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Permite eventos catastróficos sem necessidade de causa maior</source>
         <translation>Permette eventi catastrofici senza bisogno di una causa superiore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Reforça a sensação de pequenez do indivíduo frente ao cosmos</source>
         <translation>Rafforza la sensazione di piccolezza dell&apos;individuo di fronte al cosmo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Serve bem a narrativas niilistas ou existencialistas</source>
         <translation>Si adatta bene a narrazioni nichiliste o esistenzialiste</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Dá liberdade total para reviravoltas de mundo sem justificativa cósmica</source>
         <translation>Dà totale libertà per colpi di scena che cambiano il mondo senza giustificazione cosmica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="147"/>
+        <location filename="../src/ConstrutorStore.cpp" line="149"/>
         <source>Cria atmosfera de tensão constante, já que nada é garantido</source>
         <translation>Crea un&apos;atmosfera di tensione costante, visto che nulla è garantito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Cuidado para não parecer falta de planejamento do próprio autor</source>
         <translation>Attenzione a non farlo sembrare mancanza di pianificazione dell&apos;autore stesso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>O leitor pode sentir que nada no enredo tem peso real</source>
         <translation>Il lettore può sentire che nulla nella trama ha un vero peso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Risco de o final da história parecer arbitrário ou insatisfatório</source>
         <translation>Rischio che il finale della storia sembri arbitrario o insoddisfacente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Difícil construir profecias, destinos ou arcos de redenção coerentes</source>
         <translation>Difficile costruire profezie, destini o archi di redenzione coerenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Exige compensar a falta de ordem com forte caracterização</source>
         <translation>Richiede di compensare la mancanza di ordine con una caratterizzazione forte</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Personagens precisam de motivações internas fortes, já que o universo não oferece propósito</source>
         <translation>I personaggi hanno bisogno di motivazioni interiori forti, visto che l&apos;universo non offre uno scopo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Pode cansar leitores que buscam algum tipo de justiça poética</source>
         <translation>Può stancare i lettori che cercano una qualche giustizia poetica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Exige clareza de tom para diferenciar caos temático de erro de escrita</source>
         <translation>Richiede chiarezza di tono per distinguere il caos tematico da un errore di scrittura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Difícil sustentar sequências ou continuidade de mundo entre livros</source>
         <translation>Difficile sostenere seguiti o continuità del mondo tra un libro e l&apos;altro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="148"/>
+        <location filename="../src/ConstrutorStore.cpp" line="150"/>
         <source>Fácil escorregar para deus ex machina disfarçado de &apos;aleatoriedade&apos;</source>
         <translation>Facile scivolare nel deus ex machina travestito da &quot;casualità&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="149"/>
+        <location filename="../src/ConstrutorStore.cpp" line="151"/>
         <source>Emergente</source>
         <translation>Emergente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="149"/>
+        <location filename="../src/ConstrutorStore.cpp" line="151"/>
         <source>Padrões surgem do caos, mas sem um plano divino ou determinismo rígido.</source>
         <translation>Dal caos emergono schemi, ma senza un piano divino né un determinismo rigido.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Padrões que surgem organicamente da história</source>
         <translation>Schemi che emergono in modo organico dalla storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Bom equilíbrio entre surpresa e coerência temática</source>
         <translation>Buon equilibrio tra sorpresa e coerenza tematica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Permite ordem local sem exigir plano cósmico central</source>
         <translation>Permette un ordine locale senza richiedere un piano cosmico centrale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Favorece culturas e sistemas de crença diversos e conflitantes</source>
         <translation>Favorisce culture e sistemi di credenze diversi e in conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Dá margem a temas de causalidade sem determinismo rígido</source>
         <translation>Lascia spazio a temi di causalità senza determinismo rigido</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Serve bem a tramas sobre construção de civilizações e sociedades</source>
         <translation>Si adatta bene a trame sulla costruzione di civiltà e società</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Personagens podem interpretar padrões de formas diferentes, gerando conflito</source>
         <translation>I personaggi possono interpretare gli schemi in modi diversi, generando conflitto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Permite ambiguidade sobre se há ou não um propósito maior</source>
         <translation>Permette ambiguità sull&apos;esistenza o meno di uno scopo superiore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Bom para narrativas que exploram ciência e mito lado a lado</source>
         <translation>Adatta a narrazioni che esplorano scienza e mito fianco a fianco</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="150"/>
+        <location filename="../src/ConstrutorStore.cpp" line="152"/>
         <source>Cria espaço para coincidências significativas sem exigir explicação divina</source>
         <translation>Crea spazio per coincidenze significative senza richiedere spiegazioni divine</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Exige coerência interna nos padrões que você escolhe mostrar</source>
         <translation>Richiede coerenza interna negli schemi che scegli di mostrare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>O leitor pode questionar se as coincidências são intencionais ou falha de plot</source>
         <translation>Il lettore può chiedersi se le coincidenze siano intenzionali o un difetto di trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Precisa decidir com clareza os limites entre acaso e padrão emergente</source>
         <translation>Occorre decidere con chiarezza il confine tra caso e schema emergente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Risco de o mundo parecer indeciso entre caos e ordem</source>
         <translation>Rischio che il mondo sembri indeciso tra caos e ordine</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Exige sutileza para não revelar demais a &apos;mecânica&apos; por trás da ordem</source>
         <translation>Richiede sottigliezza per non rivelare troppo la &quot;meccanica&quot; dietro l&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Personagens que buscam sentido podem ficar sem resposta satisfatória se mal calibrado</source>
         <translation>I personaggi in cerca di senso possono restare senza una risposta soddisfacente se è mal calibrato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Difícil equilibrar múltiplas culturas com cosmovisões diferentes sem confundir o leitor</source>
         <translation>Difficile bilanciare più culture con visioni del mondo diverse senza confondere il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Precisa sustentar esse equilíbrio ao longo de toda a obra ou série</source>
         <translation>Occorre mantenere questo equilibrio per tutta l&apos;opera o la serie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Exige pistas consistentes se os padrões forem relevantes ao clímax</source>
         <translation>Richiede indizi coerenti se gli schemi sono rilevanti per il climax</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="151"/>
+        <location filename="../src/ConstrutorStore.cpp" line="153"/>
         <source>Risco de leitores mais exigentes cobrarem uma explicação definitiva que você não pretende dar</source>
         <translation>Rischio che i lettori più esigenti pretendano una spiegazione definitiva che non intendi dare</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="152"/>
+        <location filename="../src/ConstrutorStore.cpp" line="154"/>
         <source>Ordenado</source>
         <translation>Ordinato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="152"/>
+        <location filename="../src/ConstrutorStore.cpp" line="154"/>
         <source>O universo segue leis naturais ou divinas consistentes e compreensíveis.</source>
         <translation>L&apos;universo segue leggi naturali o divine coerenti e comprensibili.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Leis naturais ou divinas consistentes e compreensíveis</source>
         <translation>Leggi naturali o divine coerenti e comprensibili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Facilita profecias, ciclos e destinos que realmente se cumprem</source>
         <translation>Facilita profezie, cicli e destini che si avverano davvero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Bom para heróis que descobrem e usam as regras do universo a seu favor</source>
         <translation>Adatta a eroi che scoprono e usano le regole dell&apos;universo a proprio vantaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Sustenta cosmogonias e mitologias de criação elaboradas</source>
         <translation>Sostiene cosmogonie e mitologie della creazione elaborate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Favorece temas de equilíbrio, justiça cósmica e consequência moral</source>
         <translation>Favorisce temi di equilibrio, giustizia cosmica e conseguenza morale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Cria satisfação quando o enredo confirma a ordem estabelecida</source>
         <translation>Crea soddisfazione quando la trama conferma l&apos;ordine stabilito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Serve bem a fantasia épica clássica e alta fantasia</source>
         <translation>Si adatta bene al fantasy epico classico e all&apos;high fantasy</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Permite construir religiões coerentes com o funcionamento real do mundo</source>
         <translation>Permette di costruire religioni coerenti con il funzionamento reale del mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Dá previsibilidade que ajuda o leitor a se orientar em mundos complexos</source>
         <translation>Offre una prevedibilità che aiuta il lettore a orientarsi in mondi complessi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="153"/>
+        <location filename="../src/ConstrutorStore.cpp" line="155"/>
         <source>Bom terreno para explorar o que acontece quando alguém rompe essa ordem</source>
         <translation>Buon terreno per esplorare cosa succede quando qualcuno rompe quest&apos;ordine</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Exige planejamento das leis cósmicas antes de usá-las na trama</source>
         <translation>Richiede di pianificare le leggi cosmiche prima di usarle nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Menos espaço para o caos genuíno e o imprevisível</source>
         <translation>Meno spazio per il caos autentico e l&apos;imprevedibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Cuidado para a ordem não tornar o enredo previsível demais</source>
         <translation>Attenzione a che l&apos;ordine non renda la trama troppo prevedibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Precisa justificar rupturas da ordem com peso narrativo real</source>
         <translation>Occorre giustificare le rotture dell&apos;ordine con un vero peso narrativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Exige coerência entre cosmologia, magia e religião do mundo</source>
         <translation>Richiede coerenza tra cosmologia, magia e religione del mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Risco de personagens parecerem meros executores do destino, sem agência</source>
         <translation>Rischio che i personaggi sembrino meri esecutori del destino, senza capacità d&apos;azione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Difícil surpreender o leitor sem quebrar a própria lógica estabelecida</source>
         <translation>Difficile sorprendere il lettore senza rompere la logica già stabilita</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Exige que consequências de violar a ordem sejam mostradas com consistência</source>
         <translation>Richiede che le conseguenze della violazione dell&apos;ordine siano mostrate con coerenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Fãs atentos vão cobrar explicações quando exceções aparecerem</source>
         <translation>I fan attenti pretenderanno spiegazioni quando compariranno eccezioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="154"/>
+        <location filename="../src/ConstrutorStore.cpp" line="156"/>
         <source>Sustentar isso em séries longas exige documentação cuidadosa da cosmologia</source>
         <translation>Sostenerlo in serie lunghe richiede una documentazione accurata della cosmologia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="155"/>
+        <location filename="../src/ConstrutorStore.cpp" line="157"/>
         <source>Determinístico</source>
         <translation>Deterministico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="155"/>
+        <location filename="../src/ConstrutorStore.cpp" line="157"/>
         <source>Tudo é predeterminado. O livre-arbítrio é ilusório; o cosmos segue um roteiro fixo.</source>
         <translation>Tutto è predeterminato. Il libero arbitrio è illusorio; il cosmo segue un copione fisso.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Tudo é predeterminado, o que cria tensão trágica poderosa</source>
         <translation>Tutto è predeterminato, il che crea una potente tensione tragica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Excelente para explorar livre-arbítrio como ilusão e seus dilemas morais</source>
         <translation>Eccellente per esplorare il libero arbitrio come illusione e i suoi dilemmi morali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Favorece estruturas de profecia inescapável e ironia dramática</source>
         <translation>Favorisce strutture di profezia inevitabile e ironia drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Cria satisfação estética quando peças do destino se encaixam</source>
         <translation>Crea soddisfazione estetica quando i pezzi del destino vanno al loro posto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Bom para tramas circulares, loops temporais e repetição significativa</source>
         <translation>Adatta a trame circolari, loop temporali e ripetizioni significative</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Serve bem a tons trágicos, épicos ou religiosos rigorosos</source>
         <translation>Si adatta bene a toni tragici, epici o religiosi rigorosi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Permite ao leitor releituras que revelam pistas do destino já fixado</source>
         <translation>Permette al lettore riletture che svelano indizi del destino già fissato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Reforça temas de aceitação, resistência inútil e sentido diante do inevitável</source>
         <translation>Rafforza temi di accettazione, resistenza inutile e senso di fronte all&apos;inevitabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Dá o cosmos como antagonista silencioso e onipresente</source>
         <translation>Fa del cosmo un antagonista silenzioso e onnipresente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="156"/>
+        <location filename="../src/ConstrutorStore.cpp" line="158"/>
         <source>Cria oportunidade de personagens questionarem se resistir vale a pena</source>
         <translation>Crea l&apos;occasione per i personaggi di chiedersi se valga la pena resistere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>O livre-arbítrio é ilusório, o que pode esvaziar decisões dos personagens</source>
         <translation>Il libero arbitrio è illusorio, il che può svuotare di senso le decisioni dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Risco de a trama parecer sem tensão real, já que o fim já está escrito</source>
         <translation>Rischio che la trama sembri priva di vera tensione, visto che il finale è già scritto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Exige justificar por que o leitor deve se importar com escolhas que não mudam nada</source>
         <translation>Richiede di giustificare perché il lettore dovrebbe interessarsi a scelte che non cambiano nulla</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Difícil surpreender sem parecer contradição da própria premissa</source>
         <translation>Difficile sorprendere senza sembrare in contraddizione con la premessa stessa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Precisa de forte trabalho emocional para compensar a falta de suspense de resultado</source>
         <translation>Serve un forte lavoro emotivo per compensare l&apos;assenza di suspense sull&apos;esito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Personagens podem parecer passivos ou reféns do enredo</source>
         <translation>I personaggi possono sembrare passivi o ostaggi della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Exige coerência rígida entre profecias e eventos, sem furos</source>
         <translation>Richiede una coerenza rigida tra profezie ed eventi, senza buchi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Risco de leitores rejeitarem o desfecho por sentirem que &apos;nada importou&apos;</source>
         <translation>Rischio che i lettori rifiutino il finale perché sentono che &quot;niente contava&quot;</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Difícil conciliar com arcos de crescimento pessoal genuíno</source>
         <translation>Difficile da conciliare con archi di crescita personale autentica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="157"/>
+        <location filename="../src/ConstrutorStore.cpp" line="159"/>
         <source>Exige clareza sobre o que resta de agência humana dentro do roteiro fixo</source>
         <translation>Richiede chiarezza su quanta capacità d&apos;azione umana resti dentro il copione fisso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="160"/>
+        <location filename="../src/ConstrutorStore.cpp" line="162"/>
         <source>Organização/Facção</source>
         <translation>Organizzazione/Fazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="161"/>
+        <location filename="../src/ConstrutorStore.cpp" line="163"/>
         <source>Horizontal</source>
         <translation>Orizzontale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="161"/>
+        <location filename="../src/ConstrutorStore.cpp" line="163"/>
         <source>Sem hierarquia formal. Decisões por consenso ou rotatividade.</source>
         <translation>Nessuna gerarchia formale. Decisioni per consenso o a rotazione.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Favorece elenco coral, sem um único protagonista dominando decisões</source>
         <translation>Favorisce un cast corale, senza un unico protagonista che domina le decisioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Bom para explorar temas de comunidade, pertencimento e cooperação</source>
         <translation>Adatta a esplorare temi di comunità, appartenenza e cooperazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Cria conflitos internos ricos sobre como o consenso deve ser alcançado</source>
         <translation>Crea ricchi conflitti interni su come raggiungere il consenso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Permite personagens comuns terem peso real nas decisões do grupo</source>
         <translation>Permette a personaggi comuni di avere un peso reale nelle decisioni del gruppo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Facilita tramas sobre resistência e movimentos de base</source>
         <translation>Facilita trame su resistenza e movimenti di base</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Bom terreno para mostrar solidariedade diante de ameaças externas</source>
         <translation>Buon terreno per mostrare solidarietà di fronte a minacce esterne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Favorece diversidade de vozes e pontos de vista dentro da facção</source>
         <translation>Favorisce la diversità di voci e punti di vista all&apos;interno della fazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Cria espaço para debates internos como cenas de tensão dramática</source>
         <translation>Crea spazio per dibattiti interni come scene di tensione drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Permite lideranças temporárias emergirem organicamente em crises</source>
         <translation>Permette a leadership temporanee di emergere in modo organico nelle crisi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="162"/>
+        <location filename="../src/ConstrutorStore.cpp" line="164"/>
         <source>Bom para contrastar com facções rivais mais rígidas e hierárquicas</source>
         <translation>Adatta al contrasto con fazioni rivali più rigide e gerarchiche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Exige explicar como decisões urgentes são tomadas sem comando único</source>
         <translation>Richiede di spiegare come si prendono decisioni urgenti senza un comando unico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Risco de o grupo parecer lento ou indeciso em momentos de ação</source>
         <translation>Rischio che il gruppo sembri lento o indeciso nei momenti d&apos;azione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Precisa de mecanismos claros de consenso ou rotatividade de liderança</source>
         <translation>Servono meccanismi chiari di consenso o di rotazione della leadership</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Exige cuidado para que múltiplas vozes não confundam o leitor</source>
         <translation>Richiede attenzione perché le molte voci non confondano il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Pode exigir cenas extras só para mostrar o processo deliberativo</source>
         <translation>Può richiedere scene extra solo per mostrare il processo deliberativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Precisa mostrar como discordâncias internas são resolvidas sem fragmentar o grupo</source>
         <translation>Occorre mostrare come si risolvono i disaccordi interni senza frammentare il gruppo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Exige justificar coesão do grupo apesar da ausência de hierarquia formal</source>
         <translation>Richiede di giustificare la coesione del gruppo nonostante l&apos;assenza di gerarchia formale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Corre risco de personagens carismáticos dominarem a cena mesmo sem cargo oficial</source>
         <translation>Rischia che i personaggi carismatici dominino la scena anche senza un ruolo ufficiale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Pode pedir worldbuilding sobre tradições e normas informais que sustentam a estrutura</source>
         <translation>Può richiedere worldbuilding su tradizioni e norme informali che reggono la struttura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="163"/>
+        <location filename="../src/ConstrutorStore.cpp" line="165"/>
         <source>Precisa equilibrar tempo de tela entre vários membros sem diluir o protagonismo</source>
         <translation>Occorre bilanciare lo spazio tra diversi membri senza diluire il protagonismo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="164"/>
+        <location filename="../src/ConstrutorStore.cpp" line="166"/>
         <source>Democrática</source>
         <translation>Democratica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="164"/>
+        <location filename="../src/ConstrutorStore.cpp" line="166"/>
         <source>Liderança eleita pelos membros. Prestação de contas e representação.</source>
         <translation>Leadership eletta dai membri. Responsabilità e rappresentanza.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Legitimidade clara da liderança perante os próprios membros</source>
         <translation>Legittimità chiara della leadership agli occhi dei membri stessi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Bom para tramas de disputa interna por eleição ou reeleição</source>
         <translation>Adatta a trame di contese interne per l&apos;elezione o la rielezione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Facilita accountability: líderes podem ser cobrados e substituídos</source>
         <translation>Facilita la responsabilità: i leader possono essere chiamati a rispondere e sostituiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Cria tensão narrativa em torno de campanhas e alianças internas</source>
         <translation>Crea tensione narrativa intorno a campagne e alleanze interne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Permite personagens ambiciosos disputarem liderança por vias legítimas</source>
         <translation>Permette a personaggi ambiziosi di contendersi la leadership per vie legittime</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Favorece subtramas sobre facções internas dentro da própria organização</source>
         <translation>Favorisce sottotrame su correnti interne all&apos;organizzazione stessa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Bom terreno para explorar promessas, traições e cumprimento de mandato</source>
         <translation>Buon terreno per esplorare promesse, tradimenti e rispetto del mandato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Cria oportunidades de reviravolta quando a base vota contra a liderança</source>
         <translation>Crea occasioni di colpi di scena quando la base vota contro la leadership</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Permite mostrar organização crescendo em complexidade institucional</source>
         <translation>Permette di mostrare un&apos;organizzazione che cresce in complessità istituzionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="165"/>
+        <location filename="../src/ConstrutorStore.cpp" line="167"/>
         <source>Facilita contraste entre líder popular e líder tecnicamente mais capaz</source>
         <translation>Facilita il contrasto tra un leader popolare e uno tecnicamente più capace</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Exige definir regras claras de eleição, mandato e destituição</source>
         <translation>Richiede di definire regole chiare di elezione, mandato e destituzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Precisa mostrar consequências de decisões impopulares tomadas pela maioria</source>
         <translation>Occorre mostrare le conseguenze di decisioni impopolari prese dalla maggioranza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Risco de parecer burocrático demais para uma facção pequena ou clandestina</source>
         <translation>Rischio di sembrare troppo burocratico per una fazione piccola o clandestina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Exige cuidado para não tornar a votação apenas um recurso de trama pontual</source>
         <translation>Richiede attenzione per non ridurre il voto a un espediente di trama occasionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Pode exigir subtramas sobre manipulação de voto ou fraude interna</source>
         <translation>Può richiedere sottotrame su manipolazione del voto o brogli interni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Precisa equilibrar tempo entre processo eleitoral e ação da trama principal</source>
         <translation>Occorre bilanciare lo spazio tra processo elettorale e azione della trama principale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Exige justificar por que os membros aceitam resultados que não os favorecem</source>
         <translation>Richiede di giustificare perché i membri accettano risultati che non li favoriscono</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Corre risco de liderança eleita parecer fraca em momentos de crise urgente</source>
         <translation>Rischia che una leadership eletta sembri debole nei momenti di crisi urgente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Pode pedir explicar como divergências entre líder e base são geridas</source>
         <translation>Può richiedere di spiegare come vengono gestiti i contrasti tra leader e base</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="166"/>
+        <location filename="../src/ConstrutorStore.cpp" line="168"/>
         <source>Precisa mostrar identidade coletiva forte o bastante para sustentar o processo democrático</source>
         <translation>Occorre mostrare un&apos;identità collettiva abbastanza forte da sostenere il processo democratico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="167"/>
+        <location filename="../src/ConstrutorStore.cpp" line="169"/>
         <source>Hierárquica</source>
         <translation>Gerarchica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="167"/>
+        <location filename="../src/ConstrutorStore.cpp" line="169"/>
         <source>Cadeia de comando clara. Autoridade flui de cima para baixo.</source>
         <translation>Catena di comando chiara. L&apos;autorità scende dall&apos;alto verso il basso.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Cadeia de comando clara facilita cenas de ação coordenada</source>
         <translation>Una catena di comando chiara facilita le scene d&apos;azione coordinata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Bom para explorar ambição, promoção e disputa por posições</source>
         <translation>Adatta a esplorare ambizione, promozioni e lotte per le posizioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Cria conflitos ricos entre lealdade pessoal e ordens superiores</source>
         <translation>Crea ricchi conflitti tra lealtà personale e ordini superiori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Favorece protagonistas que sobem de patente ao longo da trama</source>
         <translation>Favorisce protagonisti che salgono di grado lungo la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Permite mostrar contraste entre líderes distantes e tropa na linha de frente</source>
         <translation>Permette di mostrare il contrasto tra capi lontani e truppe in prima linea</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Bom terreno para tramas de traição, insubordinação e motins</source>
         <translation>Buon terreno per trame di tradimento, insubordinazione e ammutinamento</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Facilita worldbuilding com títulos, ranks e códigos de conduta</source>
         <translation>Facilita il worldbuilding con titoli, gradi e codici di condotta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Cria tensão dramática quando ordens entram em conflito com a moral do personagem</source>
         <translation>Crea tensione drammatica quando gli ordini entrano in conflitto con la morale del personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Permite estrutura organizacional reconhecível (militar, corporativa, religiosa)</source>
         <translation>Permette una struttura organizzativa riconoscibile (militare, aziendale, religiosa)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="168"/>
+        <location filename="../src/ConstrutorStore.cpp" line="170"/>
         <source>Bom para explorar como informação é filtrada ao subir ou descer na hierarquia</source>
         <translation>Adatta a esplorare come l&apos;informazione viene filtrata salendo o scendendo nella gerarchia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Exige definir claramente níveis de comando e suas responsabilidades</source>
         <translation>Richiede di definire chiaramente i livelli di comando e le relative responsabilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Risco de personagens de baixo escalão parecerem descartáveis ou sem voz</source>
         <translation>Rischio che i personaggi di basso rango sembrino sacrificabili o senza voce</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Precisa mostrar como a organização lida com líderes incompetentes ou corruptos</source>
         <translation>Occorre mostrare come l&apos;organizzazione gestisce leader incompetenti o corrotti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Exige cuidado para que ordens superiores não pareçam arbitrárias sem contexto</source>
         <translation>Richiede attenzione perché gli ordini superiori non sembrino arbitrari senza contesto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Pode exigir subtramas sobre ascensão e queda dentro da própria hierarquia</source>
         <translation>Può richiedere sottotrame su ascesa e caduta all&apos;interno della gerarchia stessa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Precisa justificar lealdade dos subordinados apesar de eventuais abusos de poder</source>
         <translation>Occorre giustificare la lealtà dei subordinati nonostante eventuali abusi di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Exige consistência nos títulos e protocolos ao longo de toda a narrativa</source>
         <translation>Richiede coerenza nei titoli e nei protocolli lungo tutta la narrazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Corre risco de engessar a trama se toda ação depender de aprovação superior</source>
         <translation>Rischia di ingessare la trama se ogni azione dipende dall&apos;approvazione superiore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Pode pedir explicar como comunicação flui entre topo e base em momentos de crise</source>
         <translation>Può richiedere di spiegare come fluisce la comunicazione tra vertice e base nei momenti di crisi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="169"/>
+        <location filename="../src/ConstrutorStore.cpp" line="171"/>
         <source>Precisa equilibrar rigidez estrutural com espaço para iniciativa individual</source>
         <translation>Occorre bilanciare rigidità strutturale e spazio per l&apos;iniziativa individuale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="170"/>
+        <location filename="../src/ConstrutorStore.cpp" line="172"/>
         <source>Autocrática</source>
         <translation>Autocratica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="170"/>
+        <location filename="../src/ConstrutorStore.cpp" line="172"/>
         <source>Poder absoluto nas mãos de um líder ou núcleo muito restrito.</source>
         <translation>Potere assoluto nelle mani di un leader o di una cerchia ristrettissima.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Decisões instantâneas de um único líder aceleram o ritmo da trama</source>
         <translation>Le decisioni istantanee di un unico leader accelerano il ritmo della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Cria um alvo humano claro para lealdade, medo ou rebelião interna</source>
         <translation>Crea un bersaglio umano chiaro per lealtà, paura o ribellione interna</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Bom para explorar culto de personalidade e carisma como armas de poder</source>
         <translation>Adatta a esplorare culto della personalità e carisma come armi di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Favorece conflitos entre o líder e conselheiros que discordam em segredo</source>
         <translation>Favorisce conflitti tra il leader e consiglieri che dissentono in segreto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Permite arcos de ascensão meteórica ou queda brutal de um único personagem</source>
         <translation>Permette archi di ascesa fulminea o caduta brutale di un singolo personaggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Bom terreno para tramas de golpe, sucessão forçada ou assassinato político</source>
         <translation>Buon terreno per trame di colpo di Stato, successione forzata o assassinio politico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Cria tensão constante sobre até onde a lealdade dos subordinados realmente vai</source>
         <translation>Crea una tensione costante su fin dove arrivi davvero la lealtà dei subordinati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Facilita explorar o isolamento psicológico de quem detém poder absoluto</source>
         <translation>Facilita l&apos;esplorazione dell&apos;isolamento psicologico di chi detiene il potere assoluto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Permite decisões unilaterais surpreenderem tanto aliados quanto leitores</source>
         <translation>Permette a decisioni unilaterali di sorprendere alleati e lettori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="171"/>
+        <location filename="../src/ConstrutorStore.cpp" line="173"/>
         <source>Bom para contrastar eficiência autocrática com o custo humano de sua rigidez</source>
         <translation>Adatta a contrapporre l&apos;efficienza autocratica al costo umano della sua rigidità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Exige justificar como o líder conquistou e mantém controle absoluto</source>
         <translation>Richiede di giustificare come il leader ha conquistato e mantiene il controllo assoluto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Risco de a organização parecer frágil demais caso o líder seja removido</source>
         <translation>Rischio che l&apos;organizzazione sembri troppo fragile se il leader viene rimosso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Precisa mostrar mecanismos de controle que impedem revoltas internas</source>
         <translation>Occorre mostrare i meccanismi di controllo che impediscono rivolte interne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Exige cuidado para que o líder não pareça vilão raso sem profundidade</source>
         <translation>Richiede attenzione perché il leader non sembri un cattivo superficiale senza profondità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Pode exigir subtramas sobre sucessão e disputa pelo vácuo de poder</source>
         <translation>Può richiedere sottotrame su successione e lotta per il vuoto di potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Precisa equilibrar medo e lealdade genuína entre os subordinados</source>
         <translation>Occorre bilanciare paura e lealtà autentica tra i subordinati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Exige mostrar consequências de erros do líder, já que não há checagem interna</source>
         <translation>Richiede di mostrare le conseguenze degli errori del leader, visto che non c&apos;è controllo interno</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Corre risco de outros personagens parecerem meros executores sem agência própria</source>
         <translation>Rischia che gli altri personaggi sembrino meri esecutori senza capacità d&apos;azione propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Pode pedir explicar como dissidência é identificada e neutralizada</source>
         <translation>Può richiedere di spiegare come il dissenso viene individuato e neutralizzato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="172"/>
+        <location filename="../src/ConstrutorStore.cpp" line="174"/>
         <source>Precisa cuidado para que o desfecho da autocracia não pareça resolvido fácil demais</source>
         <translation>Serve attenzione perché la fine dell&apos;autocrazia non sembri risolta troppo facilmente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="175"/>
+        <location filename="../src/ConstrutorStore.cpp" line="177"/>
         <source>Linhagem</source>
         <translation>Stirpe</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="176"/>
+        <location filename="../src/ConstrutorStore.cpp" line="178"/>
         <source>Meritocrática</source>
         <translation>Meritocratica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="176"/>
+        <location filename="../src/ConstrutorStore.cpp" line="178"/>
         <source>Herdeiro escolhido por competência e realizações, não por parentesco.</source>
         <translation>Erede scelto per competenza e risultati, non per parentela.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Sucessão vira arco narrativo: provas, disputas e provação de competência</source>
         <translation>La successione diventa un arco narrativo: prove, contese e dimostrazioni di competenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Qualquer personagem pode ser candidato plausível ao poder, ampliando o elenco possível</source>
         <translation>Qualsiasi personaggio può essere un candidato plausibile al potere, ampliando il cast possibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Cria tensão constante entre candidatos rivais buscando legitimidade por feitos</source>
         <translation>Crea una tensione costante tra candidati rivali che cercano legittimità con le imprese</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Justifica testes, missões ou conselhos avaliadores como estrutura de enredo</source>
         <translation>Giustifica prove, missioni o consigli valutatori come struttura della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Permite reviravoltas quando um favorito perde para um azarão mais competente</source>
         <translation>Permette colpi di scena quando un favorito perde contro un outsider più competente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Reduz a necessidade de árvores genealógicas complexas para justificar o poder</source>
         <translation>Riduce la necessità di alberi genealogici complessi per giustificare il potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Bom para temas de merecimento, sacrifício e prova de caráter do herdeiro</source>
         <translation>Adatta a temi di merito, sacrificio e prova del carattere dell&apos;erede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Facilita que o protagonista dispute a sucessão vindo de fora do círculo tradicional</source>
         <translation>Facilita che il protagonista si contenda la successione venendo da fuori della cerchia tradizionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Vilões podem ser candidatos legítimos com métodos questionáveis, não usurpadores óbvios</source>
         <translation>I cattivi possono essere candidati legittimi con metodi discutibili, non usurpatori evidenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="177"/>
+        <location filename="../src/ConstrutorStore.cpp" line="179"/>
         <source>Dá liberdade para matar herdeiros &apos;óbvios&apos; sem quebrar a lógica de sucessão</source>
         <translation>Dà libertà di uccidere gli eredi &quot;ovvi&quot; senza rompere la logica della successione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Precisa definir com clareza quem avalia o mérito e por quais critérios, sob risco de parecer arbitrário</source>
         <translation>Occorre definire con chiarezza chi valuta il merito e con quali criteri, pena il sembrare arbitrario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Exige mostrar como o sistema evita ser manipulado por quem já tem poder ou recursos</source>
         <translation>Richiede di mostrare come il sistema evita di essere manipolato da chi ha già potere o risorse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Corrupção do critério de mérito (subornar avaliadores, sabotar rivais) precisa ser plantada com cuidado</source>
         <translation>La corruzione del criterio di merito (corrompere i valutatori, sabotare i rivali) va preparata con cura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Falta de linha de sangue fixa exige outra fonte de legitimidade aos olhos do povo (feitos públicos, testemunhas)</source>
         <translation>L&apos;assenza di una linea di sangue fissa richiede un&apos;altra fonte di legittimità agli occhi del popolo (imprese pubbliche, testimoni)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Disputas sucessórias meritocráticas tendem a se repetir a cada geração, exigindo variação para não ficar formulaico</source>
         <translation>Le contese di successione meritocratiche tendono a ripetersi a ogni generazione, richiedendo variazioni per non diventare meccaniche</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Personagens sem talento óbvio mas com direito moral ao poder criam tensão que precisa ser resolvida com cuidado</source>
         <translation>Personaggi senza talento evidente ma con un diritto morale al potere creano una tensione da risolvere con cura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Exige clareza sobre o que acontece com candidatos que perdem (exílio, submissão, revolta)</source>
         <translation>Richiede chiarezza su cosa succede ai candidati che perdono (esilio, sottomissione, rivolta)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Sistema pede instituição ou tradição que sustente as provas ao longo de gerações</source>
         <translation>Il sistema richiede un&apos;istituzione o una tradizione che sostenga le prove nel corso delle generazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Risco de mérito virar só disfarce narrativo para &apos;quem o enredo já escolheu&apos; sem tensão real</source>
         <translation>Rischio che il merito diventi solo un travestimento narrativo per &quot;chi la trama ha già scelto&quot;, senza tensione reale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="178"/>
+        <location filename="../src/ConstrutorStore.cpp" line="180"/>
         <source>Precisa equilibrar admiração pelo vencedor com simpatia pelos que ficaram pelo caminho</source>
         <translation>Occorre bilanciare l&apos;ammirazione per il vincitore con la simpatia per chi è rimasto indietro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="179"/>
+        <location filename="../src/ConstrutorStore.cpp" line="181"/>
         <source>Eletiva</source>
         <translation>Elettiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="179"/>
+        <location filename="../src/ConstrutorStore.cpp" line="181"/>
         <source>Sucessores escolhidos por um conselho ou grupo de pares dentro da linhagem.</source>
         <translation>Successori scelti da un consiglio o da un gruppo di pari all&apos;interno della stirpe.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Rica fonte de política interna: alianças, votos, barganhas e traições entre pares</source>
         <translation>Ricca fonte di politica interna: alleanze, voti, compromessi e tradimenti tra pari</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Justifica conselhos, câmaras ou colégios eleitorais como palco narrativo recorrente</source>
         <translation>Giustifica consigli, camere o collegi elettorali come palcoscenico narrativo ricorrente</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Permite candidatos com agendas e ideologias diferentes disputando a mesma cadeira</source>
         <translation>Permette candidati con agende e ideologie diverse in lizza per lo stesso seggio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Cria tensão entre legitimidade formal (eleito) e ambição pessoal (quem &apos;merecia&apos; vencer)</source>
         <translation>Crea tensione tra legittimità formale (eletto) e ambizione personale (chi &quot;meritava&quot; di vincere)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Bom para explorar corrupção, compra de votos e pressão de facções</source>
         <translation>Adatta a esplorare corruzione, compravendita di voti e pressioni delle fazioni</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Facilita reviravoltas de última hora (traições, mudanças de lado, escândalos)</source>
         <translation>Facilita colpi di scena dell&apos;ultimo minuto (tradimenti, cambi di schieramento, scandali)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Dá peso dramático a cada conselheiro/eleitor como personagem com interesse próprio</source>
         <translation>Dà peso drammatico a ogni consigliere/elettore come personaggio con interessi propri</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Permite crises de sucessão prolongadas (empates, impasses, disputas judiciais)</source>
         <translation>Permette crisi di successione prolungate (pareggi, stalli, contese legali)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Abre espaço para outsiders conquistarem apoio através de discurso, favor ou necessidade</source>
         <translation>Apre spazio a outsider che conquistano sostegno con la retorica, i favori o la necessità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="180"/>
+        <location filename="../src/ConstrutorStore.cpp" line="182"/>
         <source>Facilita comentário social sobre legitimidade do poder e vontade coletiva</source>
         <translation>Facilita un commento sociale sulla legittimità del potere e sulla volontà collettiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Exige mapear quem compõe o corpo eleitor e por que eles têm esse poder</source>
         <translation>Richiede di mappare chi compone il corpo elettorale e perché detiene quel potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Precisa estabelecer regras claras de elegibilidade para o leitor não achar o processo arbitrário</source>
         <translation>Occorre stabilire regole chiare di eleggibilità perché il lettore non trovi il processo arbitrario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Risco de a eleição virar só um evento único sem repercussão política duradoura</source>
         <translation>Rischio che l&apos;elezione diventi un evento isolato senza ripercussioni politiche durature</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Alianças e barganhas exigem elenco de conselheiros com motivações próprias, não apenas figurantes</source>
         <translation>Alleanze e compromessi richiedono un cast di consiglieri con motivazioni proprie, non semplici comparse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Corrupção do processo (fraude, coação) precisa de consequências narrativas se for revelada</source>
         <translation>La corruzione del processo (brogli, coercizione) richiede conseguenze narrative se viene svelata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Legitimidade eleita pode ser contestada por facções tradicionalistas, exigindo esse conflito ser resolvido</source>
         <translation>La legittimità elettiva può essere contestata da fazioni tradizionaliste, e quel conflitto va risolto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Sistema pede explicação de como evita golpes ou eleições permanentemente manipuladas por uma facção</source>
         <translation>Il sistema richiede di spiegare come evita colpi di Stato o elezioni manipolate stabilmente da una fazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Ritmo narrativo da eleição (campanha, votação, resultado) precisa ser dosado para não arrastar a trama</source>
         <translation>Il ritmo narrativo dell&apos;elezione (campagna, voto, risultato) va dosato per non trascinare la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Precisa decidir o que acontece entre eleições — vácuos de poder ou estabilidade — e mostrar isso</source>
         <translation>Occorre decidere cosa succede tra un&apos;elezione e l&apos;altra — vuoti di potere o stabilità — e mostrarlo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="181"/>
+        <location filename="../src/ConstrutorStore.cpp" line="183"/>
         <source>Perdedores da eleição precisam de arco próprio (aceitação, revolta, exílio político)</source>
         <translation>Chi perde l&apos;elezione ha bisogno di un arco proprio (accettazione, rivolta, esilio politico)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="182"/>
+        <location filename="../src/ConstrutorStore.cpp" line="184"/>
         <source>Aristocrática</source>
         <translation>Aristocratica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="182"/>
+        <location filename="../src/ConstrutorStore.cpp" line="184"/>
         <source>Primogenitura ou títulos determinam a herança, mas o mérito ainda tem peso.</source>
         <translation>Primogenitura o titoli determinano l&apos;eredità, ma il merito conta ancora.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Equilíbrio dramático entre linhagem de sangue e mérito pessoal do herdeiro</source>
         <translation>Equilibrio drammatico tra linea di sangue e merito personale dell&apos;erede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Primogenitura dá previsibilidade que pode ser dramaticamente quebrada por mortes, bastardia ou desonra</source>
         <translation>La primogenitura dà una prevedibilità che può essere infranta in modo drammatico da morti, illegittimità o disonore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Justifica conflitos clássicos de herança: irmãos rivais, primos ambiciosos, tios usurpadores</source>
         <translation>Giustifica i classici conflitti di eredità: fratelli rivali, cugini ambiziosi, zii usurpatori</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Boa base para tramas de educação e formação do herdeiro (provar-se digno do título)</source>
         <translation>Buona base per trame sull&apos;educazione e la formazione dell&apos;erede (dimostrarsi degno del titolo)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Permite exceções à regra (nomeação por feito excepcional) sem quebrar o sistema todo</source>
         <translation>Permette eccezioni alla regola (nomina per un&apos;impresa eccezionale) senza rompere l&apos;intero sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Cria tensão quando o herdeiro por sangue não é o mais competente para o cargo</source>
         <translation>Crea tensione quando l&apos;erede di sangue non è il più competente per il ruolo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Facilita subtramas de legitimidade contestada (filhos ilegítimos, adoções, promessas antigas)</source>
         <translation>Facilita sottotrame di legittimità contestata (figli illegittimi, adozioni, vecchie promesse)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Título e linhagem dão atalho narrativo de identidade e expectativa social ao herdeiro</source>
         <translation>Titolo e stirpe danno all&apos;erede una scorciatoia narrativa di identità e aspettativa sociale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Permite avós, conselhos de regência e tutores como figuras de autoridade intermediária</source>
         <translation>Permette nonni, consigli di reggenza e tutori come figure di autorità intermedia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="183"/>
+        <location filename="../src/ConstrutorStore.cpp" line="185"/>
         <source>Bom terreno para explorar o peso da expectativa familiar sobre um protagonista jovem</source>
         <translation>Buon terreno per esplorare il peso delle aspettative familiari su un protagonista giovane</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Exige uma árvore genealógica clara o bastante para o leitor acompanhar quem tem direito ao quê</source>
         <translation>Richiede un albero genealogico abbastanza chiaro perché il lettore segua chi ha diritto a cosa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Precisa decidir com precisão as regras de precedência (primogenitura, gênero, legitimidade) e aplicá-las com consistência</source>
         <translation>Occorre decidere con precisione le regole di precedenza (primogenitura, genere, legittimità) e applicarle con coerenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Risco de confundir o leitor se houver excesso de candidatos com reivindicações simultâneas</source>
         <translation>Rischio di confondere il lettore se ci sono troppi candidati con rivendicazioni simultanee</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Quebras da ordem de sucessão (mérito, nomeação) precisam de justificativa forte para não parecer deus ex machina</source>
         <translation>Le rotture dell&apos;ordine di successione (merito, nomina) richiedono una giustificazione forte per non sembrare deus ex machina</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Personagens fora da linha de sucessão direta precisam de motivação clara se desejarem o poder</source>
         <translation>I personaggi fuori dalla linea di successione diretta hanno bisogno di una motivazione chiara se desiderano il potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Exige mostrar consequências reais para reivindicações ilegítimas ou contestadas</source>
         <translation>Richiede di mostrare conseguenze reali per rivendicazioni illegittime o contestate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Tempo de regência (herdeiro menor de idade) demanda estabelecer quem manda nesse meio-tempo</source>
         <translation>Il periodo di reggenza (erede minorenne) richiede di stabilire chi comanda nel frattempo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Fácil recair em previsibilidade se a linha de sucessão for óbvia demais sem reviravoltas plantadas</source>
         <translation>Facile ricadere nella prevedibilità se la linea di successione è troppo ovvia senza colpi di scena preparati</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Requer equilíbrio entre respeitar a tradição de sangue e permitir que mérito tenha peso real</source>
         <translation>Richiede equilibrio tra rispetto della tradizione di sangue e un peso reale del merito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="184"/>
+        <location filename="../src/ConstrutorStore.cpp" line="186"/>
         <source>Casamentos e alianças dinásticas exigem consistência ao longo de gerações para não contradizer a genealogia estabelecida</source>
         <translation>Matrimoni e alleanze dinastiche richiedono coerenza nelle generazioni per non contraddire la genealogia stabilita</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="185"/>
+        <location filename="../src/ConstrutorStore.cpp" line="187"/>
         <source>Hereditária Pura</source>
         <translation>Ereditaria pura</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="185"/>
+        <location filename="../src/ConstrutorStore.cpp" line="187"/>
         <source>Sangue é lei. A linhagem determina tudo; desvios são ilegítimos.</source>
         <translation>Il sangue è legge. La stirpe determina tutto; le deviazioni sono illegittime.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Clareza absoluta de legitimidade: o sangue decide, sem ambiguidade de critério</source>
         <translation>Chiarezza assoluta di legittimità: decide il sangue, senza ambiguità di criterio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Excelente motor para tragédia (herdeiro incompetente, cruel ou relutante que não pode ser substituído)</source>
         <translation>Eccellente motore di tragedia (erede incompetente, crudele o riluttante che non può essere sostituito)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Justifica dinastias de longa duração como pano de fundo histórico estável</source>
         <translation>Giustifica dinastie di lunga durata come sfondo storico stabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Cria apostas altíssimas para bastardia, adoção ou troca de bebês como reviravoltas</source>
         <translation>Crea una posta in gioco altissima per illegittimità, adozioni o scambi di neonati come colpi di scena</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Facilita profecias e destinos ligados ao sangue (linhagens abençoadas ou amaldiçoadas)</source>
         <translation>Facilita profezie e destini legati al sangue (stirpi benedette o maledette)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Bom para explorar o peso do dever versus desejo pessoal do herdeiro nascido para o trono</source>
         <translation>Adatta a esplorare il peso del dovere contro il desiderio personale dell&apos;erede nato per il trono</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Vilões podem ser legítimos por sangue mas ilegítimos por caráter, gerando dilema moral real</source>
         <translation>I cattivi possono essere legittimi per sangue ma illegittimi per carattere, creando un vero dilemma morale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Permite tramas de usurpação como transgressão clara e grave, com peso simbólico forte</source>
         <translation>Permette trame di usurpazione come trasgressione chiara e grave, con forte peso simbolico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Dá solidez histórica ao mundo (registros, títulos, brasões passam sem disputa formal)</source>
         <translation>Dà solidità storica al mondo (registri, titoli e stemmi passano senza contese formali)</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="186"/>
+        <location filename="../src/ConstrutorStore.cpp" line="188"/>
         <source>Facilita crises quando a linhagem se extingue, criando vácuo de poder dramático</source>
         <translation>Facilita crisi quando la stirpe si estingue, creando un vuoto di potere drammatico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Exige justificar por que ninguém contesta um sistema que pode entregar poder a alguém incompetente ou cruel</source>
         <translation>Richiede di giustificare perché nessuno contesta un sistema che può consegnare il potere a qualcuno di incompetente o crudele</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Precisa mostrar mecanismos de controle sobre o herdeiro fraco (regentes, conselheiros, tutores) sem enfraquecer a regra do sangue</source>
         <translation>Occorre mostrare meccanismi di controllo sull&apos;erede debole (reggenti, consiglieri, tutori) senza indebolire la regola del sangue</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Risco de o enredo ficar refém de uma única linha de sucessão, limitando quem pode legitimamente competir pelo poder</source>
         <translation>Rischio che la trama resti ostaggio di un&apos;unica linea di successione, limitando chi può legittimamente contendersi il potere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Exige árvore genealógica precisa e consistente, sob risco de contradições graves na trama</source>
         <translation>Richiede un albero genealogico preciso e coerente, pena gravi contraddizioni nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Bastardia, adoção ou traição na linhagem precisam de regras claras sobre legitimidade</source>
         <translation>Illegittimità, adozione o tradimento nella stirpe richiedono regole chiare sulla legittimità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Sistema pede explicação para o que acontece se a linhagem se extinguir sem herdeiro</source>
         <translation>Il sistema richiede di spiegare cosa succede se la stirpe si estingue senza eredi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Usurpação torna-se o único caminho de mudança de poder, exigindo justificar sua raridade ou dificuldade</source>
         <translation>L&apos;usurpazione diventa l&apos;unica via per cambiare il potere, e occorre giustificarne la rarità o la difficoltà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Personagens fora do sangue real ficam estruturalmente impedidos do poder máximo, limitando certos arcos sem gambiarra narrativa</source>
         <translation>I personaggi estranei al sangue reale sono strutturalmente esclusi dal potere supremo, il che limita certi archi senza forzature narrative</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Exige mostrar o custo humano de nascer &apos;destinado&apos; a um papel que não escolheu</source>
         <translation>Richiede di mostrare il costo umano di nascere &quot;destinati&quot; a un ruolo non scelto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="187"/>
+        <location filename="../src/ConstrutorStore.cpp" line="189"/>
         <source>Risco de previsibilidade se a ordem de sucessão for óbvia demais sem mortes, segredos ou reviravoltas que a alterem</source>
         <translation>Rischio di prevedibilità se l&apos;ordine di successione è troppo ovvio senza morti, segreti o colpi di scena che lo cambino</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="190"/>
+        <location filename="../src/ConstrutorStore.cpp" line="192"/>
         <source>Mitologia</source>
         <translation>Mitologia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="191"/>
+        <location filename="../src/ConstrutorStore.cpp" line="193"/>
         <source>Filosófica</source>
         <translation>Filosofica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="191"/>
+        <location filename="../src/ConstrutorStore.cpp" line="193"/>
         <source>Mitos como metáforas para verdades humanas. Sem crença literal em deuses ou eventos.</source>
         <translation>Miti come metafore di verità umane. Nessuna credenza letterale in dèi o eventi.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Mitos como metáforas para verdades humanas profundas</source>
         <translation>Miti come metafore di profonde verità umane</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Boa para explorar temas universais sem dogma religioso</source>
         <translation>Adatta a esplorare temi universali senza dogma religioso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Permite múltiplas interpretações válidas dos mesmos mitos</source>
         <translation>Permette più interpretazioni valide degli stessi miti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Favorece protagonistas céticos ou racionalistas</source>
         <translation>Favorisce protagonisti scettici o razionalisti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Serve bem a narrativas de cunho filosófico ou introspectivo</source>
         <translation>Si adatta bene a narrazioni di impronta filosofica o introspettiva</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Cria espaço para crítica social através da releitura de mitos</source>
         <translation>Crea spazio per la critica sociale attraverso la rilettura dei miti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Dá liberdade para misturar tradições mitológicas diferentes como metáfora</source>
         <translation>Dà libertà di mescolare tradizioni mitologiche diverse come metafora</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Bom para mundos onde a fé é pessoal e não institucionalizada</source>
         <translation>Adatta a mondi in cui la fede è personale e non istituzionalizzata</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Permite ambiguidade sobre se deuses realmente existem</source>
         <translation>Permette ambiguità sull&apos;esistenza reale degli dèi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="192"/>
+        <location filename="../src/ConstrutorStore.cpp" line="194"/>
         <source>Reforça temas de busca de sentido em vez de busca de verdade literal</source>
         <translation>Rafforza temi di ricerca di senso più che di ricerca di verità letterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Sem crença literal em deuses ou eventos, o que exige outra fonte de maravilhamento</source>
         <translation>Senza credenza letterale in dèi o eventi, serve un&apos;altra fonte di meraviglia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Cuidado para não tornar a mitologia decorativa ou irrelevante à trama</source>
         <translation>Attenzione a non rendere la mitologia decorativa o irrilevante per la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Exige profundidade temática para justificar a ausência de mitos literais</source>
         <translation>Richiede profondità tematica per giustificare l&apos;assenza di miti letterali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Risco de leitores de fantasia sentirem falta de estakes sobrenaturais concretos</source>
         <translation>Rischio che i lettori di fantasy sentano la mancanza di una posta in gioco soprannaturale concreta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Precisa de clareza sobre o que os mitos simbolizam dentro da história</source>
         <translation>Serve chiarezza su cosa simboleggiano i miti all&apos;interno della storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Difícil criar milagres ou intervenções divinas críveis nesse registro</source>
         <translation>Difficile creare miracoli o interventi divini credibili in questo registro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Exige personagens capazes de sustentar debates filosóficos sem soar didático</source>
         <translation>Richiede personaggi capaci di sostenere dibattiti filosofici senza risultare didascalici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Menos espaço para clímax baseado em poder divino literal</source>
         <translation>Meno spazio per un climax basato su un potere divino letterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Risco de o worldbuilding parecer abstrato demais para o leitor médio</source>
         <translation>Rischio che il worldbuilding sembri troppo astratto per il lettore medio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="193"/>
+        <location filename="../src/ConstrutorStore.cpp" line="195"/>
         <source>Exige equilíbrio entre metáfora e enredo concreto para não perder o ritmo narrativo</source>
         <translation>Richiede equilibrio tra metafora e trama concreta per non perdere il ritmo narrativo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="194"/>
+        <location filename="../src/ConstrutorStore.cpp" line="196"/>
         <source>Simbólica</source>
         <translation>Simbolica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="194"/>
+        <location filename="../src/ConstrutorStore.cpp" line="196"/>
         <source>Histórias sagradas interpretadas como símbolos culturais, não como fatos históricos.</source>
         <translation>Storie sacre interpretate come simboli culturali, non come fatti storici.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Histórias sagradas ricas em significado cultural sem exigir fé literal</source>
         <translation>Storie sacre ricche di significato culturale senza richiedere fede letterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Boa para explorar como diferentes povos interpretam os mesmos eventos</source>
         <translation>Adatta a esplorare come popoli diversi interpretano gli stessi eventi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Permite rituais e tradições com peso emocional genuíno</source>
         <translation>Permette rituali e tradizioni con un peso emotivo autentico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Favorece personagens que usam mitos como guia moral, não lei</source>
         <translation>Favorisce personaggi che usano i miti come guida morale, non come legge</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Serve bem a mundos com múltiplas culturas e cosmovisões coexistindo</source>
         <translation>Si adatta bene a mondi con più culture e visioni del mondo che convivono</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Cria espaço para arte, poesia e canções dentro da narrativa com função simbólica</source>
         <translation>Crea spazio per arte, poesia e canzoni nella narrazione con funzione simbolica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Dá liberdade para o leitor decidir o que é &apos;verdade&apos; dentro da ficção</source>
         <translation>Lascia al lettore la libertà di decidere cosa sia &quot;vero&quot; nella finzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Bom equilíbrio entre mistério espiritual e realismo</source>
         <translation>Buon equilibrio tra mistero spirituale e realismo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Permite ironia entre o que o mito diz e o que realmente aconteceu</source>
         <translation>Permette ironia tra ciò che dice il mito e ciò che è accaduto davvero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="195"/>
+        <location filename="../src/ConstrutorStore.cpp" line="197"/>
         <source>Reforça a ideia de identidade cultural construída por narrativas compartilhadas</source>
         <translation>Rafforza l&apos;idea di un&apos;identità culturale costruita da narrazioni condivise</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Histórias sagradas interpretadas como símbolos culturais exigem clareza sobre limites</source>
         <translation>Storie sacre interpretate come simboli culturali richiedono chiarezza sui limiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Precisa manter consistência sobre o que é lenda e o que é história factual no mundo</source>
         <translation>Occorre mantenere coerenza su cosa sia leggenda e cosa storia fattuale nel mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Cuidado para não confundir o leitor sobre quais eventos místicos realmente ocorreram</source>
         <translation>Attenzione a non confondere il lettore su quali eventi mistici siano realmente accaduti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Exige pesquisa ou criação cuidadosa de tradições culturais coerentes</source>
         <translation>Richiede ricerca o una creazione attenta di tradizioni culturali coerenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Risco de personagens parecerem incoerentes se tratarem símbolos ora como reais, ora não</source>
         <translation>Rischio che i personaggi sembrino incoerenti se trattano i simboli ora come reali, ora no</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Difícil equilibrar respeito cultural com liberdade criativa ao inventar mitos</source>
         <translation>Difficile bilanciare rispetto culturale e libertà creativa quando si inventano miti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Exige sutileza para revelar gradualmente a distância entre mito e fato</source>
         <translation>Richiede sottigliezza per rivelare gradualmente la distanza tra mito e fatto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Menos direto para cenas de ação com poder divino explícito</source>
         <translation>Meno diretta per scene d&apos;azione con un potere divino esplicito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Precisa sustentar múltiplas camadas de leitura sem sobrecarregar o texto</source>
         <translation>Occorre sostenere più livelli di lettura senza appesantire il testo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="196"/>
+        <location filename="../src/ConstrutorStore.cpp" line="198"/>
         <source>Exige atenção para que diferentes culturas do mundo tenham vozes distintas e não uma mitologia genérica</source>
         <translation>Richiede attenzione perché le diverse culture del mondo abbiano voci distinte e non una mitologia generica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="197"/>
+        <location filename="../src/ConstrutorStore.cpp" line="199"/>
         <source>Literal</source>
         <translation>Letterale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="197"/>
+        <location filename="../src/ConstrutorStore.cpp" line="199"/>
         <source>Os mitos são história real. Deuses, heróis e eventos são tratados como fatos.</source>
         <translation>I miti sono storia reale. Dèi, eroi ed eventi sono trattati come fatti.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Deuses, heróis e eventos tratados como fatos concretos da história</source>
         <translation>Dèi, eroi ed eventi trattati come fatti storici concreti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Excelente para intervenções divinas diretas na trama</source>
         <translation>Eccellente per interventi divini diretti nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Favorece heróis de linhagem divina e destinos épicos</source>
         <translation>Favorisce eroi di stirpe divina e destini epici</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Cria estakes claros quando deuses podem punir ou recompensar personagens</source>
         <translation>Crea una posta in gioco chiara quando gli dèi possono punire o premiare i personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Bom para conflitos entre panteões ou entre mortais e divindades</source>
         <translation>Adatta a conflitti tra pantheon o tra mortali e divinità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Serve bem a alta fantasia e épicos de tom mítico</source>
         <translation>Si adatta bene all&apos;high fantasy e agli epici dal tono mitico</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Permite artefatos e locais sagrados com poder real e verificável</source>
         <translation>Permette manufatti e luoghi sacri con un potere reale e verificabile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Dá ao leitor certeza sobre as regras do sobrenatural no mundo</source>
         <translation>Dà al lettore certezza sulle regole del soprannaturale nel mondo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Reforça temas de hybris, favor divino e provação</source>
         <translation>Rafforza temi di hybris, favore divino e prova</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="198"/>
+        <location filename="../src/ConstrutorStore.cpp" line="200"/>
         <source>Cria oportunidades de profecias que realmente se cumprem</source>
         <translation>Crea occasioni per profezie che si avverano davvero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Tratar mitos como fatos exige coerência rígida entre lore e eventos da trama</source>
         <translation>Trattare i miti come fatti richiede una coerenza rigida tra lore ed eventi della trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Risco de deuses ativos resolverem conflitos por conta própria, esvaziando a agência dos personagens</source>
         <translation>Rischio che dèi attivi risolvano i conflitti da soli, svuotando la capacità d&apos;azione dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Exige explicar por que deuses nem sempre intervêm quando poderiam</source>
         <translation>Richiede di spiegare perché gli dèi non intervengono sempre quando potrebbero</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Precisa equilibrar poder divino com tensão dramática real</source>
         <translation>Occorre bilanciare il potere divino con una vera tensione drammatica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Difícil manter mistério quando o sobrenatural é confirmado e visível</source>
         <translation>Difficile mantenere il mistero quando il soprannaturale è confermato e visibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Exige worldbuilding consistente sobre hierarquia e limites dos deuses</source>
         <translation>Richiede un worldbuilding coerente su gerarchia e limiti degli dèi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Personagens desafiando deuses precisam de justificativa forte para não parecer tolice</source>
         <translation>I personaggi che sfidano gli dèi hanno bisogno di una giustificazione forte per non sembrare sciocchi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Risco de a presença constante do divino tornar milagres banais</source>
         <translation>Rischio che la presenza costante del divino renda banali i miracoli</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Exige cuidado para que cada panteão tenha lógica interna própria</source>
         <translation>Richiede attenzione perché ogni pantheon abbia una logica interna propria</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="199"/>
+        <location filename="../src/ConstrutorStore.cpp" line="201"/>
         <source>Fãs vão cobrar coerência sobre poderes e limites divinos ao longo da obra</source>
         <translation>I fan pretenderanno coerenza su poteri e limiti divini lungo tutta l&apos;opera</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="200"/>
+        <location filename="../src/ConstrutorStore.cpp" line="202"/>
         <source>Textos sagrados são a verdade absoluta. Questioná-los é heresia.</source>
         <translation>I testi sacri sono la verità assoluta. Metterli in discussione è eresia.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Textos sagrados como verdade absoluta criam conflitos morais poderosos</source>
         <translation>I testi sacri come verità assoluta creano potenti conflitti morali</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Excelente para explorar fanatismo, fé cega e opressão religiosa</source>
         <translation>Eccellente per esplorare fanatismo, fede cieca e oppressione religiosa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Favorece tramas sobre heresia, dissidência e reforma religiosa</source>
         <translation>Favorisce trame su eresia, dissenso e riforma religiosa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Cria antagonistas ideológicos complexos e ameaçadores</source>
         <translation>Crea antagonisti ideologici complessi e minacciosi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Bom para explorar o custo humano de sistemas de crença rígidos</source>
         <translation>Adatta a esplorare il costo umano dei sistemi di credenza rigidi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Serve bem a narrativas políticas entrelaçadas com religião de estado</source>
         <translation>Si adatta bene a narrazioni politiche intrecciate con una religione di Stato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Permite personagens presos entre fé herdada e dúvida pessoal</source>
         <translation>Permette personaggi divisi tra fede ereditata e dubbio personale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Dá peso dramático a rituais, julgamentos e punições religiosas</source>
         <translation>Dà peso drammatico a rituali, processi e punizioni religiose</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Reforça temas de poder institucional e controle social pela fé</source>
         <translation>Rafforza temi di potere istituzionale e controllo sociale attraverso la fede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="201"/>
+        <location filename="../src/ConstrutorStore.cpp" line="203"/>
         <source>Cria terreno fértil para revoluções e cismas dentro da própria religião</source>
         <translation>Crea terreno fertile per rivoluzioni e scismi all&apos;interno della religione stessa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Questionar os textos sagrados é heresia, o que limita a liberdade de personagens dentro da ordem estabelecida</source>
         <translation>Mettere in discussione i testi sacri è eresia, il che limita la libertà dei personaggi dentro l&apos;ordine stabilito</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Exige cuidado para não simplificar fé em vilania unidimensional</source>
         <translation>Richiede attenzione per non ridurre la fede a una malvagità unidimensionale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Risco de o dogma parecer caricatura se não houver nuance nos fiéis</source>
         <translation>Rischio che il dogma sembri una caricatura se mancano sfumature tra i fedeli</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Precisa mostrar por que pessoas genuinamente acreditam, não só por que a instituição oprime</source>
         <translation>Occorre mostrare perché le persone credono sinceramente, non solo perché l&apos;istituzione opprime</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Exige coerência entre doutrina oficial e prática mostrada na trama</source>
         <translation>Richiede coerenza tra la dottrina ufficiale e la pratica mostrata nella trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Difícil equilibrar crítica à instituição com respeito à espiritualidade dos personagens</source>
         <translation>Difficile bilanciare la critica all&apos;istituzione con il rispetto per la spiritualità dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Personagens hereges precisam de consequências plausíveis e proporcionais</source>
         <translation>I personaggi eretici hanno bisogno di conseguenze plausibili e proporzionate</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Exige clareza sobre quem controla a interpretação dos textos e por quê</source>
         <translation>Richiede chiarezza su chi controlla l&apos;interpretazione dei testi e perché</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Risco de o tema pesar demais o tom da obra se não for essa a intenção</source>
         <translation>Rischio che il tema appesantisca troppo il tono dell&apos;opera se non è questa l&apos;intenzione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="202"/>
+        <location filename="../src/ConstrutorStore.cpp" line="204"/>
         <source>Sustentar esse sistema em série longa exige mapear facções, cismas e hierarquias internas com cuidado</source>
         <translation>Sostenere questo sistema in una serie lunga richiede di mappare con cura fazioni, scismi e gerarchie interne</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="205"/>
+        <location filename="../src/ConstrutorStore.cpp" line="207"/>
         <source>Outro</source>
         <translation>Altro</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="206"/>
+        <location filename="../src/ConstrutorStore.cpp" line="208"/>
         <source>Aberto</source>
         <translation>Aperto</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="206"/>
+        <location filename="../src/ConstrutorStore.cpp" line="208"/>
         <source>Estrutura flexível, sem regras rígidas. Adaptável ao contexto.</source>
         <translation>Struttura flessibile, senza regole rigide. Adattabile al contesto.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Máxima liberdade criativa para adaptar o sistema conforme a trama exige</source>
         <translation>Massima libertà creativa per adattare il sistema a ciò che la trama richiede</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Facilita improviso e reviravoltas sem contradizer regras estabelecidas</source>
         <translation>Facilita improvvisazione e colpi di scena senza contraddire regole stabilite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Bom para sistemas que ainda estão sendo descobertos pelos personagens</source>
         <translation>Adatta a sistemi che i personaggi stanno ancora scoprendo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Permite que diferentes grupos usem o sistema de formas distintas</source>
         <translation>Permette a gruppi diversi di usare il sistema in modi distinti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Reduz o risco de contradição por excesso de regras fixas</source>
         <translation>Riduce il rischio di contraddizioni dovute a troppe regole fisse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Sustenta o mistério sobre como o sistema realmente funciona</source>
         <translation>Mantiene il mistero su come funziona davvero il sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Fácil introduzir exceções sem quebrar a lógica interna</source>
         <translation>Facile introdurre eccezioni senza rompere la logica interna</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Bom terreno para personagens que reinterpretam ou subvertem o sistema</source>
         <translation>Buon terreno per personaggi che reinterpretano o sovvertono il sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Permite crescimento orgânico do sistema ao longo de uma série longa</source>
         <translation>Permette una crescita organica del sistema nel corso di una serie lunga</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="207"/>
+        <location filename="../src/ConstrutorStore.cpp" line="209"/>
         <source>Dá ao autor margem para corrigir o rumo sem reescrever regras anteriores</source>
         <translation>Dà all&apos;autore margine per correggere la rotta senza riscrivere regole precedenti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Exige disciplina para não parecer que &apos;vale tudo&apos; sem lógica alguma</source>
         <translation>Richiede disciplina perché non sembri che &quot;tutto è permesso&quot; senza alcuna logica</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Risco de o leitor sentir que as regras mudam só para servir à trama</source>
         <translation>Rischio che il lettore senta che le regole cambiano solo per servire la trama</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Leitor pode ter dificuldade em prever as consequências das ações dos personagens</source>
         <translation>Il lettore può faticare a prevedere le conseguenze delle azioni dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Precisa manter um núcleo de coerência mesmo com flexibilidade nas bordas</source>
         <translation>Occorre mantenere un nucleo di coerenza anche con flessibilità ai margini</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Fácil perder tensão se nada tiver custo ou limite reconhecível</source>
         <translation>Facile perdere tensione se nulla ha un costo o un limite riconoscibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Exige cuidado extra ao apresentar o sistema pela primeira vez ao leitor</source>
         <translation>Richiede un&apos;attenzione in più quando si presenta il sistema al lettore per la prima volta</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>A ausência de regras claras pode enfraquecer resoluções de conflito</source>
         <translation>L&apos;assenza di regole chiare può indebolire la risoluzione dei conflitti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Se usado por vilões, precisa ficar claro por que eles não abusam sem limites</source>
         <translation>Se usato dai cattivi, deve essere chiaro perché non ne abusano senza limiti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Precisa registrar internamente o que é e não é possível, mesmo sem explicitar ao leitor</source>
         <translation>Occorre annotare internamente cosa è possibile e cosa no, anche senza esplicitarlo al lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="208"/>
+        <location filename="../src/ConstrutorStore.cpp" line="210"/>
         <source>Exige revisão cuidadosa para não contradizer o próprio sistema em capítulos posteriores</source>
         <translation>Richiede una revisione attenta per non contraddire il sistema stesso nei capitoli successivi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="209"/>
+        <location filename="../src/ConstrutorStore.cpp" line="211"/>
         <source>Semiflexível</source>
         <translation>Semiflessibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="209"/>
+        <location filename="../src/ConstrutorStore.cpp" line="211"/>
         <source>Algumas diretrizes existem, mas há espaço para variação e interpretação.</source>
         <translation>Esistono alcune linee guida, ma c&apos;è spazio per variazioni e interpretazioni.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Equilíbrio entre previsibilidade e espaço para surpresas</source>
         <translation>Equilibrio tra prevedibilità e spazio per le sorprese</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Permite exceções pontuais sem comprometer a credibilidade do sistema</source>
         <translation>Permette eccezioni puntuali senza compromettere la credibilità del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Bom para mostrar personagens testando os limites das diretrizes</source>
         <translation>Adatta a mostrare personaggi che mettono alla prova i limiti delle linee guida</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Sustenta conflitos entre tradicionalistas e reformistas dentro do próprio sistema</source>
         <translation>Sostiene conflitti tra tradizionalisti e riformisti all&apos;interno del sistema stesso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Facilita nuance: personagens podem discordar sobre como interpretar as regras</source>
         <translation>Facilita le sfumature: i personaggi possono dissentire su come interpretare le regole</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Dá margem para zonas cinzentas moralmente interessantes</source>
         <translation>Lascia spazio a zone grigie moralmente interessanti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Permite que o sistema evolua ao longo da trama sem parecer arbitrário</source>
         <translation>Permette al sistema di evolvere lungo la trama senza sembrare arbitrario</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Bom terreno para personagens especialistas em achar brechas do sistema</source>
         <translation>Buon terreno per personaggi esperti nel trovare le falle del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Sustenta subculturas ou correntes distintas dentro do mesmo sistema</source>
         <translation>Sostiene sottoculture o correnti distinte all&apos;interno dello stesso sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="210"/>
+        <location filename="../src/ConstrutorStore.cpp" line="212"/>
         <source>Facilita revelações graduais sobre até onde as regras realmente vão</source>
         <translation>Facilita rivelazioni graduali su fin dove arrivano davvero le regole</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Exige definir claramente o que é diretriz e o que é exceção</source>
         <translation>Richiede di definire chiaramente cosa è linea guida e cosa è eccezione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Risco de parecer inconsistente se as regras mudarem sem explicação</source>
         <translation>Rischio di sembrare incoerente se le regole cambiano senza spiegazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Leitor pode questionar por que certas exceções são aceitas e outras não</source>
         <translation>Il lettore può chiedersi perché certe eccezioni sono accettate e altre no</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Precisa mostrar quem decide os limites da interpretação do sistema</source>
         <translation>Occorre mostrare chi decide i limiti dell&apos;interpretazione del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Fácil confundir o leitor se a flexibilidade não tiver padrão reconhecível</source>
         <translation>Facile confondere il lettore se la flessibilità non segue uno schema riconoscibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Exige coerência entre a interpretação de diferentes personagens do mesmo sistema</source>
         <translation>Richiede coerenza tra le interpretazioni dello stesso sistema da parte di personaggi diversi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Zonas cinzentas exigem consequências, não só ambiguidade decorativa</source>
         <translation>Le zone grigie richiedono conseguenze, non solo ambiguità decorativa</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Se toda regra tiver exceção conveniente, o sistema perde credibilidade</source>
         <translation>Se ogni regola ha un&apos;eccezione comoda, il sistema perde credibilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Precisa estabelecer um limite absoluto que nunca é quebrado, como âncora</source>
         <translation>Occorre stabilire un limite assoluto che non viene mai infranto, come àncora</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="211"/>
+        <location filename="../src/ConstrutorStore.cpp" line="213"/>
         <source>Exige cuidado para que &apos;interpretação livre&apos; não vire desculpa para inconsistência</source>
         <translation>Richiede attenzione perché la &quot;libera interpretazione&quot; non diventi una scusa per l&apos;incoerenza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="212"/>
+        <location filename="../src/ConstrutorStore.cpp" line="214"/>
         <source>Estruturado</source>
         <translation>Strutturato</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="212"/>
+        <location filename="../src/ConstrutorStore.cpp" line="214"/>
         <source>Regras claras e estabelecidas que guiam o funcionamento do sistema.</source>
         <translation>Regole chiare e consolidate che guidano il funzionamento del sistema.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Regras claras dão ao leitor ferramentas para prever e torcer pelas soluções</source>
         <translation>Regole chiare danno al lettore gli strumenti per prevedere le soluzioni e tifare per esse</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Bom para tramas de resolução de problemas dentro de limites conhecidos</source>
         <translation>Adatta a trame di risoluzione dei problemi entro limiti noti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Sustenta rivalidades e competições com critérios objetivos e justos</source>
         <translation>Sostiene rivalità e competizioni con criteri oggettivi e giusti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Facilita world-building consistente ao longo de obras longas ou séries</source>
         <translation>Facilita un worldbuilding coerente in opere lunghe o serie</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Permite plantar pistas que pagam de forma satisfatória depois</source>
         <translation>Permette di seminare indizi che ripagano in modo soddisfacente più avanti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Bom terreno para personagens que dominam o sistema como especialistas</source>
         <translation>Buon terreno per personaggi che padroneggiano il sistema da esperti</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Estrutura clara facilita ensinar o sistema ao leitor sem exposição excessiva</source>
         <translation>Una struttura chiara facilita l&apos;insegnamento del sistema al lettore senza troppa esposizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Sustenta conflitos sobre quem controla ou administra as regras estabelecidas</source>
         <translation>Sostiene conflitti su chi controlla o amministra le regole stabilite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Permite comparar personagens pela forma como usam o mesmo sistema</source>
         <translation>Permette di confrontare i personaggi in base a come usano lo stesso sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="213"/>
+        <location filename="../src/ConstrutorStore.cpp" line="215"/>
         <source>Facilita consequências lógicas e satisfatórias para as escolhas dos personagens</source>
         <translation>Facilita conseguenze logiche e soddisfacenti per le scelte dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Exige manter consistência rígida das regras do início ao fim da obra</source>
         <translation>Richiede di mantenere una coerenza rigida delle regole dall&apos;inizio alla fine dell&apos;opera</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Risco de a trama parecer mecânica ou previsível demais</source>
         <translation>Rischio che la trama sembri meccanica o troppo prevedibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Leitor vai notar e cobrar qualquer contradição às regras estabelecidas</source>
         <translation>Il lettore noterà e contesterà qualsiasi contraddizione con le regole stabilite</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Precisa planejar com antecedência as implicações do sistema em cada arco</source>
         <translation>Occorre pianificare in anticipo le implicazioni del sistema in ogni arco</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Fácil limitar a criatividade das soluções se as regras forem citadas com rigidez excessiva</source>
         <translation>Facile limitare la creatività delle soluzioni se le regole vengono citate con eccessiva rigidità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Exige explicar o sistema ao leitor sem cair em excesso de exposição</source>
         <translation>Richiede di spiegare il sistema al lettore senza cadere nell&apos;eccesso di esposizione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Personagens não podem burlar as regras sem justificativa dentro da própria lógica</source>
         <translation>I personaggi non possono aggirare le regole senza una giustificazione nella logica del sistema stesso</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Se o sistema for complexo demais, exige cuidado para não sobrecarregar o leitor</source>
         <translation>Se il sistema è troppo complesso, serve attenzione per non sovraccaricare il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Precisa decidir quem tem autoridade para mudar ou administrar as regras</source>
         <translation>Occorre decidere chi ha l&apos;autorità di cambiare o amministrare le regole</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="214"/>
+        <location filename="../src/ConstrutorStore.cpp" line="216"/>
         <source>Exige revisão cuidadosa para eliminar furos de lógica antes da publicação</source>
         <translation>Richiede una revisione attenta per eliminare i buchi logici prima della pubblicazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="215"/>
+        <location filename="../src/ConstrutorStore.cpp" line="217"/>
         <source>Rígido</source>
         <translation>Rigido</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="215"/>
+        <location filename="../src/ConstrutorStore.cpp" line="217"/>
         <source>Sistema inflexível com regras absolutas. Desvios não são tolerados.</source>
         <translation>Sistema inflessibile con regole assolute. Le deviazioni non sono tollerate.</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Regras absolutas criam tensão dramática forte quando personagens as desafiam</source>
         <translation>Le regole assolute creano una forte tensione drammatica quando i personaggi le sfidano</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Ótimo para tramas sobre rebelião contra um sistema opressor de regras</source>
         <translation>Ottimo per trame di ribellione contro un sistema di regole oppressivo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Consequências previsíveis tornam as escolhas dos personagens mais significativas</source>
         <translation>Conseguenze prevedibili rendono più significative le scelte dei personaggi</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Sustenta antagonistas que são o próprio sistema, sem precisar de vilão pessoal</source>
         <translation>Sostiene antagonisti che sono il sistema stesso, senza bisogno di un cattivo personale</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Bom terreno para sacrifício, punição e dilemas morais de alto risco</source>
         <translation>Buon terreno per sacrifici, punizioni e dilemmi morali ad alto rischio</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Facilita a construção de instituições ou ordens com identidade forte e reconhecível</source>
         <translation>Facilita la costruzione di istituzioni o ordini con un&apos;identità forte e riconoscibile</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Permite explorar o custo de romper tradições ou leis inquebrantáveis</source>
         <translation>Permette di esplorare il costo di infrangere tradizioni o leggi inviolabili</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>A rigidez cria contraste dramático com personagens que buscam exceção ou liberdade</source>
         <translation>La rigidità crea un contrasto drammatico con i personaggi che cercano eccezioni o libertà</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Sustenta arcos de desobediência civil ou heresia dentro do sistema</source>
         <translation>Sostiene archi di disobbedienza civile o eresia all&apos;interno del sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="216"/>
+        <location filename="../src/ConstrutorStore.cpp" line="218"/>
         <source>Regras absolutas facilitam apostas claras: quebrar ou obedecer, sem meio-termo</source>
         <translation>Le regole assolute rendono chiara la posta in gioco: infrangere o obbedire, senza vie di mezzo</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Exige justificar por que ninguém encontrou brechas antes dos personagens da trama</source>
         <translation>Richiede di giustificare perché nessuno abbia trovato scappatoie prima dei personaggi della storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Risco de o sistema parecer arbitrário se a rigidez não tiver razão de ser</source>
         <translation>Rischio che il sistema sembri arbitrario se la rigidità non ha una ragion d&apos;essere</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Leitor vai esperar punições reais e consistentes para quem desafia as regras</source>
         <translation>Il lettore si aspetterà punizioni reali e coerenti per chi sfida le regole</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Precisa mostrar quem impõe e fiscaliza o cumprimento das regras absolutas</source>
         <translation>Occorre mostrare chi impone e fa rispettare le regole assolute</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Fácil sufocar a agência dos personagens se tudo for determinado pelo sistema</source>
         <translation>Facile soffocare la capacità d&apos;azione dei personaggi se tutto è determinato dal sistema</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Exige coerência total: uma única exceção não explicada quebra a credibilidade</source>
         <translation>Richiede coerenza totale: una sola eccezione non spiegata distrugge la credibilità</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Desvios não tolerados exigem definir claramente o que conta como desvio</source>
         <translation>Non tollerare deviazioni richiede di definire chiaramente cosa conta come deviazione</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Se a rigidez for só pano de fundo, sem consequência na trama, perde força</source>
         <translation>Se la rigidità è solo sfondo, senza conseguenze nella trama, perde forza</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Precisa decidir se o sistema rígido pode ou não evoluir ao longo da história</source>
         <translation>Occorre decidere se il sistema rigido possa evolvere o no nel corso della storia</translation>
     </message>
     <message>
-        <location filename="../src/ConstrutorStore.cpp" line="217"/>
+        <location filename="../src/ConstrutorStore.cpp" line="219"/>
         <source>Exige cuidado para que a inflexibilidade não torne a leitura previsível demais</source>
         <translation>Richiede attenzione perché l&apos;inflessibilità non renda la lettura troppo prevedibile</translation>
     </message>
@@ -26012,12 +28291,12 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <translation>Senza titolo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="419"/>
+        <location filename="../src/MainWindow.cpp" line="421"/>
         <source>Nome já usado</source>
         <translation>Nome già usato</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="420"/>
+        <location filename="../src/MainWindow.cpp" line="422"/>
         <source>Já existe um elemento chamado &quot;%1&quot;. Criar mesmo assim?</source>
         <translation>Esiste già un elemento chiamato &quot;%1&quot;. Crearlo comunque?</translation>
     </message>
@@ -26102,7 +28381,7 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <translation type="vanished">Nuova scena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="526"/>
+        <location filename="../src/MainWindow.cpp" line="528"/>
         <source>Título da cena</source>
         <translation>Titolo della scena</translation>
     </message>
@@ -26127,7 +28406,7 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <translation type="vanished">Questa scena non è del narratore / è di un altro POV</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="526"/>
+        <location filename="../src/MainWindow.cpp" line="528"/>
         <source>Cena %1</source>
         <translation>Scena %1</translation>
     </message>
@@ -26748,6 +29027,26 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <location filename="../src/LeftBarViews.cpp" line="855"/>
         <source>Nada dessa gaveta aqui.</source>
         <translation>Niente di questo cassetto qui.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="246"/>
+        <source>Nenhum sistema · </source>
+        <translation>Nessun sistema · </translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="246"/>
+        <source>+ criar</source>
+        <translation>+ crea</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="305"/>
+        <source>%1: %2 (fora de %3)</source>
+        <translation>%1: %2 (fuori da %3)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorWindowSystems.cpp" line="306"/>
+        <source>%1: %2</source>
+        <translation>%1: %2</translation>
     </message>
 </context>
 <context>
@@ -32778,11 +35077,1322 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
     </message>
 </context>
 <context>
+    <name>StripView</name>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="630"/>
+        <source>Mundo solto, ainda sem sistema</source>
+        <translation>Mondo isolato, ancora senza sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="833"/>
+        <source>Ver de perto</source>
+        <translation>Vedi da vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="833"/>
+        <source>Ver a galáxia</source>
+        <translation>Vedi la galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="838"/>
+        <source>Pintar território</source>
+        <translation>Dipingi territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="838"/>
+        <source>Novo território</source>
+        <translation>Nuovo territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="842"/>
+        <location filename="../src/CriadorStripNear.cpp" line="554"/>
+        <source>Arraste pra girar e inclinar, rodinha aproxima, Shift + arraste anda.</source>
+        <translation>Trascina per ruotare e inclinare, la rotellina avvicina, Shift + trascina sposta.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStrip.cpp" line="866"/>
+        <source>Abrindo a galáxia...</source>
+        <translation>Apertura della galassia...</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="73"/>
+        <source>Galáxia</source>
+        <translation>Galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="310"/>
+        <source>Afastar</source>
+        <translation>Allontana</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="310"/>
+        <source>Página</source>
+        <translation>Pagina</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="341"/>
+        <source>Abrir mundos sempre de perto</source>
+        <translation>Apri sempre i mondi da vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="504"/>
+        <source>Abrir ficha</source>
+        <translation>Apri scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="505"/>
+        <source>Sair do sistema</source>
+        <translation>Esci dal sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="506"/>
+        <source>Entrar no sistema</source>
+        <translation>Entra nel sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="507"/>
+        <source>Edição</source>
+        <translation>Modifica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="549"/>
+        <source>Abrindo o mapa...</source>
+        <translation>Apertura della mappa...</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="554"/>
+        <source>Esc sai do sistema.</source>
+        <translation>Esc esce dal sistema.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="625"/>
+        <source>Arraste pra aumentar a faixa. Dois cliques voltam ao tamanho de antes.</source>
+        <translation>Trascina per ingrandire la fascia. Doppio clic torna alla dimensione precedente.</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="626"/>
+        <source>A galáxia inteira</source>
+        <translation>La galassia intera</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="627"/>
+        <source>Voltar (Esc)</source>
+        <translation>Indietro (Esc)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="628"/>
+        <source>Clique pra renomear</source>
+        <translation>Clicca per rinominare</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="629"/>
+        <source>Afastar o zoom</source>
+        <translation>Riduci lo zoom</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="630"/>
+        <source>Zoom padrão</source>
+        <translation>Zoom predefinito</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="631"/>
+        <source>Aproximar</source>
+        <translation>Avvicina</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="632"/>
+        <source>Qualidade do desenho</source>
+        <translation>Qualità del disegno</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="633"/>
+        <source>O artigo e a ficha, aqui do lado</source>
+        <translation>L&apos;articolo e la scheda, qui accanto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="634"/>
+        <source>O Mapa Galáctico na janela dele, com todas as ferramentas</source>
+        <translation>La Mappa Galattica nella sua finestra, con tutti gli strumenti</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="636"/>
+        <source>Os números do mundo em volta dele</source>
+        <translation>I numeri del mondo attorno a lui</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="637"/>
+        <source>Clique pra escrever</source>
+        <translation>Clicca per scrivere</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="705"/>
+        <source>Baixa (computador mais fraco)</source>
+        <translation>Bassa (computer più debole)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="705"/>
+        <source>Média</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="705"/>
+        <source>Alta</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripNear.cpp" line="705"/>
+        <source>Ultra (computador forte)</source>
+        <translation>Ultra (computer potente)</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="36"/>
+        <source>Estrela</source>
+        <translation>Stella</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="36"/>
+        <source>Planetas</source>
+        <translation>Pianeti</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="37"/>
+        <location filename="../src/CriadorStripTools.cpp" line="38"/>
+        <source>Aparência</source>
+        <translation>Aspetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="37"/>
+        <location filename="../src/CriadorStripTools.cpp" line="38"/>
+        <source>Lugares</source>
+        <translation>Luoghi</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="38"/>
+        <source>Luas</source>
+        <translation>Lune</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="38"/>
+        <source>Construções</source>
+        <translation>Costruzioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="110"/>
+        <source>Ficha técnica</source>
+        <translation>Scheda tecnica</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="134"/>
+        <location filename="../src/CriadorStripTools.cpp" line="146"/>
+        <source>Escrever…</source>
+        <translation>Scrivi…</translation>
+    </message>
+    <message>
+        <location filename="../src/CriadorStripTools.cpp" line="278"/>
+        <source>Clique pra pôr o anel em volta</source>
+        <translation>Clicca per mettere l&apos;anello attorno</translation>
+    </message>
+</context>
+<context>
     <name>SystemFolderGuard</name>
     <message>
         <location filename="../src/SystemFolderGuard.cpp" line="49"/>
         <source>a raiz de uma unidade de disco</source>
         <translation>la radice di un&apos;unità disco</translation>
+    </message>
+</context>
+<context>
+    <name>SystemKit</name>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="25"/>
+        <source>A fonte</source>
+        <translation>La fonte</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="26"/>
+        <source>De onde vem</source>
+        <translation>Viene da</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="27"/>
+        <source>De onde vem o poder? É dom, estudo, herança ou pacto?</source>
+        <translation>Da dove viene il potere? È dono, studio, eredità o patto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="28"/>
+        <source>Quem pode usar</source>
+        <translation>Chi può usarlo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="29"/>
+        <source>Quem nasce com o dom, e quem nunca vai ter?</source>
+        <translation>Chi nasce con il dono e chi non lo avrà mai?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="30"/>
+        <location filename="../src/SystemKit.cpp" line="132"/>
+        <location filename="../src/SystemKit.cpp" line="199"/>
+        <source>O uso</source>
+        <translation>L&apos;uso</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="31"/>
+        <source>Como se faz</source>
+        <translation>Come si fa</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="32"/>
+        <source>Gesto, palavra, objeto, ritual? O que o leitor vê acontecer?</source>
+        <translation>Gesto, parola, oggetto, rituale? Cosa vede accadere il lettore?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="33"/>
+        <source>Como se aprende</source>
+        <translation>Come si impara</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="34"/>
+        <source>Escola, mestre ou sozinho? Quanto tempo leva?</source>
+        <translation>Scuola, maestro o da soli? Quanto tempo ci vuole?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="35"/>
+        <source>O preço</source>
+        <translation>Il prezzo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="36"/>
+        <source>Custo</source>
+        <translation>Costo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="37"/>
+        <source>O que a pessoa perde ao usar? Força, calor, memória, anos de vida?</source>
+        <translation>Cosa perde la persona usandolo? Forza, calore, memoria, anni di vita?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="38"/>
+        <source>Limites</source>
+        <translation>Limiti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="39"/>
+        <source>O que essa magia não consegue fazer de jeito nenhum?</source>
+        <translation>Cosa non può fare in nessun modo questa magia?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="40"/>
+        <location filename="../src/SystemKit.cpp" line="74"/>
+        <location filename="../src/SystemKit.cpp" line="213"/>
+        <source>No mundo</source>
+        <translation>Nel mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="41"/>
+        <source>Como o mundo reage</source>
+        <translation>Come reagisce il mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="42"/>
+        <source>É crime, é sagrado, é coisa de todo dia?</source>
+        <translation>È un crimine, è sacro, è roba di tutti i giorni?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="44"/>
+        <source>O poder</source>
+        <translation>Il potere</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="45"/>
+        <source>Quem governa</source>
+        <translation>Chi governa</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="46"/>
+        <source>Uma pessoa, um conselho, uma assembleia?</source>
+        <translation>Una persona, un consiglio, un&apos;assemblea?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="47"/>
+        <source>Como se chega ao poder</source>
+        <translation>Come si arriva al potere</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="48"/>
+        <source>Nascimento, voto, força, compra?</source>
+        <translation>Nascita, voto, forza, acquisto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="49"/>
+        <source>Quem tem voz</source>
+        <translation>Chi ha voce</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="50"/>
+        <source>Quem pode votar, opinar ou pedir audiência?</source>
+        <translation>Chi può votare, dire la sua o chiedere udienza?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="51"/>
+        <location filename="../src/SystemKit.cpp" line="208"/>
+        <source>Os limites</source>
+        <translation>I limiti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="52"/>
+        <source>O que o governante não pode</source>
+        <translation>Cosa non può fare chi governa</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="53"/>
+        <source>Existe lei acima dele?</source>
+        <translation>Esiste una legge sopra di lui?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="54"/>
+        <source>Como se tira alguém do poder</source>
+        <translation>Come si toglie qualcuno dal potere</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="55"/>
+        <source>Eleição, golpe, morte, julgamento?</source>
+        <translation>Elezione, colpo di stato, morte, processo?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="56"/>
+        <source>A lei</source>
+        <translation>La legge</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="57"/>
+        <source>Crimes graves</source>
+        <translation>Crimini gravi</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="58"/>
+        <source>O que é crime grave e qual é a pena?</source>
+        <translation>Cos&apos;è un crimine grave e qual è la pena?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="59"/>
+        <source>Quem julga</source>
+        <translation>Chi giudica</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="60"/>
+        <source>Juízes, sacerdotes, o próprio governante?</source>
+        <translation>Giudici, sacerdoti, lo stesso governante?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="62"/>
+        <source>A crença</source>
+        <translation>La credenza</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="63"/>
+        <source>O que se adora</source>
+        <translation>Cosa si adora</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="64"/>
+        <source>Um deus, vários, um princípio, os ancestrais?</source>
+        <translation>Un dio, molti, un principio, gli antenati?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="65"/>
+        <source>Como o mundo começou</source>
+        <translation>Come è iniziato il mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="66"/>
+        <source>O que a fé conta sobre a origem de tudo?</source>
+        <translation>Cosa racconta la fede sull&apos;origine di tutto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="67"/>
+        <source>A prática</source>
+        <translation>La pratica</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="68"/>
+        <source>Ritos e festas</source>
+        <translation>Riti e feste</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="69"/>
+        <source>O que os fiéis fazem, e quando?</source>
+        <translation>Cosa fanno i fedeli, e quando?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="70"/>
+        <source>O clero</source>
+        <translation>Il clero</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="71"/>
+        <source>Quem fala pela fé, e como se entra?</source>
+        <translation>Chi parla per la fede, e come si entra?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="72"/>
+        <source>Proibições</source>
+        <translation>Divieti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="73"/>
+        <source>O que o fiel não pode fazer de jeito nenhum?</source>
+        <translation>Cosa non può fare in nessun modo il fedele?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="75"/>
+        <source>Fé e poder</source>
+        <translation>Fede e potere</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="76"/>
+        <source>A religião manda no governo, obedece ou briga com ele?</source>
+        <translation>La religione comanda il governo, gli obbedisce o ci litiga?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="77"/>
+        <source>Quem abandona a fé</source>
+        <translation>Chi abbandona la fede</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="78"/>
+        <source>O que acontece com o apóstata?</source>
+        <translation>Cosa succede all&apos;apostata?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="80"/>
+        <source>A estrutura</source>
+        <translation>La struttura</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="81"/>
+        <source>As camadas</source>
+        <translation>Gli strati</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="82"/>
+        <source>Quais são as camadas da sociedade, de cima a baixo?</source>
+        <translation>Quali sono gli strati della società, dall&apos;alto in basso?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="83"/>
+        <source>Onde se nasce</source>
+        <translation>Dove si nasce</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="84"/>
+        <source>Como se decide em qual camada alguém nasce?</source>
+        <translation>Come si decide in quale strato nasce qualcuno?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="85"/>
+        <source>Subir ou cair</source>
+        <translation>Salire o cadere</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="86"/>
+        <source>Dá pra mudar de camada? Como?</source>
+        <translation>Si può cambiare strato? Come?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="87"/>
+        <source>O convívio</source>
+        <translation>La convivenza</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="88"/>
+        <source>Família e casamento</source>
+        <translation>Famiglia e matrimonio</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="89"/>
+        <source>Quem casa com quem? Quem decide?</source>
+        <translation>Chi sposa chi? Chi decide?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="90"/>
+        <source>Honra e vergonha</source>
+        <translation>Onore e vergogna</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="91"/>
+        <source>O que dá honra? O que envergonha uma família inteira?</source>
+        <translation>Cosa dà onore? Cosa disonora un&apos;intera famiglia?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="93"/>
+        <location filename="../src/SystemKit.cpp" line="203"/>
+        <source>A base</source>
+        <translation>La base</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="94"/>
+        <source>Moeda</source>
+        <translation>Moneta</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="95"/>
+        <source>Com o que se paga? Metal, sal, troca, crédito?</source>
+        <translation>Con cosa si paga? Metallo, sale, baratto, credito?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="96"/>
+        <source>O que se produz</source>
+        <translation>Cosa si produce</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="97"/>
+        <source>O que esta terra faz bem, e o que precisa comprar de fora?</source>
+        <translation>Cosa fa bene questa terra, e cosa deve comprare da fuori?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="98"/>
+        <source>As regras</source>
+        <translation>Le regole</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="99"/>
+        <source>Impostos</source>
+        <translation>Tasse</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="100"/>
+        <source>Quem cobra, de quem e quanto?</source>
+        <translation>Chi riscuote, da chi e quanto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="101"/>
+        <source>Propriedade</source>
+        <translation>Proprietà</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="102"/>
+        <source>A terra é de quem? Dá pra comprar e vender?</source>
+        <translation>Di chi è la terra? Si può comprare e vendere?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="103"/>
+        <source>As pessoas</source>
+        <translation>Le persone</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="104"/>
+        <source>Ricos e pobres</source>
+        <translation>Ricchi e poveri</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="105"/>
+        <source>Quem enriquece, e por quê?</source>
+        <translation>Chi si arricchisce, e perché?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="106"/>
+        <source>Comércio de fora</source>
+        <translation>Commercio estero</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="107"/>
+        <source>Com quem se negocia, e por qual caminho?</source>
+        <translation>Con chi si commercia, e per quale via?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="109"/>
+        <source>A força</source>
+        <translation>La forza</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="110"/>
+        <source>Tamanho</source>
+        <translation>Dimensione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="111"/>
+        <source>Quantos lutam, e de que tipo? Infantaria, cavalaria, navios?</source>
+        <translation>Quanti combattono, e di che tipo? Fanteria, cavalleria, navi?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="112"/>
+        <source>Quem serve</source>
+        <translation>Chi serve</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="113"/>
+        <source>Quem pode ou é obrigado a servir? Como se entra?</source>
+        <translation>Chi può o deve servire? Come si entra?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="114"/>
+        <location filename="../src/SystemKit.cpp" line="164"/>
+        <source>O comando</source>
+        <translation>Il comando</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="115"/>
+        <location filename="../src/SystemKit.cpp" line="165"/>
+        <source>Hierarquia</source>
+        <translation>Gerarchia</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="116"/>
+        <source>Quem manda em quem?</source>
+        <translation>Chi comanda su chi?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="117"/>
+        <source>Quem declara guerra</source>
+        <translation>Chi dichiara guerra</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="118"/>
+        <source>Quem decide ir à guerra, e quem pode impedir?</source>
+        <translation>Chi decide di andare in guerra, e chi può impedirlo?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="119"/>
+        <source>A guerra</source>
+        <translation>La guerra</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="120"/>
+        <source>Armas e táticas</source>
+        <translation>Armi e tattiche</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="121"/>
+        <source>Como esse povo luta?</source>
+        <translation>Come combatte questo popolo?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="122"/>
+        <source>O que é proibido</source>
+        <translation>Cosa è proibito</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="123"/>
+        <source>Existe código de guerra? O que é covardia?</source>
+        <translation>Esiste un codice di guerra? Cos&apos;è la codardia?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="124"/>
+        <source>Desertores</source>
+        <translation>Disertori</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="125"/>
+        <source>O que acontece com quem foge?</source>
+        <translation>Cosa succede a chi fugge?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="127"/>
+        <source>O nível</source>
+        <translation>Il livello</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="128"/>
+        <source>O que existe</source>
+        <translation>Cosa esiste</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="129"/>
+        <source>Até onde chegou a técnica? Metal, máquinas, energia?</source>
+        <translation>Fin dove è arrivata la tecnica? Metallo, macchine, energia?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="130"/>
+        <source>O que ainda não existe</source>
+        <translation>Cosa non esiste ancora</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="131"/>
+        <source>Pólvora, imprensa, eletricidade? O que o leitor pode esperar e não vai ver?</source>
+        <translation>Polvere da sparo, stampa, elettricità? Cosa può aspettarsi il lettore e non vedrà?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="133"/>
+        <source>Quem tem acesso</source>
+        <translation>Chi ha accesso</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="134"/>
+        <source>A técnica é de todos ou de poucos?</source>
+        <translation>La tecnica è di tutti o di pochi?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="135"/>
+        <source>O que move as máquinas</source>
+        <translation>Cosa muove le macchine</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="136"/>
+        <source>Água, vento, vapor, magia, músculo?</source>
+        <translation>Acqua, vento, vapore, magia, muscoli?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="137"/>
+        <source>A mudança</source>
+        <translation>Il cambiamento</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="138"/>
+        <source>O que está nascendo</source>
+        <translation>Cosa sta nascendo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="139"/>
+        <source>O que está sendo inventado agora?</source>
+        <translation>Cosa si sta inventando adesso?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="140"/>
+        <source>Como o mundo vê a novidade</source>
+        <translation>Come il mondo vede la novità</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="141"/>
+        <source>Medo, entusiasmo, proibição?</source>
+        <translation>Paura, entusiasmo, divieto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="143"/>
+        <source>A forma</source>
+        <translation>La forma</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="144"/>
+        <source>O mundo</source>
+        <translation>Il mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="145"/>
+        <source>Plano, redondo, uma ilha no vazio, um entre muitos?</source>
+        <translation>Piatto, rotondo, un&apos;isola nel vuoto, uno tra tanti?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="146"/>
+        <source>O que há além do céu</source>
+        <translation>Cosa c&apos;è oltre il cielo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="147"/>
+        <source>Estrelas, deuses, outros mundos, nada?</source>
+        <translation>Stelle, dèi, altri mondi, niente?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="148"/>
+        <source>As leis</source>
+        <translation>Le leggi</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="149"/>
+        <source>Tempo e estações</source>
+        <translation>Tempo e stagioni</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="150"/>
+        <source>O tempo corre igual em todo lugar? Como são as estações?</source>
+        <translation>Il tempo scorre uguale ovunque? Come sono le stagioni?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="151"/>
+        <source>Depois da morte</source>
+        <translation>Dopo la morte</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="152"/>
+        <source>Para onde vai quem morre? Alguém já voltou?</source>
+        <translation>Dove va chi muore? Qualcuno è mai tornato?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="153"/>
+        <source>As forças</source>
+        <translation>Le forze</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="154"/>
+        <source>Deuses e forças</source>
+        <translation>Dèi e forze</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="155"/>
+        <source>Os deuses existem de verdade, ou só na fé?</source>
+        <translation>Gli dèi esistono davvero, o solo nella fede?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="157"/>
+        <source>Quem são</source>
+        <translation>Chi sono</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="158"/>
+        <source>Propósito</source>
+        <translation>Scopo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="159"/>
+        <source>Pra que essa organização existe?</source>
+        <translation>Perché esiste questa organizzazione?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="160"/>
+        <source>Como se entra</source>
+        <translation>Come si entra</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="161"/>
+        <source>Convite, prova, nascimento, compra?</source>
+        <translation>Invito, prova, nascita, acquisto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="162"/>
+        <source>Como se sai</source>
+        <translation>Come si esce</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="163"/>
+        <source>Dá pra sair? O que custa?</source>
+        <translation>Si può uscire? Quanto costa?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="166"/>
+        <source>Quais são os postos, de cima a baixo?</source>
+        <translation>Quali sono i gradi, dall&apos;alto in basso?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="167"/>
+        <source>Como se decide</source>
+        <translation>Come si decide</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="168"/>
+        <source>Quem dá a palavra final?</source>
+        <translation>Chi ha l&apos;ultima parola?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="169"/>
+        <source>Os segredos</source>
+        <translation>I segreti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="170"/>
+        <source>O que só os de dentro sabem</source>
+        <translation>Ciò che sanno solo quelli dentro</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="171"/>
+        <source>Qual é o segredo da casa?</source>
+        <translation>Qual è il segreto della casa?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="172"/>
+        <source>Sinais e símbolos</source>
+        <translation>Segni e simboli</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="173"/>
+        <source>Como um membro reconhece outro?</source>
+        <translation>Come un membro riconosce un altro?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="175"/>
+        <source>Quem herda</source>
+        <translation>Chi eredita</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="176"/>
+        <source>A regra</source>
+        <translation>La regola</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="177"/>
+        <source>Quem herda primeiro?</source>
+        <translation>Chi eredita per primo?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="178"/>
+        <source>Sem herdeiro</source>
+        <translation>Senza erede</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="179"/>
+        <source>Se a linha direta acaba, pra quem vai?</source>
+        <translation>Se la linea diretta finisce, a chi va?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="180"/>
+        <source>Mulheres herdam?</source>
+        <translation>Le donne ereditano?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="181"/>
+        <source>Herdam, herdam depois, ou nunca?</source>
+        <translation>Ereditano, ereditano dopo, o mai?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="182"/>
+        <source>As exceções</source>
+        <translation>Le eccezioni</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="183"/>
+        <source>Bastardos e adotados</source>
+        <translation>Bastardi e adottati</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="184"/>
+        <source>Contam na linha, ou não?</source>
+        <translation>Contano nella linea, o no?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="185"/>
+        <source>Herdeiro criança</source>
+        <translation>Erede bambino</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="186"/>
+        <source>Quem governa até ele crescer?</source>
+        <translation>Chi governa finché non cresce?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="187"/>
+        <source>A perda</source>
+        <translation>La perdita</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="188"/>
+        <source>Como se perde o direito</source>
+        <translation>Come si perde il diritto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="189"/>
+        <source>Crime, renúncia, loucura, exílio?</source>
+        <translation>Crimine, rinuncia, follia, esilio?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="191"/>
+        <source>Os mitos</source>
+        <translation>I miti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="192"/>
+        <source>A criação</source>
+        <translation>La creazione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="193"/>
+        <source>Como o mito conta o começo de tudo?</source>
+        <translation>Come racconta il mito l&apos;inizio di tutto?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="194"/>
+        <source>Heróis e monstros</source>
+        <translation>Eroi e mostri</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="195"/>
+        <source>Quem são as figuras das lendas?</source>
+        <translation>Chi sono le figure delle leggende?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="196"/>
+        <source>A verdade</source>
+        <translation>La verità</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="197"/>
+        <source>O que é verdade</source>
+        <translation>Cosa è vero</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="198"/>
+        <source>O que aconteceu mesmo, e o que é exagero? Só você sabe.</source>
+        <translation>Cosa è successo davvero, e cosa è esagerazione? Lo sai solo tu.</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="200"/>
+        <location filename="../src/SystemKit.cpp" line="252"/>
+        <source>Quem conta</source>
+        <translation>Chi le racconta</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="201"/>
+        <source>Quem guarda essas histórias, e quando elas são contadas?</source>
+        <translation>Chi custodisce queste storie, e quando vengono raccontate?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="204"/>
+        <source>O que é</source>
+        <translation>Cos&apos;è</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="205"/>
+        <source>Em uma frase, o que é este sistema?</source>
+        <translation>In una frase, cos&apos;è questo sistema?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="206"/>
+        <source>Como funciona</source>
+        <translation>Come funziona</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="207"/>
+        <source>Qual é o mecanismo, passo a passo?</source>
+        <translation>Qual è il meccanismo, passo dopo passo?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="209"/>
+        <source>Regras que não se quebram</source>
+        <translation>Regole che non si infrangono</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="210"/>
+        <source>O que nunca pode acontecer?</source>
+        <translation>Cosa non può mai succedere?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="211"/>
+        <source>Exceções</source>
+        <translation>Eccezioni</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="212"/>
+        <source>Quando a regra cede, e por quê?</source>
+        <translation>Quando la regola cede, e perché?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="214"/>
+        <source>Quem é afetado</source>
+        <translation>Chi ne è colpito</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="215"/>
+        <source>Quem vive sob este sistema, e o que sente?</source>
+        <translation>Chi vive sotto questo sistema, e cosa prova?</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="247"/>
+        <source>Praticantes</source>
+        <translation>Praticanti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="247"/>
+        <source>Quem exerce</source>
+        <translation>Chi lo esercita</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="248"/>
+        <source>Clero</source>
+        <translation>Clero</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="248"/>
+        <source>Quem está no topo</source>
+        <translation>Chi sta in cima</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="249"/>
+        <source>Quem lucra</source>
+        <translation>Chi ci guadagna</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="249"/>
+        <source>Comandantes</source>
+        <translation>Comandanti</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="250"/>
+        <source>Quem domina</source>
+        <translation>Chi lo domina</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="250"/>
+        <source>Quem estuda</source>
+        <translation>Chi lo studia</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="251"/>
+        <source>Membros</source>
+        <translation>Membri</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="251"/>
+        <source>Herdeiros</source>
+        <translation>Eredi</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="252"/>
+        <location filename="../src/SystemKit.cpp" line="253"/>
+        <source>Quem usa</source>
+        <translation>Chi lo usa</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemKit.cpp" line="333"/>
+        <location filename="../src/SystemKit.cpp" line="344"/>
+        <source>Art. %1</source>
+        <translation>Art. %1</translation>
+    </message>
+</context>
+<context>
+    <name>SystemRulesPane</name>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="349"/>
+        <source>Nome da seção</source>
+        <translation>Nome della sezione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="375"/>
+        <source>+ regra</source>
+        <translation>+ regola</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="375"/>
+        <source>Nova regra no fim desta seção</source>
+        <translation>Nuova regola alla fine di questa sezione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="376"/>
+        <location filename="../src/SystemRulesPane.cpp" line="519"/>
+        <source>Subir</source>
+        <translation>Sposta su</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="377"/>
+        <location filename="../src/SystemRulesPane.cpp" line="520"/>
+        <source>Descer</source>
+        <translation>Sposta giù</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="378"/>
+        <source>Apagar a seção e as regras dela (vão pra lixeira)</source>
+        <translation>Elimina la sezione e le sue regole (vanno nel cestino)</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="450"/>
+        <source>Sem título</source>
+        <translation>Senza titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="450"/>
+        <source>Título da regra</source>
+        <translation>Titolo della regola</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="456"/>
+        <source>Escreva a regra.</source>
+        <translation>Scrivi la regola.</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="472"/>
+        <source>1 trecho no manuscrito</source>
+        <translation>1 passaggio nel manoscritto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="472"/>
+        <source>%1 trechos no manuscrito</source>
+        <translation>%1 passaggi nel manoscritto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="517"/>
+        <source>+ abaixo</source>
+        <translation>+ sotto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="517"/>
+        <source>Nova regra logo abaixo</source>
+        <translation>Nuova regola subito sotto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="518"/>
+        <source>+ dentro</source>
+        <translation>+ dentro</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="518"/>
+        <source>Sub-regra dentro desta</source>
+        <translation>Sottoregola dentro questa</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="521"/>
+        <source>Segredo: fica fora das exportações</source>
+        <translation>Segreto: resta fuori dalle esportazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="521"/>
+        <source>Marcar como segredo</source>
+        <translation>Segna come segreto</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="523"/>
+        <source>Apagar (vai pra lixeira)</source>
+        <translation>Elimina (va nel cestino)</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="557"/>
+        <source>Vendo como o leitor vê. Regras secretas ficam de fora.</source>
+        <translation>Vista come la vede il lettore. Le regole segrete restano fuori.</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="565"/>
+        <source>Regras de %1</source>
+        <translation>Regole di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="570"/>
+        <source>1 regra</source>
+        <translation>1 regola</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="570"/>
+        <source>%1 regras</source>
+        <translation>%1 regole</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="571"/>
+        <source>em 1 seção</source>
+        <translation>in 1 sezione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="571"/>
+        <source>em %1 seções</source>
+        <translation>in %1 sezioni</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="586"/>
+        <source>“%1” foi pra lixeira.</source>
+        <translation>“%1” è finito nel cestino.</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="590"/>
+        <source>Desfazer</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="631"/>
+        <source>Nenhuma regra ainda.</source>
+        <translation>Ancora nessuna regola.</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="649"/>
+        <source>+ Regra</source>
+        <translation>+ Regola</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="650"/>
+        <source>+ Seção</source>
+        <translation>+ Sezione</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="768"/>
+        <source>Seção sem nome</source>
+        <translation>Sezione senza nome</translation>
+    </message>
+    <message>
+        <location filename="../src/SystemRulesPane.cpp" line="768"/>
+        <source>Regra sem título</source>
+        <translation>Regola senza titolo</translation>
     </message>
 </context>
 <context>
@@ -32889,8 +36499,8 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
 <context>
     <name>TerritorioWindow</name>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="735"/>
-        <location filename="../src/TerritorioWindow.cpp" line="855"/>
+        <location filename="../src/TerritorioWindow.cpp" line="737"/>
+        <location filename="../src/TerritorioWindow.cpp" line="858"/>
         <source>Criador de Mundos</source>
         <translation>Creatore di Mondi</translation>
     </message>
@@ -32903,7 +36513,7 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">—</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1884"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2097"/>
         <source>Nenhum evento marcado aqui ainda.</source>
         <translation>Nessun evento segnato qui per ora.</translation>
     </message>
@@ -32912,7 +36522,7 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">Nessuna menzione salvata per ora.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1964"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2177"/>
         <source>Excluir vínculo</source>
         <translation>Elimina legame</translation>
     </message>
@@ -32929,8 +36539,8 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">TERRITORI</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1133"/>
-        <location filename="../src/TerritorioWindow.cpp" line="1413"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1157"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1461"/>
         <source>+ Novo território</source>
         <translation>+ Nuovo territorio</translation>
     </message>
@@ -32947,7 +36557,7 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">MENZIONI</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1468"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1516"/>
         <source>+ Pasta</source>
         <translation>+ Cartella</translation>
     </message>
@@ -32956,7 +36566,7 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">Aggiungi cartella</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1469"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1517"/>
         <source>+ Documento</source>
         <translation>+ Documento</translation>
     </message>
@@ -32969,7 +36579,7 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">Elimina l&apos;elemento selezionato</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2059"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2282"/>
         <source>Novo território</source>
         <translation>Nuovo territorio</translation>
     </message>
@@ -32978,36 +36588,36 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <translation type="vanished">Nome:</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2211"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2434"/>
         <source>Trocar imagem…</source>
         <translation>Cambia immagine…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1895"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2212"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2108"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2435"/>
         <source>Vincular a…</source>
         <translation>Collega a…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1933"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2220"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2247"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2146"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2443"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2470"/>
         <source>Excluir território</source>
         <translation>Elimina territorio</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2234"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2457"/>
         <source>Escolher imagem</source>
         <translation>Scegli immagine</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="366"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2235"/>
+        <location filename="../src/TerritorioWindow.cpp" line="368"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2458"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp *.gif)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp *.gif)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2248"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2471"/>
         <source>Excluir o território &quot;%1&quot; e tudo o que ele contém?
 
 Essa ação não pode ser desfeita.</source>
@@ -33016,7 +36626,7 @@ Essa ação não pode ser desfeita.</source>
 Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1439"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1487"/>
         <source>Escreva a lore, o resumo ou a história deste território…</source>
         <translation>Scrivi la lore, il riassunto o la storia di questo territorio…</translation>
     </message>
@@ -33029,54 +36639,54 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Nessun territorio aperto. Seleziona un territorio qui sopra o creane uno nuovo per iniziare.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1340"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2036"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1388"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2259"/>
         <source>Editado em %1</source>
         <translation>Modificato il %1</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1457"/>
-        <location filename="../src/TerritorioWindow.cpp" line="1532"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1505"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1580"/>
         <source>Escreva aqui…</source>
         <translation>Scrivi qui…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2078"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2301"/>
         <source>Categoria</source>
         <translation>Categoria</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2128"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2351"/>
         <source>Adicionar Pasta filha</source>
         <translation>Aggiungi Cartella figlia</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2129"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2352"/>
         <source>Adicionar Documento filho</source>
         <translation>Aggiungi Documento figlio</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2138"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2361"/>
         <source>Excluir</source>
         <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2091"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2314"/>
         <source>Nova pasta</source>
         <translation>Nuova cartella</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2091"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2314"/>
         <source>Novo documento</source>
         <translation>Nuovo documento</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2191"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2414"/>
         <source>Excluir item</source>
         <translation>Elimina elemento</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2192"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2415"/>
         <source>Excluir este item e tudo o que ele contém?
 
 Essa ação não pode ser desfeita.</source>
@@ -33085,17 +36695,17 @@ Essa ação não pode ser desfeita.</source>
 Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1487"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1535"/>
         <source>Escreva a história compartilhada entre os dois territórios — guerras, alianças, passado…</source>
         <translation>Scrivi la storia condivisa tra i due territori — guerre, alleanze, passato…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2198"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2421"/>
         <source>Excluir nó</source>
         <translation>Elimina nodo</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2199"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2422"/>
         <source>Excluir este nó e todos os seus filhos?
 
 Essa ação não pode ser desfeita.</source>
@@ -33104,167 +36714,167 @@ Essa ação não pode ser desfeita.</source>
 Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="365"/>
-        <location filename="../src/TerritorioWindow.cpp" line="522"/>
+        <location filename="../src/TerritorioWindow.cpp" line="367"/>
+        <location filename="../src/TerritorioWindow.cpp" line="524"/>
         <source>Inserir imagem</source>
         <translation>Inserisci immagine</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="489"/>
+        <location filename="../src/TerritorioWindow.cpp" line="491"/>
         <source>Negrito (Ctrl+B)</source>
         <translation>Grassetto (Ctrl+B)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="491"/>
+        <location filename="../src/TerritorioWindow.cpp" line="493"/>
         <source>Itálico (Ctrl+I)</source>
         <translation>Corsivo (Ctrl+I)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="493"/>
+        <location filename="../src/TerritorioWindow.cpp" line="495"/>
         <source>Sublinhado (Ctrl+U)</source>
         <translation>Sottolineato (Ctrl+U)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="495"/>
+        <location filename="../src/TerritorioWindow.cpp" line="497"/>
         <source>Tachado</source>
         <translation>Barrato</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="497"/>
+        <location filename="../src/TerritorioWindow.cpp" line="499"/>
         <source>Indentar primeira linha do parágrafo</source>
         <translation>Rientro della prima riga del paragrafo</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="510"/>
+        <location filename="../src/TerritorioWindow.cpp" line="512"/>
         <source>Espaçamento de linhas e parágrafos</source>
         <translation>Spaziatura di righe e paragrafi</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="513"/>
+        <location filename="../src/TerritorioWindow.cpp" line="515"/>
         <source>Alinhar à esquerda</source>
         <translation>Allinea a sinistra</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="514"/>
+        <location filename="../src/TerritorioWindow.cpp" line="516"/>
         <source>Centralizar</source>
         <translation>Centra</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="515"/>
+        <location filename="../src/TerritorioWindow.cpp" line="517"/>
         <source>Alinhar à direita</source>
         <translation>Allinea a destra</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="521"/>
+        <location filename="../src/TerritorioWindow.cpp" line="523"/>
         <source>Modo foco</source>
         <translation>Modalità focus</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="668"/>
+        <location filename="../src/TerritorioWindow.cpp" line="670"/>
         <source>ENTRE LINHAS</source>
         <translation>INTERLINEA</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="670"/>
+        <location filename="../src/TerritorioWindow.cpp" line="672"/>
         <source>Simples (1.0)</source>
         <translation>Singola (1.0)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="670"/>
+        <location filename="../src/TerritorioWindow.cpp" line="672"/>
         <source>Justo (1.15)</source>
         <translation>Stretta (1.15)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="671"/>
+        <location filename="../src/TerritorioWindow.cpp" line="673"/>
         <source>Compacto (1.3)</source>
         <translation>Compatta (1.3)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="671"/>
+        <location filename="../src/TerritorioWindow.cpp" line="673"/>
         <source>Confortável (1.5)</source>
         <translation>Comoda (1.5)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="672"/>
+        <location filename="../src/TerritorioWindow.cpp" line="674"/>
         <source>Padrão (1.7)</source>
         <translation>Predefinita (1.7)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="672"/>
+        <location filename="../src/TerritorioWindow.cpp" line="674"/>
         <source>Amplo (1.9)</source>
         <translation>Ampia (1.9)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="673"/>
+        <location filename="../src/TerritorioWindow.cpp" line="675"/>
         <source>Espaçoso (2.2)</source>
         <translation>Spaziosa (2.2)</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="715"/>
+        <location filename="../src/TerritorioWindow.cpp" line="717"/>
         <source>ANTES DO PARÁGRAFO</source>
         <translation>PRIMA DEL PARAGRAFO</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="716"/>
+        <location filename="../src/TerritorioWindow.cpp" line="718"/>
         <source>DEPOIS DO PARÁGRAFO</source>
         <translation>DOPO IL PARAGRAFO</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="862"/>
+        <location filename="../src/TerritorioWindow.cpp" line="865"/>
         <source>Lugares</source>
         <translation>Luoghi</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1162"/>
-        <location filename="../src/TerritorioWindow.cpp" line="1413"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1186"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1461"/>
         <source>+ Novo sistema</source>
         <translation>+ Nuovo sistema</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1390"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1438"/>
         <source>Mais opções</source>
         <translation>Altre opzioni</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1511"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1559"/>
         <source>Escreva um resumo, parecer ou introdução deste sistema…</source>
         <translation>Scrivi un riassunto, una panoramica o un&apos;introduzione per questo sistema…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1543"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1591"/>
         <source>+ Regra</source>
         <translation>+ Regola</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1544"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1592"/>
         <source>+ Seção</source>
         <translation>+ Sezione</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1713"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2227"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2266"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1925"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2450"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2489"/>
         <source>Excluir sistema</source>
         <translation>Elimina sistema</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2059"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2282"/>
         <source>Nome do território</source>
         <translation>Nome del territorio</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2059"/>
-        <location filename="../src/TerritorioWindow.cpp" line="2078"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2282"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2301"/>
         <source>Criar</source>
         <translation>Crea</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2077"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2300"/>
         <source>Novo sistema</source>
         <translation>Nuovo sistema</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2077"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2300"/>
         <source>Nome do sistema</source>
         <translation>Nome del sistema</translation>
     </message>
@@ -33273,52 +36883,52 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Categoria:</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2109"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2332"/>
         <source>Nova regra</source>
         <translation>Nuova regola</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2109"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2332"/>
         <source>Nova seção</source>
         <translation>Nuova sezione</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2131"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2354"/>
         <source>Adicionar Regra filha</source>
         <translation>Aggiungi Regola figlia</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2132"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2355"/>
         <source>Adicionar Seção filha</source>
         <translation>Aggiungi Sezione figlia</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2136"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2359"/>
         <source>Tags…</source>
         <translation>Tag…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2148"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2371"/>
         <source>Tags: guerra, monarquia, linhagem…</source>
         <translation>Tag: guerra, monarchia, stirpe…</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2149"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2372"/>
         <source>Palavras livres pra achar isso depois. No mapa, o Explorar filtra por elas.</source>
         <translation>Parole libere per ritrovarlo dopo. Sulla mappa, Esplora filtra per tag.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2182"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2405"/>
         <source>Tags</source>
         <translation>Tag</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2182"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2405"/>
         <source>Tags de “%1”</source>
         <translation>Tag di «%1»</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2267"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2490"/>
         <source>Excluir o sistema &quot;%1&quot; e todos os seus nós?
 
 Essa ação não pode ser desfeita.</source>
@@ -33327,325 +36937,350 @@ Essa ação não pode ser desfeita.</source>
 Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2290"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2513"/>
         <source>Território</source>
         <translation>Territorio</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2302"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2525"/>
         <source>Sistema</source>
         <translation>Sistema</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="2313"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2536"/>
         <source>Nada encontrado.</source>
         <translation>Nessun risultato.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="863"/>
-        <location filename="../src/TerritorioWindow.cpp" line="1875"/>
+        <location filename="../src/TerritorioWindow.cpp" line="866"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2088"/>
         <source>Sistemas</source>
         <translation>Sistemi</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="878"/>
+        <location filename="../src/TerritorioWindow.cpp" line="881"/>
         <source>Buscar lugar, sistema, regra ou documento</source>
         <translation>Cerca luogo, sistema, regola o documento</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="882"/>
+        <location filename="../src/TerritorioWindow.cpp" line="885"/>
         <source>Mapa</source>
         <translation>Mappa</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="885"/>
+        <location filename="../src/TerritorioWindow.cpp" line="888"/>
         <source>Abrir o mapa do mundo</source>
         <translation>Apri la mappa del tuo mondo</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1382"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1430"/>
         <source>Tags: %1</source>
         <translation>Tag: %1</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1402"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1450"/>
         <source>Nenhum território ainda</source>
         <translation>Ancora nessun territorio</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1402"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1450"/>
         <source>Nenhum sistema ainda</source>
         <translation>Ancora nessun sistema</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1407"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1455"/>
         <source>Territórios são os lugares do seu mundo: reinos, cidades, casas. Cada um vira um verbete com documentos, vizinhos e quem é de lá.</source>
         <translation>I territori sono i luoghi del tuo mondo: regni, città, case. Ognuno diventa una voce con documenti, vicini e chi viene da lì.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1408"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1456"/>
         <source>Sistemas são as regras do seu mundo: magia, política, religião. Cada um vira um verbete com artigos, espectro e onde vale.</source>
         <translation>I sistemi sono le regole del tuo mondo: magia, politica, religione. Ognuno diventa una voce con articoli, spettro e dove vale.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1424"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1472"/>
         <source>Território · 1 vizinho</source>
         <translation>Territorio · 1 vicino</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1424"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1472"/>
         <source>Território · %1 vizinhos</source>
         <translation>Territorio · %1 vicini</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1480"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1528"/>
         <source>Vínculo entre territórios</source>
         <translation>Legame tra territori</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1520"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1568"/>
         <source>Art. %1</source>
         <translation>Art. %1</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1588"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1800"/>
         <source>Remover menção</source>
         <translation>Rimuovi menzione</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1603"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1815"/>
         <source>Espectro</source>
         <translation>Spettro</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1641"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1853"/>
         <source>Favorece</source>
         <translation>Favorisce</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1642"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1854"/>
         <source>Exige</source>
         <translation>Richiede</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1644"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1856"/>
         <source>Ver menos</source>
         <translation>Mostra meno</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1644"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1856"/>
         <source>Ver todos</source>
         <translation>Mostra tutti</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1656"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1868"/>
         <source>Vale em</source>
         <translation>Vale in</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1662"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1874"/>
         <source>Global: vale no mundo inteiro.</source>
         <translation>Globale: vale in tutto il mondo.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1666"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1878"/>
         <source>Escolher territórios</source>
         <translation>Scegli territori</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1690"/>
-        <location filename="../src/TerritorioWindow.cpp" line="1913"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1902"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2126"/>
         <source>No livro</source>
         <translation>Nel libro</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1693"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1905"/>
         <source>Nenhuma menção ainda. Selecione um trecho no livro e use &quot;Salvar como menção ao sistema&quot;.</source>
         <translation>Ancora nessuna menzione. Seleziona un passaggio nel libro e usa &quot;Salva come menzione del sistema&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1703"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1915"/>
         <source>ao lado de uma seção</source>
         <translation>accanto a una sezione</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1703"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1915"/>
         <source>ao lado do Art. %1</source>
         <translation>accanto all’Art. %1</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1731"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1943"/>
         <source>Trocar imagem</source>
         <translation>Cambia immagine</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1834"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2047"/>
         <source>Escrever o vínculo</source>
         <translation>Scrivi il legame</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1834"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2047"/>
         <source>Ler o vínculo</source>
         <translation>Leggi il legame</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1842"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2055"/>
         <source>Nenhum vínculo ainda.</source>
         <translation>Ancora nessun legame.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1843"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2056"/>
         <source>Vizinhos</source>
         <translation>Vicini</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1854"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2067"/>
         <source>nasceu e mora aqui</source>
         <translation>è nato e vive qui</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1854"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2067"/>
         <source>nasceu aqui</source>
         <translation>è nato qui</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1854"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2067"/>
         <source>mora aqui</source>
         <translation>vive qui</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1860"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2073"/>
         <source>Gente daqui</source>
         <translation>Gente di qui</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1860"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2073"/>
         <source>Ninguém com origem ou local aqui.</source>
         <translation>Nessuno originario di qui o che vive qui.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1870"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2083"/>
         <source> · global</source>
         <translation> · globale</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1875"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2088"/>
         <source>Nenhum sistema vale aqui.</source>
         <translation>Nessun sistema vale qui.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1887"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2100"/>
         <source>+ %1 eventos</source>
         <translation>+ %1 eventi</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1888"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2101"/>
         <source>Na Timeline</source>
         <translation>Nella Timeline</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1916"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2129"/>
         <source>Nenhuma menção ainda. Selecione um trecho no livro e use &quot;Salvar como menção ao Território&quot;.</source>
         <translation>Ancora nessuna menzione. Seleziona un passaggio nel libro e usa &quot;Salva come menzione del Territorio&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/TerritorioWindow.cpp" line="1942"/>
+        <location filename="../src/TerritorioWindow.cpp" line="2155"/>
         <source>Entre</source>
         <translation>Tra</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1718"/>
         <source>População e governo</source>
         <translation>Popolazione e governo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1719"/>
         <source>População</source>
         <translation>Popolazione</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1719"/>
         <source>Quantos vivem aqui?</source>
         <translation>Quanti vivono qui?</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1720"/>
         <source>Povos e culturas</source>
         <translation>Popoli e culture</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1720"/>
         <source>Quem vive aqui?</source>
         <translation>Chi vive qui?</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1721"/>
         <source>Governo</source>
         <translation>Governo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1721"/>
         <source>Forma de governo</source>
         <translation>Forma di governo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1722"/>
         <source>Liderança</source>
         <translation>Leadership</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1722"/>
         <source>Quem governa?</source>
         <translation>Chi governa?</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1723"/>
         <source>Território e recursos</source>
         <translation>Territorio e risorse</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1724"/>
         <source>Clima</source>
         <translation>Clima</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1724"/>
         <source>Clima predominante</source>
         <translation>Clima predominante</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1725"/>
         <source>Economia</source>
         <translation>Economia</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1725"/>
         <source>Produção, comércio e recursos</source>
         <translation>Produzione, commercio e risorse</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1726"/>
         <source>Forças militares</source>
         <translation>Forze militari</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1726"/>
         <source>Tropas, defesa e organização</source>
         <translation>Truppe, difesa e organizzazione</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1735"/>
         <source>Nome do campo</source>
         <translation>Nome del campo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1735"/>
         <source>Nome do campo personalizado</source>
         <translation>Nome del campo personalizzato</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1738"/>
+        <location filename="../src/TerritorioWindow.cpp" line="1752"/>
         <source>Remover campo</source>
         <translation>Rimuovi campo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1742"/>
         <source>Preencher…</source>
         <translation>Compila…</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1742"/>
         <source>Valor do campo personalizado</source>
         <translation>Valore del campo personalizzato</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1752"/>
         <source>Remover este campo e seu conteúdo?</source>
         <translation>Rimuovere questo campo e il suo contenuto?</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="1760"/>
         <source>+ Adicionar campo</source>
         <translation>+ Aggiungi campo</translation>
     </message>
     <message>
+        <location filename="../src/TerritorioWindow.cpp" line="996"/>
         <source>Arraste para ajustar a largura da ficha</source>
         <translation>Trascina per regolare la larghezza della scheda</translation>
     </message>
@@ -34699,13 +38334,13 @@ Questa azione non può essere annullata.</translation>
 <context>
     <name>ThemesPanel</name>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="841"/>
-        <location filename="../src/ThemesPanel.cpp" line="920"/>
+        <location filename="../src/ThemesPanel.cpp" line="843"/>
+        <location filename="../src/ThemesPanel.cpp" line="922"/>
         <source>Temas</source>
         <translation>Temi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1045"/>
+        <location filename="../src/ThemesPanel.cpp" line="1047"/>
         <source>Padrão</source>
         <translation>Predefinito</translation>
     </message>
@@ -34722,17 +38357,17 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Duplica</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1661"/>
+        <location filename="../src/ThemesPanel.cpp" line="1663"/>
         <source>Editar</source>
         <translation>Modifica</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1766"/>
+        <location filename="../src/ThemesPanel.cpp" line="1768"/>
         <source>Excluir</source>
         <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1758"/>
+        <location filename="../src/ThemesPanel.cpp" line="1760"/>
         <source>Exportar</source>
         <translation>Esporta</translation>
     </message>
@@ -34741,44 +38376,44 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Salva questo tema in un file da dare a un&apos;altra persona.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1967"/>
+        <location filename="../src/ThemesPanel.cpp" line="1969"/>
         <source>Importar</source>
         <translation>Importa</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1409"/>
+        <location filename="../src/ThemesPanel.cpp" line="1411"/>
         <source>Abrir um tema que você recebeu de outra pessoa.</source>
         <translation>Apri un tema che hai ricevuto da un&apos;altra persona.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1410"/>
+        <location filename="../src/ThemesPanel.cpp" line="1412"/>
         <source>Fechar</source>
         <translation>Chiudi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1363"/>
-        <location filename="../src/ThemesPanel.cpp" line="1660"/>
+        <location filename="../src/ThemesPanel.cpp" line="1365"/>
+        <location filename="../src/ThemesPanel.cpp" line="1662"/>
         <source>Aplicar</source>
         <translation>Applica</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1151"/>
+        <location filename="../src/ThemesPanel.cpp" line="1153"/>
         <source>Troca automática por horário</source>
         <translation>Cambio automatico in base all&apos;orario</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1145"/>
-        <location filename="../src/ThemesPanel.cpp" line="1154"/>
+        <location filename="../src/ThemesPanel.cpp" line="1147"/>
+        <location filename="../src/ThemesPanel.cpp" line="1156"/>
         <source>Alterna sozinho entre um tema diurno e um noturno, nos horários que você definir.</source>
         <translation>Alterna da solo tra un tema diurno e uno notturno, negli orari che imposti.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1163"/>
+        <location filename="../src/ThemesPanel.cpp" line="1165"/>
         <source>Diurno</source>
         <translation>Giorno</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1170"/>
+        <location filename="../src/ThemesPanel.cpp" line="1172"/>
         <source>Noturno</source>
         <translation>Notte</translation>
     </message>
@@ -34787,17 +38422,17 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Seleziona un tema nella griglia qui sopra e spunta qui per impostarlo.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1183"/>
+        <location filename="../src/ThemesPanel.cpp" line="1185"/>
         <source>Trocar pro diurno às</source>
         <translation>Passa al tema diurno alle</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1190"/>
+        <location filename="../src/ThemesPanel.cpp" line="1192"/>
         <source>Trocar pro noturno às</source>
         <translation>Passa al tema notturno alle</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1660"/>
+        <location filename="../src/ThemesPanel.cpp" line="1662"/>
         <source>Em uso</source>
         <translation>In uso</translation>
     </message>
@@ -34814,7 +38449,7 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">Cerca tema per nome…</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="939"/>
+        <location filename="../src/ThemesPanel.cpp" line="941"/>
         <source>Todos</source>
         <translation>Tutti</translation>
     </message>
@@ -34823,37 +38458,37 @@ Questa azione non può essere annullata.</translation>
         <translation type="vanished">♥ Preferiti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="941"/>
+        <location filename="../src/ThemesPanel.cpp" line="943"/>
         <source>Claros</source>
         <translation>Chiari</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="942"/>
+        <location filename="../src/ThemesPanel.cpp" line="944"/>
         <source>Amarelados</source>
         <translation>Giallastri</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="943"/>
+        <location filename="../src/ThemesPanel.cpp" line="945"/>
         <source>Escuros</source>
         <translation>Scuri</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="944"/>
+        <location filename="../src/ThemesPanel.cpp" line="946"/>
         <source>Coloridos</source>
         <translation>Colorati</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="945"/>
+        <location filename="../src/ThemesPanel.cpp" line="947"/>
         <source>Estampados</source>
         <translation>Con motivi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1547"/>
+        <location filename="../src/ThemesPanel.cpp" line="1549"/>
         <source>Nenhum tema encontrado.</source>
         <translation>Nessun tema trovato.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1497"/>
+        <location filename="../src/ThemesPanel.cpp" line="1499"/>
         <source>Nenhum favorito ainda.
 Clique no coração de um tema pra marcá-lo.</source>
         <translation>Nessun preferito per ora.
@@ -34866,33 +38501,33 @@ Use &quot;Duplicar&quot; em um tema padrão pra começar.</source>
 Usa &quot;Duplica&quot; su un tema predefinito per iniziare.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1492"/>
+        <location filename="../src/ThemesPanel.cpp" line="1494"/>
         <source>Nenhum tema nessa categoria.</source>
         <translation>Nessun tema in questa categoria.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1611"/>
+        <location filename="../src/ThemesPanel.cpp" line="1613"/>
         <source>🐈‍⬛ Esse theme foi feito inspirado no gato preto e calmo como a noite — Tifu, O Sábio.</source>
         <translation>🐈‍⬛ Questo tema è ispirato al gatto nero, calmo come la notte — Tifu, il Saggio.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1614"/>
+        <location filename="../src/ThemesPanel.cpp" line="1616"/>
         <source>🐈 Esse theme foi feito inspirado na hiperatividade e inquietação do melhor gato laranja — Tommy, O Temível.</source>
         <translation>🐈 Questo tema è ispirato all&apos;iperattività e all&apos;irrequietezza del miglior gatto rosso — Tommy, il Temibile.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2304"/>
+        <location filename="../src/ThemesPanel.cpp" line="2306"/>
         <source>Hora real (a luz acompanha o relógio)</source>
         <translation>Ora reale (la luce segue l&apos;orologio)</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1625"/>
+        <location filename="../src/ThemesPanel.cpp" line="1627"/>
         <source>Esse theme tem apenas fins estéticos e não busca incentivar o fumo. Cigarro causa câncer e outros problemas de saúde. No Brasil, você não está sozinho. Para obter ajuda, ligue: 136</source>
         <translation>Questo tema ha solo fini estetici e non intende incoraggiare il fumo. Il fumo provoca il cancro e altri problemi di salute. In Brasile, non sei solo. Per ricevere aiuto, chiama: 136</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="285"/>
-        <location filename="../src/ThemesPanel.cpp" line="1806"/>
+        <location filename="../src/ThemesPanel.cpp" line="287"/>
+        <location filename="../src/ThemesPanel.cpp" line="1808"/>
         <source>Novo tema</source>
         <translation>Nuovo tema</translation>
     </message>
@@ -34921,175 +38556,175 @@ Usa &quot;Duplica&quot; su un tema predefinito per iniziare.</translation>
         <translation>molto tenue</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="333"/>
-        <location filename="../src/ThemesPanel.cpp" line="509"/>
+        <location filename="../src/ThemesPanel.cpp" line="335"/>
+        <location filename="../src/ThemesPanel.cpp" line="511"/>
         <source>EM USO</source>
         <translation>IN USO</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="930"/>
+        <location filename="../src/ThemesPanel.cpp" line="932"/>
         <source>Buscar tema</source>
         <translation>Cerca tema</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="940"/>
+        <location filename="../src/ThemesPanel.cpp" line="942"/>
         <source>Favoritos</source>
         <translation>Preferiti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="969"/>
+        <location filename="../src/ThemesPanel.cpp" line="971"/>
         <source>Meus temas</source>
         <translation>I miei temi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="970"/>
-        <location filename="../src/ThemesPanel.cpp" line="1142"/>
+        <location filename="../src/ThemesPanel.cpp" line="972"/>
+        <location filename="../src/ThemesPanel.cpp" line="1144"/>
         <source>Dia e noite</source>
         <translation>Giorno e notte</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1007"/>
+        <location filename="../src/ThemesPanel.cpp" line="1009"/>
         <source>Tudo</source>
         <translation>Tutto</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1008"/>
+        <location filename="../src/ThemesPanel.cpp" line="1010"/>
         <source>✦  Novidades</source>
         <translation>✦  Novità</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1009"/>
+        <location filename="../src/ThemesPanel.cpp" line="1011"/>
         <source>↺  Últimos usados</source>
         <translation>↺  Usati di recente</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1042"/>
+        <location filename="../src/ThemesPanel.cpp" line="1044"/>
         <source>Mais recentes</source>
         <translation>Più recenti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1043"/>
+        <location filename="../src/ThemesPanel.cpp" line="1045"/>
         <source>Mais antigos</source>
         <translation>Più vecchi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1044"/>
+        <location filename="../src/ThemesPanel.cpp" line="1046"/>
         <source>A–Z</source>
         <translation>A–Z</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1052"/>
+        <location filename="../src/ThemesPanel.cpp" line="1054"/>
         <source>Ordem: %1  ▾</source>
         <translation>Ordine: %1  ▾</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1062"/>
+        <location filename="../src/ThemesPanel.cpp" line="1064"/>
         <source>A ordem do Qenna, com as recomendações de cada categoria primeiro</source>
         <translation>L&apos;ordine di Qenna, con i consigli di ogni categoria per primi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1063"/>
+        <location filename="../src/ThemesPanel.cpp" line="1065"/>
         <source>Os temas mais novos primeiro, pela versão em que saíram</source>
         <translation>Prima i temi più nuovi, in base alla versione in cui sono usciti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1064"/>
+        <location filename="../src/ThemesPanel.cpp" line="1066"/>
         <source>Os temas mais antigos primeiro, pela versão em que saíram</source>
         <translation>Prima i temi più vecchi, in base alla versione in cui sono usciti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1065"/>
+        <location filename="../src/ThemesPanel.cpp" line="1067"/>
         <source>Pelo nome, em ordem alfabética</source>
         <translation>Per nome, in ordine alfabetico</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1231"/>
-        <location filename="../src/ThemesPanel.cpp" line="1429"/>
+        <location filename="../src/ThemesPanel.cpp" line="1233"/>
+        <location filename="../src/ThemesPanel.cpp" line="1431"/>
         <source>Escrita</source>
         <translation>Scrittura</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1231"/>
-        <location filename="../src/ThemesPanel.cpp" line="1429"/>
+        <location filename="../src/ThemesPanel.cpp" line="1233"/>
+        <location filename="../src/ThemesPanel.cpp" line="1431"/>
         <source>Gavetas</source>
         <translation>Cassetti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1231"/>
-        <location filename="../src/ThemesPanel.cpp" line="1429"/>
+        <location filename="../src/ThemesPanel.cpp" line="1233"/>
+        <location filename="../src/ThemesPanel.cpp" line="1431"/>
         <source>Editor</source>
         <translation>Editor</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1281"/>
+        <location filename="../src/ThemesPanel.cpp" line="1283"/>
         <source>Favoritar</source>
         <translation>Aggiungi ai preferiti</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1530"/>
+        <location filename="../src/ThemesPanel.cpp" line="1532"/>
         <source>✦  Novidades  %1</source>
         <translation>✦  Novità  %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1531"/>
+        <location filename="../src/ThemesPanel.cpp" line="1533"/>
         <source>↺  Últimos usados  %1</source>
         <translation>↺  Usati di recente  %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1539"/>
+        <location filename="../src/ThemesPanel.cpp" line="1541"/>
         <source>Nenhum tema novo aqui.</source>
         <translation>Nessun tema nuovo qui.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1540"/>
+        <location filename="../src/ThemesPanel.cpp" line="1542"/>
         <source>Nenhum tema usado aqui ainda.
 Os que você aplicar aparecem nesta lista, o último primeiro.</source>
         <translation>Nessun tema usato qui finora.
 Quelli che applichi compaiono in questa lista, l&apos;ultimo per primo.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1592"/>
+        <location filename="../src/ThemesPanel.cpp" line="1594"/>
         <source>por %1</source>
         <translation>di %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1599"/>
+        <location filename="../src/ThemesPanel.cpp" line="1601"/>
         <source>Foto de %1</source>
         <translation>Foto di %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1600"/>
+        <location filename="../src/ThemesPanel.cpp" line="1602"/>
         <source>Foto de %1 no %2</source>
         <translation>Foto di %1 su %2</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1607"/>
+        <location filename="../src/ThemesPanel.cpp" line="1609"/>
         <source>Recomendação do desenvolvedor</source>
         <translation>Consigliato dallo sviluppatore</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1606"/>
+        <location filename="../src/ThemesPanel.cpp" line="1608"/>
         <source>Escolha do Tony</source>
         <translation>Scelta di Tony</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1369"/>
-        <location filename="../src/ThemesPanel.cpp" line="1661"/>
+        <location filename="../src/ThemesPanel.cpp" line="1371"/>
+        <location filename="../src/ThemesPanel.cpp" line="1663"/>
         <source>Personalizar</source>
         <translation>Personalizza</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1795"/>
+        <location filename="../src/ThemesPanel.cpp" line="1797"/>
         <source>Tifu, O Sábio</source>
         <translation>Tifu, il Saggio</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1795"/>
+        <location filename="../src/ThemesPanel.cpp" line="1797"/>
         <source>Tommy, O Temível</source>
         <translation>Tommy, il Temibile</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1310"/>
+        <location filename="../src/ThemesPanel.cpp" line="1312"/>
         <source>Contraste</source>
         <translation>Contrasto</translation>
     </message>
@@ -35102,42 +38737,42 @@ Quelli che applichi compaiono in questa lista, l&apos;ultimo per primo.</transla
         <translation type="vanished">Usati di recente</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1008"/>
+        <location filename="../src/ThemesPanel.cpp" line="1010"/>
         <source>Temas adicionados recentemente: os desta versão e os da anterior</source>
         <translation>Temi aggiunti di recente: quelli di questa versione e della precedente</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1009"/>
+        <location filename="../src/ThemesPanel.cpp" line="1011"/>
         <source>Os temas que você aplicou por último</source>
         <translation>I temi che hai applicato per ultimi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1321"/>
+        <location filename="../src/ThemesPanel.cpp" line="1323"/>
         <source>Texto</source>
         <translation>Testo</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1323"/>
+        <location filename="../src/ThemesPanel.cpp" line="1325"/>
         <source>Texto apagado</source>
         <translation>Testo attenuato</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1352"/>
+        <location filename="../src/ThemesPanel.cpp" line="1354"/>
         <source>Parecidos com este</source>
         <translation>Simili a questo</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1384"/>
+        <location filename="../src/ThemesPanel.cpp" line="1386"/>
         <source>Mais ações</source>
         <translation>Altre azioni</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1407"/>
+        <location filename="../src/ThemesPanel.cpp" line="1409"/>
         <source>Importar…</source>
         <translation>Importa…</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1444"/>
+        <location filename="../src/ThemesPanel.cpp" line="1446"/>
         <source>Fechar ✕</source>
         <translation>Chiudi ✕</translation>
     </message>
@@ -35152,55 +38787,55 @@ Os que você aplicar aparecem aqui, o último primeiro.</source>
 Quelli che applichi compaiono qui, l&apos;ultimo per primo.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1646"/>
-        <location filename="../src/ThemesPanel.cpp" line="1647"/>
+        <location filename="../src/ThemesPanel.cpp" line="1648"/>
+        <location filename="../src/ThemesPanel.cpp" line="1649"/>
         <source>em uso %1</source>
         <translation>in uso %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1668"/>
+        <location filename="../src/ThemesPanel.cpp" line="1670"/>
         <source>Em uso:</source>
         <translation>In uso:</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1757"/>
+        <location filename="../src/ThemesPanel.cpp" line="1759"/>
         <source>Editar uma cópia</source>
         <translation>Modifica una copia</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1762"/>
+        <location filename="../src/ThemesPanel.cpp" line="1764"/>
         <source>Só temas seus. Pra compartilhar este, edite uma cópia e exporte a cópia.</source>
         <translation>Solo i tuoi temi. Per condividere questo, modificane una copia ed esporta la copia.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1824"/>
-        <location filename="../src/ThemesPanel.cpp" line="1988"/>
+        <location filename="../src/ThemesPanel.cpp" line="1826"/>
+        <location filename="../src/ThemesPanel.cpp" line="1990"/>
         <source>%1 (cópia)</source>
         <translation>%1 (copia)</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1853"/>
+        <location filename="../src/ThemesPanel.cpp" line="1855"/>
         <source>Excluir tema</source>
         <translation>Elimina tema</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1854"/>
+        <location filename="../src/ThemesPanel.cpp" line="1856"/>
         <source>Excluir este tema personalizado? Esta ação não pode ser desfeita.</source>
         <translation>Eliminare questo tema personalizzato? Questa azione non può essere annullata.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1891"/>
-        <location filename="../src/ThemesPanel.cpp" line="1896"/>
+        <location filename="../src/ThemesPanel.cpp" line="1893"/>
+        <location filename="../src/ThemesPanel.cpp" line="1898"/>
         <source>Exportar tema</source>
         <translation>Esporta tema</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1906"/>
+        <location filename="../src/ThemesPanel.cpp" line="1908"/>
         <source>Tema exportado</source>
         <translation>Tema esportato</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1907"/>
+        <location filename="../src/ThemesPanel.cpp" line="1909"/>
         <source>“%1” foi salvo em:
 %2
 
@@ -35211,164 +38846,164 @@ Esse arquivo pode ser enviado pra qualquer pessoa que use o Qenna.</source>
 Puoi inviare questo file a chiunque usi Qenna.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1914"/>
-        <location filename="../src/ThemesPanel.cpp" line="1922"/>
-        <location filename="../src/ThemesPanel.cpp" line="1951"/>
-        <location filename="../src/ThemesPanel.cpp" line="1996"/>
+        <location filename="../src/ThemesPanel.cpp" line="1916"/>
+        <location filename="../src/ThemesPanel.cpp" line="1924"/>
+        <location filename="../src/ThemesPanel.cpp" line="1953"/>
+        <location filename="../src/ThemesPanel.cpp" line="1998"/>
         <source>Importar tema</source>
         <translation>Importa tema</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1938"/>
+        <location filename="../src/ThemesPanel.cpp" line="1940"/>
         <source>&lt;b&gt;%1&lt;/b&gt;</source>
         <translation>&lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1940"/>
+        <location filename="../src/ThemesPanel.cpp" line="1942"/>
         <source>&lt;br&gt;por %1</source>
         <translation>&lt;br&gt;di %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1945"/>
+        <location filename="../src/ThemesPanel.cpp" line="1947"/>
         <source>Licença: %1</source>
         <translation>Licenza: %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1959"/>
+        <location filename="../src/ThemesPanel.cpp" line="1961"/>
         <source>Você já tem este tema (versão %1). O arquivo traz a versão %2.</source>
         <translation>Hai già questo tema (versione %1). Il file contiene la versione %2.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1961"/>
+        <location filename="../src/ThemesPanel.cpp" line="1963"/>
         <source>Substituir</source>
         <translation>Sostituisci</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1962"/>
+        <location filename="../src/ThemesPanel.cpp" line="1964"/>
         <source>Manter os dois</source>
         <translation>Mantieni entrambi</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="1963"/>
-        <location filename="../src/ThemesPanel.cpp" line="1968"/>
+        <location filename="../src/ThemesPanel.cpp" line="1965"/>
+        <location filename="../src/ThemesPanel.cpp" line="1970"/>
         <source>Cancelar</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2129"/>
-        <location filename="../src/ThemesPanel.cpp" line="2132"/>
+        <location filename="../src/ThemesPanel.cpp" line="2131"/>
+        <location filename="../src/ThemesPanel.cpp" line="2134"/>
         <source>— %1</source>
         <translation>— %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2130"/>
-        <location filename="../src/ThemesPanel.cpp" line="2133"/>
+        <location filename="../src/ThemesPanel.cpp" line="2132"/>
+        <location filename="../src/ThemesPanel.cpp" line="2135"/>
         <source>— nenhum tema definido</source>
         <translation>— nessun tema impostato</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2135"/>
+        <location filename="../src/ThemesPanel.cpp" line="2137"/>
         <source>Diurno e Noturno valem pro tema selecionado, o da prévia à direita (agora: %1). Pra escolher outro, clique nele em Todos ou numa categoria e volte aqui.</source>
         <translation>Giorno e Notte valgono per il tema selezionato, quello nell&apos;anteprima a destra (ora: %1). Per sceglierne un altro, cliccalo in Tutti o in una categoria e torna qui.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="946"/>
+        <location filename="../src/ThemesPanel.cpp" line="948"/>
         <source>Animados</source>
         <translation>Animati</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2272"/>
+        <location filename="../src/ThemesPanel.cpp" line="2274"/>
         <source>Animação</source>
         <translation>Animazione</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2299"/>
+        <location filename="../src/ThemesPanel.cpp" line="2301"/>
         <source>Hora</source>
         <translation>Ora del giorno</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2300"/>
+        <location filename="../src/ThemesPanel.cpp" line="2302"/>
         <source>Do tema</source>
         <translation>Del tema</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2300"/>
+        <location filename="../src/ThemesPanel.cpp" line="2302"/>
         <source>Dia</source>
         <translation>Giorno</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2301"/>
+        <location filename="../src/ThemesPanel.cpp" line="2303"/>
         <source>Entardecer</source>
         <translation>Tramonto</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2301"/>
+        <location filename="../src/ThemesPanel.cpp" line="2303"/>
         <source>Noite</source>
         <translation>Notte</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2310"/>
+        <location filename="../src/ThemesPanel.cpp" line="2312"/>
         <source>Este tema tem a própria luz.</source>
         <translation>Questo tema ha una luce propria.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2314"/>
         <location filename="../src/ThemesPanel.cpp" line="2316"/>
+        <location filename="../src/ThemesPanel.cpp" line="2318"/>
         <source>Chuva</source>
         <translation>Pioggia</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2315"/>
+        <location filename="../src/ThemesPanel.cpp" line="2317"/>
         <source>Nenhuma</source>
         <translation>Nessuna</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2315"/>
+        <location filename="../src/ThemesPanel.cpp" line="2317"/>
         <source>Garoa</source>
         <translation>Pioggerella</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2316"/>
+        <location filename="../src/ThemesPanel.cpp" line="2318"/>
         <source>Tempestade</source>
         <translation>Temporale</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2320"/>
+        <location filename="../src/ThemesPanel.cpp" line="2322"/>
         <source>Camadas</source>
         <translation>Livelli</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2326"/>
+        <location filename="../src/ThemesPanel.cpp" line="2328"/>
         <source>Estrelas</source>
         <translation>Stelle</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2326"/>
+        <location filename="../src/ThemesPanel.cpp" line="2328"/>
         <source>Neblina</source>
         <translation>Nebbia</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2326"/>
+        <location filename="../src/ThemesPanel.cpp" line="2328"/>
         <source>Folhas</source>
         <translation>Foglie</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2327"/>
+        <location filename="../src/ThemesPanel.cpp" line="2329"/>
         <source>Pétalas</source>
         <translation>Petali</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2327"/>
+        <location filename="../src/ThemesPanel.cpp" line="2329"/>
         <source>Vaga-lumes</source>
         <translation>Lucciole</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2327"/>
+        <location filename="../src/ThemesPanel.cpp" line="2329"/>
         <source>Neve</source>
         <translation>Neve</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2345"/>
+        <location filename="../src/ThemesPanel.cpp" line="2347"/>
         <source>Voltar ao padrão do tema</source>
         <translation>Torna al predefinito del tema</translation>
     </message>
@@ -39002,6 +42637,717 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
 </context>
 <context>
+    <name>WorldArticles</name>
+    <message>
+        <location filename="../src/WorldArticles.cpp" line="107"/>
+        <location filename="../src/WorldArticles.cpp" line="127"/>
+        <location filename="../src/WorldArticles.cpp" line="136"/>
+        <location filename="../src/WorldArticles.cpp" line="158"/>
+        <location filename="../src/WorldArticles.cpp" line="250"/>
+        <source>Visão geral</source>
+        <translation>Panoramica</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldArticles.cpp" line="140"/>
+        <source>Este personagem usa uma ficha estruturada na gaveta. Ela continua lá; os artigos novos ficam aqui.</source>
+        <translation>Questo personaggio usa una scheda strutturata nel cassetto. Resta lì; i nuovi articoli stanno qui.</translation>
+    </message>
+</context>
+<context>
+    <name>WorldCatalog</name>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="94"/>
+        <source>Lugares</source>
+        <translation>Luoghi</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="95"/>
+        <source>Personagens</source>
+        <translation>Personaggi</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="96"/>
+        <source>Facções</source>
+        <translation>Fazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="97"/>
+        <source>Espécies</source>
+        <translation>Specie</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="98"/>
+        <source>Religiões</source>
+        <translation>Religioni</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="99"/>
+        <source>Itens</source>
+        <translation>Oggetti</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="100"/>
+        <source>Idiomas</source>
+        <translation>Lingue</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="101"/>
+        <source>Eventos</source>
+        <translation>Eventi</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="102"/>
+        <source>Sistemas</source>
+        <translation>Sistemi</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="110"/>
+        <source>Lugar</source>
+        <translation>Luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="111"/>
+        <source>Personagem</source>
+        <translation>Personaggio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="112"/>
+        <source>Facção</source>
+        <translation>Fazione</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="113"/>
+        <source>Espécie</source>
+        <translation>Specie</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="114"/>
+        <source>Religião</source>
+        <translation>Religione</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="115"/>
+        <source>Item</source>
+        <translation>Oggetto</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="116"/>
+        <source>Idioma</source>
+        <translation>Lingua</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="117"/>
+        <location filename="../src/WorldCatalog.cpp" line="1039"/>
+        <location filename="../src/WorldCatalog.cpp" line="1040"/>
+        <source>Evento</source>
+        <translation>Evento</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="118"/>
+        <location filename="../src/WorldCatalog.cpp" line="1058"/>
+        <location filename="../src/WorldCatalog.cpp" line="1062"/>
+        <location filename="../src/WorldCatalog.cpp" line="1064"/>
+        <location filename="../src/WorldCatalog.cpp" line="1067"/>
+        <source>Sistema</source>
+        <translation>Sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="236"/>
+        <source>(evento sem título)</source>
+        <translation>(evento senza titolo)</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="577"/>
+        <source>Filho(a)</source>
+        <translation>Figlio/a</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="578"/>
+        <source>Pai/Mãe</source>
+        <translation>Padre/Madre</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="657"/>
+        <source>Em %1 ainda não nasceu. Nasce em %2.</source>
+        <translation>Nel %1 non è ancora nato. Nasce nel %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="659"/>
+        <source>Morreu em %1, aos %2 anos.</source>
+        <translation>Morto nel %1, a %2 anni.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="659"/>
+        <source>Morreu em %1.</source>
+        <translation>Morto nel %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="661"/>
+        <source>Em %1: vive, %2.</source>
+        <translation>Nel %1: vivo, %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="661"/>
+        <source>Em %1: vive.</source>
+        <translation>Nel %1: vivo.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="669"/>
+        <source>governado por %1</source>
+        <translation>governato da %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="671"/>
+        <source>sob %1</source>
+        <translation>sotto %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="672"/>
+        <source>Em %1: %2.</source>
+        <translation>Nel %1: %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="677"/>
+        <source>Em %1: liderada por %2</source>
+        <translation>Nel %1: guidata da %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="684"/>
+        <source>Em %1: em guerra com %2</source>
+        <translation>Nel %1: in guerra con %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="684"/>
+        <source>, em guerra com %1</source>
+        <translation>, in guerra con %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="684"/>
+        <location filename="../src/WorldCatalog.cpp" line="711"/>
+        <location filename="../src/WorldCatalog.cpp" line="1059"/>
+        <source> e </source>
+        <translation> e </translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="689"/>
+        <source>Em %1 ainda não existe.</source>
+        <translation>Nel %1 non esiste ancora.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="691"/>
+        <source>Em %1: com %2.</source>
+        <translation>Nel %1: con %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="697"/>
+        <source>Em %1 ainda não existe. Surge em %2.</source>
+        <translation>Nel %1 non esiste ancora. Compare nel %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="698"/>
+        <source>Deixou de valer em %1.</source>
+        <translation>Ha smesso di valere nel %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="710"/>
+        <source>Em %1: vale no mundo todo</source>
+        <translation>Nel %1: vale in tutto il mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="711"/>
+        <source>Em %1: vale em %2</source>
+        <translation>Nel %1: vale in %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="712"/>
+        <source> há %1</source>
+        <translation> da %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="714"/>
+        <source>. Uma pessoa usa hoje: %1</source>
+        <translation>. Una persona lo usa oggi: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="714"/>
+        <source>. %1 pessoas usam hoje: %2</source>
+        <translation>. %1 persone lo usano oggi: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="722"/>
+        <source>Daqui a %1.</source>
+        <translation>Tra %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="723"/>
+        <source>Em curso em %1 (%2º ano).</source>
+        <translation>In corso nel %1 (%2º anno).</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="724"/>
+        <source>Acontece neste ano.</source>
+        <translation>Accade quest&apos;anno.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="725"/>
+        <source>Há %1.</source>
+        <translation>%1 fa.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="755"/>
+        <source>Terra natal de</source>
+        <translation>Terra natale di</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="758"/>
+        <source>Palco de</source>
+        <translation>Teatro di</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="761"/>
+        <source>Sistemas que valem aqui</source>
+        <translation>Sistemi che valgono qui</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="779"/>
+        <location filename="../src/WorldCatalog.cpp" line="804"/>
+        <location filename="../src/WorldCatalog.cpp" line="805"/>
+        <location filename="../src/WorldCatalog.cpp" line="810"/>
+        <source>família</source>
+        <translation>famiglia</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="792"/>
+        <source>Nasce</source>
+        <translation>Nasce</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="792"/>
+        <source>Nasce em %1</source>
+        <translation>Nasce a %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="793"/>
+        <source>Passa a governar %1</source>
+        <translation>Inizia a governare %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="794"/>
+        <source>Passa a liderar %1</source>
+        <translation>Inizia a guidare %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="795"/>
+        <source>Fica com %1</source>
+        <translation>Ottiene %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="804"/>
+        <location filename="../src/WorldCatalog.cpp" line="810"/>
+        <source>Morte de %1</source>
+        <translation>Morte di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="805"/>
+        <source>Nascimento de %1</source>
+        <translation>Nascita di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="820"/>
+        <source>até %1</source>
+        <translation>fino al %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="820"/>
+        <location filename="../src/WorldCatalog.cpp" line="834"/>
+        <location filename="../src/WorldCatalog.cpp" line="851"/>
+        <source>evento</source>
+        <translation>evento</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="822"/>
+        <source>Morre</source>
+        <translation>Muore</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="824"/>
+        <source>%1 passa a governar</source>
+        <translation>%1 inizia a governare</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="826"/>
+        <source>Passa ao controle de %1</source>
+        <translation>Passa sotto il controllo di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="834"/>
+        <source>em %1</source>
+        <translation>nel %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="837"/>
+        <source>%1 passa a liderar</source>
+        <translation>%1 inizia a guidare</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="841"/>
+        <source>%1 com %2</source>
+        <translation>%1 con %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="841"/>
+        <location filename="../src/WorldCatalog.cpp" line="846"/>
+        <source>diplomacia</source>
+        <translation>diplomazia</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="846"/>
+        <source>Fim: %1 com %2</source>
+        <translation>Fine: %1 con %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="854"/>
+        <source>Surge</source>
+        <translation>Compare</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="855"/>
+        <source>Deixa de valer</source>
+        <translation>Smette di valere</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="857"/>
+        <source>É criado</source>
+        <translation>Viene creato</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="858"/>
+        <source>Passa para %1</source>
+        <translation>Passa a %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="868"/>
+        <source>Guerra</source>
+        <translation>Guerra</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="869"/>
+        <source>Aliança</source>
+        <translation>Alleanza</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="870"/>
+        <source>Vassalagem</source>
+        <translation>Vassallaggio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="871"/>
+        <source>Comércio</source>
+        <translation>Commercio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="872"/>
+        <source>Hostilidade</source>
+        <translation>Ostilità</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="873"/>
+        <source>Trégua</source>
+        <translation>Tregua</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="987"/>
+        <location filename="../src/WorldCatalog.cpp" line="991"/>
+        <source>Ficha</source>
+        <translation>Scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="987"/>
+        <source>%1 em “%2” antes de nascer</source>
+        <translation>%1 in “%2” prima di nascere</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="988"/>
+        <source>%1: a partir de %2, mas %3 nasce em %4.</source>
+        <translation>%1: dal %2, ma %3 nasce nel %4.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="991"/>
+        <source>%1 continua em “%2” depois de morrer</source>
+        <translation>%1 resta in “%2” dopo la morte</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="992"/>
+        <source>%1: %2 até %3, mas %4 morreu em %5.</source>
+        <translation>%1: %2 fino al %3, ma %4 è morto nel %5.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="993"/>
+        <source>hoje</source>
+        <translation>oggi</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1005"/>
+        <location filename="../src/WorldCatalog.cpp" line="1007"/>
+        <source>Família</source>
+        <translation>Famiglia</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1005"/>
+        <source>%1 jovem demais</source>
+        <translation>%1 troppo giovane</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1005"/>
+        <source>%1 teria %2 anos quando %3 nasceu (%4).</source>
+        <translation>%1 avrebbe avuto %2 anni quando è nato %3 (%4).</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1007"/>
+        <source>%1 nasce depois da morte de %2</source>
+        <translation>%1 nasce dopo la morte di %2</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1007"/>
+        <source>%1 nasce em %2; %3 morreu em %4.</source>
+        <translation>%1 nasce nel %2; %3 è morto nel %4.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1018"/>
+        <location filename="../src/WorldCatalog.cpp" line="1026"/>
+        <source>População</source>
+        <translation>Popolazione</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1018"/>
+        <source>A população de %1 não fecha</source>
+        <translation>La popolazione di %1 non torna</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1019"/>
+        <source>Os lugares dentro de %1 somam %2, mas %1 tem %3. Sobram %4 pessoas.</source>
+        <translation>I luoghi dentro %1 sommano %2, ma %1 ne ha %3. Avanzano %4 persone.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1026"/>
+        <source>A população do mundo não fecha</source>
+        <translation>La popolazione del mondo non torna</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1027"/>
+        <source>Os territórios somam %1, mas o mundo tem %2. Sobram %3 pessoas.</source>
+        <translation>I territori sommano %1, ma il mondo ne ha %2. Avanzano %3 persone.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1039"/>
+        <location filename="../src/WorldCatalog.cpp" line="1040"/>
+        <location filename="../src/WorldCatalog.cpp" line="1058"/>
+        <location filename="../src/WorldCatalog.cpp" line="1062"/>
+        <location filename="../src/WorldCatalog.cpp" line="1064"/>
+        <location filename="../src/WorldCatalog.cpp" line="1108"/>
+        <location filename="../src/WorldCatalog.cpp" line="1111"/>
+        <source>%1 em “%2”</source>
+        <translation>%1 in “%2”</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1039"/>
+        <source>O evento é de %1, mas %2 morreu em %3.</source>
+        <translation>L&apos;evento è del %1, ma %2 è morto nel %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1040"/>
+        <source>O evento é de %1, mas %2 só nasce em %3.</source>
+        <translation>L&apos;evento è del %1, ma %2 nasce solo nel %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1059"/>
+        <source>%1 é de %2, mas só %3 podem usar %4.</source>
+        <translation>%1 è di %2, ma solo %3 possono usare %4.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1062"/>
+        <source>%1 só surge em %2, e %3 morreu em %4.</source>
+        <translation>%1 compare solo nel %2, e %3 è morto nel %4.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1064"/>
+        <source>%1 deixa de valer em %2, e %3 só nasce em %4.</source>
+        <translation>%1 smette di valere nel %2, e %3 nasce solo nel %4.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1067"/>
+        <source>“%1” acaba antes de começar</source>
+        <translation>“%1” finisce prima di iniziare</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1067"/>
+        <source>Surge em %1 e deixa de valer em %2.</source>
+        <translation>Compare nel %1 e smette di valere nel %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1076"/>
+        <source>Capítulo %1</source>
+        <translation>Capitolo %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1108"/>
+        <location filename="../src/WorldCatalog.cpp" line="1111"/>
+        <source>Manuscrito</source>
+        <translation>Manoscritto</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1109"/>
+        <source>O capítulo se passa em %1, mas %2 morreu em %3. Se é lembrança ou flashback, pode ignorar.</source>
+        <translation>Il capitolo si svolge nel %1, ma %2 è morto nel %3. Se è un ricordo o un flashback, puoi ignorarlo.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1112"/>
+        <source>O capítulo se passa em %1, mas %2 só nasce em %3.</source>
+        <translation>Il capitolo si svolge nel %1, ma %2 nasce solo nel %3.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1172"/>
+        <source>Janeiro</source>
+        <translation>Gennaio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1172"/>
+        <source>Fevereiro</source>
+        <translation>Febbraio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1173"/>
+        <source>Março</source>
+        <translation>Marzo</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1173"/>
+        <source>Abril</source>
+        <translation>Aprile</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1173"/>
+        <source>Maio</source>
+        <translation>Maggio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1174"/>
+        <source>Junho</source>
+        <translation>Giugno</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1174"/>
+        <source>Julho</source>
+        <translation>Luglio</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1174"/>
+        <source>Agosto</source>
+        <translation>Agosto</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1175"/>
+        <source>Setembro</source>
+        <translation>Settembre</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1175"/>
+        <source>Outubro</source>
+        <translation>Ottobre</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1176"/>
+        <source>Novembro</source>
+        <translation>Novembre</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1176"/>
+        <source>Dezembro</source>
+        <translation>Dicembre</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1178"/>
+        <source>Domingo</source>
+        <translation>Domenica</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1178"/>
+        <source>Segunda</source>
+        <translation>Lunedì</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1178"/>
+        <source>Terça</source>
+        <translation>Martedì</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1179"/>
+        <source>Quarta</source>
+        <translation>Mercoledì</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1179"/>
+        <source>Quinta</source>
+        <translation>Giovedì</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1179"/>
+        <source>Sexta</source>
+        <translation>Venerdì</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1180"/>
+        <source>Sábado</source>
+        <translation>Sabato</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1182"/>
+        <location filename="../src/WorldCatalog.cpp" line="1190"/>
+        <source>Lua</source>
+        <translation>Luna</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1183"/>
+        <source>Era Comum</source>
+        <translation>Era Volgare</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1183"/>
+        <source>d.C.</source>
+        <translation>d.C.</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1186"/>
+        <source>Mês %1</source>
+        <translation>Mese %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1187"/>
+        <source>Dia %1</source>
+        <translation>Giorno %1</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1189"/>
+        <source>Dias de festa</source>
+        <translation>Giorni di festa</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1191"/>
+        <source>Primeira Era</source>
+        <translation>Prima Era</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1191"/>
+        <source>PE</source>
+        <translation>PE</translation>
+    </message>
+    <message>
+        <location filename="../src/WorldCatalog.cpp" line="1230"/>
+        <source>Dias fora dos meses</source>
+        <translation>Giorni fuori dai mesi</translation>
+    </message>
+</context>
+<context>
     <name>WorldContentEditor</name>
     <message>
         <location filename="../src/WorldContentEditor.cpp" line="180"/>
@@ -39712,17 +44058,17 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>it</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="672"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="680"/>
         <source>%1 h</source>
         <translation>%1 h</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="675"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="683"/>
         <source>1 dia</source>
         <translation>1 giorno</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="676"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="684"/>
         <source>%1 dias</source>
         <translation>%1 giorni</translation>
     </message>
@@ -39971,17 +44317,17 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
 <context>
     <name>carto::Canvas</name>
     <message>
-        <location filename="../src/carto/CartoCanvas.cpp" line="171"/>
+        <location filename="../src/carto/CartoCanvas.cpp" line="184"/>
         <source>prévia em %1 ms</source>
         <translation>anteprima in %1 ms</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvas.cpp" line="203"/>
+        <location filename="../src/carto/CartoCanvas.cpp" line="216"/>
         <source>pintou em %1 ms</source>
         <translation>dipinto in %1 ms</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvas.cpp" line="1516"/>
+        <location filename="../src/carto/CartoCanvas.cpp" line="1567"/>
         <source>acabamento em %1 ms</source>
         <translation>rifinito in %1 ms</translation>
     </message>
@@ -40006,32 +44352,32 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Qui è mare aperto: inizia la strada sulla terraferma.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="588"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="596"/>
         <source>Não tem caminho por terra até aí (outra ilha?). Esc recomeça.</source>
         <translation>Non c&apos;è un percorso via terra fin lì (un&apos;altra isola?). Esc ricomincia.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="599"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="607"/>
         <source>Esse vai no mar: clique na água.</source>
         <translation>Questo va in mare: clicca sull&apos;acqua.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="599"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="607"/>
         <source>Aqui é água: construa em terra (navios e criaturas do mar vão na água).</source>
         <translation>Qui c&apos;è acqua: costruisci sulla terra (navi e creature marine vanno in acqua).</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="719"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="727"/>
         <source>%1 léguas · %2 km</source>
         <translation>%1 leghe · %2 km</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="720"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="728"/>
         <source>de barco ~%1</source>
         <translation>in barca ~%1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoCanvasTools.cpp" line="721"/>
+        <location filename="../src/carto/CartoCanvasTools.cpp" line="729"/>
         <source>a pé ~%1 · a cavalo ~%2</source>
         <translation>a piedi ~%1 · a cavallo ~%2</translation>
     </message>
@@ -40081,23 +44427,23 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoExplore.cpp" line="366"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="617"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="628"/>
         <source>Sobre %1</source>
         <translation>Su %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="663"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1950"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="674"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1961"/>
         <source>%1 e %2</source>
         <translation>%1 e %2</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="729"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="740"/>
         <source>Explorar: abra um projeto pra ligar os territórios aos documentos</source>
         <translation>Esplora: apri un progetto per collegare i territori ai documenti</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="730"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="741"/>
         <source>Explorar: este mapa ainda não tem territórios. Crie um em Territórios.</source>
         <translation>Esplora: questa mappa non ha ancora territori. Creane uno in Territori.</translation>
     </message>
@@ -40106,13 +44452,13 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Esplora: clicca su un territorio per vederne i documenti · trascina per spostare · Esc chiude</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="752"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="763"/>
         <source>ler os dois lados</source>
         <translation>leggi i due lati</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/carto/CartoExplore.cpp" line="747"/>
         <location filename="../src/carto/CartoExplore.cpp" line="758"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="769"/>
         <source>%n documento(s)</source>
         <translation>
             <numerusform>%n documento</numerusform>
@@ -40120,26 +44466,26 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="731"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="742"/>
         <source>Explorar: clique num território ou numa construção com nome · a árvore leva o mapa até o lugar · arraste pra mover · Esc fecha</source>
         <translation>Esplora: clicca su un territorio o su una costruzione con nome · l&apos;albero porta la mappa sul luogo · trascina per spostare · Esc chiude</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="747"/>
         <location filename="../src/carto/CartoExplore.cpp" line="758"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="769"/>
         <source> · clique pra abrir</source>
         <translation> · clicca per aprire</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="747"/>
         <location filename="../src/carto/CartoExplore.cpp" line="758"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="769"/>
         <source>nenhum documento ainda</source>
         <translation>ancora nessun documento</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="897"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1407"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1827"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="908"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1418"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1838"/>
         <source>Fechar</source>
         <translation>Chiudi</translation>
     </message>
@@ -40167,7 +44513,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Ancora nessun documento dei cassetti in questo gruppo.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1277"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1288"/>
         <source>Do Criador de Mundos</source>
         <translation>Dal Creatore di Mondi</translation>
     </message>
@@ -40180,101 +44526,101 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Non c&apos;è ancora un Luogo con questo nome nel Creatore di Mondi. Nasce quando crei un documento lì.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="990"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1001"/>
         <source>Novo documento</source>
         <translation>Nuovo documento</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="994"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1005"/>
         <source>Adicionar existente</source>
         <translation>Aggiungi esistente</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1000"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1011"/>
         <source>Título</source>
         <translation>Titolo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1003"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1014"/>
         <source>Ex.: A Ponte dos Enforcados</source>
         <translation>Es.: Il Ponte degli Impiccati</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1011"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1022"/>
         <source>Onde</source>
         <translation>Dove</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1014"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1025"/>
         <source>Numa gaveta</source>
         <translation>In un cassetto</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1015"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1026"/>
         <source>No Criador de Mundos</source>
         <translation>Nel Creatore di Mondi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1033"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1044"/>
         <source>Gaveta</source>
         <translation>Cassetto</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1039"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1050"/>
         <source>Vai pra gaveta escolhida já no grupo %1.</source>
         <translation>Va nel cassetto scelto, già nel gruppo %1.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1041"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1052"/>
         <source>Pasta</source>
         <translation>Cartella</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1042"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1053"/>
         <source>Sem pasta</source>
         <translation>Nessuna cartella</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1051"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1062"/>
         <source>Vira um documento do lugar %1 no Criador de Mundos.</source>
         <translation>Diventa un documento del luogo %1 nel Creatore di Mondi.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1054"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1098"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1625"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1065"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1109"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1636"/>
         <source>Cancelar</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1056"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1067"/>
         <source>Criar e abrir</source>
         <translation>Crea e apri</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1107"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1118"/>
         <source>Buscar nas gavetas do projeto</source>
         <translation>Cerca nei cassetti del progetto</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1127"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1138"/>
         <source>sai de %1</source>
         <translation>esce da %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1132"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="2155"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1143"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="2166"/>
         <source>“%1” agora faz parte de %2.</source>
         <translation>“%1” ora fa parte di %2.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1133"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="2156"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1144"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="2167"/>
         <source>“%1” saiu de %2 e entrou em %3.</source>
         <translation>“%1” è uscito da %2 ed è entrato in %3.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1139"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1150"/>
         <source>Nada encontrado.</source>
         <translation>Nessun risultato.</translation>
     </message>
@@ -40283,69 +44629,69 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Un documento vive in un solo gruppo. Portarne uno da un altro territorio lo toglie da lì.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="943"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="954"/>
         <source>Explorar</source>
         <translation>Esplora</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="992"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1003"/>
         <source>Um documento novo já dentro de %1</source>
         <translation>Un nuovo documento già dentro %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1063"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1074"/>
         <source>Nome</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1066"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1077"/>
         <source>Ex.: Casa Varanis</source>
         <translation>Es.: Casa Varanis</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1066"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1077"/>
         <source>Ex.: Porto das Brumas</source>
         <translation>Es.: Porto delle Nebbie</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1071"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1082"/>
         <source>Tipo</source>
         <translation>Tipo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1075"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1086"/>
         <source>Lugar</source>
         <translation>Luogo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1076"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1087"/>
         <source>Social</source>
         <translation>Sociale</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1095"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1106"/>
         <source>Gente: família, facção, ordem, elenco. Fica dentro de %1.</source>
         <translation>Persone: famiglia, fazione, ordine, cast. Sta dentro %1.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1096"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1107"/>
         <source>Tem chão: cidade, região, fortaleza. Fica dentro de %1.</source>
         <translation>Ha un terreno: città, regione, fortezza. Sta dentro %1.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1100"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1111"/>
         <source>Criar grupo</source>
         <translation>Crea gruppo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1143"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1154"/>
         <source>Um documento mora em um grupo só. Trazer um de outro grupo tira ele de lá.</source>
         <translation>Un documento vive in un solo gruppo. Portarne uno da un altro gruppo lo toglie da lì.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="977"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1145"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1808"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="988"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1156"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1819"/>
         <source>Voltar</source>
         <translation>Indietro</translation>
     </message>
@@ -40361,7 +44707,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoExplore.cpp" line="419"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="982"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="993"/>
         <source>Filtrar por tag</source>
         <translation>Filtra per tag</translation>
     </message>
@@ -40427,200 +44773,200 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Niente ha questo tag adesso.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="968"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="979"/>
         <source>Trocar tag</source>
         <translation>Cambia tag</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="971"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="982"/>
         <source>Limpar filtro</source>
         <translation>Togli filtro</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="983"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="994"/>
         <source>Mostra só o que tem uma tag (guerra, monarquia…) e onde isso está no mapa</source>
         <translation>Mostra solo ciò che ha un tag (guerra, monarchia…) e dove si trova sulla mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1263"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1274"/>
         <source>%1 atua aqui</source>
         <translation>%1 è attivo qui</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1264"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1275"/>
         <source>Atua em:</source>
         <translation>Attivo in:</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1284"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1295"/>
         <source>Nenhum documento deste grupo ainda.</source>
         <translation>Ancora nessun documento in questo gruppo.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1298"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1309"/>
         <source>Vindo de cima · %1</source>
         <translation>Dall&apos;alto · %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1299"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1310"/>
         <source>Os documentos dos lugares de cima valem pra cá também</source>
         <translation>I documenti dei luoghi sopra valgono anche qui</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1304"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1315"/>
         <source>de %1</source>
         <translation>da %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1311"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1322"/>
         <source>Grupo dentro de %1</source>
         <translation>Gruppo dentro %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1312"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1323"/>
         <source>Um lugar ou um grupo social dentro de %1</source>
         <translation>Un luogo o un gruppo sociale dentro %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1334"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1345"/>
         <source>%1 agora fica dentro de %2.</source>
         <translation>%1 ora sta dentro %2.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1343"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1354"/>
         <source>Documento sem título</source>
         <translation>Documento senza titolo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1389"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1559"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1865"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1947"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1400"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1570"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1876"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1958"/>
         <source>Editar</source>
         <translation>Modifica</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1395"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1565"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1406"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1576"/>
         <source>Ampliar a leitura</source>
         <translation>Ingrandisci la lettura</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1398"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1409"/>
         <source>Conexões com outros territórios</source>
         <translation>Collegamenti con altri territori</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1461"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1472"/>
         <source>Negrito</source>
         <translation>Grassetto</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1462"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1473"/>
         <source>Itálico</source>
         <translation>Corsivo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1463"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1474"/>
         <source>Sublinhado</source>
         <translation>Sottolineato</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1464"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1475"/>
         <source>Subtítulo</source>
         <translation>Sottotitolo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1473"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1484"/>
         <source>Lista</source>
         <translation>Elenco</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1478"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1733"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1489"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1744"/>
         <source>Imagem</source>
         <translation>Immagine</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1520"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1531"/>
         <source>“%1” saiu de %2. Continua no projeto, na gaveta %3.</source>
         <translation>“%1” è uscito da %2. Resta nel progetto, nel cassetto %3.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoExplore.cpp" line="491"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1554"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1565"/>
         <source>Criador de Mundos</source>
         <translation>Creatore di Mondi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1559"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1947"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1570"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1958"/>
         <source>Editar ficha</source>
         <translation>Modifica scheda</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1559"/>
-        <location filename="../src/carto/CartoExplore.cpp" line="1947"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1570"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1958"/>
         <source>Concluir</source>
         <translation>Fatto</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1562"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1573"/>
         <source>Abre a janela da ficha</source>
         <translation>Apre la finestra della scheda</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1565"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1576"/>
         <source>Voltar ao leitor pequeno</source>
         <translation>Torna al lettore piccolo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1569"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1580"/>
         <source>Abrir no Criador de Mundos</source>
         <translation>Apri nel Creatore di Mondi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1569"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1580"/>
         <source>Abrir no editor</source>
         <translation>Apri nell&apos;editor</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1590"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1601"/>
         <source>Lugar %1 · Criador de Mundos</source>
         <translation>Luogo %1 · Creatore di Mondi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1592"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1603"/>
         <source>Tirar de %1</source>
         <translation>Togli da %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1606"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1617"/>
         <source>Ligar %1 a…</source>
         <translation>Collega %1 a…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1624"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1635"/>
         <source>Todos os territórios já estão ligados a %1.</source>
         <translation>Tutti i territori sono già collegati a %1.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1631"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1642"/>
         <source>Conexões de %1</source>
         <translation>Collegamenti di %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1634"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1645"/>
         <source>Nenhuma ainda.</source>
         <translation>Ancora nessuno.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1636"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1647"/>
         <source>com %1</source>
         <translation>con %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/carto/CartoExplore.cpp" line="1637"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1648"/>
         <source>%n conexão(ões) com lugares fora deste mapa</source>
         <translation>
             <numerusform>%n collegamento con un luogo fuori da questa mappa</numerusform>
@@ -40628,32 +44974,32 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1638"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1649"/>
         <source>Nova conexão…</source>
         <translation>Nuovo collegamento…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1733"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1744"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1816"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1827"/>
         <source>Trocar lados</source>
         <translation>Scambia i lati</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1949"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1960"/>
         <source>CONEXÃO</source>
         <translation>COLLEGAMENTO</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1952"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1963"/>
         <source>Como esses dois lugares se ligam? Guerra, aliança, comércio, uma família dividida…</source>
         <translation>Come si collegano questi due luoghi? Guerra, alleanza, commercio, una famiglia divisa…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoExplore.cpp" line="1968"/>
+        <location filename="../src/carto/CartoExplore.cpp" line="1979"/>
         <source>%1 ainda não tem documentos.</source>
         <translation>%1 non ha ancora documenti.</translation>
     </message>
@@ -41074,7 +45420,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoPanel.cpp" line="68"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="573"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
         <source>Úmido</source>
         <translation>Umido</translation>
     </message>
@@ -41125,9 +45471,9 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoPanel.cpp" line="97"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="897"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="993"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="1268"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="903"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1029"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1310"/>
         <source>Mapa</source>
         <translation>Mappa</translation>
     </message>
@@ -41142,17 +45488,17 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Impossibile aprire questa galassia: il file manca o è danneggiato.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="234"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="235"/>
         <source>Regenerar galáxia</source>
         <translation>Rigenera galassia</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="297"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="298"/>
         <source>Clique pra trocar o nome do mapa</source>
         <translation>Clicca per rinominare la mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="315"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="316"/>
         <source>Trocar, criar, renomear ou excluir mapas</source>
         <translation>Cambia, crea, rinomina o elimina mappe</translation>
     </message>
@@ -41165,33 +45511,33 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Ripeti (Ctrl+Y)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="319"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="320"/>
         <source>Gerar mapa (G)</source>
         <translation>Genera mappa (G)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="319"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="442"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="320"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="443"/>
         <source>Gerar</source>
         <translation>Genera</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="348"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="349"/>
         <source>Enquadrar (F)</source>
         <translation>Inquadra (F)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="350"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="351"/>
         <source>Ajustes</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="353"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="354"/>
         <source>Régua: distância e tempo de viagem (R)</source>
         <translation>Righello: distanza e tempo di viaggio (R)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="356"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="357"/>
         <source>Exportar imagem (PNG pro livro)</source>
         <translation>Esporta immagine (PNG per il libro)</translation>
     </message>
@@ -41200,121 +45546,131 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Chiudi la mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="377"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="378"/>
         <location filename="../src/carto/CartoPanelUi.cpp" line="115"/>
         <source>Passar o dia (P)</source>
         <translation>Fai scorrere il giorno (P)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="386"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="387"/>
         <source>Ferramentas (ou botão direito no mapa)</source>
         <translation>Strumenti (o clic destro sulla mappa)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="441"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="442"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="894"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="25"/>
         <source>Mover</source>
         <translation>Sposta</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="443"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="879"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="444"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="885"/>
         <source>Área</source>
         <translation>Area</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="444"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="498"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="878"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="920"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="445"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="499"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="884"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="926"/>
         <source>Pincel</source>
         <translation>Pennello</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="445"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="878"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="920"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="446"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="884"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="926"/>
         <source>Clima</source>
         <translation>Clima</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="446"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="882"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="447"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="136"/>
         <source>Territórios</source>
         <translation>Territori</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="447"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="884"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="448"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
         <source>Construir</source>
         <translation>Costruisci</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="448"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="885"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="449"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="891"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="371"/>
         <source>Nomes</source>
         <translation>Nomi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="449"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="887"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="450"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="893"/>
         <source>Explorar</source>
         <translation>Esplora</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="530"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="531"/>
         <source>RELEVO</source>
         <translation>RILIEVO</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="531"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="532"/>
         <source>CLIMA</source>
         <translation>CLIMA</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="544"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="545"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="421"/>
         <location filename="../src/carto/CartoPanelUi.cpp" line="272"/>
         <source>TAMANHO</source>
         <translation>DIMENSIONE</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="545"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="546"/>
         <source>FORÇA</source>
         <translation>INTENSITÀ</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="558"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="559"/>
         <source>Shift inverte o pincel (Terra vira Mar, Úmido vira Seco). [&#xa0;e&#xa0;] mudam o tamanho.</source>
         <translation>Shift inverte il pennello (Terra diventa Mare, Umido diventa Secco). [&#xa0;e&#xa0;] cambiano la dimensione.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="570"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="571"/>
         <source>Mapa de clima</source>
         <translation>Mappa del clima</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="573"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
         <source>Gélido</source>
         <translation>Gelido</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="573"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
         <source>Temperado</source>
         <translation>Temperato</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="573"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
         <source>Árido</source>
         <translation>Arido</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="585"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="586"/>
         <source>É o que a terra vira em cada lugar. Pinte com Úmido, Seco e Frio, até no mar. Terra bem baixa e úmida em clima quente vira pântano.</source>
         <translation>È ciò che diventa la terra in ogni punto. Dipingi con Umido, Secco e Freddo, anche sul mare. La terra molto bassa e umida in un clima caldo diventa palude.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoPanel.cpp" line="1551"/>
+        <source>Este mapa ainda está vazio. Desenhe o território aqui pra usar o &quot;ver no mapa&quot;.</source>
+        <translation>Questa mappa è ancora vuota. Disegna qui il territorio per usare &quot;vedi sulla mappa&quot;.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoPanel.cpp" line="1555"/>
+        <source>Esse território não está no mapa aberto. Abra o mapa onde ele foi desenhado.</source>
+        <translation>Questo territorio non è sulla mappa aperta. Apri la mappa dove è stato disegnato.</translation>
     </message>
     <message>
         <source>Gerar mapa</source>
@@ -41421,7 +45777,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Più è grande, più spazio hai per disegnare e più diventa pesante.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="600"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="601"/>
         <source>Ajustes do mapa</source>
         <translation>Impostazioni della mappa</translation>
     </message>
@@ -41446,94 +45802,94 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Toni vari, texture e luce del tardo pomeriggio (V)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="608"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
         <source>Baixa</source>
         <translation>Bassa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="608"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
         <source>Média</source>
         <translation>Media</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="608"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
         <source>Alta</source>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="608"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
         <source>Ultra</source>
         <translation>Ultra</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="610"/>
         <source>QUALIDADE DO TERRENO</source>
         <translation>QUALITÀ DEL TERRENO</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="613"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
         <source>Metade da resolução: bem mais leve, mais pixelado</source>
         <translation>Metà della risoluzione: molto più leggero, più pixelato</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="613"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="626"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
         <source>Um meio-termo entre leveza e nitidez</source>
         <translation>Una via di mezzo tra leggerezza e nitidezza</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="615"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="628"/>
         <source>O desenho de sempre</source>
         <translation>Il disegno di sempre</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="615"/>
         <source>Mais nítido de perto e de longe, e mais pesado</source>
         <translation>Più nitido da vicino e da lontano, e più pesante</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="621"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="622"/>
         <source>QUALIDADE DOS SPRITES</source>
         <translation>QUALITÀ DEGLI SPRITE</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="623"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="624"/>
         <source>Árvores, casas, castelos e tudo o que fica de pé no mapa. A quantidade não muda, só a nitidez.</source>
         <translation>Alberi, case, castelli e tutto ciò che sta in piedi sulla mappa. La quantità non cambia, solo la nitidezza.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="626"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
         <source>Metade dos pixels: bem mais leve, serrilhado</source>
         <translation>Metà dei pixel: molto più leggero, seghettato</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="628"/>
         <source>Mais pixels que a tela: contornos mais lisos, e mais pesado</source>
         <translation>Più pixel dello schermo: contorni più lisci, e più pesante</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="634"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="635"/>
         <source>INTERFACE</source>
         <translation>INTERFACCIA</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="637"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="638"/>
         <source>Astrolábio</source>
         <translation>Astrolabio</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="637"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="638"/>
         <source>Cartela</source>
         <translation>Cartiglio</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="638"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="639"/>
         <source>O instrumento no canto junta vista, rotação, inclinação e hora; as ferramentas abrem num anel</source>
         <translation>Lo strumento nell&apos;angolo riunisce vista, rotazione, inclinazione e ora; gli strumenti si aprono in un anello</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="639"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="640"/>
         <source>Vistas na pílula de cima, ferramentas na barra do lado; a bússola no canto gira o mapa</source>
         <translation>Viste nella pillola in alto, strumenti nella barra laterale; la bussola nell&apos;angolo ruota la mappa</translation>
     </message>
@@ -41542,85 +45898,85 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">La legenda della mappa è la tavolozza; la rosa dei venti ruota la mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="658"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="659"/>
         <source>Cartela no mapa (legenda, escala e título)</source>
         <translation>Cartiglio sulla mappa (legenda, scala e titolo)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="663"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="664"/>
         <source>Árvores, casas e castelos</source>
         <translation>Alberi, case e castelli</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="669"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="670"/>
         <source>Giro leve (para computador mais fraco)</source>
         <translation>Rotazione leggera (per computer più lenti)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="674"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="675"/>
         <source>Girar e inclinar só torcem a pintura pronta, e o relevo aparece quando você solta. Desligado, o mapa gira em 3D.</source>
         <translation>Ruotare e inclinare deformano solo il dipinto finito, e il rilievo compare quando lasci andare. Disattivata, la mappa ruota in 3D.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="675"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="676"/>
         <source>Moldura do mapa (onde dá pra desenhar)</source>
         <translation>Cornice della mappa (dove si può disegnare)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="882"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Pintar</source>
         <translation>Dipingi</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="882"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Neutro</source>
         <translation>Neutro</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="882"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Semear</source>
         <translation>Semina</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="886"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="892"/>
         <source>Régua</source>
         <translation>Righello</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="899"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="905"/>
         <source>semente %1</source>
         <translation>seme %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="899"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="905"/>
         <source>da imagem</source>
         <translation>da immagine</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="903"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="909"/>
         <source> · pintando…</source>
         <translation> · dipingendo…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="929"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="935"/>
         <source>%1 × %2 px</source>
         <translation>%1 × %2 px</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="934"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="940"/>
         <source>Área: arraste um retângulo pra criar terra · roda: zoom · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>Area: trascina un rettangolo per creare terra · rotella: zoom · tasto destro: strumenti (trascinando ruota e inclina)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="935"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="941"/>
         <source>%1 · Shift inverte · [ e ] tamanho · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>%1 · Shift inverte · [ e ] dimensione · tasto destro: strumenti (trascinando ruota e inclina)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="936"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="942"/>
         <source>Territórios: semear, pintar ou neutro (na doca) · Ctrl+Z desfaz · botão direito: ferramentas</source>
         <translation>Territori: semina, dipingi o neutro (nel pannello) · Ctrl+Z annulla · tasto destro: strumenti</translation>
     </message>
@@ -41629,17 +45985,17 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Costruisci: scegli nel pannello · Q/E ruotano l&apos;elemento selezionato · Canc lo elimina · Ctrl+Z annulla</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="938"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="944"/>
         <source>Nomes: clique num nome pra editar, arraste pra mover · clique no mapa pra pôr um nome novo (arrastando, ele segue o traço) · Delete esconde</source>
         <translation>Nomi: clicca un nome per modificarlo, trascina per spostarlo · clicca sulla mappa per aggiungere un nome nuovo (trascinando, segue il tracciato) · Canc nasconde</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="939"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="945"/>
         <source>Régua: clique pra marcar o caminho · duplo clique termina · Esc limpa</source>
         <translation>Righello: clicca per segnare il percorso · doppio clic per finire · Esc cancella</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="941"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="947"/>
         <source>Arraste pra mover · roda: zoom · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>Trascina per spostare · rotella: zoom · tasto destro: strumenti (trascinando ruota e inclina)</translation>
     </message>
@@ -41656,57 +46012,57 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Crea</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="233"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="234"/>
         <source>Novo mapa…</source>
         <translation>Nuova mappa…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="234"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="235"/>
         <source>Regenerar mapa</source>
         <translation>Rigenera mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="235"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="236"/>
         <source>Renomear…</source>
         <translation>Rinomina…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="239"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="240"/>
         <source>Excluir este mapa…</source>
         <translation>Elimina questa mappa…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="242"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
         <source>Excluir mapa</source>
         <translation>Elimina mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="242"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
         <source>Excluir o mapa &quot;%1&quot;?</source>
         <translation>Eliminare la mappa &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="244"/>
         <source>O mapa some do projeto. Um backup do projeto traz ele de volta.</source>
         <translation>La mappa esce dal progetto. Un backup del progetto la riporta indietro.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="244"/>
         <source>Excluir</source>
         <translation>Elimina</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="359"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="360"/>
         <source>Como usar o Mapa</source>
         <translation>Come usare la Mappa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1118"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1154"/>
         <source>Neste mapa o terreno é a imagem: Área, Pincel e Clima ficam desligados.</source>
         <translation>In questa mappa il terreno è l&apos;immagine: Area, Pennello e Clima sono disattivati.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1224"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1266"/>
         <source>O Completo abre quando o mapa tiver um território, uma construção ou um nome. Crie um pelas ferramentas ou gere com territórios e locais.</source>
         <translation>Completo si apre quando la mappa ha un territorio, una costruzione o un nome. Creane uno con gli strumenti o genera con territori e luoghi.</translation>
     </message>
@@ -42008,9 +46364,8 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Strada: collega due punti (trova il percorso nella valle) o disegnala a mano</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoBuild.cpp" line="70"/>
         <source>Apaga o que você construiu</source>
-        <translation>Cancella ciò che hai costruito</translation>
+        <translation type="vanished">Cancella ciò che hai costruito</translation>
     </message>
     <message>
         <source>MAIS</source>
@@ -42673,6 +47028,11 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Mura di pietra, torri a guglia e il mastio</translation>
     </message>
     <message>
+        <location filename="../src/carto/CartoBuild.cpp" line="70"/>
+        <source>Apaga o que você construiu e as árvores do mapa</source>
+        <translation>Cancella ciò che hai costruito e gli alberi della mappa</translation>
+    </message>
+    <message>
         <location filename="../src/carto/CartoBuild.cpp" line="120"/>
         <source>Muralha clara, torres finas e uma torre altíssima no meio</source>
         <translation>Mura chiare, torri sottili e una torre altissima al centro</translation>
@@ -43164,8 +47524,12 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="362"/>
+        <source>Pinte por cima pra apagar o que você construiu, as estradas e as árvores do mapa.</source>
+        <translation>Dipingi sopra per cancellare ciò che hai costruito, le strade e gli alberi della mappa.</translation>
+    </message>
+    <message>
         <source>Pinte por cima do que você construiu pra apagar (estradas também).</source>
-        <translation>Dipingi sopra ciò che hai costruito per cancellarlo (anche le strade).</translation>
+        <translation type="vanished">Dipingi sopra ciò che hai costruito per cancellarlo (anche le strade).</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="363"/>
@@ -43824,137 +48188,198 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
 <context>
     <name>galaxy::Canvas</name>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1417"/>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1505"/>
+        <source>−1 sistema</source>
+        <translation>−1 sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1505"/>
+        <source>−%1 sistemas</source>
+        <translation>−%1 sistemi</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1505"/>
+        <source>+1 sistema</source>
+        <translation>+1 sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1505"/>
+        <source>+%1 sistemas</source>
+        <translation>+%1 sistemi</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1523"/>
         <source>%1 mil anos-luz</source>
         <translation>%1 mila anni luce</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1418"/>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1524"/>
         <source>%1 anos-luz</source>
         <translation>%1 anni luce</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1445"/>
+        <location filename="../src/galaxy/GalaxyCanvas.cpp" line="1551"/>
         <source>%1 anos-luz · %2 sistemas</source>
         <translation>%1 anni luce · %2 sistemi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="313"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="320"/>
         <source>Longe demais da galáxia.</source>
         <translation>Troppo lontano dalla galassia.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="314"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="321"/>
         <source>Perto demais de outro sistema.</source>
         <translation>Troppo vicino a un altro sistema.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="333"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="340"/>
         <source>No espaço aberto, fora de qualquer sistema.</source>
         <translation>Nello spazio aperto, fuori da ogni sistema.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="337"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="344"/>
         <source>Clique pra chegar perto de %1.</source>
         <translation>Clicca per avvicinarti a %1.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="337"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="344"/>
         <source>Aproxime até um sistema abrir.</source>
         <translation>Avvicinati finché un sistema non si apre.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="340"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="347"/>
         <source>O núcleo da galáxia não aceita construção.</source>
         <translation>Il nucleo della galassia non accetta costruzioni.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="354"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="361"/>
         <source>Precisa ser em cima de um planeta.</source>
         <translation>Deve stare su un pianeta.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="356"/>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="362"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="363"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="369"/>
         <source>%1 já tem um.</source>
         <translation>%1 ne ha già uno.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="357"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="364"/>
         <source>Mundo construído não prende lua.</source>
         <translation>Un mondo costruito non trattiene lune.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="359"/>
         <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="366"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="373"/>
         <source>Em volta de %1.</source>
         <translation>Intorno a %1.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="370"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="377"/>
         <source>Em órbita de %1.</source>
         <translation>In orbita attorno a %1.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="505"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="512"/>
         <source>Nova estrela</source>
         <translation>Nuova stella</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="580"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="587"/>
         <source>%1 no lugar.</source>
         <translation>%1 al suo posto.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="660"/>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="666"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="667"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="673"/>
         <source>%1 mudou de órbita.</source>
         <translation>%1 ha cambiato orbita.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="734"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="741"/>
         <source>%1 saiu do mapa.</source>
         <translation>%1 è uscito dalla mappa.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="792"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="799"/>
         <source>%1 saiu de %2.</source>
         <translation>%1 è uscito da %2.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="801"/>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="807"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="808"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="814"/>
         <source>Crie um território primeiro.</source>
         <translation>Crea prima un territorio.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="803"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="810"/>
         <source>Não há sistema escondido por aqui.</source>
         <translation>Nessun sistema nascosto qui intorno.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="814"/>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="868"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="821"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="1009"/>
         <source>%1 sistemas agora são de %2.</source>
         <translation>%1 sistemi ora sono di %2.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="814"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="821"/>
         <source>Um sistema novo em %1.</source>
         <translation>Un nuovo sistema in %1.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="815"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="822"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="969"/>
         <source>%1 agora é de %2.</source>
         <translation>%1 ora è di %2.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="868"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="969"/>
+        <source>%1 mundos agora são de %2.</source>
+        <translation>%1 mondi ora appartengono a %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="970"/>
+        <source>%1 foi para Espaço aberto. A ficha continua lá.</source>
+        <translation>%1 è andato nello Spazio aperto. La scheda è ancora lì.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="970"/>
+        <source>%1 mundos foram para Espaço aberto. A ficha continua lá.</source>
+        <translation>%1 mondi sono andati nello Spazio aperto. La scheda è ancora lì.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="971"/>
+        <source>1 sistema entrou em %1.</source>
+        <translation>1 sistema è entrato in %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="971"/>
+        <source>%1 sistemas entraram em %2.</source>
+        <translation>%1 sistemi sono entrati in %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="972"/>
+        <source>1 sistema saiu de %1.</source>
+        <translation>1 sistema è uscito da %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="972"/>
+        <source>%1 sistemas saíram de %2.</source>
+        <translation>%1 sistemi sono usciti da %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="972"/>
+        <source>%1 mudou de forma.</source>
+        <translation>%1 ha cambiato forma.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="1009"/>
         <source>%1 sistemas sem dono.</source>
         <translation>%1 sistemi senza padrone.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="967"/>
+        <location filename="../src/galaxy/GalaxyCanvasTools.cpp" line="1108"/>
         <source>%1 mundos povoados em %2.</source>
         <translation>%1 mondi popolati in %2.</translation>
     </message>
@@ -43982,452 +48407,452 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
 <context>
     <name>galaxy::Catalog</name>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="58"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="63"/>
         <source>Satélite</source>
         <translation>Satellite</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="58"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="63"/>
         <source>Sonda ou satélite pequeno. Comunicação, mapeamento, espionagem.</source>
         <translation>Sonda o piccolo satellite. Comunicazioni, mappatura, spionaggio.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="59"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
         <source>Farol de navegação</source>
         <translation>Faro di navigazione</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="59"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
         <source>Farol</source>
         <translation>Faro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="59"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
         <source>Sinaliza a rota pras naves que chegam. Pisca, e dá pra ver de longe.</source>
         <translation>Segnala la rotta alle navi in arrivo. Lampeggia e si vede da lontano.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="60"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
         <source>Posto orbital</source>
         <translation>Avamposto orbitale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="60"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
         <source>Posto</source>
         <translation>Avamposto</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="60"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
         <source>Estação pequena: uma tripulação, algumas docas, nada de luxo.</source>
         <translation>Piccola stazione: un equipaggio, qualche molo, nessun lusso.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="61"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
         <source>Mina de asteroide</source>
         <translation>Miniera di asteroide</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="61"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
         <source>Mina</source>
         <translation>Miniera</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="61"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
         <source>Um asteroide inteiro virado em canteiro de extração.</source>
         <translation>Un intero asteroide trasformato in cantiere di estrazione.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="62"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="67"/>
         <source>Observatório</source>
         <translation>Osservatorio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="62"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="67"/>
         <source>Um prato enorme apontado pro resto da galáxia.</source>
         <translation>Un&apos;enorme parabola puntata sul resto della galassia.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="63"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
         <source>Plataforma de defesa</source>
         <translation>Piattaforma di difesa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="63"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
         <source>Plataforma</source>
         <translation>Piattaforma</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="63"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
         <source>Casco blindado e seis torres de canhão.</source>
         <translation>Scafo corazzato e sei torrette di cannoni.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
         <source>Estação-roda</source>
         <translation>Stazione a ruota</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
         <source>Estação</source>
         <translation>Stazione</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="64"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
         <source>Gira pra criar gravidade. O clássico: comércio, trânsito, gente de todo canto.</source>
         <translation>Ruota per creare gravità. Il classico: commercio, transito, gente da ogni dove.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
         <source>Base modular</source>
         <translation>Base modulare</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
         <source>Base</source>
         <translation>Base</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="65"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
         <source>Espinha de treliça com módulos e asas solares. Cresce conforme a necessidade.</source>
         <translation>Spina a traliccio con moduli e ali solari. Cresce secondo il bisogno.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="71"/>
         <source>Frota ancorada</source>
         <translation>Flotta all&apos;ancora</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="71"/>
         <source>Frota</source>
         <translation>Flotta</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="66"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="71"/>
         <source>Naves em formação, esperando ordens.</source>
         <translation>Navi in formazione, in attesa di ordini.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="67"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="72"/>
         <source>Estaleiro</source>
         <translation>Cantiere navale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="67"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="72"/>
         <source>Berço de construção, com uma nave pela metade dentro.</source>
         <translation>Culla di costruzione, con una nave a metà dentro.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="73"/>
         <source>Colônia cilíndrica</source>
         <translation>Colonia cilindrica</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="73"/>
         <source>Colônia</source>
         <translation>Colonia</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="68"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="73"/>
         <source>Um cilindro que gira, com terra, mar e cidades do lado de dentro.</source>
         <translation>Un cilindro rotante, con terra, mare e città all&apos;interno.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
         <source>Cidade orbital</source>
         <translation>Città orbitale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
         <source>Cidade</source>
         <translation>Città</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="69"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
         <source>Milhões de pessoas num disco, sem nunca pisar num planeta.</source>
         <translation>Milioni di persone su un disco, senza mai mettere piede su un pianeta.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="75"/>
         <source>Portal de salto</source>
         <translation>Portale di salto</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="75"/>
         <source>Portal</source>
         <translation>Portale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="70"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="75"/>
         <source>Anel que abre caminho até outro sistema. Com o Tráfego ligado, as naves saltam por ele.</source>
         <translation>Anello che apre la via verso un altro sistema. Con il Traffico attivo, le navi vi saltano attraverso.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="71"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="76"/>
         <source>Nave-mundo</source>
         <translation>Nave mondo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="71"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="76"/>
         <source>Uma cidade inteira que nunca chega: gerações nascem e morrem a bordo.</source>
         <translation>Un&apos;intera città che non arriva mai: generazioni nascono e muoiono a bordo.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="72"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
         <source>Anel-habitat</source>
         <translation>Anello habitat</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="72"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
         <source>Anel</source>
         <translation>Anello</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="72"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
         <source>Um anel com terra e mar do lado de dentro, do tamanho de uma lua.</source>
         <translation>Un anello con terra e mare all&apos;interno, grande come una luna.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="73"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="78"/>
         <source>Anel orbital</source>
         <translation>Anello orbitale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="73"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="78"/>
         <source>Um anel construído em volta de um planeta inteiro, com estações presas nele.</source>
         <translation>Un anello costruito attorno a un intero pianeta, con stazioni agganciate.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="79"/>
         <source>Elevador espacial</source>
         <translation>Ascensore spaziale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="79"/>
         <source>Elevador</source>
         <translation>Ascensore</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="74"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="79"/>
         <source>Um cabo do chão até o contrapeso, em órbita.</source>
         <translation>Un cavo dal suolo al contrappeso, in orbita.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="75"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="80"/>
         <source>Mundo-anel</source>
         <translation>Mondo anello</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="75"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="80"/>
         <source>Um anel em volta da estrela, com mais terra que mil planetas.</source>
         <translation>Un anello attorno alla stella, con più terra di mille pianeti.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="76"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="81"/>
         <source>Esfera de Dyson</source>
         <translation>Sfera di Dyson</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="76"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="81"/>
         <source>Esfera</source>
         <translation>Sfera</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="76"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="81"/>
         <source>Placas fechando a estrela, em obra há séculos. O que passa de luz é o que sobrou.</source>
         <translation>Piastre che chiudono la stella, in costruzione da secoli. La luce che passa è ciò che resta.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="82"/>
         <source>Enxame de Dyson</source>
         <translation>Sciame di Dyson</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="82"/>
         <source>Enxame</source>
         <translation>Sciame</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="77"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="82"/>
         <source>Milhares de espelhos em órbita, colhendo a luz da estrela.</source>
         <translation>Migliaia di specchi in orbita, che raccolgono la luce della stella.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="78"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="83"/>
         <source>Sifão estelar</source>
         <translation>Sifone stellare</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="78"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="83"/>
         <source>Sifão</source>
         <translation>Sifone</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="78"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="83"/>
         <source>Três coletores puxando plasma direto da estrela.</source>
         <translation>Tre collettori che estraggono plasma direttamente dalla stella.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Temperado</source>
         <translation>Temperato</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Oceânico</source>
         <translation>Oceanico</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Desértico</source>
         <translation>Desertico</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Rochoso árido</source>
         <translation>Roccioso arido</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Gelado</source>
         <translation>Ghiacciato</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Lava</source>
         <translation>Lava</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Estufa tóxica</source>
         <translation>Serra tossica</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="88"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
         <source>Planeta anão</source>
         <translation>Pianeta nano</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="89"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="94"/>
         <source>Gigante gasoso</source>
         <translation>Gigante gassoso</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="89"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="94"/>
         <source>Júpiter quente</source>
         <translation>Giove caldo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="89"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="94"/>
         <source>Gigante de gelo</source>
         <translation>Gigante di ghiaccio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="89"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="94"/>
         <source>Subnetuno</source>
         <translation>Sub-Nettuno</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="90"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="95"/>
         <source>Lua de guerra</source>
         <translation>Luna da guerra</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="90"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="95"/>
         <source>Uma estação do tamanho de uma lua, com um canhão num prato gigante. Um planeta que alguém construiu pra destruir outros.</source>
         <translation>Una stazione grande come una luna, con un cannone in una parabola gigante. Un pianeta che qualcuno ha costruito per distruggerne altri.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="91"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="96"/>
         <source>Planeta-cidade</source>
         <translation>Pianeta città</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="91"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="96"/>
         <source>A cidade cobriu tudo. De noite, o planeta inteiro acende.</source>
         <translation>La città ha coperto tutto. Di notte, l&apos;intero pianeta si accende.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="92"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="97"/>
         <source>Planeta-casco</source>
         <translation>Pianeta scafo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="92"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="97"/>
         <source>Um planeta artificial, placa por placa, com energia correndo nas costuras.</source>
         <translation>Un pianeta artificiale, piastra dopo piastra, con energia che scorre nelle giunture.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="98"/>
         <source>Mundo-forja</source>
         <translation>Mondo forgia</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="93"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="98"/>
         <source>Um planeta transformado em fábrica. Metal fundido nas rachaduras.</source>
         <translation>Un pianeta trasformato in fabbrica. Metallo fuso nelle crepe.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="103"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="108"/>
         <source>Astros</source>
         <translation>Astri</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="104"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="109"/>
         <source>Nova estrela</source>
         <translation>Nuova stella</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="107"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="112"/>
         <source>Luas e cometas</source>
         <translation>Lune e comete</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="108"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="113"/>
         <source>Lua rochosa</source>
         <translation>Luna rocciosa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="108"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="113"/>
         <source>Lua gelada</source>
         <translation>Luna ghiacciata</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="108"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="113"/>
         <source>Lua vulcânica</source>
         <translation>Luna vulcanica</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="108"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="113"/>
         <source>Lua habitável</source>
         <translation>Luna abitabile</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="109"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="114"/>
         <source>Cometa</source>
         <translation>Cometa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="109"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="114"/>
         <source>Cinturão</source>
         <translation>Cintura</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="109"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="114"/>
         <source>Disco gelado</source>
         <translation>Disco ghiacciato</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="111"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="116"/>
         <source>Estações</source>
         <translation>Stazioni</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="114"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="119"/>
         <source>Mundos</source>
         <translation>Mondi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyStructures.cpp" line="117"/>
+        <location filename="../src/galaxy/GalaxyStructures.cpp" line="122"/>
         <source>Megaestruturas</source>
         <translation>Megastrutture</translation>
     </message>
@@ -44843,27 +49268,27 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
 <context>
     <name>galaxy::Doc</name>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="291"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="293"/>
         <source>Núcleo galáctico</source>
         <translation>Nucleo galattico</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="299"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="301"/>
         <source>Cometa %1</source>
         <translation>Cometa %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="300"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="302"/>
         <source>Disco de %1</source>
         <translation>Disco di %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="300"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="302"/>
         <source>Cinturão de %1</source>
         <translation>Cintura di %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="312"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="314"/>
         <source>Galáxia %1</source>
         <translation>Galassia %1</translation>
     </message>
@@ -47214,12 +51639,12 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">La galassia nasce vuota. Crei i pianeti, i sistemi e i territori nell&apos;ordine che vuoi, scrivendo la storia di ognuno nello stesso posto. L&apos;app genera solo ciò che chiedi.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="717"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="718"/>
         <source>Na mão</source>
         <translation>A mano</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="788"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="789"/>
         <source>≈ %n mundo(s)</source>
         <translation>
             <numerusform>≈ %n mondo</numerusform>
@@ -47227,12 +51652,12 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="788"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="789"/>
         <source>nenhum</source>
         <translation>nessuno</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="835"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="836"/>
         <source>Gerando a prévia…</source>
         <translation>Generazione dell&apos;anteprima…</translation>
     </message>
@@ -47241,19 +51666,19 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     <name>galaxy::Panel</name>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="59"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="54"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="57"/>
         <source>Pequena</source>
         <translation>Piccola</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="60"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="55"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="58"/>
         <source>Média</source>
         <translation>Media</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="61"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="56"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="59"/>
         <location filename="../src/galaxy/GalaxyPanelBuild.cpp" line="95"/>
         <location filename="../src/galaxy/GalaxyPanelBuild.cpp" line="336"/>
         <source>Grande</source>
@@ -47261,7 +51686,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="62"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="57"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="60"/>
         <source>Imensa</source>
         <translation>Immensa</translation>
     </message>
@@ -47287,18 +51712,18 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="568"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="439"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="451"/>
         <source>Semeação Orgânica</source>
         <translation>Semina Organica</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="569"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="440"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="452"/>
         <source>As galáxias por padrão possuem centenas de sistemas. Com essa opção ativa, o mapa galáctico irá revelar apenas os sistemas tocados pelos territórios conforme eles são desenhados, gerando menos ruído visual e lugares &quot;vazios&quot; na sua galáxia.</source>
         <translation>Per impostazione predefinita le galassie hanno centinaia di sistemi. Con questa opzione attiva, la mappa galattica rivela solo i sistemi toccati dai territori man mano che li disegni, con meno rumore visivo e meno luoghi &quot;vuoti&quot; nella tua galassia.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="760"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="761"/>
         <source>Cerca de %n mundo(s) nesta galáxia. Estrelas e órbitas não mudam: os mundos que mais combinam com cada classe são adaptados a ela.</source>
         <translation>
             <numerusform>Circa %n mondo in questa galassia. Stelle e orbite non cambiano: i mondi più adatti a ogni classe vengono adattati ad essa.</numerusform>
@@ -47306,7 +51731,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="767"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="768"/>
         <source>Cerca de %n mundo(s) de classe I ou II, %1 de III ou IV e %2 de V ou VI.</source>
         <translation>
             <numerusform>Circa %n mondo di classe I o II, %1 di III o IV e %2 di V o VI.</numerusform>
@@ -47314,7 +51739,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="856"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="857"/>
         <source>%1 anos-luz · nasce vazia</source>
         <translation>%1 anni luce · nasce vuota</translation>
     </message>
@@ -47335,87 +51760,87 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Pieno di vita</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="856"/>
+        <location filename="../src/galaxy/GalaxyNewGalaxy.cpp" line="857"/>
         <source>%1 anos-luz · %2 sistemas</source>
         <translation>%1 anni luce · %2 sistemi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="46"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="49"/>
         <source>Completo</source>
         <translation>Completa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="47"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="50"/>
         <source>Atlas</source>
         <translation>Atlante</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="48"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="51"/>
         <source>Céu</source>
         <translation>Cielo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="94"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="97"/>
         <source>%1 horas</source>
         <translation>%1 ore</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="95"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="98"/>
         <source>%1 dias</source>
         <translation>%1 giorni</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="96"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="99"/>
         <source>%1 anos</source>
         <translation>%1 anni</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="100"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="103"/>
         <source>%1 pessoas</source>
         <translation>%1 persone</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="101"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="104"/>
         <source>%1 milhões de pessoas</source>
         <translation>%1 milioni di persone</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="102"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="105"/>
         <source>%1 bilhões de pessoas</source>
         <translation>%1 miliardi di persone</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="103"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="106"/>
         <source>%1 trilhões de pessoas</source>
         <translation>%1 mila miliardi di persone</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="176"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="179"/>
         <source>Clique pra trocar o nome da galáxia</source>
         <translation>Clicca per rinominare la galassia</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="195"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="198"/>
         <source>Trocar, criar, renomear ou excluir mapas</source>
         <translation>Cambia, crea, rinomina o elimina mappe</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="204"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="207"/>
         <source>Mover (H)</source>
         <translation>Sposta (H)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="212"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="215"/>
         <source>Enquadrar (F)</source>
         <translation>Inquadra (F)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="215"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="218"/>
         <source>Régua: distância em anos-luz (R)</source>
         <translation>Righello: distanza in anni luce (R)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="221"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="224"/>
         <source>Caderno (C)</source>
         <translation>Quaderno (C)</translation>
     </message>
@@ -47424,38 +51849,38 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Creazione Libera (W)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="227"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="230"/>
         <source>Exportar imagem (PNG pro livro)</source>
         <translation>Esporta immagine (PNG per il libro)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="231"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="234"/>
         <source>Ajustes</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="235"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="238"/>
         <source>Como usar o Galaxy Maps</source>
         <translation>Come usare Galaxy Maps</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="266"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="537"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="269"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="549"/>
         <source>Passar o tempo (P)</source>
         <translation>Fai scorrere il tempo (P)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="275"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="278"/>
         <source>Ferramentas (ou botão direito no mapa)</source>
         <translation>Strumenti (o clic destro sulla mappa)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="313"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="316"/>
         <source>Desfazer</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="340"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="349"/>
         <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="753"/>
         <source>Sair do foco</source>
         <translation>Esci dal focus</translation>
@@ -47465,374 +51890,418 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation type="vanished">Torna a Creazione Libera</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="224"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="356"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="227"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="365"/>
         <source>Astrônomo (W)</source>
         <translation>Astronomo (W)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="352"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="321"/>
+        <source>Abrir a ficha</source>
+        <translation>Apri la scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="361"/>
         <source>Voltar pro Astrônomo</source>
         <translation>Torna ad Astronomo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="369"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="913"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="379"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1067"/>
         <source>Mover</source>
         <translation>Sposta</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="370"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="433"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="906"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="380"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="443"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1059"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1060"/>
         <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="36"/>
         <source>Territórios</source>
         <translation>Territori</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="371"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="907"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="381"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1061"/>
         <source>Construir</source>
         <translation>Costruisci</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="372"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="434"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="910"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="382"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="444"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1064"/>
         <source>Nomes</source>
         <translation>Nomi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="373"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="908"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="383"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1062"/>
         <source>Explorar</source>
         <translation>Esplora</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="374"/>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="909"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="384"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1063"/>
         <location filename="../src/galaxy/GalaxyPanelLinks.cpp" line="622"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="781"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="819"/>
         <source>Editar</source>
         <translation>Modifica</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="375"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="385"/>
         <source>Tráfego</source>
         <translation>Traffico</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="392"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="402"/>
         <source>Ajustes do mapa</source>
         <translation>Impostazioni della mappa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="414"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="424"/>
         <source>VISUAL DA GALÁXIA</source>
         <translation>ASPETTO DELLA GALASSIA</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="415"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="425"/>
         <source>Cheio</source>
         <translation>Pieno</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="415"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="425"/>
         <source>Limpo</source>
         <translation>Pulito</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="415"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="425"/>
         <source>O brilho inteiro da galáxia (V)</source>
         <translation>Tutto lo splendore della galassia (V)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="415"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="425"/>
         <source>O brilho baixo: as estrelas e os nomes aparecem mais (V)</source>
         <translation>Splendore basso: stelle e nomi risaltano di più (V)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="416"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="426"/>
         <source>INTERFACE</source>
         <translation>INTERFACCIA</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="417"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="427"/>
         <source>Astrolábio</source>
         <translation>Astrolabio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="417"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="427"/>
         <source>Cartela</source>
         <translation>Cartiglio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="418"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="428"/>
         <source>O instrumento no canto junta vista, rotação, inclinação e tempo; as ferramentas abrem num anel</source>
         <translation>Lo strumento nell&apos;angolo riunisce vista, rotazione, inclinazione e tempo; gli strumenti si aprono in un anello</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="418"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="428"/>
         <source>Vistas e inclinação no cartão, ferramentas na barra do lado; a bússola no canto gira o mapa</source>
         <translation>Viste e inclinazione nella scheda, strumenti nella barra laterale; la bussola nell&apos;angolo ruota la mappa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="435"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="445"/>
         <source>Órbitas</source>
         <translation>Orbite</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="436"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="446"/>
         <source>Estações e colossos (S)</source>
         <translation>Stazioni e colossi (S)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="437"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="447"/>
         <source>Moldura da galáxia</source>
         <translation>Cornice della galassia</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="438"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="448"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="262"/>
+        <source>Só meus territórios</source>
+        <translation>Solo i miei territori</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="449"/>
+        <source>Esconde os sistemas que estão fora dos territórios e não têm nenhum mundo na sua história</source>
+        <translation>Nasconde i sistemi fuori dai territori che non hanno nessun mondo nella tua storia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="450"/>
         <source>Prévia ao passar o mouse</source>
         <translation>Anteprima al passaggio del mouse</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="441"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="453"/>
         <source>Tráfego de naves</source>
         <translation>Traffico di navi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="444"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="456"/>
         <source>Pouco movimento</source>
         <translation>Poco movimento</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="445"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="457"/>
         <source>Movimento normal</source>
         <translation>Movimento normale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="446"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="458"/>
         <source>Muito movimento</source>
         <translation>Molto movimento</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="461"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="473"/>
         <source>Exportar imagem</source>
         <translation>Esporta immagine</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="464"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="476"/>
         <location filename="../src/galaxy/GalaxyPanelBuild.cpp" line="87"/>
         <source>TAMANHO</source>
         <translation>DIMENSIONE</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="469"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="481"/>
         <source>Do tamanho da tela</source>
         <translation>Dimensione dello schermo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="469"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="481"/>
         <source>Dobro: bom pra imprimir</source>
         <translation>Doppio: ottimo per la stampa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="469"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="481"/>
         <source>Triplo: pra página inteira do livro</source>
         <translation>Triplo: per una pagina intera del libro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="473"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="485"/>
         <source>%1×</source>
         <translation>%1×</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="493"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="505"/>
         <source>Título e escala</source>
         <translation>Titolo e scala</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="498"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="510"/>
         <source>Salvar PNG…</source>
         <translation>Salva PNG…</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="556"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="568"/>
         <source>INCLINAÇÃO</source>
         <translation>INCLINAZIONE</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="557"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="569"/>
         <source>TEMPO</source>
         <translation>TEMPO</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="703"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="754"/>
         <source>Semeação Orgânica: abra Territórios e semeie o primeiro sistema.</source>
         <translation>Semina Organica: apri Territori e semina il primo sistema.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="721"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="772"/>
         <source>Semeação Orgânica ligada: %1 sistemas guardados.</source>
         <translation>Semina Organica attiva: %1 sistemi messi da parte.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="721"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="772"/>
         <source>Semeação Orgânica desligada: todos os sistemas à vista.</source>
         <translation>Semina Organica disattivata: tutti i sistemi in vista.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="732"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="783"/>
         <source>Galáxia nova no lugar.</source>
         <translation>Nuova galassia al suo posto.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="906"/>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="161"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1060"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="188"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="192"/>
         <source>Pintar</source>
         <translation>Dipingi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="906"/>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="162"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1060"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="189"/>
         <source>Neutro</source>
         <translation>Neutro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="906"/>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="160"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1060"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="187"/>
         <source>Semear</source>
         <translation>Semina</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="911"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1060"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="193"/>
+        <source>Apagar</source>
+        <translation>Cancella</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1065"/>
         <source>Régua</source>
         <translation>Righello</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="912"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1066"/>
         <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="752"/>
         <source>Caderno</source>
         <translation>Quaderno</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="917"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1071"/>
         <source>Explorar: clique num lugar pra ver e escrever sobre ele · a busca leva o mapa até lá · arraste pra mover · Esc fecha</source>
         <translation>Esplora: clicca su un luogo per vederlo e scriverne · la ricerca porta lì la mappa · trascina per spostare · Esc chiude</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="918"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1072"/>
         <source>Editar: clique num sistema, planeta ou lua · arraste pra mover · botão direito: ferramentas</source>
         <translation>Modifica: clicca su un sistema, pianeta o luna · trascina per spostare · tasto destro: strumenti</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="919"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1074"/>
+        <source>Crie um território e pinte direto na galáxia</source>
+        <translation>Crea un territorio e dipingi direttamente sulla galassia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1075"/>
+        <source>Clique num sistema pra ver os mundos dele · arraste pra mover · rodinha aproxima</source>
+        <translation>Clicca un sistema per vederne i mondi · trascina per spostare · la rotellina avvicina</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1076"/>
+        <source>Arraste pra apagar · botão direito gira · rodinha aproxima · Esc larga o pincel</source>
+        <translation>Trascina per cancellare · tasto destro ruota · la rotellina avvicina · Esc lascia il pennello</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1077"/>
+        <source>Arraste pra pintar · botão direito gira · rodinha aproxima · Esc larga o pincel</source>
+        <translation>Trascina per dipingere · tasto destro ruota · la rotellina avvicina · Esc lascia il pennello</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1079"/>
         <source>Territórios: semear, pintar ou neutro (na doca) · Ctrl+Z desfaz · botão direito: ferramentas</source>
         <translation>Territori: semina, dipingi o neutro (nel pannello) · Ctrl+Z annulla · tasto destro: strumenti</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="920"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1080"/>
         <source>Nomes: clique num nome pra editar, arraste um nome solto pra mover · clique no mapa pra pôr um nome novo · Delete esconde</source>
         <translation>Nomi: clicca su un nome per modificarlo, trascina un nome libero per spostarlo · clicca sulla mappa per metterne uno nuovo · Canc nasconde</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="921"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1081"/>
         <source>Régua: clique pra marcar o caminho · duplo clique termina · Esc limpa</source>
         <translation>Righello: clicca per segnare il percorso · doppio clic per finire · Esc cancella</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="924"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1084"/>
         <source>Construir: clique numa peça pra selecionar e arrastar · Q e E giram · [ e ] tamanho · Delete apaga · Ctrl+Z desfaz</source>
         <translation>Costruisci: clicca su un pezzo per selezionarlo e trascinarlo · Q ed E ruotano · [ e ] dimensione · Canc elimina · Ctrl+Z annulla</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="925"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1085"/>
         <source>Clique em qualquer lugar da galáxia pra pôr uma estrela nova · Esc solta a peça</source>
         <translation>Clicca in un punto qualsiasi della galassia per mettere una nuova stella · Esc lascia il pezzo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="927"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1087"/>
         <source>Clique em cima de um planeta. Esc solta a peça.</source>
         <translation>Clicca su un pianeta. Esc lascia il pezzo.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="928"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1088"/>
         <source>Clique dentro de um sistema pra pôr em órbita, ou no espaço aberto. Esc solta a peça.</source>
         <translation>Clicca dentro un sistema per metterlo in orbita, o nello spazio aperto. Esc lascia il pezzo.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="929"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1089"/>
         <source>Clique dentro de um sistema, na órbita que quiser. Esc solta a peça.</source>
         <translation>Clicca dentro un sistema, sull&apos;orbita che vuoi. Esc lascia il pezzo.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="931"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1091"/>
         <source>Arraste pra mover · roda: zoom · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>Trascina per spostare · rotella: zoom · tasto destro: strumenti (trascinando ruota e inclina)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="942"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1102"/>
         <source>semente %1</source>
         <translation>seme %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="954"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1114"/>
         <source>Ciclo %1 · %2</source>
         <translation>Ciclo %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="954"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1114"/>
         <source>andando</source>
         <translation>in corso</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="954"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1114"/>
         <source>parado</source>
         <translation>fermo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="964"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1124"/>
         <source>Órbitas em esquema</source>
         <translation>Orbite in schema</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="974"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1136"/>
         <source>%1 mil anos-luz</source>
         <translation>%1 mila anni luce</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="974"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1136"/>
         <source>%1 anos-luz</source>
         <translation>%1 anni luce</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="987"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1150"/>
         <source>%1 · %2 sistemas</source>
         <translation>%1 · %2 sistemi</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1027"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1192"/>
         <source>%1 × %2 px</source>
         <translation>%1 × %2 px</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1149"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1316"/>
         <source>Exportar mapa</source>
         <translation>Esporta mappa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1149"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1316"/>
         <source>Imagem PNG (*.png)</source>
         <translation>Immagine PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1152"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1319"/>
         <source>Não deu pra salvar a imagem nesse lugar.</source>
         <translation>Impossibile salvare l&apos;immagine in quel punto.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1154"/>
+        <location filename="../src/galaxy/GalaxyPanel.cpp" line="1321"/>
         <source>Imagem salva: %1</source>
         <translation>Immagine salvata: %1</translation>
     </message>
@@ -48164,13 +52633,13 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyPanelEdit.cpp" line="220"/>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="118"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="137"/>
         <source>Desfazer o território</source>
         <translation>Sciogli il territorio</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyPanelEdit.cpp" line="230"/>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="129"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="148"/>
         <source>%1 desfeito.</source>
         <translation>%1 sciolto.</translation>
     </message>
@@ -48365,102 +52834,153 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Rimuovi dalla mappa</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="91"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="103"/>
         <source>Trocar a cor</source>
         <translation>Cambia il colore</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="139"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="174"/>
         <source>+ Novo território</source>
         <translation>+ Nuovo territorio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="146"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="65"/>
         <source>Território %1</source>
         <translation>Territorio %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="154"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="121"/>
+        <source>Nome do território</source>
+        <translation>Nome del territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="128"/>
+        <source>Sistemas dentro dele</source>
+        <translation>Sistemi al suo interno</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="157"/>
+        <source>Crie um e pinte direto na galáxia. Os sistemas que ele abraçar passam a ser dele.</source>
+        <translation>Creane uno e dipingi direttamente sulla galassia. I sistemi che abbraccia diventano suoi.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="161"/>
+        <source>Novo território</source>
+        <translation>Nuovo territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="180"/>
         <source>FERRAMENTA</source>
         <translation>STRUMENTO</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="160"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="187"/>
         <source>Clique pra plantar o território; Shift+clique tira</source>
         <translation>Clicca per piantare il territorio; Maiusc+clic toglie</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="161"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="188"/>
         <source>Pinte área pro território selecionado: os sistemas embaixo entram nele</source>
         <translation>Dipingi l&apos;area per il territorio selezionato: i sistemi sotto vi entrano</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="162"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="189"/>
         <source>Pinte espaço sem dono: os sistemas embaixo saem do território</source>
         <translation>Dipingi spazio senza padrone: i sistemi sotto escono dal territorio</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="182"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="192"/>
+        <source>Os sistemas que a pintura abraçar passam a ser do território</source>
+        <translation>I sistemi che la pittura abbraccia diventano del territorio</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="193"/>
+        <source>Tira um pedaço do território. Os sistemas dali voltam pro espaço aberto</source>
+        <translation>Toglie un pezzo del territorio. I sistemi di lì tornano nello spazio aperto</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="218"/>
         <source>ALCANCE</source>
         <translation>PORTATA</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="182"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="218"/>
         <source>PINCEL</source>
         <translation>PENNELLO</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="188"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="218"/>
+        <source>TAMANHO DO PINCEL</source>
+        <translation>DIMENSIONE DEL PENNELLO</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="224"/>
         <source>só ele</source>
         <translation>solo lui</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="188"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="224"/>
         <source>sem limite</source>
         <translation>senza limite</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="197"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="235"/>
         <source>Pinte área pro território selecionado: os sistemas embaixo do pincel entram nele.</source>
         <translation>Dipingi l&apos;area per il territorio selezionato: i sistemi sotto il pennello vi entrano.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="198"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="236"/>
         <source>Pinte espaço sem dono: os sistemas embaixo do pincel saem do território.</source>
         <translation>Dipingi spazio senza padrone: i sistemi sotto il pennello escono dal territorio.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="199"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="237"/>
         <source>Clique em qualquer ponto do céu: o sistema mais perto aparece no território selecionado, com os vizinhos dentro do alcance. Shift+clique tira.</source>
         <translation>Clicca in un punto qualsiasi del cielo: il sistema più vicino appare nel territorio selezionato, con i vicini entro la portata. Maiusc+clic rimuove.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="200"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="238"/>
         <source>Clique num sistema pra plantar o território selecionado: ele leva junto os vizinhos sem dono dentro do alcance. Shift+clique tira.</source>
         <translation>Clicca su un sistema per piantare il territorio selezionato: porta con sé i vicini senza padrone a portata. Maiusc+clic toglie.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="213"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="250"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="782"/>
+        <source>Escolher mundos</source>
+        <translation>Scegli mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="251"/>
+        <source>Os mundos deste território que fazem parte da história</source>
+        <translation>I mondi di questo territorio che fanno parte della storia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="261"/>
+        <source>Perguntar a cada pincelada</source>
+        <translation>Chiedi a ogni pennellata</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="272"/>
         <source>Autopopular</source>
         <translation>Popola automaticamente</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="214"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="273"/>
         <source>Os mundos das classes escolhidas ganham gente, satélites, estações e frotas ao entrar neste território. Mundo que você já editou fica como está.</source>
         <translation>I mondi delle classi scelte ricevono abitanti, satelliti, stazioni e flotte quando entrano in questo territorio. I mondi che hai già modificato restano come sono.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="250"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="309"/>
         <source>Desligar para de povoar, mas não tira o que já foi povoado. Ctrl+Z desfaz.</source>
         <translation>Disattivandolo smette di popolare, ma ciò che è già popolato resta. Ctrl+Z annulla.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="306"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="365"/>
         <source>%1 no mapa.</source>
         <translation>%1 sulla mappa.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="317"/>
+        <location filename="../src/galaxy/GalaxyPanelRealm.cpp" line="376"/>
         <source>%1 saiu do mapa.</source>
         <translation>%1 è uscito dalla mappa.</translation>
     </message>
@@ -48940,7 +53460,7 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
     <message>
         <location filename="../src/galaxy/GalaxyPanelLinks.cpp" line="462"/>
         <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="714"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1019"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1057"/>
         <source>Fechar</source>
         <translation>Chiudi</translation>
     </message>
@@ -49001,106 +53521,136 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <translation>Luogo qui</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="761"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="772"/>
+        <source>Abrir ficha</source>
+        <translation>Apri scheda</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="773"/>
+        <source>Ver de perto</source>
+        <translation>Vedi da vicino</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="782"/>
+        <source>Tirar da história</source>
+        <translation>Togli dalla storia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="782"/>
+        <source>Proclamar</source>
+        <translation>Proclama</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="795"/>
+        <source>Faz parte da história.</source>
+        <translation>Fa parte della storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="795"/>
+        <source>Está só no mapa.</source>
+        <translation>È solo sulla mappa.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="799"/>
         <source>Escrever sobre %1…</source>
         <translation>Scrivi di %1…</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="781"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="819"/>
         <source>Visão geral</source>
         <translation>Panoramica</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="781"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1042"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="819"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1080"/>
         <source>Documentos %1</source>
         <translation>Documenti %1</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="781"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1044"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="819"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1082"/>
         <source>Dados</source>
         <translation>Dati</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="829"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="867"/>
         <source>Documentos</source>
         <translation>Documenti</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="845"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="883"/>
         <source>Ver todos os documentos (%1)</source>
         <translation>Vedi tutti i documenti (%1)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="892"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="930"/>
         <source>%1 documentos vindo de cima (%2)</source>
         <translation>%1 documenti dall&apos;alto (%2)</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="902"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="940"/>
         <source>Lugares com nome ou documento</source>
         <translation>Luoghi con nome o documento</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="905"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="947"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="943"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="985"/>
         <source>%1 doc</source>
         <translation>%1 doc</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="935"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="973"/>
         <source>Dos lugares aqui dentro</source>
         <translation>Dai luoghi qui dentro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="936"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="974"/>
         <source>Vindo de cima</source>
         <translation>Dall&apos;alto</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="951"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="989"/>
         <source>E mais %1. Use a busca.</source>
         <translation>E altri %1. Usa la ricerca.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="952"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="990"/>
         <source>Nada aqui dentro ainda.</source>
         <translation>Ancora niente qui dentro.</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="962"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1000"/>
         <source>+ Lugar aqui dentro</source>
         <translation>+ Luogo qui dentro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="963"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1001"/>
         <source>+ Grupo social</source>
         <translation>+ Gruppo sociale</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1015"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1053"/>
         <source>Anterior</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1016"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1054"/>
         <source>Próximo</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1018"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1056"/>
         <source>Abrir o painel</source>
         <translation>Apri il pannello</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1041"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1079"/>
         <source>+ Escrever</source>
         <translation>+ Scrivi</translation>
     </message>
     <message>
         <location filename="../src/galaxy/GalaxyPanelLinks.cpp" line="232"/>
-        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1077"/>
+        <location filename="../src/galaxy/GalaxyPanelSide.cpp" line="1115"/>
         <source>Nada com esse nome.</source>
         <translation>Niente con questo nome.</translation>
     </message>
@@ -49138,41 +53688,106 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
             <numerusform>%n collegamenti</numerusform>
         </translation>
     </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="38"/>
+        <source>%1 já está na história.</source>
+        <translation>%1 è già nella storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="116"/>
+        <source>Ainda não há território: o mapa fica vazio até você pintar um.</source>
+        <translation>Ancora nessun territorio: la mappa resta vuota finché non ne dipingi uno.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="162"/>
+        <source>O sistema fica em %1, só no mapa. Dá pra escolher depois.</source>
+        <translation>Il sistema resta in %1, solo sulla mappa. Puoi scegliere dopo.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="162"/>
+        <source>Os %1 sistemas ficam em %2, só no mapa. Dá pra escolher depois.</source>
+        <translation>I %1 sistemi restano in %2, solo sulla mappa. Puoi scegliere dopo.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="187"/>
+        <source>1 sistema novo · Escolher</source>
+        <translation>1 nuovo sistema · Scegli</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="187"/>
+        <source>%1 sistemas novos · Escolher</source>
+        <translation>%1 nuovi sistemi · Scegli</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="203"/>
+        <source>Pinte o território primeiro: os sistemas que ele abraçar aparecem aqui.</source>
+        <translation>Dipingi prima il territorio: i sistemi che abbraccia compaiono qui.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="213"/>
+        <source>Mundos de %1</source>
+        <translation>Mondi di %1</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="217"/>
+        <source>Nenhum planeta neste sistema.</source>
+        <translation>Nessun pianeta in questo sistema.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="218"/>
+        <source>Sistema %1</source>
+        <translation>Sistema %1</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="253"/>
+        <source>%1 entrou no explorador.</source>
+        <translation>%1 è entrato nell&apos;esploratore.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="253"/>
+        <source>%1 mundos entraram no explorador.</source>
+        <translation>%1 mondi sono entrati nell&apos;esploratore.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyPanelProclaim.cpp" line="263"/>
+        <source>%1 saiu da história e continua no mapa. O que você escreveu fica guardado.</source>
+        <translation>%1 è uscito dalla storia e resta sulla mappa. Ciò che hai scritto resta salvato.</translation>
+    </message>
 </context>
 <context>
     <name>galaxy::Preset</name>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="186"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="188"/>
         <source>Sol</source>
         <translation>Sole</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="214"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="216"/>
         <source>Cometa Halley</source>
         <translation>Cometa di Halley</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="220"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="222"/>
         <source>Braço de Perseu</source>
         <translation>Braccio di Perseo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="220"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="222"/>
         <source>Braço de Sagitário</source>
         <translation>Braccio del Sagittario</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="221"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="223"/>
         <source>Braço de Escudo-Centauro</source>
         <translation>Braccio Scudo-Centauro</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="221"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="223"/>
         <source>Braço de Norma</source>
         <translation>Braccio del Regolo</translation>
     </message>
     <message>
-        <location filename="../src/galaxy/GalaxyDoc.cpp" line="222"/>
+        <location filename="../src/galaxy/GalaxyDoc.cpp" line="224"/>
         <source>Braço de Órion</source>
         <translation>Braccio di Orione</translation>
     </message>
@@ -49405,6 +54020,129 @@ orario. Dai giorni successivi, si azzera sempre a quest&apos;ora.</translation>
         <location filename="../src/galaxy/GalaxyPresets.cpp" line="93"/>
         <source>Caronte</source>
         <translation>Caronte</translation>
+    </message>
+</context>
+<context>
+    <name>galaxy::Proclaim</name>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="85"/>
+        <source>Fechar</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="101"/>
+        <source>Buscar</source>
+        <translation>Cerca</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="108"/>
+        <source>Todos</source>
+        <translation>Tutti</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="108"/>
+        <source>Classe I e II</source>
+        <translation>Classe I e II</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="108"/>
+        <source>Com luas</source>
+        <translation>Con lune</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="138"/>
+        <source>Perguntar a cada pincelada</source>
+        <translation>Chiedi a ogni pennellata</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="147"/>
+        <source>Agora não</source>
+        <translation>Non ora</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="245"/>
+        <source>1 sistema entrou em %1</source>
+        <translation>1 sistema è entrato in %1</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="245"/>
+        <source>%1 sistemas entraram em %2</source>
+        <translation>%1 sistemi sono entrati in %2</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="246"/>
+        <source>Clique nos mundos que fazem parte da história.</source>
+        <translation>Clicca i mondi che fanno parte della storia.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="247"/>
+        <source>O resto continua só no mapa.</source>
+        <translation>Il resto resta solo sulla mappa.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="247"/>
+        <source>O resto continua no território, só no mapa.</source>
+        <translation>Il resto resta nel territorio, solo sulla mappa.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="283"/>
+        <source>O nome dele na história</source>
+        <translation>Il suo nome nella storia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="297"/>
+        <source>Tirar %1</source>
+        <translation>Togli %1</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="306"/>
+        <source>Proclamar</source>
+        <translation>Proclama</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="306"/>
+        <source>Proclamar %1</source>
+        <translation>Proclama %1</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="402"/>
+        <source>1 mundo</source>
+        <translation>1 mondo</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="402"/>
+        <source>%1 mundos</source>
+        <translation>%1 mondi</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="403"/>
+        <source>1 lua</source>
+        <translation>1 luna</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="403"/>
+        <source>%1 luas</source>
+        <translation>%1 lune</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="484"/>
+        <source>Nenhum mundo assim por aqui.</source>
+        <translation>Nessun mondo così da queste parti.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="484"/>
+        <source>Nenhum mundo assim neste território.</source>
+        <translation>Nessun mondo così in questo territorio.</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="524"/>
+        <source>já está na história</source>
+        <translation>è già nella storia</translation>
+    </message>
+    <message>
+        <location filename="../src/galaxy/GalaxyProclaim.cpp" line="529"/>
+        <source>%1 · %2. Clique para centrar no mapa</source>
+        <translation>%1 · %2. Clicca per centrare sulla mappa</translation>
     </message>
 </context>
 </TS>

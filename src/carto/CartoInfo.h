@@ -99,6 +99,9 @@ struct UserLayer {
     std::vector<Path> bridges;
     std::vector<Road> roads;
     std::vector<Flora> trees;     // pincéis Floresta e Rochedos (ficam mesmo se o terreno mudar)
+    // clareiras do apagador (04/12/2026, pedido de usuário): a vegetação do clima não nasce
+    // nessas casinhas de kClearCell px do mundo. Chave = (cy << 16) | cx.
+    std::set<int> clear;
     bool showGen = true;          // mostra as cidades e estradas sugeridas
     int seq = 0, ver = 0;
     double scale = 1;
@@ -167,7 +170,10 @@ bool paintDocks(const World& w, Info& info, double x, double y, double r);
 bool addWall(Info& info, const Path& pts, const QString& kind = QString());
 bool addRoad(Info& info, const Path& pts, const QString& kind, bool smooth);
 bool addBridge(Info& info, Pt a, Pt b);
-bool eraseUser(Info& info, double x, double y, double r);
+bool eraseUser(Info& info, double x, double y, double r);   // também abre clareira na vegetação do clima
+constexpr int kClearCell = 4;
+bool treeCleared(const UserLayer* U, double x, double y);
+void dropCleared(std::vector<Flora>& flora, const UserLayer* U, double x0, double y0, double x1, double y1);
 double artRadius(const Art& a);         // raio no chão (px do mundo, escala 1)
 
 // estrada "pelo vale": Dijkstra a partir de um ponto; pathTo devolve o caminho até outro
@@ -192,8 +198,8 @@ private:
 std::vector<Path> roadBridges(const World& w, const UserLayer& U);
 
 // ── vegetação ──
-std::vector<Flora> buildFlora(World& w);
+std::vector<Flora> buildFlora(World& w, const UserLayer* U = nullptr);
 // depois de uma pincelada: cada planta só depende do terreno do próprio lugar, então basta refazer as do retângulo
-void updateFloraBox(World& w, std::vector<Flora>& flora, int x0, int y0, int x1, int y1);
+void updateFloraBox(World& w, std::vector<Flora>& flora, int x0, int y0, int x1, int y1, const UserLayer* U = nullptr);
 
 } // namespace carto

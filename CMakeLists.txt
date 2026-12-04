@@ -363,6 +363,11 @@ qt_add_executable(qenna-writer
     src/WorldArticles.h
     src/ArticlePane.cpp
     src/ArticlePane.h
+    src/SystemKit.cpp
+    src/SystemKit.h
+    src/SystemRulesPane.cpp
+    src/SystemRulesPane.h
+    src/CriadorWindowSystems.cpp
     src/WorldViews.cpp
     src/WorldViews.h
     src/WorldContentEditor.cpp

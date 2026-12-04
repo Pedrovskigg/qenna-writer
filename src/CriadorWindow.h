@@ -56,6 +56,7 @@ public:
     void flushGalaxy();                                      // grava a galáxia, já (fechar o app)
     void openEntry(WorldStore::Kind kind, const QString& id);
     void openPlaceArticle(const QString& placeId, const QString& nodeId);   // atalhos do Mapa, da Busca e das menções
+    void openSystem(const QString& systemId, const QString& nodeId);       // sistema do Construtor (nodeId = regra que pisca)
     int year() const { return m_year; }
     void flash(const QString& msg, const QString& action = QString(), std::function<void()> onAction = {});   // aviso rápido no canto de cima
 
@@ -123,6 +124,21 @@ private:
     QWidget* buildDayPanel(int month, int day);
     QWidget* buildAlertCard(const WorldCatalog::Alert& a, bool compact);
     void rebuildCoherence();
+    // Sistemas (04/12, CriadorWindowSystems.cpp): área, espectro, "vale em", trechos e as vistas Perfil e Novo
+    QWidget* buildSystemField(const WorldCatalog::Entry& e, const QString& key);
+    QWidget* buildSystemQuotes(const WorldCatalog::Entry& e);
+    void rebuildPerfil();
+    void rebuildNovo();
+    void openNovo(const QString& categoryId);
+    QWidget* m_perfPage = nullptr;
+    QScrollArea* m_perfScroll = nullptr;
+    QWidget* m_novoPage = nullptr;
+    QScrollArea* m_novoScroll = nullptr;
+    bool m_catOpen = false;          // grade das 12 áreas aberta na ficha
+    bool m_fxAll = false;            // "Ver os 10 de cada"
+    QString m_newCat = QStringLiteral("magic");
+    QString m_newName;
+    bool m_newTpl = true;
     QWidget* chip(const QString& ownerKey, const QString& extra, std::function<void()> onRemove, bool secret = false,
                   const QString& label = QString(), std::function<void()> onClick = {});
     QWidget* addButton(const QString& text, WorldStore::Kind target, std::function<void(const QString&)> onPick);

@@ -1,5 +1,7 @@
 #include "ConstrutorStore.h"
 
+#include <functional>
+
 #include <QRegularExpression>
 
 #include <QDateTime>
@@ -235,6 +237,8 @@ static QJsonObject nodeToJson(const ConstrutorStore::Node& node)
     if (!node.tags.isEmpty())
         o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(node.tags));
     o.insert(QStringLiteral("updatedAt"), node.updatedAt);
+    if (node.secret) o.insert(QStringLiteral("secret"), true);
+    if (!node.hint.isEmpty()) o.insert(QStringLiteral("hint"), node.hint);
     if (!node.children.isEmpty()) {
         QJsonArray children;
         for (const auto& c : node.children)
@@ -256,6 +260,8 @@ static ConstrutorStore::Node nodeFromJson(const QJsonObject& o)
     for (const auto& tv : o.value(QStringLiteral("tags")).toArray())
         if (!tv.toString().trimmed().isEmpty()) node.tags.append(tv.toString().trimmed());
     node.updatedAt = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
+    node.secret = o.value(QStringLiteral("secret")).toBool();
+    node.hint = o.value(QStringLiteral("hint")).toString();
     for (const auto& v : o.value(QStringLiteral("children")).toArray())
         node.children.append(nodeFromJson(v.toObject()));
     return node;
@@ -293,6 +299,74 @@ static ConstrutorStore::Mention mentionFromJson(const QJsonObject& o)
     return m;
 }
 
+static QJsonObject systemToJson(const ConstrutorStore::System& sys)
+{
+    QJsonObject o;
+    o.insert(QStringLiteral("id"),          sys.id);
+    o.insert(QStringLiteral("name"),         sys.name);
+    o.insert(QStringLiteral("categoryId"),   sys.categoryId);
+    o.insert(QStringLiteral("sliderIndex"),  sys.sliderIndex);
+    o.insert(QStringLiteral("createdAt"),    sys.createdAt);
+    o.insert(QStringLiteral("updatedAt"),    sys.updatedAt);
+    if (sys.trashedAt) o.insert(QStringLiteral("trashedAt"), sys.trashedAt);
+    if (!sys.content.isEmpty())
+        o.insert(QStringLiteral("content"), sys.content);
+    if (!sys.territoryIds.isEmpty()) {
+        QJsonArray tids;
+        for (const auto& tid : sys.territoryIds) tids.append(tid);
+        o.insert(QStringLiteral("territoryIds"), tids);
+    }
+    if (!sys.tags.isEmpty())
+        o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(sys.tags));
+    QJsonArray nodes;
+    for (const auto& n : sys.nodes)
+        nodes.append(nodeToJson(n));
+    o.insert(QStringLiteral("nodes"), nodes);
+    QJsonArray mentions;
+    for (const auto& m : sys.mentions)
+        mentions.append(mentionToJson(m));
+    o.insert(QStringLiteral("mentions"), mentions);
+    if (!sys.trash.isEmpty()) {
+        QJsonArray trash;
+        for (const auto& t : sys.trash)
+            trash.append(QJsonObject{{QStringLiteral("node"), nodeToJson(t.node)}, {QStringLiteral("parentId"), t.parentId},
+                                     {QStringLiteral("index"), t.index}, {QStringLiteral("trashedAt"), t.trashedAt}});
+        o.insert(QStringLiteral("trash"), trash);
+    }
+    return o;
+}
+
+static ConstrutorStore::System systemFromJson(const QJsonObject& o)
+{
+    ConstrutorStore::System sys;
+    sys.id          = o.value(QStringLiteral("id")).toString();
+    sys.name        = o.value(QStringLiteral("name")).toString();
+    sys.categoryId  = o.value(QStringLiteral("categoryId")).toString();
+    sys.sliderIndex = o.value(QStringLiteral("sliderIndex")).toInt(0);
+    sys.createdAt   = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
+    sys.updatedAt   = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
+    sys.trashedAt   = o.value(QStringLiteral("trashedAt")).toVariant().toLongLong();
+    sys.content     = o.value(QStringLiteral("content")).toString();
+    for (const auto& tv : o.value(QStringLiteral("territoryIds")).toArray())
+        sys.territoryIds.append(tv.toString());
+    for (const auto& tv : o.value(QStringLiteral("tags")).toArray())
+        if (!tv.toString().trimmed().isEmpty()) sys.tags.append(tv.toString().trimmed());
+    for (const auto& nv : o.value(QStringLiteral("nodes")).toArray())
+        sys.nodes.append(nodeFromJson(nv.toObject()));
+    for (const auto& mv : o.value(QStringLiteral("mentions")).toArray())
+        sys.mentions.append(mentionFromJson(mv.toObject()));
+    for (const auto& tv : o.value(QStringLiteral("trash")).toArray()) {
+        const QJsonObject t = tv.toObject();
+        ConstrutorStore::TrashedNode tn;
+        tn.node = nodeFromJson(t.value(QStringLiteral("node")).toObject());
+        tn.parentId = t.value(QStringLiteral("parentId")).toString();
+        tn.index = t.value(QStringLiteral("index")).toInt();
+        tn.trashedAt = t.value(QStringLiteral("trashedAt")).toVariant().toLongLong();
+        if (!tn.node.id.isEmpty()) sys.trash.append(tn);
+    }
+    return sys;
+}
+
 // ── ConstrutorStore ───────────────────────────────────────────────────────────
 
 ConstrutorStore::ConstrutorStore(QObject* parent)
@@ -305,6 +379,7 @@ void ConstrutorStore::setProjectRoot(const QString& root)
     if (m_root == root) return;
     m_root = root;
     m_systems.clear();
+    m_trashedSystems.clear();
 }
 
 QString ConstrutorStore::sidecarPath() const
@@ -316,6 +391,7 @@ QString ConstrutorStore::sidecarPath() const
 bool ConstrutorStore::load()
 {
     m_systems.clear();
+    m_trashedSystems.clear();
     const QString path = sidecarPath();
     if (path.isEmpty()) return false;
     QFile f(path);
@@ -329,25 +405,12 @@ bool ConstrutorStore::load()
     if (err.error != QJsonParseError::NoError || !doc.isObject()) return false;
 
     for (const auto& v : doc.object().value(QStringLiteral("systems")).toArray()) {
-        const QJsonObject o = v.toObject();
-        System sys;
-        sys.id          = o.value(QStringLiteral("id")).toString();
-        sys.name        = o.value(QStringLiteral("name")).toString();
-        sys.categoryId  = o.value(QStringLiteral("categoryId")).toString();
-        sys.sliderIndex = o.value(QStringLiteral("sliderIndex")).toInt(0);
-        sys.createdAt   = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
-        sys.updatedAt   = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
-        sys.content     = o.value(QStringLiteral("content")).toString();
-        for (const auto& tv : o.value(QStringLiteral("territoryIds")).toArray())
-            sys.territoryIds.append(tv.toString());
-        for (const auto& tv : o.value(QStringLiteral("tags")).toArray())
-            if (!tv.toString().trimmed().isEmpty()) sys.tags.append(tv.toString().trimmed());
-        for (const auto& nv : o.value(QStringLiteral("nodes")).toArray())
-            sys.nodes.append(nodeFromJson(nv.toObject()));
-        for (const auto& mv : o.value(QStringLiteral("mentions")).toArray())
-            sys.mentions.append(mentionFromJson(mv.toObject()));
-        if (!sys.id.isEmpty())
-            m_systems.append(std::move(sys));
+        System sys = systemFromJson(v.toObject());
+        if (!sys.id.isEmpty()) m_systems.append(std::move(sys));
+    }
+    for (const auto& v : doc.object().value(QStringLiteral("trashedSystems")).toArray()) {
+        System sys = systemFromJson(v.toObject());
+        if (!sys.id.isEmpty()) m_trashedSystems.append(std::move(sys));
     }
     return true;
 }
@@ -358,35 +421,12 @@ bool ConstrutorStore::save() const
     if (path.isEmpty()) return false;
 
     QJsonArray systems;
-    for (const System& sys : m_systems) {
-        QJsonObject o;
-        o.insert(QStringLiteral("id"),          sys.id);
-        o.insert(QStringLiteral("name"),         sys.name);
-        o.insert(QStringLiteral("categoryId"),   sys.categoryId);
-        o.insert(QStringLiteral("sliderIndex"),  sys.sliderIndex);
-        o.insert(QStringLiteral("createdAt"),    sys.createdAt);
-        o.insert(QStringLiteral("updatedAt"),    sys.updatedAt);
-        if (!sys.content.isEmpty())
-            o.insert(QStringLiteral("content"), sys.content);
-        if (!sys.territoryIds.isEmpty()) {
-            QJsonArray tids;
-            for (const auto& tid : sys.territoryIds) tids.append(tid);
-            o.insert(QStringLiteral("territoryIds"), tids);
-        }
-        if (!sys.tags.isEmpty())
-            o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(sys.tags));
-        QJsonArray nodes;
-        for (const Node& n : sys.nodes)
-            nodes.append(nodeToJson(n));
-        o.insert(QStringLiteral("nodes"), nodes);
-        QJsonArray mentions;
-        for (const Mention& m : sys.mentions)
-            mentions.append(mentionToJson(m));
-        o.insert(QStringLiteral("mentions"), mentions);
-        systems.append(o);
-    }
+    for (const System& sys : m_systems) systems.append(systemToJson(sys));
+    QJsonArray trashed;
+    for (const System& sys : m_trashedSystems) trashed.append(systemToJson(sys));
     QJsonObject root;
     root.insert(QStringLiteral("systems"), systems);
+    if (!trashed.isEmpty()) root.insert(QStringLiteral("trashedSystems"), trashed);
 
     QSaveFile f(path);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return false;
@@ -514,14 +554,66 @@ void ConstrutorStore::removeTerritoryFromAllSystems(const QString& territorioId)
 
 bool ConstrutorStore::removeSystem(const QString& id)
 {
-    const int before = m_systems.size();
-    m_systems.erase(std::remove_if(m_systems.begin(), m_systems.end(),
-                                   [&](const System& s) { return s.id == id; }),
-                    m_systems.end());
-    if (m_systems.size() == before) return false;
+    for (int i = 0; i < m_systems.size(); ++i) {
+        if (m_systems[i].id != id) continue;
+        System sys = m_systems.takeAt(i);
+        sys.trashedAt = QDateTime::currentMSecsSinceEpoch();
+        m_trashedSystems.append(std::move(sys));
+        commit();
+        return true;
+    }
+    return false;
+}
+
+bool ConstrutorStore::restoreSystem(const QString& id)
+{
+    for (int i = 0; i < m_trashedSystems.size(); ++i) {
+        if (m_trashedSystems[i].id != id) continue;
+        System sys = m_trashedSystems.takeAt(i);
+        sys.trashedAt = 0;
+        sys.updatedAt = QDateTime::currentMSecsSinceEpoch();
+        m_systems.append(std::move(sys));
+        commit();
+        return true;
+    }
+    return false;
+}
+
+bool ConstrutorStore::setSystemCategory(const QString& id, const QString& categoryId, int sliderIndex)
+{
+    System* sys = findSystem(id);
+    if (!sys || (sys->categoryId == categoryId && sys->sliderIndex == sliderIndex)) return false;
+    sys->categoryId = categoryId;
+    sys->sliderIndex = sliderIndex;
+    sys->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    commit();
+    return true;
+}
+
+bool ConstrutorStore::renameSystem(const QString& id, const QString& name)
+{
+    System* sys = findSystem(id);
+    if (!sys || sys->name == name || name.trimmed().isEmpty()) return false;
+    sys->name = name;
+    sys->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    commit();
+    return true;
+}
+
+bool ConstrutorStore::setSliderIndex(const QString& id, int sliderIndex)
+{
+    System* sys = findSystem(id);
+    if (!sys || sys->sliderIndex == sliderIndex) return false;
+    sys->sliderIndex = sliderIndex;
+    sys->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    commit();
+    return true;
+}
+
+void ConstrutorStore::commit()
+{
     save();
     emit changed();
-    return true;
 }
 
 // ── Nodes CRUD ────────────────────────────────────────────────────────────────
@@ -549,7 +641,7 @@ bool ConstrutorStore::removeNodeRecursive(QList<Node>& nodes, const QString& id)
 }
 
 QString ConstrutorStore::addNode(const QString& systemId, const QString& parentNodeId,
-                                  NodeType type, const QString& name)
+                                  NodeType type, const QString& name, int index, const QString& hint)
 {
     System* sys = findSystem(systemId);
     if (!sys) return {};
@@ -559,14 +651,16 @@ QString ConstrutorStore::addNode(const QString& systemId, const QString& parentN
     newNode.name      = name;
     newNode.type      = type;
     newNode.updatedAt = QDateTime::currentMSecsSinceEpoch();
+    newNode.hint      = hint;
 
-    if (parentNodeId.isEmpty()) {
-        sys->nodes.append(newNode);
-    } else {
+    QList<Node>* list = &sys->nodes;
+    if (!parentNodeId.isEmpty()) {
         Node* parent = findNode(sys->nodes, parentNodeId);
         if (!parent) return {};
-        parent->children.append(newNode);
+        list = &parent->children;
     }
+    if (index < 0 || index > list->size()) list->append(newNode);
+    else list->insert(index, newNode);
 
     save();
     emit changed();
@@ -588,14 +682,111 @@ bool ConstrutorStore::updateNode(const QString& systemId, const QString& nodeId,
     return true;
 }
 
+namespace {
+// Acha a lista que contém o nó, o índice nela e o id do pai (vazio = raiz).
+bool locate(QList<ConstrutorStore::Node>& list, const QString& id, const QString& parentId,
+            QList<ConstrutorStore::Node>** outList, int* outIndex, QString* outParent)
+{
+    for (int i = 0; i < list.size(); ++i) {
+        if (list[i].id == id) { *outList = &list; *outIndex = i; *outParent = parentId; return true; }
+        if (locate(list[i].children, id, list[i].id, outList, outIndex, outParent)) return true;
+    }
+    return false;
+}
+}
+
 bool ConstrutorStore::removeNode(const QString& systemId, const QString& nodeId)
 {
     System* sys = findSystem(systemId);
     if (!sys) return false;
-    if (!removeNodeRecursive(sys->nodes, nodeId)) return false;
-    save();
-    emit changed();
+    QList<Node>* list = nullptr;
+    int index = -1;
+    QString parent;
+    if (!locate(sys->nodes, nodeId, QString(), &list, &index, &parent)) return false;
+    TrashedNode t;
+    t.node = list->takeAt(index);
+    t.parentId = parent;
+    t.index = index;
+    t.trashedAt = QDateTime::currentMSecsSinceEpoch();
+    sys->trash.append(t);
+    sys->updatedAt = t.trashedAt;
+    commit();
     return true;
+}
+
+bool ConstrutorStore::restoreNode(const QString& systemId, const QString& nodeId)
+{
+    System* sys = findSystem(systemId);
+    if (!sys) return false;
+    for (int i = sys->trash.size() - 1; i >= 0; --i) {
+        if (sys->trash[i].node.id != nodeId) continue;
+        TrashedNode t = sys->trash.takeAt(i);
+        QList<Node>* list = &sys->nodes;
+        if (!t.parentId.isEmpty())
+            if (Node* p = findNode(sys->nodes, t.parentId)) list = &p->children;   // pai sumiu = volta pra raiz
+        list->insert(qBound(0, t.index, int(list->size())), t.node);
+        sys->updatedAt = QDateTime::currentMSecsSinceEpoch();
+        commit();
+        return true;
+    }
+    return false;
+}
+
+bool ConstrutorStore::moveNode(const QString& systemId, const QString& nodeId, int delta)
+{
+    System* sys = findSystem(systemId);
+    if (!sys || !delta) return false;
+    QList<Node>* list = nullptr;
+    int index = -1;
+    QString parent;
+    if (!locate(sys->nodes, nodeId, QString(), &list, &index, &parent)) return false;
+    const int to = index + delta;
+    if (to < 0 || to >= list->size()) return false;
+    list->swapItemsAt(index, to);
+    sys->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    commit();
+    return true;
+}
+
+bool ConstrutorStore::setNodeSecret(const QString& systemId, const QString& nodeId, bool secret)
+{
+    System* sys = findSystem(systemId);
+    Node* node = sys ? findNode(sys->nodes, nodeId) : nullptr;
+    if (!node || node->secret == secret) return false;
+    node->secret = secret;
+    node->updatedAt = QDateTime::currentMSecsSinceEpoch();
+    commit();
+    return true;
+}
+
+bool ConstrutorStore::addNodes(const QString& systemId, const QList<Draft>& drafts)
+{
+    System* sys = findSystem(systemId);
+    if (!sys || drafts.isEmpty()) return false;
+    const qint64 now = QDateTime::currentMSecsSinceEpoch();
+    std::function<Node(const Draft&)> make = [&](const Draft& d) {
+        Node n;
+        n.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+        n.name = d.name;
+        n.type = d.type;
+        n.hint = d.hint;
+        n.updatedAt = now;
+        for (const auto& c : d.children) n.children.append(make(c));
+        return n;
+    };
+    for (const auto& d : drafts) sys->nodes.append(make(d));
+    sys->updatedAt = now;
+    commit();
+    return true;
+}
+
+const ConstrutorStore::Node* ConstrutorStore::findNodeIn(const QList<Node>& nodes, const QString& id)
+{
+    for (const Node& n : nodes) {
+        if (n.id == id) return &n;
+        if (const Node* c = findNodeIn(n.children, id)) return c;
+    }
+    return nullptr;
 }
 
 // ── Mentions CRUD ─────────────────────────────────────────────────────────────

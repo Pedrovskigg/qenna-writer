@@ -66,6 +66,7 @@ public:
         std::function<QString(const QString& marker)> createEvent;   // calendário: novo evento na Timeline
         // Coerência com o manuscrito: o mesmo detector de presença da Timeline e das Estatísticas.
         std::function<void(const QStringList&, QHash<QString, CharPresenceResult>*, int*, int*)> presence;
+        class ConstrutorStore* systems = nullptr;         // Sistemas (04/12): magia, política... fonte única
     };
 
     struct Back {                    // uma ligação que o mundo fez sozinho
@@ -154,6 +155,11 @@ public:
     bool isIgnored(const Alert& a) const;
     void setIgnored(const Alert& a, bool ignored);
     void clearIgnored();
+
+    // Sistemas: ainda não surgiu ou já deixou de valer no ano
+    bool systemGone(const QString& id, int year) const;
+    std::optional<int> systemSince(const QString& id) const;
+    std::optional<int> systemUntil(const QString& id) const;
 
     // vivo/morto/não nasceu no ano (só personagem)
     enum class Life { Alive, Dead, Unborn, Unknown };

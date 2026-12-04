@@ -28,6 +28,7 @@ struct Doc {
     // caches
     std::vector<Flora> flora;
     int floraVer = -1;
+    int floraClear = -1;        // quantas clareiras a vegetação já respeita (o desfazer volta o número: refaz)
     double floraScale = 0;
     std::vector<NameFeature> names;
     QString namesKey;
@@ -52,7 +53,11 @@ struct Doc {
     }
     const std::vector<Flora>& ensureFlora()
     {
-        if (floraVer != ver || floraScale != worldScale(world)) { flora = isImageWorld(world) ? std::vector<Flora>() : buildFlora(world); floraVer = ver; floraScale = worldScale(world); }
+        const int clr = info ? int(info->user.clear.size()) : 0;
+        if (floraVer != ver || floraScale != worldScale(world) || floraClear != clr) {
+            flora = isImageWorld(world) ? std::vector<Flora>() : buildFlora(world, info ? &info->user : nullptr);
+            floraVer = ver; floraScale = worldScale(world); floraClear = clr;
+        }
         return flora;
     }
     const std::vector<NameFeature>& ensureNames(const QString& density)

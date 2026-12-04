@@ -2379,11 +2379,7 @@ void MainWindow::setupEditor()
             if (sep < 0) return;
             const QString systemId = itemId.left(sep);
             const QString nodeId   = itemId.mid(sep + 1);
-            TerritorioWindow* w = ensureTerritorioWindow();
-            w->show();
-            w->raise();
-            w->activateWindow();
-            w->openConstrutorNode(systemId, nodeId);
+            openCriadorSystem(systemId, nodeId);
             return;
         }
         if (drawerKey == QStringLiteral("__lugar_node__")) {
@@ -3573,11 +3569,7 @@ void MainWindow::setupEditor()
                 }
         const QString criador = tr("Criador de Mundos");
         auto openPlace = [this](const QString& placeId, const QString& nodeId) { openCriadorPlace(placeId, nodeId); };
-        auto openSystem = [this](const QString& systemId, const QString& nodeId) {
-            TerritorioWindow* w = ensureTerritorioWindow();
-            w->openConstrutorNode(systemId, nodeId);
-            w->show(); w->raise(); w->activateWindow();
-        };
+        auto openSystem = [this](const QString& systemId, const QString& nodeId) { openCriadorSystem(systemId, nodeId); };
         if (territorioStore)
             for (const auto& tr0 : territorioStore->territorios()) {
                 const QString pid = tr0.id;
@@ -11473,11 +11465,23 @@ void MainWindow::syncCriadorSources()
     // Calendário do mundo: "+ novo evento neste dia" cria o evento na Timeline (fonte única).
     s.createEvent = [this](const QString& marker) { return ensureTimelinePanel()->promptWorldEvent(marker); };
     s.presence = m_presenceProvider;
+    s.systems = construtorStore;   // Sistemas (04/12): o Construtor mora no Criador 3.0
     criadorWindow->setSources(s);
     criadorWindow->setGalaxyLink(cartoProjectLink());
 }
 
-// Lugar e artigo de lugar abrem no Criador de Mundos novo (sistemas continuam no antigo até virarem tipo).
+// Sistema (e regra) também abre no Criador de Mundos novo (04/12/2026): a regra pisca na coluna das Regras.
+void MainWindow::openCriadorSystem(const QString& systemId, const QString& nodeId)
+{
+    CriadorWindow* w = ensureCriadorWindow();
+    if (rightBar) rightBar->watchPanel(RightBar::Construtor, w);
+    w->show();
+    w->raise();
+    w->activateWindow();
+    w->openSystem(systemId, nodeId);
+}
+
+// Lugar e artigo de lugar abrem no Criador de Mundos novo.
 void MainWindow::openCriadorPlace(const QString& placeId, const QString& nodeId)
 {
     CriadorWindow* w = ensureCriadorWindow();
@@ -11614,11 +11618,7 @@ carto::ProjectLink MainWindow::cartoProjectLink()
         else readAloud->speakDocument(readAloudExternalDoc, start);
     };
     l.fonts = [this]() { return availableFontFamilies; };
-    l.openSystem = [this](const QString& systemId, const QString& nodeId) {
-        TerritorioWindow* w = ensureTerritorioWindow();
-        w->openConstrutorNode(systemId, nodeId);
-        w->show(); w->raise(); w->activateWindow();
-    };
+    l.openSystem = [this](const QString& systemId, const QString& nodeId) { openCriadorSystem(systemId, nodeId); };
     l.save = [this]() { if (projectSaver) projectSaver->saveProject(); };
     l.openHelp = [this](const QString& topic) { if (helpPanel) helpPanel->openTopic(topic); };
     return l;

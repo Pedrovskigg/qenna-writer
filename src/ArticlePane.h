@@ -26,6 +26,7 @@ class QVBoxLayout;
 class QFrame;
 class QTextEdit;
 class SpellHighlighter;
+class SystemRulesPane;
 
 class ArticleEditor : public QTextEdit {
     Q_OBJECT
@@ -74,6 +75,9 @@ public:
     void applyTheme();
     void setYear(int year) { m_year = year; }
     void setReaderMode(bool on);   // "Como o leitor vê": esconde artigos e trechos secretos, só leitura
+    // Sistemas (04/12): a coluna tem duas vistas, Regras (a principal) e Artigos.
+    void showRules(const QString& flashNodeId = QString());
+    bool rulesShown() const;
 
 signals:
     void navigateRequested(const QString& ownerKey, const QString& art);
@@ -98,6 +102,11 @@ private:
     void setPanel(const QString& panel);
     void syncFormatButtons();
     void format(const QString& cmd);
+    void syncMode();
+    QWidget* makeSwitch(QWidget* parent);
+    void refreshSwitches();
+    void hoverCard(const QString& key, const QPoint& gp);
+    void leaveCard();
 
     WorldCatalog* m_cat;
     WorldArticles* m_book;
@@ -135,4 +144,8 @@ private:
     QLabel* m_toast = nullptr;
     QPointer<SpellHighlighter> m_spell;
     QHash<QString, QToolButton*> m_fmtButtons;
+    QWidget* m_col = nullptr;
+    SystemRulesPane* m_rules = nullptr;
+    QList<QWidget*> m_switches;                     // a chave "Regras | Artigos" (uma em cada vista)
+    QHash<QString, bool> m_artMode;                 // sistema aberto em Artigos (o padrão é Regras)
 };

@@ -847,6 +847,15 @@ bool eraseUser(Info& info, double x, double y, double r)
         return n;
     };
     const size_t n0 = count();
+    // clareira: as casinhas cujo centro cai no pincel (a árvore do clima é refeita do terreno, não dá pra tirar da lista)
+    const size_t c0 = U.clear.size();
+    {
+        const int cx0 = std::max(0, int(std::floor((x - r) / kClearCell))), cx1 = int(std::floor((x + r) / kClearCell));
+        const int cy0 = std::max(0, int(std::floor((y - r) / kClearCell))), cy1 = int(std::floor((y + r) / kClearCell));
+        for (int cy = cy0; cy <= cy1 && cy < 0x8000; cy++)
+            for (int cx = cx0; cx <= cx1 && cx < 0x10000; cx++)
+                if (near((cx + 0.5) * kClearCell, (cy + 0.5) * kClearCell)) U.clear.insert((cy << 16) | cx);
+    }
     U.houses.erase(std::remove_if(U.houses.begin(), U.houses.end(), [&](const House& b) { return near(b.x, b.y); }), U.houses.end());
     U.fields.erase(std::remove_if(U.fields.begin(), U.fields.end(), [&](const Field& f) { return near(f.x, f.y); }), U.fields.end());
     U.arts.erase(std::remove_if(U.arts.begin(), U.arts.end(), [&](const Art& a) { return near(a.x, a.y); }), U.arts.end());
@@ -870,8 +879,24 @@ bool eraseUser(Info& info, double x, double y, double r)
     }
     U.roads = std::move(roads);
     const size_t n1 = count();
-    if (n1 != n0) U.ver++;
-    return n1 != n0;
+    const bool changed = n1 != n0 || U.clear.size() != c0;
+    if (changed) U.ver++;
+    return changed;
+}
+
+bool treeCleared(const UserLayer* U, double x, double y)
+{
+    if (!U || U->clear.empty() || x < 0 || y < 0) return false;
+    const int cx = int(x / kClearCell), cy = int(y / kClearCell);
+    return cy < 0x8000 && cx < 0x10000 && U->clear.count((cy << 16) | cx);
+}
+
+void dropCleared(std::vector<Flora>& flora, const UserLayer* U, double x0, double y0, double x1, double y1)
+{
+    if (!U || U->clear.empty()) return;
+    flora.erase(std::remove_if(flora.begin(), flora.end(), [&](const Flora& f) {
+        return f.x >= x0 && f.x <= x1 && f.y >= y0 && f.y <= y1 && treeCleared(U, f.x, f.y);
+    }), flora.end());
 }
 
 std::vector<Path> roadBridges(const World& w, const UserLayer& U)
@@ -985,26 +1010,27 @@ bool floraCell(World& w, double cx, double cy, double S, double seed, In inside,
 }
 }
 
-std::vector<Flora> buildFlora(World& w)
+std::vector<Flora> buildFlora(World& w, const UserLayer* U)
 {
     CARTO_PROF("buildFlora");
     std::vector<Flora> out;
     const double S = 4 * std::pow(worldScale(w), 0.8);
     const double seed = static_cast<double>(w.seed) + 77;
     Flora f;
-    auto all = [](double, double) { return true; };
+    auto all = [U](double x, double y) { return !treeCleared(U, x, y); };
     for (double cy = 0; cy < w.H; cy += S) for (double cx = 0; cx < w.W; cx += S)
         if (floraCell(w, cx, cy, S, seed, all, f)) out.push_back(f);
     return out;
 }
 
-void updateFloraBox(World& w, std::vector<Flora>& flora, int x0, int y0, int x1, int y1)
+void updateFloraBox(World& w, std::vector<Flora>& flora, int x0, int y0, int x1, int y1, const UserLayer* U)
 {
     CARTO_PROF("vegetação do pedaço");
     // a planta lê o terreno nos 4 px em volta do ponto: 2 px de folga cobrem a borda
     const double X0 = x0 - 2, Y0 = y0 - 2, X1 = x1 + 2, Y1 = y1 + 2;
-    auto inside = [&](double x, double y) { return x >= X0 && x <= X1 && y >= Y0 && y <= Y1; };
-    flora.erase(std::remove_if(flora.begin(), flora.end(), [&](const Flora& f) { return inside(f.x, f.y); }), flora.end());
+    auto box = [&](double x, double y) { return x >= X0 && x <= X1 && y >= Y0 && y <= Y1; };
+    auto inside = [&](double x, double y) { return box(x, y) && !treeCleared(U, x, y); };
+    flora.erase(std::remove_if(flora.begin(), flora.end(), [&](const Flora& f) { return box(f.x, f.y); }), flora.end());
     const double S = 4 * std::pow(worldScale(w), 0.8);
     const double seed = static_cast<double>(w.seed) + 77;
     // as mesmas células da grade inteira (cy = n·S somado do zero, como no laço de buildFlora)
@@ -1066,6 +1092,11 @@ QJsonObject UserLayer::toJson() const
     QJsonObject o{ { "arts", A }, { "houses", Hs }, { "walls", Ws }, { "fields", Fs }, { "bridges", Bs }, { "roads", Rs },
                    { "showGen", showGen }, { "seq", seq }, { "scale", scale } };
     if (!Ts.isEmpty()) o["trees"] = Ts;
+    if (!clear.empty()) {
+        QJsonArray C;
+        for (int k : clear) C.append(k);
+        o["clear"] = C;
+    }
     return o;
 }
 
@@ -1118,6 +1149,7 @@ UserLayer UserLayer::fromJson(const QJsonObject& o)
         Road r; r.kind = a.value("kind").toString(QStringLiteral("road")); r.pts = jPath(a.value("pts"));
         U.roads.push_back(r);
     }
+    for (const QJsonValue& v : o.value("clear").toArray()) U.clear.insert(v.toInt());
     U.showGen = o.value("showGen").toBool(true);
     U.seq = o.value("seq").toInt();
     U.scale = o.value("scale").toDouble(1);

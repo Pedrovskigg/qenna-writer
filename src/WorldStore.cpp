@@ -139,6 +139,7 @@ QString WorldStore::kindId(Kind kind)
     case Kind::Character: return QStringLiteral("pers");
     case Kind::Item:      return QStringLiteral("item");
     case Kind::Event:     return QStringLiteral("ev");
+    case Kind::System:    return QStringLiteral("sis");
     }
     return {};
 }
@@ -147,7 +148,7 @@ std::optional<WorldStore::Kind> WorldStore::kindFromId(const QString& id)
 {
     static const QHash<QString, Kind> map{
         {"fac", Kind::Faction}, {"esp", Kind::Species}, {"rel", Kind::Religion}, {"lang", Kind::Language},
-        {"lugar", Kind::Place}, {"pers", Kind::Character}, {"item", Kind::Item}, {"ev", Kind::Event}};
+        {"lugar", Kind::Place}, {"pers", Kind::Character}, {"item", Kind::Item}, {"ev", Kind::Event}, {"sis", Kind::System}};
     const auto it = map.constFind(id);
     if (it == map.cend()) return std::nullopt;
     return *it;
@@ -501,6 +502,27 @@ QString WorldStore::entityImagePath(const QString& id) const
     const auto* e = entity(id);
     if (!e || e->imageFile.isEmpty() || imagesDir().isEmpty()) return {};
     return imagesDir() + QLatin1Char('/') + e->imageFile;
+}
+
+bool WorldStore::setOwnerImage(const QString& owner, const QByteArray& encoded, const QString& ext)
+{
+    if (owner.isEmpty() || encoded.isEmpty() || imagesDir().isEmpty()) return false;
+    QDir().mkpath(imagesDir());
+    QString safe = owner;
+    safe.replace(QLatin1Char(':'), QLatin1Char('-'));
+    const QString file = safe + QLatin1Char('-') + QString::number(nowMs(), 36) + QLatin1Char('.') + ext;
+    QSaveFile f(imagesDir() + QLatin1Char('/') + file);
+    if (!f.open(QIODevice::WriteOnly)) return false;
+    f.write(encoded);
+    if (!f.commit()) return false;
+    return setField(owner, QStringLiteral("_image"), file);
+}
+
+QString WorldStore::ownerImagePath(const QString& owner) const
+{
+    const QString file = field(owner, QStringLiteral("_image")).toString();
+    if (file.isEmpty() || imagesDir().isEmpty()) return {};
+    return imagesDir() + QLatin1Char('/') + file;
 }
 
 bool WorldStore::trashEntity(const QString& id)

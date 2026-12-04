@@ -2,6 +2,9 @@
 
 #include "MemoriesStore.h"
 #include "SpellHighlighter.h"
+#include "ConstrutorStore.h"
+#include "SystemKit.h"
+#include "SystemRulesPane.h"
 #include "Theme.h"
 
 #include <QApplication>
@@ -244,6 +247,7 @@ void ArticlePane::buildUi()
     root->setSpacing(0);
 
     auto* col = new QWidget(this);
+    m_col = col;
     col->setObjectName(QStringLiteral("apCol"));
     auto* cl = new QVBoxLayout(col);
     cl->setContentsMargins(22, 10, 12, 10);
@@ -325,6 +329,7 @@ void ArticlePane::buildUi()
     m_readerBanner->setWordWrap(true);
     m_readerBanner->hide();
     cl->insertWidget(0, m_readerBanner);
+    cl->insertWidget(0, makeSwitch(col));
 
     m_note = new QLabel(col);
     m_note->setObjectName(QStringLiteral("apNote"));
@@ -352,16 +357,8 @@ void ArticlePane::buildUi()
     connect(m_editor, &ArticleEditor::selectionReady, this, &ArticlePane::showSelectionMenu);
     connect(m_editor, &ArticleEditor::commentClicked, this, [this](const QString& id) { m_commentIsNew = false; openCommentBox(id); });
     connect(m_editor, &ArticleEditor::mentionActivated, this, [this](const QString& key) { emit navigateRequested(key, {}); });
-    connect(m_editor, &ArticleEditor::mentionHovered, this, [this](const QString& key, const QPoint& gp) {
-        m_cardTimer->disconnect();
-        connect(m_cardTimer, &QTimer::timeout, this, [this, key, gp]() { showCard(key, gp); });
-        m_cardTimer->start(220);
-    });
-    connect(m_editor, &ArticleEditor::mentionLeft, this, [this]() {
-        m_cardTimer->disconnect();
-        connect(m_cardTimer, &QTimer::timeout, this, [this]() { if (m_card && !m_card->underMouse()) m_card->hide(); });
-        m_cardTimer->start(250);
-    });
+    connect(m_editor, &ArticleEditor::mentionHovered, this, &ArticlePane::hoverCard);
+    connect(m_editor, &ArticleEditor::mentionLeft, this, &ArticlePane::leaveCard);
     connect(m_editor->verticalScrollBar(), &QScrollBar::valueChanged, this, [this]() { hideSelectionMenu(); if (m_card) m_card->hide(); });
     cl->addWidget(m_editor, 1);
     root->addWidget(col, 1);
@@ -411,6 +408,124 @@ void ArticlePane::buildUi()
     m_toast = new QLabel(this);
     m_toast->setObjectName(QStringLiteral("apToast"));
     m_toast->hide();
+
+    // Regras do sistema: ocupa a coluna inteira no lugar do artigo, da tira e do painel
+    m_rules = new SystemRulesPane(m_cat, m_book, this);
+    m_rules->setTopWidget(makeSwitch(m_rules));
+    m_rules->hide();
+    root->addWidget(m_rules, 1);
+    connect(m_rules, &SystemRulesPane::navigateRequested, this, [this](const QString& key) { emit navigateRequested(key, {}); });
+    connect(m_rules, &SystemRulesPane::mentionHovered, this, &ArticlePane::hoverCard);
+    connect(m_rules, &SystemRulesPane::mentionLeft, this, &ArticlePane::leaveCard);
+}
+
+void ArticlePane::hoverCard(const QString& key, const QPoint& gp)
+{
+    m_cardTimer->disconnect();
+    connect(m_cardTimer, &QTimer::timeout, this, [this, key, gp]() { showCard(key, gp); });
+    m_cardTimer->start(220);
+}
+
+void ArticlePane::leaveCard()
+{
+    m_cardTimer->disconnect();
+    connect(m_cardTimer, &QTimer::timeout, this, [this]() { if (m_card && !m_card->underMouse()) m_card->hide(); });
+    m_cardTimer->start(250);
+}
+
+QWidget* ArticlePane::makeSwitch(QWidget* parent)
+{
+    auto* w = new QWidget(parent);
+    w->setObjectName(QStringLiteral("apSwitch"));
+    auto* hl = new QHBoxLayout(w);
+    hl->setContentsMargins(0, 2, 0, 10);
+    hl->setSpacing(4);
+    for (const bool rules : {true, false}) {
+        auto* b = new QToolButton(w);
+        b->setObjectName(QStringLiteral("apSw"));
+        b->setProperty("rules", rules);
+        b->setCheckable(true);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        b->setFocusPolicy(Qt::NoFocus);
+        connect(b, &QToolButton::clicked, this, [this, rules]() {
+            if (m_owner.isEmpty()) return;
+            if (rules) showRules();
+            else {
+                m_rules->flush();
+                m_artMode.insert(m_owner, true);
+                syncMode();
+            }
+        });
+        hl->addWidget(b);
+    }
+    hl->addStretch(1);
+    w->hide();
+    m_switches << w;
+    return w;
+}
+
+bool ArticlePane::rulesShown() const
+{
+    WorldStore::Kind k;
+    if (m_owner.isEmpty() || !WorldStore::splitOwnerKey(m_owner, &k, nullptr) || k != WorldStore::Kind::System) return false;
+    return !m_artMode.value(m_owner, false);
+}
+
+void ArticlePane::showRules(const QString& flashNodeId)
+{
+    if (m_owner.isEmpty()) return;
+    flush();
+    m_artMode.insert(m_owner, false);
+    syncMode();
+    if (!flashNodeId.isEmpty()) m_rules->flashRule(flashNodeId);
+}
+
+void ArticlePane::refreshSwitches()
+{
+    WorldStore::Kind k;
+    QString id;
+    const bool sys = !m_owner.isEmpty() && WorldStore::splitOwnerKey(m_owner, &k, &id) && k == WorldStore::Kind::System;
+    const auto* st = m_cat->sources().systems;
+    const auto* sy = sys && st ? st->system(id) : nullptr;
+    const int nr = sy ? SystemKit::countRules(sy->nodes, m_reader) : 0;
+    int docs = 0;
+    std::function<void(const QList<WorldArticles::Node>&)> f = [&](const QList<WorldArticles::Node>& l) {
+        for (const auto& n : l) { if (!n.folder && n.id != QStringLiteral("virtual") && !(m_reader && n.secret)) ++docs; f(n.children); }
+    };
+    if (sys) f(m_book->tree(m_owner));
+    const bool rules = rulesShown();
+    const qreal dpr = devicePixelRatioF();
+    for (QWidget* w : m_switches) {
+        w->setVisible(sys);
+        for (auto* b : w->findChildren<QToolButton*>(QStringLiteral("apSw"))) {
+            const bool r = b->property("rules").toBool();
+            b->setChecked(r == rules);
+            b->setText(QStringLiteral("%1  %2").arg(r ? tr("Regras") : tr("Artigos")).arg(r ? nr : qMax(docs, 1)));
+            b->setIcon(QIcon(WorldCatalog::icon(r ? QStringLiteral("rules") : QStringLiteral("doc"), tc(r == rules ? th().textPrimary : th().textMuted), 15, dpr)));
+        }
+    }
+}
+
+void ArticlePane::syncMode()
+{
+    const bool rules = rulesShown();
+    m_col->setVisible(!rules);
+    m_strip->setVisible(!rules && !m_owner.isEmpty());
+    if (rules) {
+        m_panelBox->hide();
+        hideSelectionMenu();
+        if (m_commentBox) m_commentBox->hide();
+        WorldStore::Kind k;
+        QString id;
+        WorldStore::splitOwnerKey(m_owner, &k, &id);
+        if (m_rules->systemId() != id) m_rules->setSystem(id);
+        else m_rules->externalChanged();
+    } else {
+        m_panelBox->setVisible(!m_panel.isEmpty() && !m_owner.isEmpty());
+    }
+    m_rules->setVisible(rules);
+    refreshSwitches();
 }
 
 void ArticlePane::applyTheme()
@@ -458,9 +573,12 @@ void ArticlePane::applyTheme()
         "QToolButton#apBtn{background:%5;color:#1c1b19;border:0;border-radius:7px;padding:5px 12px;font-weight:700;}"
         "QToolButton#apLink{background:transparent;border:0;color:%5;font-weight:600;}"
         "#apToast{background:rgba(199,163,217,0.18);color:#ecdcf4;border:1px solid rgba(199,163,217,0.45);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;}"
+        "QToolButton#apSw{background:transparent;border:1px solid %4;border-radius:8px;color:%3;font-size:13px;font-weight:600;padding:5px 11px;}"
+        "QToolButton#apSw:hover{color:%2;} QToolButton#apSw:checked{background:%7;border-color:rgba(217,119,87,0.45);color:%2;}"
         "#apCardName{color:%2;font-family:Georgia;font-weight:700;font-size:16px;} #apCardSub{color:%3;font-size:12px;} #apCardStatus{color:%3;font-size:13px;}")
         .arg(t.appBackground, t.textPrimary, t.textMuted, t.subtleBorder, t.accentDefault, t.hoverOverlay, accSoft,
              t.panelBackground));
+    if (m_rules) { m_rules->applyTheme(); refreshSwitches(); }
 }
 
 // ---------------------------------------------------------------- dono e artigo
@@ -485,6 +603,8 @@ void ArticlePane::setReaderMode(bool on)
     loadArticle();
     rebuildStrip();
     rebuildPanel();
+    m_rules->setReaderMode(on);
+    syncMode();
 }
 
 void ArticlePane::setOwner(const QString& ownerKey)
@@ -499,6 +619,8 @@ void ArticlePane::setOwner(const QString& ownerKey)
     loadArticle();
     rebuildStrip();
     rebuildPanel();
+    if (!rulesShown()) m_rules->setSystem(QString());
+    syncMode();
 }
 
 void ArticlePane::openArticle(const QString& art)
@@ -595,13 +717,18 @@ void ArticlePane::externalChanged()
     }
     rebuildStrip();
     rebuildPanel();
+    syncMode();
 }
 
 // ---------------------------------------------------------------- gravação
 
 void ArticlePane::scheduleSave() { if (!m_reader) m_saveTimer->start(); }
 
-void ArticlePane::flush() { if (m_dirty) saveNow(); }
+void ArticlePane::flush()
+{
+    if (m_dirty) saveNow();
+    if (m_rules) m_rules->flush();
+}
 
 void ArticlePane::saveNow()
 {

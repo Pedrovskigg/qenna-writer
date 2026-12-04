@@ -1,6 +1,8 @@
 #include "WorldCatalog.h"
 
+#include "ConstrutorStore.h"
 #include "ElementsStore.h"
+#include "SystemKit.h"
 #include "ProjectModel.h"
 #include "TerritorioStore.h"
 
@@ -40,6 +42,7 @@ const char* kindSvg(K k)
     case K::Item:      return R"(<path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16"/>)";
     case K::Language:  return R"(<path d="M4 5h16v10H9l-5 4z"/><path d="M8 10h8"/>)";
     case K::Event:     return R"(<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>)";
+    case K::System:    return R"(<circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="8" r="2.4"/><circle cx="10" cy="18" r="2.4"/><path d="M8.4 6.4l7.2 1.2M7 8.2l2.1 7.5M16.6 10l-5 6"/>)";
     }
     return "";
 }
@@ -82,7 +85,7 @@ QString years(int n)
 
 QList<K> WorldCatalog::railKinds()
 {
-    return {K::Place, K::Character, K::Faction, K::Species, K::Religion, K::Item, K::Language, K::Event};
+    return {K::Place, K::Character, K::Faction, K::Species, K::Religion, K::Item, K::Language, K::System, K::Event};
 }
 
 QString WorldCatalog::kindPlural(K k)
@@ -96,6 +99,7 @@ QString WorldCatalog::kindPlural(K k)
     case K::Item: return tr("Itens");
     case K::Language: return tr("Idiomas");
     case K::Event: return tr("Eventos");
+    case K::System: return tr("Sistemas");
     }
     return {};
 }
@@ -111,6 +115,7 @@ QString WorldCatalog::kindSingular(K k)
     case K::Item: return tr("Item");
     case K::Language: return tr("Idioma");
     case K::Event: return tr("Evento");
+    case K::System: return tr("Sistema");
     }
     return {};
 }
@@ -136,13 +141,27 @@ QPixmap WorldCatalog::icon(const QString& name, const QColor& color, int px, qre
         {"cm", R"(<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>)"},
         {"mem", R"(<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>)"},
         {"list", R"(<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>)"},
+        // Sistemas (04/12): regras numeradas e os ícones das 12 áreas, como no Lab
+        {"rules", R"(<path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 5l1.5-1v5M3.8 11.5c.4-.9 2.4-.9 2.4.4 0 1-2.4 1.7-2.4 3h2.6M3.8 17h2.4l-1.3 1.3c1.2 0 1.6.6 1.6 1.2 0 .9-1.6 1.3-2.6.6"/>)"},
+        {"c_magic", R"(<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18.5 16.5l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>)"},
+        {"c_politics", R"(<path d="M3 20h18M5 20v-8M9.5 20v-8M14.5 20v-8M19 20v-8M3 12h18L12 4z"/>)"},
+        {"c_religion", R"(<path d="M12 3v18M6 9h12"/>)"},
+        {"c_social", R"(<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.5"/><path d="M2.5 20c.6-3.6 2.8-5.5 5.5-5.5s4.9 1.9 5.5 5.5M14 15c3.4-.8 6.4.8 7.5 5"/>)"},
+        {"c_economy", R"(<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>)"},
+        {"c_military", R"(<path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/>)"},
+        {"c_technology", R"(<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>)"},
+        {"c_cosmology", R"svg(<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-20 12 12)"/>)svg"},
+        {"c_faction", R"(<path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/>)"},
+        {"c_lineage", R"(<circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="18" r="2.2"/><path d="M12 7.2V12M6 15.8V12h12v3.8"/>)"},
+        {"c_mythology", R"(<path d="M4 19V6c2.5-1.5 5.5-1.5 8 0 2.5-1.5 5.5-1.5 8 0v13c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0z"/><path d="M12 6v13"/>)"},
+        {"c_other", R"(<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13.5v6M13.5 16.5h6"/>)"},
     };
     return renderSvg(svgs.value(name), color, px, dpr);
 }
 
 bool WorldCatalog::canCreate(K k)
 {
-    return k == K::Place || WorldStore::isOwnKind(k);
+    return k == K::Place || k == K::System || WorldStore::isOwnKind(k);
 }
 
 // ---------------------------------------------------------------- entradas
@@ -191,6 +210,21 @@ QList<WorldCatalog::Entry> WorldCatalog::entries(K kind) const
                     if (const auto* el = m.elements->findElement(it.elementId)) en.gender = el->gender;
                 out.append(en);
             }
+        }
+        return out;
+    }
+    if (kind == K::System) {
+        if (!m.systems) return out;
+        for (const auto& sy : m.systems->systems()) {
+            Entry en;
+            en.kind = kind;
+            en.id = sy.id;
+            en.name = sy.name;
+            const auto& c = SystemKit::category(sy.categoryId);
+            const int stop = SystemKit::clampStop(c.id, sy.sliderIndex);
+            en.subtitle = c.waypoints.isEmpty() ? c.displayName
+                                                : QStringLiteral("%1 · %2").arg(c.displayName, c.waypoints[stop].label);
+            out.append(en);
         }
         return out;
     }
@@ -250,6 +284,7 @@ QString WorldCatalog::nameByKey(const QString& ownerKey) const
 QString WorldCatalog::create(K kind, const QString& name)
 {
     if (WorldStore::isOwnKind(kind)) return m.world ? m.world->addEntity(kind, name) : QString();
+    if (kind == K::System && m.systems) return m.systems->addSystem(name, QStringLiteral("other"), SystemKit::middleStop(QStringLiteral("other")));
     if (kind == K::Place && m.places) return m.places->addTerritorio(name);
     return {};
 }
@@ -285,6 +320,10 @@ QColor WorldCatalog::colorOf(K kind, const QString& id, int year) const
     case K::Item: return QColor("#d6c08a");
     case K::Language: return QColor("#8fb3c9");
     case K::Event: return QColor("#c7a3d9");
+    case K::System: {
+        const auto* sy = m.systems ? m.systems->system(id) : nullptr;
+        return SystemKit::color(sy ? sy->categoryId : QString());
+    }
     }
     return QColor("#d97757");
 }
@@ -346,6 +385,21 @@ QPixmap WorldCatalog::portrait(const Entry& e, int px, qreal dpr, int year) cons
         if (img.isNull() && e.kind == K::Character) img = silhouette(e, colorOf(e.kind, e.id, year));
     } else if (e.kind == K::Place && m.places) {
         if (const auto* t = m.places->territorio(e.id)) img = decodeDataUrl(t->id, t->avatarDataUrl);
+    } else if (e.kind == K::System) {
+        // como no Lab: o ícone da área num quadrado da cor dela (a imagem fica na faixa)
+        const auto* sy = m.systems ? m.systems->system(e.id) : nullptr;
+        const QString cat = sy ? sy->categoryId : QString();
+        QPixmap pm(QSize(px, px) * dpr);
+        pm.setDevicePixelRatio(dpr);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        p.setPen(Qt::NoPen);
+        p.setBrush(SystemKit::color(cat));
+        p.drawRoundedRect(QRectF(0, 0, px, px), px * .22, px * .22);
+        const int ip = qMax(10, int(px * .56));
+        p.drawPixmap(QPointF((px - ip) / 2.0, (px - ip) / 2.0), SystemKit::icon(cat, QColor(28, 27, 25), ip, dpr));
+        return pm;
     } else if (WorldStore::isOwnKind(e.kind) && m.world) {
         const QString path = m.world->entityImagePath(e.id);
         if (!path.isEmpty()) {
@@ -406,6 +460,13 @@ QImage WorldCatalog::bannerImage(const Entry& e) const
     if (WorldStore::isOwnKind(e.kind) && m.world) {
         const QString path = m.world->entityImagePath(e.id);
         if (!path.isEmpty()) return QImage(path);
+    }
+    if (e.kind == K::System && m.world) {
+        const QString path = m.world->ownerImagePath(e.key());
+        if (!path.isEmpty()) {
+            if (!m_imageCache.contains(path)) m_imageCache.insert(path, QImage(path));
+            return m_imageCache.value(path);
+        }
     }
     return {};
 }
@@ -523,6 +584,22 @@ QList<WorldCatalog::Bond> WorldCatalog::familyBonds(const QString& itemId) const
 
 // ---------------------------------------------------------------- tempo
 
+std::optional<int> WorldCatalog::systemSince(const QString& id) const
+{
+    return yearField(m.world, WorldStore::ownerKey(K::System, id), "since");
+}
+
+std::optional<int> WorldCatalog::systemUntil(const QString& id) const
+{
+    return yearField(m.world, WorldStore::ownerKey(K::System, id), "until");
+}
+
+bool WorldCatalog::systemGone(const QString& id, int year) const
+{
+    const auto a = systemSince(id), b = systemUntil(id);
+    return (a && year < *a) || (b && year >= *b);
+}
+
 WorldCatalog::Life WorldCatalog::lifeAt(const QString& itemId, int year) const
 {
     const QString owner = WorldStore::ownerKey(K::Character, itemId);
@@ -614,6 +691,30 @@ QString WorldCatalog::statusHtml(const Entry& e, int year) const
             return tr("Em %1: com %2.").arg(year).arg(link(WorldStore::ownerKey(K::Character, h->id), name(K::Character, h->id)));
         return {};
     }
+    if (e.kind == K::System) {
+        const auto since = yearField(w, owner, "since");
+        const auto until = yearField(w, owner, "until");
+        if (since && year < *since) return tr("Em %1 ainda não existe. Surge em %2.").arg(year).arg(*since);
+        if (until && year >= *until) return tr("Deixou de valer em %1.").arg(*until);
+        QStringList where;
+        if (const auto* sy = m.systems ? m.systems->system(e.id) : nullptr)
+            for (const QString& pid : sy->territoryIds)
+                if (entry(K::Place, pid)) where << link(WorldStore::ownerKey(K::Place, pid), name(K::Place, pid));
+        QStringList users;
+        for (const auto& v : w->field(owner, "users").toArray()) {
+            const QString pid = v.toString();
+            if (!entry(K::Character, pid)) continue;
+            const Life l = lifeAt(pid, year);
+            if (l == Life::Alive || l == Life::Unknown) users << link(WorldStore::ownerKey(K::Character, pid), name(K::Character, pid));
+        }
+        QString s = where.isEmpty() ? tr("Em %1: vale no mundo todo").arg(year)
+                                    : tr("Em %1: vale em %2").arg(year).arg(where.join(tr(" e ")));
+        if (since) s += tr(" há %1").arg(years(year - *since));
+        if (!users.isEmpty())
+            s += (users.size() == 1 ? tr(". Uma pessoa usa hoje: %1") : tr(". %1 pessoas usam hoje: %2").arg(users.size()))
+                     .arg(users.join(QStringLiteral(", ")));
+        return s + QLatin1Char('.');
+    }
     if (e.kind == K::Event) {
         const auto a = yearField(w, owner, "year");
         if (!a) return {};
@@ -655,6 +756,9 @@ QList<WorldCatalog::Back> WorldCatalog::backlinks(const QString& ownerKey) const
         if (m.events)
             for (const auto& ev : m.events())
                 if (ev.placeId == id) out.append({tr("Palco de"), WorldStore::ownerKey(K::Event, ev.id), {}, {}, false, false});
+        if (m.systems)
+            for (const auto& sy : m.systems->systems())
+                if (sy.territoryIds.contains(id)) out.append({tr("Sistemas que valem aqui"), WorldStore::ownerKey(K::System, sy.id), {}, {}, false, false});
     }
     return out;
 }
@@ -746,6 +850,9 @@ QList<WorldCatalog::ChronItem> WorldCatalog::chronology(const Entry& e) const
             for (const auto& s : w->field(ev.key(), "sides").toArray())
                 if (s.toString() == e.id) { std::optional<int> a, b; eventYears(ev, &a, &b); add(a, L(K::Event, ev.id), tr("evento")); }
         }
+    } else if (e.kind == K::System) {
+        add(yearField(w, me, "since"), tr("Surge"));
+        add(yearField(w, me, "until"), tr("Deixa de valer"), QString(), 3);
     } else if (e.kind == K::Item) {
         add(yearField(w, me, "created"), tr("É criado"));
         for (const auto& p : readReign(w->field(me, "holders"))) add(p.from, tr("Passa para %1").arg(L(K::Character, p.id)), QString(), 2, w->isSecret(me, "holders"));
@@ -932,6 +1039,32 @@ QList<WorldCatalog::Alert> WorldCatalog::alerts() const
             if (d && *d < *a) put(tr("Evento"), tr("%1 em “%2”").arg(who, ev.name), tr("O evento é de %1, mas %2 morreu em %3.").arg(*a).arg(who).arg(*d), {WorldStore::ownerKey(K::Character, pid), ev.key()});
             if (bb && *bb > b) put(tr("Evento"), tr("%1 em “%2”").arg(who, ev.name), tr("O evento é de %1, mas %2 só nasce em %3.").arg(*a).arg(who).arg(*bb), {WorldStore::ownerKey(K::Character, pid), ev.key()});
         }
+    }
+
+    // sistemas: quem usa sendo de povo que não pode, ou fora do tempo do sistema
+    for (const auto& sy : entries(K::System)) {
+        const QString owner = sy.key();
+        const auto since = yearField(w, owner, "since"), until = yearField(w, owner, "until");
+        QStringList may, mayNames;
+        for (const auto& v : w->field(owner, "may").toArray())
+            if (entry(K::Species, v.toString())) { may << v.toString(); mayNames << name(K::Species, v.toString()); }
+        for (const auto& v : w->field(owner, "users").toArray()) {
+            const QString pid = v.toString();
+            if (!entry(K::Character, pid)) continue;
+            const QString who = name(K::Character, pid);
+            const QStringList keys{WorldStore::ownerKey(K::Character, pid), owner};
+            const QString sp = w->field(WorldStore::ownerKey(K::Character, pid), "species").toString();
+            if (!may.isEmpty() && !sp.isEmpty() && entry(K::Species, sp) && !may.contains(sp))
+                put(tr("Sistema"), tr("%1 em “%2”").arg(who, sy.name),
+                    tr("%1 é de %2, mas só %3 podem usar %4.").arg(who, name(K::Species, sp), mayNames.join(tr(" e ")), sy.name), keys);
+            const auto d = death(pid), b = birth(pid);
+            if (since && d && *d < *since)
+                put(tr("Sistema"), tr("%1 em “%2”").arg(who, sy.name), tr("%1 só surge em %2, e %3 morreu em %4.").arg(sy.name).arg(*since).arg(who).arg(*d), keys);
+            if (until && b && *b > *until)
+                put(tr("Sistema"), tr("%1 em “%2”").arg(who, sy.name), tr("%1 deixa de valer em %2, e %3 só nasce em %4.").arg(sy.name).arg(*until).arg(who).arg(*b), keys);
+        }
+        if (since && until && *until < *since)
+            put(tr("Sistema"), tr("“%1” acaba antes de começar").arg(sy.name), tr("Surge em %1 e deixa de valer em %2.").arg(*since).arg(*until), {owner});
     }
 
     // personagem presente num capítulo que se passa fora da vida dele

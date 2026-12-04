@@ -37,7 +37,7 @@ class WorldStore : public QObject {
 public:
     // Os quatro primeiros moram aqui; os outros pertencem a outros stores e
     // aparecem aqui só como chave de dono dos campos de mundo.
-    enum class Kind { Faction, Species, Religion, Language, Place, Character, Item, Event };
+    enum class Kind { Faction, Species, Religion, Language, Place, Character, Item, Event, System };   // System = ConstrutorStore (04/12)
 
     static QString kindId(Kind kind);                       // "fac", "pers"...
     static std::optional<Kind> kindFromId(const QString& id);
@@ -130,6 +130,10 @@ public:
     bool setEntityImage(const QString& id, const QByteArray& encoded, const QString& ext = QStringLiteral("jpg"));
     bool clearEntityImage(const QString& id);
     QString entityImagePath(const QString& id) const;   // absoluto ou vazio
+    // Imagem de dono de fora que não tem onde guardar uma (sistema): campo "_image".
+    bool setOwnerImage(const QString& owner, const QByteArray& encoded, const QString& ext = QStringLiteral("jpg"));
+    bool clearOwnerImage(const QString& owner) { return setField(owner, QStringLiteral("_image"), QJsonValue()); }
+    QString ownerImagePath(const QString& owner) const;
     bool trashEntity(const QString& id);
     bool restoreEntity(const QString& id);
 

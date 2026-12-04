@@ -71,6 +71,17 @@ const QHash<int, QList<Section>>& table()
                                    F("date", TR("Data"), T::CalendarDate), F("place", TR("Onde"), T::External)}},
             {TR("Quem"), {F("participants", TR("Participantes"), T::Links, K::Character, TR("Participou de")),
                           F("sides", TR("Lados"), T::Links, K::Faction, TR("Envolvida em"))}}}},
+        // Sistemas (04/12/2026): área, espectro e "vale em" moram no ConstrutorStore (fonte única);
+        // o rótulo de "users" muda conforme a área (Praticantes, Clero, Herdeiros...), ver SystemKit.
+        {int(K::System), {
+            {TR("Natureza"), {F("area", TR("Área"), T::External), F("spectrum", TR("Espectro"), T::External)}},
+            {TR("No mundo"), {F("since", TR("Surge em"), T::Year), F("until", TR("Deixa de valer"), T::Year),
+                              F("places", TR("Vale em"), T::External),
+                              F("may", TR("Quem pode"), T::Links, K::Species, TR("Pode usar")),
+                              F("base", TR("Depende de"), T::Links, K::System, TR("Base de"))}},
+            {TR("Pessoas"), {F("users", TR("Quem usa"), T::Links, K::Character, TR("Sistemas")),
+                             F("keepers", TR("Quem controla"), T::Links, K::Faction, TR("Controla")),
+                             F("faith", TR("Fé ligada"), T::Link, K::Religion, TR("Sistemas ligados"))}}}},
     };
     return t;
 }

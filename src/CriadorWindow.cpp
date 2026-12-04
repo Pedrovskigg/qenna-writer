@@ -1,4 +1,7 @@
 #include "CriadorWindow.h"
+
+#include "ConstrutorStore.h"
+#include "SystemKit.h"
 #include "CriadorGalaxy.h"
 #include "CriadorMap.h"
 #include "CriadorStrip.h"
@@ -436,6 +439,7 @@ void CriadorWindow::connectSources()
     const auto& s = m_catalog.sources();
     if (s.world) m_sourceConnections << connect(s.world, &WorldStore::changed, this, &CriadorWindow::scheduleRefresh);
     if (s.places) m_sourceConnections << connect(s.places, &TerritorioStore::changed, this, &CriadorWindow::scheduleRefresh);
+    if (s.systems) m_sourceConnections << connect(s.systems, &ConstrutorStore::changed, this, &CriadorWindow::scheduleRefresh);
     if (s.project) {
         m_sourceConnections << connect(s.project, &ProjectModel::drawersChanged, this, &CriadorWindow::scheduleRefresh);
         m_sourceConnections << connect(s.project, &ProjectModel::characterBondsChanged, this, &CriadorWindow::scheduleRefresh);
@@ -610,10 +614,18 @@ void CriadorWindow::buildUi()
     m_list->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(m_list, &QListWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
         QListWidgetItem* it = m_list->itemAt(pos);
-        if (!it || !WorldStore::isOwnKind(m_kind)) return;
+        if (!it || !(WorldStore::isOwnKind(m_kind) || m_kind == K::System)) return;
         const QString id = it->data(Qt::UserRole).toString();
         QMenu menu(m_list);
         menu.addAction(tr("Mandar pra lixeira"), this, [this, id]() {
+            if (m_kind == K::System) {
+                if (auto* st = m_catalog.sources().systems) {
+                    if (m_selected == id) m_selected.clear();
+                    st->removeSystem(id);
+                    flash(tr("Foi pra lixeira. Dá pra trazer de volta pelo botão Lixeira, embaixo da lista."));
+                }
+                return;
+            }
             if (auto* w = m_catalog.sources().world) {
                 if (m_selected == id) m_selected.clear();
                 w->trashEntity(id);
@@ -803,6 +815,20 @@ void CriadorWindow::buildUi()
     m_coerScroll->setWidgetResizable(true);
     cl->addWidget(m_coerScroll);
     m_stack->addWidget(m_coerPage);
+
+    // ---- Sistemas: aba Perfil do mundo e a vista "Novo sistema"
+    for (auto [page, scroll] : {std::pair<QWidget**, QScrollArea**>{&m_perfPage, &m_perfScroll}, {&m_novoPage, &m_novoScroll}}) {
+        *page = new QWidget(m_stack);
+        auto* pv = new QVBoxLayout(*page);
+        pv->setContentsMargins(0, 0, 0, 0);
+        *scroll = new QScrollArea(*page);
+        (*scroll)->setObjectName(QStringLiteral("crScroll"));
+        (*scroll)->setFrameShape(QFrame::NoFrame);
+        (*scroll)->setWidgetResizable(true);
+        (*scroll)->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        pv->addWidget(*scroll);
+        m_stack->addWidget(*page);
+    }
     hl->addWidget(m_main, 1);
     root->addWidget(body, 1);
 
@@ -1043,7 +1069,8 @@ void CriadorWindow::rebuildTabs()
     int open = 0;
     for (const auto& a : m_catalog.alerts()) if (!m_catalog.isIgnored(a)) ++open;
     QList<QPair<QString, QString>> tabs{{QStringLiteral("ficha"), tr("Ficha")}, {QStringLiteral("fam"), tr("Família")},
-                                        {QStringLiteral("fac"), tr("Facções")}, {QStringLiteral("cal"), tr("Calendário")},
+                                        {QStringLiteral("fac"), tr("Facções")}, {QStringLiteral("perf"), tr("Perfil do mundo")},
+                                        {QStringLiteral("cal"), tr("Calendário")},
                                         {QStringLiteral("coer"), tr("Coerência")}};
     if (m_galaxyOn) tabs.append({ QStringLiteral("gal"), tr("Galáxia") });
     if (m_minimapOn) tabs.append({ QStringLiteral("mapa"), tr("Mapa") });   // = Expandir: a Mesa do cartógrafo
@@ -1113,6 +1140,21 @@ void CriadorWindow::rebuildView()
         m_stack->setCurrentWidget(m_coerPage);
         rebuildCoherence();
         return;
+    }
+    if (m_view == QStringLiteral("perf")) {
+        m_stack->setCurrentWidget(m_perfPage);
+        const int keep = m_perfScroll->verticalScrollBar()->value();
+        rebuildPerfil();
+        m_perfScroll->verticalScrollBar()->setValue(keep);
+        return;
+    }
+    if (m_view == QStringLiteral("novo")) {
+        if (!m_catalog.sources().systems) { m_view = QStringLiteral("ficha"); }
+        else {
+            m_stack->setCurrentWidget(m_novoPage);
+            rebuildNovo();
+            return;
+        }
     }
     if (m_view == QStringLiteral("fac")) {
         m_stack->setCurrentWidget(m_facPage);
@@ -2165,7 +2207,7 @@ void CriadorWindow::rebuildCoherence()
         rl->addStretch(1);
         vl->addWidget(row);
     }
-    auto* rules = new QLabel(tr("<b>O que é conferido</b><br>• Reinado, liderança ou posse fora da vida da pessoa<br>• Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe<br>• Participante de evento que ainda não tinha nascido ou já tinha morrido<br>• Lugares de dentro somando mais gente que o lugar (ou o mundo)<br>• Personagem que aparece num capítulo que se passa antes de nascer ou depois de morrer (pelo “quando se passa” do capítulo)"), page);
+    auto* rules = new QLabel(tr("<b>O que é conferido</b><br>• Reinado, liderança ou posse fora da vida da pessoa<br>• Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe<br>• Participante de evento que ainda não tinha nascido ou já tinha morrido<br>• Lugares de dentro somando mais gente que o lugar (ou o mundo)<br>• Personagem que aparece num capítulo que se passa antes de nascer ou depois de morrer (pelo “quando se passa” do capítulo)<br>• Quem usa um sistema sem ser de um povo que pode usar, ou que morreu antes de o sistema existir"), page);
     rules->setObjectName(QStringLiteral("crRules"));
     rules->setWordWrap(true);
     vl->addSpacing(8);
@@ -2329,6 +2371,7 @@ void CriadorWindow::refreshTrashButton()
     int trashed = 0;
     if (auto* w = m_catalog.sources().world)
         for (const auto& t : w->trashedEntities()) if (t.kind == m_kind) ++trashed;
+    if (m_kind == K::System && m_catalog.sources().systems) trashed = m_catalog.sources().systems->trashedSystems().size();
     m_trashBtn->setVisible(trashed > 0 && !m_collapsed);
     m_trashBtn->setText(tr("Lixeira (%1)").arg(trashed));
     m_trashBtn->setToolTip(tr("Fichas mandadas pra lixeira. Clique pra restaurar."));
@@ -2336,6 +2379,17 @@ void CriadorWindow::refreshTrashButton()
 
 void CriadorWindow::showTrashMenu()
 {
+    if (m_kind == K::System) {
+        ConstrutorStore* st = m_catalog.sources().systems;
+        if (!st || st->trashedSystems().isEmpty()) return;
+        QMenu menu(m_trashBtn);
+        for (const auto& sy : st->trashedSystems()) {
+            const QString id = sy.id;
+            menu.addAction(tr("Restaurar “%1”").arg(sy.name), this, [this, st, id]() { m_selected = id; st->restoreSystem(id); });
+        }
+        menu.exec(m_trashBtn->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
+        return;
+    }
     WorldStore* w = m_catalog.sources().world;
     if (!w) return;
     QMenu menu(m_trashBtn);
@@ -2369,6 +2423,8 @@ void CriadorWindow::changeImage(const WorldCatalog::Entry& e)
     img.convertToFormat(QImage::Format_RGB32).save(&buf, "JPG", 86);
     if (WorldStore::isOwnKind(e.kind)) {
         if (auto* w = m_catalog.sources().world) w->setEntityImage(e.id, jpg);
+    } else if (e.kind == K::System) {
+        if (auto* w = m_catalog.sources().world) w->setOwnerImage(e.key(), jpg);
     } else if (e.kind == K::Place) {
         if (auto* p = m_catalog.sources().places) p->updateTerritorioAvatar(e.id, QStringLiteral("data:image/jpeg;base64,") + QString::fromLatin1(jpg.toBase64()));
     }
@@ -2405,6 +2461,11 @@ void CriadorWindow::rebuildList()
             const QString owner = e.key();
             if (life == WorldCatalog::Life::Dead) { subText = tr("† %1 · %2").arg(w->field(owner, "death").toInt()).arg(e.subtitle); dim = true; }
             if (life == WorldCatalog::Life::Unborn) { subText = tr("nasce em %1 · %2").arg(w->field(owner, "birth").toInt()).arg(e.subtitle); dim = true; }
+        }
+        if (e.kind == K::System && m_catalog.systemGone(e.id, m_year)) {
+            const auto since = m_catalog.systemSince(e.id);
+            subText = (since && m_year < *since ? tr("surge em %1 · %2").arg(*since) : tr("até %1 · %2").arg(m_catalog.systemUntil(e.id).value_or(0))).arg(e.subtitle);
+            dim = true;
         }
         item->setData(RowName, e.name);
         item->setData(RowSub, subText);
@@ -2485,9 +2546,20 @@ void CriadorWindow::openPlaceArticle(const QString& placeId, const QString& node
     if (!nodeId.isEmpty() && m_article) m_article->openArticle(QStringLiteral("p:") + nodeId);
 }
 
+void CriadorWindow::openSystem(const QString& systemId, const QString& nodeId)
+{
+    navigate(WorldStore::ownerKey(K::System, systemId));
+    if (m_article && m_selected == systemId && m_kind == K::System) m_article->showRules(nodeId);
+}
+
 void CriadorWindow::createNew()
 {
     if (treeShown()) { if (m_galaxy->loaded()) astroNewMenu(); return; }
+    if (m_kind == K::System) {   // escolhe a área antes: o espectro e o modelo vêm dela
+        if (m_view == QStringLiteral("novo")) setView(QStringLiteral("ficha"));
+        else openNovo(m_newCat);
+        return;
+    }
     const QString base = tr("Nova ficha");
     const QString id = m_catalog.create(m_kind, base);
     if (id.isEmpty()) return;
@@ -2743,6 +2815,7 @@ QWidget* CriadorWindow::buildField(const WorldCatalog::Entry& e, const FieldDef&
     }
     case FieldType::External: {
         // Mora no dono original (fonte única): só mostra, com o caminho de volta.
+        if (e.kind == K::System) return buildSystemField(e, def.key);
         if (e.kind == K::Place && def.key == QStringLiteral("population")) return buildPopulation(e.id);
         if (e.kind == K::Place && (def.key == QStringLiteral("population") || def.key == QStringLiteral("climate"))) {
             QString val = m_catalog.placeProfile(e.id, def.key);
@@ -2912,6 +2985,7 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
             if (t.isEmpty()) return;
             if (WorldStore::isOwnKind(kind)) { if (auto* w = m_catalog.sources().world) w->renameEntity(id, t); }
             else if (kind == K::Place) { if (auto* p = m_catalog.sources().places) p->updateTerritorio(id, t); }
+            else if (kind == K::System) { if (auto* st = m_catalog.sources().systems) st->renameSystem(id, t); }
         });
         tl->addWidget(name);
     } else {
@@ -2941,7 +3015,7 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
         connect(open, &QToolButton::clicked, this, [this, dk, id]() { emit openCharacterSheetRequested(dk, id); });
         sl->addWidget(open);
     }
-    if (WorldStore::isOwnKind(e.kind) || e.kind == K::Place) {
+    if (WorldStore::isOwnKind(e.kind) || e.kind == K::Place || e.kind == K::System) {
         auto* img = new QToolButton(subRow);
         img->setObjectName(QStringLiteral("crAdd"));
         img->setText(bannerImg.isNull() ? tr("pôr imagem") : tr("trocar imagem"));
@@ -2956,6 +3030,7 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
             rm->setCursor(Qt::PointingHandCursor);
             connect(rm, &QToolButton::clicked, this, [this, copy]() {
                 if (WorldStore::isOwnKind(copy.kind)) { if (auto* w = m_catalog.sources().world) w->clearEntityImage(copy.id); }
+                else if (copy.kind == K::System) { if (auto* w = m_catalog.sources().world) w->clearOwnerImage(copy.key()); }
                 else if (auto* p = m_catalog.sources().places) p->updateTerritorioAvatar(copy.id, QString());
             });
             sl->addWidget(rm);
@@ -3463,6 +3538,10 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
             if (!editor) continue;
             QString lab = label(def.label);
             if (e.kind == K::Character && def.key == QStringLiteral("parents")) lab = tr("Vínculos");
+            if (e.kind == K::System && def.key == QStringLiteral("users")) {
+                const auto* sy = m_catalog.sources().systems ? m_catalog.sources().systems->system(e.id) : nullptr;
+                lab = SystemKit::usersLabel(sy ? sy->categoryId : QString());
+            }
             auto* labBox = new HoverRow(sec);
             auto* lbl = new QHBoxLayout(labBox);
             lbl->setContentsMargins(0, 0, 0, 0);
@@ -3501,6 +3580,7 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
                                                                                                                                        astroKind == GalaxyWorld::Kind::Region ? m_galaxy->storyKids(astro) : m_galaxy->children(astro)));
     }
     vl->addWidget(buildBacklinks(e));
+    if (e.kind == K::System) vl->addWidget(buildSystemQuotes(e));
     if (m_galaxy->isWorld(astro)) if (QWidget* foot = buildSysFoot(astro)) vl->addWidget(foot);
     pl->addWidget(body);
     pl->addStretch(1);

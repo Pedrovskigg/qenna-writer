@@ -413,6 +413,7 @@ private:
     // Criador de Mundos 3.0 (janela nova, em construção na branch criador-3).
     CriadorWindow* ensureCriadorWindow();
     void syncCriadorSources();
+    void openCriadorSystem(const QString& systemId, const QString& nodeId);
     void openCriadorPlace(const QString& placeId, const QString& nodeId);
     CriadorWindow* criadorWindow = nullptr;
     void showCartoPanel();

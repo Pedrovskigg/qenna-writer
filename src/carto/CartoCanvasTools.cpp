@@ -141,7 +141,7 @@ void Canvas::syncMoats()
     const int verFrom = m_doc->ver;
     m_doc->touch();
     const auto& b = *box;
-    if (floraFresh) { updateFloraBox(w, m_doc->flora, b[0], b[1], b[2], b[3]); m_doc->floraVer = m_doc->ver; }
+    if (floraFresh) { updateFloraBox(w, m_doc->flora, b[0], b[1], b[2], b[3], m_doc->info ? &m_doc->info->user : nullptr); m_doc->floraVer = m_doc->ver; }
     if (m_terrainDirty && m_terrainDirty->to == verFrom) {
         auto& d = m_terrainDirty->box;
         d = { std::min(d[0], b[0]), std::min(d[1], b[1]), std::max(d[2], b[2]), std::max(d[3], b[3]) };
@@ -558,7 +558,15 @@ void Canvas::buildDab(double x, double y)
     const QString& k = m_opts.buildKind;
     if (k == QLatin1String("village")) paintVillage(*m_world, in, x, y, m_opts.buildBrush);
     else if (k == QLatin1String("fields")) paintFieldsUser(*m_world, in, x, y, m_opts.buildBrush * 1.4);
-    else if (k == QLatin1String("erase")) eraseUser(in, x, y, m_opts.buildBrush);
+    else if (k == QLatin1String("erase")) {
+        // a vegetação já pronta perde só o pedaço do pincel (refazer o mapa todo a cada pincelada travava)
+        const bool fresh = m_doc->floraClear == int(in.user.clear.size());
+        const double r = m_opts.buildBrush;
+        if (eraseUser(in, x, y, r) && fresh) {
+            dropCleared(m_doc->flora, &in.user, x - r - kClearCell, y - r - kClearCell, x + r + kClearCell, y + r + kClearCell);
+            m_doc->floraClear = int(in.user.clear.size());
+        }
+    }
     else if (k == QLatin1String("city")) paintCity(*m_world, in, x, y, m_opts.buildBrush);
     else if (k == QLatin1String("forest")) paintTrees(*m_world, in, x, y, m_opts.buildBrush, m_opts.treeMode);
     else if (k == QLatin1String("rocks")) paintTrees(*m_world, in, x, y, m_opts.buildBrush, QStringLiteral("rocks"));

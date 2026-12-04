@@ -22,6 +22,20 @@ public:
         qint64 updatedAt = 0;
         QList<Node> children;
         QStringList tags;      // tags livres (as mesmas dos documentos)
+        // Criador 3.0 (04/12/2026): regra secreta fica fora das exportações e do
+        // "como o leitor vê"; hint = a pergunta do modelo da área, que aparece
+        // dentro da regra vazia e some quando ela ganha texto.
+        bool secret = false;
+        QString hint;
+    };
+
+    // Lixeira obrigatória: regra ou seção apagada fica guardada com o lugar
+    // de onde saiu, e volta pra lá no Desfazer (ou no menu da lixeira).
+    struct TrashedNode {
+        Node node;
+        QString parentId;      // vazio = raiz do sistema
+        int index = 0;
+        qint64 trashedAt = 0;
     };
 
     // Um trecho do manuscrito vinculado a este sistema (ou a um nó específico
@@ -57,6 +71,8 @@ public:
         // TerritorioStore, só guarda os IDs soltos.
         QStringList territoryIds;
         QStringList tags;      // tags livres (as mesmas dos documentos)
+        QList<TrashedNode> trash;
+        qint64 trashedAt = 0;  // > 0 só na lista de sistemas na lixeira
     };
 
     struct CategoryWaypoint {
@@ -88,18 +104,35 @@ public:
     bool setSystemTags(const QString& id, const QStringList& tags);
     bool setNodeTags(const QString& systemId, const QString& nodeId, const QStringList& tags);
     bool updateSystemTerritories(const QString& id, const QStringList& territoryIds);
+    // Manda o sistema pra lixeira (nada é apagado de vez: o Pe perdeu uma
+    // pasta inteira num bug de exclusão). removeSystem faz o mesmo.
     bool removeSystem(const QString& id);
+    bool trashSystem(const QString& id) { return removeSystem(id); }
+    bool restoreSystem(const QString& id);
+    const QList<System>& trashedSystems() const { return m_trashedSystems; }
+    bool setSystemCategory(const QString& id, const QString& categoryId, int sliderIndex);
+    bool renameSystem(const QString& id, const QString& name);
+    bool setSliderIndex(const QString& id, int sliderIndex);
     // Remove um território excluído de todos os sistemas que o tinham
     // marcado — chamado ao excluir um Território no Criador de Mundos, pra
     // não deixar territoryIds órfão apontando pra um território inexistente.
     void removeTerritoryFromAllSystems(const QString& territorioId);
 
     // CRUD — nós (parentNodeId vazio = filho direto do sistema)
+    // index < 0 = no fim da lista.
     QString addNode(const QString& systemId, const QString& parentNodeId,
-                    NodeType type, const QString& name);
+                    NodeType type, const QString& name, int index = -1, const QString& hint = QString());
     bool updateNode(const QString& systemId, const QString& nodeId,
                     const QString& name, const QString& content);
+    // Manda pra lixeira do sistema (com o lugar de onde saiu).
     bool removeNode(const QString& systemId, const QString& nodeId);
+    bool restoreNode(const QString& systemId, const QString& nodeId);
+    bool moveNode(const QString& systemId, const QString& nodeId, int delta);   // -1 sobe, +1 desce
+    bool setNodeSecret(const QString& systemId, const QString& nodeId, bool secret);
+    // Monta seções e regras de uma vez (o modelo da área), com um save só.
+    struct Draft { QString name; NodeType type = NodeType::Rule; QString hint; QList<Draft> children; };
+    bool addNodes(const QString& systemId, const QList<Draft>& drafts);
+    static const Node* findNodeIn(const QList<Node>& nodes, const QString& id);
 
     // CRUD — menções (nodeId vazio = menção no nível do sistema)
 
@@ -125,6 +158,9 @@ private:
     static bool removeNodeRecursive(QList<Node>& nodes, const QString& id);
     QString sidecarPath() const;
 
+    void commit();
+
     QString m_root;
     QList<System> m_systems;
+    QList<System> m_trashedSystems;
 };

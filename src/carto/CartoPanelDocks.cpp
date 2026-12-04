@@ -359,7 +359,7 @@ QString Panel::buildHint()
     else if (k == QLatin1String("village")) hint = tr("Pinte: as casas brotam em terra firme e pouco inclinada.");
     else if (k == QLatin1String("fields")) hint = tr("Pinte: retalhos de plantação com sebe.");
     else if (k == QLatin1String("wall")) hint = tr("Desenhe o traço da muralha; ela sobe e desce com o chão, com torres no caminho.");
-    else if (k == QLatin1String("erase")) hint = tr("Pinte por cima do que você construiu pra apagar (estradas também).");
+    else if (k == QLatin1String("erase")) hint = tr("Pinte por cima pra apagar o que você construiu, as estradas e as árvores do mapa.");
     else if (k == QLatin1String("road")) hint = m_canvas->opts().roadMode == QLatin1String("hand") ? tr("Desenhe o traço da estrada; onde ela passar na água vira ponte.")
                                                                                   : tr("Clique no começo e no fim: a estrada acha o caminho pelo vale e cruza rio estreito com ponte. Ela continua do último ponto; Esc termina.");
     return hint;
