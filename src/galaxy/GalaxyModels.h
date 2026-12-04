@@ -11,6 +11,8 @@
 #include <functional>
 
 class QPainter;
+class QThreadPool;
+class QWidget;
 
 namespace galaxy {
 
@@ -27,7 +29,14 @@ const MeshData& meshOf(const std::string& type, uint32_t seed, int lod);
 bool hasModel(const std::string& type);
 
 inline double clampPitch(double p) { return p < -1.45 ? -1.45 : p > 1.45 ? 1.45 : p; }
-void beginFrame(double ms);
+// wake: quem não pode esperar. As poses novas saem em segundo plano e ele se repinta quando chegam; até lá fica a última.
+// res: fração da resolução. step: quanto mais a peça pode girar antes de pedir outra pose.
+// ticking: ele já está se repintando sozinho, não precisa ser chamado.
+void beginFrame(double ms, QWidget* wake = nullptr, double res = 1, double step = 1, bool ticking = false);
+QWidget* frameWake();
+void wakeFrame(QWidget* w);
+double frameStep();
+QThreadPool& modelPool();
 // A vista de arte troca a cor do modelo pelo traço dela, já no tamanho final (buffer RGBA D×D).
 void setTone(std::function<void(uint8_t*, int, int)> fn, const QString& id);
 // key: quem é a peça no mapa (cada uma tem o próprio quadro guardado).

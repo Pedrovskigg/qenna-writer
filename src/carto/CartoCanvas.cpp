@@ -41,6 +41,8 @@ Canvas::Canvas(QWidget* parent) : QWidget(parent)
     setFocusPolicy(Qt::StrongFocus);
     setAttribute(Qt::WA_OpaquePaintEvent);
     m_pool = new QThreadPool(this);
+    m_livePool = new QThreadPool(this);
+    m_livePool->setMaxThreadCount(1);
     m_pool->setMaxThreadCount(1);
     m_settle.setSingleShot(true);
     m_settle.setInterval(220);
@@ -82,6 +84,8 @@ Canvas::Canvas(QWidget* parent) : QWidget(parent)
 
 Canvas::~Canvas()
 {
+    if (m_liveCancel) m_liveCancel->store(true);
+    m_livePool->waitForDone();
     m_pool->waitForDone();
 }
 
@@ -153,6 +157,14 @@ void Canvas::waitIdle()
     bool cancelled = false;
     if (m_cancel && m_jobs.load() > 0) { m_cancel->store(true); cancelled = true; }
     if (m_glCancel) m_glCancel->store(true);   // o preparo do OpenGL lê o mundo: fica pra depois da edição
+    // a prévia do giro também lê o mundo: sem esperar por ela, trocar o mapa no meio do giro derrubava o app (03/12)
+    if (m_liveBusy) {
+        m_livePending = false;   // a entrega aqui embaixo não pode pedir outra
+        ++m_liveGen;
+        if (m_liveCancel) m_liveCancel->store(true);
+        cancelled = true;
+    }
+    m_livePool->waitForDone();
     m_pool->waitForDone();
     if (cancelled || wasPending) m_settle.start();
     // a pintura que acabou de terminar ainda está na fila: entrega agora (senão ela chega depois e apaga a edição)
@@ -353,7 +365,7 @@ void Canvas::requestLive()
     const std::vector<float> lut = m_lut;
     auto L = std::make_shared<LiveTile>();
     L->g = g; L->r = r; L->ang = m_ang; L->pitch = m_pitch; L->zoom = m_zoom; L->panX = m_panX; L->panY = m_panY;
-    QThreadPool::globalInstance()->start([self, gen, w, L, realms, cancel, threads, lut]() {
+    m_livePool->start([self, gen, w, L, realms, cancel, threads, lut]() {
         const auto t0 = Clock::now();
         const QRect r = L->r;
         L->data.assign(static_cast<size_t>(r.width()) * r.height() * 4, 0);

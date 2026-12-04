@@ -1,13 +1,19 @@
 #include "GalaxyModels.h"
 
+#include <QCoreApplication>
 #include <QElapsedTimer>
 #include <QHash>
 #include <QPainter>
+#include <QPointer>
+#include <QThread>
+#include <QThreadPool>
+#include <QWidget>
 
 #include <algorithm>
 #include <cstring>
 #include <functional>
 #include <map>
+#include <mutex>
 #include <unordered_map>
 
 namespace galaxy {
@@ -565,26 +571,41 @@ inline double hash2(int i, int j, int s)
     h = (h ^ (h >> 13)) * 1274126177u;
     return ((h ^ (h >> 16)) & 1023) / 1023.0;
 }
-std::vector<float>& zbufRef() { static std::vector<float> z; return z; }
+std::vector<float>& zbufRef() { static thread_local std::vector<float> z; return z; }
+std::mutex& meshLock() { static std::mutex m; return m; }
 inline uint8_t toU8(double v) { if (!(v > 0)) return 0; if (v >= 255) return 255; const double f = std::floor(v), d = v - f; if (d < 0.5) return uint8_t(f); if (d > 0.5) return uint8_t(f + 1); return int(f) % 2 == 0 ? uint8_t(f) : uint8_t(f + 1); }
 } // namespace
 
+// pow(v, 0.85) * 255 já pronto: a potência em cada ponto custava caro.
+const std::vector<uint8_t>& toneTable()
+{
+    static const std::vector<uint8_t> t = [] {
+        std::vector<uint8_t> v(4097);
+        for (int i = 0; i <= 4096; i++) v[size_t(i)] = toU8(std::min(255.0, std::pow(i / 4096.0, 0.85) * 255));
+        return v;
+    }();
+    return t;
+}
 bool hasModel(const std::string& type) { return builders().count(type) != 0; }
 
 const MeshData& meshOf(const std::string& type, uint32_t seed, int lod)
 {
     const std::string k = type + ":" + std::to_string(seed) + ":" + std::to_string(lod);
     auto& cache = meshCache();
-    auto it = cache.find(k);
-    if (it != cache.end()) return *it->second;
+    {
+        std::lock_guard<std::mutex> l(meshLock());
+        auto it = cache.find(k);
+        if (it != cache.end()) return *it->second;
+    }
     Mesh m(lod);
     MRng r(seed);
     static const int Q[] = { 6, 10, 16 };
     builders().at(type)(m, Q[lod], r);
     auto d = std::make_unique<MeshData>(m.freeze());
-    const MeshData& ref = *d;
-    cache[k] = std::move(d);
-    return ref;
+    std::lock_guard<std::mutex> l(meshLock());
+    auto& slot = cache[k];
+    if (!slot) slot = std::move(d);   // dois fios podem ter montado a mesma malha: vale a primeira
+    return *slot;
 }
 
 void rasterize(const MeshData& mesh, int S, double rot, double pitch, const V3& L, uint8_t* out, uint32_t seed)
@@ -615,6 +636,35 @@ void rasterize(const MeshData& mesh, int S, double rot, double pitch, const V3& 
     const int nT = mesh.nt;
     const bool detail = S >= 96;
     const int iSeed = int(seed);
+    const auto& TT = toneTable();
+    const auto shade = [&TT](double v) { return v <= 0 ? uint8_t(0) : v >= 1 ? uint8_t(255) : TT[size_t(v * 4096 + 0.5)]; };
+    // Primeiro quem está na frente em cada ponto, depois a cor só de quem apareceu.
+    static thread_local std::vector<int> ids;
+    ids.assign(need, -1);
+    for (int t = 0; t < nT; t++) {
+        const uint32_t ia = T[t * 4], ib = T[t * 4 + 1], ic = T[t * 4 + 2];
+        const double ax = px[ia], ay = py[ia], bx = px[ib], by = py[ib], cx = px[ic], cy = py[ic];
+        const double area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+        if (area == 0) continue;
+        const int x0 = int(std::max(0.0, std::floor(std::min(ax, std::min(bx, cx))))), x1 = int(std::min(S - 1.0, std::ceil(std::max(ax, std::max(bx, cx)))));
+        const int y0 = int(std::max(0.0, std::floor(std::min(ay, std::min(by, cy))))), y1 = int(std::min(S - 1.0, std::ceil(std::max(ay, std::max(by, cy)))));
+        if (x0 > x1 || y0 > y1) continue;
+        const double ia1 = 1 / area, za = pz[ia], zb = pz[ib], zc = pz[ic];
+        for (int y = y0; y <= y1; y++) {
+            const double fy = y + 0.5;
+            float* zr = zbuf.data() + size_t(y) * size_t(S);
+            int* ir = ids.data() + size_t(y) * size_t(S);
+            for (int x = x0; x <= x1; x++) {
+                const double fx = x + 0.5;
+                const double w0 = ((bx - fx) * (cy - fy) - (by - fy) * (cx - fx)) * ia1, w1 = ((cx - fx) * (ay - fy) - (cy - fy) * (ax - fx)) * ia1, w2 = 1 - w0 - w1;
+                if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+                const double Z = w0 * za + w1 * zb + w2 * zc;
+                if (Z <= zr[x]) continue;
+                zr[x] = float(Z);
+                ir[x] = t;
+            }
+        }
+    }
     for (int t = 0; t < nT; t++) {
         const uint32_t ia = T[t * 4], ib = T[t * 4 + 1], ic = T[t * 4 + 2];
         const Mat& M = MATS[T[t * 4 + 3]];
@@ -627,18 +677,14 @@ void rasterize(const MeshData& mesh, int S, double rot, double pitch, const V3& 
         const double ia1 = 1 / area;
         const size_t oa = size_t(ia) * 8, ob = size_t(ib) * 8, oc = size_t(ic) * 8;
         const double ua = V[oa + 6], va = V[oa + 7], ub = V[ob + 6], vb = V[ob + 7], uc = V[oc + 6], vc = V[oc + 7];
-        const double za = pz[ia], zb = pz[ib], zc = pz[ic];
         for (int y = y0; y <= y1; y++) {
             const double fy = y + 0.5;
+            const int* ir = ids.data() + size_t(y) * size_t(S);
             for (int x = x0; x <= x1; x++) {
+                if (ir[x] != t) continue;
                 const double fx = x + 0.5;
                 const double w0 = ((bx - fx) * (cy - fy) - (by - fy) * (cx - fx)) * ia1, w1 = ((cx - fx) * (ay - fy) - (cy - fy) * (ax - fx)) * ia1, w2 = 1 - w0 - w1;
-                if (w0 < 0 || w1 < 0 || w2 < 0) continue;
-                const double Z = w0 * za + w1 * zb + w2 * zc;
-                const size_t zi = size_t(y * S + x);
-                if (Z <= zbuf[zi]) continue;
-                zbuf[zi] = float(Z);
-                const size_t o = zi * 4;
+                const size_t o = size_t(y * S + x) * 4;
                 if (M.kind == 3) { out[o] = toU8(M.c[0] * 255); out[o + 1] = toU8(M.c[1] * 255); out[o + 2] = toU8(M.c[2] * 255); out[o + 3] = 255; continue; }
                 double Nx = w0 * nx[ia] + w1 * nx[ib] + w2 * nx[ic], Ny = w0 * ny[ia] + w1 * ny[ib] + w2 * ny[ic], Nz = w0 * nz[ia] + w1 * nz[ib] + w2 * nz[ic];
                 double nl = std::sqrt(Nx * Nx + Ny * Ny + Nz * Nz);
@@ -676,7 +722,7 @@ void rasterize(const MeshData& mesh, int S, double rot, double pitch, const V3& 
                 double r = cR * light, g2 = cG * light, b2 = cB * light;
                 if (specK > 0 && lit > 0) { const double nh = std::max(0.0, Nx * hx + Ny * hy + Nz * hz), sq = nh * nh, s4 = sq * sq, s8 = s4 * s4, s16 = s8 * s8, s = s16 * s8 * specK; r += s; g2 += s * 0.97; b2 += s * 0.92; }
                 if (em) { const double on = 1 - 0.62 * std::min(1.0, lit * 1.5); r = r * (1 - on) + emR * on + r * on * 0.3; g2 = g2 * (1 - on) + emG * on + g2 * on * 0.3; b2 = b2 * (1 - on) + emB * on + b2 * on * 0.3; }
-                out[o] = toU8(std::min(255.0, std::pow(r, 0.85) * 255)); out[o + 1] = toU8(std::min(255.0, std::pow(g2, 0.85) * 255)); out[o + 2] = toU8(std::min(255.0, std::pow(b2, 0.85) * 255)); out[o + 3] = 255;
+                out[o] = shade(r); out[o + 1] = shade(g2); out[o + 2] = shade(b2); out[o + 3] = 255;
             }
         }
     }
@@ -690,12 +736,16 @@ double frameLeft = 0;
 int renderedThisFrame = 0;
 std::function<void(uint8_t*, int, int)> toneFn;
 QString toneId;
-struct Inst { QImage img; int D = 0; double rot = 0, pitch = 0, la = 0; QString tone; };
+struct Inst { QImage img; int D = 0; double rot = 0, pitch = 0, la = 0; QString tone; bool busy = false; };
+QPointer<QWidget> wakeW;
+double modelRes = 1, modelStep = 1;
+int modelGen = 0;
+bool wakeTicks = false;
 QHash<QString, Inst>& insts() { static QHash<QString, Inst> h; return h; }
 QHash<QString, QImage>& shipCache() { static QHash<QString, QImage> h; return h; }
 // Quanto a peça pode ficar parada em cada tamanho antes de redesenhar.
 inline double angStep(double r) { return r > 120 ? 0.006 : r > 50 ? 0.014 : r > 18 ? 0.03 : 0.07; }
-QImage renderAt(const std::string& type, uint32_t seed, int D, double rot, double pitch, const V3& L)
+QImage renderAt(const std::string& type, uint32_t seed, int D, double rot, double pitch, const V3& L, bool plain = false)
 {
     const int lod = D >= 192 ? 2 : D >= 64 ? 1 : 0, SS = D <= 192 ? 2 : 1, S = D * SS;
     const MeshData& mesh = meshOf(type, seed, lod);
@@ -703,7 +753,7 @@ QImage renderAt(const std::string& type, uint32_t seed, int D, double rot, doubl
     rasterize(mesh, S, rot, pitch, L, buf.bits(), seed & 4095u);
     QImage pm = buf.convertToFormat(QImage::Format_ARGB32_Premultiplied);
     if (SS > 1) pm = pm.scaled(D, D, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
-    if (toneFn) {
+    if (!plain && toneFn) {
         QImage st = pm.convertToFormat(QImage::Format_RGBA8888);
         toneFn(st.bits(), D, D);
         pm = st.convertToFormat(QImage::Format_ARGB32_Premultiplied);
@@ -712,25 +762,67 @@ QImage renderAt(const std::string& type, uint32_t seed, int D, double rot, doubl
 }
 } // namespace
 
-void beginFrame(double ms) { frameLeft = double(clock().elapsed()) + ms; renderedThisFrame = 0; }
+void beginFrame(double ms, QWidget* wake, double res, double step, bool ticking)
+{
+    frameLeft = double(clock().elapsed()) + ms;
+    renderedThisFrame = 0;
+    wakeW = wake;
+    modelRes = res;
+    modelStep = step;
+    wakeTicks = ticking;
+}
+QWidget* frameWake() { return wakeW; }
+void wakeFrame(QWidget* w) { if (w && !(wakeTicks && w == wakeW)) w->update(); }
+double frameStep() { return modelStep; }
+QThreadPool& modelPool()
+{
+    static QThreadPool* pool = [] {
+        auto* q = new QThreadPool;
+        q->setMaxThreadCount(std::clamp(QThread::idealThreadCount() / 4, 1, 2));
+        q->setThreadPriority(QThread::LowPriority);
+        return q;
+    }();
+    return *pool;
+}
 void setTone(std::function<void(uint8_t*, int, int)> fn, const QString& id) { toneFn = std::move(fn); toneId = id; }
-void clearModelCaches() { insts().clear(); shipCache().clear(); }
+void clearModelCaches() { modelGen++; insts().clear(); shipCache().clear(); }
 
 void drawModel(QPainter& p, const std::string& type, uint32_t seed, double x, double y, double r, double rot, double pitch, double lx, double ly, double alpha, double dpr, const QString& key)
 {
-    const double want = std::min(768.0, r * 2 * std::min(dpr, 1.5));
+    const double want = std::min(768.0, r * 2 * std::min(dpr, 1.5) * modelRes);
     int D = 768;
     for (int v : BUCKETS) if (v >= want) { D = v; break; }
     const QString id = key.isEmpty() ? QStringLiteral("%1:%2:%3").arg(QString::fromStdString(type)).arg(seed).arg(D) : key;
     Inst& e = insts()[id];
-    const double P = clampPitch(pitch), La = std::atan2(ly, lx), step = angStep(r);
+    const double P = clampPitch(pitch), La = std::atan2(ly, lx), step = angStep(r) * modelStep;
     const bool stale = e.D != D || e.tone != toneId || std::fabs(e.rot - rot) > step || std::fabs(e.pitch - P) > step || std::fabs(e.la - La) > 0.08;
-    // O que mudou de tamanho (chegou perto) passa na frente de quem só girou um pouquinho.
-    if (stale && (e.D == 0 || renderedThisFrame == 0 || ((e.D != D || e.tone != toneId) && renderedThisFrame < 3) || double(clock().elapsed()) < frameLeft)) {
+    const double vn = h3(lx, -ly, 0.32);
+    const V3 L { lx / vn, -ly / vn, 0.32 / vn };
+    if (wakeW && !toneFn) {
+        if (stale && e.D == 0) {   // a primeira vez sai pequena, na hora; a boa vem atrás
+            const int d0 = std::min(D, 48);
+            e.img = renderAt(type, seed, d0, rot, P, L);
+            e.D = d0; e.tone = toneId; e.rot = rot; e.pitch = P; e.la = La;
+        }
+        if (stale && !e.busy && e.D > 0 && (e.D != D || std::fabs(e.rot - rot) > step || std::fabs(e.pitch - P) > step || std::fabs(e.la - La) > 0.08)) {
+            e.busy = true;
+            const int gen = modelGen;
+            const QPointer<QWidget> w = wakeW;
+            modelPool().start([=]() {
+                const QImage img = renderAt(type, seed, D, rot, P, L, true);
+                QMetaObject::invokeMethod(qApp, [=]() {
+                    if (gen != modelGen) return;
+                    Inst& q = insts()[id];
+                    q.img = img; q.D = D; q.tone.clear(); q.rot = rot; q.pitch = P; q.la = La; q.busy = false;
+                    wakeFrame(w);
+                }, Qt::QueuedConnection);
+            });
+        }
+    }
+    // (sem segundo plano) o que mudou de tamanho passa na frente de quem só girou um pouquinho.
+    else if (stale && (e.D == 0 || renderedThisFrame == 0 || ((e.D != D || e.tone != toneId) && renderedThisFrame < 3) || double(clock().elapsed()) < frameLeft)) {
         renderedThisFrame++;
-        const double vx = lx, vy = -ly, vz = 0.32;
-        const double n = h3(vx, vy, vz);
-        e.img = renderAt(type, seed, D, rot, P, V3 { vx / n, vy / n, vz / n });
+        e.img = renderAt(type, seed, D, rot, P, L);
         e.D = D; e.tone = toneId; e.rot = rot; e.pitch = P; e.la = La;
     }
     if (e.img.isNull()) return;

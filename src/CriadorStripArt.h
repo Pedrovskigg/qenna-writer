@@ -56,7 +56,7 @@ inline QImage svgStroke(const char* d, double px, const QColor& c, double dpr)
     return img;
 }
 // ícones de traço, numa caixa de 24
-enum class Glyph { Open, Close, Page, Edit };
+enum class Glyph { Open, Close, Page, Edit, Brush };
 inline void glyph(QPainter& p, Glyph g, const QPointF& topLeft, double px, const QColor& c)
 {
     QPainterPath k;
@@ -76,6 +76,10 @@ inline void glyph(QPainter& p, Glyph g, const QPointF& topLeft, double px, const
     case Glyph::Edit:
         k.moveTo(4, 20); k.lineTo(5, 16); k.lineTo(16, 5); k.lineTo(19, 8); k.lineTo(8, 19); k.closeSubpath();
         k.moveTo(14, 7); k.lineTo(17, 10);
+        break;
+    case Glyph::Brush:
+        k.moveTo(14.5, 4.5); k.lineTo(19.5, 9.5); k.lineTo(11, 18); k.lineTo(6, 13); k.closeSubpath();
+        k.moveTo(6, 13); k.cubicTo(4, 13.6, 3.4, 15.3, 3.2, 17.4); k.cubicTo(3.1, 18.4, 3.9, 20, 5.2, 20); k.cubicTo(8, 20, 10.4, 20, 11, 18);
         break;
     }
     p.save();

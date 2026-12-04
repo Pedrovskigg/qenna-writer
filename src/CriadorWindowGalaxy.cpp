@@ -3,6 +3,7 @@
 
 #include "ArticlePane.h"
 #include "CriadorGalaxy.h"
+#include "CriadorMap.h"
 #include "CriadorNearTools.h"
 #include "CriadorStrip.h"
 #include "CriadorTree.h"
@@ -11,22 +12,30 @@
 #include "ProjectModel.h"
 #include "TerritorioStore.h"
 #include "Theme.h"
+#include "carto/CartoIcons.h"
 #include "carto/CartoStore.h"
+#include "carto/CartoPanel.h"
 #include "galaxy/GalaxyGlobe.h"
+#include "galaxy/GalaxyNewGalaxy.h"
 #include "galaxy/GalaxyPanel.h"
 #include "galaxy/GalaxyStructures.h"
 
 #include <QApplication>
+#include <QFile>
 #include <QFileInfo>
 #include <QFontDatabase>
 #include <QGridLayout>
 #include <QHBoxLayout>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
 #include <QLocale>
 #include <QMenu>
 #include <QPainter>
+#include <QPointer>
+#include <QSaveFile>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QMouseEvent>
@@ -35,6 +44,7 @@
 #include <QSplitter>
 #include <QStackedWidget>
 #include <QTextEdit>
+#include <QThreadPool>
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -94,6 +104,7 @@ void CriadorWindow::setupGalaxy()
 {
     m_galaxy = new GalaxyWorld(this);
     m_globes = new galaxy::Globes(this);
+    m_globes->setLevel(QSettings().value(QStringLiteral("criador/nearQ"), 2).toInt());
     m_stripH = QSettings().value(QStringLiteral("criador/faixaH"), 0).toInt();
 
     m_stripSlot = new QWidget(m_fichaPage);
@@ -114,6 +125,7 @@ void CriadorWindow::setupGalaxy()
         connect(v, &StripView::picked, this, [this](const QString& key) { pickAstro(key); });
         connect(v, &StripView::linkClicked, this, &CriadorWindow::openLink);
     }
+    connect(m_strip, &StripView::paintAsked, this, &CriadorWindow::paintRealm);
     connect(m_strip, &StripView::galaxyAsked, this, [this]() { setView(QStringLiteral("gal")); });
     connect(m_galMap, &StripView::fichaAsked, this, [this]() { setView(QStringLiteral("ficha")); });
     connect(m_galMap, &StripView::galaxyAsked, this, [this]() {   // Edição: o Mapa, já no astro
@@ -186,10 +198,13 @@ void CriadorWindow::setupGalaxy()
     m_tree->hide();
     connect(m_tree, &AstroTree::picked, this, [this](const QString& row) { pickAstro(row, true); });
     connect(m_tree, &AstroTree::menuRequested, this, &CriadorWindow::astroMenu);
+    connect(m_tree, &AstroTree::paintAsked, this, &CriadorWindow::paintRealm);
+    connect(m_tree, &AstroTree::chooseAsked, this, &CriadorWindow::chooseWorlds);
     connect(m_tree, &AstroTree::openChanged, this, [this]() { QSettings().setValue(openKey(m_catalog.sources().root), m_tree->openRows()); });
 
     connect(m_galaxy, &GalaxyWorld::loadedChanged, this, [this]() {
-        m_globes->clear();
+        if (liveShown() && m_live->isOpen() && m_live->mapPath() == m_galaxy->file()) m_galaxy->mirror(m_live->document());   // leu um disco de antes
+        if (m_globesFile != m_galaxy->file()) { m_globesFile = m_galaxy->file(); m_globes->clear(); }
         syncGalaxyMode();
         m_strip->worldChanged();
         m_galMap->worldChanged();
@@ -240,7 +255,10 @@ void CriadorWindow::closeLive(const QString& nextRoot)
 void CriadorWindow::enterLive()
 {
     if (!liveMode()) {
+        m_liveToken++;
+        m_liveLoading.clear();
         if (m_live) { m_live->hide(); if (!m_galaxy->available()) m_live->closeMap(); }
+        m_galMap->setWaiting(false);
         m_galMap->show();
         return;
     }
@@ -259,6 +277,24 @@ void CriadorWindow::enterLive()
             m_liveSel = m_selected;
             setView(QStringLiteral("ficha"));
         };
+        // o que se pinta no mapa aparece no explorador assim que o mapa grava
+        // também ao esconder: senão o que se faz na ficha logo depois acha o disco mudado e se perde
+        m_live->saved = [this]() { QTimer::singleShot(0, this, [this]() { m_galaxy->refresh(); }); };
+        m_live->storyChanged = [this]() {
+            if (!liveShown()) return;
+            const galaxy::Doc& d = m_live->document();
+            const QSet<QString> was = m_galaxy->doc() ? m_galaxy->doc()->story() : QSet<QString>();
+            m_galaxy->mirror(d);
+            // quem acabou de entrar aparece: o território dele se abre
+            for (const QString& k : d.story()) {
+                if (was.contains(k)) continue;
+                const galaxy::Ref o = d.resolve(k);
+                if (!o.sys) continue;
+                QString row = GalaxyWorld::openSpace();
+                for (const auto& r : d.regions) if (r->systems.contains(o.sys->id)) row = r->key;
+                m_tree->openRow(row);
+            }
+        };
         m_live->renamed = [this](const QString& n) {
             carto::Store st;
             st.setProjectRoot(m_catalog.sources().root);
@@ -268,19 +304,69 @@ void CriadorWindow::enterLive()
         };
         if (m_liveLink) m_live->setProjectLink(*m_liveLink);
     }
+    if (m_live->isOpen() && m_live->mapPath() == m_galaxy->file() && !m_live->stale()) { showLive(); return; }
+    m_live->hide();
+    m_galMap->setWaiting(true);
+    m_galMap->show();   // o mapa simples fica à vista até o Navegador ficar pronto
+    loadLive();
+}
+// Refazer a galáxia da receita leva perto de um segundo: sai fora da frente.
+void CriadorWindow::loadLive()
+{
+    const QString path = m_galaxy->file();
+    if (m_liveLoading == path) return;
+    QFile f(path);
+    if (!f.open(QIODevice::ReadOnly)) { m_galMap->setWaiting(false); return; }
+    const QFileInfo fi(path);
+    const QDateTime stamp = fi.lastModified();
+    const qint64 size = fi.size();
+    const QByteArray raw = f.readAll();
+    m_liveLoading = path;
+    const int token = ++m_liveToken;
+    QPointer<CriadorWindow> self(this);
+    QThreadPool::globalInstance()->start([self, raw, path, stamp, size, token]() {
+        const QJsonObject root = QJsonDocument::fromJson(raw).object();
+        auto d = std::make_shared<galaxy::Doc>();
+        const bool ok = d->fromJson(root);
+        QMetaObject::invokeMethod(qApp, [self, d, ok, root, path, stamp, size, token]() {
+            if (!self || token != self->m_liveToken) return;
+            self->m_liveLoading.clear();
+            if (!ok) { self->m_galMap->setWaiting(false); return; }
+            if (self->m_view != QLatin1String("gal") || !self->liveMode() || self->liveShown()) return;
+            self->m_galaxy->flush();
+            const QFileInfo now(path);
+            if (self->m_galaxy->file() != path || now.lastModified() != stamp || now.size() != size) { self->enterLive(); return; }   // mudou no meio
+            carto::Store st;
+            st.setProjectRoot(self->m_catalog.sources().root);
+            st.loadManifest();
+            const int i = st.indexOf(st.activeId());
+            const QString name = i >= 0 ? st.maps()[i].name : QString();
+            galaxy::Panel* live = self->m_live;
+            if (live->mapPath() != path) live->closeMap();
+            const bool same = live->isOpen();
+            if (!same) { self->m_galMap->hide(); live->show(); }   // a câmera nova se ajeita pelo tamanho de verdade
+            live->openDoc(std::move(*d), root, path, name, stamp, size);
+            self->showLive();
+        }, Qt::QueuedConnection);
+    });
+}
+void CriadorWindow::showLive()
+{
     m_galMap->hide();
-    m_live->show();   // relê, se o arquivo mudou
-    if (m_live->mapPath() != m_galaxy->file()) {
-        carto::Store st;
-        st.setProjectRoot(m_catalog.sources().root);
-        st.loadManifest();
-        const int i = st.indexOf(st.activeId());
-        m_live->openFile(m_galaxy->file(), i >= 0 ? st.maps()[i].name : QString());
-    }
+    m_live->show();
     const auto e = m_catalog.entry(m_kind, m_selected);
     const QString key = e ? astroOf(*e) : QString();
-    if (!key.isEmpty() && key != m_live->selectedKey()) QTimer::singleShot(0, m_live, [this, key]() { if (liveShown()) m_live->revealKey(key); });
+    if (m_paintKey.isEmpty() && !key.isEmpty() && key != m_live->selectedKey()) QTimer::singleShot(0, m_live, [this, key]() { if (liveShown()) m_live->revealKey(key); });
     m_live->setFocus();
+    if (!m_paintKey.isEmpty()) {
+        const QString what = m_paintKey;
+        m_paintKey.clear();
+        if (what.startsWith(QLatin1Char('?'))) {
+            QTimer::singleShot(0, m_live, [this, what]() { if (liveShown()) m_live->startChoose(what.mid(1)); });
+            return;
+        }
+        QTimer::singleShot(0, m_live, [this, what]() { if (liveShown()) m_live->startPaint(what == QLatin1String("+") ? QString() : what); });
+    }
 }
 void CriadorWindow::leaveLive()
 {
@@ -397,6 +483,7 @@ void CriadorWindow::afterUndo(const QStringList& path)
 }
 void CriadorWindow::removeAstro(const QString& key)
 {
+    if (liveShown()) { offMap([this, key]() { removeAstro(key); }); return; }
     const QString name = m_galaxy->label(key), parent = m_galaxy->parentOf(key);
     const auto e = m_catalog.entry(m_kind, m_selected);
     bool inside = false;
@@ -494,7 +581,8 @@ void CriadorWindow::syncPage()
             if (!state.isEmpty()) m_split->restoreState(state);
             else { const int t = qMax(800, m_split->width()); m_split->setSizes({ t * 45 / 100, t - t * 45 / 100 }); }
             m_scroll->show();
-            m_article->setVisible(m_catalog.entry(m_kind, m_selected).has_value());
+            const auto pe = m_catalog.entry(m_kind, m_selected);
+            m_article->setVisible(pe && !isMapOnly(*pe));
             m_page->hide();
             m_pageEdge->hide();
         }
@@ -504,10 +592,13 @@ void CriadorWindow::syncPage()
     const int w = qBound(320, m_pageW, qMax(320, m_body->width() / 2));
     m_strip->setPage(w, m_pageIn);
     if (!m_pageIn) return;
-    m_article->setVisible(!m_pageFicha && m_catalog.entry(m_kind, m_selected).has_value());
-    m_scroll->setVisible(m_pageFicha);
-    m_pageArt->setChecked(!m_pageFicha);
-    m_pageFic->setChecked(m_pageFicha);
+    const auto pe = m_catalog.entry(m_kind, m_selected);
+    const bool out = pe && isMapOnly(*pe);   // só no mapa: ainda não tem página
+    m_article->setVisible(!m_pageFicha && pe && !out);
+    m_scroll->setVisible(m_pageFicha || out);
+    m_pageArt->setVisible(!out);
+    m_pageArt->setChecked(!m_pageFicha && !out);
+    m_pageFic->setChecked(m_pageFicha || out);
     m_page->setGeometry(m_body->width() - w, 0, w, m_body->height());
     m_page->show();
     m_page->raise();
@@ -562,7 +653,116 @@ void CriadorWindow::syncGalaxyMode()
         applyRailMode();
         QTimer::singleShot(0, this, &CriadorWindow::rebuildTabs);
     }
+    const bool paint = liveMode();
+    m_tree->setPaintable(paint);
+    m_strip->setPaintable(paint);
     placeStrip();
+}
+
+// ---- pintar território: o mapa vivo, com o pincel na mão
+void CriadorWindow::paintRealm(const QString& region)
+{
+    if (!liveMode()) return;
+    if (liveShown()) { m_live->startPaint(region); return; }
+    m_paintKey = region.isEmpty() ? QStringLiteral("+") : region;
+    m_galaxy->flush();
+    setView(QStringLiteral("gal"));
+}
+
+void CriadorWindow::chooseWorlds(const QString& key)
+{
+    if (!liveMode()) return;
+    if (liveShown()) { m_live->startChoose(key); return; }
+    m_paintKey = QLatin1Char('?') + key;
+    m_galaxy->flush();
+    setView(QStringLiteral("gal"));
+}
+void CriadorWindow::retireAstro(const QString& key)
+{
+    if (liveShown()) m_live->retireWorld(key);
+    else m_galaxy->retire(key);
+}
+void CriadorWindow::offMap(std::function<void()> fn)
+{
+    if (!liveShown()) { fn(); return; }
+    const auto e = m_catalog.entry(m_kind, m_selected);
+    m_livePick = e ? astroOf(*e) : QString();   // quem está escolhido continua escolhido
+    m_live->saveNow();
+    setView(QStringLiteral("ficha"));
+    m_galaxy->refresh();
+    m_galaxy->settle();
+    m_livePick.clear();
+    QTimer::singleShot(0, this, fn);   // depois de a saída do mapa escolher a ficha dela
+}
+
+// ---- criar e trocar de mapa
+
+void CriadorWindow::newMapWindow()
+{
+    if (m_catalog.sources().root.isEmpty()) return;
+    if (!m_newGalaxy) {
+        m_newGalaxy = new galaxy::NewGalaxy(this);
+        m_newGalaxy->organicOff = true;
+        m_newGalaxy->dismissed = [this]() { setFocus(); };
+        m_newGalaxy->wantEarth = [this]() { m_newGalaxy->hide(); emit newEarthMapRequested(); };
+        m_newGalaxy->accepted = [this](const galaxy::GalOpts& o, const QString& name, galaxy::NewGalaxy::Mode) {
+            QApplication::setOverrideCursor(Qt::WaitCursor);
+            galaxy::Doc d;
+            d.generate(o);
+            if (!name.isEmpty()) d.userNames.insert(QStringLiteral("GAL"), name);
+            const QString title = d.labelOf(QStringLiteral("GAL"));
+            flushGalaxy();
+            carto::Store st;
+            st.setProjectRoot(m_catalog.sources().root);
+            const QString before = st.activeId();
+            const carto::MapMeta m = st.createMap(title, QStringLiteral("galaxy"));
+            QSaveFile f(st.absolutePath(m.id));
+            const QByteArray raw = QJsonDocument(d.toJson()).toJson(QJsonDocument::Compact);
+            const bool ok = f.open(QIODevice::WriteOnly) && f.write(raw) == raw.size() && f.commit();
+            QApplication::restoreOverrideCursor();
+            if (!ok) {
+                st.removeMap(m.id);
+                if (st.indexOf(before) >= 0) st.setActiveId(before);
+                flash(tr("Não deu pra gravar o mapa novo na pasta do projeto."));
+                return;
+            }
+            mapListChanged();
+            setView(QStringLiteral("gal"));
+        };
+    }
+    m_newGalaxy->setStyleSheet(carto::Panel::chromeQss());
+    m_newGalaxy->open(galaxy::NewGalaxy::Mode::New, nullptr, 0);
+}
+void CriadorWindow::switchMap(const QString& id)
+{
+    flushGalaxy();
+    carto::Store st;
+    st.setProjectRoot(m_catalog.sources().root);
+    if (st.indexOf(id) < 0 || st.activeId() == id) return;
+    st.setActiveId(id);
+    mapListChanged();
+}
+void CriadorWindow::mapListChanged()
+{
+    if (m_article) m_article->flush();
+    if (m_map) m_map->reloadIfChanged();
+    m_galaxy->refresh();
+    syncGalaxyMode();
+    rebuildTabs();
+    rebuildPage();
+    rebuildView();
+}
+void CriadorWindow::fillMapMenu(QMenu* menu)
+{
+    carto::Store st;
+    st.setProjectRoot(m_catalog.sources().root);
+    for (const carto::MapMeta& m : st.maps()) {
+        QAction* a = menu->addAction(m.name, this, [this, id = m.id]() { switchMap(id); });
+        a->setCheckable(true);
+        a->setChecked(m.id == st.activeId());
+    }
+    menu->addSeparator();
+    menu->addAction(tr("Novo mapa…"), this, &CriadorWindow::newMapWindow);
 }
 
 void CriadorWindow::placeStrip()
@@ -637,7 +837,7 @@ void CriadorWindow::updateStrip(const std::optional<WorldCatalog::Entry>& e)
         h.name = self.isEmpty() ? e->name : m_galaxy->label(self);
         h.kind = headKind(*e);
         h.html = headHtml(*e).join(QStringLiteral("<br>"));
-        h.editable = WorldCatalog::canCreate(e->kind);
+        h.editable = WorldCatalog::canCreate(e->kind) && !isMapOnly(*e);
         const auto kind = m_galaxy->kindOf(self);
         if (self.isEmpty() || kind == GK::Galaxy) h.icon = self.isEmpty() ? m_catalog.portrait(*e, 56, devicePixelRatioF(), m_year) : QPixmap();
         else if (kind != GK::Place) h.icon = astroIcon(self, 56);
@@ -659,6 +859,11 @@ void CriadorWindow::pickAstro(const QString& key, bool keepSearch)
     if (m_article) m_article->flush();
     m_kind = K::Place;
     m_selected = id;
+    if (liveShown() && m_view == QStringLiteral("gal")) {   // o explorador do lado do mapa: o mapa vai até lá
+        m_liveSel = id;
+        if (m_live->painting() && m_galaxy->kindOf(key) == GK::Region) m_live->startPaint(key);
+        else if (key != m_live->selectedKey()) m_live->revealKey(key);
+    }
     if (!keepSearch) m_search->clear();
     if (m_view != QStringLiteral("gal")) m_view = QStringLiteral("ficha");   // na aba Galáxia, escolher não sai dela
     rebuildRail();
@@ -689,9 +894,13 @@ void CriadorWindow::rebuildTree()
 
 void CriadorWindow::createAstro(int kind, const QString& parent, const QString& form)
 {
+    if (liveShown() && GK(kind) != GK::Region) { offMap([this, kind, parent, form]() { createAstro(kind, parent, form); }); return; }
     QString key;
     switch (GK(kind)) {
-    case GK::Region: key = m_galaxy->createRegion(); break;
+    case GK::Region:
+        if (liveMode()) { paintRealm(QString()); return; }   // Navegador: nasce com o pincel na mão
+        key = m_galaxy->createRegion();
+        break;
     case GK::System: key = m_galaxy->createSystem(parent); break;
     case GK::Planet: key = m_galaxy->createPlanet(parent); break;
     case GK::Moon: key = m_galaxy->createMoon(parent); break;
@@ -782,7 +991,7 @@ void CriadorWindow::astroNewMenu()
 void CriadorWindow::astroMenu(const QString& row, const QPoint& global)
 {
     QMenu menu(m_tree);
-    if (row.isEmpty() || row == GalaxyWorld::openSpace() || row == AstroTree::wildRow()) {
+    if (row.isEmpty() || row == GalaxyWorld::openSpace()) {
         if (row.isEmpty()) menu.addAction(tr("Território"), this, [this]() { createAstro(int(GK::Region), QString()); });
         fillAstroAdd(&menu, QStringLiteral("GAL"));
     } else if (row.startsWith(QLatin1String("place:"))) {
@@ -796,12 +1005,19 @@ void CriadorWindow::astroMenu(const QString& row, const QPoint& global)
                 m_strip->setNear(true);
                 m_strip->focusWorld(world ? row : QString());
             });
-        menu.addAction(tr("Renomear"), this, [this, row]() { pickAstro(row); focusName(); });
+        if (liveMode() && m_galaxy->kindOf(row) == GK::Region) menu.addAction(tr("Pintar território"), this, [this, row]() { paintRealm(row); });
+        if (liveMode() && (m_galaxy->kindOf(row) == GK::Region || m_galaxy->kindOf(row) == GK::System)) menu.addAction(tr("Escolher mundos"), this, [this, row]() { chooseWorlds(row); });
+        menu.addAction(tr("Renomear"), this, [this, row]() {
+            if (m_view == QStringLiteral("gal")) setView(QStringLiteral("ficha"));
+            pickAstro(row);
+            focusName();
+        });
         if (m_galaxy->kindOf(row) != GK::Build) {
             menu.addSection(tr("Criar dentro"));
             fillAstroAdd(&menu, row);
         }
         menu.addSeparator();
+        if (world && m_galaxy->nav()) menu.addAction(tr("Tirar da história"), this, [this, row]() { retireAstro(row); });
         menu.addAction(tr("Tirar da galáxia"), this, [this, row]() { removeAstro(row); });
     } else return;
     if (!menu.isEmpty()) menu.exec(global);
@@ -856,7 +1072,7 @@ QWidget* CriadorWindow::buildGalaxyTitle(const WorldCatalog::Entry& e)
     tl->setContentsMargins(0, 0, 0, 0);
     tl->setSpacing(2);
     const QString name = key.isEmpty() ? e.name : m_galaxy->label(key);
-    if (WorldCatalog::canCreate(e.kind)) {
+    if (WorldCatalog::canCreate(e.kind) && !isMapOnly(e)) {
         auto* ed = new QLineEdit(name, texts);
         ed->setObjectName(QStringLiteral("crNameEdit"));
         ed->setFont(serifPx(30));
@@ -891,11 +1107,13 @@ QWidget* CriadorWindow::buildGalaxyTitle(const WorldCatalog::Entry& e)
         connect(b, &QToolButton::clicked, this, [fn]() { fn(); });
         sl->addWidget(b);
     };
+    if (liveMode() && m_galaxy->kindOf(key) == GK::Region) act(tr("pintar território"), [this, key]() { paintRealm(key); });
+    if (liveMode() && (m_galaxy->kindOf(key) == GK::Region || m_galaxy->kindOf(key) == GK::System)) act(tr("escolher mundos"), [this, key]() { chooseWorlds(key); });
     if (e.kind == K::Character && !e.drawerKey.isEmpty()) {
         const QString dk = e.drawerKey, id = e.id;
         act(tr("abrir na gaveta"), [this, dk, id]() { emit openCharacterSheetRequested(dk, id); });
     }
-    if (WorldStore::isOwnKind(e.kind) || e.kind == K::Place) {
+    if ((WorldStore::isOwnKind(e.kind) || e.kind == K::Place) && !isMapOnly(e)) {
         const WorldCatalog::Entry copy = e;
         act(hasImg ? tr("trocar imagem") : tr("pôr imagem"), [this, copy]() { changeImage(copy); });
         if (hasImg) act(tr("tirar imagem"), [this, copy]() {
@@ -923,11 +1141,15 @@ QToolButton* CriadorWindow::astroButton(const QString& key, QWidget* parent)
 {
     auto* b = new QToolButton(parent);
     b->setObjectName(QStringLiteral("crAstro"));
-    b->setIcon(QIcon(astroIcon(key, 24)));
+    const bool out = m_galaxy->isWorld(key) && !m_galaxy->isMine(key);   // só no mapa: apagadinho
+    QPixmap pic = astroIcon(key, 24);
+    if (out) { QPixmap soft(pic.size()); soft.setDevicePixelRatio(pic.devicePixelRatio()); soft.fill(Qt::transparent); QPainter p(&soft); p.setOpacity(.42); p.drawPixmap(0, 0, pic); p.end(); pic = soft; }
+    if (out) b->setProperty("out", true);
+    b->setIcon(QIcon(pic));
     b->setIconSize(QSize(24, 24));
     b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     b->setText(QFontMetrics(b->font()).elidedText(m_galaxy->label(key), Qt::ElideRight, 220));
-    b->setToolTip(m_galaxy->label(key) + QStringLiteral(" · ") + m_galaxy->kindName(key));
+    b->setToolTip(m_galaxy->label(key) + QStringLiteral(" · ") + m_galaxy->kindName(key) + (out ? QStringLiteral(" · ") + tr("só no mapa") : QString()));
     b->setCursor(Qt::PointingHandCursor);
     connect(b, &QToolButton::clicked, this, [this, key]() { pickAstro(key); });
     return b;
@@ -950,13 +1172,18 @@ QWidget* CriadorWindow::buildInside(const QString& key, const QString& title, co
         l->setObjectName(QStringLiteral("crMuted"));
         fl->addWidget(l);
     }
-    if (m_galaxy->kindOf(key) == GK::Galaxy) {
-        const int wild = int(m_galaxy->loose().size() - m_galaxy->looseMine().size());
-        if (wild > 0) {
-            auto* l = new QLabel(wild == 1 ? tr("e mais 1 sistema que você ainda não tocou") : tr("e mais %1 sistemas que você ainda não tocou").arg(wild), box);
-            l->setObjectName(QStringLiteral("crMuted"));
-            fl->addWidget(l);
-        }
+    if (kids.isEmpty() && m_galaxy->nav() && (m_galaxy->kindOf(key) == GK::Galaxy || m_galaxy->kindOf(key) == GK::Region)) {
+        auto* l = new QLabel(tr("Nenhum mundo na história ainda."), box);
+        l->setObjectName(QStringLiteral("crMuted"));
+        fl->addWidget(l);
+    }
+    if (m_galaxy->nav() && m_galaxy->kindOf(key) == GK::Region) {
+        auto* b = new QToolButton(box);
+        b->setObjectName(QStringLiteral("crAstroAdd"));
+        b->setText(QStringLiteral("+ ") + tr("Escolher mundos"));
+        b->setCursor(Qt::PointingHandCursor);
+        connect(b, &QToolButton::clicked, this, [this, key]() { chooseWorlds(key); });
+        fl->addWidget(b);
     }
     const auto add = [&](const QString& text, GK kind) {
         auto* b = new QToolButton(box);
@@ -1035,7 +1262,7 @@ QWidget* CriadorWindow::buildAstroFacts(const QString& key)
         if (const galaxy::Build* b = m_galaxy->buildOf(key)) if (const galaxy::StructDef* d = galaxy::structOf(b->type)) text(tr("Modelo"), QCoreApplication::translate("galaxy::Catalog", d->name));
         break;
     case GK::Moon: linkTo(tr("Orbita"), up, QString()); break;
-    default: linkTo(tr("Fica em"), up, tr("Espaço aberto")); break;
+    default: linkTo(tr("Fica em"), kind == GK::Planet && m_galaxy->nav() ? m_galaxy->regionOf(key) : up, tr("Espaço aberto")); break;
     }
     v->addLayout(grid);
     return sec;
@@ -1094,6 +1321,58 @@ QWidget* CriadorWindow::buildTech(const QString& key)
     return sec;
 }
 
+bool CriadorWindow::isMapOnly(const WorldCatalog::Entry& e) const
+{
+    const QString key = selfAstro(e);
+    return !key.isEmpty() && m_galaxy->isWorld(key) && !m_galaxy->isMine(key);
+}
+// Um mundo que está só no mapa: a ficha abre quando ele entra na história
+QWidget* CriadorWindow::buildMapOnly(const QString& key)
+{
+    auto* box = new QFrame;
+    box->setObjectName(QStringLiteral("crAlert"));
+    auto* v = new QVBoxLayout(box);
+    v->setContentsMargins(16, 13, 16, 14);
+    v->setSpacing(8);
+    auto* t = new QLabel(QStringLiteral("<b>%1</b><br>%2").arg(tr("Está no mapa, mas não na sua história."), tr("Proclame para abrir a ficha, escrever sobre ele e vê-lo no explorador.")), box);
+    t->setObjectName(QStringLiteral("crValue"));
+    t->setWordWrap(true);
+    v->addWidget(t);
+    auto* b = new QToolButton(box);
+    b->setObjectName(QStringLiteral("crProclaim"));
+    b->setText(tr("Proclamar %1").arg(m_galaxy->label(key)));
+    b->setCursor(Qt::PointingHandCursor);
+    connect(b, &QToolButton::clicked, this, [this, key]() {
+        QTimer::singleShot(0, this, [this, key]() {
+            m_galaxy->proclaim(key);
+            pickAstro(key);
+            focusName();
+        });
+    });
+    v->addWidget(b, 0, Qt::AlignLeft);
+    return box;
+}
+// O sistema é só um nome no rodapé do mundo
+QWidget* CriadorWindow::buildSysFoot(const QString& key)
+{
+    const QString s = m_galaxy->sysOf(key);
+    if (s.isEmpty() || !m_galaxy->nav()) return nullptr;
+    QString html = tr("Sistema %1").arg(QStringLiteral("<a href=\"astro:%1\">%2</a>").arg(s, m_galaxy->label(s).toHtmlEscaped()));
+    html += QStringLiteral(" · ") + m_galaxy->starName(s).toLower().toHtmlEscaped();
+    const int n = m_galaxy->mapOnly(s) - (m_galaxy->kindOf(key) == GK::Planet && !m_galaxy->isMine(key) ? 1 : 0);
+    if (n > 0) html += QStringLiteral(" · ") + (n == 1 ? tr("1 mundo só no mapa") : tr("%1 mundos só no mapa").arg(n));
+    QVBoxLayout* v;
+    auto* sec = section(v);
+    auto* l = new QLabel(QStringLiteral("<style>a{color:%1;font-weight:600;}</style>").arg(Theme::textPrimary()) + html, sec);
+    l->setObjectName(QStringLiteral("crMuted"));
+    l->setTextFormat(Qt::RichText);
+    l->setWordWrap(true);
+    l->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
+    connect(l, &QLabel::linkActivated, this, &CriadorWindow::openLink);
+    v->addWidget(l);
+    return sec;
+}
+
 // Na ficha da galáxia: os territórios dela
 QWidget* CriadorWindow::buildRealms()
 {
@@ -1115,9 +1394,20 @@ QWidget* CriadorWindow::buildRealms()
         connect(b, &QToolButton::clicked, this, [this, r]() { pickAstro(r); });
         rl->addWidget(b);
         rl->addStretch(1);
-        auto* n = new QLabel(tr("%1 dentro").arg(m_galaxy->children(r).size()), rowW);
+        const int inMap = m_galaxy->nav() ? m_galaxy->sysCount(r) : 0;
+        auto* n = new QLabel(m_galaxy->nav() ? (inMap == 1 ? tr("1 sistema no mapa") : tr("%1 sistemas no mapa").arg(inMap)) : tr("%1 dentro").arg(m_galaxy->children(r).size()), rowW);
         n->setObjectName(QStringLiteral("crMuted"));
         rl->addWidget(n);
+        if (liveMode()) {
+            auto* br = new QToolButton(rowW);
+            br->setObjectName(QStringLiteral("crChip"));
+            br->setIcon(carto::icon(QStringLiteral("brush"), tc(Theme::textMuted()), tc(Theme::textPrimary()), 17));
+            br->setIconSize(QSize(17, 17));
+            br->setToolTip(tr("Pintar território"));
+            br->setCursor(Qt::PointingHandCursor);
+            connect(br, &QToolButton::clicked, this, [this, r]() { paintRealm(r); });
+            rl->addWidget(br);
+        }
         sv->addWidget(rowW);
     }
     auto* add = new QToolButton(sec);
@@ -1138,7 +1428,7 @@ void CriadorWindow::addAstroOptions(QMenu* menu, std::function<void(const QStrin
     const std::function<void(QMenu*, const QString&)> walk = [&](QMenu* m, const QString& key) {
         if (n > 600) return;
         n++;
-        const QStringList kids = m_galaxy->children(key);
+        const QStringList kids = m_galaxy->storyKids(key);
         const QIcon ic(astroIcon(key, 18));
         const auto pick = [this, key, onPick]() {
             const QString id = m_galaxy->placeOf(key);

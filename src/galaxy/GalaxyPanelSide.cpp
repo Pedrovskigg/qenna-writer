@@ -774,6 +774,28 @@ void Panel::renderPanel(bool keepScroll)
             row->addStretch();
             head->addLayout(row);
         }
+        // Navegador: o que está só no mapa pode entrar na história daqui mesmo
+        if (m_canvas->realmNav() && ((o.kind == RefKind::System && !o.sys->isCore) || o.kind == RefKind::Region || o.kind == RefKind::Planet || o.kind == RefKind::Moon)) {
+            const bool world = o.kind == RefKind::Planet || o.kind == RefKind::Moon, mine = world && m_doc.story().contains(k);
+            auto* row = new QHBoxLayout();
+            row->setSpacing(8);
+            auto* b = new QPushButton(!world ? tr("Escolher mundos") : mine ? tr("Tirar da história") : tr("Proclamar"), headW);
+            b->setObjectName(world && !mine ? QStringLiteral("gmMPri") : QStringLiteral("gmMBtn"));
+            b->setCursor(Qt::PointingHandCursor);
+            b->setFocusPolicy(Qt::NoFocus);
+            connect(b, &QPushButton::clicked, this, [this, k, world, mine]() {
+                QTimer::singleShot(0, this, [this, k, world, mine]() {
+                    if (!world) { startChoose(k); return; }
+                    if (mine) retireWorld(k);
+                    else proclaimWorlds({ { k, m_doc.labelOf(k) } });
+                    renderPanel(true);
+                });
+            });
+            row->addWidget(b);
+            if (world) row->addWidget(textLabel(mine ? tr("Faz parte da história.") : tr("Está só no mapa."), QStringLiteral("gmGen"), headW));
+            row->addStretch();
+            head->addLayout(row);
+        }
         auto* w = new QPushButton(tr("Escrever sobre %1…").arg(m_doc.labelOf(k)), headW);
         w->setObjectName(QStringLiteral("gmWrite"));
         w->setIcon(carto::icon(QStringLiteral("galWrite"), Theme::toColor(Theme::textMuted()), a, 16));

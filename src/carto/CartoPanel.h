@@ -54,6 +54,7 @@ public:
     bool revealPlace(const QString& placeId);   // Criador de Mundos 3.0: abre o Explorar no território
     void useTool(const QString& id);            // Mesa do cartógrafo do Criador: abre já com a ferramenta (brush, realm, build, names...)
     void setProjectLink(const ProjectLink& link);   // Explorar: o projeto (gavetas, grupos, Criador de Mundos)
+    void newMapWindow();   // a janela Novo mapa (o Criador de Mundos pede)
     void flushPending();                            // grava já o que estava esperando (o programa vai fechar)
 
 signals:
@@ -62,6 +63,7 @@ signals:
 protected:
     void resizeEvent(QResizeEvent*) override;
     void showEvent(QShowEvent*) override;
+    void changeEvent(QEvent* e) override;
     void hideEvent(QHideEvent*) override;
     void closeEvent(QCloseEvent*) override;
     void keyPressEvent(QKeyEvent*) override;
@@ -112,6 +114,7 @@ private:
 
     // mapas
     void ensureMap();
+    void followActive();   // o Criador de Mundos criou ou trocou de mapa: este acompanha
     void openMap(const QString& id);
     void newMap(World w, const QString& name, bool bare);
     void newBlankMap();

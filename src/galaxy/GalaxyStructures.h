@@ -6,6 +6,7 @@
 #include "GalaxyCore.h"
 
 #include <QColor>
+#include <QRectF>
 #include <QString>
 
 #include <map>
@@ -45,7 +46,11 @@ void drawDyson(QPainter& p, double x, double y, double R, double cT, uint32_t se
 void drawSwarm(QPainter& p, double x, double y, double R, double cT, uint32_t seed, double t, double alpha = 1);
 void drawRingworld(QPainter& p, double x, double y, double R, double H, double P, uint32_t seed, double t, char part, double alpha = 1);
 // part: 'b' antes do planeta, 's' a sombra no chão do planeta, 'f' depois dele.
-void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32_t seed, double t, char part, double alpha, double dpr, double pr, double lightAng);
+void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32_t seed, double t, char part, double alpha, double dpr, double pr, double lightAng, int what = 3);   // what: 1 o anel, 2 as estações
+// O mesmo anel, pintado em segundo plano algumas vezes por segundo (ele gira devagar). view: a tela, pra não pintar o que não aparece.
+// front: falso antes do planeta, verdadeiro depois (com a sombra no chão).
+void drawOrbitalRingLive(QPainter& p, const QString& key, const QRectF& view, double x, double y, double R, double P, uint32_t seed, double t, bool front, double alpha, double dpr, double pr, double lightAng);
+void clearRings();
 void drawElevator(QPainter& p, double x, double y, double pr, double ang, double H, double cT, double t, double alpha, double dpr, const QString& id);
 void drawSiphon(QPainter& p, double x, double y, double R, double cT, uint32_t seed, double t, const std::array<int, 3>& starC, double alpha, double dpr, double yaw);
 

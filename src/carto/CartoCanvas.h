@@ -176,6 +176,7 @@ public:
     std::array<double, 2> screenToWorld(QPointF s) const;
     QString timing() const { return m_timing; }
     bool busy() const { return m_jobs.load() > 0; }
+    bool dragging() const { return m_drag != Drag::None; }
 
 signals:
     void viewChanged();                       // ângulo, inclinação, zoom ou modo
@@ -308,6 +309,7 @@ private:
 
     // pintura em segundo plano
     QThreadPool* m_pool = nullptr;
+    QThreadPool* m_livePool = nullptr;    // a prévia do giro: fila própria, que também lê o mundo (o waitIdle espera as duas)
     std::atomic<int> m_jobs{ 0 };
     int m_gen = 0;
     QTimer m_settle;

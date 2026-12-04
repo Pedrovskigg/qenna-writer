@@ -35,11 +35,13 @@ public:
 
     std::function<void(const GalOpts&, const QString& name, Mode)> accepted;
     std::function<void()> dismissed;
+    bool organicOff = true;             // a Semeação Orgânica foi extinta: quem faz o papel dela é a proclamação
     std::function<void()> wantEarth;    // a pessoa escolheu Terra na chave de cima
 
 protected:
     void paintEvent(QPaintEvent*) override;
     void resizeEvent(QResizeEvent*) override;
+    bool eventFilter(QObject* o, QEvent* e) override;
     void mousePressEvent(QMouseEvent*) override;
     void wheelEvent(QWheelEvent*) override;
     void keyPressEvent(QKeyEvent*) override;

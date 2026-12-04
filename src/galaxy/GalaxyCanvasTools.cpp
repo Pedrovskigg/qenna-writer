@@ -1,6 +1,7 @@
 #include "GalaxyCanvas.h"
 #include <QPainterPath>
 #include "GalaxyModels.h"
+#include "GalaxyOrganic.h"
 
 #include <QCoreApplication>
 #include <QMouseEvent>
@@ -49,7 +50,7 @@ void Canvas::mousePressEvent(QMouseEvent* e)
     // Como no Mapa: o botão direito gira e inclina; o do meio, ou Alt, sempre move; o esquerdo move em Mover e Explorar.
     const bool left = e->button() == Qt::LeftButton, alt = e->modifiers() & Qt::AltModifier;
     const bool orbit = e->button() == Qt::RightButton;
-    const bool pan = e->button() == Qt::MiddleButton || (left && (alt || tool == Tool::Pan || tool == Tool::Explore || tool == Tool::Edit));
+    const bool pan = e->button() == Qt::MiddleButton || (left && (alt || tool == Tool::Pan || tool == Tool::Explore || tool == Tool::Edit || (tool == Tool::Realm && realmFree())));
     emit pressed();
     setPeek(QString());
     auto d = std::make_unique<Drag>();
@@ -63,7 +64,7 @@ void Canvas::mousePressEvent(QMouseEvent* e)
     }
     if (pan && left && !alt) for (const LiveHit& h : m_liveHits) if (std::hypot(h.x - mx, h.y - my) < h.r) { d->sphere = h.b; d->piece = h.build; break; }
     m_drag = std::move(d);
-    if (m_drag->paint) realmPaintAt(mx, my);
+    if (m_drag->paint) { m_paintWas.clear(); m_hasDab = false; realmPaintAt(mx, my); }
     m_fly.reset(); m_tiltAnim.reset();
     m_dirty = true;
 }
@@ -130,6 +131,12 @@ void Canvas::mouseReleaseEvent(QMouseEvent* e)
     if (e->button() == Qt::RightButton) { emit requestRing(QPointF(mx, my), QString()); return; }
     if (e->button() != Qt::LeftButton || (d.pan && tool == Tool::Pan)) return;
     if (tool == Tool::Build) { buildClick(mx, my); return; }
+    if (tool == Tool::Realm && realmNav()) {
+        if (!realmFree()) return;
+        const Ref o = doc->resolve(pickAt(mx, my));
+        if (o.sys && !o.sys->isCore) emit systemClicked(o.sys->id);
+        return;
+    }
     if (tool == Tool::Realm) { if (realmMode == RealmMode::Seed) realmClick(mx, my, e->modifiers() & Qt::ShiftModifier); return; }
     if (tool == Tool::Names) { const QString k = pickAt(mx, my); emit nameClickRequested(mx, my, k, !k.isEmpty() && k.startsWith(QLatin1Char('L'))); return; }
     if (tool == Tool::Ruler) { rulerClick(mx, my); return; }
@@ -147,7 +154,7 @@ bool Canvas::anchorOf(const QString& key, double& x, double& y, double& h) const
     if (o.kind != RefKind::Region || !regionShown(*o.region, *doc->gal)) return false;
     double x0 = 9, x1 = -9, y0 = 9, y1 = -9;
     for (int id : o.region->systems) { const System& s = *doc->gal->systems[size_t(id)]; if (s.gone) continue; x0 = std::min(x0, s.x); x1 = std::max(x1, s.x); y0 = std::min(y0, s.y); y1 = std::max(y1, s.y); }
-    for (const auto& st : o.region->stamps) { x0 = std::min(x0, st[0]); x1 = std::max(x1, st[0]); y0 = std::min(y0, st[1]); y1 = std::max(y1, st[1]); }
+    for (const auto& st : o.region->stamps) if (st[2] > 0) { x0 = std::min(x0, st[0]); x1 = std::max(x1, st[0]); y0 = std::min(y0, st[1]); y1 = std::max(y1, st[1]); }
     x = (x0 + x1) / 2; y = (y0 + y1) / 2; h = 0;
     return true;
 }
@@ -814,8 +821,82 @@ void Canvas::realmClick(double mx, double my, bool shift)
     if (list.size() > 1 || firstName.isEmpty()) assignSystems(list, r, list.size() > 1 ? tr("%1 sistemas agora são de %2.").arg(list.size()).arg(r->name) : tr("Um sistema novo em %1.").arg(r->name));
     else assignSystems(list, r, tr("%1 agora é de %2.").arg(firstName, r->name));
 }
+// Antes da primeira pincelada, as bolhas e os corredores que o território já tinha viram pintura: daí em diante ele
+// cresce e encolhe só pelo pincel.
+void Canvas::realmTouch(Region& r)
+{
+    if (m_paintWas.contains(r.key)) return;
+    m_paintWas.insert(r.key, r.stamps);
+    const RegionPrims P = regionPrims(r);
+    if (P.pts.empty()) return;
+    // pela mancha inteira: os círculos mais fundos primeiro, e só onde ainda falta
+    double x0 = 9, y0 = 9, x1 = -9, y1 = -9;
+    for (const System* s : P.pts) { x0 = std::min(x0, s->x - .08); y0 = std::min(y0, s->y - .08); x1 = std::max(x1, s->x + .08); y1 = std::max(y1, s->y + .08); }
+    RegionPrims blob = P;
+    blob.hard = false;
+    blob.stamps.clear();
+    const double step = std::max(0.009, std::max(x1 - x0, y1 - y0) / 160);
+    struct Spot { double x, y, d; };
+    std::vector<Spot> spots;
+    for (double y = y0; y <= y1; y += step) for (double x = x0; x <= x1; x += step) {
+        const double d = regionDist(blob, x, y);
+        if (d < -0.006) spots.push_back({ x, y, -d });
+    }
+    for (const System* s : P.pts) spots.push_back({ s->x, s->y, std::max(0.05, -regionDist(blob, s->x, s->y)) });
+    std::sort(spots.begin(), spots.end(), [](const Spot& a, const Spot& b) { return a.d > b.d; });
+    for (const Spot& s : spots) {
+        double x = s.x, y = s.y;
+        terrWarp(x, y);
+        if (stampsDist(r.stamps, x, y) > -0.004) addStamp(r.stamps, x, y, s.d + 0.006);
+    }
+}
+void Canvas::realmDab(double x, double y)
+{
+    Region* r = nullptr;
+    for (const auto& q : doc->regions) if (q->key == realmActive) r = q.get();
+    if (!r) return;
+    const bool erase = realmMode == RealmMode::Neutral;
+    const double R = realmSize / 100.0, at[2] = { x, y };
+    if (erase && (!regionShown(*r, *doc->gal) || regionDist(regionPrims(*r), x, y) > R + TERR_WARP * 2)) return;
+    terrWarp(x, y);
+    realmTouch(*r);
+    bool changed = addStamp(r->stamps, x, y, erase ? -R : R);
+    // pintar por cima tira do outro
+    if (!erase) for (const auto& o : doc->regions) {
+        if (o.get() == r || !regionShown(*o, *doc->gal) || regionDist(regionPrims(*o), at[0], at[1]) > R + TERR_WARP * 2) continue;
+        realmTouch(*o);
+        changed |= addStamp(o->stamps, x, y, -R);
+    }
+    if (!changed) return;
+    const auto inside = [](const Region& q, double sx, double sy) { terrWarp(sx, sy); return stampsDist(q.stamps, sx, sy) < 0; };
+    auto& seen = m_drag ? m_drag->painted : m_painted;
+    for (const auto& s : doc->gal->systems) {
+        const bool hiddenOne = doc->isVeiled(*s);
+        if ((s->gone && !hiddenOne) || s->isCore || std::hypot(s->x - at[0], s->y - at[1]) > R + TERR_WARP * 3) continue;
+        Region* o = doc->regionOfSys(*s);
+        Region* to = inside(*r, s->x, s->y) ? r : o == r ? nullptr : o && m_paintWas.contains(o->key) && !inside(*o, s->x, s->y) ? nullptr : o;
+        if (to == o) continue;
+        if (hiddenOne && to) { doc->reveal(*s); m_paintRevealed.push_back(s->id); }
+        if (!seen.contains(s->id)) seen.insert(s->id, o ? o->key : QString());
+        if (o) o->systems.remove(s->id);
+        if (to) to->systems.insert(s->id);
+    }
+    m_fx.key.clear();
+}
 void Canvas::realmPaintAt(double mx, double my)
 {
+    if (realmNav()) {
+        double x, y;
+        toWorld(mx, my, x, y);
+        if (!m_hasDab) { m_dabX = x; m_dabY = y; realmDab(x, y); m_hasDab = true; return; }
+        const double d = std::hypot(x - m_dabX, y - m_dabY), step = realmSize / 100.0 * 0.42;
+        if (d < step * 0.5) return;
+        const int n = std::clamp(int(std::ceil(d / step)), 1, 60);
+        const double fx = m_dabX, fy = m_dabY;
+        for (int i = 1; i <= n; i++) realmDab(fx + (x - fx) * i / n, fy + (y - fy) * i / n);
+        m_dabX = x; m_dabY = y;
+        return;
+    }
     Region* r = nullptr;
     if (realmMode != RealmMode::Neutral) for (const auto& q : doc->regions) if (q->key == realmActive) r = q.get();
     if (realmMode == RealmMode::Paint && !r) return;
@@ -837,6 +918,66 @@ void Canvas::realmPaintAt(double mx, double my)
 }
 void Canvas::realmPaintEnd()
 {
+    if (realmNav()) {
+        m_hasDab = false;
+        struct Change { QString from, to; };
+        struct Shape { std::vector<std::array<double, 3>> was, now; };
+        auto moved = std::make_shared<QHash<int, Change>>();
+        auto shape = std::make_shared<QHash<QString, Shape>>();
+        auto pop = std::make_shared<PopRecord>();
+        const std::vector<int> shown = m_paintRevealed;
+        m_paintRevealed.clear();
+        int in = 0, out = 0;
+        QList<int> entered;
+        QStringList lost, taken;   // os mundos da história que mudaram de mãos
+        readStory();
+        for (auto it = m_painted.constBegin(); it != m_painted.constEnd(); ++it) {
+            const Region* o = doc->regionOfSys(*doc->gal->systems[size_t(it.key())]);
+            const QString to = o ? o->key : QString();
+            if (to == it.value()) continue;
+            moved->insert(it.key(), { it.value(), to });
+            if (to == realmActive) { in++; entered << it.key(); }
+            else if (it.value() == realmActive) out++;
+            if (!it.value().isEmpty()) (to.isEmpty() ? lost : taken) << m_storySys.value(it.key());
+        }
+        m_painted.clear();
+        for (auto it = m_paintWas.constBegin(); it != m_paintWas.constEnd(); ++it)
+            for (const auto& q : doc->regions) if (q->key == it.key() && q->stamps != it.value()) shape->insert(it.key(), { it.value(), q->stamps });
+        m_paintWas.clear();
+        if (moved->isEmpty() && shape->isEmpty()) return;
+        Doc* d = doc;
+        const auto regionBy = [d](const QString& k) -> Region* { for (const auto& q : d->regions) if (q->key == k) return q.get(); return nullptr; };
+        const QString active = realmActive;
+        const auto populateNow = [this, moved, pop, d, regionBy, active] {
+            Region* r = regionBy(active);
+            if (!r || !r->autoPop) return;
+            std::vector<System*> entering;
+            for (auto it = moved->constBegin(); it != moved->constEnd(); ++it) if (it->to == active) entering.push_back(d->gal->systems[size_t(it.key())].get());
+            if (!entering.empty()) populate(*r, entering, *pop);
+        };
+        const auto go = [moved, shape, regionBy](bool fwd) {
+            for (auto it = moved->constBegin(); it != moved->constEnd(); ++it) {
+                if (Region* o = regionBy(fwd ? it->from : it->to)) o->systems.remove(it.key());
+                if (Region* o = regionBy(fwd ? it->to : it->from)) o->systems.insert(it.key());
+            }
+            for (auto it = shape->constBegin(); it != shape->constEnd(); ++it) if (Region* o = regionBy(it.key())) o->stamps = fwd ? it->now : it->was;
+        };
+        populateNow();
+        m_tr.key.clear(); m_fx.key.clear();
+        const Region* r = regionBy(active);
+        const QString name = r ? r->name : QString();
+        const QString label = taken.size() == 1 ? tr("%1 agora é de %2.").arg(d->labelOf(taken[0]), name) : taken.size() > 1 ? tr("%1 mundos agora são de %2.").arg(taken.size()).arg(name)
+                            : lost.size() == 1 ? tr("%1 foi para Espaço aberto. A ficha continua lá.").arg(d->labelOf(lost[0])) : lost.size() > 1 ? tr("%1 mundos foram para Espaço aberto. A ficha continua lá.").arg(lost.size())
+                            : in == 1 ? tr("1 sistema entrou em %1.").arg(name) : in > 1 ? tr("%1 sistemas entraram em %2.").arg(in).arg(name)
+                            : out == 1 ? tr("1 sistema saiu de %1.").arg(name) : out > 1 ? tr("%1 sistemas saíram de %2.").arg(out).arg(name) : tr("%1 mudou de forma.").arg(name);
+        pushUndo(label,
+            [this, go, shown, d, pop] { unpopulate(*pop); go(false); for (int id : shown) d->veil(*d->gal->systems[size_t(id)]); },
+            [go, shown, d, populateNow] { for (int id : shown) d->reveal(*d->gal->systems[size_t(id)]); go(true); populateNow(); });
+        emit toolDockChanged();
+        if (!entered.isEmpty()) emit realmEntered(active, entered);
+        m_dirty = true;
+        return;
+    }
     if (m_painted.isEmpty()) return;
     Region* r = nullptr;
     if (realmMode != RealmMode::Neutral) for (const auto& q : doc->regions) if (q->key == realmActive) r = q.get();

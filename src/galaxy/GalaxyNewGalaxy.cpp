@@ -676,6 +676,7 @@ void NewGalaxy::open(Mode mode, const GalOpts* current, int currentCount)
     m_close->setVisible(mode != Mode::First);
     applyTheme();
     setGeometry(parentWidget()->rect());
+    parentWidget()->installEventFilter(this);
     sync();
     show();
     raise();
@@ -719,7 +720,7 @@ void NewGalaxy::sync()
     m_natBar->setVisible(gen && !m_hand);
     m_mixText->setVisible(gen);
     m_handCheck->setVisible(gen);
-    m_organicCheck->setVisible(gen);
+    m_organicCheck->setVisible(gen && !organicOff);
     {
         const QColor muted = Theme::toColor(Theme::textMuted()), a = Theme::toColor(Theme::accentDefault());
         m_handCheck->setChecked(m_hand);
@@ -862,6 +863,12 @@ void NewGalaxy::paintEvent(QPaintEvent*)
 {
     QPainter p(this);
     p.fillRect(rect(), QColor(0, 0, 0, 150));
+}
+// a janela de trás mudou de tamanho com esta aberta
+bool NewGalaxy::eventFilter(QObject* o, QEvent* e)
+{
+    if (o == parentWidget() && e->type() == QEvent::Resize && isVisible()) setGeometry(parentWidget()->rect());
+    return QWidget::eventFilter(o, e);
 }
 void NewGalaxy::resizeEvent(QResizeEvent*)
 {

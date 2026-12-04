@@ -271,6 +271,8 @@ QJsonObject Doc::toJson() const
         cs[it.key()] = q;
     }
     if (!cs.isEmpty()) o["casa"] = cs;
+    if (!proclaimed.isEmpty()) { QJsonArray a; for (const QString& k : proclaimed) a.push_back(k); o["proclaimed"] = a; }
+    if (!retired.isEmpty()) { QJsonArray a; for (const QString& k : retired) a.push_back(k); o["retired"] = a; }
     QJsonArray edited, gone;
     for (const auto& s : gal->systems) {
         if (s->gone && !veiled.contains(s->id)) gone.push_back(s->id);
@@ -331,6 +333,8 @@ bool Doc::fromJson(const QJsonObject& o)
             casa.insert(it.key(), c);
         }
     }
+    for (const QJsonValue& v : o["proclaimed"].toArray()) proclaimed.insert(v.toString());
+    for (const QJsonValue& v : o["retired"].toArray()) retired.insert(v.toString());
     const QJsonArray batches = o["batches"].toArray();
     for (const QJsonValue& v : batches) { const int n = v.toInt(); addSystems(*gal, n); addedBatches.push_back(n); }
     const QJsonObject nm = o["names"].toObject();

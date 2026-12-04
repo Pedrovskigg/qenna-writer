@@ -57,9 +57,21 @@ void Panel::buildRealmDock()
         m_canvas->update();
     });
 }
+void Panel::newRealm()
+{
+    QString color;
+    for (const QString& c : REGION_COLORS) { bool used = false; for (const auto& r : m_doc.regions) if (r->color == c) used = true; if (!used) { color = c; break; } }
+    if (color.isEmpty()) color = REGION_COLORS[int(m_doc.regions.size()) % REGION_COLORS.size()];
+    Region* r = m_doc.newRegion(tr("Território %1").arg(m_doc.regions.size() + 1), color, {});
+    m_canvas->realmActive = r->key;
+    m_canvas->realmMode = m_canvas->realmNav() ? RealmMode::Paint : RealmMode::Seed;
+    if (m_canvas->realmNav()) m_nameRealm = r->key;
+    scheduleSave();
+}
 void Panel::renderRealmDock()
 {
     Canvas& C = *m_canvas;
+    const bool nav = C.realmNav();
     bool found = false;
     for (const auto& r : m_doc.regions) if (r->key == C.realmActive) found = true;
     if (!found) C.realmActive = m_doc.regions.empty() ? QString() : m_doc.regions[0]->key;
@@ -106,7 +118,14 @@ void Panel::renderRealmDock()
             scheduleSave();
             m_canvas->update();
         });
+        nm->setPlaceholderText(tr("Nome do território"));
+        if (r->key == m_nameRealm) {
+            m_nameRealm.clear();
+            connect(nm, &QLineEdit::returnPressed, this, [this]() { m_canvas->setFocus(); });
+            QTimer::singleShot(0, nm, [nm]() { nm->setFocus(); nm->selectAll(); });
+        }
         auto* n = new QLabel(QString::number(r->systems.size()), row);
+        n->setToolTip(tr("Sistemas dentro dele"));
         n->setObjectName(QStringLiteral("cartoNote"));
         auto* del = new QToolButton(row);
         del->setObjectName(QStringLiteral("cartoBtn"));
@@ -134,26 +153,34 @@ void Panel::renderRealmDock()
         h->addWidget(sw); h->addWidget(nm, 1); h->addWidget(n); h->addWidget(del);
         l->addWidget(row);
     }
+    if (nav && m_doc.regions.empty()) {
+        auto* tip = new QLabel(tr("Crie um e pinte direto na galáxia. Os sistemas que ele abraçar passam a ser dele."), m_dockBody);
+        tip->setObjectName(QStringLiteral("cartoNote"));
+        tip->setWordWrap(true);
+        l->addWidget(tip);
+        auto* big = new QPushButton(tr("Novo território"), m_dockBody);
+        big->setObjectName(QStringLiteral("cartoGo"));
+        big->setCursor(Qt::PointingHandCursor);
+        big->setFocusPolicy(Qt::NoFocus);
+        big->setIcon(carto::icon(QStringLiteral("brush"), Theme::readableTextOn(accent), Theme::readableTextOn(accent), 16));
+        connect(big, &QPushButton::clicked, this, [this]() { QTimer::singleShot(0, this, [this]() { newRealm(); renderRealmDock(); syncUi(); }); });
+        l->addWidget(big);
+        m_dockBody->show();
+        placeDock();
+        return;
+    }
     auto* add = new QToolButton(m_dockBody);
     add->setObjectName(QStringLiteral("cartoLink"));
     add->setText(tr("+ Novo território"));
     add->setCursor(Qt::PointingHandCursor);
     add->setFocusPolicy(Qt::NoFocus);
-    connect(add, &QToolButton::clicked, this, [this]() {
-        QString color;
-        for (const QString& c : REGION_COLORS) { bool used = false; for (const auto& r : m_doc.regions) if (r->color == c) used = true; if (!used) { color = c; break; } }
-        if (color.isEmpty()) color = REGION_COLORS[int(m_doc.regions.size()) % REGION_COLORS.size()];
-        Region* r = m_doc.newRegion(tr("Território %1").arg(m_doc.regions.size() + 1), color, {});
-        m_canvas->realmActive = r->key;
-        m_canvas->realmMode = RealmMode::Seed;
-        renderRealmDock();
-        scheduleSave();
-        syncUi();
-    });
+    connect(add, &QToolButton::clicked, this, [this]() { QTimer::singleShot(0, this, [this]() { newRealm(); renderRealmDock(); syncUi(); }); });
     l->addWidget(add, 0, Qt::AlignLeft);
-    auto* cap = new QLabel(tr("FERRAMENTA"), m_dockBody);
-    cap->setObjectName(QStringLiteral("cartoCaption"));
-    l->addWidget(cap);
+    if (!nav) {
+        auto* cap = new QLabel(tr("FERRAMENTA"), m_dockBody);
+        cap->setObjectName(QStringLiteral("cartoCaption"));
+        l->addWidget(cap);
+    }
     auto* seg = new QHBoxLayout();
     seg->setSpacing(4);
     const QList<std::tuple<RealmMode, QString, QString>> modes = {
@@ -161,7 +188,11 @@ void Panel::renderRealmDock()
         { RealmMode::Paint, tr("Pintar"), tr("Pinte área pro território selecionado: os sistemas embaixo entram nele") },
         { RealmMode::Neutral, tr("Neutro"), tr("Pinte espaço sem dono: os sistemas embaixo saem do território") },
     };
-    for (const auto& [v, label, tip] : modes) {
+    const QList<std::tuple<RealmMode, QString, QString>> navModes = {
+        { RealmMode::Paint, tr("Pintar"), tr("Os sistemas que a pintura abraçar passam a ser do território") },
+        { RealmMode::Neutral, tr("Apagar"), tr("Tira um pedaço do território. Os sistemas dali voltam pro espaço aberto") },
+    };
+    for (const auto& [v, label, tip] : nav ? navModes : modes) {
         auto* b = new QToolButton(m_dockBody);
         b->setObjectName(QStringLiteral("cartoSeg"));
         b->setText(label);
@@ -171,15 +202,20 @@ void Panel::renderRealmDock()
         b->setCursor(Qt::PointingHandCursor);
         b->setFocusPolicy(Qt::NoFocus);
         b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        if (nav) {
+            b->setIcon(carto::icon(v == RealmMode::Paint ? QStringLiteral("brush") : QStringLiteral("erase"), muted, accent, 16));
+            b->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+        }
         const RealmMode mode = v;
-        connect(b, &QToolButton::clicked, this, [this, mode]() { m_canvas->realmMode = mode; QTimer::singleShot(0, this, [this]() { renderRealmDock(); syncUi(); }); m_canvas->update(); });
+        connect(b, &QToolButton::clicked, this, [this, mode, nav]() { m_canvas->realmMode = nav && m_canvas->realmMode == mode ? RealmMode::Seed : mode;   // clicar de novo larga o pincel
+            QTimer::singleShot(0, this, [this]() { renderRealmDock(); syncUi(); }); m_canvas->update(); });
         seg->addWidget(b);
     }
     l->addLayout(seg);
     auto* sr = new QHBoxLayout();
     sr->setSpacing(6);
-    const bool seed = C.realmMode == RealmMode::Seed;
-    auto* scap = new QLabel(seed ? tr("ALCANCE") : tr("PINCEL"), m_dockBody);
+    const bool seed = !nav && C.realmMode == RealmMode::Seed;
+    auto* scap = new QLabel(seed ? tr("ALCANCE") : nav ? tr("TAMANHO DO PINCEL") : tr("PINCEL"), m_dockBody);
     scap->setObjectName(QStringLiteral("cartoCaption"));
     auto* s = new QSlider(Qt::Horizontal, m_dockBody);
     s->setFocusPolicy(Qt::NoFocus);
@@ -187,8 +223,10 @@ void Panel::renderRealmDock()
     val->setObjectName(QStringLiteral("cartoValue"));
     const auto fmtReach = [this](int v) { return v <= 20 ? tr("só ele") : v >= 400 ? tr("sem limite") : fmtLy(v / 1000.0, m_doc.gal->ly); };
     if (seed) { s->setRange(20, 400); s->setValue(C.realmReach); val->setText(fmtReach(C.realmReach)); }
+    else if (nav) { s->setRange(1, 28); s->setValue(C.realmSize); val->hide(); }
     else { s->setRange(6, 80); s->setValue(C.realmBrush); val->setText(QString::number(C.realmBrush)); }
-    connect(s, &QSlider::valueChanged, this, [this, seed, val, fmtReach](int v) {
+    connect(s, &QSlider::valueChanged, this, [this, seed, nav, val, fmtReach](int v) {
+        if (nav) { m_canvas->realmSize = v; m_canvas->markDirty(); m_canvas->update(); return; }
         if (seed) { m_canvas->realmReach = v; val->setText(fmtReach(v)); }
         else { m_canvas->realmBrush = v; val->setText(QString::number(v)); m_canvas->update(); }
     });
@@ -201,9 +239,30 @@ void Panel::renderRealmDock()
     note->setObjectName(QStringLiteral("cartoNote"));
     note->setWordWrap(true);
     l->addWidget(note);
+    note->setVisible(!nav);
     // Autopopular, por território.
     Region* active = nullptr;
     for (const auto& q : m_doc.regions) if (q->key == C.realmActive) active = q.get();
+    if (nav) {
+        if (active && !active->systems.isEmpty()) {
+            auto* pick = new QToolButton(m_dockBody);
+            pick->setObjectName(QStringLiteral("cartoSeg"));
+            pick->setText(tr("Escolher mundos"));
+            pick->setToolTip(tr("Os mundos deste território que fazem parte da história"));
+            pick->setIcon(carto::icon(QStringLiteral("galPlanet"), muted, accent, 16));
+            pick->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+            pick->setCursor(Qt::PointingHandCursor);
+            pick->setFocusPolicy(Qt::NoFocus);
+            pick->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+            const QString key = active->key;
+            connect(pick, &QToolButton::clicked, this, [this, key]() { QTimer::singleShot(0, this, [this, key]() { startChoose(key); }); });
+            l->addWidget(pick);
+        }
+        l->addWidget(checkBtn(m_dockBody, tr("Perguntar a cada pincelada"), m_askEach, [this](bool on) { setAskEach(on); }));
+        auto* only = checkBtn(m_dockBody, tr("Só meus territórios"), C.onlyMine, [this](bool on) { setOnlyMine(on); });
+        only->setToolTip(m_lyOnly->toolTip());
+        l->addWidget(only);
+    }
     if (active) {
         Region* r = active;
         auto* pop = new QToolButton(m_dockBody);

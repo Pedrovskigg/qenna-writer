@@ -2,11 +2,16 @@
 #include "GalaxyModels.h"
 
 #include <QCoreApplication>
+#include <QHash>
+#include <QImage>
 #include <QLinearGradient>
 #include <QPainter>
 #include <QPainterPath>
+#include <QPointer>
 #include <QPolygonF>
 #include <QRadialGradient>
+#include <QThreadPool>
+#include <QWidget>
 
 #include <algorithm>
 #include <unordered_map>
@@ -330,7 +335,7 @@ void drawRingworld(QPainter& p, double x, double y, double R, double H, double P
 // Anel orbital: uma estrutura de verdade em volta do planeta, com seção retangular (convés, parede de dentro e de fora),
 // trilho no meio do convés, trens andando, cabos descendo até o chão e estações presas nele.
 // lightAng: de onde vem a estrela, no plano do anel. A parte que cai na sombra do planeta apaga e acende as janelas.
-void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32_t seed, double t, char part, double alpha, double dpr, double pr, double lightAng)
+void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32_t seed, double t, char part, double alpha, double dpr, double pr, double lightAng, int what)
 {
     const double RING_ROLL_DEG = -0.32 * 180 / PI_D;
     const double W = R * 0.075, H = R * 0.03, cp = std::cos(P), sp = std::sin(P), spin = t * 0.012;
@@ -350,14 +355,14 @@ void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32
         return;
     }
     p.rotate(RING_ROLL_DEG);
-    const bool back = part == 'b';
+    const bool back = part == 'b', hull = what & 1;
     const auto pt = [&](double a, double r, double z) { return QPointF(std::cos(a) * r, -(std::sin(a) * r * cp + z * sp)); };
     const auto inShadow = [&](double a) { const double X = std::cos(a) * R, Y = std::sin(a) * R; return X * Lx + Y * Ly >= 0 ? 0.0 : 1 - smooth(pr * 0.86, pr * 1.06, std::fabs(X * Ly - Y * Lx)); };
     const auto tone = [](double v, double k) { const int q = int(std::floor(v * 255 + 0.5)), b2 = int(std::floor(std::min(255.0, v * 255 * (1.05 + k)) + 0.5)); return QColor(std::min(255, q), std::min(255, int(std::floor(q * 1.02 + 0.5))), b2); };
     const int n = std::max(72, std::min(260, int(std::floor(R * 0.8 + 0.5))));
     struct Seg { int i; double mid, Y; };
     std::vector<Seg> segs;
-    for (int i = 0; i < n; i++) { const double mid = spin + ((i + 0.5) / n) * TAU, Y = std::sin(mid); if ((Y >= 0) == back) segs.push_back({ i, mid, Y }); }
+    for (int i = 0; hull && i < n; i++) { const double mid = spin + ((i + 0.5) / n) * TAU, Y = std::sin(mid); if ((Y >= 0) == back) segs.push_back({ i, mid, Y }); }
     std::sort(segs.begin(), segs.end(), [&](const Seg& u, const Seg& v) { return back ? v.Y < u.Y : u.Y < v.Y; });
     const auto quad = [&](double a0, double a1, double r0, double z0, double r1, double z1, const QColor& c) { QPolygonF q; q << pt(a0, r0, z0) << pt(a1, r0, z0) << pt(a1, r1, z1) << pt(a0, r1, z1); QPen pen(c); pen.setWidthF(0.6); p.setPen(pen); p.setBrush(c); p.drawPolygon(q); };
     const double rI = R - W / 2, rO = R + W / 2, Hh = H / 2;
@@ -387,13 +392,13 @@ void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32
     // Quinas claras, que desenham o volume.
     const double arc0 = back ? -PI_D : 0, arc1 = back ? 0 : PI_D;
     p.setBrush(Qt::NoBrush);
-    {
+    if (hull) {
         QPen a(rgba(226, 234, 244, 0.6)); a.setWidthF(std::max(0.5, H * 0.9 * 0.1)); a.setCapStyle(Qt::FlatCap); p.setPen(a); arcTo(p, 0, -Hh * sp, rO, rO * cp, arc0, arc1);
         QPen b(rgba(226, 234, 244, 0.42)); b.setWidthF(std::max(0.5, H * 0.8 * 0.1)); b.setCapStyle(Qt::FlatCap); p.setPen(b); arcTo(p, 0, -Hh * sp, rI, rI * cp, arc0, arc1);
     }
     // Janelas: pontinhos finos na parede, que só aparecem no escuro; trens correndo no trilho.
     p.setCompositionMode(QPainter::CompositionMode_Plus);
-    if (big) {
+    if (big && hull) {
         const int m = std::min(560, int(std::floor(R * 1.5 + 0.5)));
         const double sz = std::max(0.8, H * 0.09), rw = back ? rI : rO;
         for (int i = 0; i < m; i++) {
@@ -419,7 +424,7 @@ void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32
         }
     }
     // Trens: riscos curtos azulados no trilho.
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; hull && i < 5; i++) {
         const double a = spin * (i % 2 ? -5 : 5) + (i / 5.0) * TAU + seed, len = 0.016, Y = std::sin(a);
         if ((Y >= 0) != back) continue;
         QPen pen(rgba(190, 228, 255, 0.8)); pen.setWidthF(std::max(0.7, R * 0.0055));
@@ -435,17 +440,87 @@ void drawOrbitalRing(QPainter& p, double x, double y, double R, double P, uint32
         if ((Y >= 0) != back) continue;
         const QPointF hub = pt(a, R - W * 0.6, 0), foot = pt(a, pr * 0.99, 0);
         const double dark = inShadow(a);
-        QPen pen(rgba(190, 204, 222, 0.8)); pen.setWidthF(std::max(0.6, R * 0.004));
-        p.setPen(pen);
-        for (double off : { -0.012, 0.012 }) p.drawLine(pt(a + off, pr * 0.99, 0), pt(a + off * 0.5, R - W * 0.6, 0));
-        const double k = 0.5 + 0.5 * std::sin(t * 0.13 + i * 1.9), cx = foot.x() + (hub.x() - foot.x()) * k, cy = foot.y() + (hub.y() - foot.y()) * k, cs = std::max(1.0, R * 0.008);
-        p.fillRect(QRectF(cx - cs, cy - cs, cs * 2, cs * 2), rgba(255, 226, 170, 0.95));
+        if (hull) {
+            QPen pen(rgba(190, 204, 222, 0.8)); pen.setWidthF(std::max(0.6, R * 0.004));
+            p.setPen(pen);
+            for (double off : { -0.012, 0.012 }) p.drawLine(pt(a + off, pr * 0.99, 0), pt(a + off * 0.5, R - W * 0.6, 0));
+            const double k = 0.5 + 0.5 * std::sin(t * 0.13 + i * 1.9), cx = foot.x() + (hub.x() - foot.x()) * k, cy = foot.y() + (hub.y() - foot.y()) * k, cs = std::max(1.0, R * 0.008);
+            p.fillRect(QRectF(cx - cs, cy - cs, cs * 2, cs * 2), rgba(255, 226, 170, 0.95));
+        }
+        if (!(what & 2)) continue;
         const double s = std::max(3.0, W * 1.25), vx = Lx, vy = -Ly * cp;
         double vn = std::hypot(vx, vy);
         if (vn == 0) vn = 1;
         drawModel(p, "anelNo", 5, std::cos(a) * R, pt(a, R, Hh * 0.4).y(), s, a, P, vx / vn * (1 - dark * 0.5), vy / vn * (1 - dark * 0.5), alpha, dpr, QStringLiteral("ring:%1:%2").arg(seed).arg(i));
     }
     p.restore();
+}
+namespace {
+struct RingInst { QImage img[2]; QPointF at; double R = 0, P = 0, la = 0, t = -1e9, s = 0; QRectF box; bool busy = false; uint32_t seed = 0; };
+QHash<QString, RingInst>& ringInsts() { static QHash<QString, RingInst> h; return h; }
+int ringGen = 0;
+// O que os anéis ocupam, visto do centro do planeta.
+QRectF ringBox(double R, double P)
+{
+    const double a = 0.32, rr = R * 1.08, hx = rr, hy = std::hypot(rr * std::sin(a), rr * std::fabs(std::cos(P))) + R * 0.06;
+    return QRectF(-hx, -hy, hx * 2, hy * 2);
+}
+} // namespace
+void clearRings() { ringGen++; ringInsts().clear(); }
+void drawOrbitalRingLive(QPainter& p, const QString& key, const QRectF& view, double x, double y, double R, double P, uint32_t seed, double t, bool front, double alpha, double dpr, double pr, double lightAng)
+{
+    QWidget* wake = frameWake();
+    if (!wake || R < 90) {
+        if (front) drawOrbitalRing(p, x, y, R, P, seed, t, 's', alpha, dpr, pr, lightAng);
+        drawOrbitalRing(p, x, y, R, P, seed, t, front ? 'f' : 'b', alpha, dpr, pr, lightAng);
+        return;
+    }
+    RingInst& e = ringInsts()[key];
+    const QRectF box = ringBox(R, P).intersected(view.translated(-x, -y));
+    if (box.width() < 2 || box.height() < 2) return;
+    const double s = std::min(dpr, 2200.0 / std::max(box.width(), box.height()));
+    const bool moved = std::fabs(e.R - R) > R * 0.002 || (box.left() < e.box.left() - 1 || box.top() < e.box.top() - 1 || box.right() > e.box.right() + 1 || box.bottom() > e.box.bottom() + 1);
+    if (!front && !e.busy && (moved || e.seed != seed || e.P != P || std::fabs(e.la - lightAng) > 0.02 || std::fabs(t - e.t) > 0.12 * frameStep())) {
+        e.busy = true;
+        const int gen = ringGen;
+        const QPointer<QWidget> w = wake;
+        modelPool().start([=]() {
+            RingInst n;
+            n.R = R; n.P = P; n.la = lightAng; n.t = t; n.s = s; n.seed = seed; n.box = box;
+            for (int i = 0; i < 2; i++) {
+                n.img[i] = QImage(std::max(1, int(std::ceil(box.width() * s))), std::max(1, int(std::ceil(box.height() * s))), QImage::Format_ARGB32_Premultiplied);
+                n.img[i].fill(Qt::transparent);
+                QPainter g(&n.img[i]);
+                g.setRenderHint(QPainter::Antialiasing);
+                g.scale(s, s);
+                g.translate(-box.topLeft());
+                if (i) drawOrbitalRing(g, 0, 0, R, P, seed, t, 's', 1, 1, pr, lightAng, 1);
+                drawOrbitalRing(g, 0, 0, R, P, seed, t, i ? 'f' : 'b', 1, 1, pr, lightAng, 1);
+            }
+            QMetaObject::invokeMethod(qApp, [gen, key, n, w]() {
+                if (gen != ringGen) return;
+                ringInsts()[key] = n;
+                wakeFrame(w);
+            }, Qt::QueuedConnection);
+        });
+    }
+    if (e.img[0].isNull()) {   // ainda não chegou: sai na hora
+        if (front) drawOrbitalRing(p, x, y, R, P, seed, t, 's', alpha, dpr, pr, lightAng, 1);
+        drawOrbitalRing(p, x, y, R, P, seed, t, front ? 'f' : 'b', alpha, dpr, pr, lightAng, 1);
+    } else {
+        const double k = R / e.R, old = p.opacity();
+        p.setOpacity(alpha);
+        const QImage& im = e.img[front ? 1 : 0];
+        // no tamanho certo, cai no ponto da tela e não precisa ser esticada (esticar custa vários ms)
+        const bool exact = std::fabs(k - 1) < 0.002 && std::fabs(e.s - dpr) < 1e-6;
+        p.setRenderHint(QPainter::SmoothPixmapTransform, !exact);
+        if (exact) p.drawImage(QRectF(std::round((x + e.box.left()) * dpr) / dpr, std::round((y + e.box.top()) * dpr) / dpr, im.width() / dpr, im.height() / dpr), im);
+        else p.drawImage(QRectF(x + e.box.left() * k, y + e.box.top() * k, im.width() / e.s * k, im.height() / e.s * k), im);
+        p.setRenderHint(QPainter::SmoothPixmapTransform, true);
+        p.setOpacity(old);
+    }
+    // as estações andam junto com a pintura que está à vista
+    drawOrbitalRing(p, x, y, R, P, seed, e.img[0].isNull() ? t : e.t, front ? 'f' : 'b', alpha, dpr, pr, lightAng, 2);
 }
 // Elevador: o cabo sai do chão, sobe até o contrapeso, e um carro anda nele.
 void drawElevator(QPainter& p, double x, double y, double pr, double ang, double H, double cT, double t, double alpha, double dpr, const QString& id)

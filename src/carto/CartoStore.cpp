@@ -96,6 +96,7 @@ void Store::loadManifest()
     m_activeId = root.value(QStringLiteral("activeMapId")).toString();
     if (indexOf(m_activeId) < 0 && !m_maps.isEmpty()) m_activeId = m_maps.first().id;
 }
+void Store::refresh() { if (!m_root.isEmpty() && QFile::exists(manifestPath())) loadManifest(); }
 void Store::saveManifest() const
 {
     if (m_root.isEmpty()) return;
@@ -113,6 +114,7 @@ void Store::saveManifest() const
 }
 MapMeta Store::createMap(const QString& name, const QString& kind)
 {
+    refresh();
     MapMeta m;
     m.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     m.name = name;
@@ -126,6 +128,7 @@ MapMeta Store::createMap(const QString& name, const QString& kind)
 }
 void Store::renameMap(const QString& id, const QString& name)
 {
+    refresh();
     const int i = indexOf(id);
     if (i < 0) return;
     m_maps[i].name = name;
@@ -133,6 +136,7 @@ void Store::renameMap(const QString& id, const QString& name)
 }
 void Store::removeMap(const QString& id)
 {
+    refresh();
     const int i = indexOf(id);
     if (i < 0) return;
     const QString path = pathOf(id);

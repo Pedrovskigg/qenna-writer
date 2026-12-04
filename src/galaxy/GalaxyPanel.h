@@ -36,6 +36,8 @@ namespace galaxy {
 
 class Caderno;
 class Livre;
+class Globes;
+class Proclaim;
 
 class Panel : public QWidget {
     Q_OBJECT
@@ -45,6 +47,10 @@ public:
 
     void setProjectLink(const carto::ProjectLink& link);
     bool openFile(const QString& path, const QString& name);       // abre a galáxia do arquivo
+    // A mesma coisa com a galáxia já refeita por quem chama (em segundo plano), lida do arquivo com essa data e tamanho.
+    // Se for o mapa aberto, a vista e o astro continuam.
+    void openDoc(Doc&& d, const QJsonObject& root, const QString& path, const QString& name, const QDateTime& stamp, qint64 size);
+    bool stale() const { return isOpen() && !m_unsaved && diskChanged(); }
     void startNew(const GalOpts& opts, const QString& path, const QString& name);   // galáxia nova nesse arquivo
     void regenerate(const GalOpts& opts, const QString& name);                      // troca a galáxia aberta, com desfazer
     QString displayName() { return m_doc.gal ? m_doc.labelOf(QStringLiteral("GAL")) : QString(); }
@@ -64,6 +70,16 @@ public:
     bool handleKey(QKeyEvent* e);
     // Morando na aba Galáxia do Criador de Mundos (só o Navegador): sem a lista de mapas, e com a porta pra ficha.
     void setEmbedded();
+    // Pintar um território ("" = um novo, já com o nome pra digitar): o pincel na mão e a doca à vista.
+    void startPaint(const QString& regionKey);
+    bool painting() const { return m_tool == QLatin1String("realm"); }
+    // Proclamar: a gaveta com os mundos de um território ou de um sistema.
+    void startChoose(const QString& key);
+    void proclaimWorlds(const QList<QPair<QString, QString>>& list);   // chave e nome
+    void retireWorld(const QString& key);
+    const Doc& document() const { return m_doc; }
+    std::function<void()> storyChanged;  // proclamou, tirou ou desfez
+    std::function<void()> saved;         // gravou no arquivo
     QString selectedKey() const;
     void revealKey(const QString& key);
     std::function<void(const QString& key, bool near)> openSheet;
@@ -97,6 +113,29 @@ private:
     void buildCview();
     void positionOverlays();
     void placeDock();
+    void newRealm();
+    // proclamar (GalaxyPanelProclaim.cpp)
+    void buildProclaim();
+    void openProclaim(const QString& region, const QList<int>& systems, const QString& title, bool solo, bool add);
+    void closeProclaim(bool say);
+    void placeProclaim();
+    void syncPill();
+    void setAskEach(bool on);
+    void setOnlyMine(bool on);
+    void storyTouched();
+    void frameRegion(const QString& key);
+    bool proclaimOn() const;
+    QToolButton* checkBtn(QWidget* parent, const QString& text, bool on, const std::function<void(bool)>& fn);
+    Globes* m_globes = nullptr;
+    Proclaim* m_proclaim = nullptr;
+    QPushButton* m_pill = nullptr;
+    QString m_laterRealm;
+    QList<int> m_later;                  // sistemas que entraram e ninguém perguntou ainda
+    bool m_askEach = true;
+    QToolButton* m_lyOnly = nullptr;
+    QPushButton* m_toastOpen = nullptr;
+    QString m_toastKey;
+    QString m_nameRealm;                 // o território que acabou de nascer: o nome dele espera a pessoa
     void syncUi();
     void syncTitle();
     void syncCview();
@@ -128,6 +167,8 @@ private:
     void syncScale();
     void wireCanvas();
     void afterOpen();
+    void settleDoc(const QJsonObject& root);
+    void keepView(const Canvas::Cam& cam, const QString& sel, bool livre);
 
     // construir (GalaxyPanelBuild.cpp)
     void buildBuildBar();

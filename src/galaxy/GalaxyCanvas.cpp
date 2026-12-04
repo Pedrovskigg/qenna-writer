@@ -79,15 +79,25 @@ void inRows(int rows, const std::function<void(int, int)>& fn)
     QThreadPool& pool = rowPool();
     const int helpers = pool.maxThreadCount();
     if (rows < 96 || helpers < 1) { fn(0, rows); return; }
-    const int parts = (helpers + 1) * 3;
-    std::atomic<int> next { 0 };
-    const auto work = [&]() {
-        for (int i = next++; i < parts; i = next++) fn(rows * i / parts, rows * (i + 1) / parts);
+    // Ajudante que não chegou a começar não segura ninguém: quem chamou faz a parte dele e só espera as já começadas.
+    // E o que está na tela passa na frente do que é feito em segundo plano.
+    struct Job {
+        std::atomic<int> next { 0 };
+        QSemaphore done;
     };
-    QSemaphore done;
-    for (int i = 0; i < helpers; i++) pool.start([&]() { work(); done.release(); });
+    const auto job = std::make_shared<Job>();
+    const int parts = (helpers + 1) * 3;
+    const auto* run = &fn;   // só é lido enquanto falta parte, e aí quem chamou ainda está aqui
+    const auto work = [job, run, rows, parts]() {
+        for (int i = job->next++; i < parts; i = job->next++) {
+            (*run)(rows * i / parts, rows * (i + 1) / parts);
+            job->done.release();
+        }
+    };
+    const int prio = QThread::currentThread() == qApp->thread() ? 1 : 0;
+    for (int i = 0; i < helpers; i++) pool.start(work, prio);
     work();
-    done.acquire(helpers);
+    job->done.acquire(parts);
 }
 
 Canvas::Canvas(QWidget* parent) : QWidget(parent)
@@ -165,7 +175,37 @@ void Canvas::refreshAfterEdit(Body* b)
 QPointF Canvas::viewCenter() const
 {
     const double left = width() > 760 ? padLeft : 0, bottom = height() - padBottom;
-    return QPointF((left + width()) / 2.0, bottom / 2.0);
+    return QPointF((left + width() - padRight) / 2.0, bottom / 2.0);
+}
+void Canvas::setPadRight(double w)
+{
+    if (w == padRight) return;
+    const QPointF was = viewCenter();
+    double x, y;
+    toWorld(was.x() + (padRight - w) / 2, was.y(), x, y);
+    padRight = w;
+    m_fly.reset();
+    cam.x = x; cam.y = y;
+    cam.follow.clear();
+    m_dirty = true;
+    update();
+}
+// Quem tem mundo da história: o nome e a bolinha dele aparecem no mapa.
+void Canvas::readStory()
+{
+    m_storySys.clear();
+    if (!realmNav()) return;
+    for (const QString& k : doc->story()) {
+        bool ok = false;
+        const int id = k.mid(1).section(QLatin1Char('.'), 0, 0).toInt(&ok);
+        if (!ok || id < 0 || id >= int(doc->gal->systems.size())) continue;
+        QStringList& l = m_storySys[id];
+        if (k.startsWith(QLatin1Char('S'))) continue;
+        if (!doc->resolve(k)) continue;
+        if (k.startsWith(QLatin1Char('P'))) l.prepend(k);
+        else l.append(k);
+    }
+    for (QStringList& l : m_storySys) std::sort(l.begin(), l.end(), [](const QString& a, const QString& b) { return a[0] != b[0] ? a[0] == QLatin1Char('P') : a < b; });
 }
 double Canvas::fitZ() const
 {
@@ -241,7 +281,7 @@ bool Canvas::stepTilt(qint64 now)
 void Canvas::frameOfKey(const QString& key, double& x, double& y, double& z)
 {
     const Ref o = doc->resolve(key);
-    const double left = width() > 760 ? padLeft : 0, bottom = height() - padBottom, m = std::min(width() - left, bottom);
+    const double left = width() > 760 ? padLeft : 0, bottom = height() - padBottom, m = std::min(width() - left - padRight, bottom);
     x = 0; y = 0; z = fitZ();
     switch (o.kind) {
     case RefKind::Region: {
@@ -249,7 +289,7 @@ void Canvas::frameOfKey(const QString& key, double& x, double& y, double& z)
         // O enquadramento é do território inteiro, com a fronteira longe da etiqueta e dos botões.
         const double pad = 0.06 + 0.012;
         for (int id : o.region->systems) { const System& s = *doc->gal->systems[size_t(id)]; if (s.gone) continue; x0 = std::min(x0, s.x - pad); x1 = std::max(x1, s.x + pad); y0 = std::min(y0, s.y - pad); y1 = std::max(y1, s.y + pad); }
-        for (const auto& st : o.region->stamps) { x0 = std::min(x0, st[0] - st[2]); x1 = std::max(x1, st[0] + st[2]); y0 = std::min(y0, st[1] - st[2]); y1 = std::max(y1, st[1] + st[2]); }
+        for (const auto& st : o.region->stamps) if (st[2] > 0) { x0 = std::min(x0, st[0] - st[2]); x1 = std::max(x1, st[0] + st[2]); y0 = std::min(y0, st[1] - st[2]); y1 = std::max(y1, st[1] + st[2]); }
         if (x0 > x1) { x0 = -1; x1 = 1; y0 = -1; y1 = 1; }
         x = (x0 + x1) / 2; y = (y0 + y1) / 2; z = std::min((width() - left - 150) / (x1 - x0), (bottom - 130) / (y1 - y0));
         break;
@@ -361,7 +401,9 @@ quint64 Canvas::stateStamp() const
     size_t h = qHashMulti(0, cam.x, cam.y, cam.z, cam.h, cam.tilt, cam.yaw, cam.follow);
     h = qHashMulti(h, ly.terr, ly.names, ly.orb, ly.traffic, view, artMode, skyClean, sprites, frameOn);
     h = qHashMulti(h, trafficLevel, worldScale, int(tool), sel, focusKey, padLeft, padBottom, hab, habOnly);
-    h = qHashMulti(h, int(realmMode), realmActive, realmReach, realmBrush, nameSel, buildSize, pickingLink, m_hover);
+    h = qHashMulti(h, onlyMine, padRight);
+    for (int id : ringSys) h ^= size_t(id + 1) * 2654435761u;
+    h = qHashMulti(h, int(realmMode), realmActive, realmReach, realmBrush, realmSize, nameSel, buildSize, pickingLink, m_hover);
     h = qHashMulti(h, rulerDone, rulerPts.size(), m_links.size(), bool(placing), m_hasGhost, m_ghost.ok, m_ghost.wx, m_ghost.wy);
     if (doc) h = qHashMulti(h, doc->rev);
     return quint64(h);
@@ -676,6 +718,7 @@ void Canvas::render(QPainter& p)
     m_animVisible = layTraffic();
     beginFrame(7);   // quanto tempo por quadro os modelos 3D podem gastar se atualizando
     m_selPath = doc->pathOf(sel);
+    readStory();
     Galaxy& g = *doc->gal;
     const double z = cam.z, zoomK = z / fitZ(), cT = std::cos(cam.tilt);
     Region* fr = nullptr;
@@ -684,11 +727,12 @@ void Canvas::render(QPainter& p)
     if (fr) paintFocus(p, *fr, zoomK, cT, labels);
     else {
         drawBackdrop(p, zoomK);
+        if (onlyMine && realmNav()) { QColor dim = m_sk ? m_sk->paperC() : QColor(3, 5, 10); dim.setAlphaF(.5f); p.fillRect(rect(), dim); }
         if (layTerr()) { std::vector<Region*> all; for (const auto& r : doc->regions) all.push_back(r.get()); drawRegions(p, zoomK, all); }
     }
     if (hab) drawHabHeat(p, fr, z, cT, zoomK);
     m_openSystems.clear();
-    for (const auto& s : g.systems) if (!s->gone && (!fr || fr->systems.contains(s->id))) drawSystemNode(p, *s, labels, z, cT, fr ? 4000 : 0);
+    for (const auto& s : g.systems) if (!s->gone && (!fr || fr->systems.contains(s->id)) && shownSys(*s)) drawSystemNode(p, *s, labels, z, cT, fr ? 4000 : 0);
     if (!fr) drawDeepBuilds(p, labels, z, cT);
     if (layTraffic()) drawTraffic(p, fr, z, cT, zoomK);
     drawGhost(p, z, cT);
@@ -708,7 +752,7 @@ void Canvas::render(QPainter& p)
         // a forma pintada à mão também conta
         if (!r->stamps.empty()) {
             double wx = 0, wy = 0, w = 0, top = 1e9;
-            for (const auto& st : r->stamps) { wx += st[0] * st[2]; wy += st[1] * st[2]; w += st[2]; double px, py; proj(st[0], st[1] - st[2], 0, px, py); top = std::min(top, py); }
+            for (const auto& st : r->stamps) if (st[2] > 0) { wx += st[0] * st[2]; wy += st[1] * st[2]; w += st[2]; double px, py; proj(st[0], st[1] - st[2], 0, px, py); top = std::min(top, py); }
             double px, py;
             proj(wx / w, wy / w, 0, px, py);
             const int k = std::max(1, nIn);
@@ -724,6 +768,7 @@ void Canvas::render(QPainter& p)
         labels.push_back(l);
     }
     placeLabels(p, labels);
+    drawRealmBrush(p);
     pumpThumbs();
 }
 // O fundo do mapa: a galáxia pintada e as estrelas de perto.
@@ -824,15 +869,32 @@ void Canvas::drawSystemNode(QPainter& p, System& s, std::vector<Label>& labels, 
         }
         p.setOpacity(1);
         if (sel == k) ring(p, x, y, 9);
+        else if (ringSys.contains(s.id)) ring(p, x, y, 12);
+        // os mundos da história aparecem no mapa, do lado da estrela
+        const QStringList mine = m_storySys.value(s.id);
+        for (int i = 0; i < mine.size() && i < 3; i++) {
+            const Ref o = doc->resolve(mine[i]);
+            const Body* b = o.kind == RefKind::Moon ? o.moon : o.body;
+            const QImage* img = b && !m_sk && !hab ? thumb(*b, 32) : nullptr;
+            if (!img) continue;
+            const double D = std::clamp(z * .028, 13.0, 22.0) * (1 - open * .4);
+            p.setOpacity(1 - open);
+            p.drawImage(QRectF(x + i * D * .72 - D / 2, y - D / 2, D, D), *img);
+            p.setOpacity(1);
+        }
         m_hits.push_back({ k, x, y, 9 });
     }
     if (open > 0) { doc->place(s); drawSystemOpen(p, s, x, y, open, z, cT, labels); if (open > 0.3) m_openSystems.push_back(&s); }
-    const bool t = doc->touched(k);
+    const bool t = doc->touched(k) || !m_storySys.value(s.id).isEmpty();
     const double pri = 100 + (t ? 600 : 0) + (isSel ? 2000 : 0) + std::min(40.0, double(planetsOf(s).size()) * 4) + livingCount(s) * 15 + (s.isCore ? 300 : 0) + boost;
     if (layNames()) {
         Label l; l.text = doc->labelOf(k);
         const bool isOpen = open > 0.5;
-        l.x = isOpen ? x : x + 9; l.y = isOpen ? y - s.layStar * z * 1.8 - 10 : y + 4; l.center = isOpen; l.pri = isOpen ? pri + 3000 : pri;
+        const QStringList mine = isOpen ? QStringList() : m_storySys.value(s.id);
+        const double balls = mine.isEmpty() || m_sk || hab ? 0 : (std::min(3, int(mine.size())) - 1) * std::clamp(z * .028, 13.0, 22.0) * .72 + std::clamp(z * .028, 13.0, 22.0) * .5;
+        if (mine.size() == 1) l.text = doc->labelOf(mine[0]);
+        else if (mine.size() > 1) l.text += QStringLiteral(" · %1").arg(mine.size());
+        l.x = isOpen ? x : x + std::max(9.0, balls + 5); l.y = isOpen ? y - s.layStar * z * 1.8 - 10 : y + 4; l.center = isOpen; l.pri = isOpen ? pri + 3000 : pri;
         l.font = uiFont(t ? 600 : 500, isOpen ? 13 : 11.5);
         l.color = t ? QColor(0xe4, 0xeb, 0xf5) : QColor(200, 214, 234, 209); l.key = k;
         labels.push_back(l);
@@ -1403,11 +1465,55 @@ void Canvas::drawMapExtras(QPainter& p, std::vector<Label>& labels, double z, do
         p.setPen(QColor(0xe4, 0xeb, 0xf5)); p.setFont(f);
         p.drawText(QRectF(ex + 18, ey - 26, tw + 4, 22), Qt::AlignLeft | Qt::AlignVCenter, txt);
     }
-    // O círculo do pincel de território.
+}
+// O círculo do pincel de território, por cima dos nomes.
+void Canvas::drawRealmBrush(QPainter& p)
+{
     if (tool == Tool::Realm && realmMode != RealmMode::Seed && m_hasPointer) {
         QPen pen(realmMode == RealmMode::Neutral ? rgbaC(255, 170, 150, 0.8) : accent(0.85)); pen.setWidthF(1.3);
         p.setPen(pen); p.setBrush(Qt::NoBrush);
-        p.drawEllipse(m_pointer, realmBrush, realmBrush);
+        if (!realmNav()) p.drawEllipse(m_pointer, realmBrush, realmBrush);
+        else {
+            // deitado no chão da galáxia: é ali que a tinta cai
+            Region* r = nullptr;
+            for (const auto& q : doc->regions) if (q->key == realmActive) r = q.get();
+            const bool erase = realmMode == RealmMode::Neutral;
+            double wx, wy;
+            toWorld(m_pointer.x(), m_pointer.y(), wx, wy);
+            QPolygonF ring;
+            for (int i = 0; i < 56; i++) {
+                double x, y;
+                proj(wx + std::cos(i / 56.0 * TAU) * realmSize / 100.0, wy + std::sin(i / 56.0 * TAU) * realmSize / 100.0, 0, x, y);
+                ring << QPointF(x, y);
+            }
+            const QColor ink = r && !erase ? regionInk(*r) : QColor(255, 170, 150);
+            QColor fill = ink;
+            fill.setAlphaF(erase || !r ? 0.f : .12f);
+            QPen rp(ink, 1.8);
+            if (erase) rp.setDashPattern({ 4, 3 });
+            p.setPen(rp);
+            p.setBrush(fill);
+            p.drawPolygon(ring);
+            // quantos sistemas esta pincelada já pegou
+            int n = 0;
+            if (m_drag && m_drag->paint && r)
+                for (auto it = m_drag->painted.constBegin(); it != m_drag->painted.constEnd(); ++it) {
+                    const bool in = r->systems.contains(it.key()), was = it.value() == r->key;
+                    if (erase ? was && !in : in && !was) n++;
+                }
+            if (n > 0) {
+                const QString txt = erase ? (n == 1 ? tr("−1 sistema") : tr("−%1 sistemas").arg(n)) : n == 1 ? tr("+1 sistema") : tr("+%1 sistemas").arg(n);
+                const QFont f = uiFont(600, 13);
+                const double tw = QFontMetricsF(f).horizontalAdvance(txt);
+                const QRectF box(std::min(m_pointer.x() + 18, width() - tw - 26), std::max(6.0, m_pointer.y() - 34), tw + 20, 26);
+                p.setPen(QPen(ink, 1));
+                p.setBrush(QColor(0x0b, 0x10, 0x1b, 235));
+                p.drawRoundedRect(box, 13, 13);
+                p.setPen(QColor(0xf2, 0xf6, 0xfc));
+                p.setFont(f);
+                p.drawText(box, Qt::AlignCenter, txt);
+            }
+        }
     }
 }
 QString fmtLy(double u, double ly)

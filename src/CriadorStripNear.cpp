@@ -10,9 +10,11 @@
 #include <QKeyEvent>
 #include <QLineEdit>
 #include <QLinearGradient>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QRadialGradient>
+#include <QSettings>
 #include <QTextDocument>
 #include <QTimer>
 #include <QToolTip>
@@ -67,7 +69,8 @@ void StripView::drawCrumbs(QPainter& p, double x0, double y0, double room)
     const QFont f = px(13.5, 400), fb = px(13.5, 600);
     const QFontMetricsF fm(fb);
     std::vector<std::pair<QString, QString>> parts;
-    for (const QString& k : m_world->pathOf(m_key)) parts.push_back({ k, k == QLatin1String("GAL") ? tr("Galáxia") : fm.elidedText(m_world->label(k), Qt::ElideRight, 190) });
+    const QString flat = m_world->flatSys(mainWorld());   // o sistema de um mundo só não é um galho
+    for (const QString& k : m_world->pathOf(m_key)) if (k != flat || k == m_key) parts.push_back({ k, k == QLatin1String("GAL") ? tr("Galáxia") : fm.elidedText(m_world->label(k), Qt::ElideRight, 190) });
     const auto widthOf = [&] { double s = 4; for (const auto& q : parts) s += fm.horizontalAdvance(q.second) + 14 + 12; return s - 12; };
     while (parts.size() > 2 && widthOf() > room) parts.erase(parts.begin() + 1);
     const double bh = fm.height() + 10;
@@ -315,19 +318,20 @@ void StripView::drawNear(QPainter& p, double opacity)
     if (m_plate) drawPlate(p);
 
     // zoom
-    const QRectF nz(free - 18 - 114, H - 18 - 40, 114, 40);
+    const QRectF nz(free - 18 - 150, H - 18 - 40, 150, 40);
     p.setPen(QPen(LINE, 1));
     p.setBrush(DARK);
     p.drawRoundedRect(nz, 11, 11);
-    const char* const zid[] = { "zout", "zfit", "zin" };
-    for (int i = 0; i < 3; i++) {
+    const char* const zid[] = { "zout", "zfit", "zin", "qual" };
+    for (int i = 0; i < 4; i++) {
         const QRectF r(nz.left() + 3 + i * 36, nz.top() + 3, 36, 34);
         const QString id = QString::fromLatin1(zid[i]);
         if (m_hoverUi == id) { p.setPen(Qt::NoPen); p.setBrush(QColor(236, 233, 225, 26)); p.drawRoundedRect(r, 8, 8); }
         p.setPen(QPen(INK, 1.8, Qt::SolidLine, Qt::RoundCap));
         p.setBrush(Qt::NoBrush);
         const QPointF c = r.center();
-        if (i == 1) { p.setPen(QPen(INK, 1.5)); p.drawEllipse(c, 6.5, 6.5); p.setPen(Qt::NoPen); p.setBrush(INK); p.drawEllipse(c, 2.4, 2.4); }
+        if (i == 3) p.drawImage(c - QPointF(9.5, 9.5), svgStroke("M4 7h7M17 7h3M4 17h3M13 17h7M14 4.2a2.8 2.8 0 1 0 .01 0M10 14.2a2.8 2.8 0 1 0 .01 0", 19, m_hoverUi == id ? HOT : INK, devicePixelRatioF()));
+        else if (i == 1) { p.setPen(QPen(INK, 1.5)); p.drawEllipse(c, 6.5, 6.5); p.setPen(Qt::NoPen); p.setBrush(INK); p.drawEllipse(c, 2.4, 2.4); }
         else { p.drawLine(c - QPointF(6, 0), c + QPointF(6, 0)); if (i == 2) p.drawLine(c - QPointF(0, 6), c + QPointF(0, 6)); }
         m_ui.push_back({ r, id });
     }
@@ -527,6 +531,13 @@ void StripView::drawCard(QPainter& p)
     }
     m_ui.push_back({ box, QStringLiteral("card") });   // por último: segura o clique que sobrou
 }
+void StripView::setWaiting(bool on)
+{
+    if (on == m_waiting) return;
+    m_waiting = on;
+    setAttribute(Qt::WA_TransparentForMouseEvents, on);
+    if (isVisible()) wake();
+}
 void StripView::drawMap(QPainter& p, double t)
 {
     const double W = width(), H = height();
@@ -534,6 +545,10 @@ void StripView::drawMap(QPainter& p, double t)
     if (!m_inSys.isEmpty() && !m_world->exists(m_inSys)) m_inSys.clear();
     if (!m_inSys.isEmpty()) drawSys(p, m_inSys, t);
     else drawGal(p, QRectF(0, 0, W, H), false);
+    if (m_waiting) {
+        text(p, tr("Abrindo o mapa..."), W / 2, H - 34, { 14.5, 400, false, 0, QColor(0xac, 0xa6, 0x9a) });
+        return;
+    }
     drawCrumbs(p, 14, 12, W - 60);
     drawCard(p);
     if (W > 900) text(p, m_inSys.isEmpty() ? tr("Arraste pra girar e inclinar, rodinha aproxima, Shift + arraste anda.") : tr("Esc sai do sistema."), 16, H - 18, { 13.5, 400, false, -1, QColor(0xac, 0xa6, 0x9a) });
@@ -567,6 +582,7 @@ void StripView::mouseMoveEvent(QMouseEvent* e)
 {
     const QPointF at = e->position();
     m_mouse = at;
+    if (!m_mouseIn && galShown()) update();   // a dica
     m_mouseIn = true;
     if (!m_place.isEmpty()) wake();
     if (!m_world->loaded()) return;
@@ -584,11 +600,12 @@ void StripView::mouseMoveEvent(QMouseEvent* e)
             m_spin[w] = m_spin.value(w, .6) - d.x() * .008;
             m_pitch[w] = std::clamp(m_pitch.value(w, .3) + d.y() * .006, -1.1, 1.1);
         } else if (m_mode == Mode::Map ? m_inSys.isEmpty() : m_world->sysOf(m_key).isEmpty()) {
-            if (m_mode == Mode::Map && (e->modifiers() & Qt::ShiftModifier)) {
+            if (e->modifiers() & Qt::ShiftModifier) {
                 const double k = m_cam.span / std::max(1, height()), cr = std::cos(m_rot), sr = std::sin(m_rot), u = -d.x() * k, v = d.y() * k;
                 m_tx = std::clamp(m_tx + u * cr + v * sr, -1.2, 1.2);
                 m_ty = std::clamp(m_ty - u * sr + v * cr, -1.2, 1.2);
                 m_cam.x = m_tx; m_cam.y = m_ty;
+                m_tgtOwn = true;
             } else {
                 m_rot -= d.x() * .006;
                 m_tilt = std::clamp(m_tilt - d.y() * .005, .05, 1.22);
@@ -612,6 +629,7 @@ void StripView::mouseMoveEvent(QMouseEvent* e)
     else if (ui == QLatin1String("zout")) tip = tr("Afastar o zoom");
     else if (ui == QLatin1String("zfit")) tip = tr("Zoom padrão");
     else if (ui == QLatin1String("zin")) tip = tr("Aproximar");
+    else if (ui == QLatin1String("qual")) tip = tr("Qualidade do desenho");
     else if (ui == QLatin1String("page")) tip = tr("O artigo e a ficha, aqui do lado");
     else if (ui == QLatin1String("galaxy") && m_mode == Mode::Map) tip = tr("O Mapa Galáctico na janela dele, com todas as ferramentas");
     else if (ui.startsWith(QLatin1String("dock:"))) tip = m_world->label(ui.mid(5));
@@ -653,6 +671,7 @@ void StripView::mouseReleaseEvent(QMouseEvent* e)
     const QString u = d.ui;
     const auto is = [&](const char* s) { return u == QLatin1String(s); };
     if (is("coin")) emit picked(QStringLiteral("GAL"));
+    else if (is("paint")) emit paintAsked(m_world->kindOf(m_key) == GalaxyWorld::Kind::Region ? m_key : QString());
     else if (is("galaxy")) emit galaxyAsked();
     else if (is("near")) setNear(true);
     else if (is("back")) goBack();
@@ -660,6 +679,7 @@ void StripView::mouseReleaseEvent(QMouseEvent* e)
     else if (is("name")) editName();
     else if (is("alw")) { m_always = !m_always; emit alwaysChanged(m_always); }
     else if (is("zfit")) m_zoom = 1;
+    else if (is("qual")) qualityMenu();
     else if (is("zin") || is("zout")) m_zoom = std::clamp(m_zoom * (is("zin") ? 1.3 : 1 / 1.3), .45, mainWorld().isEmpty() ? 2.2 : 2.6);
     else if (is("ficha")) emit fichaAsked();
     else if (is("insys")) m_inSys = m_world->sysOf(m_key);
@@ -675,6 +695,26 @@ void StripView::mouseReleaseEvent(QMouseEvent* e)
     else if (u.startsWith(QLatin1String("dock:"))) emit picked(u.mid(5));
     else if (u.startsWith(QLatin1String("link:"))) emit linkClicked(u.mid(5));
     wake();
+}
+// os quatro degraus do Mapa, aqui pros mundos e pras construções; abre pra cima, em cima do botão
+void StripView::qualityMenu()
+{
+    QRectF r;
+    for (const Ui& u : m_ui) if (u.what == QLatin1String("qual")) r = u.r;
+    QMenu menu(this);
+    const QString names[] = { tr("Baixa (computador mais fraco)"), tr("Média"), tr("Alta"), tr("Ultra (computador forte)") };
+    for (int i = 0; i < 4; i++) {
+        QAction* a = menu.addAction(names[i]);
+        a->setCheckable(true);
+        a->setChecked(m_globes->level() == i);
+        connect(a, &QAction::triggered, this, [this, i]() {
+            QSettings().setValue(QStringLiteral("criador/nearQ"), i);
+            m_globes->setLevel(i);
+            wake();
+        });
+    }
+    const QSize s = menu.sizeHint();
+    menu.exec(mapToGlobal(QPoint(int(r.right()) - s.width(), int(r.top()) - s.height() - 8)));
 }
 void StripView::mouseDoubleClickEvent(QMouseEvent* e)
 {
@@ -693,12 +733,11 @@ void StripView::wheelEvent(QWheelEvent* e)
     if (!m_world->loaded() || d == 0) return;
     const double up = d * 100 / 120;   // positivo = pra frente
     if (m_mode == Mode::Map) {
-        if (!m_inSys.isEmpty() || !m_tgtSet) return;
-        m_ts = std::clamp(m_ts * std::pow(1.0014, -up), .16, 2.6);
-        wake();
+        if (galShown()) zoomGal(e->position(), up);
         return;
     }
     if (m_near && m_dockMax > 0 && m_dockBox.contains(e->position())) { m_dockX = std::clamp(m_dockX - up * .6, 0.0, m_dockMax); wake(); return; }
+    if (galShown()) { zoomGal(e->position(), up); return; }
     if (!nearAble()) return;
     if (!m_near) { if (up > 0 && m_k <= 0) setNear(true); return; }
     const double z = m_zoom * std::pow(1.0014, up);

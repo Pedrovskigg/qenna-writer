@@ -42,7 +42,9 @@ public:
     void saveManifest() const;
     const QVector<MapMeta>& maps() const { return m_maps; }
     QString activeId() const { return m_activeId; }
-    void setActiveId(const QString& id) { m_activeId = id; saveManifest(); }
+    void setActiveId(const QString& id) { refresh(); m_activeId = id; saveManifest(); }
+    // O Mapa e o Criador de Mundos escrevem na mesma lista: quem vai mexer nela lê de novo antes.
+    void refresh();
     int indexOf(const QString& id) const;
     MapMeta createMap(const QString& name, const QString& kind = QString());      // registra (o arquivo nasce no primeiro save)
     QString absolutePath(const QString& id) const { return pathOf(id); }

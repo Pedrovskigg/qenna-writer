@@ -50,6 +50,8 @@ public:
     void setAlways(bool on) { m_always = on; update(); }
     void setHome(const QRect& home, const QRect& full);
     void worldChanged();                  // a galáxia mudou: refaz o que estava guardado
+    void setPaintable(bool on) { if (on != m_paintable) { m_paintable = on; update(); } }   // Navegador: o pincel de território à vista
+    void setWaiting(bool on);   // o Navegador está chegando: só a paisagem
     void setQuiet(bool on) { m_quiet = on; }   // tem texto sendo escrito: anda mais devagar
 
     // ---- ferramentas do ver de perto (o painel delas é o NearTools, filho da faixa)
@@ -66,6 +68,7 @@ public:
 signals:
     void picked(const QString& key);
     void galaxyAsked();
+    void paintAsked(const QString& region);   // "" = um território novo
     void nearChanged(bool on);
     void nearReady();                     // acabou de abrir
     void pageAsked();
@@ -81,6 +84,7 @@ signals:
     void gripDone();
 
 protected:
+    bool event(QEvent* e) override;
     void paintEvent(QPaintEvent*) override;
     void mousePressEvent(QMouseEvent* e) override;
     void mouseMoveEvent(QMouseEvent* e) override;
@@ -120,10 +124,14 @@ private:
     void drawMap(QPainter& p, double t);
     void drawSys(QPainter& p, const QString& sys, double t);
     void drawCard(QPainter& p);
+    bool m_waiting = false, m_paintable = false;
     void applyGeometry();
     void endName(bool keep);
     bool moving() const;
     void galTarget(double& x, double& y, double& span) const;
+    void homeTarget(double& x, double& y, double& span) const;   // o enquadramento de quem está aberto
+    bool galShown() const;                                       // o que se vê é a galáxia inteira
+    void zoomGal(const QPointF& at, double up);
     void hit(double x, double y, double r, const QString& key, bool back = false) { m_hits.push_back({ x, y, r, key, back }); }
     QString find(const QPointF& at) const;
     QString uiAt(const QPointF& at) const;
@@ -141,6 +149,7 @@ private:
     bool orbAt(const QPointF& at, double& r, double& a) const;
     bool pinAt(const QPointF& at, double& lat, double& lon) const;
     void editPopulation();
+    void qualityMenu();
     bool held(const QString& key) const { return m_drag.on && m_drag.key == key && m_drag.moved >= 5; }
 
     GalaxyWorld* m_world;
@@ -161,12 +170,13 @@ private:
     QString m_inSys;                      // aba Galáxia: dentro de um sistema
     QString m_tgtKey;
     double m_tx = 0, m_ty = 0, m_ts = 2.15;
-    bool m_tgtSet = false;
+    bool m_tgtSet = false, m_tgtOwn = false;   // own: a pessoa mexeu na câmera
     double m_tickAt = 0;
     bool m_event = false, m_quiet = false, m_alive = true;
     QTimer* m_timer = nullptr;
     QElapsedTimer m_clock;
-    double m_t = 0, m_dt = 33;
+    double m_t = 0, m_dt = 33, m_paintAt = 0;
+    qint64 m_wokeAt = 0;
     double m_k = 0, m_z = 1, m_zoom = 1, m_sw = 0, m_left = 0, m_page = 0;   // m_k: 0 = faixa, 1 = de perto
     bool m_near = false;
     QString m_wid;
@@ -176,6 +186,9 @@ private:
     QHash<QString, Orb> m_orb;
     QHash<QString, double> m_spin, m_pitch;
     QHash<QString, Label> m_labels;
+    struct Blur { QImage im; qint64 at = 0; double R = 0, M = 0; bool close = false; std::vector<Hit> hits; };
+    QHash<QString, Blur> m_blur;          // o mundo fora de foco, refeito poucas vezes por segundo
+    QHash<QString, QImage> m_soft;        // os mundos fora da história, desfocados
     QImage m_coin;
     QString m_coinKey;
     std::vector<Hit> m_hits;

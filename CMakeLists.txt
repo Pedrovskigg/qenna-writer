@@ -537,6 +537,8 @@ qt_add_executable(qenna-writer
     src/galaxy/GalaxyCanvasHab.cpp
     src/galaxy/GalaxyPanelHab.cpp
     src/galaxy/GalaxyPanelRealm.cpp
+    src/galaxy/GalaxyPanelProclaim.cpp
+    src/galaxy/GalaxyProclaim.cpp
     src/galaxy/GalaxyPanelSide.cpp
     src/galaxy/GalaxyPanelDocs.cpp
     src/galaxy/GalaxyPanelEdit.cpp

@@ -9,7 +9,15 @@
 #include "carto/CartoAstrolabe.h"
 #include "carto/CartoPaint.h"
 
+#include <QApplication>
+#include <QDataStream>
+#include <QFile>
 #include <QFileInfo>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QPointer>
+#include <QThreadPool>
 #include <QFontMetricsF>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -361,6 +369,11 @@ CriadorMap::CriadorMap(QWidget* parent) : QWidget(parent)
         }
     });
 
+    m_wait = new QLabel(tr("Abrindo o mapa..."), this);
+    m_wait->setObjectName(QStringLiteral("crMapWait"));
+    m_wait->setAlignment(Qt::AlignCenter);
+    m_wait->hide();
+
     m_crumb = new QWidget(this);
     m_crumb->setObjectName(QStringLiteral("crMapCrumb"));
     m_crumbLayout = new QHBoxLayout(m_crumb);
@@ -411,7 +424,8 @@ void CriadorMap::setProject(const QString& root, TerritorioStore* places)
     m_canvas->setDoc(nullptr, false);
     m_doc.reset();
     m_tried = false;
-    m_ok = false;
+    m_ok = m_loading = false;
+    m_loadToken++;
     m_mapId.clear();
     m_file.clear();
     m_sel = -1;
@@ -419,7 +433,7 @@ void CriadorMap::setProject(const QString& root, TerritorioStore* places)
     m_focus.clear();
 }
 
-bool CriadorMap::available() { return ensureLoaded(); }
+bool CriadorMap::available() { return ensureLoaded() || m_loading; }
 
 bool CriadorMap::ensureLoaded()
 {
@@ -427,9 +441,13 @@ bool CriadorMap::ensureLoaded()
     return m_ok;
 }
 
+// O mapa inteiro se refaz da semente e leva de meio segundo a alguns segundos: isso corre em segundo plano, e
+// até lá o minimapa fica no lugar dele com um aviso. Numa releitura, o mapa de antes continua à vista.
 void CriadorMap::load()
 {
-    m_ok = false;
+    const int token = ++m_loadToken;
+    const bool had = m_ok;
+    m_ok = m_loading = false;
     if (m_root.isEmpty()) return;
     carto::Store st;
     st.setProjectRoot(m_root);
@@ -441,31 +459,78 @@ void CriadorMap::load()
     if (id.isEmpty()) return;
     const QString file = st.absolutePath(id);
     if (!QFileInfo::exists(file)) return;
-    carto::World w;
-    carto::MapViewState v;
-    if (!st.loadMap(id, w, v)) return;
-    m_canvas->waitIdle();
-    m_canvas->setDoc(nullptr, false);
-    auto doc = std::make_unique<carto::Doc>();
-    doc->world = std::move(w);
-    if (!v.extra.isEmpty()) doc->layersFromJson(v.extra);
-    doc->ensureInfo();
-    if (doc->info->defs.empty()) return;   // mapa sem território: não tem o que mostrar na ficha
-    m_doc = std::move(doc);
-    m_mapId = id;
     m_file = file;
     m_stamp = QFileInfo(file).lastModified();
-    m_canvas->setTerrainStyle(v.style);
-    m_canvas->setHour(v.hour, true);
+    if (had && m_doc) m_ok = true;
+    else {
+        // só o cabeçalho, sem refazer o mundo: mapa sem território não tem o que mostrar na ficha
+        QFile f(file);
+        if (!f.open(QIODevice::ReadOnly)) return;
+        QDataStream ds(&f);
+        ds.setVersion(QDataStream::Qt_6_5);
+        quint32 magic = 0, version = 0;
+        QByteArray json;
+        ds >> magic >> version >> json;
+        const QJsonObject layers = QJsonDocument::fromJson(json).object().value(QStringLiteral("layers")).toObject();
+        if (layers.contains(QStringLiteral("realms")) && layers.value(QStringLiteral("realms")).toObject().value(QStringLiteral("defs")).toArray().isEmpty()) return;
+        m_loading = true;
+        m_wait->show();
+        m_wait->raise();
+        layoutOverlays();
+    }
+    const QPointer<CriadorMap> self(this);
+    const QString root = m_root;
+    QThreadPool::globalInstance()->start([self, root, id, token]() {
+        carto::Store s;
+        s.setProjectRoot(root);
+        s.loadManifest();
+        auto doc = std::make_shared<carto::Doc>();
+        carto::MapViewState v;
+        if (s.loadMap(id, doc->world, v)) {
+            if (!v.extra.isEmpty()) doc->layersFromJson(v.extra);
+            doc->ensureInfo();
+            if (doc->info->defs.empty()) doc.reset();
+        } else doc.reset();
+        QMetaObject::invokeMethod(qApp, [self, doc, id, style = v.style, mode = v.mode, hour = v.hour, token]() {
+            if (!self || token != self->m_loadToken) return;
+            self->adopt(doc, id, style, mode, hour);
+        }, Qt::QueuedConnection);
+    });
+}
+void CriadorMap::adopt(std::shared_ptr<carto::Doc> doc, const QString& id, const QString& style, const QString& mode, double hour)
+{
+    // no meio de um arraste, a troca espera soltar: senão a vista pula debaixo do mouse
+    if (m_canvas->dragging()) {
+        const int token = m_loadToken;
+        QTimer::singleShot(120, this, [this, doc, id, style, mode, hour, token]() { if (token == m_loadToken) adopt(doc, id, style, mode, hour); });
+        return;
+    }
+    const bool again = m_ok;
+    m_loading = m_ok = false;
+    m_wait->hide();
+    if (!doc) { layoutOverlays(); emit loaded(); return; }
+    m_canvas->waitIdle();
+    m_canvas->setDoc(nullptr, false);
+    m_doc = std::move(doc);
+    m_mapId = id;
+    m_canvas->setTerrainStyle(style);
+    m_canvas->setHour(hour, true);
     // a vista Terreno (só relevo) é a de pintar: o Mapa grava ela sozinho quando escolhe uma ferramenta de
     // pintar (até pelo botão Terreno da Mesa do cartógrafo). No Criador ela apagava nomes, estradas e
     // construções e não voltava mais (bug do Pe, 01/12): aqui o mapa é sempre o completo
-    m_fileMode = v.mode;
-    m_canvas->setMode(pickMode(v.mode));
+    m_fileMode = mode;
+    m_canvas->setMode(pickMode(mode));
     m_canvas->presetView(0, 90);
     m_canvas->setDoc(m_doc.get(), true);
     m_ok = true;
     syncVignette();
+    m_flown = false;
+    if (again) {
+        const QString at = m_focus;
+        m_focus.clear();
+        focusPlace(at, m_label, false);
+    }
+    emit loaded();
 }
 
 void CriadorMap::reloadIfChanged()
@@ -482,7 +547,6 @@ void CriadorMap::reloadIfChanged()
         return;
     }
     load();
-    if (m_ok) { m_pendingFly = true; m_flown = false; }
 }
 
 void CriadorMap::setBackdrop(const QImage& behind)
@@ -631,7 +695,7 @@ bool CriadorMap::hasPlace(const QString& placeId) { return ensureLoaded() && rea
 
 void CriadorMap::focusPlace(const QString& placeId, const QString& label, bool animate)
 {
-    if (!ensureLoaded()) return;
+    if (!ensureLoaded()) { m_label = label; return; }
     // a mesma ficha refeita (mudou um campo): o mapa fica onde o usuário deixou
     if (m_flown && placeId == m_focus && !m_pendingFly) { m_label = label; syncCrumb(); return; }
     m_flown = true;
@@ -739,6 +803,7 @@ void CriadorMap::syncCrumb()
 void CriadorMap::layoutOverlays()
 {
     m_canvas->setGeometry(rect());
+    m_wait->setGeometry(rect());
     // a Vinheta: encaixado (minimapa ou Mesa do cartógrafo); no minimapa a beirada some e o nome aparece, na Mesa só a rosa
     auto* vig = static_cast<Vignette*>(m_vig);
     vig->mini = m_docked && width() < 560;

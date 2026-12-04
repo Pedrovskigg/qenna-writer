@@ -13,6 +13,10 @@
 #include <QThreadPool>
 
 #include <algorithm>
+#include <array>
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#endif
 
 namespace galaxy {
 
@@ -104,45 +108,132 @@ struct Globes::Shell {
     int w = 0, h = 0;
     double ox = 0, oy = 0, R = 0, pitch = -9;
     Frame fr {};
-    std::vector<float> u, v;
-    std::vector<int16_t> nx, ny, nz;
+    V3 light { 9, 9, 9 };
+    const Atm* atm = nullptr;
+    // o que não muda enquanto o mundo só gira: de onde vem a cor, e o que a luz faz com ela
+    std::vector<float> u, v, lit;            // u: longitude sem o giro
+    std::vector<uint16_t> add, dl, spec;     // add: 4 por ponto, a neblina somada (x64) e o quanto passa por ela
     std::vector<uint8_t> a;
-    std::vector<QRgb> halo;   // só muda com a luz
-    V3 hl { 9, 9, 9 };
-    const Atm* hatm = nullptr;
+    std::vector<QRgb> halo;
+    std::vector<std::pair<int, int>> span;   // por linha, onde está o disco
     QImage img;
+    // o ritmo
+    double cx = 0, cy = 0, rr = 0, pt = -9;  // como foi pedido da última vez, na tela
+    qint64 movedAt = -100000;
+    double quality = 0;
 };
 
-Globes::Globes(QObject* parent) : QObject(parent) {}
-void Globes::clear() { m_tex.clear(); m_shells.clear(); m_icons.clear(); m_planes.clear(); m_galKey = 0; m_terrRev = 0xffffffffu; }
-void Globes::setBudget(double ms)
+Globes::Globes(QObject* parent) : QObject(parent) { m_clock.start(); }
+void Globes::clear() { m_tex.clear(); m_shells.clear(); m_icons.clear(); m_planes.clear(); m_rings.clear(); m_galKey = 0; m_terrRev = 0xffffffffu; }
+namespace {
+const double QSTEPS[] = { 1, .82, .66, .52, .4 };
+// O maior degrau que cabe no tempo. Esticar a pintura menor também custa (up): se nada cabe, vale o mais barato.
+double stepFor(double msFull, double up, double budget, double top)
 {
-    if (ms > 34) m_quality = std::max(.4, m_quality * .94);
-    else if (ms < 18) m_quality = std::min(1.0, m_quality * 1.01);
+    double best = top, bestMs = 1e9;
+    for (const double q : QSTEPS) {
+        if (q > top + 1e-9) continue;
+        const double ms = msFull * q * q + (q < 1 ? up : 0);
+        if (ms <= budget) return q;
+        if (ms < bestMs) { bestMs = ms; best = q; }
+    }
+    return best;
+}
+} // namespace
+void Globes::setLevel(int level)
+{
+    m_level = std::clamp(level, 0, 3);
+    m_rest = restTop();
+    m_shells.clear();
+    emit ready();
+}
+double Globes::restTop() const { return m_level == 0 ? .52 : m_level == 1 ? .82 : 1; }
+// Um mundo grande: parado sai na melhor qualidade que o computador aguenta; com a mão nele, na que acompanha a mão.
+double Globes::qualityFor(Shell& S, double cx, double cy, double R, double pitch, double mpx)
+{
+    const qint64 now = m_clock.elapsed();
+    const bool first = S.rr == 0;
+    if (std::fabs(S.cx - cx) > .3 || std::fabs(S.cy - cy) > .3 || std::fabs(S.rr - R) > .3 || std::fabs(S.pt - pitch) > 1e-4) {
+        if (!first) S.movedAt = now;
+        S.cx = cx; S.cy = cy; S.rr = R; S.pt = pitch;
+    }
+    const double top = restTop();
+    if (m_level < 3 && m_spinMs > 0 && now - m_restAt > 1500) {
+        // a folga entre descer (30 ms) e subir (16 ms) é o que impede de ficar indo e voltando
+        const double full = m_spinMs * mpx;
+        double q = m_rest;
+        if (full * q * q > 30) q = stepFor(full, m_upMs * mpx, 24, top);
+        else for (int i = 4; i >= 0; i--) if (QSTEPS[i] > m_rest + 1e-9 && QSTEPS[i] <= top + 1e-9 && full * QSTEPS[i] * QSTEPS[i] < 16) q = QSTEPS[i];
+        if (q != m_rest) { m_rest = q; m_restAt = now; }
+    }
+    m_rest = std::min(m_rest, top);
+    if (first || now - S.movedAt > 170) return m_rest;
+    const double q = m_geoMs > 0 ? stepFor(m_geoMs * mpx, m_upMs * mpx, 13, m_rest) : m_rest;
+    return std::max(q, m_level == 3 ? .66 : .4);
 }
 QString Globes::texKey(const Body& b) { return QStringLiteral("%1:%2:%3:%4").arg(int(b.body)).arg(int(b.type)).arg(b.look.seed).arg(b.texRev); }
-const Texture& Globes::textureOf(const Body& b, int w)
+// A textura pronta pra leitura: um ponto por palavra, com o brilho próprio no quarto byte.
+Globes::Skin Globes::skinOf(const Body& b, int w)
+{
+    auto t = std::make_shared<Texture>(bodyTexture(b, w, w / 2));
+    auto px = std::make_shared<std::vector<uint32_t>>(size_t(t->w) * size_t(t->h));
+    Skin k;
+    for (size_t i = 0; i < px->size(); i++) {
+        const uint8_t e = t->emi.empty() ? 0 : t->emi[i];
+        k.glows |= e > 0;
+        (*px)[i] = uint32_t(t->rgb[i * 3]) | uint32_t(t->rgb[i * 3 + 1]) << 8 | uint32_t(t->rgb[i * 3 + 2]) << 16 | uint32_t(e) << 24;
+    }
+    if (w > 256) { t->rgb = {}; t->emi = {}; }   // a pequena ainda serve os ícones
+    k.tex = t;
+    k.px = px;
+    return k;
+}
+const Globes::Skin& Globes::textureOf(const Body& b, int w)
 {
     const QString k = texKey(b);
     Tex& e = m_tex[k];
-    if (!e.best) { e.best = std::make_shared<Texture>(bodyTexture(b, 128, 64)); e.w = 128; }
+    if (!e.best.tex) { e.best = skinOf(b, 128); e.w = 128; e.small = e.best.tex; }
     if (w > e.w && w > e.pend && m_running < 2) {
         e.pend = w;
         m_running++;
         auto l = std::make_shared<Body>(lite(b));
         QPointer<Globes> self(this);
         QThreadPool::globalInstance()->start([self, l, k, w]() {
-            auto tex = std::make_shared<Texture>(bodyTexture(*l, w, w / 2));
-            QMetaObject::invokeMethod(qApp, [self, tex, k, w]() {
+            const Skin skin = skinOf(*l, w);
+            QMetaObject::invokeMethod(qApp, [self, skin, k, w]() {
                 if (!self) return;
                 self->m_running--;
                 auto it = self->m_tex.find(k);
-                if (it != self->m_tex.end()) { if (w > it->w) { it->best = tex; it->w = w; } it->pend = 0; }
+                if (it != self->m_tex.end()) { if (w > it->w) { it->best = skin; it->w = w; } if (w <= 256) it->small = skin.tex; it->pend = 0; }
                 emit self->ready();
             }, Qt::QueuedConnection);
         });
     }
-    return *e.best;
+    return e.best;
+}
+// A dos ícones fica numa gaveta à parte: a de perto, grande, não guarda o que eles leem.
+const Texture& Globes::iconTex(const Body& b, int w)
+{
+    textureOf(b, w);
+    Tex& e = m_tex[texKey(b)];
+    if (w > 128 && e.small->w < w && e.w > w && e.pend == 0 && m_running < 2) {   // pulou direto pra grande
+        e.pend = e.w;
+        m_running++;
+        const QString k = texKey(b);
+        auto l = std::make_shared<Body>(lite(b));
+        QPointer<Globes> self(this);
+        QThreadPool::globalInstance()->start([self, l, k, w]() {
+            const Skin skin = skinOf(*l, w);
+            QMetaObject::invokeMethod(qApp, [self, skin, k]() {
+                if (!self) return;
+                self->m_running--;
+                auto it = self->m_tex.find(k);
+                if (it != self->m_tex.end()) { it->small = skin.tex; it->pend = 0; }
+                emit self->ready();
+            }, Qt::QueuedConnection);
+        });
+    }
+    return *e.small;
 }
 // O grão fino é um só pra todos os mundos, feito uma vez em segundo plano.
 void Globes::ensureDetail()
@@ -166,150 +257,217 @@ void Globes::ensureDetail()
     });
 }
 
+namespace {
+// arco-tangente barato (erro de 1e-5), que é o que monta a esfera ponto a ponto
+inline float atan2Fast(float y, float x)
+{
+    const float ax = std::fabs(x), ay = std::fabs(y), hi = std::max(ax, ay);
+    if (hi == 0) return 0;
+    const float q = std::min(ax, ay) / hi, s = q * q;
+    float r = q * (0.99997726f + s * (-0.33262347f + s * (0.19354346f + s * (-0.11643287f + s * (0.05265332f + s * -0.01191911f)))));
+    if (ay > ax) r = 1.57079633f - r;
+    if (x < 0) r = 3.14159265f - r;
+    return y < 0 ? -r : r;
+}
+// quatro números de uma vez: a cor e o brilho de um ponto
+#if defined(__SSE2__) || defined(_M_X64)
+struct F4 { __m128 v; };
+inline F4 loadPx(uint32_t p) { const __m128i z = _mm_setzero_si128(); return { _mm_cvtepi32_ps(_mm_unpacklo_epi16(_mm_unpacklo_epi8(_mm_cvtsi32_si128(int(p)), z), z)) }; }
+inline F4 loadU16(const uint16_t* p) { return { _mm_cvtepi32_ps(_mm_unpacklo_epi16(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(p)), _mm_setzero_si128())) }; }
+inline F4 all(float f) { return { _mm_set1_ps(f) }; }
+inline F4 f4(float a, float b, float c, float d) { return { _mm_setr_ps(a, b, c, d) }; }
+inline F4 operator+(F4 a, F4 b) { return { _mm_add_ps(a.v, b.v) }; }
+inline F4 operator*(F4 a, F4 b) { return { _mm_mul_ps(a.v, b.v) }; }
+inline float lane3(F4 a) { return _mm_cvtss_f32(_mm_shuffle_ps(a.v, a.v, 0xff)); }
+inline QRgb pack(F4 a)
+{
+    const __m128i i = _mm_cvttps_epi32(_mm_shuffle_ps(a.v, a.v, _MM_SHUFFLE(3, 0, 1, 2)));
+    const __m128i w = _mm_packs_epi32(i, i);
+    return QRgb(_mm_cvtsi128_si32(_mm_packus_epi16(w, w))) | 0xff000000u;
+}
+#else
+struct F4 { float v[4]; };
+inline F4 loadPx(uint32_t p) { return { { float(p & 255), float((p >> 8) & 255), float((p >> 16) & 255), float(p >> 24) } }; }
+inline F4 loadU16(const uint16_t* p) { return { { float(p[0]), float(p[1]), float(p[2]), float(p[3]) } }; }
+inline F4 all(float f) { return { { f, f, f, f } }; }
+inline F4 f4(float a, float b, float c, float d) { return { { a, b, c, d } }; }
+inline F4 operator+(F4 a, F4 b) { return { { a.v[0] + b.v[0], a.v[1] + b.v[1], a.v[2] + b.v[2], a.v[3] + b.v[3] } }; }
+inline F4 operator*(F4 a, F4 b) { return { { a.v[0] * b.v[0], a.v[1] * b.v[1], a.v[2] * b.v[2], a.v[3] * b.v[3] } }; }
+inline float lane3(F4 a) { return a.v[3]; }
+inline QRgb pack(F4 a) { const auto c = [](float f) { return f <= 0 ? 0 : f >= 255 ? 255 : int(f); }; return qRgb(c(a.v[0]), c(a.v[1]), c(a.v[2])); }
+#endif
+inline uint16_t u16(double v) { return uint16_t(v <= 0 ? 0 : v >= 65535 ? 65535 : v + .5); }
+} // namespace
 void Globes::sphere(QPainter& p, const QRectF& view, const QString& slot, const Body& b, double cx, double cy, double R, const GlobeLook& look, double dpr)
 {
     if (R < 1) return;
     const double pad = R * 1.16;
     const QRectF box = QRectF(cx - pad, cy - pad, pad * 2, pad * 2).intersected(view);
     if (box.width() < 1 || box.height() < 1) return;
-    const double s = dpr * (R > 120 ? m_quality : 1);
+    auto& sh = m_shells[slot];
+    if (!sh) sh = std::make_shared<Shell>();
+    Shell& S = *sh;
+    const bool big = R > 120;
+    if (big) m_quality = qualityFor(S, cx, cy, R, look.pitch, box.width() * box.height() * dpr * dpr / 1e6);
+    QElapsedTimer cost;
+    cost.start();
+    const double s = dpr * (big ? m_quality : 1);
     const int x0 = int(std::floor(box.left() * s)), y0 = int(std::floor(box.top() * s));
     const int w = int(std::ceil(box.right() * s)) - x0, h = int(std::ceil(box.bottom() * s)) - y0;
     if (w < 1 || h < 1) return;
     const double RR = R * s, ox = cx * s - x0, oy = cy * s - y0;
     const Frame fr = globeFrame(b);
-    auto& sh = m_shells[slot];
-    if (!sh) sh = std::make_shared<Shell>();
-    Shell& S = *sh;
     const Atm* atm = atmOf(b);
     const size_t n = size_t(w) * size_t(h);
-    const bool geo = S.w != w || S.h != h || std::fabs(S.ox - ox) > .02 || std::fabs(S.oy - oy) > .02 || std::fabs(S.R - RR) > .02 || S.pitch != look.pitch || S.fr.ax != fr.ax || S.fr.e1 != fr.e1;
-    if (geo) {
-        S.w = w; S.h = h; S.ox = ox; S.oy = oy; S.R = RR; S.pitch = look.pitch; S.fr = fr;
-        S.u.resize(n); S.v.resize(n); S.nx.resize(n); S.ny.resize(n); S.nz.resize(n); S.a.resize(n); S.halo.resize(n);
-        const double sp = std::sin(look.pitch), cp = std::cos(look.pitch);
-        inRows(h, [&](int j0, int j1) {
-            for (int j = j0; j < j1; j++) {
-                const double qy = -(j + .5 - oy) / RR;
-                size_t k = size_t(j) * size_t(w);
-                for (int i = 0; i < w; i++, k++) {
-                    const double qx = (i + .5 - ox) / RR, d2 = qx * qx + qy * qy;
-                    const double a = d2 < 1.21 ? clamp((1 - std::sqrt(d2)) * RR + .5, 0, 1) : 0;
-                    S.a[k] = uint8_t(a * 255 + .5);
-                    if (a <= 0) continue;
-                    const double z = std::sqrt(std::max(0., 1 - d2));
-                    const double wy = qy * sp - z * cp, wz = qy * cp + z * sp;
-                    const double b0 = qx * fr.e1[0] + wy * fr.e1[1] + wz * fr.e1[2], b1 = qx * fr.e2[0] + wy * fr.e2[1] + wz * fr.e2[2], b2 = qx * fr.ax[0] + wy * fr.ax[1] + wz * fr.ax[2];
-                    S.u[k] = float(std::atan2(b1, b0) / TAU + .5);
-                    S.v[k] = float(.5 - std::asin(clamp(b2, -1, 1)) / PI_D);
-                    S.nx[k] = int16_t(clamp(qx, -1, 1) * 32767); S.ny[k] = int16_t(clamp(qy, -1, 1) * 32767); S.nz[k] = int16_t(z * 32767);
-                }
-            }
-        });
-        S.img = QImage(w, h, QImage::Format_ARGB32_Premultiplied);
-        S.hl = { 9, 9, 9 };
-    }
-    if (S.hl != look.light || S.hatm != atm) {
-        S.hl = look.light; S.hatm = atm;
-        const V3 L = look.light;
-        inRows(h, [&](int j0, int j1) {
-            for (int j = j0; j < j1; j++) {
-                const double qy = -(j + .5 - oy) / RR;
-                QRgb* o = S.halo.data() + size_t(j) * size_t(w);
-                for (int i = 0; i < w; i++) {
-                    o[i] = 0;
-                    if (!atm) continue;
-                    const double qx = (i + .5 - ox) / RR, d = std::sqrt(qx * qx + qy * qy);
-                    if (d <= .97 || d > 1.2) continue;
-                    const double m = std::sqrt(d * d + .0225), dd = (qx * L[0] + qy * L[1] + .15 * L[2]) / m;
-                    const double g = std::exp(-(d - 1) * 26) * smooth(-.55, .75, dd) * atm->k * .75 * smooth(.97, 1.005, d);
-                    const double r = atm->c[0] * g * 255, gg = atm->c[1] * g * 255, bb = atm->c[2] * g * 255;
-                    o[i] = qRgba(u8(r), u8(gg), u8(bb), u8(std::max({ g * .55 * 255, r, gg, bb })));
-                }
-            }
-        });
-    }
-    const Texture& tex = textureOf(b, R > 420 ? 2048 : R > 150 ? 1024 : R > 60 ? 512 : 256);
-    if (look.detail > 0) ensureDetail();
-    const std::shared_ptr<std::vector<uint8_t>> det = look.detail > 0 ? m_detail : nullptr;
     const V3 L = look.light;
-    double hx = L[0], hy = L[1], hz = L[2] + 1;
-    { const double m = std::sqrt(hx * hx + hy * hy + hz * hz); if (m > 0) { hx /= m; hy /= m; hz /= m; } }
+    const bool geo = S.w != w || S.h != h || std::fabs(S.ox - ox) > .02 || std::fabs(S.oy - oy) > .02 || std::fabs(S.R - RR) > .02 || S.pitch != look.pitch || S.fr.ax != fr.ax || S.fr.e1 != fr.e1
+                     || S.light != L || S.atm != atm;
+    if (geo) {
+        if (S.w != w || S.h != h) {
+            S.u.resize(n); S.v.resize(n); S.lit.resize(n); S.add.resize(n * 4); S.dl.resize(n); S.spec.resize(n); S.a.resize(n); S.halo.resize(n); S.span.resize(size_t(h));
+            S.img = QImage(w, h, QImage::Format_ARGB32_Premultiplied);
+        }
+        S.w = w; S.h = h; S.ox = ox; S.oy = oy; S.R = RR; S.pitch = look.pitch; S.fr = fr; S.light = L; S.atm = atm;
+        const float sp = float(std::sin(look.pitch)), cp = float(std::cos(look.pitch));
+        const auto& DT = dlTable();
+        const auto& ZT = zTable();
+        double hx = L[0], hy = L[1], hz = L[2] + 1;
+        { const double m = std::sqrt(hx * hx + hy * hy + hz * hz); if (m > 0) { hx /= m; hy /= m; hz /= m; } }
+        const float ac0 = atm ? float(atm->c[0] * 255) : 0, ac1 = atm ? float(atm->c[1] * 255) : 0, ac2 = atm ? float(atm->c[2] * 255) : 0, ak = atm ? float(atm->k) : 0;
+        const float E1[3] = { float(fr.e1[0]), float(fr.e1[1]), float(fr.e1[2]) }, E2[3] = { float(fr.e2[0]), float(fr.e2[1]), float(fr.e2[2]) }, AX[3] = { float(fr.ax[0]), float(fr.ax[1]), float(fr.ax[2]) };
+        uchar* bits = S.img.bits();
+        const qsizetype bpl = S.img.bytesPerLine();
+        inRows(h, [&](int jA, int jB) {
+            for (int j = jA; j < jB; j++) {
+                const double qyd = -(j + .5 - oy) / RR;
+                const float qy = float(qyd);
+                QRgb* out = reinterpret_cast<QRgb*>(bits + bpl * j);
+                size_t k = size_t(j) * size_t(w);
+                int first = w, last = 0;
+                for (int i = 0; i < w; i++, k++) {
+                    const double qxd = (i + .5 - ox) / RR, d2d = qxd * qxd + qyd * qyd;
+                    const float qx = float(qxd), d2 = float(d2d);
+                    QRgb halo = 0;
+                    if (atm && d2 > .94f && d2 < 1.44f) {
+                        const double d = std::sqrt(d2d), m = std::sqrt(d2d + .0225), dd = (qxd * L[0] + qyd * L[1] + .15 * L[2]) / m;
+                        const double g = std::exp(-(d - 1) * 26) * smooth(-.55, .75, dd) * atm->k * .75 * smooth(.97, 1.005, d);
+                        const double r = atm->c[0] * g * 255, gg = atm->c[1] * g * 255, bb = atm->c[2] * g * 255;
+                        halo = d <= .97 || d > 1.2 ? 0 : qRgba(u8(r), u8(gg), u8(bb), u8(std::max({ g * .55 * 255, r, gg, bb })));
+                    }
+                    S.halo[k] = halo;
+                    const double a = d2d < 1.21 ? clamp((1 - std::sqrt(d2d)) * RR + .5, 0, 1) : 0;
+                    S.a[k] = uint8_t(a * 255 + .5);
+                    if (!S.a[k]) { out[i] = halo; continue; }
+                    if (first > i) first = i;
+                    last = i + 1;
+                    const float z = std::sqrt(std::max(0.f, 1 - d2));
+                    const float wy = qy * sp - z * cp, wz = qy * cp + z * sp;
+                    const float b0 = qx * E1[0] + wy * E1[1] + wz * E1[2], b1 = qx * E2[0] + wy * E2[1] + wz * E2[2], b2 = qx * AX[0] + wy * AX[1] + wz * AX[2];
+                    S.u[k] = atan2Fast(b1, b0) * float(1 / TAU) + .5f;
+                    S.v[k] = .5f - atan2Fast(b2, std::sqrt(b0 * b0 + b1 * b1)) * float(1 / PI_D);
+                    const float nx = std::min(1.f, std::max(-1.f, qx)), ny = std::min(1.f, std::max(-1.f, qy));
+                    const float dl = float(nx * L[0] + ny * L[1] + z * L[2]);
+                    const int di = std::min(1024, std::max(0, int((dl + 1) * 512 + .5f)));
+                    const DlRow& q = DT[size_t(di)];
+                    S.dl[k] = uint16_t(di);
+                    const float nh = std::max(0.f, float(nx * hx + ny * hy + z * hz)), n2 = nh * nh, n4 = n2 * n2, n8 = n4 * n4;
+                    S.spec[k] = u16(n8 * n8 * n2 * q.specK * 65535);
+                    float inv = 1, c0 = 0, c1 = 0, c2 = 0;
+                    if (atm) {
+                        const ZRow& zr = ZT[size_t(std::min(1024, std::max(0, int(z * 1024))))];
+                        const float haze = zr.haze * ak * q.dk, e = zr.rim * ak * q.dk, k2 = q.hazeHk * haze + e, du = q.dusk * ak * 255.f;
+                        inv = 1 - haze;
+                        c0 = du * inv + ac0 * k2; c1 = du * .45f * inv + ac1 * k2; c2 = du * .18f * inv + ac2 * k2;
+                    }
+                    S.lit[k] = q.lit * inv;
+                    uint16_t* ad = S.add.data() + k * 4;
+                    ad[0] = u16(c0 * 64); ad[1] = u16(c1 * 64); ad[2] = u16(c2 * 64); ad[3] = u16(std::max(0.f, inv) * 65535);
+                }
+                S.span[size_t(j)] = { first, last };
+            }
+        });
+    }
+    const Skin& skin = textureOf(b, R > 700 && m_level == 3 ? 4096 : R > 420 && m_level > 0 ? 2048 : R > 150 ? 1024 : R > 60 ? 512 : 256);
+    const Texture& tex = *skin.tex;
+    const bool wantDet = look.detail > 0 && m_level > 0;
+    if (wantDet) ensureDetail();
+    const std::shared_ptr<std::vector<uint8_t>> det = wantDet ? m_detail : nullptr;
     const auto& DT = dlTable();
-    const auto& ZT = zTable();
     const int tw = tex.w, th = tex.h;
-    const uint8_t* rgb = tex.rgb.data();
-    const bool hasSpec = !tex.spec.empty(), hasCity = !tex.city.empty();
-    const double du0 = look.spin / TAU;
-    const float ac0 = atm ? float(atm->c[0] * 255) : 0, ac1 = atm ? float(atm->c[1] * 255) : 0, ac2 = atm ? float(atm->c[2] * 255) : 0, ak = atm ? float(atm->k) : 0;
-    const float detK = float(look.detail) * .26f / 255.f;
+    const uint32_t* rgb = skin.px->data();
+    const bool glows = skin.glows, hasSpec = !tex.spec.empty(), hasCity = !tex.city.empty();
+    double turn = look.spin / TAU;
+    turn -= std::floor(turn);
+    const float du0 = float(turn), detK = float(look.detail) * .26f / 255.f;
     uchar* bits = S.img.bits();
     const qsizetype bpl = S.img.bytesPerLine();
-    constexpr float i16 = 1.f / 32767.f;
     inRows(h, [&](int jA, int jB) {
         for (int j = jA; j < jB; j++) {
             QRgb* out = reinterpret_cast<QRgb*>(bits + bpl * j);
-            size_t k = size_t(j) * size_t(w);
-            for (int i = 0; i < w; i++, k++) {
+            const auto [i0, i1] = S.span[size_t(j)];
+            size_t k = size_t(j) * size_t(w) + size_t(i0);
+            for (int i = i0; i < i1; i++, k++) {
                 const int a = S.a[k];
-                if (!a) { out[i] = S.halo[k]; continue; }
-                double u = double(S.u[k]) + du0;
-                u -= std::floor(u);
+                if (!a) continue;
+                float u = S.u[k] + du0;
+                if (u >= 1) u -= 1;
                 const float v = S.v[k];
-                const float fu = float(u) * tw - .5f, fv = std::min(std::max(v * th - .5f, 0.f), th - 1.001f);
-                const int i0 = int(std::floor(fu)), j0 = int(fv);
-                const float dx = fu - i0, dy = fv - j0;
-                const int ia = i0 < 0 ? tw - 1 : i0 >= tw ? 0 : i0, ib = ia + 1 >= tw ? 0 : ia + 1;
-                const uint8_t* A = rgb + size_t(j0 * tw + ia) * 3; const uint8_t* B = rgb + size_t(j0 * tw + ib) * 3;
-                const uint8_t* C = rgb + size_t((j0 + 1) * tw + ia) * 3; const uint8_t* D = rgb + size_t((j0 + 1) * tw + ib) * 3;
-                const float w00 = (1 - dx) * (1 - dy), w10 = dx * (1 - dy), w01 = (1 - dx) * dy, w11 = dx * dy;
-                float r = A[0] * w00 + B[0] * w10 + C[0] * w01 + D[0] * w11;
-                float g = A[1] * w00 + B[1] * w10 + C[1] * w01 + D[1] * w11;
-                float bl = A[2] * w00 + B[2] * w10 + C[2] * w01 + D[2] * w11;
-                const size_t idx = size_t((dy < .5f ? j0 : j0 + 1) * tw + (dx < .5f ? ia : ib));
+                const float fu = u * tw - .5f, fv = std::min(std::max(v * th - .5f, 0.f), th - 1.001f);
+                const int x = fu < 0 ? -1 : int(fu), y = int(fv);
+                const float dx = fu - x, dy = fv - y;
+                const int ia = x < 0 ? tw - 1 : x >= tw ? 0 : x, ib = ia + 1 >= tw ? 0 : ia + 1;
+                const uint32_t *T0 = rgb + size_t(y) * size_t(tw), *T1 = T0 + tw;
+                F4 c = loadPx(T0[ia]) * all((1 - dx) * (1 - dy)) + loadPx(T0[ib]) * all(dx * (1 - dy)) + loadPx(T1[ia]) * all((1 - dx) * dy) + loadPx(T1[ib]) * all(dx * dy);
+                float lit = S.lit[k];
                 if (det) {
                     const int di = std::min(DET_W - 1, int(u * DET_W)), dj = std::min(DET_H - 1, std::max(0, int(v * DET_H)));
-                    const float m = 1.f + (float((*det)[size_t(dj) * DET_W + size_t(di)]) - 127.5f) * detK;
-                    r *= m; g *= m; bl *= m;
+                    lit *= 1.f + (float((*det)[size_t(dj) * DET_W + size_t(di)]) - 127.5f) * detK;
                 }
-                const float nx = S.nx[k] * i16, ny = S.ny[k] * i16, nz = S.nz[k] * i16;
-                const float dl = float(nx * L[0] + ny * L[1] + nz * L[2]);
-                const DlRow& q = DT[size_t(std::min(1024, std::max(0, int((dl + 1) * 512 + .5f))))];
-                const float em = (tex.emi[idx] / 255.f) * (1 - q.day * .65f) * 1.3f;
-                r *= q.lit + em; g *= q.lit + em * .8f; bl *= q.lit + em * .6f;
-                if (hasSpec && q.specK > 0) {
-                    const float sm = tex.spec[idx] / 255.f, nh = std::max(0.f, float(nx * hx + ny * hy + nz * hz));
-                    if (sm > 0) { const float n2 = nh * nh, n4 = n2 * n2, n8 = n4 * n4, sp = n8 * n8 * n2 * q.specK * sm * 255.f; r += sp; g += sp * .97f; bl += sp * .9f; }
+                const uint16_t* ad = S.add.data() + k * 4;
+                F4 o = loadU16(ad) * all(1 / 64.f);
+                if (glows) {
+                    const float em = lane3(c) * (1.3f / 255.f / 65535.f) * (1 - DT[S.dl[k]].day * .65f) * ad[3];
+                    o = o + c * f4(lit + em, lit + em * .8f, lit + em * .6f, 0);
+                } else o = o + c * all(lit);
+                if (hasSpec && S.spec[k]) {
+                    const uint8_t sm = tex.spec[size_t((dy < .5f ? y : y + 1) * tw + (dx < .5f ? ia : ib))];
+                    if (sm) { const float q = S.spec[k] * (1 / 65535.f) * sm * ad[3] * (1 / 65535.f); o = o + f4(q, q * .97f, q * .9f, 0); }
                 }
-                if (atm) { const float du = q.dusk * ak * 255.f; r += du; g += du * .45f; bl += du * .18f; }
-                if (hasCity && q.night > 0) {
-                    const int cw = tex.cw, ch = tex.ch;
-                    const float cu = float(u) * cw - .5f, cv = std::min(std::max(v * ch - .5f, 0.f), ch - 1.001f);
-                    const int a0 = int(std::floor(cu)), b0 = int(cv);
-                    const float ex = cu - a0, ey = cv - b0;
-                    const int ca = a0 < 0 ? cw - 1 : a0 >= cw ? 0 : a0, cb = ca + 1 >= cw ? 0 : ca + 1;
-                    const uint8_t* cm = tex.city.data();
-                    const float c = ((cm[b0 * cw + ca] * (1 - ex) + cm[b0 * cw + cb] * ex) * (1 - ey) + (cm[(b0 + 1) * cw + ca] * (1 - ex) + cm[(b0 + 1) * cw + cb] * ex) * ey) / 255.f;
-                    if (c > 0) { const float kk = std::min(1.f, c * 1.45f) * q.night * 255.f; r += kk; g += kk * (.64f + .28f * c); bl += kk * (.28f + .36f * c); }
+                if (hasCity) {
+                    const float night = DT[S.dl[k]].night;
+                    if (night > 0) {
+                        const int cw = tex.cw, ch = tex.ch;
+                        const float cu = u * cw - .5f, cv = std::min(std::max(v * ch - .5f, 0.f), ch - 1.001f);
+                        const int a0 = cu < 0 ? -1 : int(cu), bb = int(cv);
+                        const float ex = cu - a0, ey = cv - bb;
+                        const int ca = a0 < 0 ? cw - 1 : a0 >= cw ? 0 : a0, cb = ca + 1 >= cw ? 0 : ca + 1;
+                        const uint8_t* cm = tex.city.data();
+                        const float q = ((cm[bb * cw + ca] * (1 - ex) + cm[bb * cw + cb] * ex) * (1 - ey) + (cm[(bb + 1) * cw + ca] * (1 - ex) + cm[(bb + 1) * cw + cb] * ex) * ey) / 255.f;
+                        if (q > 0) { const float kk = std::min(1.f, q * 1.45f) * night * 255.f * ad[3] * (1 / 65535.f); o = o + f4(kk, kk * (.64f + .28f * q), kk * (.28f + .36f * q), 0); }
+                    }
                 }
-                if (atm) {
-                    const ZRow& zr = ZT[size_t(std::min(1024, std::max(0, int(nz * 1024))))];
-                    const float haze = zr.haze * ak * q.dk;
-                    r += (ac0 * q.hazeHk - r) * haze; g += (ac1 * q.hazeHk - g) * haze; bl += (ac2 * q.hazeHk - bl) * haze;
-                    const float e = zr.rim * ak * q.dk;
-                    r += ac0 * e; g += ac1 * e; bl += ac2 * e;
-                }
-                const int R8 = r > 255 ? 255 : int(r), G8 = g > 255 ? 255 : int(g), B8 = bl > 255 ? 255 : int(bl);
-                if (a == 255) { out[i] = qRgb(R8, G8, B8); continue; }
+                const QRgb rgb8 = pack(o);
+                if (a == 255) { out[i] = rgb8; continue; }
                 const QRgb H = S.halo[k];
                 const int na = 255 - a;
-                out[i] = qRgba((R8 * a + qRed(H) * na) / 255, (G8 * a + qGreen(H) * na) / 255, (B8 * a + qBlue(H) * na) / 255, std::min(255, a + qAlpha(H) * na / 255));
+                out[i] = qRgba((qRed(rgb8) * a + qRed(H) * na) / 255, (qGreen(rgb8) * a + qGreen(H) * na) / 255, (qBlue(rgb8) * a + qBlue(H) * na) / 255, std::min(255, a + qAlpha(H) * na / 255));
             }
         }
     });
+    if (big) {   // quanto custou, por milhão de pontos
+        const double ms = cost.nsecsElapsed() / 1e6 / std::max(.02, double(n) / 1e6);
+        double& e = geo ? m_geoMs : m_spinMs;
+        e = e <= 0 ? ms : e + (std::min(ms, e * 2) - e) * .12;
+    }
     p.save();
-    p.setRenderHint(QPainter::SmoothPixmapTransform, true);
+    const bool stretch = std::fabs(s - dpr) > 1e-6;
+    p.setRenderHint(QPainter::SmoothPixmapTransform, stretch);
+    cost.restart();
     p.drawImage(QRectF(x0 / s, y0 / s, w / s, h / s), S.img);
+    if (stretch && big) {
+        const double ms = cost.nsecsElapsed() / 1e6 / std::max(.02, box.width() * box.height() * dpr * dpr / 1e6);
+        m_upMs += (std::min(ms, m_upMs * 2) - m_upMs) * .12;
+    }
     p.restore();
 }
 
@@ -332,6 +490,16 @@ void Globes::rings(QPainter& p, const Body& b, double cx, double cy, double R, d
     const int x0 = int(std::floor(box.left() * s)), y0 = int(std::floor(box.top() * s));
     const int w = int(std::ceil(box.right() * s)) - x0, h = int(std::ceil(box.bottom() * s)) - y0;
     if (w < 1 || h < 1) return;
+    const QString rk = texKey(b) + QLatin1Char(front ? 'f' : 'b') + QLatin1Char(R > 120 ? 'B' : 's');
+    const std::array<double, 10> sig { A[0], A[1], A[2], B[0], B[1], B[2], cx * s - x0, cy * s - y0, R * s, s };
+    RingImg& kept = m_rings[rk];
+    if (kept.sig == sig && kept.img.width() == w && kept.img.height() == h) {
+        p.save();
+        p.setRenderHint(QPainter::SmoothPixmapTransform, std::fabs(s - dpr) > 1e-6);
+        p.drawImage(QRectF(x0 / s, y0 / s, w / s, h / s), kept.img);
+        p.restore();
+        return;
+    }
     const int N = std::max(8, std::min(72, int(span / 3 + .5)));
     struct Acc { float a, r, g, b; };
     std::vector<Acc> acc(size_t(N) + 1, Acc { 0, 0, 0, 0 });
@@ -348,7 +516,8 @@ void Globes::rings(QPainter& p, const Body& b, double cx, double cy, double R, d
     QImage img(w, h, QImage::Format_ARGB32_Premultiplied);
     uchar* bits = img.bits();
     const qsizetype bpl = img.bytesPerLine();
-    const double lo2 = (in * .9) * (in * .9);
+    const double lo2 = (in * .9) * (in * .9), far = std::sqrt(c0 * c0 + c1 * c1 + s0 * s0 + s1 * s1),   // nenhum ponto cobre mais anel que isto
+                 hi2 = (out + far) * (out + far), low2 = in > far ? (in - far) * (in - far) : 0;
     inRows(h, [&](int j0, int j1) {
         const auto at = [&](double t) {
             t = t < 0 ? 0 : t > N ? N : t;
@@ -363,7 +532,7 @@ void Globes::rings(QPainter& p, const Body& b, double cx, double cy, double R, d
             for (int i = 0; i < w; i++) {
                 o[i] = 0;
                 const double qx = i + .5 - ox, c = qx * c0 + qy * c1, d = qx * s0 + qy * s1, r2 = c * c + d * d;
-                if ((A[2] * c + B[2] * d >= 0) != front) continue;
+                if ((A[2] * c + B[2] * d >= 0) != front || r2 > hi2 || r2 < low2) continue;
                 const double r = std::sqrt(r2);
                 if (r <= 0) continue;
                 // quanto do anel cabe neste pixel
@@ -382,6 +551,7 @@ void Globes::rings(QPainter& p, const Body& b, double cx, double cy, double R, d
     p.setRenderHint(QPainter::SmoothPixmapTransform, true);
     p.drawImage(QRectF(x0 / s, y0 / s, w / s, h / s), img);
     p.restore();
+    if (R > 120) { kept.sig = sig; kept.img = img; }
 }
 
 void Globes::starGlow(QPainter& p, double x, double y, double r, const QColor& c)
@@ -409,7 +579,7 @@ QImage Globes::starBall(const QColor& c, int px, double dpr)
 QImage Globes::ball(const Body& b, int px, double dpr, bool withRings)
 {
     const bool rg = withRings && b.rings;
-    const Texture& tex = textureOf(b, px > 24 ? 256 : 128);
+    const Texture& tex = iconTex(b, px > 24 ? 256 : 128);
     const QString k = QStringLiteral("%1|%2|%3|%4|%5").arg(texKey(b)).arg(px).arg(dpr).arg(rg).arg(tex.w);
     auto it = m_icons.constFind(k);
     if (it != m_icons.constEnd()) return it.value();
@@ -484,12 +654,57 @@ void Globes::buildTerr(Doc& d)
         m_terrC.push_back(QColor(r->color)); m_terrK.push_back(r->key);
     }
     if (F.empty()) return;
+    // A forma pintada pode ter centenas de pinceladas: cada uma só faz conta em volta dela, e o resto da peça (as bolhas)
+    // entra depois. A torção da borda é sempre a mesma, fica guardada.
+    const auto wx = [](int i) { return (i + .5) / TERR_N * 2.3 - 1.15; };
+    const auto wy = [](int j) { return 1.15 - (j + .5) / TERR_N * 2.3; };
+    std::vector<std::vector<float>> drawn(F.size());
+    static std::vector<float> bend;
+    for (size_t q = 0; q < F.size(); q++) {
+        if (!F[q].hard) continue;
+        if (bend.empty()) {
+            bend.resize(size_t(TERR_N) * TERR_N * 2);
+            inRows(TERR_N, [&](int j0, int j1) {
+                for (int j = j0; j < j1; j++) for (int i = 0; i < TERR_N; i++) {
+                    double x = wx(i), y = wy(j);
+                    terrWarp(x, y);
+                    const size_t k = (size_t(j) * TERR_N + size_t(i)) * 2;
+                    bend[k] = float(x); bend[k + 1] = float(y);
+                }
+            });
+        }
+        drawn[q].assign(size_t(TERR_N) * TERR_N, 1e9f);
+        std::vector<float>& g = drawn[q];
+        for (const auto& s : F[q].stamps) {
+            const float sx = float(s[0]), sy = float(s[1]), sr = float(std::fabs(s[2]));
+            const double R = double(sr) + .09 + TERR_WARP;
+            const int i0 = std::max(0, int((s[0] - R + 1.15) / 2.3 * TERR_N)), i1 = std::min(TERR_N - 1, int((s[0] + R + 1.15) / 2.3 * TERR_N) + 1);
+            const int j0 = std::max(0, int((1.15 - s[1] - R) / 2.3 * TERR_N)), j1 = std::min(TERR_N - 1, int((1.15 - s[1] + R) / 2.3 * TERR_N) + 1);
+            for (int j = j0; j <= j1; j++) {
+                float* line = g.data() + size_t(j) * TERR_N;
+                const float* b = bend.data() + size_t(j) * TERR_N * 2;
+                for (int i = i0; i <= i1; i++) {
+                    const float u = b[i * 2] - sx, v = b[i * 2 + 1] - sy, d = std::sqrt(u * u + v * v) - sr;
+                    line[i] = s[2] > 0 ? std::min(line[i], d) : std::max(line[i], -d);
+                }
+            }
+        }
+        F[q].stamps.clear();
+    }
     inRows(TERR_N, [&](int j0, int j1) {
         for (int j = j0; j < j1; j++) for (int i = 0; i < TERR_N; i++) {
             const double x = (i + .5) / TERR_N * 2.3 - 1.15, y = 1.15 - (j + .5) / TERR_N * 2.3;
             double best = 1e9;
             size_t bi = 0;
-            for (size_t q = 0; q < F.size(); q++) { const double dd = terrDist(F[q], x, y); if (dd < best) { best = dd; bi = q; } }
+            for (size_t q = 0; q < F.size(); q++) {
+                if (F[q].hard) {
+                    double dd = double(drawn[q][size_t(j) * TERR_N + size_t(i)]);
+                    if (!F[q].pts.empty()) dd = std::min(dd, terrDist(F[q], x, y));
+                    if (dd < best) { best = dd; bi = q; }
+                    continue;
+                }
+                const double dd = terrDist(F[q], x, y); if (dd < best) { best = dd; bi = q; }
+            }
             const size_t k = size_t(j) * TERR_N + size_t(i);
             m_terrI[k] = uint8_t(bi);
             m_terrV[k] = uint8_t(u8((.5 - best / .16) * 255));
@@ -498,7 +713,16 @@ void Globes::buildTerr(Doc& d)
 }
 void Globes::plane(QPainter& p, const QRectF& rect, const Cam& c, Doc& d, const QString& hiRegion, double veil, double dpr, const QString& slot)
 {
-    const double q = dpr * (rect.width() > 500 ? m_quality : 1);
+    // andando, sai com menos pontos se o computador não acompanha; parou, sai inteira
+    const bool large = rect.width() > 500;
+    const qint64 now = m_clock.elapsed();
+    if (large) {
+        const QString pose = QStringLiteral("%1|%2|%3|%4|%5").arg(c.x, 0, 'f', 5).arg(c.y, 0, 'f', 5).arg(c.span, 0, 'f', 5).arg(c.tilt, 0, 'f', 4).arg(c.rot, 0, 'f', 4);
+        if (pose != m_planePose) { m_planePose = pose; m_planeMovedAt = now; }
+        const double full = m_planeMs * rect.width() * rect.height() * dpr * dpr / 1e6;
+        m_planeQ = now - m_planeMovedAt < 170 && m_planeMs > 0 ? std::max(.52, stepFor(full, m_upMs * rect.width() * rect.height() * dpr * dpr / 1e6, 18, 1)) : 1;
+    }
+    const double q = dpr * (large ? m_planeQ : 1);
     const int W = std::max(1, int(rect.width() * q)), H = std::max(1, int(rect.height() * q));
     if (m_galKey != d.galImg.cacheKey()) {
         m_galKey = d.galImg.cacheKey();
@@ -531,6 +755,8 @@ void Globes::plane(QPainter& p, const QRectF& rect, const Cam& c, Doc& d, const 
         int hi = -1;
         for (size_t i = 0; i < m_terrK.size(); i++) if (m_terrK[i] == hiRegion) hi = int(i);
         const bool terr = !m_terrK.empty();
+        QElapsedTimer cost;
+        cost.start();
         uchar* bits = out.img.bits();
         const qsizetype bpl = out.img.bytesPerLine();
         const double cell = std::max(1., 2 * q);
@@ -538,12 +764,16 @@ void Globes::plane(QPainter& p, const QRectF& rect, const Cam& c, Doc& d, const 
             for (int j = j0; j < j1; j++) {
                 QRgb* o = reinterpret_cast<QRgb*>(bits + bpl * j);
                 const double sy = -((j + .5) - H / 2.) / Z, den = ct - sy * st / dist;
+                int lastC = -1;
+                double star = 0;
                 for (int i = 0; i < W; i++) {
                     double r = 3, g = 4, b = 7.6;
-                    {   // o chuvisco de estrelas do fundo
-                        const double h0 = std::sin(std::floor(i / cell) * 12.9898 + std::floor(j / cell) * 78.233) * 43758.5453, f = h0 - std::floor(h0);
-                        if (f > .9965) { const double k = (f - .9965) * 180 * 255; r += .5 * k; g += .55 * k; b += .65 * k; }
+                    if (const int ci = int(i / cell); ci != lastC) {   // o chuvisco de estrelas do fundo
+                        lastC = ci;
+                        const double h0 = std::sin(ci * 12.9898 + std::floor(j / cell) * 78.233) * 43758.5453, f = h0 - std::floor(h0);
+                        star = f > .9965 ? (f - .9965) * 180 * 255 : 0;
                     }
+                    if (star > 0) { r += .5 * star; g += .55 * star; b += .65 * star; }
                     if (den > .02) {
                         const double sx = (i + .5 - W / 2.) / Z, v = sy / den, w = 1 + v * st / dist, uu = sx * w;
                         const double x = uu * cr + v * sr + c.x, y = -uu * sr + v * cr + c.y, U = (x + 1.15) / 2.3, V = (1.15 - y) / 2.3;
@@ -587,6 +817,10 @@ void Globes::plane(QPainter& p, const QRectF& rect, const Cam& c, Doc& d, const 
                 }
             }
         });
+        if (large) {
+            const double ms = cost.nsecsElapsed() / 1e6 / std::max(.02, double(W) * H / 1e6);
+            m_planeMs = m_planeMs <= 0 ? ms : m_planeMs + (std::min(ms, m_planeMs * 2) - m_planeMs) * .12;
+        }
     }
     p.save();
     p.setRenderHint(QPainter::SmoothPixmapTransform, true);

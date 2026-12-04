@@ -1,4 +1,6 @@
 #include "GalaxyPanel.h"
+
+#include "GalaxyProclaim.h"
 #include "../carto/CartoPanel.h"
 #include "GalaxyCaderno.h"
 #include "GalaxyLivre.h"
@@ -316,7 +318,13 @@ void Panel::buildUi()
     m_toastUndo->setCursor(Qt::PointingHandCursor);
     m_toastUndo->setFocusPolicy(Qt::NoFocus);
     connect(m_toastUndo, &QPushButton::clicked, m_canvas, &Canvas::undo);
-    tsl->addWidget(m_toastText); tsl->addWidget(m_toastUndo);
+    m_toastOpen = new QPushButton(tr("Abrir a ficha"), m_toast);
+    m_toastOpen->setObjectName(QStringLiteral("gmLink"));
+    m_toastOpen->setCursor(Qt::PointingHandCursor);
+    m_toastOpen->setFocusPolicy(Qt::NoFocus);
+    connect(m_toastOpen, &QPushButton::clicked, this, [this]() { m_toast->hide(); const QString k = m_toastKey; QTimer::singleShot(0, this, [this, k]() { if (openSheet) openSheet(k, false); }); });
+    m_toastOpen->hide();
+    tsl->addWidget(m_toastText); tsl->addWidget(m_toastOpen); tsl->addWidget(m_toastUndo);
     m_toast->hide();
     m_toastTimer = new QTimer(this);
     m_toastTimer->setSingleShot(true);
@@ -364,6 +372,7 @@ void Panel::buildUi()
     buildPeek();
     buildBuildBar();
     buildRealmDock();
+    buildProclaim();
 
     m_ring = new carto::Ring(this);
     m_ring->setItems({
@@ -436,6 +445,8 @@ void Panel::buildSettings()
     m_lyOrb = check(tr("Órbitas"), [this](bool on) { m_canvas->ly.orb = on; m_canvas->docChanged(); syncUi(); });
     m_lySprites = check(tr("Estações e colossos (S)"), [this](bool on) { setSpritesOn(on); });
     m_lyFrame = check(tr("Moldura da galáxia"), [this](bool on) { m_canvas->frameOn = on; m_canvas->docChanged(); syncUi(); });
+    m_lyOnly = check(tr("Só meus territórios"), [this](bool on) { setOnlyMine(on); });
+    m_lyOnly->setToolTip(tr("Esconde os sistemas que estão fora dos territórios e não têm nenhum mundo na sua história"));
     m_lyPeek = check(tr("Prévia ao passar o mouse"), [this](bool on) { setPeekOn(on); });
     m_organicBtn = check(tr("Semeação Orgânica"), [this](bool on) { setOrganic(on); });
     m_organicBtn->setToolTip(tr("As galáxias por padrão possuem centenas de sistemas. Com essa opção ativa, o mapa galáctico irá revelar apenas os sistemas tocados pelos territórios conforme eles são desenhados, gerando menos ruído visual e lugares \"vazios\" na sua galáxia."));
@@ -654,6 +665,17 @@ void Panel::applyTheme()
         "QToolButton#gmFmt { background: transparent; border: none; border-radius: 6px; color: %6; font-size: 13px; padding: 3px 8px; }"
         "QToolButton#gmFmt:hover { background: %9; color: %3; }"
         "QPushButton#gmNameEdit { }"
+        "QFrame#gmProclaim { background: %1; border: none; border-left: 1px solid %2; }"
+        "QLabel#gmProTitle { color: %7; font-family: 'Alegreya', Georgia, serif; font-size: 25px; font-weight: 700; background: transparent; }"
+        "QLabel#gmProSub { color: %6; font-size: 13.5px; background: transparent; }"
+        "QFrame#gmProTray { background: %4; border: none; border-top: 1px solid %2; }"
+        "QFrame#gmProChip { background: %1; border: 1px solid %2; border-radius: 16px; }"
+        "QLineEdit#gmProName { background: transparent; border: none; border-radius: 4px; color: %3; font-size: 13.5px; font-weight: 600; padding: 2px 3px; }"
+        "QLineEdit#gmProName:focus { background: %11; }"
+        "QPushButton#gmProLater { background: transparent; border: 1px solid %2; border-radius: 9px; color: %3; font-size: 13px; font-weight: 600; padding: 8px 14px; }"
+        "QPushButton#gmProLater:hover { border-color: %5; }"
+        "QPushButton#cartoGo:disabled { background: %4; color: %10; }"
+        "QPushButton#gmProPill { background: %5; color: %12; border: none; border-radius: 9px; font-size: 13px; font-weight: 700; padding: 9px 14px; }"
         "QLineEdit#gmNameEdit { background: %1; border: 1px solid %5; border-radius: 8px; color: %3; font-size: 13px; font-weight: 600; padding: 5px 8px; }"
         "QToolButton#gmCard { background: transparent; border: 1px solid transparent; border-radius: 10px; color: %6; font-size: 11px; padding: 4px; }"
         "QToolButton#gmCard:hover { background: %4; color: %3; }"
@@ -666,6 +688,8 @@ void Panel::applyTheme()
     if (m_toolBtn) m_toolBtn->setIcon(carto::icon(QStringLiteral("ring"), ink, a));
     if (auto* sb = static_cast<ScaleBar*>(m_scaleBar)) sb->color = muted;
     if (m_caderno) m_caderno->applyTheme();
+    if (m_proclaim) m_proclaim->applyTheme();
+    if (m_pill) m_pill->setIcon(carto::icon(QStringLiteral("galPlanet"), Theme::readableTextOn(a), Theme::readableTextOn(a), 16));
     if (m_livre) m_livre->applyTheme();
     syncUi();
     if (isOpen()) { m_artCache.clear(); renderBuildBar(); renderPanel(true); }
@@ -685,13 +709,34 @@ bool Panel::openFile(const QString& path, const QString& name)
     m_path = path;
     m_name = name;
     stampFile();
+    settleDoc(root);
+    return true;
+}
+void Panel::openDoc(Doc&& d, const QJsonObject& root, const QString& path, const QString& name, const QDateTime& stamp, qint64 size)
+{
+    const bool same = isOpen() && m_path == path;
+    const QString sel = same ? m_canvas->sel : QString();
+    const Canvas::Cam cam = m_canvas->cam;
+    const bool livre = same && livreShown();
+    closeMap();
+    m_doc = std::move(d);
+    m_path = path;
+    m_name = name;
+    m_unsaved = false;
+    m_stamp = stamp;
+    m_stampSize = size;
+    settleDoc(root);
+    if (same) keepView(cam, sel, livre);
+}
+void Panel::settleDoc(const QJsonObject& root)
+{
     const QString given = m_doc.userNames.value(QStringLiteral("GAL"));   // o Criador de Mundos também dá nome à galáxia
     if (!given.isEmpty() && given != m_name) setMapName(given);
     afterOpen();
     if (m_doc.opts.free) openLivre(QString());
     const QJsonObject v = root[QStringLiteral("ui")].toObject();
+    m_canvas->onlyMine = v[QStringLiteral("only")].toBool() && !m_doc.opts.free;
     if (v.contains(QStringLiteral("view"))) { const QString vw = v[QStringLiteral("view")].toString(); setViewMode(vw == QLatin1String("full") || vw == QLatin1String("atlas") || vw == QLatin1String("terrain") || skinOf(vw) ? vw : QStringLiteral("full")); }
-    return true;
 }
 void Panel::startNew(const GalOpts& opts, const QString& path, const QString& name)
 {
@@ -762,6 +807,9 @@ void Panel::afterOpen()
 void Panel::closeMap()
 {
     if (livreShown()) { m_livre->closeIt(); m_livre->hide(); m_canvas->setUpdatesEnabled(true); }
+    closeProclaim(false);
+    m_later.clear(); m_laterRealm.clear();
+    if (m_pill) m_pill->hide();
     if (m_saveTimer->isActive() || !m_path.isEmpty()) saveNow();
     m_canvas->setDoc(nullptr);
     m_doc = Doc();
@@ -822,6 +870,30 @@ void Panel::setEmbedded()
     applyTheme();
     positionOverlays();
 }
+void Panel::startPaint(const QString& key)
+{
+    if (!isOpen() || m_doc.opts.free) return;
+    if (livreShown()) closeLivre();
+    if (!m_canvas->focusKey.isEmpty()) m_canvas->setFocus2(QString());
+    m_canvas->ly.terr = true;
+    m_canvas->realmMode = RealmMode::Paint;
+    m_dockUser = false;
+    if (key.isEmpty()) newRealm();
+    else {
+        const Ref o = m_doc.resolve(key);
+        if (o.kind != RefKind::Region) return;
+        m_canvas->realmActive = key;
+        // pintar pede a galáxia quase de cima, com o território (se já tem forma) à vista
+        double x = 0, y = 0, z = 0;
+        const bool shown = regionShown(*o.region, *m_doc.gal);
+        m_canvas->frameOfKey(shown ? key : QStringLiteral("GAL"), x, y, z);
+        m_canvas->flyTo(x, y, std::max(m_canvas->fitZ(), z * .55), 700);
+    }
+    m_canvas->setTilt(std::min(m_canvas->cam.tilt, .35), m_canvas->cam.yaw);
+    setTool(QStringLiteral("realm"));
+    m_canvas->setFocus();
+    if (!m_nameRealm.isEmpty()) renderRealmDock();
+}
 QString Panel::selectedKey() const { return isOpen() ? m_canvas->sel : QString(); }
 void Panel::revealKey(const QString& key)
 {
@@ -838,7 +910,10 @@ void Panel::reloadIfChanged()
     const QString path = m_path, name = m_name, sel = m_canvas->sel;
     const Canvas::Cam cam = m_canvas->cam;
     const bool livre = livreShown();
-    if (!openFile(path, name)) return;
+    if (openFile(path, name)) keepView(cam, sel, livre);
+}
+void Panel::keepView(const Canvas::Cam& cam, const QString& sel, bool livre)
+{
     m_canvas->cam = cam;
     if (m_doc.resolve(sel)) m_canvas->select(sel, false);
     if (livre) openLivre(m_doc.resolve(sel) ? sel : QString());
@@ -857,9 +932,10 @@ void Panel::saveNow()
     QJsonObject o = m_doc.toJson();
     QJsonObject ui;
     ui[QStringLiteral("view")] = m_canvas->view;
+    if (m_canvas->onlyMine) ui[QStringLiteral("only")] = true;
     o[QStringLiteral("ui")] = ui;
     QSaveFile f(m_path);
-    if (f.open(QIODevice::WriteOnly)) { f.write(QJsonDocument(o).toJson(QJsonDocument::Compact)); if (f.commit()) stampFile(); }
+    if (f.open(QIODevice::WriteOnly)) { f.write(QJsonDocument(o).toJson(QJsonDocument::Compact)); if (f.commit()) { stampFile(); if (saved) saved(); } }
 }
 // Toda edição do documento passa aqui: o que mudou também precisa aparecer, mesmo com o mapa parado.
 void Panel::scheduleSave() { m_unsaved = true; m_saveTimer->start(); if (m_canvas) m_canvas->markDirty(); }
@@ -917,7 +993,7 @@ void Panel::positionOverlays()
     m_mini->move(16, H - 16 - m_mini->height());
 
     const int left = cart ? panelRight + m_rose->width() + 12 : panelRight;
-    const int right = (cart ? m_cview->x() : m_toolPill->x()) - 12;
+    const int right = proclaimOn() ? m_proclaim->x() - 12 : (cart ? m_cview->x() : m_toolPill->x()) - 12;
     placeBuildBar();
     const int bottom = m_buildBar->isVisible() ? H - m_buildBar->y() + 10 : 16;
     const int room = std::max(200, right - left);
@@ -945,6 +1021,7 @@ void Panel::positionOverlays()
     syncHabCard();
     m_tip->raise();
     m_toast->raise();
+    placeProclaim();
     if (livreShown()) m_livre->raise();   // a Criação Livre cobre o mapa inteiro, chrome junto
 }
 void Panel::placeDock()
@@ -979,7 +1056,8 @@ void Panel::resizeEvent(QResizeEvent*) { positionOverlays(); syncUi(); }
 // ── estado → interface ──
 QString Panel::toolLabel() const
 {
-    if (m_tool == QLatin1String("realm")) return tr("Territórios") + QStringLiteral(" · ") + (m_canvas->realmMode == RealmMode::Paint ? tr("Pintar") : m_canvas->realmMode == RealmMode::Neutral ? tr("Neutro") : tr("Semear"));
+    if (m_tool == QLatin1String("realm") && m_canvas->realmFree()) return tr("Territórios");
+    if (m_tool == QLatin1String("realm")) return tr("Territórios") + QStringLiteral(" · ") + (m_canvas->realmMode == RealmMode::Paint ? tr("Pintar") : m_canvas->realmMode == RealmMode::Neutral ? (m_canvas->realmNav() ? tr("Apagar") : tr("Neutro")) : tr("Semear"));
     if (m_tool == QLatin1String("build")) return m_canvas->placing ? tr("Construir") + QStringLiteral(" · ") + m_canvas->placing->name : tr("Construir");
     if (m_tool == QLatin1String("explore")) return tr("Explorar");
     if (m_tool == QLatin1String("edit")) return tr("Editar");
@@ -992,6 +1070,12 @@ QString Panel::toolHint() const
 {
     if (m_tool == QLatin1String("explore")) return tr("Explorar: clique num lugar pra ver e escrever sobre ele · a busca leva o mapa até lá · arraste pra mover · Esc fecha");
     if (m_tool == QLatin1String("edit")) return tr("Editar: clique num sistema, planeta ou lua · arraste pra mover · botão direito: ferramentas");
+    if (m_tool == QLatin1String("realm") && m_canvas->realmNav()) {
+        if (m_doc.regions.empty()) return tr("Crie um território e pinte direto na galáxia");
+        if (m_canvas->realmFree()) return tr("Clique num sistema pra ver os mundos dele · arraste pra mover · rodinha aproxima");
+        return m_canvas->realmMode == RealmMode::Neutral ? tr("Arraste pra apagar · botão direito gira · rodinha aproxima · Esc larga o pincel")
+                                                         : tr("Arraste pra pintar · botão direito gira · rodinha aproxima · Esc larga o pincel");
+    }
     if (m_tool == QLatin1String("realm")) return tr("Territórios: semear, pintar ou neutro (na doca) · Ctrl+Z desfaz · botão direito: ferramentas");
     if (m_tool == QLatin1String("names")) return tr("Nomes: clique num nome pra editar, arraste um nome solto pra mover · clique no mapa pra pôr um nome novo · Delete esconde");
     if (m_tool == QLatin1String("ruler")) return tr("Régua: clique pra marcar o caminho · duplo clique termina · Esc limpa");
@@ -1092,11 +1176,13 @@ void Panel::syncUi()
     setCheck(m_lySprites, m_canvas->sprites);
     setCheck(m_lyFrame, m_canvas->frameOn);
     setCheck(m_lyPeek, m_peekOn);
+    setCheck(m_lyOnly, m_canvas->onlyMine);
+    m_lyOnly->setVisible(isOpen() && !m_doc.opts.free);
     setCheck(m_organicBtn, isOpen() && m_doc.opts.organic);
     // Criação Livre: a terceira ferramenta só existe na galáxia que nasceu livre, e ali a Semeação não faz sentido
     m_livreBtn->setVisible(isOpen() && m_doc.opts.free);
     if (m_livreBack && m_livreBack->isVisibleTo(this) != (isOpen() && m_doc.opts.free)) { m_livreBack->setVisible(isOpen() && m_doc.opts.free); positionOverlays(); }
-    m_organicBtn->setVisible(!(isOpen() && m_doc.opts.free));
+    m_organicBtn->setVisible(isOpen() && !m_doc.opts.free && m_doc.opts.organic);   // extinta: só aparece pra quem ainda tem ligada poder desligar
     setCheck(m_lyTraffic, m_canvas->ly.traffic);
     setCheck(m_expTitle, m_expWithTitle);
     m_trafficLevel->setVisible(m_canvas->ly.traffic);
@@ -1130,6 +1216,7 @@ void Panel::showToast(const QString& text, bool withUndo)
 {
     m_toastText->setText(text);
     m_toastUndo->setVisible(withUndo);
+    m_toastOpen->hide();
     m_toast->show();
     positionOverlays();
     m_toastTimer->start(withUndo ? 9000 : 2500);
@@ -1170,13 +1257,14 @@ void Panel::setTool(const QString& id)
     m_tool = id;
     ensureView(id);
     m_tip->hide();
+    if (id == QLatin1String("realm") && m_canvas->realmNav() && m_canvas->realmMode == RealmMode::Seed) m_canvas->realmMode = RealmMode::Paint;
     m_canvas->tool = id == QLatin1String("realm") ? Tool::Realm : id == QLatin1String("build") ? Tool::Build : id == QLatin1String("names") ? Tool::Names : id == QLatin1String("explore") ? Tool::Explore
                     : id == QLatin1String("edit") ? Tool::Edit : id == QLatin1String("ruler") ? Tool::Ruler : id == QLatin1String("caderno") ? Tool::Caderno : Tool::Pan;
     if (id != QLatin1String("build")) m_canvas->armItem(nullptr);
     m_buildBar->setVisible(id == QLatin1String("build"));
     if (id == QLatin1String("build")) renderBuildBar();
     m_gear->hide();
-    m_dock->setVisible(id == QLatin1String("realm"));
+    m_dock->setVisible(id == QLatin1String("realm") && !proclaimOn());
     if (id == QLatin1String("realm")) { if (!m_canvas->focusKey.isEmpty()) m_canvas->setFocus2(QString()); renderRealmDock(); placeDock(); }
     if (was == QLatin1String("ruler") && id != QLatin1String("ruler")) { m_canvas->rulerPts.clear(); m_canvas->rulerDone = false; }
     if (id != QLatin1String("names")) { m_canvas->nameSel.clear(); m_nameEdit->hide(); }
@@ -1333,6 +1421,8 @@ bool Panel::escapeOne()
     if (!m_linkFrom.isEmpty() || !m_peopleFor.isEmpty()) { m_linkFrom.clear(); m_peopleFor.clear(); m_canvas->pickingLink = false; renderPanel(true); return true; }
     if (m_settings->isVisible() || m_export->isVisible() || m_gear->isVisible()) { m_settings->hide(); m_export->hide(); m_gear->hide(); syncUi(); return true; }
     if (m_openDoc) { docDropIfEmpty(m_openDoc); m_openDoc = nullptr; renderPanel(); return true; }
+    if (proclaimOn()) { closeProclaim(true); return true; }
+    if (m_tool == QLatin1String("realm") && m_canvas->realmNav() && !m_canvas->realmFree()) { m_canvas->realmMode = RealmMode::Seed; renderRealmDock(); syncUi(); m_canvas->update(); return true; }   // larga o pincel
     if (m_canvas->placing) { m_canvas->armItem(nullptr); renderBuildBar(); syncUi(); return true; }
     if (m_tool == QLatin1String("ruler") && !m_canvas->rulerPts.empty()) { m_canvas->rulerPts.clear(); m_canvas->rulerDone = false; m_canvas->update(); return true; }
     if (m_tool == QLatin1String("build") && m_canvas->removable(m_canvas->sel)) { m_canvas->select(m_doc.parentOf(m_canvas->sel), false); return true; }

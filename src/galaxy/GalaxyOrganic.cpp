@@ -111,9 +111,35 @@ void linksFor(TerrField& F)
 }
 } // namespace
 
+void terrWarp(double& x, double& y)
+{
+    const double ax = x * 9, ay = y * 9;
+    x += std::clamp(fbm(ax, ay, 3) * 0.064, -TERR_WARP, TERR_WARP);
+    y += std::clamp(fbm(ax + 41.3, ay - 27.9, 3) * 0.064, -TERR_WARP, TERR_WARP);
+}
+double stampsDist(const TerrStamps& st, double x, double y)
+{
+    double d = 1e9;
+    for (const auto& s : st) {
+        const double q = std::hypot(x - s[0], y - s[1]);
+        d = s[2] > 0 ? std::min(d, q - s[2]) : std::max(d, -s[2] - q);
+    }
+    return d;
+}
+bool addStamp(TerrStamps& st, double x, double y, double r)
+{
+    const double R = std::fabs(r), d = stampsDist(st, x, y);
+    if (r > 0 ? d <= -R : d >= R) return false;   // já estava pintado (ou já não tinha nada)
+    // o que fica inteiro embaixo deste não conta mais
+    st.erase(std::remove_if(st.begin(), st.end(), [&](const std::array<double, 3>& s) { return std::hypot(s[0] - x, s[1] - y) + std::fabs(s[2]) <= R; }), st.end());
+    st.push_back({ x, y, r });
+    if (std::none_of(st.begin(), st.end(), [](const std::array<double, 3>& s) { return s[2] > 0; })) st.clear();
+    return true;
+}
 TerrField terrField(const Doc& d, const Region& r, bool withSolo)
 {
     TerrField F;
+    F.hard = !d.opts.free && !r.stamps.empty();
     QList<int> ids = r.systems.values();
     std::sort(ids.begin(), ids.end());
     for (int id : ids) {
@@ -121,10 +147,16 @@ TerrField terrField(const Doc& d, const Region& r, bool withSolo)
         const System& s = *d.gal->systems[size_t(id)];
         if (s.isCore) continue;
         if (s.gone && !(withSolo && d.solo.contains(s.id))) continue;
+        if (F.hard) {   // coberto pela pintura: a forma dele já é ela
+            double wx = s.x, wy = s.y;
+            terrWarp(wx, wy);
+            if (stampsDist(r.stamps, wx, wy) < 0) continue;
+        }
         F.pts.push_back({ s.x, s.y });
     }
     F.stamps = r.stamps;
     F.sd = seedOf(r.key);
+    if (F.hard) F.organic = false;
     linksFor(F);
     softOf(d);
     return F;
@@ -139,11 +171,17 @@ TerrField stampField(const Region& r)
 double terrDist(const TerrField& F, double x, double y)
 {
     double d = 1e18;
+    if (F.hard && !F.stamps.empty()) {
+        double wx = x, wy = y;
+        terrWarp(wx, wy);
+        d = std::min(d, stampsDist(F.stamps, wx, wy));
+    }
     for (const auto& p : F.pts) d = sminK(d, std::hypot(x - p[0], y - p[1]) - RAD, MELT);
     for (const auto& s : F.links) {
         const double a = x - s.x, b = y - s.y, k = std::clamp((a * s.dx + b * s.dy) / s.l, 0.0, 1.0);
         d = sminK(d, std::hypot(a - s.dx * k, b - s.dy * k) - NECK, MELT);
     }
+    if (F.hard) return d;
     for (const auto& s : F.stamps) d = sminK(d, std::hypot(x - s[0], y - s[1]) - s[2], STAMP_MELT);
     if (!F.organic || d > ORG * 2.5) return d;
     return d + organicAt(x, y, F.sd);
@@ -154,14 +192,14 @@ bool terrBox(const TerrField& F, double& x0, double& y0, double& x1, double& y1)
     x0 = y0 = 9; x1 = y1 = -9;
     const auto grow = [&](double x, double y, double r) { x0 = std::min(x0, x - r); y0 = std::min(y0, y - r); x1 = std::max(x1, x + r); y1 = std::max(y1, y + r); };
     for (const auto& p : F.pts) grow(p[0], p[1], RAD + MELT + ORG);
-    for (const auto& s : F.stamps) grow(s[0], s[1], s[2] + STAMP_MELT * 0.5 + ORG);
+    for (const auto& s : F.stamps) if (s[2] > 0) grow(s[0], s[1], s[2] + STAMP_MELT * 0.5 + ORG);
     return x1 > x0;
 }
 bool terrCenter(const TerrField& F, double& x, double& y)
 {
     double sx = 0, sy = 0, w = 0;
     for (const auto& p : F.pts) { sx += p[0] * RAD; sy += p[1] * RAD; w += RAD; }
-    for (const auto& s : F.stamps) { sx += s[0] * s[2]; sy += s[1] * s[2]; w += s[2]; }
+    for (const auto& s : F.stamps) if (s[2] > 0) { sx += s[0] * s[2]; sy += s[1] * s[2]; w += s[2]; }
     if (w <= 0) return false;
     x = sx / w; y = sy / w;
     return true;
@@ -194,10 +232,10 @@ TerrImage terrImage(const Doc& d, const TerrField& F, const QColor& color, const
     // Em blocos de 8×8 pontos da grade: cada bloco só faz conta com as peças que chegam perto dele (com centenas de
     // pinceladas, isso é o que deixa o pincel leve). Peça longe não muda nada que apareça.
     const int TB = 8, tw = (gw + 1 + TB - 1) / TB, th = (gh + 1 + TB - 1) / TB;
-    const double reach = (GLOW + G * 3.0) / zpx + 2 * STAMP_MELT + ORG * 2;
+    const double reach = (GLOW + G * 3.0) / zpx + 2 * STAMP_MELT + ORG * 2, reachCut = reach + RIM / zpx;   // o apagado também esculpe por dentro
     inRows(th, [&](int ta, int tb) {
         TerrField sub;
-        sub.sd = F.sd; sub.organic = F.organic;
+        sub.sd = F.sd; sub.organic = F.organic; sub.hard = F.hard;
         for (int tj = ta; tj < tb; tj++) for (int ti = 0; ti < tw; ti++) {
             const int i0 = ti * TB, j0 = tj * TB, i1 = std::min(gw, i0 + TB - 1), j1 = std::min(gh, j0 + TB - 1);
             double wx0 = 1e9, wy0 = 1e9, wx1 = -1e9, wy1 = -1e9;
@@ -212,7 +250,7 @@ TerrImage terrImage(const Doc& d, const TerrField& F, const QColor& color, const
                 const double lx0 = std::min(l.x, l.x + l.dx), lx1 = std::max(l.x, l.x + l.dx), ly0 = std::min(l.y, l.y + l.dy), ly1 = std::max(l.y, l.y + l.dy);
                 if (lx1 + NECK + reach >= wx0 && lx0 - NECK - reach <= wx1 && ly1 + NECK + reach >= wy0 && ly0 - NECK - reach <= wy1) sub.links.push_back(l);
             }
-            for (const auto& st : F.stamps) if (gap(st[0], st[1]) < st[2] + reach) sub.stamps.push_back(st);
+            for (const auto& st : F.stamps) if (gap(st[0], st[1]) < (st[2] > 0 ? st[2] + reach : reachCut - st[2])) sub.stamps.push_back(st);
             if (sub.pts.empty() && sub.links.empty() && sub.stamps.empty()) continue;
             for (int j = j0; j <= j1; j++) for (int i = i0; i <= i1; i++) {
                 const double X = ix0 + i * G - ox, Y = iy0 + j * G - oy;

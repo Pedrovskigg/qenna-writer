@@ -5,6 +5,7 @@
 #include "galaxy/GalaxyModels.h"
 #include "galaxy/GalaxyStructures.h"
 
+#include <QDateTime>
 #include <QEasingCurve>
 #include <QLineEdit>
 #include <QLinearGradient>
@@ -12,6 +13,7 @@
 #include <QPainterPath>
 #include <QRadialGradient>
 #include <QTextDocument>
+#include <QEvent>
 #include <QTimer>
 #include <QToolTip>
 
@@ -34,9 +36,28 @@ V3 nearLight(double K) { return { mix(-.8, -.42, K), mix(.25, .6, K), mix(.55, .
 void sunLeak(QPainter& p, double W, double H, const QColor& c, double K)
 {
     if (K <= 0) return;
-    QRadialGradient g(0, 0, std::max(W, H) * .55);
-    g.setColorAt(0, al(c, .24 * K)); g.setColorAt(1, al(c, 0));
-    p.fillRect(QRectF(0, 0, W, H), g);
+    const double r = std::max(W, H) * .55;
+    const QRectF box(0, 0, std::min(W, r), std::min(H, r));   // daí pra fora é transparente
+    const auto fill = [&](QPainter& q) {
+        QRadialGradient g(0, 0, r);
+        g.setColorAt(0, al(c, .24 * K)); g.setColorAt(1, al(c, 0));
+        q.fillRect(box, g);
+    };
+    if (K < 1) { fill(p); return; }
+    // parado, é sempre o mesmo clarão: degradê redondo em tela cheia custa caro por quadro
+    static QImage kept;
+    static QString keptKey;
+    const double dpr = p.device()->devicePixelRatioF();
+    const QString k = QStringLiteral("%1|%2|%3|%4").arg(W).arg(H).arg(c.rgb()).arg(dpr);
+    if (k != keptKey) {
+        keptKey = k;
+        kept = QImage((box.size() * dpr).toSize(), QImage::Format_ARGB32_Premultiplied);
+        kept.setDevicePixelRatio(dpr);
+        kept.fill(Qt::transparent);
+        QPainter q(&kept);
+        fill(q);
+    }
+    p.drawImage(QPointF(0, 0), kept);
 }
 constexpr double GRIP = 9, COIN = 128;
 } // namespace
@@ -97,14 +118,28 @@ void StripView::worldChanged()
 void StripView::wake()
 {
     m_alive = true;
-    if (isVisible() && !m_timer->isActive()) m_timer->start();
+    m_wokeAt = m_clock.elapsed();
+    if (isVisible() && !m_timer->isActive()) { m_tickAt = double(m_wokeAt); m_timer->start(); }
     update();
+}
+bool StripView::event(QEvent* e)
+{
+    switch (e->type()) {
+    case QEvent::WindowActivate: wake(); break;
+    case QEvent::MouseMove: case QEvent::MouseButtonPress: case QEvent::Wheel: case QEvent::KeyPress:
+        m_wokeAt = m_clock.elapsed();
+        if (m_alive && isVisible() && !m_timer->isActive()) { m_tickAt = double(m_wokeAt); m_timer->start(); }
+        break;
+    default: break;
+    }
+    return QWidget::event(e);
 }
 void StripView::showEvent(QShowEvent*) { wake(); }
 void StripView::hideEvent(QHideEvent*)
 {
     m_timer->stop();
     m_globes->dropSlots();
+    clearRings();
     QToolTip::hideText();
 }
 bool StripView::moving() const { return m_k != (m_near ? 1 : 0) || std::fabs(m_zoom - m_z) > .002 || m_sw > 0 || std::fabs(m_left - (m_near && !m_tool.isEmpty() ? 150 : 0)) > .5 || (m_drag.on && !m_drag.key.isEmpty()); }
@@ -122,7 +157,10 @@ void StripView::tick()
         if (m_k == 1) emit nearReady();
     }
     if (!m_alive) { m_timer->stop(); return; }
-    const int want = moving() ? 16 : !window()->isActiveWindow() ? 120 : m_quiet ? 66 : 33;
+    // Com outra janela na frente, para (volta sozinha quando esta volta). Sem ninguém mexendo, vai descansando.
+    const double still = now - double(m_wokeAt);
+    if (!window()->isActiveWindow() && !moving() && still > 2500) { m_timer->stop(); return; }
+    const int want = moving() ? 16 : m_quiet || still > 20000 ? 66 : 33;
     if (m_timer->interval() != want) m_timer->setInterval(want);
     update();
 }
@@ -205,6 +243,29 @@ double StripView::sysAng(const QString& sysKey, int i, double t, const QString& 
 // ---------------------------------------------------------------- um mundo com luas, construções e lugares
 
 // aside: o mundo que não está aberto. Tudo o que é dele aparece, sem nome, sem lugares e sem mexer no giro da pessoa.
+// Desfoque de mundo que está só no mapa: três passadas de média móvel, nas duas direções
+static void soften(QImage& im, int r)
+{
+    if (r < 1 || im.isNull()) return;
+    im = im.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    const int w = im.width(), h = im.height();
+    std::vector<QRgb> line(size_t(std::max(w, h)));
+    const auto pass = [&](QRgb* px, int n, int step) {
+        for (int i = 0; i < n; i++) line[size_t(i)] = px[i * step];
+        int s[4] = { 0, 0, 0, 0 };
+        const auto sum = [&](int i, int k) { if (i < 0 || i >= n) return; const QRgb c = line[size_t(i)]; s[0] += k * qRed(c); s[1] += k * qGreen(c); s[2] += k * qBlue(c); s[3] += k * qAlpha(c); };
+        for (int i = 0; i <= r; i++) sum(i, 1);
+        const int d = r * 2 + 1;
+        for (int i = 0; i < n; i++) {
+            px[i * step] = qRgba(s[0] / d, s[1] / d, s[2] / d, s[3] / d);
+            sum(i + r + 1, 1); sum(i - r, -1);
+        }
+    };
+    for (int k = 0; k < 3; k++) {
+        for (int y = 0; y < h; y++) pass(reinterpret_cast<QRgb*>(im.scanLine(y)), w, 1);
+        for (int x = 0; x < w; x++) pass(reinterpret_cast<QRgb*>(im.bits()) + x, h, im.bytesPerLine() / 4);
+    }
+}
 void StripView::drawWorld(QPainter& p, const QString& key, double cx, double cy, double R, double t, double fs, bool hi, const V3& light, const GlobeLook* aside)
 {
     const Body* body = m_world->bodyOf(key);
@@ -264,7 +325,17 @@ void StripView::drawWorld(QPainter& p, const QString& key, double cx, double cy,
             drawAnimated(p, s.build->type, s.build->seed, s.x, s.y, s.s * 1.15, rot, 1.1, t / 1000, op);
         } else {
             const double d = s.s * 2.2;
-            p.drawImage(QRectF(s.x - d / 2, s.y - d / 2, d, d), m_globes->ball(*s.moon, d > 44 ? 96 : 44, dpr));
+            const bool lit = !m_world->nav() || s.key == m_key || m_world->isMine(s.key) || (m_mouseIn && std::hypot(s.x - m_mouse.x(), s.y - m_mouse.y()) < s.s * 1.4);
+            QImage im = m_globes->ball(*s.moon, d > 44 ? 96 : 44, dpr);
+            if (!lit) {   // lua que está só no mapa
+                if (m_soft.size() > 120) m_soft.clear();
+                QImage& soft = m_soft[s.key + QLatin1Char('|') + QString::number(im.width()) + QString::number(im.cacheKey())];
+                if (soft.isNull()) { soft = im; soften(soft, std::max(1, im.width() / 28)); }
+                im = soft;
+                p.setOpacity(op * .62);
+            }
+            p.drawImage(QRectF(s.x - d / 2, s.y - d / 2, d, d), im);
+            p.setOpacity(op);
         }
         const bool on = s.key == m_key;
         if (on) { p.setPen(QPen(ACC, 2)); p.setBrush(Qt::NoBrush); p.drawEllipse(QPointF(s.x, s.y), s.s * 1.4, s.s * 1.4); }
@@ -275,7 +346,8 @@ void StripView::drawWorld(QPainter& p, const QString& key, double cx, double cy,
     const double rp = aside ? .6 : pitch;
     if (body->rings) m_globes->rings(p, *body, cx, cy, R, rp, false);
     const double RP = 1.15, rr = R * 1.45 * (ring ? (1.28 + .34 * std::clamp(ring->scale, .3, 4.0)) / 1.62 : 1);   // a mesma régua do Mapa
-    if (ring) drawOrbitalRing(p, cx, cy, rr, RP, ring->seed, t / 1000, 'b', op, dpr, R, 2.4);
+    const QString rk = (aside ? QStringLiteral("s:") : QStringLiteral("w:")) + ringKey;
+    if (ring) drawOrbitalRingLive(p, rk, QRectF(rect()), cx, cy, rr, RP, ring->seed, t / 1000, false, op, dpr, R, 2.4);
     GlobeLook look;
     if (aside) look = *aside;
     else {
@@ -285,8 +357,7 @@ void StripView::drawWorld(QPainter& p, const QString& key, double cx, double cy,
     m_globes->sphere(p, QRectF(rect()), (aside ? QStringLiteral("s:") : QStringLiteral("w:")) + key, *body, cx, cy, R, look, dpr);
     if (body->rings) m_globes->rings(p, *body, cx, cy, R, rp, true);
     if (ring) {
-        drawOrbitalRing(p, cx, cy, rr, RP, ring->seed, t / 1000, 's', op, dpr, R, 2.4);
-        drawOrbitalRing(p, cx, cy, rr, RP, ring->seed, t / 1000, 'f', op, dpr, R, 2.4);
+        drawOrbitalRingLive(p, rk, QRectF(rect()), cx, cy, rr, RP, ring->seed, t / 1000, true, op, dpr, R, 2.4);
         const bool on = ringKey == m_key;
         if (!aside && (hi || on)) text(p, m_world->label(ringKey), cx, cy + R * 1.02 + fs * 1.5, { fs, on ? 700 : 500, false, 0, on ? HOT : soft() });
         for (int i = 0; i < 16; i++) { const double a = i / 16.0 * TAU; hit(cx + std::cos(a) * rr, cy + std::sin(a) * rr * .42, std::max(4.0, R * .13), ringKey); }
@@ -363,12 +434,48 @@ void StripView::galTarget(double& x, double& y, double& span) const
         if (!r) return;
         double x0 = 9, x1 = -9, y0 = 9, y1 = -9;
         const auto eat = [&](double px, double py, double pr) { x0 = std::min(x0, px - pr); x1 = std::max(x1, px + pr); y0 = std::min(y0, py - pr); y1 = std::max(y1, py + pr); };
-        for (const auto& s : r->stamps) eat(s[0], s[1], s[2]);
+        for (const auto& s : r->stamps) if (s[2] > 0) eat(s[0], s[1], s[2]);
         if (r->stamps.empty()) for (int id : r->systems) if (id >= 0 && id < int(d->gal->systems.size())) { const System& s = *d->gal->systems[size_t(id)]; eat(s.x, s.y, .12); }
         if (x1 > x0) { x = (x0 + x1) / 2; y = (y0 + y1) / 2; span = std::clamp(std::max(x1 - x0, y1 - y0) * 1.25, .2, 2.4); }
         return;
     }
     if (m_world->position(m_key, x, y)) span = .5;
+}
+void StripView::homeTarget(double& x, double& y, double& span) const
+{
+    galTarget(x, y, span);
+    if (m_mode == Mode::Strip) span *= m_world->kindOf(m_key) == GalaxyWorld::Kind::Region ? .78 : .72;
+}
+bool StripView::galShown() const { return m_mode == Mode::Map ? m_inSys.isEmpty() : m_world->loaded() && m_world->sysOf(m_key).isEmpty() && mainWorld().isEmpty(); }
+// A rodinha vai pra onde o mouse está. Na faixa, afastar até o fim devolve o enquadramento de sempre.
+void StripView::zoomGal(const QPointF& at, double up)
+{
+    if (!m_tgtSet || m_tgtKey != m_key) return;
+    const bool strip = m_mode == Mode::Strip;
+    double hx, hy, hs;
+    homeTarget(hx, hy, hs);
+    const double s0 = m_ts, top = strip ? hs : 2.6, s1 = std::clamp(s0 * std::pow(1.0014, -up), std::min(.14, top), top);
+    if (strip && s1 >= top - 1e-9) {
+        m_tgtOwn = false;
+        wake();
+        return;
+    }
+    // o ponto do plano debaixo do mouse (a conta inversa de Globes::project), em alturas de tela
+    const double H = std::max(1, height()), sx = (at.x() - width() / 2.) / H, sy = (H / 2. - at.y()) / H, st = std::sin(m_tilt), den = std::cos(m_tilt) - sy * st / 1.7;
+    if (den > .12 && up > 0) {
+        const double v = sy / den, u = sx * (1 + v * st / 1.7), cr = std::cos(m_rot), sr = std::sin(m_rot), k = s0 - s1;
+        m_tx += (u * cr + v * sr) * k;
+        m_ty += (-u * sr + v * cr) * k;
+    } else if (up < 0 && strip && s0 < hs) {
+        const double f = 1 - std::log(hs / s1) / std::log(hs / s0);
+        m_tx += (hx - m_tx) * f;
+        m_ty += (hy - m_ty) * f;
+    }
+    m_tx = std::clamp(m_tx, -1.2, 1.2);
+    m_ty = std::clamp(m_ty, -1.2, 1.2);
+    m_ts = s1;
+    m_tgtOwn = true;
+    wake();
 }
 void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
 {
@@ -379,14 +486,10 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
     Globes::Cam cam;
     if (coin) { cam.span = 2.1; cam.tilt = 0; }
     else {
-        double tx, ty, ts;
-        if (map) {   // a aba Galáxia: vai até quem está aberto, e daí em diante é da pessoa
-            if (!m_tgtSet || m_tgtKey != m_key) { galTarget(m_tx, m_ty, m_ts); m_tgtSet = true; m_tgtKey = m_key; }
-            tx = m_tx; ty = m_ty; ts = m_ts;
-        } else {
-            galTarget(tx, ty, ts);
-            ts *= m_world->kindOf(m_key) == GalaxyWorld::Kind::Region ? .78 : .72;
-        }
+        // vai até quem está aberto, e daí em diante é da pessoa
+        if (!m_tgtSet || m_tgtKey != m_key) { m_tgtSet = true; m_tgtKey = m_key; m_tgtOwn = false; homeTarget(m_tx, m_ty, m_ts); }
+        else if (!map && !m_tgtOwn) homeTarget(m_tx, m_ty, m_ts);
+        const double tx = m_tx, ty = m_ty, ts = m_ts;
         if (!m_camSet) { m_cam.x = tx; m_cam.y = ty; m_cam.span = ts; m_camSet = true; }
         const double ez = 1 - std::exp(-m_dt / 350);
         m_cam.x += (tx - m_cam.x) * ez; m_cam.y += (ty - m_cam.y) * ez; m_cam.span *= std::pow(ts / m_cam.span, ez);
@@ -396,18 +499,21 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
     }
     const QString reg = m_world->kindOf(m_key) == GalaxyWorld::Kind::Region ? m_key : m_world->regionOf(m_key);
     m_globes->plane(p, area, cam, *d, reg, reg.isEmpty() ? 0 : .55, dpr, coin ? QStringLiteral("coin") : map ? QStringLiteral("map") : QStringLiteral("strip"));
+    if (!coin && m_globes->planeSoft()) m_alive = true;
     const auto P = [&](double x, double y, QPointF& o, double& k) { return Globes::project(cam, W, H, x, y, o, k); };
     p.save();
     p.translate(area.topLeft());
+    std::vector<QRectF> taken;   // nome de território já ocupa o lugar dele
     if (!coin) {
         for (const QString& r : m_world->regions()) {
             double x, y, k;
             QPointF s;
             if (!m_world->position(r, x, y) || !P(x, y, s, k)) continue;
-            const double f = std::max(10.0, std::min(22.0, H / cam.span * .055));
+            const double f = std::clamp(H / cam.span * (map ? .055 : .036), 10.0, map ? 22.0 : 16.0);
+            if (cam.span > .42) { const double tw = m_world->label(r).size() * f * .74; taken.push_back(QRectF(s.x() - tw / 2, s.y() + f * .7, tw, f * 1.3)); }
             if (cam.span > .42) text(p, m_world->label(r).toUpper(), s.x(), s.y() + f * 1.7, { f, 700, true, 0, r == reg ? QColor(Qt::white) : al(QColor(244, 239, 226), .82) });
             const Region* R = d->resolve(r).region;
-            if (R && !R->stamps.empty()) hit(s.x(), s.y(), R->stamps[0][2] * H / cam.span * 1.1, r, true);
+            if (R && !R->stamps.empty()) hit(s.x(), s.y(), std::max(.06, R->stamps[0][2]) * H / cam.span * 1.1, r, true);
         }
     }
     // os sistemas e os mundos soltos, de trás pra frente, cada um na haste dele
@@ -418,7 +524,7 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
     const auto add = [&](const QString& key, double x, double y, bool world) {
         QPointF s;
         double k;
-        if (P(x, y, s, k)) list.push_back({ key, s, k, world, few || key == me || d->touched(key) });
+        if (P(x, y, s, k)) list.push_back({ key, s, k, world, few || key == me || (d->opts.free ? d->touched(key) : world ? m_world->isMine(key) : !m_world->storyOf(key).isEmpty() || m_world->isMine(key)) });
     };
     for (const auto& s : d->gal->systems) {
         if (s->isCore) continue;
@@ -426,15 +532,22 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
         else if (!s->gone) add(keyS(*s), s->x, s->y, false);
     }
     std::sort(list.begin(), list.end(), [](const St& a, const St& b) { return a.b.y() < b.b.y(); });
-    const double dot = coin ? 2 : map ? 6 : 5;
-    struct Name { QString key; double x, y, r; bool on; };
+    // o tamanho acompanha o zoom: de longe é um ponto, de perto é um astro
+    const double Z = H / cam.span, dot = coin ? 2 : std::clamp(Z * .0105, 1.7, 6.0), far = std::clamp(Z * .0042, .75, 4.5);
+    const double called = coin ? 0 : std::clamp((Z - 430) / 170, 0., 1.);   // as da galáxia gerada só ganham nome de perto
+    struct Name { QString key; double x, y, r; bool on, hand; };
     std::vector<Name> names;
     for (const St& s : list) {
         if (s.b.x() < -40 || s.b.x() > W + 40 || s.b.y() < -40 || s.b.y() > H + 90) continue;
         const bool on = s.key == me;
         if (!s.hand) {
-            p.fillRect(QRectF(s.b.x() - .75, s.b.y() - .75, 1.5, 1.5), al(m_world->starColor(s.key), .8));
-            if (!coin) hit(s.b.x(), s.b.y(), 5, s.key);
+            if (far < 1.3) p.fillRect(QRectF(s.b.x() - far, s.b.y() - far, far * 2, far * 2), al(m_world->starColor(s.key), .8));
+            else {
+                const double g = far * 2.2;
+                p.drawImage(QRectF(s.b.x() - g, s.b.y() - g, g * 2, g * 2), m_globes->starBall(m_world->starColor(s.key), 24, dpr));
+            }
+            if (!coin) hit(s.b.x(), s.b.y(), std::max(5., far * 2.4), s.key);
+            if (called > 0) names.push_back({ s.key, s.b.x(), s.b.y(), far, false, false });
             continue;
         }
         const double h = (.02 + hashOf(s.key) % 100 / 100.0 * .055) * H / cam.span * std::sin(cam.tilt) * s.k, x = s.b.x(), y = s.b.y() - h;
@@ -445,22 +558,24 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
             p.drawEllipse(s.b, 5, 5 * std::cos(cam.tilt) + 1);
         }
         const double R0 = dot * (on ? 1.25 : 1);
-        if (s.world) { if (const Body* b = m_world->bodyOf(s.key)) p.drawImage(QRectF(x - R0 * 1.5, y - R0 * 1.5, R0 * 3, R0 * 3), m_globes->ball(*b, 40, dpr)); }
+        if (s.world) { if (const Body* b = m_world->bodyOf(s.key)) p.drawImage(QRectF(x - R0 * 1.5, y - R0 * 1.5, R0 * 3, R0 * 3), m_globes->ball(*b, R0 * 3 < 12 ? 16 : 40, dpr)); }
         else Globes::starGlow(p, x, y, R0 * 2.2, m_world->starColor(s.key));
         if (on) { p.setPen(QPen(ACC, 2)); p.setBrush(Qt::NoBrush); p.drawEllipse(QPointF(x, y), R0 * 2.1, R0 * 2.1); }
         if (!coin) {
-            names.push_back({ s.key, x, y, R0, on });
+            names.push_back({ s.key, x, y, R0, on, true });
             hit(x, y, std::max(12.0, R0 * 2.2), s.key);
         }
     }
     // o nome vai à direita; se bater em outro, à esquerda; se não couber em lado nenhum, espera chegar mais perto
-    std::stable_sort(names.begin(), names.end(), [](const Name& a, const Name& b) { return a.on != b.on ? a.on : a.y > b.y; });
-    std::vector<QRectF> taken;
+    std::stable_sort(names.begin(), names.end(), [](const Name& a, const Name& b) { return a.on != b.on ? a.on : a.hand != b.hand ? a.hand : a.y > b.y; });
     QFont nf = font();
     nf.setPointSizeF(fs * 72.0 / logicalDpiY());
     const QFontMetricsF fm(nf);
+    if (names.size() > 260) names.resize(260);
     for (const Name& n : names) {
-        const QString s = m_world->label(n.key);
+        QString who = n.key;   // sistema de um mundo só: o nome é o do mundo, como no mapa
+        if (m_world->nav() && n.hand) { const QStringList w = m_world->storyOf(n.key); if (w.size() == 1 && m_world->flatSys(w[0]) == n.key) who = w[0]; }
+        const QString s = m_world->label(who);
         const double tw = fm.horizontalAdvance(s) * 1.06;
         for (const int side : { -1, 1 }) {
             const double tx = side < 0 ? n.x + n.r * 2.5 : n.x - n.r * 2.5;
@@ -470,7 +585,7 @@ void StripView::drawGal(QPainter& p, const QRectF& area, bool coin)
             for (const Name& o : names) clash |= o.key != n.key && box.intersects(QRectF(o.x - o.r * 1.4, o.y - o.r * 1.4, o.r * 2.8, o.r * 2.8));
             if (clash && !(n.on && side > 0)) continue;
             taken.push_back(box);
-            text(p, s, tx, n.y + fs * .35, { fs, n.on ? 700 : 500, false, side, n.on ? HOT : soft() });
+            text(p, s, tx, n.y + fs * .35, { fs, n.on ? 700 : 500, false, side, n.on ? HOT : n.hand ? soft() : al(soft(), .85 * called) });
             break;
         }
     }
@@ -596,7 +711,39 @@ void StripView::drawStrip(QPainter& p, double t)
     const auto globe = [&](const QString& key, double X, double Y, double R, double sp, const V3& l) {
         GlobeLook look;
         look.spin = .6 + t * .00005; look.pitch = sp; look.light = unit(l[0], l[1], l[2]);
-        drawWorld(p, key, X, Y, R, t, 12, false, l, &look);
+        if (!m_world->nav() || m_world->isMine(key)) { drawWorld(p, key, X, Y, R, t, 12, false, l, &look); return; }
+        // só no mapa: fora de foco, e quase nítido com o mouse em cima
+        const bool near = key == m_key || (m_mouseIn && std::hypot(X - m_mouse.x(), Y - m_mouse.y()) < R + 12);
+        if (m_blur.size() > 40) m_blur.clear();
+        Blur& u = m_blur[key];
+        const qint64 now = QDateTime::currentMSecsSinceEpoch();
+        const bool moved = std::fabs(u.R - R) > R * .02 && now - u.at > 60;
+        if (u.im.isNull() || u.close != near || moved || now - u.at > 200 + qint64(hashOf(key) % 80)) {
+            u.M = R * 2.5 + 8;
+            u.R = R; u.close = near; u.at = now;
+            // meia resolução: o desfoque esconde, e custa um quarto
+            const double s = near || R < 12 ? dpr : dpr * .5;
+            u.im = QImage(QSize(int(std::ceil(u.M * 2 * s)), int(std::ceil(u.M * 2 * s))), QImage::Format_ARGB32_Premultiplied);
+            u.im.fill(Qt::transparent);
+            const size_t h0 = m_hits.size();
+            {
+                QPainter q(&u.im);
+                q.setRenderHints(p.renderHints());
+                q.setFont(p.font());
+                q.scale(u.im.width() / (u.M * 2), u.im.height() / (u.M * 2));
+                q.translate(u.M - X, u.M - Y);
+                drawWorld(q, key, X, Y, R, t, 12, false, l, &look);
+            }
+            u.hits.assign(m_hits.begin() + std::ptrdiff_t(h0), m_hits.end());
+            m_hits.resize(h0);
+            for (Hit& h : u.hits) { h.x = (h.x - X) / R; h.y = (h.y - Y) / R; h.r /= R; }
+            soften(u.im, std::max(1, int(std::lround((near ? .7 : std::clamp(R * .06, 1.2, 2.4)) * s))));
+        }
+        const double op = p.opacity(), M = u.M * R / u.R;
+        p.setOpacity(op * (near ? .85 : .62));
+        p.drawImage(QRectF(X - M, Y - M, M * 2, M * 2), u.im);
+        p.setOpacity(op);
+        for (const Hit& h : u.hits) m_hits.push_back({ X + h.x * R, Y + h.y * R, h.r * R, h.key, h.back });
     };
     const auto put = [&](int i) {
         const QString& key = bs[i];
@@ -606,7 +753,7 @@ void StripView::drawStrip(QPainter& p, double t)
         if (toSys) {
             const double X = mix(u.x, u.ox, K), Y = mix(cy, u.oy, K), R = mix(u.R, u.oR, K), n = std::max(1.0, std::hypot(sx - X, sy - Y));
             globe(key, X, Y, R, mix(b.rings ? .6 : .28, .5, K), K < .05 ? V3 { -.83, .2, .52 } : V3 { (sx - X) / n * .8, -(sy - Y) / n * .8, .55 });
-            lab.push_back({ m_world->label(key), X, Y + R + 20, { 13, 600, false, 0, ghost ? cream(.62) : cream(1) } });
+            lab.push_back({ m_world->label(key), X, Y + R + 20, { 13, 600, false, 0, cream(m_world->nav() && !m_world->isMine(key) ? .5 : ghost ? .62 : 1) } });
             hit(X, Y, R + 10, key, true);
             return;
         }
@@ -614,7 +761,7 @@ void StripView::drawStrip(QPainter& p, double t)
         const double wx = m_orb.value(w).x, X = u.x + (u.x - wx) * K * 3.2 + (u.x > wx ? 1 : -1) * K * W * .25;
         p.setOpacity(alpha);
         globe(key, X, cy, u.R, b.rings ? .6 : .28, { -.83, .2, .52 });
-        text(p, m_world->label(key), X, cy + std::max(u.R, 26.0) + 22, { 12.5, 700, false, 0, cream(ghost ? .5 : .9) });
+        text(p, m_world->label(key), X, cy + std::max(u.R, 26.0) + 22, { 12.5, 700, false, 0, cream(ghost || (m_world->nav() && !m_world->isMine(key)) ? .5 : .9) });
         p.setOpacity(1);
         hit(X, cy, u.R + 14, key, true);
     };
@@ -686,6 +833,13 @@ void StripView::drawFar(QPainter& p, double opacity)
     const QString go = nearAble() ? tr("Ver de perto") : tr("Ver a galáxia");
     const double bw = buttonWidth(go, true);
     button(p, QRectF(W - 16 - bw, H - 18 - 40, bw, 40), nearAble() ? QStringLiteral("near") : QStringLiteral("galaxy"), go, int(Glyph::Open));
+    if (m_paintable && galShown() && !m_event) {
+        const bool realm = m_world->kindOf(m_key) == GalaxyWorld::Kind::Region;
+        const QString brush = realm ? tr("Pintar território") : tr("Novo território");
+        const double pw = buttonWidth(brush, true);
+        button(p, QRectF(W - 16 - bw - 10 - pw, H - 18 - 40, pw, 40), QStringLiteral("paint"), brush, int(Glyph::Brush));
+    }
+    if (galShown() && !m_tgtOwn && m_mouseIn && W > 900) text(p, tr("Arraste pra girar e inclinar, rodinha aproxima, Shift + arraste anda."), 16, H - 18, { 13.5, 400, false, -1, QColor(0xac, 0xa6, 0x9a) });
     // a alça
     const bool gr = m_hoverUi == QLatin1String("grip") || m_drag.ui == QLatin1String("grip");
     p.setPen(Qt::NoPen);
@@ -697,11 +851,11 @@ void StripView::drawFar(QPainter& p, double opacity)
 
 void StripView::paintEvent(QPaintEvent*)
 {
-    const double now = double(m_clock.elapsed());
-    m_dt = std::clamp(now - m_t, 1.0, 120.0);
-    m_t = now;
-    QElapsedTimer cost;
-    cost.start();
+    // o tempo do desenho só anda enquanto ele anda: parou e voltou, ninguém salta de órbita
+    const double real = double(m_clock.elapsed());
+    m_dt = std::clamp(real - m_paintAt, 1.0, 120.0);
+    m_paintAt = real;
+    const double now = m_t += m_dt;
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing);
     p.setRenderHint(QPainter::SmoothPixmapTransform);
@@ -713,7 +867,8 @@ void StripView::paintEvent(QPaintEvent*)
         m_alive = false;
         return;
     }
-    beginFrame(4);
+    static const double RES[] = { .55, .8, 1, 1.3 }, STEP[] = { 3, 1.6, 1, 1 };
+    beginFrame(4, this, RES[m_globes->level()], STEP[m_globes->level()] * (m_drag.on || moving() ? 2 : 1), m_timer->isActive());
     if (m_mode == Mode::Map) drawMap(p, now);
     else {
         drawStrip(p, now);
@@ -721,6 +876,5 @@ void StripView::paintEvent(QPaintEvent*)
         drawFar(p, 1 - cl01(ease(m_k) * 2.4));
         drawNear(p, cl01((ease(m_k) - .55) / .45));
     }
-    m_globes->setBudget(double(cost.nsecsElapsed()) / 1e6);
 }
 

@@ -83,7 +83,7 @@ void GalaxyWorld::setProject(const QString& root, TerritorioStore* places, World
         m_doc.reset();
         m_rest = QJsonObject();
         m_provisional.clear();
-        m_keyCache.clear();
+        dropKeys();
         dropUndo();
         m_stamp = QDateTime();
         m_size = -1;
@@ -110,7 +110,7 @@ void GalaxyWorld::refresh()
         m_file = file;
         m_doc.reset();
         dropUndo();
-        m_keyCache.clear();
+        dropKeys();
         m_loadToken++;
         m_loading = false;
         m_stamp = QDateTime();
@@ -143,17 +143,35 @@ void GalaxyWorld::load()
             if (!self || token != self->m_loadToken) return;
             self->m_loading = false;
             if (!ok) return;
-            const bool first = !self->m_doc;
-            const uint32_t rev = first ? 0 : self->m_doc->rev;
-            self->m_doc = std::move(*d);
-            self->m_doc->rev += rev + 1;   // os guardados de desenho precisam ver que mudou
-            self->m_rest = QJsonObject();
-            if (o.contains(QStringLiteral("ui"))) self->m_rest[QStringLiteral("ui")] = o[QStringLiteral("ui")];
-            self->dropUndo();
-            self->m_keyCache.clear();
-            emit self->loadedChanged();
+            self->take(std::move(*d), o);
+            if (self) self->refresh();   // gravaram de novo enquanto lia
         }, Qt::QueuedConnection);
     });
+}
+void GalaxyWorld::take(std::unique_ptr<Doc> d, const QJsonObject& o)
+{
+    const uint32_t rev = m_doc ? m_doc->rev : 0;
+    m_doc = std::move(d);
+    m_doc->rev += rev + 1;   // os guardados de desenho precisam ver que mudou
+    m_rest = QJsonObject();
+    if (o.contains(QStringLiteral("ui"))) m_rest[QStringLiteral("ui")] = o[QStringLiteral("ui")];
+    dropUndo();
+    dropKeys();
+    emit loadedChanged();
+}
+void GalaxyWorld::settle()
+{
+    if (!m_loading || !m_doc) return;
+    QFile f(m_file);
+    if (!f.open(QIODevice::ReadOnly)) return;
+    const QFileInfo fi(m_file);
+    m_stamp = fi.lastModified();
+    m_size = fi.size();
+    m_loadToken++;
+    m_loading = false;
+    const QJsonObject o = QJsonDocument::fromJson(f.readAll()).object();
+    auto d = std::make_unique<Doc>();
+    if (d->fromJson(o)) take(std::move(d), o);
 }
 void GalaxyWorld::flush() { if (m_saveTimer->isActive()) saveNow(); }
 void GalaxyWorld::saveNow()
@@ -181,7 +199,7 @@ void GalaxyWorld::touch()
 {
     if (!m_doc) return;
     m_doc->rev++;
-    m_keyCache.clear();
+    dropKeys();
     m_saveTimer->start();
     emit changed();
 }
@@ -335,23 +353,145 @@ QStringList GalaxyWorld::loose() const
     for (const auto& b : m_doc->builds) if (b->sys < 0) out << b->key;
     return out;
 }
-// Navegador: a galáxia nasce cheia, e o que interessa à ficha é o que ganhou nome, texto, lugar, construção ou ajuste.
 QStringList GalaxyWorld::looseMine() const
 {
-    const QStringList all = loose();
-    if (!m_doc || m_doc->opts.free) return all;
-    QSet<int> mine;
-    const auto mark = [&](const QString& key) { if (kindOf(key) == Kind::Galaxy || kindOf(key) == Kind::Region) return; if (const System* s = systemOf(key)) mine.insert(s->id); };
-    for (auto it = m_doc->userNames.constBegin(); it != m_doc->userNames.constEnd(); ++it) mark(it.key());
-    for (const auto& d : m_doc->docs) mark(d->owner);
-    for (const auto& g : m_doc->groups) mark(g->parent);
-    for (const auto& b : m_doc->builds) mine.insert(b->sys);
-    for (const QString& c : m_doc->capitals) mark(c);
-    for (auto it = m_doc->placeIds.constBegin(); it != m_doc->placeIds.constEnd(); ++it) if (!m_provisional.contains(it.value())) mark(it.key());
-    for (const auto& s : m_doc->gal->systems) if (s->edited) mine.insert(s->id);
-    QStringList out;
-    for (const QString& k : all) if (kindOf(k) != Kind::System || mine.contains(systemOf(k) ? systemOf(k)->id : -1)) out << k;
+    if (!m_doc || m_doc->opts.free) return loose();
+    std::vector<System*> list;
+    for (const auto& y : m_doc->gal->systems) if (!m_doc->regionOfSys(*y)) list.push_back(y.get());
+    QStringList out = storyWorlds(list);
+    for (const auto& b : m_doc->builds) if (b->sys < 0) out << b->key;
     return out;
+}
+// ---- Navegador: a história
+
+const QSet<QString>& GalaxyWorld::story() const
+{
+    if (!m_storyOk && m_doc) { m_story = m_doc->story(); m_storyOk = true; }
+    return m_story;
+}
+bool GalaxyWorld::isMine(const QString& k) const
+{
+    if (!nav()) return true;
+    const Kind t = kindOf(k);
+    return t != Kind::Planet && t != Kind::Moon && t != Kind::System ? true : story().contains(k);
+}
+QStringList GalaxyWorld::storyOf(const QString& sys) const
+{
+    QStringList out;
+    const System* s = systemOf(sys);
+    if (!s) return out;
+    QStringList moons;
+    for (Body* p : planetsOf(*s)) {
+        const QString pk = keyP(*s, *p);
+        if (isMine(pk)) { out << pk; continue; }
+        for (const auto& m : p->moons) { const QString mk = keyM(*s, *p, *m); if (isMine(mk)) moons << mk; }
+    }
+    return out + moons;
+}
+// O sistema só vira galho com mais de um mundo da história nele, ou com alguma coisa dele mesmo.
+QStringList GalaxyWorld::storyWorlds(const std::vector<System*>& list) const
+{
+    QSet<int> ids;
+    for (const QString& k : story()) { bool ok = false; const int id = k.mid(1).section(QLatin1Char('.'), 0, 0).toInt(&ok); if (ok) ids.insert(id); }
+    QStringList out;
+    for (System* s : list) {
+        if (s->isCore || !ids.contains(s->id) || (s->gone && !m_doc->isSolo(*s))) continue;
+        const QString k = keyS(*s);
+        const QStringList worlds = storyOf(k);
+        if (!m_doc->isSolo(*s) && (worlds.size() > 1 || story().contains(k))) out << k;
+        else out << worlds;
+    }
+    QCollator col;
+    col.setNumericMode(true);
+    QHash<QString, QString> n;
+    for (const QString& k : out) n.insert(k, m_doc->labelOf(k));
+    std::stable_sort(out.begin(), out.end(), [&](const QString& a, const QString& b) { return col.compare(n[a], n[b]) < 0; });
+    return out;
+}
+QStringList GalaxyWorld::storyKids(const QString& k) const
+{
+    if (!nav()) return children(k);
+    if (k == openSpace()) return looseMine();
+    const Kind t = kindOf(k);
+    const QStringList all = children(k);
+    QStringList out;
+    if (t == Kind::Region) {
+        const Ref o = m_doc->resolve(k);
+        std::vector<System*> list;
+        if (o.region) for (int id : o.region->systems) if (id >= 0 && id < int(m_doc->gal->systems.size())) list.push_back(m_doc->gal->systems[size_t(id)].get());
+        out = storyWorlds(list);
+        for (const QString& c : all) if (kindOf(c) == Kind::Place) out << c;
+        return out;
+    }
+    if (t == Kind::System) {
+        out = storyOf(k);
+        for (const QString& c : all) if (!isWorld(c)) out << c;
+        return out;
+    }
+    for (const QString& c : all) if (isMine(c)) out << c;
+    return out;
+}
+QString GalaxyWorld::flatSys(const QString& world) const
+{
+    if (!nav() || !isWorld(world) || !isMine(world)) return QString();
+    const QString s = sysOf(world);
+    if (s.isEmpty() || story().contains(s)) return QString();
+    const QStringList w = storyOf(s);
+    return w.size() == 1 && w[0] == world ? s : QString();
+}
+int GalaxyWorld::mapOnly(const QString& sys) const
+{
+    int n = 0;
+    const System* s = systemOf(sys);
+    if (s && nav()) for (Body* p : planetsOf(*s)) if (!isMine(keyP(*s, *p))) n++;
+    return n;
+}
+int GalaxyWorld::sysCount(const QString& region) const
+{
+    const Ref o = m_doc ? m_doc->resolve(region) : Ref();
+    int n = 0;
+    if (o.region) for (int id : o.region->systems) {
+        if (id < 0 || id >= int(m_doc->gal->systems.size())) continue;
+        const System& s = *m_doc->gal->systems[size_t(id)];
+        if (!s.isCore && !s.gone && !planetsOf(s).empty()) n++;
+    }
+    return n;
+}
+void GalaxyWorld::mirror(const Doc& live)
+{
+    if (!m_doc || !live.gal || live.gal->seed != m_doc->gal->seed) return;
+    m_doc->proclaimed = live.proclaimed;
+    m_doc->retired = live.retired;
+    m_doc->userNames = live.userNames;
+    m_doc->regions.clear();
+    for (const auto& r : live.regions) m_doc->regions.push_back(std::make_unique<Region>(*r));
+    m_doc->rev++;
+    dropKeys();
+    emit changed();
+}
+void GalaxyWorld::proclaim(const QString& key)
+{
+    settle();
+    if (!nav() || !isWorld(key) || !exists(key)) return;
+    const bool had = m_doc->proclaimed.contains(key), out = m_doc->retired.contains(key);
+    m_doc->proclaimed.insert(key);
+    m_doc->retired.remove(key);
+    pushUndo(tr("%1 entrou na história.").arg(label(key)), [this, key, had, out] {
+        if (!had) m_doc->proclaimed.remove(key);
+        if (out) m_doc->retired.insert(key);
+    });
+    touch();
+}
+void GalaxyWorld::retire(const QString& key)
+{
+    settle();
+    if (!nav() || !isMine(key) || !isWorld(key)) return;
+    const bool had = m_doc->proclaimed.remove(key);
+    m_doc->retired.insert(key);
+    const QString what = tr("%1 saiu da história e continua no mapa. O que você escreveu fica guardado.").arg(label(key));
+    const int id = pushUndo(what, [this, key, had] { m_doc->retired.remove(key); if (had) m_doc->proclaimed.insert(key); });
+    touch();
+    emit edited(what, id);
 }
 QStringList GalaxyWorld::children(const QString& k) const
 {
@@ -399,10 +539,10 @@ QStringList GalaxyWorld::search(const QString& text, int limit) const
     const std::function<void(const QString&)> walk = [&](const QString& k) {
         if (out.size() >= limit) return;
         if (label(k).contains(q, Qt::CaseInsensitive)) out << k;
-        for (const QString& c : children(k)) walk(c);
+        for (const QString& c : storyKids(k)) walk(c);
     };
     for (const QString& k : regions()) walk(k);
-    for (const QString& k : loose()) walk(k);
+    for (const QString& k : nav() ? looseMine() : loose()) walk(k);
     return out;
 }
 Body* GalaxyWorld::bodyOf(const QString& k) const
@@ -435,7 +575,7 @@ bool GalaxyWorld::position(const QString& k, double& x, double& y) const
         const Ref o = m_doc->resolve(k);
         if (!o.region) return false;
         double w = 0;
-        for (const auto& s : o.region->stamps) { x += s[0] * s[2]; y += s[1] * s[2]; w += s[2]; }
+        for (const auto& s : o.region->stamps) if (s[2] > 0) { x += s[0] * s[2]; y += s[1] * s[2]; w += s[2]; }
         if (w <= 0) for (int id : o.region->systems) if (id >= 0 && id < int(m_doc->gal->systems.size())) { const System& s = *m_doc->gal->systems[size_t(id)]; x += s.x; y += s.y; w++; }
         if (w <= 0) { x = y = 0; return false; }
         x /= w; y /= w;
@@ -546,7 +686,7 @@ QString GalaxyWorld::placeOf(const QString& key, bool provisional)
             const QString owner = m_doc->placeIds.key(p.id);
             if (!owner.isEmpty() && owner != key && exists(owner)) continue;
             m_doc->placeIds.insert(key, p.id);
-            m_keyCache.clear();
+            dropKeys();
             m_saveTimer->start();
             return p.id;
         }
@@ -560,7 +700,7 @@ void GalaxyWorld::onPromoted(const QString& placeId)
     const QString key = m_provisional.take(placeId);
     if (key.isEmpty() || !m_doc) return;
     m_doc->placeIds.insert(key, placeId);
-    m_keyCache.clear();
+    dropKeys();
     m_saveTimer->start();
 }
 QString GalaxyWorld::keyOfPlace(const QString& placeId) const
@@ -592,6 +732,7 @@ QString GalaxyWorld::keyOfPlace(const QString& placeId) const
 
 void GalaxyWorld::rename(const QString& k, const QString& name)
 {
+    settle();
     if (!m_doc || !exists(k)) return;
     const QString n = name.trimmed();
     const Ref o = m_doc->resolve(k);
@@ -617,6 +758,7 @@ QString GalaxyWorld::uniqueName(const QString& base) const
 }
 QString GalaxyWorld::createRegion()
 {
+    settle();
     if (!m_doc) return QString();
     const QString key = m_doc->newRegion(uniqueName(tr("Território novo")), COLORS[int(m_doc->regions.size() * 7) % COLORS.size()], {})->key;
     touch();
@@ -624,6 +766,7 @@ QString GalaxyWorld::createRegion()
 }
 QString GalaxyWorld::createSystem(const QString& parent)
 {
+    settle();
     if (!m_doc) return QString();
     Region* r = kindOf(parent) == Kind::Region ? m_doc->resolve(parent).region : nullptr;
     const uint32_t seed = randSeed();
@@ -639,6 +782,7 @@ QString GalaxyWorld::createSystem(const QString& parent)
 }
 QString GalaxyWorld::createPlanet(const QString& parent)
 {
+    settle();
     if (!m_doc) return QString();
     const uint32_t seed = randSeed();
     System* s = kindOf(parent) == Kind::System ? systemOf(parent) : nullptr;
@@ -667,6 +811,7 @@ QString GalaxyWorld::createPlanet(const QString& parent)
 }
 QString GalaxyWorld::createMoon(const QString& planet)
 {
+    settle();
     if (!m_doc) return QString();
     const Ref o = m_doc->resolve(planet);
     if (o.kind != RefKind::Planet) return QString();
@@ -685,6 +830,7 @@ QString GalaxyWorld::createMoon(const QString& planet)
 }
 QString GalaxyWorld::createPlace(const QString& parent)
 {
+    settle();
     if (!m_doc || !exists(parent)) return QString();
     const QString key = m_doc->newGroup(parent, uniqueName(tr("Lugar novo")), QStringLiteral("Lugar"))->key;
     pushUndo(tr("%1 nasceu.").arg(label(key)), [this, key] { take(key); });
@@ -693,6 +839,7 @@ QString GalaxyWorld::createPlace(const QString& parent)
 }
 QString GalaxyWorld::createBuild(const QString& parent, const std::string& type)
 {
+    settle();
     if (!m_doc) return QString();
     const Ref o = m_doc->resolve(parent);
     const StructDef* def = structOf(type);
@@ -726,6 +873,7 @@ QString GalaxyWorld::createBuild(const QString& parent, const std::string& type)
 // Tirar não apaga a ficha: o Lugar continua no projeto, em "Outros lugares". E dá pra desfazer.
 int GalaxyWorld::remove(const QString& k)
 {
+    settle();
     if (!m_doc || !exists(k) || kindOf(k) == Kind::Galaxy) return 0;
     const QString name = label(k);
     const auto back = take(k);
@@ -802,7 +950,7 @@ std::function<void()> GalaxyWorld::take(const QString& k)
 void GalaxyWorld::freshUid(const QString& hostKey, System& s, Body* planet, Body* moon)
 {
     const auto taken = [&](const QString& k) {
-        if (m_spent.contains(k) || m_doc->userNames.contains(k) || m_doc->placeIds.contains(k) || m_doc->casa.contains(k) || m_doc->capitals.contains(k) || m_doc->fichas.contains(k)) return true;
+        if (m_spent.contains(k) || m_doc->userNames.contains(k) || m_doc->placeIds.contains(k) || m_doc->casa.contains(k) || m_doc->proclaimed.contains(k) || m_doc->retired.contains(k) || m_doc->capitals.contains(k) || m_doc->fichas.contains(k)) return true;
         for (const auto& g : m_doc->groups) if (g->parent == k) return true;
         for (const auto& x : m_doc->docs) if (x->owner == k) return true;
         return false;
@@ -822,6 +970,7 @@ int GalaxyWorld::pushUndo(const QString& what, std::function<void()> back)
 }
 QString GalaxyWorld::undo()
 {
+    settle();
     if (!m_doc || m_undo.empty()) return QString();
     const Step s = m_undo.back();
     m_undo.pop_back();
@@ -925,6 +1074,7 @@ QColor GalaxyWorld::kindColor(StarKind k)
 }
 void GalaxyWorld::setType(const QString& key, Type t)
 {
+    settle();
     Body* b = bodyOf(key);
     System* s = systemOf(key);
     if (!b || !s || b->type == t) return;
@@ -941,6 +1091,7 @@ void GalaxyWorld::setType(const QString& key, Type t)
 }
 void GalaxyWorld::toggleRings(const QString& key)
 {
+    settle();
     Body* b = bodyOf(key);
     System* s = systemOf(key);
     if (!b || !s || b->body == BodyKind::Lua) return;
@@ -955,6 +1106,7 @@ void GalaxyWorld::toggleRings(const QString& key)
 }
 void GalaxyWorld::newFace(const QString& key)
 {
+    settle();
     Body* b = bodyOf(key);
     System* s = systemOf(key);
     if (!b || !s) return;
@@ -969,6 +1121,7 @@ void GalaxyWorld::newFace(const QString& key)
 }
 void GalaxyWorld::setStar(const QString& sysKey, StarKind k)
 {
+    settle();
     System* s = systemOf(sysKey);
     if (!s || s->stars.empty() || (s->stars.size() == 1 && s->stars[0].kind == k)) return;
     const std::vector<Star> was = s->stars;
@@ -994,6 +1147,7 @@ void GalaxyWorld::setStar(const QString& sysKey, StarKind k)
 }
 void GalaxyWorld::setModel(const QString& key, const std::string& type)
 {
+    settle();
     Build* b = buildOf(key);
     const StructDef* def = structOf(type);
     if (!b || !def || b->type == type) return;
@@ -1015,6 +1169,7 @@ double GalaxyWorld::sizeOf(const QString& key) const
 }
 void GalaxyWorld::beginLive(const QString& key)
 {
+    settle();
     commit();
     if (!m_doc) return;
     m_liveKey = key;
@@ -1072,6 +1227,7 @@ void GalaxyWorld::liveSlot(const QString& planet, int index)
 }
 void GalaxyWorld::bornOrbit(const QString& key, double r, double a)
 {
+    settle();
     if (!m_doc) return;
     Casa& c = m_doc->casa[key];
     c.orb = true;
@@ -1081,6 +1237,7 @@ void GalaxyWorld::bornOrbit(const QString& key, double r, double a)
 }
 void GalaxyWorld::bornPin(const QString& key, double lat, double lon)
 {
+    settle();
     if (!m_doc) return;
     Casa& c = m_doc->casa[key];
     c.pin = true;

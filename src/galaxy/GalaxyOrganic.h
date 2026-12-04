@@ -26,7 +26,16 @@ struct TerrField {
     std::vector<std::array<double, 3>> stamps;    // a forma pintada
     double sd = 0;                                // semente do recorte (cada território tem o seu)
     bool organic = true;
+    bool hard = false;                            // Navegador: a forma pintada vale como foi pintada (apagar inclusive)
 };
+
+// ---- a forma pintada do Navegador. A borda é torcida por um ruído igual pra todos: o que um território perde é
+// exatamente o que o outro ganha.
+constexpr double TERR_WARP = 0.03;               // o máximo que a borda sai do lugar
+using TerrStamps = std::vector<std::array<double, 3>>;
+void terrWarp(double& x, double& y);
+double stampsDist(const TerrStamps& st, double x, double y);   // num ponto já torcido; negativo dentro
+bool addStamp(TerrStamps& st, double x, double y, double r);   // r negativo apaga; devolve se mudou alguma coisa
 
 // A forma de um território. withSolo: os mundos soltos dele também dão forma (no minimapa eles aparecem).
 TerrField terrField(const Doc& d, const Region& r, bool withSolo = true);

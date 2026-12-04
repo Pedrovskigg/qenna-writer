@@ -43,7 +43,7 @@ class AstroTree;
 class QMenu;
 class QShortcut;
 class PageEdge;
-namespace galaxy { class Globes; class Panel; }
+namespace galaxy { class Globes; class NewGalaxy; class Panel; }
 namespace carto { struct ProjectLink; }
 
 class CriadorWindow : public QWidget {
@@ -64,6 +64,7 @@ signals:
     void openOnMapRequested(const QString& placeId);
     // Mesa do cartógrafo: a ferramenta de pintar abre o Mapa em tela inteira já com ela
     void openMapToolRequested(const QString& placeId, const QString& tool);
+    void newEarthMapRequested();      // a janela Novo mapa, do Mapa
 
 protected:
     void hideEvent(QHideEvent* event) override;
@@ -179,6 +180,10 @@ private:
     void leaveLive();
     void closeLive(const QString& nextRoot);
     bool liveMode() const;
+    void loadLive();                  // refaz a galáxia do Navegador em segundo plano
+    void showLive();
+    QString m_liveLoading;            // o arquivo que está sendo lido ("" = nenhum)
+    int m_liveToken = 0;
     bool liveShown() const;
     void liveSheet(const QString& key, bool close);
     galaxy::Panel* m_live = nullptr;
@@ -186,6 +191,23 @@ private:
     QString m_livePick;               // astro escolhido no mapa, esperando a galáxia reler o arquivo
     QString m_liveSel;                // a ficha aberta na hora de entrar
     bool m_liveNear = false;
+    // pintar território (Lab "Navegador por proclamação", 03/12)
+    void paintRealm(const QString& region);
+    void chooseWorlds(const QString& key);   // a gaveta de proclamar, no mapa vivo: um território ou um sistema
+    void retireAstro(const QString& key);
+    void offMap(std::function<void()> fn);   // mexer na galáxia com o mapa vivo aberto: ele grava e sai antes
+    bool isMapOnly(const WorldCatalog::Entry& e) const;   // um mundo que ainda não é da história
+    QWidget* buildMapOnly(const QString& key);
+    QWidget* buildSysFoot(const QString& key);   // "" = um território novo
+    QString m_paintKey;               // o que espera o mapa chegar ("+" = um novo)
+    QString m_globesFile;
+    // criar e trocar de mapa sem sair daqui
+    void newMapWindow();
+    void switchMap(const QString& id);
+    void mapListChanged();            // outro mapa ativo: lê tudo de novo
+    void fillMapMenu(QMenu* menu);
+    galaxy::NewGalaxy* m_newGalaxy = nullptr;
+    QWidget* m_noMap = nullptr;       // "Este mundo ainda não tem mapa"
     // ver de perto: a Página (artigo e ficha) por cima da direita
     QWidget* m_page = nullptr;
     QWidget* m_pageBody = nullptr;

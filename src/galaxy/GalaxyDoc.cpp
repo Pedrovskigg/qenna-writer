@@ -54,9 +54,11 @@ void Doc::generate(const GalOpts& o)
     addedBatches.clear();
     veiled.clear(); autoSys.clear();
     solo.clear(); ghosts.clear(); capitals.clear(); fichas.clear(); fichasGen.clear(); linkTypes.clear(); casa.clear();
+    proclaimed.clear(); retired.clear();
     seq = 1;
     simT = 0;
     if (!o.preset.isEmpty()) applyPreset();
+    presetNames = userNames;
     layoutSystems();
     // Criação Livre: a galáxia gerada fica guardada (a forma e o desenho dela continuam), mas nenhum sistema aparece.
     if (o.free) { for (const auto& s : gal->systems) if (!s->isCore) veil(*s); }
@@ -102,7 +104,7 @@ void Doc::rekey(const QString& from, const QString& to)
     };
     const auto remapSet = [&](QSet<QString>& s) { QSet<QString> out; for (const QString& k : s) out.insert(map(k)); s = out; };
     remapHash(userNames); remapHash(placeIds); remapHash(fichas); remapHash(fichasGen); remapHash(casa);
-    remapSet(hidden); remapSet(ghosts); remapSet(capitals);
+    remapSet(hidden); remapSet(ghosts); remapSet(capitals); remapSet(proclaimed); remapSet(retired);
     for (auto& d : docs) d->owner = map(d->owner);
     for (auto& g : groups) g->parent = map(g->parent);
     // as peças em volta do mundo vão com ele
@@ -360,6 +362,38 @@ bool Doc::touched(const QString& k) const
     for (const auto& g : groups) if (g->parent == k) return true;
     if (k.startsWith(QLatin1Char('S'))) { const Ref o = resolve(k); if (o.sys) for (const auto& b : builds) if (b->sys == o.sys->id) return true; }
     return false;
+}
+QString Doc::storyHost(const QString& key) const
+{
+    QString k = key;
+    for (int guard = 0; !k.isEmpty() && guard < 30; guard++) {
+        const QChar t = k[0];
+        if (t == QLatin1Char('P') || t == QLatin1Char('M') || t == QLatin1Char('S')) return k;
+        if (t == QLatin1Char('B')) {
+            for (const auto& b : builds) if (b->key == k) return b->sys < 0 ? QString() : b->host < 0 ? QStringLiteral("S%1").arg(b->sys) : QStringLiteral("P%1.%2").arg(b->sys).arg(b->host);
+            return QString();
+        }
+        if (t != QLatin1Char('G')) return QString();
+        QString up;
+        for (const auto& g : groups) if (g->key == k) up = g->parent;
+        k = up;
+    }
+    return QString();
+}
+QSet<QString> Doc::story() const
+{
+    QSet<QString> out = proclaimed;
+    const auto put = [&](const QString& k) { const QString h = storyHost(k); if (!h.isEmpty()) out.insert(h); };
+    // nome de mundo é do autor; nome de sistema sozinho não faz dele um galho
+    for (auto it = userNames.constBegin(); it != userNames.constEnd(); ++it)
+        if ((it.key().startsWith(QLatin1Char('P')) || it.key().startsWith(QLatin1Char('M'))) && presetNames.value(it.key()) != it.value()) out.insert(it.key());
+    for (const auto& d : docs) put(d->owner);
+    for (const auto& g : groups) put(g->key);
+    for (auto it = placeIds.constBegin(); it != placeIds.constEnd(); ++it) put(it.key());
+    for (const QString& c : capitals) put(c);
+    for (const auto& b : builds) if (!autoSys.contains(b->sys)) put(b->key);   // o que o Autopopular pôs não é escolha de ninguém
+    for (const auto& s : gal->systems) if (s->hand && !s->gone) out.insert(keyS(*s));
+    return out -= retired;
 }
 std::vector<Build*> Doc::buildsIn(const System& s) const
 {

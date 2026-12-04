@@ -1,4 +1,5 @@
 #include "GalaxyCanvas.h"
+#include "GalaxyOrganic.h"
 
 #include <algorithm>
 
@@ -89,8 +90,18 @@ const Canvas::RegionPrims& Canvas::regionPrims(const Region& r)
     P.n = sig;
     QList<int> ids = r.systems.values();
     std::sort(ids.begin(), ids.end());
-    for (int id : ids) if (!doc->gal->systems[size_t(id)]->gone) P.pts.push_back(doc->gal->systems[size_t(id)].get());
     P.stamps = r.stamps;
+    P.hard = realmNav() && !r.stamps.empty();
+    for (int id : ids) {
+        System* s = doc->gal->systems[size_t(id)].get();
+        if (s->gone) continue;
+        if (P.hard) {   // coberto pela pintura: a forma dele já é ela
+            double wx = s->x, wy = s->y;
+            terrWarp(wx, wy);
+            if (stampsDist(r.stamps, wx, wy) < 0) continue;
+        }
+        P.pts.push_back(s);
+    }
     std::vector<System*> left(P.pts.begin() + (P.pts.empty() ? 0 : 1), P.pts.end()), inside;
     if (!P.pts.empty()) inside.push_back(P.pts[0]);
     while (!left.empty()) {
@@ -111,12 +122,17 @@ const Canvas::RegionPrims& Canvas::regionPrims(const Region& r)
 double Canvas::regionDist(const RegionPrims& P, double x, double y) const
 {
     double d = 1e18;
+    if (P.hard) {
+        double wx = x, wy = y;
+        terrWarp(wx, wy);
+        d = std::min(d, stampsDist(P.stamps, wx, wy));
+    }
     for (const System* p : P.pts) { const double a = x - p->x, b = y - p->y; d = smin(d, std::sqrt(a * a + b * b) - REGION_RAD); }
     for (const auto& s : P.links) {
         const double a = x - s.x, b = y - s.y, u = std::max(0.0, std::min(1.0, (a * s.dx + b * s.dy) / s.l)), e = a - s.dx * u, f = b - s.dy * u;
         d = smin(d, std::sqrt(e * e + f * f) - REGION_NECK);
     }
-    for (const auto& s : P.stamps) { const double a = x - s[0], b = y - s[1]; d = smin(d, std::sqrt(a * a + b * b) - s[2]); }
+    if (!P.hard) for (const auto& s : P.stamps) { const double a = x - s[0], b = y - s[1]; d = smin(d, std::sqrt(a * a + b * b) - s[2]); }
     return d;
 }
 // A região embaixo do ponteiro: o território inteiro é clicável, não só o nome.
@@ -133,8 +149,10 @@ QString Canvas::regionAt(double sx, double sy)
 Canvas::TerrLayer& Canvas::territoryLayer(const Region& r)
 {
     const bool withMask = m_focusShown == r.key;
+    // com o pincel na mão a mancha fica cheia: a pessoa precisa ver o que pintou
+    const double wash = tool != Tool::Realm || !realmNav() ? 0 : r.key == realmActive ? 0.24 : 0.12;
     const QPointF vc = viewCenter();
-    const QString key = QStringLiteral("%1|%2|%3|%4|%5|%6|%7|%8|%9").arg(cam.x, 0, 'g', 12).arg(cam.y, 0, 'g', 12).arg(cam.z, 0, 'g', 12).arg(cam.h, 0, 'g', 10).arg(cam.tilt, 0, 'g', 10).arg(cam.yaw, 0, 'g', 10).arg(width()).arg(height()).arg(QStringLiteral("%1,%2,%3,%4,%5,%6").arg(vc.x()).arg(vc.y()).arg(r.color).arg(signatureOf(r, *doc->gal)).arg(int(withMask)).arg(m_sk ? m_sk->id : QString()) + (cameraBusy() ? QStringLiteral("~") : QString()));
+    const QString key = QString::number(wash) + QStringLiteral("|%1|%2|%3|%4|%5|%6|%7|%8|%9").arg(cam.x, 0, 'g', 12).arg(cam.y, 0, 'g', 12).arg(cam.z, 0, 'g', 12).arg(cam.h, 0, 'g', 10).arg(cam.tilt, 0, 'g', 10).arg(cam.yaw, 0, 'g', 10).arg(width()).arg(height()).arg(QStringLiteral("%1,%2,%3,%4,%5,%6").arg(vc.x()).arg(vc.y()).arg(r.color).arg(signatureOf(r, *doc->gal)).arg(int(withMask)).arg(m_sk ? m_sk->id : QString()) + (cameraBusy() ? QStringLiteral("~") : QString()));
     TerrLayer& e = m_terr[r.key];
     if (e.key == key) return e;
     e.key = key;
@@ -146,10 +164,12 @@ Canvas::TerrLayer& Canvas::territoryLayer(const Region& r)
     const double padX = (REGION_RAD + REGION_MELT) * z + GLOW + G, padY = (REGION_RAD + REGION_MELT) * z * std::max(cT, 0.4) + GLOW + G;
     double fx0 = W, fy0 = H, fx1 = 0, fy1 = 0;
     for (const System* s : P.pts) { double x, y; proj(s->x, s->y, 0, x, y); fx0 = std::min(fx0, x - padX); fy0 = std::min(fy0, y - padY); fx1 = std::max(fx1, x + padX); fy1 = std::max(fy1, y + padY); }
+    const double bend = P.hard ? TERR_WARP : 0;
     for (const auto& s : P.stamps) {
+        if (s[2] <= 0) continue;
         double x, y;
         proj(s[0], s[1], 0, x, y);
-        const double px = (s[2] + REGION_MELT) * z + GLOW + G, py = (s[2] + REGION_MELT) * z * std::max(cT, 0.4) + GLOW + G;
+        const double px = (s[2] + bend + REGION_MELT) * z + GLOW + G, py = (s[2] + bend + REGION_MELT) * z * std::max(cT, 0.4) + GLOW + G;
         fx0 = std::min(fx0, x - px); fy0 = std::min(fy0, y - py); fx1 = std::max(fx1, x + px); fy1 = std::max(fy1, y + py);
     }
     const int x0 = std::max(0, int(std::floor(fx0))), y0 = std::max(0, int(std::floor(fy0))), x1 = std::min(W, int(std::ceil(fx1))), y1 = std::min(H, int(std::ceil(fy1)));
@@ -167,8 +187,13 @@ Canvas::TerrLayer& Canvas::territoryLayer(const Region& r)
     // O campo em cada ponto da grade é a mistura de todas as peças, mas uma peça distante não muda nada que
     // apareça: cada uma só calcula no próprio retângulo, com folga pro brilho, pra mistura e pra interpolação.
     // A ordem das peças é a de regionDist, então o resultado é o mesmo.
-    const double reach = (GLOW + G * 3.0) / z + 2 * REGION_MELT;
-    const auto stamp = [&](int rowA, int rowB, double wx0, double wy0, double wx1, double wy1, const auto& dist) {
+    const double RIM = std::max(10.0, std::min(90.0, 0.03 * z));
+    const double reach = (GLOW + G * 3.0) / z + 2 * REGION_MELT + bend;
+    // a borda torcida: o ponto da grade, já no lugar em que a pintura o lê
+    std::vector<float> bendX, bendY;
+    if (P.hard) { bendX.resize(e.field.size()); bendY.resize(e.field.size()); }
+    // how: 0 funde, 1 pinta, 2 apaga
+    const auto stamp = [&](int rowA, int rowB, double wx0, double wy0, double wx1, double wy1, int how, const auto& dist) {
         double sx0 = 1e18, sy0 = 1e18, sx1 = -1e18, sy1 = -1e18;
         for (double wx : { wx0, wx1 }) for (double wy : { wy0, wy1 }) {
             const double sx = ox + a * wx + b * wy, sy = oy + c * wx + d * wy;
@@ -180,6 +205,12 @@ Canvas::TerrLayer& Canvas::territoryLayer(const Region& r)
             const double Y = y0 + j * G - oy;
             float* line = fd + j * row;
             for (int i = i0; i <= i1; i++) {
+                if (how) {
+                    const size_t k = size_t(j) * size_t(row) + size_t(i);
+                    const double q = dist(double(bendX[k]), double(bendY[k]));
+                    line[i] = how == 1 ? std::min(line[i], float(q)) : std::max(line[i], float(q));
+                    continue;
+                }
                 const double X = x0 + i * G - ox;
                 line[i] = float(smin(line[i], dist(ia * X + ib * Y, ic * X + id * Y)));
             }
@@ -187,32 +218,45 @@ Canvas::TerrLayer& Canvas::territoryLayer(const Region& r)
     };
     // Cada núcleo cuida de uma faixa de linhas da grade, sempre com todas as peças, na mesma ordem.
     inRows(gh + 1, [&](int rowA, int rowB) {
+        if (P.hard) {
+            for (int j = rowA; j < rowB; j++) for (int i = 0; i < row; i++) {
+                const double X = x0 + i * G - ox, Y = y0 + j * G - oy;
+                double wx = ia * X + ib * Y, wy = ic * X + id * Y;
+                terrWarp(wx, wy);
+                const size_t k = size_t(j) * size_t(row) + size_t(i);
+                bendX[k] = float(wx); bendY[k] = float(wy);
+            }
+            for (const auto& st : P.stamps) {
+                const double px = st[0], py = st[1], sr = std::fabs(st[2]), R = sr + reach + (st[2] < 0 ? RIM / z : 0);
+                if (st[2] > 0) stamp(rowA, rowB, px - R, py - R, px + R, py + R, 1, [px, py, sr](double wx, double wy) { const double u = wx - px, v = wy - py; return std::sqrt(u * u + v * v) - sr; });
+                else stamp(rowA, rowB, px - R, py - R, px + R, py + R, 2, [px, py, sr](double wx, double wy) { const double u = wx - px, v = wy - py; return sr - std::sqrt(u * u + v * v); });
+            }
+        }
         for (const System* p : P.pts) {
             const double px = p->x, py = p->y, R = REGION_RAD + reach;
-            stamp(rowA, rowB, px - R, py - R, px + R, py + R, [px, py](double wx, double wy) { const double u = wx - px, v = wy - py; return std::sqrt(u * u + v * v) - REGION_RAD; });
+            stamp(rowA, rowB, px - R, py - R, px + R, py + R, 0, [px, py](double wx, double wy) { const double u = wx - px, v = wy - py; return std::sqrt(u * u + v * v) - REGION_RAD; });
         }
         for (const auto& s : P.links) {
             const double R = REGION_NECK + reach;
-            stamp(rowA, rowB, std::min(s.x, s.x + s.dx) - R, std::min(s.y, s.y + s.dy) - R, std::max(s.x, s.x + s.dx) + R, std::max(s.y, s.y + s.dy) + R, [&s](double wx, double wy) {
+            stamp(rowA, rowB, std::min(s.x, s.x + s.dx) - R, std::min(s.y, s.y + s.dy) - R, std::max(s.x, s.x + s.dx) + R, std::max(s.y, s.y + s.dy) + R, 0, [&s](double wx, double wy) {
                 const double u = wx - s.x, v = wy - s.y, t = std::max(0.0, std::min(1.0, (u * s.dx + v * s.dy) / s.l)), m = u - s.dx * t, n = v - s.dy * t;
                 return std::sqrt(m * m + n * n) - REGION_NECK;
             });
         }
-        for (const auto& st : P.stamps) {
+        if (!P.hard) for (const auto& st : P.stamps) {
             const double px = st[0], py = st[1], sr = st[2], R = sr + reach;
-            stamp(rowA, rowB, px - R, py - R, px + R, py + R, [px, py, sr](double wx, double wy) { const double u = wx - px, v = wy - py; return std::sqrt(u * u + v * v) - sr; });
+            stamp(rowA, rowB, px - R, py - R, px + R, py + R, 0, [px, py, sr](double wx, double wy) { const double u = wx - px, v = wy - py; return std::sqrt(u * u + v * v) - sr; });
         }
         for (int j = rowA; j < rowB; j++) { float* line = fd + j * row; for (int i = 0; i < row; i++) line[i] *= float(z); }
     });
     // Tabela de cor pela distância, em quartos de pixel.
-    const double RIM = std::max(10.0, std::min(90.0, 0.03 * z));
     const QColor rc = regionInk(r);
     const int cr = rc.red(), cg = rc.green(), cb = rc.blue();
     const int lutN = int(std::ceil((RIM + GLOW) * 4)) + 1;
     std::vector<uint32_t> lut(static_cast<size_t>(lutN)), lutM(static_cast<size_t>(lutN));
     for (int n = 0; n < lutN; n++) {
         const double q = n / 4.0 - RIM, line = 1 - smooth(0.55, 1.35, std::fabs(q));
-        const double fill = q < 0 ? 0.03 + 0.2 * std::pow(1 - smooth(0, RIM, -q), 2) : 0.1 * (1 - smooth(0, GLOW, q));
+        const double fill = q < 0 ? std::max(wash, 0.03) + 0.2 * std::pow(1 - smooth(0, RIM, -q), 2) : 0.1 * (1 - smooth(0, GLOW, q));
         const int A = int(std::floor(std::max(m_sk && m_sk->mono ? fill * 0.55 : fill, line * 0.9) * 255 + 0.5));
         const double K = m_sk ? 0 : line * 0.3;
         lut[size_t(n)] = qPremultiply(qRgba(int(cr + (255 - cr) * K + 0.5), int(cg + (255 - cg) * K + 0.5), int(cb + (255 - cb) * K + 0.5), A));
@@ -278,7 +322,7 @@ void Canvas::drawRegions(QPainter& p, double zoomK, const std::vector<Region*>& 
         if (!regionShown(*r, *doc->gal)) continue;
         TerrLayer& e = territoryLayer(*r);
         if (e.empty) continue;
-        p.setOpacity(std::min(1.0, k * mul * (m_selPath.contains(r->key) || m_hover == r->key ? 1 : 0.72) * (view == QLatin1String("atlas") ? 1.5 : 1)));
+        p.setOpacity(std::min(1.0, k * mul * (m_selPath.contains(r->key) || m_hover == r->key || (tool == Tool::Realm && realmActive == r->key) ? 1 : 0.72) * (view == QLatin1String("atlas") ? 1.5 : 1)));
         p.drawImage(QRectF(e.x, e.y, e.w, e.h), e.img);
     }
     p.restore();

@@ -54,13 +54,26 @@ public:
     QString parentOf(const QString& key) const;            // "" = a galáxia é a mãe
     QStringList pathOf(const QString& key) const;          // da galáxia até a chave
     QStringList children(const QString& key) const;
+    // Navegador: só o que o autor escolheu é da história. No Astrônomo, tudo é.
+    bool nav() const { return m_doc && !m_doc->opts.free; }
+    bool isMine(const QString& key) const;
+    QStringList storyKids(const QString& key) const;       // o que o explorador mostra dentro da chave
+    QStringList storyOf(const QString& sys) const;         // os mundos da história num sistema (lua só se o planeta dela não é)
+    QString flatSys(const QString& world) const;           // o sistema, quando o mundo aparece direto no território
+    int mapOnly(const QString& sys) const;                 // quantos planetas do sistema estão só no mapa
+    int sysCount(const QString& region) const;             // sistemas com mundo, num território
+    void proclaim(const QString& key);
+    void retire(const QString& key);                       // "Tirar da história": continua no mapa, e o texto fica guardado
+    bool loading() const { return m_loading; }
+    void settle();                                         // quem vai mexer termina a leitura em curso antes: senão a mudança se perderia
+    void mirror(const galaxy::Doc& live);                  // o mapa vivo proclamou: aparece já, sem esperar a releitura
     QStringList regions() const;
     QStringList loose() const;                             // sistemas e mundos soltos sem território
     QStringList looseMine() const;                         // deles, os que o autor tocou (na galáxia livre, todos)
     bool isFree() const { return m_doc && m_doc->opts.free; }   // Astrônomo: só existe o que o autor cria
     QString file() const { return m_file; }
     QStringList systems() const;                           // à vista
-    QStringList search(const QString& text, int limit = 200) const;
+    QStringList search(const QString& text, int limit = 200) const;   // no Navegador, só a história
     QString ancestor(const QString& key, Kind k, bool self = true) const;
     QString sysOf(const QString& key) const { return ancestor(key, Kind::System); }
     QString worldOf(const QString& key) const;             // o planeta (ou a lua solta) em que a chave está
@@ -128,6 +141,7 @@ signals:
 
 private:
     void load();
+    void take(std::unique_ptr<galaxy::Doc> d, const QJsonObject& o);
     void saveNow();
     void onPromoted(const QString& placeId);
     QString uniqueName(const QString& base) const;
@@ -150,6 +164,11 @@ private:
     std::function<void()> bodyBack(const QString& key) const;   // quem devolve a cara e a física de agora
     std::function<void()> orbitsBack(galaxy::System* s) const;
     void freshUid(const QString& hostKey, galaxy::System& s, galaxy::Body* planet, galaxy::Body* moon);
+    const QSet<QString>& story() const;
+    mutable QSet<QString> m_story;
+    mutable bool m_storyOk = false;
+    void dropKeys() { m_keyCache.clear(); m_storyOk = false; }
+    QStringList storyWorlds(const std::vector<galaxy::System*>& list) const;
     void dropUndo() { m_undo.clear(); m_liveBack = nullptr; m_liveKey.clear(); }
     std::vector<Step> m_undo;
     int m_undoId = 0;

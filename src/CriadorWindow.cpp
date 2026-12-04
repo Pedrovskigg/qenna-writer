@@ -18,6 +18,7 @@
 #include "ProjectModel.h"
 #include "TerritorioStore.h"
 #include "Theme.h"
+#include "carto/CartoStore.h"
 
 #include <QApplication>
 #include <QBuffer>
@@ -40,6 +41,7 @@
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QStyledItemDelegate>
 #include <QPainterPath>
 #include <QScrollArea>
 #include <QScrollBar>
@@ -338,6 +340,54 @@ QFont serif(int px, bool bold = true)
 
 } // namespace
 
+// Uma linha da lista, pintada (retrato, nome e subtítulo). Antes cada linha era um punhado de widgets: com 300
+// fichas a lista travava. O retrato só é feito quando a linha aparece.
+namespace {
+enum RowRole { RowName = Qt::UserRole + 1, RowSub, RowDim, RowFace };
+class RowPainter : public QStyledItemDelegate {
+public:
+    RowPainter(QObject* parent, std::function<QPixmap(const QString&)> face, std::function<bool()> wide) : QStyledItemDelegate(parent), m_face(std::move(face)), m_wide(std::move(wide)) {}
+    void paint(QPainter* p, const QStyleOptionViewItem& option, const QModelIndex& index) const override
+    {
+        QStyledItemDelegate::paint(p, option, index);   // o fundo (seleção e mouse em cima) é do tema
+        QPixmap face = index.data(RowFace).value<QPixmap>();
+        if (face.isNull()) {
+            face = m_face(index.data(Qt::UserRole).toString());
+            const QSignalBlocker quiet(const_cast<QAbstractItemModel*>(index.model()));
+            const_cast<QAbstractItemModel*>(index.model())->setData(index, face, RowFace);
+        }
+        const QRect r = option.rect;
+        p->save();
+        if (index.data(RowDim).toBool()) p->setOpacity(p->opacity() * .5);
+        p->drawPixmap(r.left() + 8, r.top() + (r.height() - 32) / 2, face);
+        if (m_wide()) {
+            QFont fn = option.font, fs = option.font;
+            fn.setPixelSize(14);
+            fn.setWeight(QFont::DemiBold);
+            fs.setPixelSize(12);
+            const QFontMetrics mn(fn), ms(fs);
+            const QString name = index.data(RowName).toString(), sub = index.data(RowSub).toString();
+            const int x = r.left() + 50, w = r.right() - 8 - x + 1;
+            const double free = (34 - mn.height() - ms.height()) / 2.0;
+            const QRectF nr(x, r.top() + 6, w, mn.height() + free), sr(x, nr.bottom(), w, ms.height() + free);
+            p->setFont(fn);
+            p->setPen(tc(th().textPrimary));
+            p->drawText(sub.isEmpty() ? QRectF(x, r.top() + 6, w, 34) : nr, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, mn.elidedText(name, Qt::ElideRight, w));
+            if (!sub.isEmpty()) {
+                p->setFont(fs);
+                p->setPen(tc(th().textMuted));
+                p->drawText(sr, Qt::AlignVCenter | Qt::AlignLeft | Qt::TextSingleLine, ms.elidedText(sub, Qt::ElideRight, w));
+            }
+        }
+        p->restore();
+    }
+
+private:
+    std::function<QPixmap(const QString&)> m_face;
+    std::function<bool()> m_wide;
+};
+} // namespace
+
 // ================================================================ janela
 
 CriadorWindow::CriadorWindow(const WorldCatalog::Sources& sources, QWidget* parent)
@@ -538,6 +588,11 @@ void CriadorWindow::buildUi()
     m_list->setFrameShape(QFrame::NoFrame);
     m_list->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     m_list->setSpacing(1);
+    m_list->setUniformItemSizes(true);
+    m_list->setItemDelegate(new RowPainter(m_list, [this](const QString& id) {
+        const auto e = m_catalog.entry(m_kind, id);
+        return e ? m_catalog.portrait(*e, 32, devicePixelRatioF(), m_year) : QPixmap();
+    }, [this]() { return !m_collapsed; }));
     connect(m_list, &QListWidget::itemClicked, this, [this](QListWidgetItem* it) {
         m_selected = it->data(Qt::UserRole).toString();
         rebuildList();
@@ -567,6 +622,27 @@ void CriadorWindow::buildUi()
         });
         menu.exec(m_list->viewport()->mapToGlobal(pos));
     });
+    m_noMap = new QWidget(m_listPane);
+    m_noMap->setObjectName(QStringLiteral("crNoMap"));
+    m_noMap->setAttribute(Qt::WA_StyledBackground);
+    {
+        auto* nv = new QVBoxLayout(m_noMap);
+        nv->setContentsMargins(14, 12, 14, 14);
+        nv->setSpacing(8);
+        auto* nt = new QLabel(tr("Este mundo ainda não tem mapa."), m_noMap);
+        nt->setObjectName(QStringLiteral("crMuted"));
+        nt->setWordWrap(true);
+        auto* nb = new QToolButton(m_noMap);
+        nb->setObjectName(QStringLiteral("crNew"));
+        nb->setText(tr("Criar mapa"));
+        nb->setCursor(Qt::PointingHandCursor);
+        nb->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        connect(nb, &QToolButton::clicked, this, &CriadorWindow::newMapWindow);
+        nv->addWidget(nt);
+        nv->addWidget(nb);
+    }
+    m_noMap->hide();
+    ll->insertWidget(ll->indexOf(m_trashBtn), m_noMap);
     navl->addWidget(m_listPane);
     m_leftSplit->addWidget(m_nav);
     buildMapDock(m_leftSplit);
@@ -793,7 +869,7 @@ void CriadorWindow::setCollapsed(bool collapsed)
     refreshTrashButton();
     for (auto* b : m_rail->findChildren<QToolButton*>(QStringLiteral("crKind")))
         b->setToolButtonStyle(collapsed ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
-    for (auto* t : m_list->findChildren<QWidget*>(QStringLiteral("crRowText"))) t->setVisible(!collapsed);
+    m_list->viewport()->update();   // recolhida, só os retratos
     if (auto* h = m_rail->findChild<QLabel*>(QStringLiteral("crRailTitle"))) h->setVisible(!collapsed);
 }
 
@@ -815,6 +891,7 @@ void CriadorWindow::applyTheme()
         "QLineEdit#crSearch{background:%9;border:1px solid %6;border-radius:8px;color:%3;padding:5px 9px;font-size:14px;}"
         "QLineEdit#crSearch:focus{border-color:%10;}"
         "QToolButton#crNew{background:%7;color:%3;border:0;border-radius:8px;padding:6px 10px;font-weight:600;}"
+        "QLabel#crMapWait{background:%1;color:%4;font-size:13px;}"
         "QListWidget#crListView{background:transparent;border:0;outline:0;}"
         "QListWidget#crListView::item{border-radius:9px;margin:0 6px;}"
         "QListWidget#crListView::item:hover{background:%7;}"
@@ -823,6 +900,9 @@ void CriadorWindow::applyTheme()
         "#crTabs{background:%1;border-bottom:1px solid %5;}"
         "QToolButton#crTab{background:transparent;border:0;color:%4;font-weight:600;font-size:13.5px;padding:8px 13px 9px;border-top-left-radius:8px;border-top-right-radius:8px;}"
         "QToolButton#crTab:hover{color:%3;} QToolButton#crTab:checked{color:%3;background:%2;}"
+        "QToolButton#crMapBtn{background:transparent;border:1px solid %5;border-radius:8px;color:%4;font-weight:600;font-size:13px;padding:5px 11px;}"
+        "QToolButton#crMapBtn:hover{border-color:%10;color:%3;}"
+        "QWidget#crNoMap{border-top:1px solid %5;}"
         "QLabel#crViewTitle{color:%3;}"
         "#crFamScroll QWidget{background:transparent;}"
         "#crForm{background:%2;border:1px solid %5;border-radius:10px;}"
@@ -883,8 +963,10 @@ void CriadorWindow::applyTheme()
         "#crTree{background:transparent;border:0;}"
         "QToolButton#crAstro{background:%2;border:1px solid %5;border-radius:9px;color:%3;font-size:14px;padding:3px 10px 3px 5px;}"
         "QToolButton#crAstro:hover{border-color:%10;}"
+        "QToolButton#crAstro[out=\"true\"]{background:transparent;border-style:dashed;color:%4;}"
         "QToolButton#crAstroAdd{background:transparent;border:1px dashed %6;border-radius:9px;color:%4;font-size:14px;padding:6px 10px;}"
         "QToolButton#crAstroAdd:hover{border-color:%10;color:%3;}"
+        "QToolButton#crProclaim{background:%10;border:1px solid %10;border-radius:9px;color:#1c1b19;font-size:14px;font-weight:600;padding:7px 16px;}"
         "#crNearPage{background:%1;border-left:1px solid %6;}"
         "#crNearTabs{background:%2;border-bottom:1px solid %5;}"
         "QToolButton#crNearTab{background:transparent;border:0;border-radius:8px;color:%4;font-size:14px;padding:7px 14px;}"
@@ -979,6 +1061,25 @@ void CriadorWindow::rebuildTabs()
         l->addWidget(b);
     }
     static_cast<QHBoxLayout*>(l)->addStretch(1);
+    // os mapas do projeto: o nome do que está aberto, e criar outro sem sair daqui
+    const QString root = m_catalog.sources().root;
+    carto::Store st;
+    if (!root.isEmpty()) st.setProjectRoot(root);
+    const int at = st.indexOf(st.activeId());
+    m_noMap->setVisible(!root.isEmpty() && st.maps().isEmpty() && !m_collapsed);
+    if (root.isEmpty()) return;
+    auto* mb = new QToolButton(m_tabs);
+    mb->setObjectName(QStringLiteral("crMapBtn"));
+    mb->setCursor(Qt::PointingHandCursor);
+    mb->setToolTip(at >= 0 ? tr("Trocar de mapa ou criar outro") : tr("Criar o mapa deste mundo"));
+    mb->setText(at >= 0 ? mb->fontMetrics().elidedText(st.maps()[at].name, Qt::ElideRight, 190) + QStringLiteral("  ▾") : tr("Criar mapa"));
+    connect(mb, &QToolButton::clicked, this, [this, mb, has = at >= 0]() {
+        if (!has) { newMapWindow(); return; }
+        QMenu menu(mb);
+        fillMapMenu(&menu);
+        menu.exec(mb->mapToGlobal(QPoint(0, mb->height())));
+    });
+    l->addWidget(mb);
 }
 
 void CriadorWindow::setView(const QString& view)
@@ -1000,7 +1101,9 @@ void CriadorWindow::rebuildView()
     if (m_view != QStringLiteral("ficha") && m_strip) { m_strip->setNear(false, true); m_strip->hide(); }
     if (m_view != QStringLiteral("gal")) leaveLive();
     if (m_esc) m_esc->setEnabled((m_view == QStringLiteral("gal") && !liveMode()) || m_strip->isNear());   // no Navegador, o Esc é do mapa
-    if (m_galaxyOn) m_leftSplit->setVisible(m_view != QStringLiteral("gal"));   // a galáxia fica com a largura toda
+    // a galáxia do Astrônomo fica com a largura toda; a do Navegador tem o explorador do lado (é ali que os territórios aparecem)
+    if (m_galaxyOn) m_leftSplit->setVisible(m_view != QStringLiteral("gal") || liveMode());
+    if (m_view != QStringLiteral("gal")) m_paintKey.clear();
     if (m_view == QStringLiteral("gal")) {
         m_stack->setCurrentWidget(m_galPage);
         enterLive();
@@ -2288,28 +2391,12 @@ void CriadorWindow::rebuildList()
     if (m_selected.isEmpty() && !all.isEmpty()) m_selected = all.first().id;
     const int keep = m_list->verticalScrollBar()->value();
     m_list->clear();
-    const qreal dpr = devicePixelRatioF();
     const QString f = m_filter.trimmed();
     for (const auto& e : all) {
         if (!f.isEmpty() && !e.name.contains(f, Qt::CaseInsensitive)) continue;
         auto* item = new QListWidgetItem(m_list);
         item->setData(Qt::UserRole, e.id);
         item->setToolTip(e.name);
-        auto* row = new QWidget;
-        auto* rl = new QHBoxLayout(row);
-        rl->setContentsMargins(8, 6, 8, 6);
-        rl->setSpacing(10);
-        auto* av = new QLabel(row);
-        av->setPixmap(m_catalog.portrait(e, 32, dpr, m_year));
-        av->setFixedSize(32, 32);
-        rl->addWidget(av);
-        auto* text = new QWidget(row);
-        text->setObjectName(QStringLiteral("crRowText"));
-        auto* tl = new QVBoxLayout(text);
-        tl->setContentsMargins(0, 0, 0, 0);
-        tl->setSpacing(0);
-        auto* name = new QLabel(e.name, text);
-        name->setStyleSheet(QStringLiteral("color:%1;font-weight:600;font-size:14px;").arg(th().textPrimary));
         QString subText = e.subtitle;
         bool dim = false;
         if (e.kind == K::Character) {
@@ -2319,19 +2406,10 @@ void CriadorWindow::rebuildList()
             if (life == WorldCatalog::Life::Dead) { subText = tr("† %1 · %2").arg(w->field(owner, "death").toInt()).arg(e.subtitle); dim = true; }
             if (life == WorldCatalog::Life::Unborn) { subText = tr("nasce em %1 · %2").arg(w->field(owner, "birth").toInt()).arg(e.subtitle); dim = true; }
         }
-        auto* sub = new QLabel(subText, text);
-        sub->setStyleSheet(QStringLiteral("color:%1;font-size:12px;").arg(th().textMuted));
-        tl->addWidget(name);
-        tl->addWidget(sub);
-        text->setVisible(!m_collapsed);
-        rl->addWidget(text, 1);
-        if (dim) {
-            auto* fx = new QGraphicsOpacityEffect(row);
-            fx->setOpacity(.5);
-            row->setGraphicsEffect(fx);
-        }
+        item->setData(RowName, e.name);
+        item->setData(RowSub, subText);
+        item->setData(RowDim, dim);
         item->setSizeHint(QSize(0, 46));
-        m_list->setItemWidget(item, row);
         if (e.id == m_selected) item->setSelected(true);
     }
     m_list->verticalScrollBar()->setValue(keep);
@@ -2373,7 +2451,7 @@ void CriadorWindow::rebuildPage()
     const QString owner = e ? e->key() : QString();
     m_article->setYear(m_year);
     if (m_pageIn) syncPage();
-    else m_article->setVisible(e.has_value());
+    else m_article->setVisible(e && !isMapOnly(*e));
     if (owner != m_article->owner()) m_article->setOwner(owner);
     else m_article->externalChanged();
 }
@@ -2920,6 +2998,11 @@ CriadorMap* CriadorWindow::ensureMap()
         m_map->hide();
         connect(m_map, &CriadorMap::placeClicked, this, [this](const QString& pid) { navigate(WorldStore::ownerKey(K::Place, pid)); });
         connect(m_map, &CriadorMap::expandRequested, this, [this]() { setView(QStringLiteral("mapa")); });
+        connect(m_map, &CriadorMap::loaded, this, [this]() {
+            if (m_galaxyOn) return;
+            if (m_map->available() != m_minimapOn) rebuildPage();
+            else updateMinimap(m_catalog.entry(m_kind, m_selected));
+        });
     }
     m_map->setProject(m_catalog.sources().root, m_catalog.sources().places);
     return m_map;
@@ -3337,10 +3420,20 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     for (const auto& a : m_catalog.alerts())
         if (a.keys.contains(e.key()) && !m_catalog.isIgnored(a)) vl->addWidget(buildAlertCard(a, true));
     const auto astroKind = m_galaxy->kindOf(astro);
+    if (isMapOnly(e)) {
+        vl->addWidget(buildMapOnly(astro));
+        vl->addWidget(buildAstroFacts(astro));
+        if (QWidget* tech = buildTech(astro)) vl->addWidget(tech);
+        if (astroKind == GalaxyWorld::Kind::Planet && !m_galaxy->children(astro).isEmpty()) vl->addWidget(buildInside(astro, tr("Aqui dentro"), m_galaxy->children(astro)));
+        if (QWidget* foot = buildSysFoot(astro)) vl->addWidget(foot);
+        pl->addWidget(body);
+        pl->addStretch(1);
+        return page;
+    }
     if (!astro.isEmpty() && astroKind != GalaxyWorld::Kind::Region && astroKind != GalaxyWorld::Kind::Galaxy) vl->addWidget(buildAstroFacts(astro));
     if (astroKind == GalaxyWorld::Kind::Galaxy) {
         vl->addWidget(buildRealms());
-        vl->addWidget(buildInside(astro, tr("Fora de território"), m_galaxy->looseMine()));
+        if (!m_galaxy->nav() || !m_galaxy->looseMine().isEmpty()) vl->addWidget(buildInside(astro, tr("Fora de território"), m_galaxy->looseMine()));
     }
     for (const auto& section : sections(e.kind)) {
         auto* sec = new QWidget(body);
@@ -3404,9 +3497,11 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     if (QWidget* chron = buildChronology(e)) vl->addWidget(chron);
     if (!astro.isEmpty()) {
         if (QWidget* tech = buildTech(astro)) vl->addWidget(tech);
-        if (astroKind != GalaxyWorld::Kind::Build && astroKind != GalaxyWorld::Kind::Galaxy) vl->addWidget(buildInside(astro, tr("Aqui dentro"), m_galaxy->children(astro)));
+        if (astroKind != GalaxyWorld::Kind::Build && astroKind != GalaxyWorld::Kind::Galaxy) vl->addWidget(buildInside(astro, m_galaxy->nav() && astroKind == GalaxyWorld::Kind::Region ? tr("Mundos na história") : tr("Aqui dentro"),
+                                                                                                                                       astroKind == GalaxyWorld::Kind::Region ? m_galaxy->storyKids(astro) : m_galaxy->children(astro)));
     }
     vl->addWidget(buildBacklinks(e));
+    if (m_galaxy->isWorld(astro)) if (QWidget* foot = buildSysFoot(astro)) vl->addWidget(foot);
     pl->addWidget(body);
     pl->addStretch(1);
     return page;

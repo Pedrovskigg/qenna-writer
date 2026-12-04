@@ -218,6 +218,7 @@ void Panel::openNewGalaxy(bool regen)
 // a lista de mapas e as ações, iguais nos dois lados (Terra e Galáxia)
 void Panel::fillMapList(QMenu& menu)
 {
+    m_store.refresh();
     for (const MapMeta& m : m_store.maps()) {
         QAction* a = menu.addAction(m.name);
         a->setCheckable(true);
@@ -979,7 +980,37 @@ void Panel::setProjectLink(const ProjectLink& link)
 void Panel::showEvent(QShowEvent*)
 {
     positionOverlays();
+    followActive();
     ensureMap();
+}
+void Panel::changeEvent(QEvent* e)
+{
+    QWidget::changeEvent(e);
+    if (e->type() == QEvent::ActivationChange && isActiveWindow() && isVisible()) QTimer::singleShot(0, this, &Panel::followActive);
+}
+void Panel::followActive()
+{
+    if (m_store.projectRoot().isEmpty() || (!m_hasWorld && !m_galaxyOpen)) return;
+    m_store.refresh();
+    const QString id = m_store.activeId();
+    if (id.isEmpty() || id == m_mapId || m_store.indexOf(id) < 0) return;
+    if (m_firstRun) {   // o mapa em branco de fundo da primeira janela não fica pra trás
+        m_firstRun = false;
+        m_saveTimer->stop();
+        m_canvas->waitIdle();
+        flushSaves();
+        m_newMap->hide();
+        m_newGalaxy->hide();
+        m_store.removeMap(m_mapId);
+        m_store.setActiveId(id);
+    } else if (m_saveTimer->isActive()) saveNow();
+    leaveGalaxy();
+    openMap(id);
+}
+void Panel::newMapWindow()
+{
+    ensureMap();
+    if (!m_firstRun) openNewMap(NewMap::Mode::New);
 }
 
 void Panel::ensureMap()

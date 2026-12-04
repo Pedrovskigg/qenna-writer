@@ -70,6 +70,11 @@ public:
     Tool tool = Tool::Pan;
     QString sel = QStringLiteral("GAL");
     QString focusKey;
+    bool onlyMine = false;               // Navegador: só os sistemas dos territórios e os que têm mundo da história
+    QSet<int> ringSys;                   // sistemas com um anel em volta (a gaveta de proclamar aponta pra eles)
+    double padRight = 0;
+    void setPadRight(double w);          // a gaveta abriu ou fechou: o que está à vista não pula
+    bool shownSys(const System& s) const { return !onlyMine || !realmNav() || m_storySys.contains(s.id) || doc->regionOfSys(s); }
     double padLeft = 0, padBottom = 0;   // o espaço que painel e catálogo ocupam
 
     void setView(const QString& m);
@@ -115,6 +120,9 @@ public:
     RealmMode realmMode = RealmMode::Seed;
     QString realmActive;
     int realmReach = 20, realmBrush = 22;
+    int realmSize = 11;                  // Navegador: o raio do pincel, em centésimos do mundo
+    bool realmNav() const { return doc && !doc->opts.free; }
+    bool realmFree() const { return realmNav() && realmMode == RealmMode::Seed; }   // sem pincel na mão
     void realmClick(double mx, double my, bool shift);
     void assignSystems(const std::vector<System*>& list, Region* r, const QString& label);
     // Autopopular: povoa os mundos do território nas classes escolhidas. Devolve quantos mundos ganharam gente.
@@ -166,6 +174,8 @@ public:
     void tickNow();    // pra teste: um quadro
 
 signals:
+    void realmEntered(const QString& region, const QList<int>& systems);   // a pincelada abraçou sistemas novos
+    void systemClicked(int id);                  // Territórios, sem pincel: clicou num sistema
     void selectionChanged(const QString& key);
     void linkClicked(const QString& id);
     void linkPicked(const QString& key);
@@ -219,6 +229,9 @@ private:
     void paintPiece(QPainter& p, Build& b, double px, double py, double r, double toX, double toY, double alpha);
     void drawDeepBuilds(QPainter& p, std::vector<Label>& labels, double z, double cT);
     void drawGhost(QPainter& p, double z, double cT);
+    void drawRealmBrush(QPainter& p);
+    QHash<int, QStringList> m_storySys;          // Navegador: os mundos da história em cada sistema
+    void readStory();
     void drawMapExtras(QPainter& p, std::vector<Label>& labels, double z, double cT);
     void placeLabels(QPainter& p, std::vector<Label>& labels);
     double megaRadius(const Build& b, const System& s) const;
@@ -254,7 +267,7 @@ private:
     std::vector<System*> m_openSystems;
 
     // territórios e foco (GalaxyCanvasRegions.cpp)
-    struct RegionPrims { int n = 0; std::vector<System*> pts; struct Link { double x, y, dx, dy, l; }; std::vector<Link> links; std::vector<std::array<double, 3>> stamps; };
+    struct RegionPrims { int n = 0; std::vector<System*> pts; struct Link { double x, y, dx, dy, l; }; std::vector<Link> links; std::vector<std::array<double, 3>> stamps; bool hard = false; };
     struct TerrLayer { QString key; QImage img, mask; int x = 0, y = 0, w = 0, h = 0; bool empty = true; std::vector<float> field; };
     QHash<QString, RegionPrims> m_prims;
     QHash<QString, TerrLayer> m_terr;
@@ -405,6 +418,11 @@ private:
     void moveDrop();
     void realmPaintAt(double mx, double my);
     void realmPaintEnd();
+    void realmDab(double x, double y);
+    void realmTouch(Region& r);          // guarda como estava e passa as bolhas pra forma pintada
+    QHash<QString, std::vector<std::array<double, 3>>> m_paintWas;
+    double m_dabX = 0, m_dabY = 0;
+    bool m_hasDab = false;
     void applySnap(Build& b, const Snap& G);
     void rulerClick(double mx, double my);
     void movableAt(double mx, double my, Drag& d);

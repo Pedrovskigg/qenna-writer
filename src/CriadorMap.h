@@ -28,7 +28,7 @@ public:
     ~CriadorMap() override;
 
     void setProject(const QString& root, TerritorioStore* places);
-    // há um mapa de fantasia com territórios no projeto (carrega na primeira vez)
+    // há um mapa de fantasia com territórios no projeto. Da primeira vez ele abre em segundo plano (loaded avisa)
     bool available();
     bool hasPlace(const QString& placeId);
     // leva o mapa até o lugar (vazio = o mapa inteiro); label = o nome no caminho do topo
@@ -61,6 +61,7 @@ public:
 signals:
     void placeClicked(const QString& placeId);
     void expandRequested();
+    void loaded();        // o mapa abriu (ou descobriu que não tem território)
 
 protected:
     void resizeEvent(QResizeEvent* e) override;
@@ -69,6 +70,10 @@ protected:
 private:
     bool ensureLoaded();
     void load();
+    void adopt(std::shared_ptr<carto::Doc> doc, const QString& id, const QString& style, const QString& mode, double hour);
+    bool m_loading = false;
+    int m_loadToken = 0;
+    QLabel* m_wait = nullptr;
     int realmOf(const QString& placeId) const;
     QString placeOfRealm(int r) const;
     void layoutOverlays();
@@ -83,7 +88,7 @@ private:
     QString m_capName, m_capSub;
 
     carto::Canvas* m_canvas = nullptr;
-    std::unique_ptr<carto::Doc> m_doc;
+    std::shared_ptr<carto::Doc> m_doc;
     TerritorioStore* m_places = nullptr;
     QString m_root, m_mapId, m_file;
     QDateTime m_stamp;

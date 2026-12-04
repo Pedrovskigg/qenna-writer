@@ -148,6 +148,7 @@ void Canvas::drawLanes(QPainter& p, Region* fr, double, double zoomK)
     p.save();
     for (const Route& R : m_tr.routes) {
         if (fr && !(fr->systems.contains(R.a->id) && fr->systems.contains(R.b->id))) continue;
+        if (!shownSys(*R.a) || !shownSys(*R.b)) continue;
         double ax, ay, bx, by;
         proj(R.a->x, R.a->y, R.a->layH, ax, ay);
         proj(R.b->x, R.b->y, R.b->layH, bx, by);

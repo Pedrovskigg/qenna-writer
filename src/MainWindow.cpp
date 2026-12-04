@@ -11511,6 +11511,10 @@ CriadorWindow* MainWindow::ensureCriadorWindow()
                 if (cartoPanel) cartoPanel->revealPlace(placeId);   // se não achar, o Mapa avisa
             });
         });
+        connect(criadorWindow, &CriadorWindow::newEarthMapRequested, this, [this]() {
+            showCartoPanel();
+            QTimer::singleShot(0, this, [this]() { if (cartoPanel) cartoPanel->newMapWindow(); });
+        });
         // Mesa do cartógrafo: as ferramentas de pintar abrem o Mapa em tela inteira já com elas
         connect(criadorWindow, &CriadorWindow::openMapToolRequested, this, [this](const QString& placeId, const QString& tool) {
             showCartoPanel();
