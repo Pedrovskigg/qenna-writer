@@ -3079,7 +3079,7 @@ Enjoy.</translation>
 <context>
     <name>CharacterSheetPanel</name>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="514"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="590"/>
         <source>Buscar na ficha…</source>
         <translation>Search the sheet…</translation>
     </message>
@@ -3088,189 +3088,190 @@ Enjoy.</translation>
         <translation type="vanished">New block</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="295"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="352"/>
         <source>Trocar</source>
         <translation>Change</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="296"/>
-        <location filename="../src/CharacterSheetPanel.cpp" line="299"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="353"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="356"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="357"/>
         <source>Gerar</source>
         <translation>Generate</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="297"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="354"/>
         <source>Remover</source>
         <translation>Remove</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="298"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="355"/>
         <source>Escolher</source>
         <translation>Choose</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="388"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="448"/>
         <source>Desfazer</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="702"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="778"/>
         <source>Novo dado</source>
         <translation>New field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="702"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="778"/>
         <source>Nova seção</source>
         <translation>New section</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="721"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="797"/>
         <source>Campo</source>
         <translation>Field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="731"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="807"/>
         <source>&quot;%1&quot; removido</source>
         <translation>&quot;%1&quot; removed</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="785"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="861"/>
         <source>Modelo &quot;%1&quot; aplicado</source>
         <translation>Template &quot;%1&quot; applied</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="796"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="872"/>
         <source>Salvar como modelo</source>
         <translation>Save as template</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="800"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="876"/>
         <source>Modelo &quot;%1&quot; salvo</source>
         <translation>Template &quot;%1&quot; saved</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="849"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="929"/>
         <source>Foto removida</source>
         <translation>Photo removed</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="922"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1007"/>
         <source>Duplo clique pra editar nome, apelidos e papel</source>
         <translation>Double-click to edit name, aliases and role</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="952"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1038"/>
         <source>Rótulo</source>
         <translation>Label</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="979"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1080"/>
         <source>Remover dado</source>
         <translation>Remove field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1018"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1119"/>
         <source>Arrastar pra mudar a ordem</source>
         <translation>Drag to reorder</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1028"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1129"/>
         <source>Título</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1037"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1138"/>
         <source>Remover seção</source>
         <translation>Remove section</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1080"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1181"/>
         <source>Usar como destaque</source>
         <translation>Use as highlight</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1101"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1202"/>
         <source>+ seção</source>
         <translation>+ section</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1101"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1202"/>
         <source>+ dado</source>
         <translation>+ field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1328"/>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1595"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1430"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1697"/>
         <source>Sem título</source>
         <translation>Untitled</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1441"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1543"/>
         <source>No texto de uma seção, botão direito › Usar como destaque</source>
         <translation>In a section&apos;s text, right-click › Use as highlight</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1596"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1698"/>
         <source>Tudo</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1688"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1801"/>
         <source>Exibir como</source>
         <translation>Show as</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1692"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1805"/>
         <source>Dossiê</source>
         <translation>Dossier</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1692"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1805"/>
         <source>Infobox</source>
         <translation>Infobox</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1692"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1805"/>
         <source>Prontuário</source>
         <translation>Case file</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1693"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1806"/>
         <source>Revista</source>
         <translation>Magazine</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1693"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1806"/>
         <source>Abas</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1703"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1816"/>
         <source>Voltar à fala automática no destaque</source>
         <translation>Go back to the automatic highlight line</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1705"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1818"/>
         <source>Adicionar dado</source>
         <translation>Add field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1706"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1819"/>
         <source>Adicionar seção</source>
         <translation>Add section</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1708"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1821"/>
         <source>Usar modelo</source>
         <translation>Use template</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1717"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1831"/>
         <source>Salvar como modelo…</source>
         <translation>Save as template…</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1720"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1834"/>
         <source>Buscar na ficha</source>
         <translation>Search the sheet</translation>
     </message>
@@ -3279,7 +3280,7 @@ Enjoy.</translation>
         <translation type="vanished">Template name:</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="796"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="872"/>
         <source>Nome do modelo</source>
         <translation>Template name</translation>
     </message>
@@ -3296,7 +3297,7 @@ Enjoy.</translation>
         <translation type="vanished">Remove field</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="1058"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1159"/>
         <source>Escreva aqui…</source>
         <translation>Write here…</translation>
     </message>
@@ -3305,7 +3306,7 @@ Enjoy.</translation>
         <translation type="vanished">✨ Generate image</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="876"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="958"/>
         <source>Personagem</source>
         <translation>Character</translation>
     </message>
@@ -3326,19 +3327,21 @@ Enjoy.</translation>
         <translation type="vanished">2 columns</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="915"/>
-        <location filename="../src/CharacterSheetPanel.cpp" line="919"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="902"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="957"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="961"/>
         <source>Cenário</source>
         <translation>Setting</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="916"/>
-        <location filename="../src/CharacterSheetPanel.cpp" line="920"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="902"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="958"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="962"/>
         <source>Objeto</source>
         <translation>Object</translation>
     </message>
     <message>
-        <location filename="../src/CharacterSheetPanel.cpp" line="966"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="1008"/>
         <source>Duplo clique para editar nome e outros nomes</source>
         <translation>Double-click to edit the name and other names</translation>
     </message>
@@ -6520,324 +6523,324 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Role:</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="60"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="61"/>
         <location filename="../src/RoleTiers.h" line="28"/>
         <source>Protagonista</source>
         <translation>Protagonist</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="61"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="62"/>
         <location filename="../src/RoleTiers.h" line="30"/>
         <source>Deuteragonista</source>
         <translation>Deuteragonist</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="63"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="64"/>
         <location filename="../src/RoleTiers.h" line="32"/>
         <source>Coadjuvante</source>
         <translation>Supporting character</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="62"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="63"/>
         <location filename="../src/RoleTiers.h" line="34"/>
         <source>Antagonista</source>
         <translation>Antagonist</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="65"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="66"/>
         <location filename="../src/RoleTiers.h" line="36"/>
         <source>Contraponto</source>
         <translation>Foil</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="66"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="67"/>
         <location filename="../src/RoleTiers.h" line="38"/>
         <source>Trickster</source>
         <translation>Trickster</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="64"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="65"/>
         <location filename="../src/RoleTiers.h" line="40"/>
         <source>Mentor</source>
         <translation>Mentor</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="61"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="62"/>
         <source>segundo em importância</source>
         <translation>second in importance</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="65"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="66"/>
         <source>espelho do protagonista</source>
         <translation>mirror of the lead</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="67"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="68"/>
         <location filename="../src/RoleTiers.h" line="42"/>
         <source>Figurante</source>
         <translation>Extra</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="290"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="291"/>
         <source>trocar</source>
         <translation>change</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="492"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="515"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="495"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="518"/>
         <source>Novo personagem</source>
         <translation>New character</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="493"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="496"/>
         <source>Novo cenário</source>
         <translation>New setting</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="494"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="497"/>
         <source>Novo objeto</source>
         <translation>New object</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="494"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="497"/>
         <source>Novo documento</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="497"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="500"/>
         <source>Nome do personagem</source>
         <translation>Character name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="498"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="501"/>
         <source>Nome do cenário</source>
         <translation>Setting name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="499"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="502"/>
         <source>Nome do objeto</source>
         <translation>Object name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="499"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="502"/>
         <source>Nome do documento</source>
         <translation>Document name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="542"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="545"/>
         <source>Escolher foto (opcional)</source>
         <translation>Choose a photo (optional)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="292"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="547"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="293"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="550"/>
         <source>remover</source>
         <translation>remove</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="529"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="532"/>
         <source>O detector de presença também procura esses nomes no texto</source>
         <translation>The presence detector also looks for these names in the text</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="575"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="581"/>
         <source>Papel</source>
         <translation>Role</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="68"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="940"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="69"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="951"/>
         <source>Outro…</source>
         <translation>Other…</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="60"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="61"/>
         <source>quem conduz a história</source>
         <translation>drives the story</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="62"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="63"/>
         <source>quem se opõe</source>
         <translation>the one who opposes</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="63"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="64"/>
         <source>apoia os principais</source>
         <translation>supports the leads</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="64"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="65"/>
         <source>ensina, guia, empurra</source>
         <translation>teaches, guides, pushes</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="66"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="67"/>
         <source>o imprevisível</source>
         <translation>the unpredictable one</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="67"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="68"/>
         <source>aparece de passagem</source>
         <translation>shows up in passing</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="68"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="69"/>
         <source>um papel com nome seu</source>
         <translation>a role you name yourself</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="69"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="70"/>
         <source>Sem papel</source>
         <translation>No role</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="69"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="70"/>
         <source>decide depois</source>
         <translation>decide later</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="196"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="197"/>
         <source>Carregar imagem</source>
         <translation>Load image</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="197"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="198"/>
         <source>Definir silhueta</source>
         <translation>Set silhouette</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="289"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="290"/>
         <source>Adicionar foto (opcional)</source>
         <translation>Add a photo (optional)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="291"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="292"/>
         <source>silhueta</source>
         <translation>silhouette</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="506"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="509"/>
         <source>Nome</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="528"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="531"/>
         <source>Apelidos (Mari, a herdeira)</source>
         <translation>Nicknames (Mari, the heiress)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="640"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="646"/>
         <source>Qual papel?</source>
         <translation>Which role?</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="648"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="654"/>
         <source>Narrador (voz em 1ª pessoa)</source>
         <translation>Narrator (1st-person voice)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="657"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="663"/>
         <source>Forma de tratamento</source>
         <translation>Form of address</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="662"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="668"/>
         <source>Masculino</source>
         <translation>Masculine</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="662"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="668"/>
         <source>Feminino</source>
         <translation>Feminine</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="665"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="671"/>
         <source>O detector de diálogos usa isso pra saber de quem é o &quot;ele disse&quot; e o &quot;ela disse&quot;.</source>
         <translation>The dialogue detector uses this to know whose &quot;he said&quot; and &quot;she said&quot; it is.</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="680"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="686"/>
         <source>Trilha na Timeline</source>
         <translation>Timeline track</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="684"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
         <source>Automático</source>
         <translation>Automatic</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="684"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
         <source>Sempre</source>
         <translation>Always</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="684"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
         <source>Nunca</source>
         <translation>Never</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="685"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="691"/>
         <source>A Timeline decide pelo papel do personagem</source>
         <translation>The Timeline decides from the character&apos;s role</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="686"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="692"/>
         <source>Sempre ganha uma trilha na Timeline</source>
         <translation>Always gets a track on the Timeline</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="687"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="693"/>
         <source>Nunca ganha trilha na Timeline</source>
         <translation>Never gets a track on the Timeline</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="705"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="714"/>
         <source>Página</source>
         <translation>Page</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="710"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="721"/>
         <source>Documento livre</source>
         <translation>Free document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="726"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="737"/>
         <source>Modelo de ficha</source>
         <translation>Sheet template</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="834"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="845"/>
         <source>salva</source>
         <translation>saves</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="836"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="839"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="847"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="850"/>
         <source>Editar personagem</source>
         <translation>Edit character</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="837"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="848"/>
         <source>Editar cenário</source>
         <translation>Edit setting</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="838"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="849"/>
         <source>Editar objeto</source>
         <translation>Edit object</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="838"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="849"/>
         <source>Editar documento</source>
         <translation>Edit document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="866"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="877"/>
         <source>+ foto</source>
         <translation>+ photo</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="936"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="947"/>
         <source>Escolher papel (opcional)</source>
         <translation>Choose a role (optional)</translation>
     </message>
@@ -6871,12 +6874,12 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation>Character sheet</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="719"/>
         <source>Ficha de cenário</source>
         <translation>Setting sheet</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="719"/>
         <source>Ficha de objeto</source>
         <translation>Object sheet</translation>
     </message>
@@ -6889,7 +6892,7 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Sheet template:</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="727"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="738"/>
         <source>Vazio (padrão)</source>
         <translation>Empty (default)</translation>
     </message>
@@ -6898,17 +6901,17 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Cancel</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="739"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="750"/>
         <source>Criar</source>
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="739"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="750"/>
         <source>cria</source>
         <translation>creates</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="833"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="844"/>
         <source>Salvar</source>
         <translation>Save</translation>
     </message>
@@ -15177,7 +15180,7 @@ Do you want to install it now? (quick, no internet required)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="873"/>
-        <location filename="../src/MainWindow.cpp" line="7538"/>
+        <location filename="../src/MainWindow.cpp" line="7540"/>
         <source>Qenna Writer</source>
         <translation>Qenna Writer</translation>
     </message>
@@ -15231,19 +15234,19 @@ Do you want to install it now? (quick, no internet required)</translation>
         <location filename="../src/MainWindow.cpp" line="1442"/>
         <location filename="../src/MainWindow.cpp" line="1673"/>
         <location filename="../src/MainWindow.cpp" line="4232"/>
-        <location filename="../src/MainWindow.cpp" line="5022"/>
-        <location filename="../src/MainWindow.cpp" line="6708"/>
-        <location filename="../src/MainWindow.cpp" line="6807"/>
-        <location filename="../src/MainWindow.cpp" line="11844"/>
-        <location filename="../src/MainWindow.cpp" line="11909"/>
-        <location filename="../src/MainWindow.cpp" line="11966"/>
+        <location filename="../src/MainWindow.cpp" line="5024"/>
+        <location filename="../src/MainWindow.cpp" line="6710"/>
+        <location filename="../src/MainWindow.cpp" line="6809"/>
+        <location filename="../src/MainWindow.cpp" line="11846"/>
+        <location filename="../src/MainWindow.cpp" line="11911"/>
+        <location filename="../src/MainWindow.cpp" line="11968"/>
         <source>Cena %1</source>
         <translation>Scene %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="1449"/>
         <location filename="../src/MainWindow.cpp" line="3327"/>
-        <location filename="../src/MainWindow.cpp" line="9209"/>
+        <location filename="../src/MainWindow.cpp" line="9211"/>
         <source>(item sem título)</source>
         <translation>(untitled item)</translation>
     </message>
@@ -15268,7 +15271,7 @@ Do you want to install it now? (quick, no internet required)</translation>
         <location filename="../src/MainWindow.cpp" line="4120"/>
         <location filename="../src/MainWindow.cpp" line="4136"/>
         <location filename="../src/MainWindow.cpp" line="4212"/>
-        <location filename="../src/MainWindow.cpp" line="4608"/>
+        <location filename="../src/MainWindow.cpp" line="4610"/>
         <source>(sem título)</source>
         <translation>(untitled)</translation>
     </message>
@@ -15318,21 +15321,21 @@ Do you want to install it now? (quick, no internet required)</translation>
         <translation>Justify</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11842"/>
-        <location filename="../src/MainWindow.cpp" line="11853"/>
-        <location filename="../src/MainWindow.cpp" line="11907"/>
-        <location filename="../src/MainWindow.cpp" line="11918"/>
-        <location filename="../src/MainWindow.cpp" line="11964"/>
-        <location filename="../src/MainWindow.cpp" line="11975"/>
+        <location filename="../src/MainWindow.cpp" line="11844"/>
+        <location filename="../src/MainWindow.cpp" line="11855"/>
+        <location filename="../src/MainWindow.cpp" line="11909"/>
+        <location filename="../src/MainWindow.cpp" line="11920"/>
+        <location filename="../src/MainWindow.cpp" line="11966"/>
+        <location filename="../src/MainWindow.cpp" line="11977"/>
         <source>Capítulo</source>
         <translation>Chapter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6709"/>
-        <location filename="../src/MainWindow.cpp" line="6808"/>
-        <location filename="../src/MainWindow.cpp" line="11845"/>
-        <location filename="../src/MainWindow.cpp" line="11910"/>
-        <location filename="../src/MainWindow.cpp" line="11967"/>
+        <location filename="../src/MainWindow.cpp" line="6711"/>
+        <location filename="../src/MainWindow.cpp" line="6810"/>
+        <location filename="../src/MainWindow.cpp" line="11847"/>
+        <location filename="../src/MainWindow.cpp" line="11912"/>
+        <location filename="../src/MainWindow.cpp" line="11969"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
@@ -15404,24 +15407,24 @@ Do you want to install it now? (quick, no internet required)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2595"/>
-        <location filename="../src/MainWindow.cpp" line="7526"/>
+        <location filename="../src/MainWindow.cpp" line="7528"/>
         <source>Lembrete</source>
         <translation>Reminder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7831"/>
+        <location filename="../src/MainWindow.cpp" line="7833"/>
         <source>Backup automático</source>
         <translation>Automatic backup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7828"/>
+        <location filename="../src/MainWindow.cpp" line="7830"/>
         <source>Projeto salvo em:
 %1</source>
         <translation>Project saved to:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7838"/>
+        <location filename="../src/MainWindow.cpp" line="7840"/>
         <source>Backup automático falhou</source>
         <translation>Automatic backup failed</translation>
     </message>
@@ -15473,13 +15476,13 @@ Do you want to install it now? (quick, no internet required)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4316"/>
-        <location filename="../src/MainWindow.cpp" line="11381"/>
+        <location filename="../src/MainWindow.cpp" line="11383"/>
         <source>Mover cena</source>
         <translation>Move scene</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4317"/>
-        <location filename="../src/MainWindow.cpp" line="11382"/>
+        <location filename="../src/MainWindow.cpp" line="11384"/>
         <source>Não dá pra mover a única cena de um capítulo. O capítulo ficaria sem texto.</source>
         <translation>You can&apos;t move a chapter&apos;s only scene — the chapter would be left with no text.</translation>
     </message>
@@ -15492,7 +15495,7 @@ Do you want to install it now? (quick, no internet required)</translation>
         <translation type="vanished">Item name:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4425"/>
+        <location filename="../src/MainWindow.cpp" line="4427"/>
         <source>Nova pasta</source>
         <translation>New folder</translation>
     </message>
@@ -15501,7 +15504,7 @@ Do you want to install it now? (quick, no internet required)</translation>
         <translation type="vanished">Folder name:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4545"/>
+        <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>Adicionar elemento</source>
         <translation>Add element</translation>
     </message>
@@ -15510,102 +15513,102 @@ Do you want to install it now? (quick, no internet required)</translation>
         <translation type="vanished">Element type:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4609"/>
+        <location filename="../src/MainWindow.cpp" line="4611"/>
         <source>Excluir item</source>
         <translation>Delete item</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4610"/>
+        <location filename="../src/MainWindow.cpp" line="4612"/>
         <source>Excluir &quot;%1&quot; da gaveta? Esta ação não pode ser desfeita.</source>
         <translation>Delete &quot;%1&quot; from the drawer? This action cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4692"/>
+        <location filename="../src/MainWindow.cpp" line="4694"/>
         <source>Editar gaveta…</source>
         <translation>Edit drawer…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4704"/>
-        <location filename="../src/MainWindow.cpp" line="4709"/>
-        <location filename="../src/MainWindow.cpp" line="4714"/>
+        <location filename="../src/MainWindow.cpp" line="4706"/>
+        <location filename="../src/MainWindow.cpp" line="4711"/>
+        <location filename="../src/MainWindow.cpp" line="4716"/>
         <source>Excluir gaveta</source>
         <translation>Delete drawer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4710"/>
+        <location filename="../src/MainWindow.cpp" line="4712"/>
         <source>Esta gaveta não está vazia. Esvazie os itens e pastas antes de excluí-la.</source>
         <translation>This drawer isn&apos;t empty. Empty its items and folders before deleting it.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4713"/>
-        <location filename="../src/MainWindow.cpp" line="11067"/>
-        <location filename="../src/MainWindow.cpp" line="11868"/>
-        <location filename="../src/MainWindow.cpp" line="12700"/>
+        <location filename="../src/MainWindow.cpp" line="4715"/>
+        <location filename="../src/MainWindow.cpp" line="11069"/>
+        <location filename="../src/MainWindow.cpp" line="11870"/>
+        <location filename="../src/MainWindow.cpp" line="12702"/>
         <source>(sem nome)</source>
         <translation>(unnamed)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4715"/>
+        <location filename="../src/MainWindow.cpp" line="4717"/>
         <source>Excluir a gaveta &quot;%1&quot;?</source>
         <translation>Delete the drawer &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5975"/>
+        <location filename="../src/MainWindow.cpp" line="5977"/>
         <source>%1 advérbios em -mente neste trecho</source>
         <translation>%1 -ly adverbs in this passage</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5978"/>
+        <location filename="../src/MainWindow.cpp" line="5980"/>
         <source>repete &quot;%1&quot;, %2 palavras atrás</source>
         <translation>repeats &quot;%1&quot;, %2 words earlier</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6017"/>
+        <location filename="../src/MainWindow.cpp" line="6019"/>
         <source>Parágrafo longo (%1 palavras). Considere dividir.</source>
         <translation>Long paragraph (%1 words). Consider splitting it.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6063"/>
+        <location filename="../src/MainWindow.cpp" line="6065"/>
         <source>Esta voz não marca palavra por palavra — o realce acompanha a frase.</source>
         <translation>This voice doesn&apos;t mark word by word — the highlight follows the sentence.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6092"/>
+        <location filename="../src/MainWindow.cpp" line="6094"/>
         <source>Selecionar imagem</source>
         <translation>Select image</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6094"/>
+        <location filename="../src/MainWindow.cpp" line="6096"/>
         <source>Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6107"/>
+        <location filename="../src/MainWindow.cpp" line="6109"/>
         <source>Inserir imagem</source>
         <translation>Insert image</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6108"/>
+        <location filename="../src/MainWindow.cpp" line="6110"/>
         <source>Não foi possível salvar a imagem recortada. A imagem original será inserida sem o recorte.</source>
         <translation>The cropped image could not be saved. The original image will be inserted without the crop.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6185"/>
+        <location filename="../src/MainWindow.cpp" line="6187"/>
         <source>Descartar rascunho?</source>
         <translation>Discard draft?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6186"/>
+        <location filename="../src/MainWindow.cpp" line="6188"/>
         <source>Você tem uma ideia não salva. Se sair agora, o texto será perdido. Descartar mesmo assim?</source>
         <translation>You have an unsaved idea. If you leave now, the text will be lost. Discard it anyway?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6204"/>
+        <location filename="../src/MainWindow.cpp" line="6206"/>
         <source>Salvar projeto</source>
         <translation>Save project</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6205"/>
+        <location filename="../src/MainWindow.cpp" line="6207"/>
         <source>Falha ao salvar o projeto:
 %1
 
@@ -15620,27 +15623,27 @@ Close anyway?</translation>
         <translation type="vanished">Detect presence per scene in all chapters</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6538"/>
+        <location filename="../src/MainWindow.cpp" line="6540"/>
         <source>Escaneando… (%1/%2)</source>
         <translation>Scanning… (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7081"/>
+        <location filename="../src/MainWindow.cpp" line="7083"/>
         <source>Escaneando diálogos… (%1/%2 capítulos)</source>
         <translation>Scanning dialogue… (%1/%2 chapters)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7527"/>
+        <location filename="../src/MainWindow.cpp" line="7529"/>
         <source>Lembretes (%1)</source>
         <translation>Reminders (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7531"/>
+        <location filename="../src/MainWindow.cpp" line="7533"/>
         <source>+ %1 mais</source>
         <translation>+ %1 more</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7538"/>
+        <location filename="../src/MainWindow.cpp" line="7540"/>
         <source>Qenna Writer — %1</source>
         <translation>Qenna Writer — %1</translation>
     </message>
@@ -15649,32 +15652,32 @@ Close anyway?</translation>
         <translation type="vanished">Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7555"/>
+        <location filename="../src/MainWindow.cpp" line="7557"/>
         <source>Você tem uma ideia não salva. Salvar antes de continuar?</source>
         <translation>You have an unsaved idea. Save before continuing?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7556"/>
+        <location filename="../src/MainWindow.cpp" line="7558"/>
         <source>Há alterações no projeto atual. Salvar antes de continuar?</source>
         <translation>There are changes in the current project. Save before continuing?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7576"/>
+        <location filename="../src/MainWindow.cpp" line="7578"/>
         <source>Caminho do projeto vazio.</source>
         <translation>Empty project path.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7580"/>
+        <location filename="../src/MainWindow.cpp" line="7582"/>
         <source>Pasta do projeto não existe: %1</source>
         <translation>Project folder doesn&apos;t exist: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7586"/>
+        <location filename="../src/MainWindow.cpp" line="7588"/>
         <source>Esta pasta é %1, não um projeto — abri-la aqui criaria arquivos do Qenna Writer dentro dela e depois excluí-la apagaria tudo que já existe lá. Escolha (ou crie) uma subpasta dedicada ao projeto.</source>
         <translation>This folder is %1, not a project — opening it here would create Qenna Writer files inside it, and deleting it later would erase everything that&apos;s already there. Choose (or create) a subfolder dedicated to the project.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7617"/>
+        <location filename="../src/MainWindow.cpp" line="7619"/>
         <source>Carregando…</source>
         <translation>Loading…</translation>
     </message>
@@ -15687,37 +15690,37 @@ Close anyway?</translation>
         <translation type="vanished">Install Cover Creator (%1)?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8105"/>
+        <location filename="../src/MainWindow.cpp" line="8107"/>
         <source>Nova versão disponível: %1</source>
         <translation>New version available: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8142"/>
+        <location filename="../src/MainWindow.cpp" line="8144"/>
         <source>Baixar e instalar</source>
         <translation>Download and install</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8181"/>
+        <location filename="../src/MainWindow.cpp" line="8183"/>
         <source>Tentar novamente</source>
         <translation>Try again</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8230"/>
+        <location filename="../src/MainWindow.cpp" line="8232"/>
         <source>Baixando…</source>
         <translation>Downloading…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8251"/>
+        <location filename="../src/MainWindow.cpp" line="8253"/>
         <source>Não foi possível salvar o instalador no disco.</source>
         <translation>Couldn&apos;t save the installer to disk.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8297"/>
+        <location filename="../src/MainWindow.cpp" line="8299"/>
         <source>arquivo incompleto (conexão interrompida).</source>
         <translation>incomplete file (connection interrupted).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8298"/>
+        <location filename="../src/MainWindow.cpp" line="8300"/>
         <source>Falha ao baixar atualização: %1</source>
         <translation>Failed to download update: %1</translation>
     </message>
@@ -15738,22 +15741,22 @@ Close anyway?</translation>
         <translation type="vanished">Couldn&apos;t download Cover Creator right now. Check your internet connection and try again from the &quot;Create cover&quot; button.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8564"/>
+        <location filename="../src/MainWindow.cpp" line="8566"/>
         <source>Não é possível excluir</source>
         <translation>Cannot delete</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8565"/>
+        <location filename="../src/MainWindow.cpp" line="8567"/>
         <source>Este é o projeto aberto no momento. Feche-o antes de excluí-lo.</source>
         <translation>This is the project currently open. Close it before deleting it.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8570"/>
+        <location filename="../src/MainWindow.cpp" line="8572"/>
         <source>Erro ao excluir</source>
         <translation>Error deleting</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8594"/>
+        <location filename="../src/MainWindow.cpp" line="8596"/>
         <source>Tudo atualizado</source>
         <translation>Everything up to date</translation>
     </message>
@@ -15762,49 +15765,49 @@ Close anyway?</translation>
         <translation type="vanished">Qenna Writer and Cover Creator are both up to date.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8953"/>
-        <location filename="../src/MainWindow.cpp" line="9071"/>
+        <location filename="../src/MainWindow.cpp" line="8955"/>
+        <location filename="../src/MainWindow.cpp" line="9073"/>
         <source>Pasta já existe</source>
         <translation>Folder already exists</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8954"/>
-        <location filename="../src/MainWindow.cpp" line="9072"/>
+        <location filename="../src/MainWindow.cpp" line="8956"/>
+        <location filename="../src/MainWindow.cpp" line="9074"/>
         <source>A pasta &apos;%1&apos; já existe e não está vazia. Usar mesmo assim?
 Conteúdo existente pode ser sobrescrito.</source>
         <translation>The folder &apos;%1&apos; already exists and isn&apos;t empty. Use it anyway?
 Existing content may be overwritten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8962"/>
-        <location filename="../src/MainWindow.cpp" line="8994"/>
-        <location filename="../src/MainWindow.cpp" line="9080"/>
-        <location filename="../src/MainWindow.cpp" line="9121"/>
+        <location filename="../src/MainWindow.cpp" line="8964"/>
+        <location filename="../src/MainWindow.cpp" line="8996"/>
+        <location filename="../src/MainWindow.cpp" line="9082"/>
+        <location filename="../src/MainWindow.cpp" line="9123"/>
         <source>Erro</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8963"/>
-        <location filename="../src/MainWindow.cpp" line="9081"/>
+        <location filename="../src/MainWindow.cpp" line="8965"/>
+        <location filename="../src/MainWindow.cpp" line="9083"/>
         <source>Falha ao criar o projeto:
 %1</source>
         <translation>Failed to create the project:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8995"/>
+        <location filename="../src/MainWindow.cpp" line="8997"/>
         <source>Projeto criado, mas falha ao salvar índice inicial:
 %1</source>
         <translation>Project created, but failed to save the initial index:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12627"/>
+        <location filename="../src/MainWindow.cpp" line="12629"/>
         <source>Salvar “%1” em</source>
         <translation>Save “%1” to</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12700"/>
+        <location filename="../src/MainWindow.cpp" line="12702"/>
         <source>✓ Salvo em %1</source>
         <translation>✓ Saved to %1</translation>
     </message>
@@ -15813,143 +15816,143 @@ Existing content may be overwritten.</translation>
         <translation type="vanished">Destination drawer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8489"/>
+        <location filename="../src/MainWindow.cpp" line="8491"/>
         <source>Abrir projeto</source>
         <translation>Open project</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8464"/>
+        <location filename="../src/MainWindow.cpp" line="8466"/>
         <source>Abertura automática ativada</source>
         <translation>Automatic opening enabled</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8465"/>
+        <location filename="../src/MainWindow.cpp" line="8467"/>
         <source>O app agora sempre abrirá esse projeto de forma automática. Caso queira desabilitar isso depois, basta desmarcar essa opção.</source>
         <translation>The app will now always open this project automatically. If you want to disable this later, just uncheck this option.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3476"/>
-        <location filename="../src/MainWindow.cpp" line="8495"/>
-        <location filename="../src/MainWindow.cpp" line="8527"/>
+        <location filename="../src/MainWindow.cpp" line="8497"/>
+        <location filename="../src/MainWindow.cpp" line="8529"/>
         <source>Erro ao abrir</source>
         <translation>Error opening</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3477"/>
-        <location filename="../src/MainWindow.cpp" line="8496"/>
-        <location filename="../src/MainWindow.cpp" line="8528"/>
+        <location filename="../src/MainWindow.cpp" line="8498"/>
+        <location filename="../src/MainWindow.cpp" line="8530"/>
         <source>Não foi possível abrir o projeto:
 %1</source>
         <translation>Couldn&apos;t open the project:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4401"/>
+        <location filename="../src/MainWindow.cpp" line="4403"/>
         <source>Novo documento</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4401"/>
+        <location filename="../src/MainWindow.cpp" line="4403"/>
         <source>Nome do documento</source>
         <translation>Document name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4425"/>
+        <location filename="../src/MainWindow.cpp" line="4427"/>
         <source>Nome da pasta</source>
         <translation>Folder name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4545"/>
+        <location filename="../src/MainWindow.cpp" line="4547"/>
         <source>Adicionar</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6529"/>
+        <location filename="../src/MainWindow.cpp" line="6531"/>
         <source>Rodar</source>
         <translation>Run</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8571"/>
+        <location filename="../src/MainWindow.cpp" line="8573"/>
         <source>Não foi possível mover o projeto para a lixeira.
 %1</source>
         <translation>Couldn&apos;t move the project to the trash.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9122"/>
+        <location filename="../src/MainWindow.cpp" line="9124"/>
         <source>Projeto criado, mas falha ao salvar o conteúdo:
 %1</source>
         <translation>Project created, but failed to save the content:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9307"/>
+        <location filename="../src/MainWindow.cpp" line="9309"/>
         <source>Voltando para</source>
         <translation>Going back to</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9307"/>
+        <location filename="../src/MainWindow.cpp" line="9309"/>
         <source>Avançando para</source>
         <translation>Moving forward to</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9556"/>
+        <location filename="../src/MainWindow.cpp" line="9558"/>
         <source>Nunca fez backup deste projeto.</source>
         <translation>Never backed up this project.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9558"/>
+        <location filename="../src/MainWindow.cpp" line="9560"/>
         <source>Último backup: agora mesmo.</source>
         <translation>Last backup: just now.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9559"/>
+        <location filename="../src/MainWindow.cpp" line="9561"/>
         <source>Último backup: há %1 min.</source>
         <translation>Last backup: %1 min ago.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9561"/>
+        <location filename="../src/MainWindow.cpp" line="9563"/>
         <source>Último backup: há %1h.</source>
         <translation>Last backup: %1h ago.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9563"/>
+        <location filename="../src/MainWindow.cpp" line="9565"/>
         <source>Último backup: há %1 dia(s).</source>
         <translation>Last backup: %1 day(s) ago.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9945"/>
+        <location filename="../src/MainWindow.cpp" line="9947"/>
         <source>Escolha uma pasta</source>
         <translation>Choose a folder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9946"/>
+        <location filename="../src/MainWindow.cpp" line="9948"/>
         <source>Escolha primeiro uma pasta de destino para o backup.</source>
         <translation>First choose a destination folder for the backup.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7833"/>
+        <location filename="../src/MainWindow.cpp" line="7835"/>
         <source>Backup concluído</source>
         <translation>Backup complete</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7840"/>
+        <location filename="../src/MainWindow.cpp" line="7842"/>
         <source>Erro ao fazer backup</source>
         <translation>Error making backup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10056"/>
+        <location filename="../src/MainWindow.cpp" line="10058"/>
         <source>Bíblia do universo exportada</source>
         <translation>Story bible exported</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10011"/>
+        <location filename="../src/MainWindow.cpp" line="10013"/>
         <source>Exportado com sucesso</source>
         <translation>Exported successfully</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10028"/>
-        <location filename="../src/MainWindow.cpp" line="10058"/>
+        <location filename="../src/MainWindow.cpp" line="10030"/>
+        <location filename="../src/MainWindow.cpp" line="10060"/>
         <source>Exportar</source>
         <translation>Export</translation>
     </message>
@@ -15958,44 +15961,44 @@ Existing content may be overwritten.</translation>
         <translation type="vanished">Loading Themes area…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10876"/>
-        <location filename="../src/MainWindow.cpp" line="10919"/>
+        <location filename="../src/MainWindow.cpp" line="10878"/>
+        <location filename="../src/MainWindow.cpp" line="10921"/>
         <source>Excluir vínculo</source>
         <translation>Delete bond</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10877"/>
-        <location filename="../src/MainWindow.cpp" line="10920"/>
+        <location filename="../src/MainWindow.cpp" line="10879"/>
+        <location filename="../src/MainWindow.cpp" line="10922"/>
         <source>Excluir este vínculo? Esta ação não pode ser desfeita.</source>
         <translation>Delete this bond? This action cannot be undone.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11047"/>
+        <location filename="../src/MainWindow.cpp" line="11049"/>
         <source>Documento do vínculo</source>
         <translation>Bond document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11055"/>
+        <location filename="../src/MainWindow.cpp" line="11057"/>
         <source>Nome do documento:</source>
         <translation>Document name:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11061"/>
+        <location filename="../src/MainWindow.cpp" line="11063"/>
         <source>Gaveta de destino:</source>
         <translation>Target drawer:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7871"/>
-        <location filename="../src/MainWindow.cpp" line="8057"/>
-        <location filename="../src/MainWindow.cpp" line="11079"/>
+        <location filename="../src/MainWindow.cpp" line="7873"/>
+        <location filename="../src/MainWindow.cpp" line="8059"/>
+        <location filename="../src/MainWindow.cpp" line="11081"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="1329"/>
-        <location filename="../src/MainWindow.cpp" line="4402"/>
-        <location filename="../src/MainWindow.cpp" line="4426"/>
-        <location filename="../src/MainWindow.cpp" line="11080"/>
+        <location filename="../src/MainWindow.cpp" line="4404"/>
+        <location filename="../src/MainWindow.cpp" line="4428"/>
+        <location filename="../src/MainWindow.cpp" line="11082"/>
         <source>Criar</source>
         <translation>Create</translation>
     </message>
@@ -16025,313 +16028,313 @@ Existing content may be overwritten.</translation>
         <translation>Opening the whole book…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5349"/>
+        <location filename="../src/MainWindow.cpp" line="5351"/>
         <source>Sequência %1</source>
         <translation>Sequence %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6912"/>
+        <location filename="../src/MainWindow.cpp" line="6914"/>
         <source>Figurante</source>
         <translation>Extra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6913"/>
+        <location filename="../src/MainWindow.cpp" line="6915"/>
         <source>Sempre que o texto disser &quot;%1&quot;, quem fala é %2?</source>
         <translation>Whenever the text says &quot;%1&quot;, is it %2 speaking?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6914"/>
+        <location filename="../src/MainWindow.cpp" line="6916"/>
         <source>&quot;%1&quot; vira apelido de %2, e as outras falas com essa tag se resolvem sozinhas.</source>
         <translation>&quot;%1&quot; becomes an alias of %2, and the other lines with that tag sort themselves out.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6916"/>
+        <location filename="../src/MainWindow.cpp" line="6918"/>
         <source>Sim, é %1</source>
         <translation>Yes, it&apos;s %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6965"/>
+        <location filename="../src/MainWindow.cpp" line="6967"/>
         <source>Conhecendo o elenco… (%1/%2 capítulos)</source>
         <translation>Getting to know the cast… (%1/%2 chapters)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6983"/>
+        <location filename="../src/MainWindow.cpp" line="6985"/>
         <source>%1 · capítulo que não existe mais</source>
         <translation>%1 · chapter that no longer exists</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7028"/>
+        <location filename="../src/MainWindow.cpp" line="7030"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7085"/>
+        <location filename="../src/MainWindow.cpp" line="7087"/>
         <source>&lt;span style=&apos;color:%1&apos;&gt;+%2 novas&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 trocaram de locutor&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 saíram&lt;/span&gt;</source>
         <translation>&lt;span style=&apos;color:%1&apos;&gt;+%2 new&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 changed speaker&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 removed&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7118"/>
+        <location filename="../src/MainWindow.cpp" line="7120"/>
         <source>Personagem</source>
         <translation>Character</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7119"/>
+        <location filename="../src/MainWindow.cpp" line="7121"/>
         <source>%1 (provável)</source>
         <translation>%1 (likely)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7121"/>
+        <location filename="../src/MainWindow.cpp" line="7123"/>
         <source>%1 (figurante)</source>
         <translation>%1 (extra)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7122"/>
+        <location filename="../src/MainWindow.cpp" line="7124"/>
         <source>sem locutor</source>
         <translation>no speaker</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7176"/>
+        <location filename="../src/MainWindow.cpp" line="7178"/>
         <source>%1 → %2</source>
         <translation>%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7191"/>
+        <location filename="../src/MainWindow.cpp" line="7193"/>
         <source>%1 · versão antiga de uma fala editada</source>
         <translation>%1 · old version of an edited line</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7192"/>
+        <location filename="../src/MainWindow.cpp" line="7194"/>
         <source>%1 · saiu do texto</source>
         <translation>%1 · no longer in the text</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7200"/>
+        <location filename="../src/MainWindow.cpp" line="7202"/>
         <source>Pronto: %1 de %1 capítulos lidos</source>
         <translation>Done: %1 of %1 chapters read</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7203"/>
+        <location filename="../src/MainWindow.cpp" line="7205"/>
         <source>Nada mudou: as falas salvas já batiam com o texto.</source>
         <translation>Nothing changed: the saved lines already matched the text.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7819"/>
+        <location filename="../src/MainWindow.cpp" line="7821"/>
         <source>%1 de %2 arquivos · %3%</source>
         <translation>%1 of %2 files · %3%</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7844"/>
+        <location filename="../src/MainWindow.cpp" line="7846"/>
         <source>Fazendo backup…</source>
         <translation>Backing up…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7844"/>
+        <location filename="../src/MainWindow.cpp" line="7846"/>
         <source>Preparando os arquivos</source>
         <translation>Preparing files</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8104"/>
+        <location filename="../src/MainWindow.cpp" line="8106"/>
         <source>A atualização pra %1 não terminou</source>
         <translation>The update to %1 didn&apos;t finish</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8141"/>
+        <location filename="../src/MainWindow.cpp" line="8143"/>
         <source>Concluir instalação</source>
         <translation>Finish installing</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8141"/>
+        <location filename="../src/MainWindow.cpp" line="8143"/>
         <source>Baixar e concluir</source>
         <translation>Download and finish</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8142"/>
+        <location filename="../src/MainWindow.cpp" line="8144"/>
         <source>Instalar</source>
         <translation>Install</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8325"/>
+        <location filename="../src/MainWindow.cpp" line="8327"/>
         <source>Não consegui salvar o projeto antes de atualizar: %1</source>
         <translation>Couldn&apos;t save the project before updating: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8389"/>
+        <location filename="../src/MainWindow.cpp" line="8391"/>
         <source>Não consegui substituir o aplicativo pela versão nova.</source>
         <translation>Could not replace the app with the new version.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8595"/>
+        <location filename="../src/MainWindow.cpp" line="8597"/>
         <source>O Qenna Writer está na versão mais recente.</source>
         <translation>Qenna Writer is up to date.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9050"/>
+        <location filename="../src/MainWindow.cpp" line="9052"/>
         <source>O sorteio escolheu %1.</source>
         <translation>The draw picked %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9228"/>
+        <location filename="../src/MainWindow.cpp" line="9230"/>
         <source>Livro inteiro</source>
         <translation>Whole book</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10352"/>
+        <location filename="../src/MainWindow.cpp" line="10354"/>
         <source>Estilo da abertura</source>
         <translation>Opening style</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10366"/>
+        <location filename="../src/MainWindow.cpp" line="10368"/>
         <source>Usar o nó na faixa de cima</source>
         <translation>Use the node in the top bar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10369"/>
+        <location filename="../src/MainWindow.cpp" line="10371"/>
         <source>Desligado, a faixa de cima volta a mostrar só o nome do documento.</source>
         <translation>When off, the top bar goes back to showing just the document name.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10974"/>
+        <location filename="../src/MainWindow.cpp" line="10976"/>
         <source>Nesta cena</source>
         <translation>In this scene</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10978"/>
+        <location filename="../src/MainWindow.cpp" line="10980"/>
         <source>Neste capítulo</source>
         <translation>In this chapter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11098"/>
+        <location filename="../src/MainWindow.cpp" line="11100"/>
         <source>%1 — %2 de %3</source>
         <translation>%1 — %2 of %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11510"/>
+        <location filename="../src/MainWindow.cpp" line="11512"/>
         <source>Este projeto ainda não tem mapa. Crie um no Mapa e desenhe os territórios pra usar o &quot;ver no mapa&quot;.</source>
         <translation>This project doesn&apos;t have a map yet. Create one in the Map and draw the territories to use &quot;see on the map&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11546"/>
+        <location filename="../src/MainWindow.cpp" line="11548"/>
         <source>(evento sem título)</source>
         <translation>(untitled event)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11653"/>
+        <location filename="../src/MainWindow.cpp" line="11655"/>
         <source>Escreva um capítulo pra ler como e-book</source>
         <translation>Write a chapter to read it as an e-book</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11666"/>
+        <location filename="../src/MainWindow.cpp" line="11668"/>
         <source>Manuscrito</source>
         <translation>Manuscript</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11667"/>
+        <location filename="../src/MainWindow.cpp" line="11669"/>
         <source>%1 · 1 capítulo</source>
         <translation>%1 · 1 chapter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11668"/>
+        <location filename="../src/MainWindow.cpp" line="11670"/>
         <source>%1 · %2 capítulos</source>
         <translation>%1 · %2 chapters</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11780"/>
-        <location filename="../src/MainWindow.cpp" line="11791"/>
+        <location filename="../src/MainWindow.cpp" line="11782"/>
+        <location filename="../src/MainWindow.cpp" line="11793"/>
         <source>da cena</source>
         <translation>from the scene</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11784"/>
-        <location filename="../src/MainWindow.cpp" line="11785"/>
-        <location filename="../src/MainWindow.cpp" line="11804"/>
+        <location filename="../src/MainWindow.cpp" line="11786"/>
+        <location filename="../src/MainWindow.cpp" line="11787"/>
+        <location filename="../src/MainWindow.cpp" line="11806"/>
         <source>Narrativa</source>
         <translation>Narrative</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11788"/>
+        <location filename="../src/MainWindow.cpp" line="11790"/>
         <source>sem capítulo: vai pros Soltos</source>
         <translation>no chapter: goes to Loose</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11789"/>
+        <location filename="../src/MainWindow.cpp" line="11791"/>
         <source>sem data: fica onde a cena está</source>
         <translation>no date: stays where the scene is</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11790"/>
+        <location filename="../src/MainWindow.cpp" line="11792"/>
         <source>quando: &lt;b&gt;%1&lt;/b&gt; · %2</source>
         <translation>when: &lt;b&gt;%1&lt;/b&gt; · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11791"/>
+        <location filename="../src/MainWindow.cpp" line="11793"/>
         <source>do capítulo</source>
         <translation>from the chapter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11795"/>
+        <location filename="../src/MainWindow.cpp" line="11797"/>
         <source>Evento “%1” na linha</source>
         <translation>Event “%1” on the line</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11805"/>
+        <location filename="../src/MainWindow.cpp" line="11807"/>
         <source>✓ Na Timeline · %1</source>
         <translation>✓ On the Timeline · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11806"/>
+        <location filename="../src/MainWindow.cpp" line="11808"/>
         <source>✓ Na Timeline · %1, %2</source>
         <translation>✓ On the Timeline · %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11807"/>
+        <location filename="../src/MainWindow.cpp" line="11809"/>
         <source>ver</source>
         <translation>view</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3563"/>
-        <location filename="../src/MainWindow.cpp" line="11858"/>
-        <location filename="../src/MainWindow.cpp" line="11923"/>
-        <location filename="../src/MainWindow.cpp" line="11980"/>
+        <location filename="../src/MainWindow.cpp" line="11860"/>
+        <location filename="../src/MainWindow.cpp" line="11925"/>
+        <location filename="../src/MainWindow.cpp" line="11982"/>
         <source>Documento</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12453"/>
+        <location filename="../src/MainWindow.cpp" line="12455"/>
         <source>Renomear</source>
         <translation>Rename</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12454"/>
+        <location filename="../src/MainWindow.cpp" line="12456"/>
         <source>Não foi possível renomear.</source>
         <translation>Could not rename.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12485"/>
+        <location filename="../src/MainWindow.cpp" line="12487"/>
         <source>Capítulo sem título</source>
         <translation>Untitled chapter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12489"/>
+        <location filename="../src/MainWindow.cpp" line="12491"/>
         <source>Documento sem título</source>
         <translation>Untitled document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12515"/>
+        <location filename="../src/MainWindow.cpp" line="12517"/>
         <source>Salvar imagem gerada</source>
         <translation>Save generated image</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12516"/>
+        <location filename="../src/MainWindow.cpp" line="12518"/>
         <source>PNG (*.png)</source>
         <translation>PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12593"/>
+        <location filename="../src/MainWindow.cpp" line="12595"/>
         <source>Criar documento</source>
         <translation>Create document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12594"/>
+        <location filename="../src/MainWindow.cpp" line="12596"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation>Create a drawer before using this feature.</translation>
     </message>
@@ -16368,24 +16371,24 @@ Existing content may be overwritten.</translation>
         <translation>Align</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12226"/>
-        <location filename="../src/MainWindow.cpp" line="12236"/>
-        <location filename="../src/MainWindow.cpp" line="12266"/>
+        <location filename="../src/MainWindow.cpp" line="12228"/>
+        <location filename="../src/MainWindow.cpp" line="12238"/>
+        <location filename="../src/MainWindow.cpp" line="12268"/>
         <source>Editar fala</source>
         <translation>Edit line</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12227"/>
+        <location filename="../src/MainWindow.cpp" line="12229"/>
         <source>Esta fala mudou ou saiu do texto desde que o Pensário foi aberto. Atualize a lista e tente de novo.</source>
         <translation>This line changed or left the text since the Pensarium was opened. Refresh the list and try again.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12267"/>
+        <location filename="../src/MainWindow.cpp" line="12269"/>
         <source>Não foi possível abrir o texto de origem desta fala. Nada foi alterado.</source>
         <translation>Couldn&apos;t open the source text of this line. Nothing was changed.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12237"/>
+        <location filename="../src/MainWindow.cpp" line="12239"/>
         <source>Não foi possível localizar esta fala com segurança no texto de origem. Ela não foi alterada; abra o texto para conferir a ocorrência.</source>
         <translation>Couldn&apos;t safely find this line in the source text. It wasn&apos;t changed; open the text to check which occurrence it is.</translation>
     </message>
@@ -21940,47 +21943,48 @@ The statistics are estimates and don&apos;t guarantee absolute accuracy with the
         <translation>Other</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2467"/>
+        <location filename="../src/ProjectModel.cpp" line="2501"/>
         <source>Idade</source>
         <translation>Age</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2468"/>
+        <location filename="../src/ProjectModel.cpp" line="2476"/>
+        <location filename="../src/ProjectModel.cpp" line="2502"/>
         <source>Origem</source>
         <translation>Origin</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2469"/>
+        <location filename="../src/ProjectModel.cpp" line="2503"/>
         <source>Gênero</source>
         <translation>Gender</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2470"/>
+        <location filename="../src/ProjectModel.cpp" line="2504"/>
         <source>Estado civil</source>
         <translation>Marital status</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2471"/>
+        <location filename="../src/ProjectModel.cpp" line="2505"/>
         <source>Ocupação</source>
         <translation>Occupation</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2473"/>
+        <location filename="../src/ProjectModel.cpp" line="2507"/>
         <source>História</source>
         <translation>Backstory</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2474"/>
+        <location filename="../src/ProjectModel.cpp" line="2508"/>
         <source>Conexões</source>
         <translation>Connections</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2475"/>
+        <location filename="../src/ProjectModel.cpp" line="2509"/>
         <source>Função narrativa</source>
         <translation>Narrative role</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2476"/>
+        <location filename="../src/ProjectModel.cpp" line="2510"/>
         <source>Desenvolvimento</source>
         <translation>Development</translation>
     </message>
@@ -32643,7 +32647,7 @@ It&apos;s not 100% accurate, but it gives you a good idea. If you actually want 
     </message>
     <message>
         <location filename="../src/SettingsPanel.cpp" line="234"/>
-        <location filename="../src/SettingsPanel.cpp" line="1307"/>
+        <location filename="../src/SettingsPanel.cpp" line="1320"/>
         <source>Configurações</source>
         <translation>Settings</translation>
     </message>
@@ -32670,11 +32674,13 @@ It&apos;s not 100% accurate, but it gives you a good idea. If you actually want 
     </message>
     <message>
         <location filename="../src/SettingsPanel.cpp" line="846"/>
+        <location filename="../src/SettingsPanel.cpp" line="860"/>
         <source>Ficha</source>
         <translation>Character sheet</translation>
     </message>
     <message>
         <location filename="../src/SettingsPanel.cpp" line="847"/>
+        <location filename="../src/SettingsPanel.cpp" line="861"/>
         <source>Documento livre</source>
         <translation>Free document</translation>
     </message>
@@ -32694,47 +32700,47 @@ It&apos;s not 100% accurate, but it gives you a good idea. If you actually want 
         <translation>Character sheet: the character page starts with ready-made fields (age, origin, gender, occupation, story, connections...) that you can edit, remove and reorder. Free document: a blank page, like a chapter. When creating, you can still pick the other one.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="859"/>
+        <location filename="../src/SettingsPanel.cpp" line="872"/>
         <source>Marca quem aparece no capítulo e avisa no cabeçalho.</source>
         <translation>Marks who shows up in the chapter and tells you in the header.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="860"/>
+        <location filename="../src/SettingsPanel.cpp" line="873"/>
         <source>Quando ativado, o app procura os nomes dos personagens no capítulo e marca a presença de quem aparece. A foto de quem chegou aparece ao lado do título; clicar nela desfaz.</source>
         <translation>When on, the app looks for character names in the chapter and marks who shows up. The photo of whoever arrived appears next to the title; clicking it undoes.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="874"/>
+        <location filename="../src/SettingsPanel.cpp" line="887"/>
         <source>Detectar diálogos automaticamente</source>
         <translation>Detect dialogue automatically</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="874"/>
+        <location filename="../src/SettingsPanel.cpp" line="887"/>
         <source>Quem fala cada fala, no Pensário.</source>
         <translation>Who says each line, in the Pensarium.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="875"/>
+        <location filename="../src/SettingsPanel.cpp" line="888"/>
         <source>Lê as falas do capítulo aberto alguns segundos depois que você para de digitar e descobre quem fala cada uma. Aparecem no Pensário, na aba Diálogos, e alimentam as Estatísticas.</source>
         <translation>Reads the lines in the open chapter a few seconds after you stop typing and works out who says each one. They show up in the Pensarium, in the Dialogue tab, and feed the Statistics.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="884"/>
+        <location filename="../src/SettingsPanel.cpp" line="897"/>
         <source>Menções (@) a capítulos e cenas</source>
         <translation>Mentions (@) of chapters and scenes</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="884"/>
+        <location filename="../src/SettingsPanel.cpp" line="897"/>
         <source>Por padrão o @ só sugere as gavetas.</source>
         <translation>By default, @ only suggests drawers.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="891"/>
+        <location filename="../src/SettingsPanel.cpp" line="904"/>
         <source>Perguntar tempo e resumo ao criar cena com &quot;----&quot;</source>
         <translation>Ask for time and summary when creating a scene with &quot;----&quot;</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="891"/>
+        <location filename="../src/SettingsPanel.cpp" line="904"/>
         <source>Alimenta a Timeline na hora.</source>
         <translation>Feeds the Timeline right away.</translation>
     </message>
@@ -32751,153 +32757,153 @@ It&apos;s not 100% accurate, but it gives you a good idea. If you actually want 
         <translation type="vanished">Fills in time and summary for many chapters at once.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="914"/>
+        <location filename="../src/SettingsPanel.cpp" line="927"/>
         <source>Provedor</source>
         <translation>Provider</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="914"/>
+        <location filename="../src/SettingsPanel.cpp" line="927"/>
         <source>Anthropic, Gemini e xAI via endpoint compatível.</source>
         <translation>Anthropic, Gemini and xAI through a compatible endpoint.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="923"/>
+        <location filename="../src/SettingsPanel.cpp" line="936"/>
         <source>Chave de API</source>
         <translation>API key</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="923"/>
+        <location filename="../src/SettingsPanel.cpp" line="936"/>
         <source>Fica salva neste computador, sem criptografia.</source>
         <translation>Saved on this computer, without encryption.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="929"/>
+        <location filename="../src/SettingsPanel.cpp" line="942"/>
         <source>Endpoint (URL base)</source>
         <translation>Endpoint (base URL)</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="932"/>
+        <location filename="../src/SettingsPanel.cpp" line="945"/>
         <source>Modelo</source>
         <translation>Model</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="934"/>
+        <location filename="../src/SettingsPanel.cpp" line="947"/>
         <source>Ler documentos na 1ª vez que abrir um projeto</source>
         <translation>Read documents the first time a project opens</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="934"/>
+        <location filename="../src/SettingsPanel.cpp" line="947"/>
         <source>Uma chamada de API por documento. Custa de verdade.</source>
         <translation>One API call per document. It costs real money.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1024"/>
+        <location filename="../src/SettingsPanel.cpp" line="1037"/>
         <source>Imagem de personagem · modelo</source>
         <translation>Character image · model</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1024"/>
+        <location filename="../src/SettingsPanel.cpp" line="1037"/>
         <source>Usa a API da OpenAI com a mesma chave.</source>
         <translation>Uses the OpenAI API with the same key.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1025"/>
+        <location filename="../src/SettingsPanel.cpp" line="1038"/>
         <source>Imagem de personagem · qualidade</source>
         <translation>Character image · quality</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1026"/>
+        <location filename="../src/SettingsPanel.cpp" line="1039"/>
         <source>Imagem de personagem · tamanho</source>
         <translation>Character image · size</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1047"/>
+        <location filename="../src/SettingsPanel.cpp" line="1060"/>
         <source>Backup do projeto</source>
         <translation>Project backup</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1047"/>
+        <location filename="../src/SettingsPanel.cpp" line="1060"/>
         <source>Zipa a pasta inteira do projeto.</source>
         <translation>Zips the whole project folder.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1057"/>
+        <location filename="../src/SettingsPanel.cpp" line="1070"/>
         <source>Escolher…</source>
         <translation>Choose…</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1060"/>
+        <location filename="../src/SettingsPanel.cpp" line="1073"/>
         <source>Pasta de destino</source>
         <translation>Destination folder</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1060"/>
+        <location filename="../src/SettingsPanel.cpp" line="1073"/>
         <source>Fora da pasta do projeto.</source>
         <translation>Outside the project folder.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1071"/>
+        <location filename="../src/SettingsPanel.cpp" line="1084"/>
         <source>A cada</source>
         <translation>Every</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1073"/>
+        <location filename="../src/SettingsPanel.cpp" line="1086"/>
         <source>Fazer agora</source>
         <translation>Back up now</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1101"/>
+        <location filename="../src/SettingsPanel.cpp" line="1114"/>
         <source>Documentos simultâneos na RAM</source>
         <translation>Documents kept in RAM</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1101"/>
+        <location filename="../src/SettingsPanel.cpp" line="1114"/>
         <source>Mais é troca mais rápida; menos é menos memória.</source>
         <translation>More means faster switching; fewer means less memory.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1110"/>
+        <location filename="../src/SettingsPanel.cpp" line="1123"/>
         <source>OpenGL do Mapa (experimental)</source>
         <translation>Map OpenGL (experimental)</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1111"/>
+        <location filename="../src/SettingsPanel.cpp" line="1124"/>
         <source>Desligado sozinho: o app fechou de repente com ele ligado.</source>
         <translation>Turned off on its own: the app closed suddenly while it was on.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1112"/>
+        <location filename="../src/SettingsPanel.cpp" line="1125"/>
         <source>A placa de vídeo desenha o terreno enquanto o mapa gira.</source>
         <translation>The graphics card draws the terrain while the map rotates.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1114"/>
+        <location filename="../src/SettingsPanel.cpp" line="1127"/>
         <source>Enquanto você gira ou inclina o mapa, a placa de vídeo desenha o terreno e o giro fica mais leve. Ainda é experimental e pode ser instável em alguns sistemas. Se o mapa bugar, feche o app segurando Shift: ele volta com o OpenGL desligado.</source>
         <translation>While you rotate or tilt the map, the graphics card draws the terrain and rotating gets lighter. It&apos;s still experimental and may be unstable on some systems. If the map glitches, close the app while holding Shift: it comes back with OpenGL turned off.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1117"/>
+        <location filename="../src/SettingsPanel.cpp" line="1130"/>
         <source>Desligar OpenGL</source>
         <translation>Turn off OpenGL</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1120"/>
+        <location filename="../src/SettingsPanel.cpp" line="1133"/>
         <source>Se você ligou o OpenGL e deu merda, desligue aqui:</source>
         <translation>If you turned on OpenGL and everything went to shit, turn it off here:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1121"/>
+        <location filename="../src/SettingsPanel.cpp" line="1134"/>
         <source>Desliga o OpenGL do Mapa sem precisar abrir o mapa.</source>
         <translation>Turns off Map OpenGL without having to open the map.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1124"/>
-        <location filename="../src/SettingsPanel.cpp" line="1139"/>
+        <location filename="../src/SettingsPanel.cpp" line="1137"/>
+        <location filename="../src/SettingsPanel.cpp" line="1152"/>
         <source>OpenGL do Mapa</source>
         <translation>Map OpenGL</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1125"/>
+        <location filename="../src/SettingsPanel.cpp" line="1138"/>
         <source>O OpenGL do Mapa ainda é experimental e pode ser instável em alguns sistemas.
 
 Se o mapa bugar ou ficar estranho, feche o app segurando Shift: ele volta com o OpenGL desligado. Também dá para desligar aqui, nas Configurações, sem abrir o mapa.</source>
@@ -32906,27 +32912,27 @@ Se o mapa bugar ou ficar estranho, feche o app segurando Shift: ele volta com o 
 If the map glitches or looks weird, close the app while holding Shift: it comes back with OpenGL turned off. You can also turn it off here, in Settings, without opening the map.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1129"/>
+        <location filename="../src/SettingsPanel.cpp" line="1142"/>
         <source>Ligar mesmo assim</source>
         <translation>Turn on anyway</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1130"/>
+        <location filename="../src/SettingsPanel.cpp" line="1143"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1140"/>
+        <location filename="../src/SettingsPanel.cpp" line="1153"/>
         <source>Este computador não tem o OpenGL que o Mapa precisa (3.3 ou mais novo). O giro continua como sempre foi.</source>
         <translation>This computer doesn&apos;t have the OpenGL the Map needs (3.3 or newer). Rotating stays as it always was.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1183"/>
+        <location filename="../src/SettingsPanel.cpp" line="1196"/>
         <source>ⓘ  Qenna Writer %1 · Sobre</source>
         <translation>ⓘ  Qenna Writer %1 · About</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1186"/>
+        <location filename="../src/SettingsPanel.cpp" line="1199"/>
         <source>Sobre o Qenna Writer</source>
         <translation>About Qenna Writer</translation>
     </message>
@@ -33095,7 +33101,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">API key:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="921"/>
+        <location filename="../src/SettingsPanel.cpp" line="934"/>
         <source>sk-...</source>
         <translation>sk-...</translation>
     </message>
@@ -33108,7 +33114,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Model:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="924"/>
+        <location filename="../src/SettingsPanel.cpp" line="937"/>
         <source>Usada pela assistente de revisão ao selecionar um trecho no editor. A chave fica salva localmente em texto puro, sem criptografia — não compartilhe seu computador/config com quem não deva ver essa chave.</source>
         <translation>Used by the review assistant when selecting a passage in the editor. The key is stored locally in plain text, without encryption — don&apos;t share your computer/config with anyone who shouldn&apos;t see this key.</translation>
     </message>
@@ -33117,7 +33123,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Automatically read documents the 1st time a project is opened</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="935"/>
+        <location filename="../src/SettingsPanel.cpp" line="948"/>
         <source>Roda o mesmo scan do botão &quot;Ler documentos do projeto&quot; (uma chamada de API por documento) sozinho, em segundo plano, só na primeira vez que um projeto sem resumo salvo ainda é aberto. Desligado por padrão — liga sob sua responsabilidade, é custo de API real.</source>
         <translation>Runs the same scan as the &quot;Read project documents&quot; button (one API call per document) on its own, in the background, only the first time a project without a saved summary yet is opened. Off by default — turn it on at your own responsibility, it&apos;s a real API cost.</translation>
     </message>
@@ -33130,20 +33136,20 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Quality:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1006"/>
+        <location filename="../src/SettingsPanel.cpp" line="1019"/>
         <source>Baixa</source>
         <translation>Low</translation>
     </message>
     <message>
         <location filename="../src/SettingsPanel.cpp" line="555"/>
         <location filename="../src/SettingsPanel.cpp" line="571"/>
-        <location filename="../src/SettingsPanel.cpp" line="1007"/>
+        <location filename="../src/SettingsPanel.cpp" line="1020"/>
         <source>Média</source>
         <translation>Medium</translation>
     </message>
     <message>
         <location filename="../src/SettingsPanel.cpp" line="570"/>
-        <location filename="../src/SettingsPanel.cpp" line="1008"/>
+        <location filename="../src/SettingsPanel.cpp" line="1021"/>
         <source>Alta</source>
         <translation>High</translation>
     </message>
@@ -33152,22 +33158,22 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Size:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1010"/>
+        <location filename="../src/SettingsPanel.cpp" line="1023"/>
         <source>Quadrado</source>
         <translation>Square</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1011"/>
+        <location filename="../src/SettingsPanel.cpp" line="1024"/>
         <source>Retrato</source>
         <translation>Portrait</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1012"/>
+        <location filename="../src/SettingsPanel.cpp" line="1025"/>
         <source>Paisagem</source>
         <translation>Landscape</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="995"/>
+        <location filename="../src/SettingsPanel.cpp" line="1008"/>
         <source>Ponto de partida do diálogo de geração (a escolha feita lá atualiza estes campos) e também o que a %1 usa quando gera uma imagem sozinha durante o chat, sem abrir diálogo nenhum. A geração de imagem sempre usa a API oficial da OpenAI (api.openai.com) com a Chave de API acima, independente do Endpoint configurado pro chat.</source>
         <translation>Starting point for the generation dialog (the choice made there updates these fields) and also what %1 uses when it generates an image on its own during the chat, without opening any dialog. Image generation always uses the official OpenAI API (api.openai.com) with the API key above, regardless of the Endpoint configured for chat.</translation>
     </message>
@@ -33215,22 +33221,22 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Marks them right away, without asking.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="862"/>
+        <location filename="../src/SettingsPanel.cpp" line="875"/>
         <source>Rodar</source>
         <translation>Run</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <location filename="../src/SettingsPanel.cpp" line="876"/>
         <source>Detectar presença por cena em todos os capítulos</source>
         <translation>Detect presence per scene in all chapters</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <location filename="../src/SettingsPanel.cpp" line="876"/>
         <source>Pra capítulos antigos. Um por vez, sem travar.</source>
         <translation>For older chapters. One at a time, without freezing.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="864"/>
+        <location filename="../src/SettingsPanel.cpp" line="877"/>
         <source>Preenche a presença por CENA (não só por capítulo) usando quem já está confirmado — útil pra capítulos antigos que você ainda não reabriu nesta versão. Roda um capítulo por vez, não trava o app.</source>
         <translation>Fills in presence per SCENE (not just per chapter) using whoever is already confirmed — useful for older chapters you haven&apos;t reopened in this version yet. Runs one chapter at a time, won&apos;t freeze the app.</translation>
     </message>
@@ -33243,7 +33249,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Allow tagging manuscript documents</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="885"/>
+        <location filename="../src/SettingsPanel.cpp" line="898"/>
         <source>Por padrão, @ só sugere documentos das gavetas (personagens, locais etc.). Ative para incluir também capítulos e cenas do manuscrito.</source>
         <translation>By default, @ only suggests documents from drawers (characters, locations, etc.). Enable this to also include manuscript chapters and scenes.</translation>
     </message>
@@ -33283,7 +33289,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Show popup when creating a scene via &quot;----&quot;</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="892"/>
+        <location filename="../src/SettingsPanel.cpp" line="905"/>
         <source>Ao dividir o capítulo numa cena nova, pergunta o marcador temporal e o resumo que alimentam a linha do tempo. Se desligado, defina isso manualmente pelo clique direito na cena.</source>
         <translation>When splitting the chapter into a new scene, asks for the time marker and summary that feed the timeline. If turned off, set this manually via right-click on the scene.</translation>
     </message>
@@ -33304,7 +33310,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Documents kept in RAM at once:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1102"/>
+        <location filename="../src/SettingsPanel.cpp" line="1115"/>
         <source>O app mantém os documentos abertos recentemente na memória para troca rápida. Ao atingir o limite, o mais antigo (sem edições pendentes) é descarregado automaticamente.</source>
         <translation>The app keeps recently opened documents in memory for quick switching. When the limit is reached, the oldest one (with no pending edits) is automatically unloaded.</translation>
     </message>
@@ -33326,27 +33332,27 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Project backup</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1044"/>
+        <location filename="../src/SettingsPanel.cpp" line="1057"/>
         <source>Desligado</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1045"/>
+        <location filename="../src/SettingsPanel.cpp" line="1058"/>
         <source>Automático</source>
         <translation>Automatic</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1046"/>
+        <location filename="../src/SettingsPanel.cpp" line="1059"/>
         <source>Só lembrete</source>
         <translation>Reminder only</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1038"/>
+        <location filename="../src/SettingsPanel.cpp" line="1051"/>
         <source>Zipa a pasta inteira do projeto (manuscritos, fichas, lousas, tudo) periodicamente. Escolha uma pasta de destino FORA da pasta do projeto e, se possível, fora de Documentos — outro disco, pendrive ou uma pasta sincronizada na nuvem protegem de verdade contra perder o projeto e o backup juntos.</source>
         <translation>Zips the whole project folder (manuscripts, character sheets, boards, everything) periodically. Choose a destination folder OUTSIDE the project folder and, if possible, outside Documents — another drive, a USB stick, or a cloud-synced folder actually protect against losing the project and the backup together.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1055"/>
+        <location filename="../src/SettingsPanel.cpp" line="1068"/>
         <source>Nenhuma pasta escolhida</source>
         <translation>No folder chosen</translation>
     </message>
@@ -33359,72 +33365,72 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Every:</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1063"/>
+        <location filename="../src/SettingsPanel.cpp" line="1076"/>
         <source>1 dia</source>
         <translation>1 day</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1064"/>
+        <location filename="../src/SettingsPanel.cpp" line="1077"/>
         <source>2 dias</source>
         <translation>2 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1065"/>
+        <location filename="../src/SettingsPanel.cpp" line="1078"/>
         <source>3 dias</source>
         <translation>3 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1066"/>
+        <location filename="../src/SettingsPanel.cpp" line="1079"/>
         <source>4 dias</source>
         <translation>4 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1067"/>
+        <location filename="../src/SettingsPanel.cpp" line="1080"/>
         <source>5 dias</source>
         <translation>5 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1068"/>
+        <location filename="../src/SettingsPanel.cpp" line="1081"/>
         <source>6 dias</source>
         <translation>6 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1069"/>
+        <location filename="../src/SettingsPanel.cpp" line="1082"/>
         <source>7 dias</source>
         <translation>7 days</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1075"/>
+        <location filename="../src/SettingsPanel.cpp" line="1088"/>
         <source>Fazer backup agora</source>
         <translation>Back up now</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1088"/>
+        <location filename="../src/SettingsPanel.cpp" line="1101"/>
         <source>Escolher pasta de destino do backup</source>
         <translation>Choose backup destination folder</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1193"/>
+        <location filename="../src/SettingsPanel.cpp" line="1206"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1313"/>
+        <location filename="../src/SettingsPanel.cpp" line="1326"/>
         <source>Buscar opção</source>
         <translation>Search settings</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1413"/>
+        <location filename="../src/SettingsPanel.cpp" line="1426"/>
         <source>Nenhuma opção com &quot;%1&quot;.</source>
         <translation>No setting matches &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1444"/>
+        <location filename="../src/SettingsPanel.cpp" line="1457"/>
         <source>Tela cheia</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="1567"/>
+        <location filename="../src/SettingsPanel.cpp" line="1580"/>
         <source>Idioma do app (%1)</source>
         <translation>App language (%1)</translation>
     </message>
@@ -33433,17 +33439,17 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation type="vanished">Character detection</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="909"/>
+        <location filename="../src/SettingsPanel.cpp" line="922"/>
         <source>Local — em breve</source>
         <translation>Local — coming soon</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="915"/>
+        <location filename="../src/SettingsPanel.cpp" line="928"/>
         <source>Trocar o provedor preenche o Endpoint automaticamente (Anthropic, Gemini e xAI oferecem endpoints compatíveis com o formato OpenAI, que é o único que este app fala). Suporte a modelo local ainda está a caminho.</source>
         <translation>Switching the provider fills in the Endpoint automatically (Anthropic, Gemini, and xAI offer endpoints compatible with the OpenAI format, which is the only one this app speaks). Local model support is still on the way.</translation>
     </message>
     <message>
-        <location filename="../src/SettingsPanel.cpp" line="859"/>
+        <location filename="../src/SettingsPanel.cpp" line="872"/>
         <source>Detectar personagens automaticamente</source>
         <translation>Detect characters automatically</translation>
     </message>
@@ -34116,7 +34122,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
 <context>
     <name>SheetDialog</name>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="286"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="287"/>
         <location filename="../src/SheetDialog.cpp" line="129"/>
         <source>Cancelar (Esc)</source>
         <translation>Cancel (Esc)</translation>
@@ -34750,451 +34756,560 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
 <context>
     <name>StatsPanel</name>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="135"/>
+        <location filename="../src/StatsPanel.cpp" line="173"/>
         <source>Voltar</source>
         <translation>Back</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="141"/>
-        <location filename="../src/StatsPanel.cpp" line="920"/>
+        <location filename="../src/StatsPanel.cpp" line="179"/>
+        <location filename="../src/StatsPanel.cpp" line="1015"/>
         <source>Estatísticas</source>
         <translation>Statistics</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="150"/>
+        <location filename="../src/StatsPanel.cpp" line="205"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="178"/>
+        <location filename="../src/StatsPanel.cpp" line="250"/>
         <source>Roteiro</source>
         <translation>Screenplay</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="189"/>
         <source>Personagens</source>
-        <translation>Characters</translation>
+        <translation type="vanished">Characters</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="197"/>
-        <location filename="../src/StatsPanel.cpp" line="702"/>
+        <location filename="../src/StatsPanel.cpp" line="299"/>
+        <location filename="../src/StatsPanel.cpp" line="883"/>
         <source>Território: Todos</source>
         <translation>Territory: All</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="219"/>
         <source>Participação (cenas)</source>
-        <translation>Participation (scenes)</translation>
+        <translation type="vanished">Participation (scenes)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="230"/>
         <source>Manuscrito, por capítulo</source>
-        <translation>Manuscript, by chapter</translation>
+        <translation type="vanished">Manuscript, by chapter</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="252"/>
-        <location filename="../src/StatsPanel.cpp" line="263"/>
         <source>Palavras</source>
-        <translation>Words</translation>
+        <translation type="vanished">Words</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="253"/>
-        <location filename="../src/StatsPanel.cpp" line="263"/>
         <source>Diálogo × narração</source>
-        <translation>Dialogue × narration</translation>
+        <translation type="vanished">Dialogue × narration</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="289"/>
         <source>Resumo do projeto</source>
-        <translation>Project summary</translation>
+        <translation type="vanished">Project summary</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="397"/>
+        <location filename="../src/StatsPanel.cpp" line="349"/>
+        <location filename="../src/StatsPanel.cpp" line="504"/>
         <source>Vínculos</source>
         <translation>Bonds</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="408"/>
+        <location filename="../src/StatsPanel.cpp" line="458"/>
         <source>Química — quem mais contracenou</source>
         <translation>Chemistry — who co-starred the most</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="418"/>
+        <location filename="../src/StatsPanel.cpp" line="468"/>
         <source>Cenas conjuntas</source>
         <translation>Shared scenes</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="419"/>
+        <location filename="../src/StatsPanel.cpp" line="469"/>
         <source>Capítulos conjuntos</source>
         <translation>Shared chapters</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="420"/>
+        <location filename="../src/StatsPanel.cpp" line="470"/>
         <source>Diálogos cruzados</source>
         <translation>Cross dialogues</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="431"/>
+        <location filename="../src/StatsPanel.cpp" line="481"/>
         <source>Cenas</source>
         <translation>Scenes</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="432"/>
+        <location filename="../src/StatsPanel.cpp" line="482"/>
         <source>Capítulos</source>
         <translation>Chapters</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="432"/>
+        <location filename="../src/StatsPanel.cpp" line="482"/>
         <source>Diálogos</source>
         <translation>Dialogues</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="454"/>
+        <location filename="../src/StatsPanel.cpp" line="514"/>
         <source>Ficha / documento</source>
         <translation>Sheet / document</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="572"/>
-        <location filename="../src/StatsPanel.cpp" line="684"/>
+        <location filename="../src/StatsPanel.cpp" line="616"/>
+        <location filename="../src/StatsPanel.cpp" line="865"/>
         <source>Obra inteira</source>
         <translation>Entire work</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="576"/>
+        <location filename="../src/StatsPanel.cpp" line="620"/>
         <source>Manuscrito</source>
         <translation>Manuscript</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="587"/>
+        <location filename="../src/StatsPanel.cpp" line="309"/>
         <source>Nenhum personagem no projeto ainda.</source>
         <translation>No characters in the project yet.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="601"/>
-        <location filename="../src/StatsPanel.cpp" line="713"/>
-        <location filename="../src/StatsPanel.cpp" line="929"/>
+        <location filename="../src/StatsPanel.cpp" line="778"/>
+        <location filename="../src/StatsPanel.cpp" line="894"/>
+        <location filename="../src/StatsPanel.cpp" line="1024"/>
         <source>(sem nome)</source>
         <translation>(no name)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="633"/>
         <source>Aparece em %1 de %2 cena(s) (%3%)</source>
-        <translation>Appears in %1 of %2 scene(s) (%3%)</translation>
+        <translation type="vanished">Appears in %1 of %2 scene(s) (%3%)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="688"/>
+        <location filename="../src/StatsPanel.cpp" line="869"/>
         <source>Manuscrito sem título</source>
         <translation>Untitled manuscript</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="689"/>
+        <location filename="../src/StatsPanel.cpp" line="870"/>
         <source>  (aberto)</source>
         <translation>  (open)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="699"/>
+        <location filename="../src/StatsPanel.cpp" line="880"/>
         <source>Todos</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="720"/>
+        <location filename="../src/StatsPanel.cpp" line="901"/>
         <source>Território: %1</source>
         <translation>Territory: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="762"/>
-        <location filename="../src/StatsPanel.cpp" line="851"/>
         <source>Sem dados ainda.</source>
-        <translation>No data yet.</translation>
+        <translation type="vanished">No data yet.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="772"/>
+        <location filename="../src/StatsPanel.cpp" line="816"/>
         <source>Nenhum capítulo neste manuscrito.</source>
         <translation>No chapters in this manuscript.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="820"/>
         <source>%1: %2 palavra(s)</source>
-        <translation>%1: %2 word(s)</translation>
+        <translation type="vanished">%1: %2 word(s)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="821"/>
         <source>%1: %2% diálogo</source>
-        <translation>%1: %2% dialogue</translation>
+        <translation type="vanished">%1: %2% dialogue</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="863"/>
         <source>(sem título)</source>
-        <translation>(untitled)</translation>
+        <translation type="vanished">(untitled)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="875"/>
         <source>%1: %2</source>
-        <translation>%1: %2</translation>
+        <translation type="vanished">%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="882"/>
         <source>Total de palavras (projeto): &lt;b&gt;%1&lt;/b&gt;</source>
-        <translation>Total words (project): &lt;b&gt;%1&lt;/b&gt;</translation>
+        <translation type="vanished">Total words (project): &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="883"/>
         <source>Capítulos no manuscrito: &lt;b&gt;%1&lt;/b&gt; · Cenas: &lt;b&gt;%2&lt;/b&gt;</source>
-        <translation>Chapters in manuscript: &lt;b&gt;%1&lt;/b&gt; · Scenes: &lt;b&gt;%2&lt;/b&gt;</translation>
+        <translation type="vanished">Chapters in manuscript: &lt;b&gt;%1&lt;/b&gt; · Scenes: &lt;b&gt;%2&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="886"/>
         <source>Maior capítulo: &lt;b&gt;%1&lt;/b&gt; (%2 palavras)</source>
-        <translation>Biggest chapter: &lt;b&gt;%1&lt;/b&gt; (%2 words)</translation>
+        <translation type="vanished">Biggest chapter: &lt;b&gt;%1&lt;/b&gt; (%2 words)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="887"/>
         <source>Menor capítulo: &lt;b&gt;%1&lt;/b&gt; (%2 palavras)</source>
-        <translation>Smallest chapter: &lt;b&gt;%1&lt;/b&gt; (%2 words)</translation>
+        <translation type="vanished">Smallest chapter: &lt;b&gt;%1&lt;/b&gt; (%2 words)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="889"/>
         <source>Vínculos: %1</source>
-        <translation>Bonds: %1</translation>
+        <translation type="vanished">Bonds: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="889"/>
         <source>nenhum</source>
-        <translation>none</translation>
+        <translation type="vanished">none</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="890"/>
         <source>Sequência atual: %1 dia(s) · Recorde: %2 dia(s) · ~%3 página(s) estimadas</source>
-        <translation>Current streak: %1 day(s) · Record: %2 day(s) · ~%3 estimated page(s)</translation>
+        <translation type="vanished">Current streak: %1 day(s) · Record: %2 day(s) · ~%3 estimated page(s)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="941"/>
         <source>Sem foto</source>
-        <translation>No photo</translation>
+        <translation type="vanished">No photo</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="950"/>
+        <location filename="../src/StatsPanel.cpp" line="1045"/>
         <source>Aparece em %1 de %2 cena(s) (%3%) — %4 de %5 capítulo(s)</source>
         <translation>Appears in %1 of %2 scene(s) (%3%) — %4 of %5 chapter(s)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="963"/>
+        <location filename="../src/StatsPanel.cpp" line="1048"/>
         <source>%1 fala(s) detectada(s), %2 palavra(s) faladas</source>
         <translation>%1 line(s) detected, %2 word(s) spoken</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="969"/>
+        <location filename="../src/StatsPanel.cpp" line="1064"/>
         <source>Status: —</source>
         <translation>Status: —</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="969"/>
+        <location filename="../src/StatsPanel.cpp" line="1064"/>
         <source>Status: %1</source>
         <translation>Status: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="974"/>
+        <location filename="../src/StatsPanel.cpp" line="1069"/>
         <source>Local: —</source>
         <translation>Location: —</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="974"/>
+        <location filename="../src/StatsPanel.cpp" line="1069"/>
         <source>Local: %1</source>
         <translation>Location: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="986"/>
+        <location filename="../src/StatsPanel.cpp" line="1081"/>
         <source>Origem: —</source>
         <translation>Source: —</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="986"/>
+        <location filename="../src/StatsPanel.cpp" line="1081"/>
         <source>Origem: %1</source>
         <translation>Source: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="990"/>
+        <location filename="../src/StatsPanel.cpp" line="1085"/>
         <source>Está em: —</source>
         <translation>Located in: —</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="990"/>
+        <location filename="../src/StatsPanel.cpp" line="1085"/>
         <source>Está em: %1</source>
         <translation>Located in: %1</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="993"/>
-        <location filename="../src/StatsPanel.cpp" line="1286"/>
+        <location filename="../src/StatsPanel.cpp" line="774"/>
+        <location filename="../src/StatsPanel.cpp" line="1088"/>
+        <location filename="../src/StatsPanel.cpp" line="1381"/>
         <source>Morto</source>
         <translation>Dead</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="993"/>
-        <location filename="../src/StatsPanel.cpp" line="1286"/>
+        <location filename="../src/StatsPanel.cpp" line="774"/>
+        <location filename="../src/StatsPanel.cpp" line="1088"/>
+        <location filename="../src/StatsPanel.cpp" line="1381"/>
         <source>Desaparecido</source>
         <translation>Missing</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1000"/>
+        <location filename="../src/StatsPanel.cpp" line="1095"/>
         <source>⚠ Aparece em %1 cena(s) após %2</source>
         <translation>⚠ Appears in %1 scene(s) after %2</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1013"/>
+        <location filename="../src/StatsPanel.cpp" line="975"/>
+        <location filename="../src/StatsPanel.cpp" line="1108"/>
         <source>Nenhum vínculo registrado.</source>
         <translation>No bonds registered.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1020"/>
-        <location filename="../src/StatsPanel.cpp" line="1098"/>
-        <location filename="../src/StatsPanel.cpp" line="1207"/>
+        <location filename="../src/StatsPanel.cpp" line="197"/>
+        <source>Arraste pra mover · duplo clique volta pro lugar</source>
+        <translation>Drag to move · double-click to put it back</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="281"/>
+        <source>A lombada</source>
+        <translation>The spine</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="281"/>
+        <source>largura = palavras do capítulo · laranja = diálogo</source>
+        <translation>width = chapter words · orange = dialogue</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="304"/>
+        <source>Quem aparece onde</source>
+        <translation>Who appears where</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="304"/>
+        <source>bolinha maior = mais cenas no capítulo</source>
+        <translation>bigger dot = more scenes in the chapter</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="321"/>
+        <source>Resumo</source>
+        <translation>Summary</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="324"/>
+        <source>Maior capítulo</source>
+        <translation>Longest chapter</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="324"/>
+        <source>Menor capítulo</source>
+        <translation>Shortest chapter</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="324"/>
+        <source>Mais diálogo</source>
+        <translation>Most dialogue</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="395"/>
+        <source>Na lombada</source>
+        <translation>On the spine</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="395"/>
+        <source>altura = parte das cenas do capítulo em que aparece</source>
+        <translation>height = share of the chapter's scenes they appear in</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="407"/>
+        <source>Situação</source>
+        <translation>Situation</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="762"/>
+        <source>1 capítulo</source>
+        <translation>1 chapter</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="762"/>
+        <source>%1 capítulos</source>
+        <translation>%1 chapters</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="763"/>
+        <source>1 cena</source>
+        <translation>1 scene</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="763"/>
+        <source>%1 cenas</source>
+        <translation>%1 scenes</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="766"/>
+        <source>palavras · %1 · %2 · ~%3 páginas</source>
+        <translation>words · %1 · %2 · ~%3 pages</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="790"/>
+        <source>⚠ %1 está como “%2” e aparece em %3 cena(s)</source>
+        <translation>⚠ %1 is marked “%2” and appears in %3 scene(s)</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="820"/>
+        <source>Passe o mouse num capítulo pra ver os números dele; clique pra abrir as estatísticas.</source>
+        <translation>Hover over a chapter to see its numbers; click to open its statistics.</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="828"/>
+        <source>&lt;b&gt;Cap. %1 · %2&lt;/b&gt; · %3 palavras · %4% diálogo · %5 cena(s)</source>
+        <translation>&lt;b&gt;Ch. %1 · %2&lt;/b&gt; · %3 words · %4% dialogue · %5 scene(s)</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="937"/>
+        <source>1 dia</source>
+        <translation>1 day</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="937"/>
+        <source>%1 dias</source>
+        <translation>%1 days</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="938"/>
+        <source>Sequência: &lt;b&gt;%1&lt;/b&gt; · recorde %2</source>
+        <translation>Streak: &lt;b&gt;%1&lt;/b&gt; · record %2</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPanel.cpp" line="1115"/>
+        <location filename="../src/StatsPanel.cpp" line="1193"/>
+        <location filename="../src/StatsPanel.cpp" line="1302"/>
         <source>(desconhecido)</source>
         <translation>(unknown)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1034"/>
+        <location filename="../src/StatsPanel.cpp" line="1129"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1050"/>
+        <location filename="../src/StatsPanel.cpp" line="1145"/>
         <source>&lt;i&gt;Sem ficha ou documento vinculado a este personagem.&lt;/i&gt;</source>
         <translation>&lt;i&gt;No sheet or document linked to this character.&lt;/i&gt;</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1068"/>
+        <location filename="../src/StatsPanel.cpp" line="1163"/>
         <source>Sem diálogos detectados ainda.</source>
         <translation>No dialogues detected yet.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1089"/>
+        <location filename="../src/StatsPanel.cpp" line="1184"/>
         <source>Ainda não contracenou com ninguém.</source>
         <translation>Hasn&apos;t co-starred with anyone yet.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1109"/>
+        <location filename="../src/StatsPanel.cpp" line="1204"/>
         <source>%1 cena(s) · %2 capítulo(s) · %3 fala(s)</source>
         <translation>%1 scene(s) · %2 chapter(s) · %3 line(s)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1149"/>
+        <location filename="../src/StatsPanel.cpp" line="1244"/>
         <source>%1 &amp; %2</source>
         <translation>%1 &amp; %2</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1153"/>
+        <location filename="../src/StatsPanel.cpp" line="1248"/>
         <source>Arraste pra mover</source>
         <translation>Drag to move</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1189"/>
+        <location filename="../src/StatsPanel.cpp" line="1284"/>
         <source>Nenhuma cena em comum encontrada.</source>
         <translation>No shared scenes found.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1262"/>
+        <location filename="../src/StatsPanel.cpp" line="1357"/>
         <source>Status personalizado...</source>
         <translation>Custom status...</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1273"/>
+        <location filename="../src/StatsPanel.cpp" line="1368"/>
         <source>Limpar status</source>
         <translation>Clear status</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1286"/>
+        <location filename="../src/StatsPanel.cpp" line="1381"/>
         <source>Ferido</source>
         <translation>Injured</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1287"/>
+        <location filename="../src/StatsPanel.cpp" line="1382"/>
         <source>Curado</source>
         <translation>Healed</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1287"/>
+        <location filename="../src/StatsPanel.cpp" line="1382"/>
         <source>Apaixonado</source>
         <translation>In love</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1287"/>
+        <location filename="../src/StatsPanel.cpp" line="1382"/>
         <source>Raivoso</source>
         <translation>Angry</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1288"/>
+        <location filename="../src/StatsPanel.cpp" line="1383"/>
         <source>Feliz</source>
         <translation>Happy</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1288"/>
+        <location filename="../src/StatsPanel.cpp" line="1383"/>
         <source>Triste</source>
         <translation>Sad</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1288"/>
+        <location filename="../src/StatsPanel.cpp" line="1383"/>
         <source>Confuso</source>
         <translation>Confused</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1289"/>
+        <location filename="../src/StatsPanel.cpp" line="1384"/>
         <source>Traído</source>
         <translation>Betrayed</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1289"/>
+        <location filename="../src/StatsPanel.cpp" line="1384"/>
         <source>Com medo</source>
         <translation>Afraid</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1289"/>
+        <location filename="../src/StatsPanel.cpp" line="1384"/>
         <source>Em fuga</source>
         <translation>On the run</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1290"/>
+        <location filename="../src/StatsPanel.cpp" line="1385"/>
         <source>Preso</source>
         <translation>Imprisoned</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1290"/>
+        <location filename="../src/StatsPanel.cpp" line="1385"/>
         <source>Transformado</source>
         <translation>Transformed</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1290"/>
+        <location filename="../src/StatsPanel.cpp" line="1385"/>
         <source>Aliviado</source>
         <translation>Relieved</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1291"/>
+        <location filename="../src/StatsPanel.cpp" line="1386"/>
         <source>Perdido</source>
         <translation>Lost</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1363"/>
+        <location filename="../src/StatsPanel.cpp" line="1458"/>
         <source>Local personalizado...</source>
         <translation>Custom location...</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1374"/>
+        <location filename="../src/StatsPanel.cpp" line="1469"/>
         <source>Limpar local</source>
         <translation>Clear location</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1387"/>
+        <location filename="../src/StatsPanel.cpp" line="1482"/>
         <source>Nenhum cenário criado.</source>
         <translation>No setting created yet.</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1461"/>
+        <location filename="../src/StatsPanel.cpp" line="1556"/>
         <source>Limpar</source>
         <translation>Clear</translation>
     </message>
     <message>
-        <location filename="../src/StatsPanel.cpp" line="1472"/>
+        <location filename="../src/StatsPanel.cpp" line="1567"/>
         <source>Nenhum território criado ainda.</source>
         <translation>No territory created yet.</translation>
+    </message>
+</context>
+<context>
+    <name>StatsPartitura</name>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="293"/>
+        <source>%1 · cap. %2, %3: %4 de %5 cena(s)</source>
+        <translation>%1 · ch. %2, %3: %4 of %5 scene(s)</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="312"/>
+        <source>Cap. %1 · %2: %3 de %4 cena(s)</source>
+        <translation>Ch. %1 · %2: %3 of %4 scene(s)</translation>
     </message>
 </context>
 <context>

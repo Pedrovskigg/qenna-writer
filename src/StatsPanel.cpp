@@ -1,5 +1,7 @@
 #include "StatsPanel.h"
 #include "ScreenplayBreakdown.h"
+#include "StatsPartitura.h"
+#include "FlowLayout.h"
 #include "ProjectStorage.h"
 
 #include "AvatarUtils.h"
@@ -32,6 +34,11 @@
 #include <QProgressBar>
 #include <QScreen>
 #include <QScrollArea>
+#include <QSettings>
+#include <QLocale>
+#include <QGridLayout>
+#include <QResizeEvent>
+#include <QMap>
 #include <QSet>
 #include <QShowEvent>
 #include <QSizePolicy>
@@ -43,14 +50,45 @@
 
 namespace {
 constexpr int kPanelWidth = 560;
+constexpr int kMinW = 400;       // menor largura em que a Partitura ainda respira
+constexpr int kMinH = 320;
 constexpr int kMargin = 12;
-constexpr int kAvatarSize = 56;
 constexpr int kRowThumbSize = 28;
-constexpr int kCharPhotoW = 150;
-constexpr int kCharPhotoH = 200;
-constexpr int kChapterBarMaxHeight = 120;
-constexpr int kChapterBarWidth = 22;
+constexpr int kCharAvatar = 64;
 constexpr int kDocHeight = 260;  // Ficha/documento: altura fixa, rola por dentro
+
+const QString kSizeW = QStringLiteral("ui/stats/width");
+const QString kSizeH = QStringLiteral("ui/stats/height"); // só quando a pessoa puxou a borda de baixo
+
+// Mesma regra do ChapterStatsDialog/WritingStatsDialog: separador de milhar
+// segue o idioma do app.
+QLocale statsLocale()
+{
+    QSettings qs;
+    const QString lang = qs.value(QStringLiteral("app/language")).toString();
+    return lang.isEmpty() ? QLocale(QLocale::Portuguese, QLocale::Brazil) : QLocale(lang);
+}
+
+// Título de seção + dica pequena ao lado (+ um botão opcional na ponta).
+QHBoxLayout* sectionRow(QWidget* parent, const QString& title, const QString& hint, QWidget* tail = nullptr)
+{
+    auto* row = new QHBoxLayout();
+    row->setSpacing(8);
+    auto* t = new QLabel(title, parent);
+    t->setObjectName(QStringLiteral("stSectionLabel"));
+    row->addWidget(t, 0, Qt::AlignBottom);
+    if (!hint.isEmpty()) {
+        auto* h = new QLabel(hint, parent);
+        h->setObjectName(QStringLiteral("stHint"));
+        h->setMinimumWidth(1);
+        h->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+        row->addWidget(h, 1, Qt::AlignBottom);
+    } else {
+        row->addStretch(1);
+    }
+    if (tail) row->addWidget(tail, 0, Qt::AlignBottom);
+    return row;
+}
 
 // QSS dos pickers de Status/Local — migrado de DrawerListPanel (Modo
 // Consistência), que deixou de existir nesta mesma fase.
@@ -143,6 +181,23 @@ void StatsPanel::buildUi()
     headLay->addWidget(m_title);
     headLay->addStretch();
 
+    // Escopo: um manuscrito ou a obra inteira. Só aparece em projeto com mais de
+    // um manuscrito — numa saga, "o manuscrito ativo" raramente é a pergunta.
+    m_msScopeBtn = new QToolButton(m_header);
+    m_msScopeBtn->setObjectName(QStringLiteral("stChemSortBtn"));
+    m_msScopeBtn->setCursor(Qt::PointingHandCursor);
+    m_msScopeBtn->setPopupMode(QToolButton::InstantPopup);
+    m_msScopeMenu = new QMenu(m_msScopeBtn);
+    connect(m_msScopeMenu, &QMenu::aboutToShow, this, &StatsPanel::rebuildManuscriptScopeMenu);
+    m_msScopeBtn->setMenu(m_msScopeMenu);
+    m_msScopeBtn->setVisible(false);
+    headLay->addWidget(m_msScopeBtn);
+
+    // Arrastar pelo cabeçalho; duplo clique devolve o painel pro canto.
+    m_header->setToolTip(tr("Arraste pra mover · duplo clique volta pro lugar"));
+    m_header->installEventFilter(this);
+    m_title->installEventFilter(this);
+
     m_closeBtn = new QToolButton(m_header);
     m_closeBtn->setObjectName(QStringLiteral("stClose"));
     m_closeBtn->setText(QStringLiteral("×"));
@@ -159,6 +214,23 @@ void StatsPanel::buildUi()
     m_stack->addWidget(buildOverviewPage());
     m_stack->addWidget(buildCharacterPage());
     root->addWidget(m_stack, 1);
+
+    // Alças de tamanho: bordas esquerda/direita/de baixo e os dois cantos de
+    // baixo. Em cima fica o cabeçalho, que é de arrastar. A da direita é fina
+    // pra não roubar a barra de rolagem.
+    const int edges[5] = { int(Qt::LeftEdge), int(Qt::RightEdge), int(Qt::BottomEdge),
+                           int(Qt::LeftEdge | Qt::BottomEdge), int(Qt::RightEdge | Qt::BottomEdge) };
+    const Qt::CursorShape cursors[5] = { Qt::SizeHorCursor, Qt::SizeHorCursor, Qt::SizeVerCursor,
+                                         Qt::SizeBDiagCursor, Qt::SizeFDiagCursor };
+    for (int i = 0; i < 5; ++i) {
+        auto* g = new QWidget(this);
+        g->setObjectName(QStringLiteral("stGrip"));
+        g->setCursor(cursors[i]);
+        g->setProperty("gripEdges", edges[i]);
+        g->installEventFilter(this);
+        m_grips[i] = g;
+    }
+    if (parentWidget()) parentWidget()->installEventFilter(this);
 }
 
 QWidget* StatsPanel::buildOverviewPage()
@@ -171,7 +243,7 @@ QWidget* StatsPanel::buildOverviewPage()
 
     auto* inner = new QWidget(scroll);
     auto* lay = new QVBoxLayout(inner);
-    lay->setContentsMargins(14, 12, 14, 14);
+    lay->setContentsMargins(16, 14, 16, 18);
     lay->setSpacing(6);
 
     // Roteiro: o breakdown vem antes de tudo (só em projeto de roteiro).
@@ -185,11 +257,41 @@ QWidget* StatsPanel::buildOverviewPage()
     m_breakdownLabel->setVisible(false);
     m_breakdown->setVisible(false);
 
-    auto* charRow = new QHBoxLayout();
-    auto* charLabel = new QLabel(tr("Personagens"), inner);
-    charLabel->setObjectName(QStringLiteral("stSectionLabel"));
-    charRow->addWidget(charLabel);
-    charRow->addStretch();
+    // ---- o número grande ----
+    auto* hero = new QHBoxLayout();
+    hero->setSpacing(12);
+    auto* heroL = new QVBoxLayout();
+    heroL->setSpacing(0);
+    m_heroWords = new QLabel(inner);
+    m_heroWords->setObjectName(QStringLiteral("stHeroNum"));
+    heroL->addWidget(m_heroWords);
+    m_heroSub = new QLabel(inner);
+    m_heroSub->setObjectName(QStringLiteral("stHeroSub"));
+    m_heroSub->setWordWrap(true);
+    heroL->addWidget(m_heroSub);
+    hero->addLayout(heroL, 1);
+    m_heroStreak = new QLabel(inner);
+    m_heroStreak->setObjectName(QStringLiteral("stHeroSub"));
+    m_heroStreak->setTextFormat(Qt::RichText);
+    hero->addWidget(m_heroStreak, 0, Qt::AlignRight | Qt::AlignBottom);
+    lay->addLayout(hero);
+    lay->addSpacing(12);
+
+    // ---- a lombada ----
+    lay->addLayout(sectionRow(inner, tr("A lombada"), tr("largura = palavras do capítulo · laranja = diálogo")));
+    m_lombada = new StatsPartitura(StatsPartitura::Mode::Lombada, inner);
+    m_lombada->setReserveColumns(true);
+    connect(m_lombada, &StatsPartitura::chapterClicked, this, &StatsPanel::openChapterStats);
+    connect(m_lombada, &StatsPartitura::chapterHovered, this, &StatsPanel::updateChapterInfo);
+    lay->addWidget(m_lombada);
+    m_chapterInfo = new QLabel(inner);
+    m_chapterInfo->setObjectName(QStringLiteral("stHint"));
+    m_chapterInfo->setTextFormat(Qt::RichText);
+    m_chapterInfo->setWordWrap(true);
+    lay->addWidget(m_chapterInfo);
+    lay->addSpacing(12);
+
+    // ---- quem aparece onde ----
     m_territorioFilterBtn = new QToolButton(inner);
     m_territorioFilterBtn->setObjectName(QStringLiteral("stChemSortBtn"));
     m_territorioFilterBtn->setCursor(Qt::PointingHandCursor);
@@ -199,102 +301,55 @@ QWidget* StatsPanel::buildOverviewPage()
     connect(m_territorioFilterMenu, &QMenu::aboutToShow, this, &StatsPanel::rebuildTerritorioFilterMenu);
     m_territorioFilterBtn->setMenu(m_territorioFilterMenu);
     m_territorioFilterBtn->setVisible(false); // só aparece se houver territórios
-    charRow->addWidget(m_territorioFilterBtn);
-    lay->addLayout(charRow);
+    lay->addLayout(sectionRow(inner, tr("Quem aparece onde"), tr("bolinha maior = mais cenas no capítulo"),
+                              m_territorioFilterBtn));
+    m_rows = new StatsPartitura(StatsPartitura::Mode::Rows, inner);
+    connect(m_rows, &StatsPartitura::rowClicked, this, &StatsPanel::openCharacter);
+    lay->addWidget(m_rows);
+    m_rowsEmpty = new QLabel(tr("Nenhum personagem no projeto ainda."), inner);
+    m_rowsEmpty->setObjectName(QStringLiteral("stEmpty"));
+    m_rowsEmpty->setVisible(false);
+    lay->addWidget(m_rowsEmpty);
+    m_rowsWarning = new QLabel(inner);
+    m_rowsWarning->setObjectName(QStringLiteral("stInconsistencyWarning"));
+    m_rowsWarning->setWordWrap(true);
+    m_rowsWarning->setVisible(false);
+    lay->addWidget(m_rowsWarning);
+    lay->addSpacing(12);
 
-    auto* avatarScroll = new QScrollArea(inner);
-    avatarScroll->setWidgetResizable(true);
-    avatarScroll->setFrameShape(QFrame::NoFrame);
-    avatarScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    avatarScroll->setFixedHeight(kAvatarSize + 46);
-    m_avatarStrip = new QWidget(avatarScroll);
-    m_avatarStripLay = new QHBoxLayout(m_avatarStrip);
-    m_avatarStripLay->setContentsMargins(2, 2, 2, 2);
-    m_avatarStripLay->setSpacing(10);
-    m_avatarStripLay->addStretch();
-    avatarScroll->setWidget(m_avatarStrip);
-    avatarScroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
-    lay->addWidget(avatarScroll);
+    // ---- resumo ----
+    lay->addLayout(sectionRow(inner, tr("Resumo"), QString()));
+    auto* tiles = new QGridLayout();
+    tiles->setSpacing(8);
+    const QString keys[3] = { tr("Maior capítulo"), tr("Menor capítulo"), tr("Mais diálogo") };
+    for (int i = 0; i < 3; ++i) {
+        auto* tile = new QFrame(inner);
+        tile->setObjectName(QStringLiteral("stTile"));
+        tile->setAttribute(Qt::WA_StyledBackground, true);
+        auto* tl = new QVBoxLayout(tile);
+        tl->setContentsMargins(12, 9, 12, 10);
+        tl->setSpacing(1);
+        auto* k = new QLabel(keys[i], tile);
+        k->setObjectName(QStringLiteral("stTileKey"));
+        tl->addWidget(k);
+        m_tileValue[i] = new QLabel(tile);
+        m_tileValue[i]->setObjectName(QStringLiteral("stTileValue"));
+        tl->addWidget(m_tileValue[i]);
+        m_tileDetail[i] = new QLabel(tile);
+        m_tileDetail[i]->setObjectName(QStringLiteral("stTileKey"));
+        m_tileDetail[i]->setMinimumWidth(1);
+        m_tileDetail[i]->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+        tl->addWidget(m_tileDetail[i]);
+        tiles->addWidget(tile, 0, i);
+        tiles->setColumnStretch(i, 1);
+    }
+    lay->addLayout(tiles);
+    lay->addSpacing(12);
 
-    auto* participLabel = new QLabel(tr("Participação (cenas)"), inner);
-    participLabel->setObjectName(QStringLiteral("stSectionLabel"));
-    lay->addWidget(participLabel);
-
-    m_participInner = new QWidget(inner);
-    m_participLay = new QVBoxLayout(m_participInner);
-    m_participLay->setContentsMargins(0, 0, 0, 0);
-    m_participLay->setSpacing(6);
-    lay->addWidget(m_participInner);
-
-    auto* chapterRow = new QHBoxLayout();
-    auto* chapterLabel = new QLabel(tr("Manuscrito, por capítulo"), inner);
-    chapterLabel->setObjectName(QStringLiteral("stSectionLabel"));
-    chapterRow->addWidget(chapterLabel);
-    chapterRow->addStretch();
-
-    // Escopo: um manuscrito ou a obra inteira. Só aparece em projeto com mais de
-    // um manuscrito — numa saga, "o manuscrito ativo" raramente é a pergunta.
-    m_msScopeBtn = new QToolButton(inner);
-    m_msScopeBtn->setObjectName(QStringLiteral("stChemSortBtn"));
-    m_msScopeBtn->setCursor(Qt::PointingHandCursor);
-    m_msScopeBtn->setPopupMode(QToolButton::InstantPopup);
-    m_msScopeMenu = new QMenu(m_msScopeBtn);
-    connect(m_msScopeMenu, &QMenu::aboutToShow, this, &StatsPanel::rebuildManuscriptScopeMenu);
-    m_msScopeBtn->setMenu(m_msScopeMenu);
-    m_msScopeBtn->setVisible(false);
-    chapterRow->addWidget(m_msScopeBtn);
-
-    m_chapterMetricBtn = new QToolButton(inner);
-    m_chapterMetricBtn->setObjectName(QStringLiteral("stChemSortBtn"));
-    m_chapterMetricBtn->setCursor(Qt::PointingHandCursor);
-    m_chapterMetricBtn->setPopupMode(QToolButton::InstantPopup);
-    auto* metricMenu = new QMenu(m_chapterMetricBtn);
-    auto* actWords = metricMenu->addAction(tr("Palavras"));
-    auto* actRatio = metricMenu->addAction(tr("Diálogo × narração"));
-    actWords->setCheckable(true);
-    actRatio->setCheckable(true);
-    actWords->setChecked(true);
-    auto* metricGrp = new QActionGroup(metricMenu);
-    metricGrp->addAction(actWords);
-    metricGrp->addAction(actRatio);
-    m_chapterMetricBtn->setMenu(metricMenu);
-    auto updateMetricText = [this]() {
-        m_chapterMetricBtn->setText((m_chapterMetric == ChapterMetric::Words
-            ? tr("Palavras") : tr("Diálogo × narração")) + QStringLiteral(" ▾"));
-    };
-    connect(actWords, &QAction::triggered, this, [this, updateMetricText]() {
-        m_chapterMetric = ChapterMetric::Words; updateMetricText(); rebuildChapterBars();
-    });
-    connect(actRatio, &QAction::triggered, this, [this, updateMetricText]() {
-        m_chapterMetric = ChapterMetric::DialogueRatio; updateMetricText(); rebuildChapterBars();
-    });
-    updateMetricText();
-    chapterRow->addWidget(m_chapterMetricBtn);
-    lay->addLayout(chapterRow);
-
-    auto* chapterScroll = new QScrollArea(inner);
-    chapterScroll->setWidgetResizable(true);
-    chapterScroll->setFrameShape(QFrame::NoFrame);
-    chapterScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    chapterScroll->setFixedHeight(kChapterBarMaxHeight + 40);
-    m_chapterBarsHost = new QWidget(chapterScroll);
-    m_chapterBarsLay = new QHBoxLayout(m_chapterBarsHost);
-    m_chapterBarsLay->setContentsMargins(2, 2, 2, 2);
-    m_chapterBarsLay->setSpacing(6);
-    m_chapterBarsLay->addStretch();
-    chapterScroll->setWidget(m_chapterBarsHost);
-    chapterScroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
-    lay->addWidget(chapterScroll);
-
-    auto* summaryLabel = new QLabel(tr("Resumo do projeto"), inner);
-    summaryLabel->setObjectName(QStringLiteral("stSectionLabel"));
-    lay->addWidget(summaryLabel);
-
-    m_overviewStatsLabel = new QLabel(inner);
-    m_overviewStatsLabel->setObjectName(QStringLiteral("stPresenceSummary"));
-    m_overviewStatsLabel->setWordWrap(true);
-    m_overviewStatsLabel->setTextFormat(Qt::RichText);
-    lay->addWidget(m_overviewStatsLabel);
+    lay->addLayout(sectionRow(inner, tr("Vínculos"), QString()));
+    m_bondChips = new QWidget(inner);
+    m_bondChipsLay = new FlowLayout(m_bondChips, 6);
+    lay->addWidget(m_bondChips);
 
     lay->addStretch();
     scroll->setWidget(inner);
@@ -311,17 +366,18 @@ QWidget* StatsPanel::buildCharacterPage()
 
     auto* page = new QWidget(scroll);
     auto* lay = new QVBoxLayout(page);
-    lay->setContentsMargins(14, 12, 14, 14);
+    lay->setContentsMargins(16, 14, 16, 18);
     lay->setSpacing(8);
 
     auto* topRow = new QHBoxLayout();
+    topRow->setSpacing(14);
     m_charPhoto = new QLabel(page);
-    m_charPhoto->setObjectName(QStringLiteral("stCharPhoto"));
-    m_charPhoto->setFixedSize(kCharPhotoW, kCharPhotoH);
-    m_charPhoto->setAlignment(Qt::AlignCenter);
-    topRow->addWidget(m_charPhoto);
+    m_charPhoto->setObjectName(QStringLiteral("stCharAvatar"));
+    m_charPhoto->setFixedSize(kCharAvatar, kCharAvatar);
+    topRow->addWidget(m_charPhoto, 0, Qt::AlignTop);
 
     auto* infoCol = new QVBoxLayout();
+    infoCol->setSpacing(2);
     m_charName = new QLabel(page);
     m_charName->setObjectName(QStringLiteral("stCharName"));
     m_charName->setWordWrap(true);
@@ -331,14 +387,28 @@ QWidget* StatsPanel::buildCharacterPage()
     m_charPresenceSummary->setObjectName(QStringLiteral("stPresenceSummary"));
     m_charPresenceSummary->setWordWrap(true);
     infoCol->addWidget(m_charPresenceSummary);
+    infoCol->addStretch();
+    topRow->addLayout(infoCol, 1);
+    lay->addLayout(topRow);
+    lay->addSpacing(6);
 
-    m_charDialogueSummary = new QLabel(page);
-    m_charDialogueSummary->setObjectName(QStringLiteral("stPresenceSummary"));
-    m_charDialogueSummary->setWordWrap(true);
-    infoCol->addWidget(m_charDialogueSummary);
+    lay->addLayout(sectionRow(page, tr("Na lombada"), tr("altura = parte das cenas do capítulo em que aparece")));
+    m_charLombada = new StatsPartitura(StatsPartitura::Mode::CharacterLombada, page);
+    connect(m_charLombada, &StatsPartitura::chapterClicked, this, &StatsPanel::openChapterStats);
+    lay->addWidget(m_charLombada);
 
-    auto* statusRow = new QHBoxLayout();
-    m_charStatusBtn = new QPushButton(page);
+    m_charInconsistencyWarning = new QLabel(page);
+    m_charInconsistencyWarning->setObjectName(QStringLiteral("stInconsistencyWarning"));
+    m_charInconsistencyWarning->setWordWrap(true);
+    m_charInconsistencyWarning->setVisible(false);
+    lay->addWidget(m_charInconsistencyWarning);
+    lay->addSpacing(6);
+
+    lay->addLayout(sectionRow(page, tr("Situação"), QString()));
+    auto* statusWrap = new QWidget(page);
+    auto* statusRow = new FlowLayout(statusWrap, 6);
+
+    m_charStatusBtn = new QPushButton(statusWrap);
     m_charStatusBtn->setObjectName(QStringLiteral("stStatusBtn"));
     m_charStatusBtn->setCursor(Qt::PointingHandCursor);
     connect(m_charStatusBtn, &QPushButton::clicked, this, [this]() {
@@ -349,7 +419,7 @@ QWidget* StatsPanel::buildCharacterPage()
     });
     statusRow->addWidget(m_charStatusBtn);
 
-    m_charLocationBtn = new QPushButton(page);
+    m_charLocationBtn = new QPushButton(statusWrap);
     m_charLocationBtn->setObjectName(QStringLiteral("stStatusBtn"));
     m_charLocationBtn->setCursor(Qt::PointingHandCursor);
     connect(m_charLocationBtn, &QPushButton::clicked, this, [this]() {
@@ -360,7 +430,7 @@ QWidget* StatsPanel::buildCharacterPage()
     });
     statusRow->addWidget(m_charLocationBtn);
 
-    m_charOrigemBtn = new QPushButton(page);
+    m_charOrigemBtn = new QPushButton(statusWrap);
     m_charOrigemBtn->setObjectName(QStringLiteral("stStatusBtn"));
     m_charOrigemBtn->setCursor(Qt::PointingHandCursor);
     connect(m_charOrigemBtn, &QPushButton::clicked, this, [this]() {
@@ -371,7 +441,7 @@ QWidget* StatsPanel::buildCharacterPage()
     });
     statusRow->addWidget(m_charOrigemBtn);
 
-    m_charLocalAtualBtn = new QPushButton(page);
+    m_charLocalAtualBtn = new QPushButton(statusWrap);
     m_charLocalAtualBtn->setObjectName(QStringLiteral("stStatusBtn"));
     m_charLocalAtualBtn->setCursor(Qt::PointingHandCursor);
     connect(m_charLocalAtualBtn, &QPushButton::clicked, this, [this]() {
@@ -381,28 +451,8 @@ QWidget* StatsPanel::buildCharacterPage()
             QPoint(0, m_charLocalAtualBtn->height() + 2)), /*isOrigem=*/false);
     });
     statusRow->addWidget(m_charLocalAtualBtn);
-    infoCol->addLayout(statusRow);
-
-    m_charInconsistencyWarning = new QLabel(page);
-    m_charInconsistencyWarning->setObjectName(QStringLiteral("stInconsistencyWarning"));
-    m_charInconsistencyWarning->setWordWrap(true);
-    m_charInconsistencyWarning->setVisible(false);
-    infoCol->addWidget(m_charInconsistencyWarning);
-
-    infoCol->addStretch();
-
-    topRow->addLayout(infoCol, 1);
-    lay->addLayout(topRow);
-
-    auto* bondsLabel = new QLabel(tr("Vínculos"), page);
-    bondsLabel->setObjectName(QStringLiteral("stSectionLabel"));
-    lay->addWidget(bondsLabel);
-
-    m_charBondsList = new QWidget(page);
-    m_charBondsLay = new QVBoxLayout(m_charBondsList);
-    m_charBondsLay->setContentsMargins(0, 0, 0, 0);
-    m_charBondsLay->setSpacing(4);
-    lay->addWidget(m_charBondsList);
+    lay->addWidget(statusWrap);
+    lay->addSpacing(6);
 
     auto* chemRow = new QHBoxLayout();
     auto* chemLabel = new QLabel(tr("Química — quem mais contracenou"), page);
@@ -451,6 +501,16 @@ QWidget* StatsPanel::buildCharacterPage()
     m_chemLay->setSpacing(4);
     lay->addWidget(m_chemList);
 
+    auto* bondsLabel = new QLabel(tr("Vínculos"), page);
+    bondsLabel->setObjectName(QStringLiteral("stSectionLabel"));
+    lay->addWidget(bondsLabel);
+
+    m_charBondsList = new QWidget(page);
+    m_charBondsLay = new QVBoxLayout(m_charBondsList);
+    m_charBondsLay->setContentsMargins(0, 0, 0, 0);
+    m_charBondsLay->setSpacing(4);
+    lay->addWidget(m_charBondsList);
+
     auto* docLabel = new QLabel(tr("Ficha / documento"), page);
     docLabel->setObjectName(QStringLiteral("stSectionLabel"));
     lay->addWidget(docLabel);
@@ -484,8 +544,7 @@ void StatsPanel::refresh()
     refreshPresenceCache();
     rebuildBreakdown();
     rebuildOverview();
-    rebuildChapterBars();
-    rebuildOverviewStats();
+    rebuildSummary();
     if (m_stack && m_stack->currentIndex() == 1) rebuildCharacterPage();
 }
 
@@ -546,26 +605,11 @@ void StatsPanel::refreshPresenceCache()
 
 void StatsPanel::rebuildOverview()
 {
-    if (!m_avatarStripLay || !m_participLay) return;
-
-    while (m_avatarStripLay->count() > 0) {
-        QLayoutItem* item = m_avatarStripLay->takeAt(0);
-        if (QWidget* w = item->widget()) w->deleteLater();
-        delete item;
-    }
-    while (m_participLay->count() > 0) {
-        QLayoutItem* item = m_participLay->takeAt(0);
-        if (QWidget* w = item->widget()) w->deleteLater();
-        delete item;
-    }
-    m_avatarBtnByElement.clear();
-    m_particRowByElement.clear();
-
     if (m_territorioFilterBtn)
         m_territorioFilterBtn->setVisible(m_territorioStore && !m_territorioStore->territorios().isEmpty());
 
-    if (m_msScopeBtn) {
-        const int msCount = m_model ? m_model->manuscripts().size() : 0;
+    if (m_msScopeBtn && m_model) {
+        const int msCount = m_model->manuscripts().size();
         m_msScopeBtn->setVisible(msCount > 1);
         QString label;
         if (m_msScope == QLatin1String("*")) {
@@ -578,77 +622,214 @@ void StatsPanel::rebuildOverview()
         m_msScopeBtn->setText(label + QStringLiteral(" ▾"));
     }
 
-    QList<Element> characters = projectCharacters();
-    std::sort(characters.begin(), characters.end(), [](const Element& a, const Element& b) {
-        return a.name.toLower() < b.name.toLower();
-    });
+    rebuildPartitura();
+}
 
-    if (characters.isEmpty()) {
-        auto* empty = new QLabel(tr("Nenhum personagem no projeto ainda."), m_avatarStrip);
-        empty->setObjectName(QStringLiteral("stEmpty"));
-        m_avatarStripLay->addWidget(empty);
-        m_participLay->addStretch();
-        m_avatarStripLay->addStretch();
+QVector<int> StatsPanel::perChapterScenes(const QString& name) const
+{
+    QHash<QString, int> byChapter;
+    const CharPresenceResult res = m_presenceResults.value(name.toLower());
+    for (const PresenceChapterEntry& ce : res.chapters)
+        byChapter.insert(ce.id, qMax(1, int(ce.scenes.size()))); // capítulo sem cenas = 1
+    QVector<int> out;
+    out.reserve(m_scoped.size());
+    for (const ScopedChapter& sc : m_scoped) out.append(byChapter.value(sc.id, 0));
+    return out;
+}
+
+QColor StatsPanel::characterColor(const Element& e) const
+{
+    static QHash<QString, QColor> cache;
+    const QString key = e.id + QLatin1Char('|') + QString::number(e.image.size()) + e.image.right(24);
+    const auto hit = cache.constFind(key);
+    if (hit != cache.constEnd()) return hit.value();
+
+    QColor c;
+    const QPixmap pm = AvatarUtils::decodeDataUrl(e.image);
+    if (!pm.isNull()) {
+        // Média de um 8×8: dá a "cor da foto" sem pegar um pixel solto.
+        const QImage img = pm.toImage().scaled(8, 8, Qt::IgnoreAspectRatio, Qt::SmoothTransformation)
+                               .convertToFormat(QImage::Format_RGB32);
+        qint64 r = 0, g = 0, b = 0;
+        for (int y = 0; y < img.height(); ++y)
+            for (int x = 0; x < img.width(); ++x) {
+                const QRgb px = img.pixel(x, y);
+                r += qRed(px); g += qGreen(px); b += qBlue(px);
+            }
+        const int n = qMax(1, img.width() * img.height());
+        c = QColor(int(r / n), int(g / n), int(b / n));
+        int h = 0, sat = 0, v = 0;
+        c.getHsv(&h, &sat, &v);
+        if (h < 0) h = 0;
+        // Foto quase cinza fica cinza; o resto ganha cor pra bolinha aparecer.
+        c = (sat < 30) ? QColor::fromHsv(h, sat, qBound(120, v, 190))
+                       : QColor::fromHsv(h, qBound(110, sat, 210), qBound(140, v, 215));
+    } else {
+        // Mesma cor do círculo com a inicial (AvatarUtils::circularAvatar).
+        c = QColor::fromHsv(int(qHash(e.id) % 360), 120, 165);
+    }
+    cache.insert(key, c);
+    return c;
+}
+
+void StatsPanel::assignColors(const QList<Element>& characters)
+{
+    // Tons que se separam bem no claro e no escuro. Ordem alfabética: a cor
+    // de cada um não muda quando o ranking muda.
+    static const char* kPalette[] = {
+        "#5b8fd6", "#d9a03f", "#a874c4", "#4f9e72", "#cf5f86", "#3fa7a3",
+        "#c4683a", "#7a86d6", "#8c9a3c", "#b0607a", "#5f8fa0", "#9a7b5a",
+    };
+    constexpr int kN = int(sizeof(kPalette) / sizeof(kPalette[0]));
+    QList<Element> sorted = characters;
+    std::sort(sorted.begin(), sorted.end(), [](const Element& a, const Element& b) {
+        const int c = a.name.localeAwareCompare(b.name);
+        return c != 0 ? c < 0 : a.id < b.id;
+    });
+    m_colorById.clear();
+    int next = 0;
+    for (const Element& e : sorted) {
+        if (!AvatarUtils::decodeDataUrl(e.image).isNull())
+            m_colorById.insert(e.id, characterColor(e));
+        else
+            m_colorById.insert(e.id, QColor(QLatin1String(kPalette[next++ % kN])));
+    }
+}
+
+QPixmap StatsPanel::avatarFor(const Element& e, int size) const
+{
+    // 2× pra não borrar em 125%/Retina.
+    const int px = size * 2;
+    QPixmap pm;
+    if (!e.image.isEmpty() && !AvatarUtils::decodeDataUrl(e.image).isNull()) {
+        pm = AvatarUtils::circularAvatar(e.image, e.name, e.id, px);
+    } else {
+        // Mesmo desenho do AvatarUtils (círculo + inicial), na cor da linha.
+        pm = QPixmap(px, px);
+        pm.fill(Qt::transparent);
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(Qt::NoPen);
+        p.setBrush(m_colorById.value(e.id, characterColor(e)));
+        p.drawEllipse(QRectF(0, 0, px, px));
+        QFont f = p.font();
+        f.setPixelSize(int(px * 0.42));
+        f.setBold(true);
+        p.setFont(f);
+        p.setPen(QColor(255, 255, 255, 235));
+        const QString initial = StatsPartitura::shortNameFor(e.name).left(1).toUpper();
+        p.drawText(QRectF(0, 0, px, px), Qt::AlignCenter, initial.isEmpty() ? QStringLiteral("?") : initial);
+    }
+    pm.setDevicePixelRatio(2.0);
+    return pm;
+}
+
+void StatsPanel::rebuildPartitura()
+{
+    m_scoped.clear();
+    m_rowPresence.clear();
+    m_rowElementIds.clear();
+    if (!m_lombada || !m_rows || !m_model) return;
+
+    const QLocale loc = statsLocale();
+    QVector<StatsPartitura::ChapterCol> cols;
+    int totalScenes = 0;
+    qint64 totalWords = 0;
+    for (const Chapter& ch : scopedChapters()) {
+        ScopedChapter sc;
+        sc.manuscriptId = ch.manuscriptId;
+        sc.id = ch.id;
+        sc.title = ch.title.isEmpty() ? m_model->chapterDisplayLabel(ch) : ch.title;
+        sc.words = m_wordCounter ? m_wordCounter->countChapter(ch.id) : 0;
+        const int dlg = m_dialogues ? m_dialogues->dialogueWordsForChapter(ch.id) : 0;
+        sc.dialoguePct = sc.words > 0 ? qBound(0, int(qint64(dlg) * 100 / sc.words), 100) : 0;
+        sc.scenes = qMax(1, int(ch.scenes.size()));
+        m_scoped.append(sc);
+        StatsPartitura::ChapterCol c;
+        c.manuscriptId = sc.manuscriptId; c.id = sc.id; c.title = sc.title;
+        c.words = sc.words; c.dialoguePct = sc.dialoguePct; c.scenes = sc.scenes;
+        cols.append(c);
+        totalScenes += sc.scenes;
+        totalWords += sc.words;
+    }
+    m_lombada->setChapters(cols);
+    m_rows->setChapters(cols);
+    if (m_charLombada) m_charLombada->setChapters(cols);
+
+    // O número grande
+    const int nCh = int(m_scoped.size());
+    m_heroWords->setText(loc.toString(totalWords));
+    const QString chTxt = (nCh == 1) ? tr("1 capítulo") : tr("%1 capítulos").arg(nCh);
+    const QString scTxt = (totalScenes == 1) ? tr("1 cena") : tr("%1 cenas").arg(totalScenes);
+    const int pages = (m_model->isScreenplay() && m_wordCounter)
+        ? m_wordCounter->estimatedPages() : int((totalWords + 125) / 250);
+    m_heroSub->setText(tr("palavras · %1 · %2 · ~%3 páginas").arg(chTxt, scTxt).arg(pages));
+    m_lombada->setVisible(nCh > 0);
+
+    // As linhas, de quem mais aparece pra quem menos
+    const QList<Element> characters = projectCharacters();
+    assignColors(characters);
+    QVector<StatsPartitura::Row> rows;
+    QStringList warnings;
+    static const QStringList kAbsentStatuses = { tr("Morto"), tr("Desaparecido") };
+    for (const Element& e : characters) {
+        StatsPartitura::Row r;
+        r.elementId = e.id;
+        r.name = e.name.isEmpty() ? tr("(sem nome)") : e.name;
+        r.shortName = StatsPartitura::shortNameFor(r.name);
+        r.color = m_colorById.value(e.id, characterColor(e));
+        r.avatar = avatarFor(e, StatsPartitura::kAvatar);
+        r.perChapter = perChapterScenes(e.name);
+        int sum = 0;
+        for (int v : r.perChapter) sum += v;
+        r.pct = totalScenes > 0 ? qMin(100, sum * 100 / totalScenes) : 0;
+        rows.append(r);
+
+        if (const DrawerItem* di = drawerItemForElement(e.id)) {
+            if (!di->charStatus.isEmpty() && kAbsentStatuses.contains(di->charStatus) && sum > 0)
+                warnings << tr("⚠ %1 está como “%2” e aparece em %3 cena(s)")
+                                .arg(r.name, di->charStatus.toLower()).arg(sum);
+        }
+    }
+    std::stable_sort(rows.begin(), rows.end(), [](const StatsPartitura::Row& a, const StatsPartitura::Row& b) {
+        if (a.pct != b.pct) return a.pct > b.pct;
+        return a.name.localeAwareCompare(b.name) < 0;
+    });
+    for (const auto& r : rows) {
+        m_rowElementIds << r.elementId;
+        m_rowPresence.append({ r.shortName, r.perChapter });
+    }
+    m_rows->setRows(rows);
+    m_rows->setVisible(!rows.isEmpty());
+    m_rowsEmpty->setVisible(rows.isEmpty());
+    m_rowsWarning->setVisible(!warnings.isEmpty());
+    m_rowsWarning->setText(warnings.join(QLatin1Char('\n')));
+
+    applyTerritorioFilterDimming();
+    updateChapterInfo(-1);
+}
+
+void StatsPanel::updateChapterInfo(int index)
+{
+    if (!m_chapterInfo) return;
+    if (m_scoped.isEmpty()) {
+        m_chapterInfo->setText(tr("Nenhum capítulo neste manuscrito."));
         return;
     }
-
-    for (const Element& e : characters) {
-        auto* btn = new QToolButton(m_avatarStrip);
-        btn->setObjectName(QStringLiteral("stAvatarBtn"));
-        btn->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
-        btn->setIcon(QIcon(AvatarUtils::circularAvatar(e.image, e.name, e.id, kAvatarSize)));
-        btn->setIconSize(QSize(kAvatarSize, kAvatarSize));
-        btn->setText(e.name.isEmpty() ? tr("(sem nome)") : e.name);
-        btn->setFixedWidth(84);
-        btn->setCursor(Qt::PointingHandCursor);
-        btn->setAutoRaise(true);
-        const QString id = e.id;
-        connect(btn, &QToolButton::clicked, this, [this, id]() { openCharacter(id); });
-        m_avatarStripLay->addWidget(btn);
-        m_avatarBtnByElement.insert(id, btn);
-
-        const CharPresenceResult res = m_presenceResults.value(e.name.toLower());
-        const int pct = (m_totalScenes > 0) ? qMin(100, (res.sceneCount * 100) / m_totalScenes) : 0;
-
-        auto* row = new QWidget(m_participInner);
-        auto* rowLay = new QHBoxLayout(row);
-        rowLay->setContentsMargins(0, 0, 0, 0);
-        rowLay->setSpacing(8);
-
-        auto* thumb = new QLabel(row);
-        thumb->setFixedSize(kRowThumbSize, kRowThumbSize);
-        thumb->setPixmap(AvatarUtils::circularAvatar(e.image, e.name, e.id, kRowThumbSize));
-        rowLay->addWidget(thumb);
-
-        auto* nameLbl = new QLabel(e.name, row);
-        nameLbl->setObjectName(QStringLiteral("stParticName"));
-        nameLbl->setFixedWidth(120);
-        rowLay->addWidget(nameLbl);
-
-        auto* bar = new QProgressBar(row);
-        bar->setRange(0, 100);
-        bar->setValue(pct);
-        bar->setFixedHeight(6);
-        bar->setTextVisible(false);
-        bar->setToolTip(tr("Aparece em %1 de %2 cena(s) (%3%)")
-            .arg(res.sceneCount).arg(m_totalScenes).arg(pct));
-        bar->setStyleSheet(QStringLiteral(R"(
-            QProgressBar { background: %1; border: none; border-radius: 3px; }
-            QProgressBar::chunk { background: %2; border-radius: 3px; }
-        )").arg(Theme::hoverOverlay(), Theme::accentDefault()));
-        rowLay->addWidget(bar, 1);
-
-        auto* pctLbl = new QLabel(QStringLiteral("%1%").arg(pct), row);
-        pctLbl->setObjectName(QStringLiteral("stParticPct"));
-        pctLbl->setFixedWidth(32);
-        pctLbl->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
-        rowLay->addWidget(pctLbl);
-
-        m_participLay->addWidget(row);
-        m_particRowByElement.insert(e.id, row);
+    if (index < 0 || index >= m_scoped.size()) {
+        m_chapterInfo->setText(tr("Passe o mouse num capítulo pra ver os números dele; clique pra abrir as estatísticas."));
+        return;
     }
-    m_avatarStripLay->addStretch();
-    applyTerritorioFilterDimming();
+    const ScopedChapter& sc = m_scoped.at(index);
+    QStringList who;
+    for (const auto& rp : m_rowPresence)
+        if (index < rp.second.size() && rp.second.at(index) > 0) who << rp.first.toHtmlEscaped();
+    const QLocale loc = statsLocale();
+    QString txt = tr("<b>Cap. %1 · %2</b> · %3 palavras · %4% diálogo · %5 cena(s)")
+                      .arg(index + 1).arg(sc.title.toHtmlEscaped(), loc.toString(sc.words))
+                      .arg(sc.dialoguePct).arg(sc.scenes);
+    if (!who.isEmpty()) txt += QStringLiteral(" · ") + who.join(QStringLiteral(", "));
+    m_chapterInfo->setText(txt);
 }
 
 QList<Chapter> StatsPanel::scopedChapters() const
@@ -725,115 +906,17 @@ void StatsPanel::rebuildTerritorioFilterMenu()
 
 void StatsPanel::applyTerritorioFilterDimming()
 {
-    static constexpr qreal kDimOpacity = 0.16; // mesmo valor de TimelineScene, pra consistência visual
-
-    auto applyTo = [this](QWidget* w, bool lit) {
-        if (!w) return;
-        if (lit) { w->setGraphicsEffect(nullptr); return; }
-        auto* effect = new QGraphicsOpacityEffect(w);
-        effect->setOpacity(kDimOpacity);
-        w->setGraphicsEffect(effect);
-    };
-
-    const bool active = !m_territorioFilterId.isEmpty();
-    for (auto it = m_avatarBtnByElement.constBegin(); it != m_avatarBtnByElement.constEnd(); ++it) {
-        bool lit = true;
-        if (active) {
-            const DrawerItem* di = drawerItemForElement(it.key());
-            lit = di && (di->origemTerritorioId == m_territorioFilterId
-                      || di->localAtualTerritorioId == m_territorioFilterId);
-        }
-        applyTo(it.value(), lit);
-        applyTo(m_particRowByElement.value(it.key()), lit);
-    }
-}
-
-void StatsPanel::rebuildChapterBars()
-{
-    if (!m_chapterBarsLay) return;
-
-    while (m_chapterBarsLay->count() > 0) {
-        QLayoutItem* it = m_chapterBarsLay->takeAt(0);
-        if (QWidget* w = it->widget()) w->deleteLater();
-        delete it;
-    }
-
-    if (!m_model || !m_wordCounter) {
-        auto* empty = new QLabel(tr("Sem dados ainda."), m_chapterBarsHost);
-        empty->setObjectName(QStringLiteral("stEmpty"));
-        m_chapterBarsLay->addWidget(empty);
-        m_chapterBarsLay->addStretch();
-        return;
-    }
-
-    const QList<Chapter> chapters = scopedChapters();
-
-    if (chapters.isEmpty()) {
-        auto* empty = new QLabel(tr("Nenhum capítulo neste manuscrito."), m_chapterBarsHost);
-        empty->setObjectName(QStringLiteral("stEmpty"));
-        m_chapterBarsLay->addWidget(empty);
-        m_chapterBarsLay->addStretch();
-        return;
-    }
-
-    QVector<int> values;
-    values.reserve(chapters.size());
-    for (const Chapter& ch : chapters) {
-        const int totalWords = m_wordCounter->countChapter(ch.id);
-        if (m_chapterMetric == ChapterMetric::Words) {
-            values.append(totalWords);
-        } else {
-            const int dlgWords = m_dialogues ? m_dialogues->dialogueWordsForChapter(ch.id) : 0;
-            values.append(totalWords > 0 ? (dlgWords * 100) / totalWords : 0);
+    if (!m_rows) return;
+    QSet<QString> dim;
+    if (!m_territorioFilterId.isEmpty()) {
+        for (const QString& id : m_rowElementIds) {
+            const DrawerItem* di = drawerItemForElement(id);
+            const bool lit = di && (di->origemTerritorioId == m_territorioFilterId
+                                 || di->localAtualTerritorioId == m_territorioFilterId);
+            if (!lit) dim.insert(id);
         }
     }
-    const int maxVal = qMax(1, *std::max_element(values.begin(), values.end()));
-
-    for (int i = 0; i < chapters.size(); ++i) {
-        const Chapter& ch = chapters.at(i);
-        const int val = values.at(i);
-        const int barH = qBound(4, (val * kChapterBarMaxHeight) / maxVal, kChapterBarMaxHeight);
-
-        auto* col = new QWidget(m_chapterBarsHost);
-        col->setMinimumHeight(kChapterBarMaxHeight + 24);
-        auto* colLay = new QVBoxLayout(col);
-        colLay->setContentsMargins(0, 0, 0, 0);
-        colLay->setSpacing(2);
-        colLay->addStretch(1);
-
-        // QFrame, não QToolButton: um botão vazio (sem ícone/texto) não pinta
-        // o background QSS de forma confiável (a área "de conteúdo" do
-        // QAbstractButton some quando não há ícone/texto pra ancorá-la).
-        // QFrame pinta o retângulo inteiro sempre — mesmo padrão de
-        // elemCard/stCharPhoto. Clique tratado via eventFilter (ver abaixo).
-        // Estilo inline (não a folha de estilo global) — descarta qualquer
-        // dúvida de cascata/seletor não bater.
-        auto* bar = new QFrame(col);
-        bar->setAttribute(Qt::WA_StyledBackground, true);
-        bar->setFixedSize(kChapterBarWidth, barH);
-        bar->setCursor(Qt::PointingHandCursor);
-        bar->setStyleSheet(Theme::qss(QStringLiteral(
-            "background-color: %1; border: none; border-radius: @radius-control;")
-            .arg(Theme::accentDefault())));
-        const QString chTitle = ch.title.isEmpty() ? m_model->chapterDisplayLabel(ch) : ch.title;
-        const QString tip = (m_chapterMetric == ChapterMetric::Words)
-            ? tr("%1: %2 palavra(s)").arg(chTitle).arg(val)
-            : tr("%1: %2% diálogo").arg(chTitle).arg(val);
-        bar->setToolTip(tip);
-        bar->setProperty("chapterId", ch.id);
-        bar->setProperty("manuscriptId", ch.manuscriptId);
-        bar->installEventFilter(this);
-        colLay->addWidget(bar, 0, Qt::AlignHCenter);
-
-        auto* lbl = new QLabel(QString::number(i + 1), col);
-        lbl->setObjectName(QStringLiteral("stParticPct"));
-        lbl->setAlignment(Qt::AlignHCenter);
-        lbl->setFixedWidth(kChapterBarWidth + 10);
-        colLay->addWidget(lbl);
-
-        m_chapterBarsLay->addWidget(col);
-    }
-    m_chapterBarsLay->addStretch();
+    m_rows->setDimmed(dim);
 }
 
 void StatsPanel::openChapterStats(const QString& manuscriptId, const QString& chapterId)
@@ -844,53 +927,65 @@ void StatsPanel::openChapterStats(const QString& manuscriptId, const QString& ch
     dlg->show();
 }
 
-void StatsPanel::rebuildOverviewStats()
+void StatsPanel::rebuildSummary()
 {
-    if (!m_overviewStatsLabel) return;
-    if (!m_model || !m_wordCounter) {
-        m_overviewStatsLabel->setText(tr("Sem dados ainda."));
-        return;
+    const QLocale loc = statsLocale();
+
+    if (m_heroStreak) {
+        const int streak = m_wordCounter ? m_wordCounter->currentStreak() : 0;
+        const int longest = m_wordCounter ? m_wordCounter->longestStreak() : 0;
+        const QString days = (streak == 1) ? tr("1 dia") : tr("%1 dias").arg(streak);
+        m_heroStreak->setText(tr("Sequência: <b>%1</b> · recorde %2").arg(days).arg(longest));
     }
 
-    const int totalWords = m_wordCounter->countProject();
-
-    const QList<Chapter> chapters = scopedChapters();
-
-    QString biggest, smallest;
-    int biggestWords = -1, smallestWords = -1;
-    for (const Chapter& ch : chapters) {
-        const int w = m_wordCounter->countChapter(ch.id);
-        const QString title = ch.title.isEmpty() ? tr("(sem título)") : ch.title;
-        if (biggestWords < 0 || w > biggestWords) { biggestWords = w; biggest = title; }
-        if (smallestWords < 0 || w < smallestWords) { smallestWords = w; smallest = title; }
+    int big = -1, small = -1, talky = -1;
+    for (int i = 0; i < m_scoped.size(); ++i) {
+        const ScopedChapter& sc = m_scoped.at(i);
+        if (big < 0 || sc.words > m_scoped.at(big).words) big = i;
+        if (small < 0 || sc.words < m_scoped.at(small).words) small = i;
+        if (talky < 0 || sc.dialoguePct > m_scoped.at(talky).dialoguePct) talky = i;
+    }
+    const int idx[3] = { big, small, talky };
+    for (int t = 0; t < 3; ++t) {
+        if (!m_tileValue[t]) continue;
+        const int i = idx[t];
+        if (i < 0) {
+            m_tileValue[t]->setText(QStringLiteral("—"));
+            m_tileDetail[t]->setText(QString());
+            m_tileDetail[t]->setToolTip(QString());
+            continue;
+        }
+        const ScopedChapter& sc = m_scoped.at(i);
+        m_tileValue[t]->setText(t == 2 ? QStringLiteral("%1%").arg(sc.dialoguePct) : loc.toString(sc.words));
+        const QString detail = QStringLiteral("%1. %2").arg(i + 1).arg(sc.title);
+        m_tileDetail[t]->setText(detail);
+        m_tileDetail[t]->setToolTip(detail);
     }
 
-    QHash<QString, int> bondsByType;
-    if (m_model) {
-        for (const CharacterBond& b : m_model->characterBonds())
-            bondsByType[BondTypes::displayName(b.type)]++;
+    if (m_bondChipsLay) {
+        while (QLayoutItem* it = m_bondChipsLay->takeAt(0)) {
+            if (QWidget* w = it->widget()) w->deleteLater();
+            delete it;
+        }
+        QMap<QString, int> bondsByType;
+        if (m_model)
+            for (const CharacterBond& b : m_model->characterBonds())
+                bondsByType[BondTypes::displayName(b.type)]++;
+        if (bondsByType.isEmpty()) {
+            auto* empty = new QLabel(tr("Nenhum vínculo registrado."), m_bondChips);
+            empty->setObjectName(QStringLiteral("stEmpty"));
+            m_bondChipsLay->addWidget(empty);
+        }
+        for (auto it = bondsByType.constBegin(); it != bondsByType.constEnd(); ++it) {
+            auto* chip = new QLabel(QStringLiteral("%1: <b>%2</b>").arg(it.key().toHtmlEscaped()).arg(it.value()),
+                                    m_bondChips);
+            chip->setObjectName(QStringLiteral("stChip"));
+            chip->setTextFormat(Qt::RichText);
+            m_bondChipsLay->addWidget(chip);
+        }
+        m_bondChipsLay->invalidate();
+        m_bondChips->updateGeometry();
     }
-    QStringList bondLines;
-    for (auto it = bondsByType.constBegin(); it != bondsByType.constEnd(); ++it)
-        bondLines << tr("%1: %2").arg(it.key()).arg(it.value());
-
-    const int streak = m_wordCounter->currentStreak();
-    const int longest = m_wordCounter->longestStreak();
-    const int pages = m_wordCounter->estimatedPages();
-
-    QStringList html;
-    html << tr("Total de palavras (projeto): <b>%1</b>").arg(totalWords);
-    html << tr("Capítulos no manuscrito: <b>%1</b> · Cenas: <b>%2</b>")
-        .arg(m_totalChapters).arg(m_totalScenes);
-    if (biggestWords >= 0) {
-        html << tr("Maior capítulo: <b>%1</b> (%2 palavras)").arg(biggest).arg(biggestWords);
-        html << tr("Menor capítulo: <b>%1</b> (%2 palavras)").arg(smallest).arg(smallestWords);
-    }
-    html << tr("Vínculos: %1").arg(bondLines.isEmpty() ? tr("nenhum") : bondLines.join(QStringLiteral(" · ")));
-    html << tr("Sequência atual: %1 dia(s) · Recorde: %2 dia(s) · ~%3 página(s) estimadas")
-        .arg(streak).arg(longest).arg(pages);
-
-    m_overviewStatsLabel->setText(html.join(QStringLiteral("<br>")));
 }
 
 const DrawerItem* StatsPanel::drawerItemForElement(const QString& elementId) const
@@ -929,40 +1024,40 @@ void StatsPanel::rebuildCharacterPage()
     if (m_title) m_title->setText(e->name.isEmpty() ? tr("(sem nome)") : e->name);
 
     if (m_charPhoto) {
-        const QPixmap pm = AvatarUtils::decodeDataUrl(e->image);
-        if (!pm.isNull()) {
-            const QPixmap scaled = pm.scaled(m_charPhoto->size(),
-                Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
-            const int dx = (scaled.width() - m_charPhoto->width()) / 2;
-            const int dy = (scaled.height() - m_charPhoto->height()) / 2;
-            m_charPhoto->setPixmap(scaled.copy(dx, dy, m_charPhoto->width(), m_charPhoto->height()));
-        } else {
-            m_charPhoto->setPixmap(QPixmap());
-            m_charPhoto->setText(tr("Sem foto"));
-        }
+        m_charPhoto->setPixmap(avatarFor(*e, kCharAvatar));
     }
 
     if (m_charName) m_charName->setText(e->name);
 
+    // Presença contada no escopo da lombada (manuscrito ou obra inteira).
+    const QVector<int> per = perChapterScenes(e->name);
     if (m_charPresenceSummary) {
-        const CharPresenceResult res = m_presenceResults.value(e->name.toLower());
-        const int pct = (m_totalScenes > 0) ? qMin(100, (res.sceneCount * 100) / m_totalScenes) : 0;
-        m_charPresenceSummary->setText(tr("Aparece em %1 de %2 cena(s) (%3%) — %4 de %5 capítulo(s)")
-            .arg(res.sceneCount).arg(m_totalScenes).arg(pct)
-            .arg(res.chapterCount).arg(m_totalChapters));
-    }
-
-    const DrawerItem* item = drawerItemForElement(m_currentElementId);
-
-    if (m_charDialogueSummary) {
+        int scenes = 0, chapters = 0, total = 0;
+        for (int v : per) { scenes += v; if (v > 0) ++chapters; }
+        for (const ScopedChapter& sc : m_scoped) total += sc.scenes;
+        const int pct = total > 0 ? qMin(100, scenes * 100 / total) : 0;
         int lines = 0, words = 0;
         if (m_dialogues) {
             lines = m_dialogues->dialoguesForCharacter(m_currentElementId).size();
             words = m_dialogues->dialogueWordsForCharacter(m_currentElementId);
         }
-        m_charDialogueSummary->setText(tr("%1 fala(s) detectada(s), %2 palavra(s) faladas")
-            .arg(lines).arg(words));
+        m_charPresenceSummary->setText(
+            tr("Aparece em %1 de %2 cena(s) (%3%) — %4 de %5 capítulo(s)")
+                .arg(scenes).arg(total).arg(pct).arg(chapters).arg(m_scoped.size())
+            + QLatin1Char('\n')
+            + tr("%1 fala(s) detectada(s), %2 palavra(s) faladas").arg(lines).arg(words));
     }
+    if (m_charLombada) {
+        StatsPartitura::Row r;
+        r.elementId = e->id;
+        r.name = e->name;
+        r.color = m_colorById.value(e->id, characterColor(*e));
+        r.perChapter = per;
+        m_charLombada->setFocusRow(r);
+        m_charLombada->setVisible(!m_scoped.isEmpty());
+    }
+
+    const DrawerItem* item = drawerItemForElement(m_currentElementId);
 
     if (m_charStatusBtn) {
         const QString status = item ? item->charStatus : QString();
@@ -1530,11 +1625,58 @@ void StatsPanel::ancorRight()
 {
     QWidget* p = parentWidget();
     if (!p) return;
+    if (m_userPlaced) { clampToParent(); m_positioned = true; return; }
     const int top = m_topInset + kMargin;
-    const int h = qMax(200, p->height() - top - kMargin);
-    resize(kPanelWidth, h);
+    const int avail = qMax(200, p->height() - top - kMargin);
+    const int maxW = qMax(kMinW, p->width() - 2 * kMargin - m_rightInset);
+    QSettings qs;
+    const int savedW = qs.value(kSizeW, 0).toInt();
+    const int savedH = qs.value(kSizeH, 0).toInt();
+    const int w = savedW > 0 ? qBound(kMinW, savedW, maxW) : qMin(kPanelWidth, maxW);
+    const int h = savedH > 0 ? qBound(qMin(kMinH, avail), savedH, avail) : avail;
+    resize(w, h);
     move(p->width() - width() - kMargin - m_rightInset, top);
     m_positioned = true;
+}
+
+void StatsPanel::clampToParent()
+{
+    QWidget* p = parentWidget();
+    if (!p) return;
+    const int w = qMin(width(), p->width());
+    const int h = qMin(height(), p->height());
+    if (w != width() || h != height()) resize(w, h);
+    move(qBound(0, x(), qMax(0, p->width() - w)), qBound(0, y(), qMax(0, p->height() - h)));
+}
+
+void StatsPanel::resetPlacement()
+{
+    m_userPlaced = false;
+    QSettings qs;
+    qs.remove(kSizeW);
+    qs.remove(kSizeH);
+    ancorRight();
+}
+
+void StatsPanel::layoutGrips()
+{
+    if (!m_grips[0]) return;
+    const int w = width(), h = height();
+    constexpr int t = 6;      // borda
+    constexpr int thin = 3;   // borda direita: fina, pra não cobrir a barra de rolagem
+    constexpr int c = 14;     // canto
+    m_grips[0]->setGeometry(0, 0, t, h - c);
+    m_grips[1]->setGeometry(w - thin, 0, thin, h - c);
+    m_grips[2]->setGeometry(c, h - t, w - 2 * c, t);
+    m_grips[3]->setGeometry(0, h - c, c, c);
+    m_grips[4]->setGeometry(w - c, h - c, c, c);
+    for (QWidget* g : m_grips) g->raise();
+}
+
+void StatsPanel::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    layoutGrips();
 }
 
 void StatsPanel::showEvent(QShowEvent* event)
@@ -1545,6 +1687,84 @@ void StatsPanel::showEvent(QShowEvent* event)
 
 bool StatsPanel::eventFilter(QObject* watched, QEvent* event)
 {
+    // A janela mudou de tamanho: painel no canto acompanha; painel que a
+    // pessoa colocou em outro lugar só não pode sair pra fora.
+    if (watched == parentWidget() && event->type() == QEvent::Resize) {
+        if (isVisible()) {
+            if (m_userPlaced) clampToParent();
+            else ancorRight();
+        }
+        return QWidget::eventFilter(watched, event);
+    }
+
+    // Alças de tamanho.
+    if (auto* grip = qobject_cast<QWidget*>(watched); grip && grip->property("gripEdges").isValid()) {
+        auto* me = static_cast<QMouseEvent*>(event);
+        if (event->type() == QEvent::MouseButtonPress && me->button() == Qt::LeftButton) {
+            m_resizeEdges = grip->property("gripEdges").toInt();
+            m_resizeStartGlobal = me->globalPosition().toPoint();
+            m_resizeStartGeom = geometry();
+            return true;
+        }
+        if (event->type() == QEvent::MouseMove && m_resizeEdges) {
+            const QPoint d = me->globalPosition().toPoint() - m_resizeStartGlobal;
+            QRect g = m_resizeStartGeom;
+            const QRect bounds = parentWidget() ? parentWidget()->rect() : QRect(QPoint(0, 0), g.size());
+            if (m_resizeEdges & Qt::LeftEdge)
+                g.setLeft(qBound(bounds.left(), m_resizeStartGeom.left() + d.x(), m_resizeStartGeom.right() - kMinW + 1));
+            if (m_resizeEdges & Qt::RightEdge)
+                g.setRight(qBound(m_resizeStartGeom.left() + kMinW - 1, m_resizeStartGeom.right() + d.x(), bounds.right()));
+            if (m_resizeEdges & Qt::BottomEdge)
+                g.setBottom(qBound(m_resizeStartGeom.top() + kMinH - 1, m_resizeStartGeom.bottom() + d.y(), bounds.bottom()));
+            setGeometry(g);
+            m_userPlaced = true;
+            return true;
+        }
+        if (event->type() == QEvent::MouseButtonRelease && m_resizeEdges) {
+            QSettings qs;
+            qs.setValue(kSizeW, width());
+            if (m_resizeEdges & Qt::BottomEdge) qs.setValue(kSizeH, height());
+            m_resizeEdges = 0;
+            return true;
+        }
+        return QWidget::eventFilter(watched, event);
+    }
+
+    // Arrastar o painel pelo cabeçalho.
+    if (watched == m_header || watched == m_title) {
+        auto* me = static_cast<QMouseEvent*>(event);
+        switch (event->type()) {
+        case QEvent::MouseButtonDblClick:
+            if (me->button() == Qt::LeftButton) { m_dragging = false; resetPlacement(); return true; }
+            break;
+        case QEvent::MouseButtonPress:
+            if (me->button() == Qt::LeftButton) {
+                m_dragging = true;
+                m_dragStartGlobal = me->globalPosition().toPoint();
+                m_dragStartPos = pos();
+                return true;
+            }
+            break;
+        case QEvent::MouseMove:
+            if (m_dragging) {
+                QPoint np = m_dragStartPos + (me->globalPosition().toPoint() - m_dragStartGlobal);
+                if (QWidget* p = parentWidget()) {
+                    np.setX(qBound(0, np.x(), qMax(0, p->width() - width())));
+                    np.setY(qBound(0, np.y(), qMax(0, p->height() - height())));
+                }
+                if (np != pos()) { move(np); m_userPlaced = true; }
+                return true;
+            }
+            break;
+        case QEvent::MouseButtonRelease:
+            m_dragging = false;
+            break;
+        default:
+            break;
+        }
+        return QWidget::eventFilter(watched, event);
+    }
+
     // Arrastar o popup de diálogos do par (Química) pelo cabeçalho — ele abre
     // no centro do painel de Estatísticas e pode ficar bloqueando a visão do
     // resto, então dá pra puxar ele pra outro canto.
@@ -1571,19 +1791,6 @@ bool StatsPanel::eventFilter(QObject* watched, QEvent* event)
         }
     }
 
-    // Clique numa barra do gráfico por capítulo (ver rebuildChapterBars).
-    if (event->type() == QEvent::MouseButtonRelease) {
-        if (auto* w = qobject_cast<QWidget*>(watched)) {
-            const QString chapterId = w->property("chapterId").toString();
-            if (!chapterId.isEmpty()) {
-                auto* me = static_cast<QMouseEvent*>(event);
-                if (me->button() == Qt::LeftButton && w->rect().contains(me->pos())) {
-                    openChapterStats(w->property("manuscriptId").toString(), chapterId);
-                }
-                return true;
-            }
-        }
-    }
     return QWidget::eventFilter(watched, event);
 }
 
@@ -1619,12 +1826,35 @@ void StatsPanel::applyTheme()
         #stClose:hover, #stBack:hover { background: %7; color: %5; }
         #stSectionLabel {
             color: %4;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 4px 2px 2px 2px;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 0 2px 0;
         }
+        #stHint { color: %4; font-size: 12px; }
+        #stHeroNum {
+            color: %3;
+            font-family: 'Lora','Crimson Text',serif;
+            font-size: 42px;
+            font-weight: 600;
+        }
+        #stHeroSub { color: %4; font-size: 12px; }
+        #stTile { background: %7; border: none; border-radius: @radius-panel; }
+        #stTileKey { color: %4; font-size: 12px; }
+        #stTileValue {
+            color: %3;
+            font-family: 'Lora','Crimson Text',serif;
+            font-size: 19px;
+            font-weight: 600;
+        }
+        #stChip {
+            color: %4;
+            background: %6;
+            border: 1px solid %9;
+            border-radius: 11px;
+            padding: 3px 10px;
+            font-size: 12px;
+        }
+        #stGrip { background: transparent; }
         #stAvatarBtn {
             color: %3;
             background: transparent;
@@ -1644,19 +1874,24 @@ void StatsPanel::applyTheme()
             color: %4;
             font-size: 12px;
         }
-        #stCharName { color: %3; font-size: 18px; font-weight: 600; }
+        #stCharName {
+            color: %3;
+            font-family: 'Lora','Crimson Text',serif;
+            font-size: 23px;
+            font-weight: 600;
+        }
         #stPresenceSummary { color: %4; font-size: 12px; }
         #stStatusBtn {
             background: %6;
-            color: %4;
+            color: %3;
             border: 1px solid %9;
-            border-radius: @radius-control;
-            padding: 3px 8px;
-            font-size: 11px;
+            border-radius: 12px;
+            padding: 4px 11px;
+            font-size: 12px;
             text-align: left;
         }
         #stStatusBtn:hover { background: %7; color: %5; border-color: %8; }
-        #stInconsistencyWarning { color: %10; font-size: 11px; font-weight: 700; }
+        #stInconsistencyWarning { color: %10; font-size: 12px; font-weight: 600; }
         #stChemSortBtn {
             color: %4;
             background: transparent;
@@ -1698,5 +1933,5 @@ void StatsPanel::applyTheme()
         }
     )"))
         .arg(bg, border, textPri, textMut, textBrt, cardBg, hover, accent, cardBd)
-        .arg(Theme::accentWarning()));
+        .arg(Theme::accentWarning(), Theme::hoverOverlay()));
 }

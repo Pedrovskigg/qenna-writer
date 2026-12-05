@@ -4,6 +4,9 @@
 #include "PresenceTypes.h"
 
 #include <QHash>
+#include <QColor>
+#include <QVector>
+#include <QStringList>
 #include <QPoint>
 #include <QString>
 #include <QWidget>
@@ -33,6 +36,8 @@ struct Chapter;
 // antigo Modo Consistência do DrawerListPanel — ver plano em
 // stats-panel-feature (memória do projeto).
 class ScreenplayBreakdown;
+class StatsPartitura;
+class FlowLayout;
 
 class StatsPanel : public QWidget {
     Q_OBJECT
@@ -74,6 +79,7 @@ public slots:
 
 protected:
     void showEvent(QShowEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
 
 private slots:
@@ -85,6 +91,19 @@ private:
     QWidget* buildCharacterPage();
     void rebuildOverview();
     void rebuildBreakdown();
+    // Partitura (Lab 05/12): lombada + linhas do elenco + resumo.
+    void rebuildPartitura();
+    void rebuildSummary();
+    void updateChapterInfo(int index);
+    // Cor de cada personagem nas bolinhas: a média da foto (combina com o
+    // avatar) ou, sem foto, a mesma cor estável do círculo com a inicial.
+    QColor characterColor(const Element& e) const;
+    QVector<int> perChapterScenes(const QString& name) const;
+    // Sem foto, cada personagem ganha uma cor bem distinta da paleta (o hash
+    // do avatar comum repete tons parecidos); bolinha e avatar usam a mesma.
+    void assignColors(const QList<Element>& characters);
+    QPixmap avatarFor(const Element& e, int size) const;
+    QHash<QString, QColor> m_colorById;
     // Filtro por território (M7) — repopula o menu e reaplica o esmaecimento
     // sem refazer os cards inteiros (mais barato que rebuildOverview()).
     void rebuildTerritorioFilterMenu();
@@ -94,8 +113,6 @@ private:
     // por order) — a lista crua de chapters() segue a ordem de criação.
     QList<Chapter> scopedChapters() const;
     void applyTerritorioFilterDimming();
-    void rebuildChapterBars();
-    void rebuildOverviewStats();
     void openChapterStats(const QString& manuscriptId, const QString& chapterId);
     void rebuildCharacterPage();
     void rebuildChemistry();
@@ -108,6 +125,11 @@ private:
     void openCharacter(const QString& elementId);
     void backToOverview();
     void ancorRight();
+    // Arrastar pelo cabeçalho e redimensionar pelas bordas (pedido do Pe na
+    // escolha da Partitura). O tamanho fica salvo; a posição vale pra sessão.
+    void clampToParent();
+    void layoutGrips();
+    void resetPlacement();
     const DrawerItem* drawerItemForElement(const QString& elementId) const;
     // Personagens "de verdade" do projeto: só quem tem um item numa gaveta de
     // personagem (drawerElementType == "character"), não qualquer Element solto
@@ -141,39 +163,42 @@ private:
 
     QStackedWidget* m_stack = nullptr;
 
-    // Página 0: overview
-    QWidget* m_avatarStrip = nullptr;
-    QHBoxLayout* m_avatarStripLay = nullptr;
-    QWidget* m_participInner = nullptr;
-    QVBoxLayout* m_participLay = nullptr;
+    // Página 0: overview (Partitura)
+    QLabel* m_heroWords = nullptr;
+    QLabel* m_heroSub = nullptr;
+    QLabel* m_heroStreak = nullptr;
+    StatsPartitura* m_lombada = nullptr;
+    QLabel* m_chapterInfo = nullptr;
+    StatsPartitura* m_rows = nullptr;
+    QLabel* m_rowsEmpty = nullptr;
+    QLabel* m_rowsWarning = nullptr;
+    QLabel* m_tileValue[3] = {nullptr, nullptr, nullptr};
+    QLabel* m_tileDetail[3] = {nullptr, nullptr, nullptr};
+    QWidget* m_bondChips = nullptr;
+    FlowLayout* m_bondChipsLay = nullptr;
+    struct ScopedChapter { QString manuscriptId, id, title; int words = 0, dialoguePct = 0, scenes = 1; };
+    QVector<ScopedChapter> m_scoped; // o que a lombada está mostrando agora
 
     // Filtro por território (M7) — esmaece (não esconde) quem não bate.
     QToolButton* m_territorioFilterBtn = nullptr;
     QMenu* m_territorioFilterMenu = nullptr;
     QString m_territorioFilterId; // Territorio::id filtrado; vazio = sem filtro
-    // Card (avatar + linha de participação) de cada personagem, pra
-    // reaplicar o esmaecimento sem refazer rebuildOverview() inteiro.
-    QHash<QString, QWidget*> m_avatarBtnByElement;
-    QHash<QString, QWidget*> m_particRowByElement;
+    QStringList m_rowElementIds;  // quem está nas linhas da Partitura
+    // Nome curto e cenas por capítulo de cada linha (pra frase do capítulo).
+    QVector<QPair<QString, QVector<int>>> m_rowPresence;
 
     // "" = segue o manuscrito ativo (padrão) | "*" = obra inteira | <id>
     QString m_msScope;
     QToolButton* m_msScopeBtn = nullptr;
     QMenu* m_msScopeMenu = nullptr;
 
-    enum class ChapterMetric { Words, DialogueRatio };
-    ChapterMetric m_chapterMetric = ChapterMetric::Words;
-    QToolButton* m_chapterMetricBtn = nullptr;
-    QWidget* m_chapterBarsHost = nullptr;
-    QHBoxLayout* m_chapterBarsLay = nullptr;
-    QLabel* m_overviewStatsLabel = nullptr;
 
     // Página 1: personagem
     QString m_currentElementId;
     QLabel* m_charPhoto = nullptr;
     QLabel* m_charName = nullptr;
     QLabel* m_charPresenceSummary = nullptr;
-    QLabel* m_charDialogueSummary = nullptr;
+    StatsPartitura* m_charLombada = nullptr;
     QPushButton* m_charStatusBtn = nullptr;
     QPushButton* m_charLocationBtn = nullptr;
     QPushButton* m_charOrigemBtn = nullptr;
@@ -195,4 +220,14 @@ private:
     QPoint m_chemPopupDragOffset;
 
     QLabel* m_charDoc = nullptr;
+
+    // Arrastar / redimensionar o painel.
+    bool m_userPlaced = false;   // a pessoa moveu ou mudou o tamanho nesta sessão
+    bool m_dragging = false;
+    QPoint m_dragStartGlobal;
+    QPoint m_dragStartPos;
+    QWidget* m_grips[5] = {nullptr, nullptr, nullptr, nullptr, nullptr};
+    int m_resizeEdges = 0;       // Qt::Edges da alça em uso
+    QPoint m_resizeStartGlobal;
+    QRect m_resizeStartGeom;
 };

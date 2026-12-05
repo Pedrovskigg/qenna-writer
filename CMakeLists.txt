@@ -328,6 +328,8 @@ qt_add_executable(qenna-writer
     src/DialogueChemistry.h
     src/StatsPanel.cpp
     src/StatsPanel.h
+    src/StatsPartitura.cpp
+    src/StatsPartitura.h
     src/HelpPanel.cpp
     src/HelpPanel.h
     src/GlossaryAddPopup.cpp
