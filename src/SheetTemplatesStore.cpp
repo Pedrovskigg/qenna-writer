@@ -51,6 +51,8 @@ bool SheetTemplatesStore::load()
         SheetTemplate t;
         t.id        = o.value(QStringLiteral("id")).toString();
         t.name      = o.value(QStringLiteral("name")).toString();
+        t.elementType = o.value(QStringLiteral("elementType")).toString(QStringLiteral("character"));
+        if (t.elementType.isEmpty()) t.elementType = QStringLiteral("character");
         t.createdAt = qint64(o.value(QStringLiteral("createdAt")).toDouble());
         t.sheet     = ProjectModel::characterSheetFromJson(o.value(QStringLiteral("sheet")).toObject());
         if (t.id.isEmpty() || t.name.isEmpty()) continue;
@@ -70,6 +72,7 @@ bool SheetTemplatesStore::save() const
         QJsonObject o;
         o.insert(QStringLiteral("id"),        t.id);
         o.insert(QStringLiteral("name"),      t.name);
+        o.insert(QStringLiteral("elementType"), t.elementType);
         o.insert(QStringLiteral("createdAt"), double(t.createdAt));
         o.insert(QStringLiteral("sheet"),     ProjectModel::characterSheetToJson(t.sheet));
         arr.append(o);
@@ -88,7 +91,15 @@ const SheetTemplate* SheetTemplatesStore::findById(const QString& id) const
     return nullptr;
 }
 
-QString SheetTemplatesStore::add(const QString& name, const CharacterSheet& sheet)
+QVector<SheetTemplate> SheetTemplatesStore::forType(const QString& elementType) const
+{
+    QVector<SheetTemplate> out;
+    for (const auto& t : m_templates)
+        if (t.elementType == elementType) out.append(t);
+    return out;
+}
+
+QString SheetTemplatesStore::add(const QString& name, const CharacterSheet& sheet, const QString& elementType)
 {
     const QString n = name.trimmed();
     if (n.isEmpty()) return QString();
@@ -96,6 +107,7 @@ QString SheetTemplatesStore::add(const QString& name, const CharacterSheet& shee
     SheetTemplate t;
     t.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     t.name = n;
+    t.elementType = elementType.isEmpty() ? QStringLiteral("character") : elementType;
     t.createdAt = QDateTime::currentMSecsSinceEpoch();
     t.sheet = sheet;
     // IDs de campo novos — cópia independente da ficha de origem.

@@ -3325,6 +3325,23 @@ Buon divertimento.</translation>
         <source>2 colunas</source>
         <translation type="vanished">2 colonne</translation>
     </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="915"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="919"/>
+        <source>Cenário</source>
+        <translation>Luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="916"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="920"/>
+        <source>Objeto</source>
+        <translation>Oggetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="966"/>
+        <source>Duplo clique para editar nome e outros nomes</source>
+        <translation>Fai doppio clic per modificare il nome e gli altri nomi</translation>
+    </message>
 </context>
 <context>
     <name>ColorPopover</name>
@@ -6849,9 +6866,23 @@ Il progetto andrà nel Cestino (accessibile dall&apos;icona del cestino qui sott
         <translation type="vanished">Documento libero (pagina bianca)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="709"/>
         <source>Ficha (campos prontos)</source>
-        <translation>Scheda (campi pronti)</translation>
+        <translation type="vanished">Scheda (campi pronti)</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de personagem</source>
+        <translation>Scheda del personaggio</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de cenário</source>
+        <translation>Scheda del luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de objeto</source>
+        <translation>Scheda dell'oggetto</translation>
     </message>
     <message>
         <source>Modelo de ficha:</source>
@@ -6888,6 +6919,11 @@ Il progetto andrà nel Cestino (accessibile dall&apos;icona del cestino qui sott
     <message>
         <source>erro</source>
         <translation type="vanished">errore</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="567"/>
+        <source>Outros nomes (opcional)</source>
+        <translation>Altri nomi (facoltativo)</translation>
     </message>
 </context>
 <context>
@@ -21948,6 +21984,71 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <source>Desenvolvimento</source>
         <translation>Sviluppo</translation>
     </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2469"/>
+        <source>Tipo de lugar</source>
+        <translation>Tipo di luogo</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2470"/>
+        <source>Localização</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2471"/>
+        <source>Atmosfera</source>
+        <translation>Atmosfera</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2472"/>
+        <source>Descrição Geral</source>
+        <translation>Descrizione generale</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2473"/>
+        <source>História e marcas</source>
+        <translation>Storia e tracce</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2475"/>
+        <source>Tipo de objeto</source>
+        <translation>Tipo di oggetto</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2477"/>
+        <source>Com quem está</source>
+        <translation>Chi lo custodisce</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2478"/>
+        <source>Estado atual</source>
+        <translation>Stato attuale</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2479"/>
+        <source>Traço distintivo</source>
+        <translation>Tratto distintivo</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2480"/>
+        <source>Aparência e presença</source>
+        <translation>Aspetto e presenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2481"/>
+        <source>Uso e limites</source>
+        <translation>Uso e limiti</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2482"/>
+        <source>História e vínculos</source>
+        <translation>Storia e legami</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2483"/>
+        <source>Importância na história</source>
+        <translation>Importanza nella storia</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -33990,6 +34091,26 @@ Se non hai una chiave API o semplicemente non vuoi usare l&apos;assistente, ness
         <location filename="../src/SettingsPanel.cpp" line="565"/>
         <source>Se o computador sofrer com os temas Animados, abaixe estes dois. Na qualidade Média a arte é desenhada a 75% e esticada na tela, quase sem diferença à vista; na Leve, a 50%, fica um pouco mais macia. Cada passo pra baixo deixa a mesa bem mais leve, e menos quadros por segundo também.</source>
         <translation>Se il computer fatica con i temi Animati, abbassa queste due opzioni. Con qualità Media l&apos;immagine viene disegnata al 75% e allargata sullo schermo, quasi senza differenze visibili; con Leggera, al 50%, diventa un po&apos; più morbida. Ogni passo in giù alleggerisce molto la scrivania, e lo stesso vale per meno fotogrammi al secondo.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos cenários vêm como</source>
+        <translation>I nuovi luoghi iniziano come</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos objetos vêm como</source>
+        <translation>I nuovi oggetti iniziano come</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="864"/>
+        <source>Você também pode escolher ao criar a página.</source>
+        <translation>Puoi scegliere anche quando crei la pagina.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="865"/>
+        <source>Ficha: campos e seções opcionais que você pode editar, acrescentar ou remover. Documento livre: uma página em branco.</source>
+        <translation>Scheda: campi e sezioni facoltativi che puoi modificare, aggiungere o rimuovere. Documento libero: una pagina bianca.</translation>
     </message>
 </context>
 <context>

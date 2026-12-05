@@ -6,6 +6,7 @@
 #include "SilhouettePicker.h"
 #include "TimelineTracksTypes.h"
 
+#include <algorithm>
 #include <QAbstractButton>
 #include <QButtonGroup>
 #include <QCoreApplication>
@@ -481,6 +482,8 @@ ElementCreateDialog::ElementCreateDialog(const QString& elementType, QWidget* pa
     , m_sheetTemplates(sheetTemplates)
 {
     setObjectName(QStringLiteral("elementCreateDialog"));
+    m_sheetTemplates.erase(std::remove_if(m_sheetTemplates.begin(), m_sheetTemplates.end(),
+        [this](const SheetTemplate& t) { return t.elementType != m_elementType; }), m_sheetTemplates.end());
     buildUi();
 }
 
@@ -560,6 +563,9 @@ void ElementCreateDialog::buildUi()
         right->addStretch(1);
         row->addLayout(right, 1);
         body()->addLayout(row);
+        m_aliasesEdit = field(c);
+        m_aliasesEdit->setPlaceholderText(tr("Outros nomes (opcional)"));
+        body()->addWidget(m_aliasesEdit);
     } else {
         m_titleEdit = titleEdit(c, true, 27);
         m_titleEdit->setPlaceholderText(namePh);
@@ -696,6 +702,9 @@ void ElementCreateDialog::buildUi()
         gt->addLayout(tr1);
         fields->addLayout(gt);
 
+    }
+
+    if (visual) {
         // tipo de página: o que vem marcado sai de Configurações › Personagens ("Novos personagens vêm como").
         // Ficha é o padrão de fábrica desde 09/11/2026 (pedido do Pe, depois do rework das fichas).
         m_pageBox = new QWidget(c);
@@ -706,11 +715,13 @@ void ElementCreateDialog::buildUi()
         auto* pr = new QHBoxLayout;
         pr->setSpacing(5);
         m_pageGroup = new QButtonGroup(this);
-        auto* sheet = pill(tr("Ficha (campos prontos)"), m_pageBox);
+        const QString sheetLabel = character ? tr("Ficha de personagem")
+            : m_elementType == QStringLiteral("setting") ? tr("Ficha de cenário") : tr("Ficha de objeto");
+        auto* sheet = pill(sheetLabel, m_pageBox);
         auto* freeBtn = pill(tr("Documento livre"), m_pageBox);
         m_pageGroup->addButton(freeBtn, 0);
         m_pageGroup->addButton(sheet, 1);
-        (newCharacterAsSheet() ? sheet : freeBtn)->setChecked(true);
+        (newElementAsSheet(m_elementType) ? sheet : freeBtn)->setChecked(true);
         pr->addWidget(sheet);
         pr->addWidget(freeBtn);
         pr->addStretch(1);
@@ -726,7 +737,7 @@ void ElementCreateDialog::buildUi()
         gm->addWidget(sectionLabel(tr("Modelo de ficha"), m_templateBox));
         QStringList names = { tr("Vazio (padrão)") };
         for (const SheetTemplate& t : m_sheetTemplates) names << t.name;
-        m_templateChoice = new SheetChoice(names, m_templateBox, Qt::AlignLeft, 300 - 32);
+        m_templateChoice = new SheetChoice(names, m_templateBox, Qt::AlignLeft, character ? 300 - 32 : 460 - 40);
         m_templateChoice->setCurrentIndex(0);
         gm->addWidget(m_templateChoice);
         fields->addWidget(m_templateBox);
@@ -957,14 +968,20 @@ void ElementCreateDialog::setRole(const QString& id)
         }
 }
 
-bool ElementCreateDialog::newCharacterAsSheet()
+bool ElementCreateDialog::newElementAsSheet(const QString& elementType)
 {
-    return QSettings().value(QStringLiteral("characters/newAsSheet"), true).toBool();
+    const QString key = elementType == QStringLiteral("character") ? QStringLiteral("characters/newAsSheet")
+        : QStringLiteral("elements/%1/newAsSheet").arg(elementType);
+    return QSettings().value(key, true).toBool();
 }
-void ElementCreateDialog::setNewCharacterAsSheet(bool on)
+void ElementCreateDialog::setNewElementAsSheet(const QString& elementType, bool on)
 {
-    QSettings().setValue(QStringLiteral("characters/newAsSheet"), on);
+    const QString key = elementType == QStringLiteral("character") ? QStringLiteral("characters/newAsSheet")
+        : QStringLiteral("elements/%1/newAsSheet").arg(elementType);
+    QSettings().setValue(key, on);
 }
+bool ElementCreateDialog::newCharacterAsSheet() { return newElementAsSheet(QStringLiteral("character")); }
+void ElementCreateDialog::setNewCharacterAsSheet(bool on) { setNewElementAsSheet(QStringLiteral("character"), on); }
 
 bool ElementCreateDialog::createAsSheet() const
 {

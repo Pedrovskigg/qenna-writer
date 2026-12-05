@@ -855,6 +855,19 @@ SettingsPanel::SettingsPanel(QWidget* parent)
         ElementCreateDialog::setNewCharacterAsSheet(newAsCombo->itemData(idx).toBool());
     });
 
+    for (const QString& type : {QStringLiteral("setting"), QStringLiteral("object")}) {
+        auto* combo = new QComboBox(this);
+        combo->addItem(tr("Ficha"), true);
+        combo->addItem(tr("Documento livre"), false);
+        combo->setCurrentIndex(ElementCreateDialog::newElementAsSheet(type) ? 0 : 1);
+        addRow(Writing, type == QStringLiteral("setting") ? tr("Novos cenários vêm como") : tr("Novos objetos vêm como"),
+               tr("Você também pode escolher ao criar a página."), new Segmented(combo, this),
+               tr("Ficha: campos e seções opcionais que você pode editar, acrescentar ou remover. Documento livre: uma página em branco."));
+        connect(combo, qOverload<int>(&QComboBox::currentIndexChanged), this, [combo, type](int idx) {
+            ElementCreateDialog::setNewElementAsSheet(type, combo->itemData(idx).toBool());
+        });
+    }
+
     m_detectionCheck = new ToggleSwitch(this);
     addRow(Characters, tr("Detectar personagens automaticamente"), tr("Marca quem aparece no capítulo e avisa no cabeçalho."), m_detectionCheck,
            tr("Quando ativado, o app procura os nomes dos personagens no capítulo e marca a presença de quem aparece. "

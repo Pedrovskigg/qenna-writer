@@ -526,6 +526,7 @@ public:
 
     // Ficha padrão de personagem: campos básicos (esquerda) + blocos narrativos (direita).
     static CharacterSheet defaultCharacterSheet();
+    static CharacterSheet defaultElementSheet(const QString& elementType);
 
     // Renderiza uma ficha como HTML legível (para RefMenu, exportação, busca).
     // name/aliases/imageDataUrl podem vir vazios; campos seguem a ordem da ficha.

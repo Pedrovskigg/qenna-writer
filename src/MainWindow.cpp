@@ -4349,8 +4349,9 @@ void MainWindow::setupEditor()
             if (!projectModel->findDrawer(drawerKey)) return;   // a gaveta sumiu enquanto a folha estava aberta
             if (dlg->title().isEmpty()) return;
             if (!confirmNoDuplicateElementName(this, elementsStore, elemType, dlg->title())) return;
-            // A escolha Ficha vs Documento livre vem do próprio diálogo (só personagem).
-            const bool asSheet = (elemType == QStringLiteral("character")) && dlg->createAsSheet();
+            // A escolha Ficha vs Documento livre vem do diálogo de cada tipo.
+            const bool asSheet = dlg->createAsSheet();
+            if (elemType != QStringLiteral("character")) ElementCreateDialog::setNewElementAsSheet(elemType, asSheet);
             const QString templateId = dlg->selectedTemplateId();
             // Cria registro em ElementsStore primeiro
             Element elem;
@@ -4380,11 +4381,12 @@ void MainWindow::setupEditor()
                 it.isSheet = true;
                 const SheetTemplate* tmpl = (!templateId.isEmpty() && sheetTemplatesStore)
                     ? sheetTemplatesStore->findById(templateId) : nullptr;
-                if (tmpl) {
+                if (tmpl && tmpl->elementType == elemType) {
                     it.sheet = tmpl->sheet;
                     for (auto& f : it.sheet.fields) f.id = ProjectModel::uid();
                 } else {
-                    it.sheet = ProjectModel::defaultCharacterSheet();
+                    it.sheet = ProjectModel::defaultElementSheet(elemType);
+                    it.sheet.layout = CharacterSheetPanel::defaultLayout(elemType);
                 }
             } else {
                 it.hasInlineHtml = true;

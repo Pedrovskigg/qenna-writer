@@ -2451,6 +2451,40 @@ CharacterSheet ProjectModel::characterSheetFromJson(const QJsonObject& obj) {
     return ::characterSheetFromJson(obj);
 }
 
+CharacterSheet ProjectModel::defaultElementSheet(const QString& elementType)
+{
+    if (elementType == QStringLiteral("character")) return defaultCharacterSheet();
+    CharacterSheet s;
+    s.layout = QStringLiteral("prontuario");
+    auto add = [&s](const QString& label, const QString& kind) {
+        SheetField f;
+        f.id = ProjectModel::uid();
+        f.label = label;
+        f.kind = kind;
+        f.column = kind == QStringLiteral("data") ? QStringLiteral("left") : QStringLiteral("right");
+        f.order = s.fields.size();
+        s.fields.append(f);
+    };
+    if (elementType == QStringLiteral("setting")) {
+        add(tr("Tipo de lugar"), QStringLiteral("data"));
+        add(tr("Localização"), QStringLiteral("data"));
+        add(tr("Atmosfera"), QStringLiteral("text"));
+        add(tr("Descrição Geral"), QStringLiteral("text"));
+        add(tr("História e marcas"), QStringLiteral("text"));
+    } else if (elementType == QStringLiteral("object")) {
+        add(tr("Tipo de objeto"), QStringLiteral("data"));
+        add(tr("Origem"), QStringLiteral("data"));
+        add(tr("Com quem está"), QStringLiteral("data"));
+        add(tr("Estado atual"), QStringLiteral("data"));
+        add(tr("Traço distintivo"), QStringLiteral("data"));
+        add(tr("Aparência e presença"), QStringLiteral("text"));
+        add(tr("Uso e limites"), QStringLiteral("text"));
+        add(tr("História e vínculos"), QStringLiteral("text"));
+        add(tr("Importância na história"), QStringLiteral("text"));
+    }
+    return s;
+}
+
 CharacterSheet ProjectModel::defaultCharacterSheet() {
     CharacterSheet s;
     s.columns = 2;

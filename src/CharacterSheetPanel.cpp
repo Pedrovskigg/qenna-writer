@@ -43,12 +43,48 @@
 #include <QVariantAnimation>
 #include <QVBoxLayout>
 #include <QHash>
+#include <QtMath>
 #include <utility>
 
 using Tracks::alpha;
 using Tracks::mix;
 
 namespace {
+
+// Dados curtos de cenário/objeto quebram linha como no Lab, sem perder texto
+// quando o rótulo é estreito. Acima de oito linhas, a edição passa a rolar.
+class SheetDataEdit : public QTextEdit {
+public:
+    explicit SheetDataEdit(QWidget* parent = nullptr) : QTextEdit(parent) {
+        setObjectName(QStringLiteral("shData"));
+        setAcceptRichText(false);
+        setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+        setLineWrapMode(QTextEdit::WidgetWidth);
+        setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
+        document()->setDocumentMargin(0);
+        connect(document()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged,
+                this, [this]() { scheduleHeight(); });
+        scheduleHeight();
+    }
+protected:
+    void resizeEvent(QResizeEvent* e) override { QTextEdit::resizeEvent(e); scheduleHeight(); }
+private:
+    bool m_pending = false;
+    void scheduleHeight() {
+        if (m_pending) return;
+        m_pending = true;
+        QTimer::singleShot(0, this, [this]() {
+            m_pending = false;
+            const int frame = height() - viewport()->height();
+            const int content = qCeil(document()->size().height()) + frame + 2;
+            const int cap = fontMetrics().lineSpacing() * 8 + frame + 2;
+            setVerticalScrollBarPolicy(content > cap ? Qt::ScrollBarAsNeeded : Qt::ScrollBarAlwaysOff);
+            const int h = qBound(fontMetrics().lineSpacing() + frame + 2, content, cap);
+            if (height() != h) setFixedHeight(h);
+        });
+    }
+};
 
 constexpr const char* kKeyLastLayout = "sheet/lastLayout";
 const QString kDossie     = QStringLiteral("dossie");
@@ -180,6 +216,7 @@ struct CharacterSheetPanel::Colors {
 class SheetPhoto : public QWidget {
 public:
     std::function<void()> onPick, onGenerate, onRemove;
+    QString elementType = QStringLiteral("character");
 
     explicit SheetPhoto(const QSize& size, QWidget* parent = nullptr) : QWidget(parent)
     {
@@ -267,17 +304,37 @@ protected:
             p.setOpacity(0.5 + 0.5 * h);
             p.fillPath(box, mix(alpha(pal.accent, 0.09), alpha(ink, 0.05), h));
             p.setClipPath(box);
-            const qreal side = qMin(width(), height()) * 0.795;
+            const bool character = elementType == QStringLiteral("character");
+            const qreal side = qMin(width(), height()) * (character ? 0.795 : 0.54);
             const qreal s = side / 250.0;
-            p.translate((width() - side) / 2.0, height() - side);
+            p.translate((width() - side) / 2.0, character ? height() - side : (height() - side) / 2.0);
             p.scale(s, s);
             QPainterPath fig;
+            if (character) {
             fig.addEllipse(QPointF(125, 92), 52, 52);
             fig.moveTo(28, 250);
             fig.cubicTo(32, 184, 72, 148, 125, 148);
             fig.cubicTo(178, 148, 218, 184, 222, 250);
             fig.closeSubpath();
             p.fillPath(fig, mix(alpha(pal.accent, 0.5), alpha(ink, 0.4), h));
+            } else {
+                p.setPen(QPen(mix(alpha(pal.accent, 0.5), alpha(ink, 0.4), h), 4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+                if (elementType == QStringLiteral("setting")) {
+                    fig.moveTo(20, 205); fig.lineTo(230, 205);
+                    fig.moveTo(38, 205); fig.lineTo(38, 95); fig.lineTo(125, 40);
+                    fig.lineTo(212, 95); fig.lineTo(212, 205);
+                    fig.moveTo(38, 95); fig.lineTo(212, 95);
+                    fig.moveTo(80, 205); fig.lineTo(80, 115); fig.lineTo(170, 115); fig.lineTo(170, 205);
+                    fig.moveTo(110, 205); fig.lineTo(110, 155); fig.lineTo(140, 155); fig.lineTo(140, 205);
+                } else {
+                    fig.moveTo(125, 25); fig.lineTo(210, 75); fig.lineTo(210, 175);
+                    fig.lineTo(125, 225); fig.lineTo(40, 175); fig.lineTo(40, 75); fig.closeSubpath();
+                    fig.moveTo(40, 75); fig.lineTo(125, 125); fig.lineTo(210, 75);
+                    fig.moveTo(125, 125); fig.lineTo(125, 225);
+                    fig.moveTo(82, 50); fig.lineTo(167, 100);
+                }
+                p.drawPath(fig);
+            }
             p.restore();
             p.save();
             p.setOpacity(0.5 + 0.5 * h);
@@ -291,12 +348,13 @@ protected:
         // Pílulas de ação: em linha se couberem, senão empilhadas no meio.
         m_pills.clear();
         if (h <= 0.01) return;
-        const QStringList labels = has
+        QStringList labels = has
             ? QStringList{ QCoreApplication::translate("CharacterSheetPanel", "Trocar"),
                            QCoreApplication::translate("CharacterSheetPanel", "Gerar"),
                            QCoreApplication::translate("CharacterSheetPanel", "Remover") }
             : QStringList{ QCoreApplication::translate("CharacterSheetPanel", "Escolher"),
                            QCoreApplication::translate("CharacterSheetPanel", "Gerar") };
+        if (!onGenerate) labels.removeAll(QCoreApplication::translate("CharacterSheetPanel", "Gerar"));
         const QFont f = Tracks::uiFont(11, QFont::Medium);
         const QFontMetricsF fm(f);
         const qreal ph = 20, gap = 4;
@@ -331,6 +389,8 @@ private:
     qreal m_radius = 6;
     QList<std::function<void()>> pillActions() const
     {
+        if (!onGenerate) return m_pix.isNull() ? QList<std::function<void()>>{ onPick }
+                                             : QList<std::function<void()>>{ onPick, onRemove };
         if (!m_pix.isNull()) return { onPick, onGenerate, onRemove };
         return { onPick, onGenerate };
     }
@@ -412,21 +472,34 @@ CharacterSheetPanel::CharacterSheetPanel(ProjectModel* model, ElementsStore* ele
         connect(m_elements, &ElementsStore::changed, this, [this]() { if (!m_itemId.isEmpty()) refreshPhoto(); });
 }
 
-QString CharacterSheetPanel::defaultLayout()
+QString CharacterSheetPanel::defaultLayout(const QString& elementType)
 {
-    const QString v = QSettings().value(QLatin1String(kKeyLastLayout), kDossie).toString();
-    return knownLayout(v) ? v : kDossie;
+    const bool character = elementType == QStringLiteral("character");
+    const QString fallback = character ? kDossie : kProntuario;
+    const QString key = character ? QLatin1String(kKeyLastLayout) : QStringLiteral("sheet/%1/lastLayout").arg(elementType);
+    const QString v = QSettings().value(key, fallback).toString();
+    return knownLayout(v) ? v : fallback;
+}
+
+QString CharacterSheetPanel::elementType() const
+{
+    const DrawerItem* item = m_model ? m_model->findDrawerItem(m_itemId) : nullptr;
+    if (item && !item->elementType.isEmpty()) return item->elementType;
+    const Element* e = m_elements ? m_elements->findElement(m_elementId) : nullptr;
+    return e && !e->type.isEmpty() ? e->type : QStringLiteral("character");
 }
 
 QString CharacterSheetPanel::layoutId() const
 {
     const QString& v = m_sheet.layout;
-    return knownLayout(v) ? v : defaultLayout();
+    return knownLayout(v) ? v : defaultLayout(elementType());
 }
 
 void CharacterSheetPanel::setLayout(const QString& id)
 {
-    QSettings().setValue(QLatin1String(kKeyLastLayout), id);   // as fichas novas nascem assim
+    const QString type = elementType();
+    QSettings().setValue(type == QStringLiteral("character") ? QLatin1String(kKeyLastLayout)
+        : QStringLiteral("sheet/%1/lastLayout").arg(type), id);
     if (m_sheet.layout == id) return;
     m_sheet.layout = id;
     commitNow();
@@ -455,6 +528,9 @@ void CharacterSheetPanel::applyStyle()
         "QTextEdit#shText { border: none; background: transparent; color: %2; padding: 2px; border-radius: 4px; }"
         "QTextEdit#shText:hover { background: %5; }"
         "QTextEdit#shText:focus { background: %6; }"
+        "QTextEdit#shData { border: none; background: transparent; color: %2; padding: 1px 2px; border-radius: 4px; }"
+        "QTextEdit#shData:hover { background: %5; }"
+        "QTextEdit#shData:focus { background: %6; }"
         "QToolButton#shX { border: none; background: transparent; color: %3; font-size: 16px; padding: 0 4px; }"
         "QToolButton#shX:hover { color: %4; }"
         "QLabel#shGrip { color: %3; font-size: 13px; }"
@@ -639,7 +715,7 @@ void CharacterSheetPanel::openItem(const QString& itemId)
     m_sheet = item->sheet;
     // Ficha que ainda não tem forma adota a última escolhida, e guarda.
     if (m_sheet.layout.isEmpty()) {
-        m_sheet.layout = defaultLayout();
+        m_sheet.layout = defaultLayout(elementType());
         m_model->updateDrawerItemSheet(itemId, m_sheet);
     }
     m_toast->hide();
@@ -757,7 +833,7 @@ void CharacterSheetPanel::moveSection(const QString& id, int targetIndex)
 void CharacterSheetPanel::applyTemplate(const QString& templateId)
 {
     const SheetTemplate* t = m_templates ? m_templates->findById(templateId) : nullptr;
-    if (!t) return;
+    if (!t || t->elementType != elementType()) return;
     // Os campos do modelo vêm primeiro, na ordem dele; campo com o mesmo nome
     // reaproveita o que já foi escrito. O que o modelo não tem continua no fim:
     // nada do que você escreveu sai da ficha.
@@ -766,7 +842,7 @@ void CharacterSheetPanel::applyTemplate(const QString& templateId)
     for (const SheetField& tf : t->sheet.fields) {
         int hit = -1;
         for (int i = 0; i < pool.size(); ++i)
-            if (pool[i].label.trimmed().compare(tf.label.trimmed(), Qt::CaseInsensitive) == 0) { hit = i; break; }
+            if (pool[i].kind == tf.kind && pool[i].label.trimmed().compare(tf.label.trimmed(), Qt::CaseInsensitive) == 0) { hit = i; break; }
         if (hit >= 0) {
             out << pool.takeAt(hit);
         } else {
@@ -796,7 +872,7 @@ void CharacterSheetPanel::saveAsTemplate()
     const QString name = Sheets::askText(this, tr("Salvar como modelo"), tr("Nome do modelo"),
         QString(), &ok);
     if (!ok || name.trimmed().isEmpty()) return;
-    m_templates->add(name, m_sheet);
+    m_templates->add(name, m_sheet, elementType());
     showToast(tr("Modelo \"%1\" salvo").arg(name.trimmed()));
 }
 
@@ -818,8 +894,12 @@ void CharacterSheetPanel::generateImage()
 {
     if (m_elementId.isEmpty() || !m_elements) return;
     const Element* e = m_elements->findElement(m_elementId);
-    CharacterImageGenDialog dlg(e ? e->name : QString(),
-        CharacterImageGenService::sheetContextText(m_sheet), this);
+    const bool character = elementType() == QStringLiteral("character");
+    const QString context = CharacterImageGenService::sheetContextText(m_sheet);
+    // O modo livre já existente evita dirigir um cenário/objeto como retrato.
+    CharacterImageGenDialog dlg(character && e ? e->name : QString(), character ? context : QString(), this);
+    if (!character) dlg.setInitialDescription(QStringLiteral("%1: %2\n%3")
+        .arg(elementType() == QStringLiteral("setting") ? tr("Cenário") : tr("Objeto"), e ? e->name : QString(), context));
     dlg.setProjectRoot(m_projectRoot);
     if (dlg.exec() != QDialog::Accepted) return;
 
@@ -873,15 +953,19 @@ void CharacterSheetPanel::refreshIdentity()
     const Element* e = (!m_elementId.isEmpty() && m_elements)
         ? m_elements->findElement(m_elementId) : nullptr;
     const QString name = e && !e->name.isEmpty() ? e->name
-                       : item && !item->title.isEmpty() ? item->title : tr("Personagem");
+                       : item && !item->title.isEmpty() ? item->title
+                       : elementType() == QStringLiteral("setting") ? tr("Cenário")
+                       : elementType() == QStringLiteral("object") ? tr("Objeto") : tr("Personagem");
     QString role = item ? item->role : QString();
     if (role.isEmpty() && e) role = e->role;
+    if (elementType() == QStringLiteral("setting")) role = tr("Cenário");
+    else if (elementType() == QStringLiteral("object")) role = tr("Objeto");
     const QString alias = e ? e->aliases.join(QStringLiteral(", ")) : QString();
     for (const auto& l : m_names) if (l) l->setText(name);
     for (const auto& l : m_aliases) if (l) { l->setText(alias); l->setVisible(!alias.isEmpty()); }
     for (const auto& l : m_roles) {
         if (!l) continue;
-        l->setText(role.isEmpty() ? QString() : RoleTiers::roleDisplayName(role).toUpper());
+        l->setText(role.isEmpty() ? QString() : (elementType() == QStringLiteral("character") ? RoleTiers::roleDisplayName(role) : role).toUpper());
         l->setVisible(!role.isEmpty());
     }
 }
@@ -891,6 +975,7 @@ void CharacterSheetPanel::refreshIdentity()
 QWidget* CharacterSheetPanel::buildPhoto(const QSize& size)
 {
     auto* ph = new SheetPhoto(size);
+    ph->elementType = elementType();
     ph->onPick = [this]() { pickPhoto(); };
     ph->onGenerate = [this]() { generateImage(); };
     ph->onRemove = [this]() { removePhoto(); };
@@ -919,7 +1004,8 @@ QWidget* CharacterSheetPanel::buildIdentity(int namePx, Qt::Alignment align, boo
     name->setFont(contentFont(namePx, QFont::Bold));
     name->setWordWrap(true);
     name->setAlignment(align);
-    name->setToolTip(tr("Duplo clique pra editar nome, apelidos e papel"));
+    name->setToolTip(elementType() == QStringLiteral("character") ? tr("Duplo clique pra editar nome, apelidos e papel")
+                                                               : tr("Duplo clique para editar nome e outros nomes"));
     name->setProperty("isName", true);
     name->installEventFilter(this);
     m_names << name;
@@ -965,15 +1051,30 @@ QWidget* CharacterSheetPanel::buildFact(const SheetField& f, FactStyle style)
         scheduleSave();
     });
 
-    auto* value = new QLineEdit(f.value);
-    value->setObjectName(QStringLiteral("shValue"));
-    value->setPlaceholderText(QStringLiteral("—"));
-    value->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
-    value->setCursorPosition(0);
-    connect(value, &QLineEdit::textEdited, this, [this, id](const QString& t) {
-        setFieldValue(id, t);
-        scheduleSave();
-    });
+    QWidget* value = nullptr;
+    if (elementType() == QStringLiteral("character")) {
+        auto* line = new QLineEdit(f.value);
+        line->setObjectName(QStringLiteral("shValue"));
+        line->setPlaceholderText(QStringLiteral("—"));
+        line->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
+        line->setCursorPosition(0);
+        connect(line, &QLineEdit::textEdited, this, [this, id](const QString& t) {
+            setFieldValue(id, t);
+            scheduleSave();
+        });
+        value = line;
+    } else {
+        auto* text = new SheetDataEdit;
+        text->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
+        text->setPlaceholderText(QStringLiteral("—"));
+        text->setPlainText(f.value);
+        connect(text, &QTextEdit::textChanged, this, [this, id, text]() {
+            setFieldValue(id, text->toPlainText());
+            scheduleSave();
+        });
+        m_textEdits << text;
+        value = text;
+    }
     m_searchFields << label << value;
 
     auto* del = makeRemoveBtn(tr("Remover dado"));
@@ -1141,7 +1242,8 @@ void CharacterSheetPanel::rebuild()
     auto* page = new QWidget;
     page->setObjectName(QStringLiteral("sheetPage"));
     page->setAttribute(Qt::WA_StyledBackground, true);
-    page->setFixedWidth(EditorLayout::pageWidth());
+    page->setFixedWidth(elementType() == QStringLiteral("character") ? EditorLayout::pageWidth()
+        : qMin(EditorLayout::pageWidth(), qMax(360, width() - scrollBarRoom())));
     page->installEventFilter(this);
     m_page = page;
 
@@ -1667,6 +1769,17 @@ void CharacterSheetPanel::showToast(const QString& text, std::function<void()> u
 void CharacterSheetPanel::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
+    if (elementType() != QStringLiteral("character")) {
+        QTimer::singleShot(0, this, [this]() {
+            if (!m_page || m_itemId.isEmpty() || elementType() == QStringLiteral("character")) return;
+            const int w = qMin(EditorLayout::pageWidth(), qMax(360, width() - scrollBarRoom()));
+            if (m_page->width() == w) return;
+            const bool changeStructure = (m_page->width() < 760) != (w < 760)
+                || (m_page->width() < 700) != (w < 700);
+            if (changeStructure) rebuild();
+            else m_page->setFixedWidth(w);
+        });
+    }
     if (m_toast && m_toast->isVisible()) {
         const int pageW = qMin(width(), EditorLayout::pageWidth());
         m_toast->move((pageW - m_toast->width()) / 2, height() - m_toast->height() - 18);
@@ -1706,10 +1819,11 @@ void CharacterSheetPanel::openMenu(const QRect& anchorGlobal)
     m.addAction(tr("Adicionar seção"), this, [this]() { addField(QStringLiteral("text")); });
     m.addSeparator();
     QMenu* tm = m.addMenu(tr("Usar modelo"));
-    if (!m_templates || m_templates->all().isEmpty()) {
+    const QVector<SheetTemplate> templates = m_templates ? m_templates->forType(elementType()) : QVector<SheetTemplate>();
+    if (templates.isEmpty()) {
         tm->setEnabled(false);
     } else {
-        for (const SheetTemplate& t : m_templates->all()) {
+        for (const SheetTemplate& t : templates) {
             const QString id = t.id;
             tm->addAction(t.name, this, [this, id]() { applyTemplate(id); });
         }

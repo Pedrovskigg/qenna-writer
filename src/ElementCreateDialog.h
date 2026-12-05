@@ -21,7 +21,7 @@ class QPushButton;
 // sistema, na cor da página. Personagem abre com o "pôster em pé" (faixa com
 // silhueta; com foto, a foto de ponta a ponta e o nome por cima), e embaixo
 // apelidos, papel, narrador, trilha na Timeline e tipo de página; cenário e
-// objeto, só foto + nome; documento, só o nome.
+// objeto, foto + nome e tipo de página; documento, só o nome.
 class GroupPicker;
 class ProjectModel;
 class ElementCreateDialog : public SheetDialog {
@@ -29,7 +29,7 @@ class ElementCreateDialog : public SheetDialog {
 public:
     // elementType: "character" | "setting" | "object" | "" (vazio = item comum)
     // sheetTemplates: modelos de ficha salvos, oferecidos quando o tipo de
-    // página escolhido for "Ficha" (só personagem).
+    // página escolhido for "Ficha". Modelos são filtrados pelo tipo.
     ElementCreateDialog(const QString& elementType, QWidget* parent = nullptr,
                         const QVector<SheetTemplate>& sheetTemplates = {});
 
@@ -44,7 +44,7 @@ public:
 
     QString title() const;
     QString role() const;
-    // true = criar a página do personagem como Ficha estruturada (só personagem). Ficha é o padrão.
+    // true = criar a página do elemento como Ficha estruturada. Ficha é o padrão.
     bool createAsSheet() const;
     // Esconde a escolha Ficha/Documento livre: quem chama já tem o conteúdo da página (texto salvo,
     // card da Lousa) ou está editando um personagem que já existe. Aí createAsSheet() é sempre false.
@@ -52,6 +52,8 @@ public:
     // O padrão de Configurações › Personagens: personagem novo vem como Ficha (true, de fábrica) ou Documento livre.
     static bool newCharacterAsSheet();
     static void setNewCharacterAsSheet(bool on);
+    static bool newElementAsSheet(const QString& elementType);
+    static void setNewElementAsSheet(const QString& elementType, bool on);
     // Modelo de ficha escolhido (vazio = "Vazio (padrão)", sem modelo).
     QString selectedTemplateId() const;
     QString imageDataUrl() const { return m_imageDataUrl; }

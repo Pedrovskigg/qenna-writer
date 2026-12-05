@@ -3155,6 +3155,23 @@ Aproveite.</source>
         <source>Personagem</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="915"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="919"/>
+        <source>Cenário</source>
+        <translation>Cenário</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="916"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="920"/>
+        <source>Objeto</source>
+        <translation>Objeto</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="966"/>
+        <source>Duplo clique para editar nome e outros nomes</source>
+        <translation>Duplo clique para editar nome e outros nomes</translation>
+    </message>
 </context>
 <context>
     <name>ColorPopover</name>
@@ -6412,8 +6429,22 @@ O projeto vai para a Lixeira (acessível pelo ícone de lixeira aqui embaixo), d
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="709"/>
         <source>Ficha (campos prontos)</source>
+        <translation type="vanished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de personagem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de cenário</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de objeto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6435,6 +6466,11 @@ O projeto vai para a Lixeira (acessível pelo ícone de lixeira aqui embaixo), d
         <location filename="../src/ElementCreateDialog.cpp" line="833"/>
         <source>Salvar</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="567"/>
+        <source>Outros nomes (opcional)</source>
+        <translation>Outros nomes (opcional)</translation>
     </message>
 </context>
 <context>
@@ -19843,6 +19879,71 @@ Selecione um trecho e use o marcador com comentário para que ele apareça aqui.
         <source>Desenvolvimento</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2469"/>
+        <source>Tipo de lugar</source>
+        <translation>Tipo de lugar</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2470"/>
+        <source>Localização</source>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2471"/>
+        <source>Atmosfera</source>
+        <translation>Atmosfera</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2472"/>
+        <source>Descrição Geral</source>
+        <translation>Descrição Geral</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2473"/>
+        <source>História e marcas</source>
+        <translation>História e marcas</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2475"/>
+        <source>Tipo de objeto</source>
+        <translation>Tipo de objeto</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2477"/>
+        <source>Com quem está</source>
+        <translation>Com quem está</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2478"/>
+        <source>Estado atual</source>
+        <translation>Estado atual</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2479"/>
+        <source>Traço distintivo</source>
+        <translation>Traço distintivo</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2480"/>
+        <source>Aparência e presença</source>
+        <translation>Aparência e presença</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2481"/>
+        <source>Uso e limites</source>
+        <translation>Uso e limites</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2482"/>
+        <source>História e vínculos</source>
+        <translation>História e vínculos</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2483"/>
+        <source>Importância na história</source>
+        <translation>Importância na história</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -31232,6 +31333,26 @@ Caso você não tenha uma chave de API ou simplesmente não queira usar o assist
         <location filename="../src/SettingsPanel.cpp" line="565"/>
         <source>Se o computador sofrer com os temas Animados, abaixe estes dois. Na qualidade Média a arte é desenhada a 75% e esticada na tela, quase sem diferença à vista; na Leve, a 50%, fica um pouco mais macia. Cada passo pra baixo deixa a mesa bem mais leve, e menos quadros por segundo também.</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos cenários vêm como</source>
+        <translation>Novos cenários vêm como</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos objetos vêm como</source>
+        <translation>Novos objetos vêm como</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="864"/>
+        <source>Você também pode escolher ao criar a página.</source>
+        <translation>Você também pode escolher ao criar a página.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="865"/>
+        <source>Ficha: campos e seções opcionais que você pode editar, acrescentar ou remover. Documento livre: uma página em branco.</source>
+        <translation>Ficha: campos e seções opcionais que você pode editar, acrescentar ou remover. Documento livre: uma página em branco.</translation>
     </message>
 </context>
 <context>

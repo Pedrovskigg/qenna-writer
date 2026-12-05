@@ -3325,6 +3325,23 @@ Enjoy.</translation>
         <source>2 colunas</source>
         <translation type="vanished">2 columns</translation>
     </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="915"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="919"/>
+        <source>Cenário</source>
+        <translation>Setting</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="916"/>
+        <location filename="../src/CharacterSheetPanel.cpp" line="920"/>
+        <source>Objeto</source>
+        <translation>Object</translation>
+    </message>
+    <message>
+        <location filename="../src/CharacterSheetPanel.cpp" line="966"/>
+        <source>Duplo clique para editar nome e outros nomes</source>
+        <translation>Double-click to edit the name and other names</translation>
+    </message>
 </context>
 <context>
     <name>ColorPopover</name>
@@ -6845,9 +6862,23 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Page type:</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="709"/>
         <source>Ficha (campos prontos)</source>
-        <translation>Character sheet (ready-made fields)</translation>
+        <translation type="vanished">Character sheet (ready-made fields)</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de personagem</source>
+        <translation>Character sheet</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de cenário</source>
+        <translation>Setting sheet</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <source>Ficha de objeto</source>
+        <translation>Object sheet</translation>
     </message>
     <message>
         <source>Documento livre (página em branco)</source>
@@ -6888,6 +6919,11 @@ The project will go to the Trash (accessible via the trash icon down here), from
     <message>
         <source>erro</source>
         <translation type="vanished">error</translation>
+    </message>
+    <message>
+        <location filename="../src/ElementCreateDialog.cpp" line="567"/>
+        <source>Outros nomes (opcional)</source>
+        <translation>Other names (optional)</translation>
     </message>
 </context>
 <context>
@@ -21948,6 +21984,71 @@ The statistics are estimates and don&apos;t guarantee absolute accuracy with the
         <source>Desenvolvimento</source>
         <translation>Development</translation>
     </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2469"/>
+        <source>Tipo de lugar</source>
+        <translation>Type of place</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2470"/>
+        <source>Localização</source>
+        <translation>Location</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2471"/>
+        <source>Atmosfera</source>
+        <translation>Atmosphere</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2472"/>
+        <source>Descrição Geral</source>
+        <translation>General Description</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2473"/>
+        <source>História e marcas</source>
+        <translation>History and traces</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2475"/>
+        <source>Tipo de objeto</source>
+        <translation>Type of object</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2477"/>
+        <source>Com quem está</source>
+        <translation>Currently held by</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2478"/>
+        <source>Estado atual</source>
+        <translation>Current condition</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2479"/>
+        <source>Traço distintivo</source>
+        <translation>Distinctive feature</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2480"/>
+        <source>Aparência e presença</source>
+        <translation>Appearance and presence</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2481"/>
+        <source>Uso e limites</source>
+        <translation>Use and limits</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2482"/>
+        <source>História e vínculos</source>
+        <translation>History and connections</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2483"/>
+        <source>Importância na história</source>
+        <translation>Importance in the story</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -33990,6 +34091,26 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <location filename="../src/SettingsPanel.cpp" line="565"/>
         <source>Se o computador sofrer com os temas Animados, abaixe estes dois. Na qualidade Média a arte é desenhada a 75% e esticada na tela, quase sem diferença à vista; na Leve, a 50%, fica um pouco mais macia. Cada passo pra baixo deixa a mesa bem mais leve, e menos quadros por segundo também.</source>
         <translation>If your computer struggles with Animated themes, lower these two. At Medium quality the art is drawn at 75% and stretched to the screen, with almost no visible difference; at Light, 50%, it gets a little softer. Each step down makes the desk much lighter, and so do fewer frames per second.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos cenários vêm como</source>
+        <translation>New settings start as</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="863"/>
+        <source>Novos objetos vêm como</source>
+        <translation>New objects start as</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="864"/>
+        <source>Você também pode escolher ao criar a página.</source>
+        <translation>You can also choose when creating the page.</translation>
+    </message>
+    <message>
+        <location filename="../src/SettingsPanel.cpp" line="865"/>
+        <source>Ficha: campos e seções opcionais que você pode editar, acrescentar ou remover. Documento livre: uma página em branco.</source>
+        <translation>Profile: optional fields and sections you can edit, add or remove. Free document: a blank page.</translation>
     </message>
 </context>
 <context>

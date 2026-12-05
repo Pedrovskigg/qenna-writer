@@ -21,7 +21,7 @@ class QTimer;
 class QEvent;
 class QFrame;
 
-// A Ficha de Personagem estruturada, morando no lugar da página do editor (logo
+// A ficha estruturada de personagem, cenário ou objeto, no lugar da página do editor (logo
 // abaixo do DocHeader — ver MainWindow::positionCharacterSheet). Foto, nome,
 // apelidos e papel vêm do Element vinculado; os dados (linhas curtas) e as
 // seções (texto) vêm do DrawerItem.sheet.
@@ -39,7 +39,7 @@ public:
     CharacterSheetPanel(ProjectModel* model, ElementsStore* elements, QWidget* parent = nullptr);
 
     // A última forma escolhida: vira a das fichas que ainda não têm uma.
-    static QString defaultLayout();
+    static QString defaultLayout(const QString& elementType = QStringLiteral("character"));
 
     // Carrega a ficha do item e (re)constrói a UI. Item precisa ser isSheet.
     void openItem(const QString& itemId);
@@ -86,6 +86,7 @@ private:
     enum class FactStyle { Dossie, Row, Rail };
 
     QString layoutId() const;
+    QString elementType() const;
     void setLayout(const QString& id);
     void applyStyle();                    // cores do tema atual (refeito a cada troca de tema)
     void rebuild();                       // reconstrói toda a UI a partir de m_sheet
