@@ -307,6 +307,42 @@ or darkened).
   - Scholar's Pine (松下高士): photo by The Walters Art Museum, https://unsplash.com/photos/17cN3tYHJrI
   - Shan Shui (山水): photo by The Cleveland Museum of Art, https://unsplash.com/photos/htniLGkTwLM
 
+## Theme background images (museum artwork, December 2026)
+
+The background images of these themes are cropped from scans of public-domain
+paintings and prints.
+
+- **Unsplash** (Unsplash License, https://unsplash.com/license), shared by the museums named:
+  - Eden: photo by The Cleveland Museum of Art, https://unsplash.com/photos/B_LWxByYaIY
+  - Fireship: photo by Europeana, https://unsplash.com/photos/LPYx__bZvn8
+  - Golden Age: photo by Europeana, https://unsplash.com/photos/4YoxjlwVOTo
+  - Lamplighter: photo by The Metropolitan Museum of Art, https://unsplash.com/photos/qjj4LGre7Yo
+  - Larch Valley: photo by The Cleveland Museum of Art, https://unsplash.com/photos/F76U8X8Re3Q
+  - Liber Studiorum: photo by The Metropolitan Museum of Art, https://unsplash.com/photos/oseXh7-O0lc
+  - Lookout: photo by Europeana, https://unsplash.com/photos/DSbKLQkrZPQ
+  - Melee: photo by Birmingham Museums Trust, https://unsplash.com/photos/5EUh-tq31eA
+  - Mezzotint: photo by The Metropolitan Museum of Art, https://unsplash.com/photos/UKWO7cA443E
+  - Millrace: photo by Europeana, https://unsplash.com/photos/k_4BBKHCGAI
+  - Moonwater: photo by Europeana, https://unsplash.com/photos/UDH9_vf6D38
+  - Nave: photo by Birmingham Museums Trust, https://unsplash.com/photos/Un97RJl6CNg
+  - Pastoral: photo by Boston Public Library, https://unsplash.com/photos/EVXHYqDi6Cc
+  - Picturesque: photo by Boston Public Library, https://unsplash.com/photos/4ODjHndnYu0
+  - Plein Air: photo by Art Institute of Chicago, https://unsplash.com/photos/Wu3NkCmjbWU
+  - Shore Path: photo by Boston Public Library, https://unsplash.com/photos/03VtkLeqMs4
+  - Sienna: photo by Europeana, https://unsplash.com/photos/wWNz7wlv8zk
+  - Thicket: photo by The Metropolitan Museum of Art, https://unsplash.com/photos/_uvq5PQgVDw
+  - Turrets: photo by Europeana, https://unsplash.com/photos/EU3RjL1BEog
+  - Willow Bend: photo by The New York Public Library, https://unsplash.com/photos/B7Ky4-dG-VQ
+- **Saint-Rémy:** Vincent van Gogh, *The Starry Night* (1889). Public domain; scan by the
+  Google Art Project via Wikimedia Commons,
+  https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg
+- **Wilderness:** Frederic Edwin Church, *Twilight in the Wilderness* (1860).
+  The Cleveland Museum of Art, Mr. and Mrs. William H. Marlatt Fund, 1965.233. CC0 (Open Access),
+  https://www.clevelandart.org/art/1965.233
+- **Cloud Study:** John Constable, *Cloud Study: Stormy Sunset* (1821-1822).
+  National Gallery of Art, Washington, 1998.20.1. CC0 (Open Access),
+  https://www.nga.gov/artworks/104243-cloud-study-stormy-sunset
+
 ## Theme background photos (Tony Silva)
 
 The background image of these themes is a photograph by Tony Silva, sent
