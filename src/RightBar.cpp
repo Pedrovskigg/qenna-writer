@@ -1,5 +1,7 @@
 #include "RightBar.h"
 
+#include "AiGate.h"
+
 #include "IconUtils.h"
 #include "MiraPersonality.h"
 #include "Theme.h"
@@ -122,6 +124,7 @@ RightBar::RightBar(QWidget* parent)
     sep();
     m_layout->addWidget(makeButton(Statistics, QStringLiteral("stats-chart.svg"), tr("Estatísticas")), 0, Qt::AlignHCenter);
     sep();
+    m_assistantSep = m_separators.last();
     // A assistente fecha a plaquinha: é conversa, não painel.
     m_layout->addWidget(makeButton(Assistant, QStringLiteral("elements/star.svg"),
                                    tr("%1 — chat com a assistente de IA (F9)").arg(miraAssistantName())),
@@ -150,6 +153,9 @@ RightBar::RightBar(QWidget* parent)
     connect(UiScale::Manager::instance(), &UiScale::Manager::scaleChanged, this, &RightBar::applyUiScale);
     applyTheme();
     applyUiScale();
+    // Sem chave de API, a estrela some; colou a chave, ela volta.
+    connect(AiGate::instance(), &AiGate::enabledChanged, this, [this]() { applyContentVisibility(); });
+    applyContentVisibility();
 }
 
 QToolButton* RightBar::makeButton(Tool t, const QString& icon, const QString& tooltip)
@@ -319,8 +325,11 @@ void RightBar::pulsePensarioBadge()
 void RightBar::applyContentVisibility()
 {
     const bool on = !m_chromeHidden;
-    for (QToolButton* b : std::as_const(m_buttons)) if (b) b->setVisible(on);
-    for (QWidget* s : std::as_const(m_separators)) s->setVisible(on);
+    // A estrela (e o fio acima dela) só existe com chave de API (ver AiGate.h).
+    const bool ai = on && AiGate::enabled();
+    for (auto it = m_buttons.cbegin(); it != m_buttons.cend(); ++it)
+        if (it.value()) it.value()->setVisible(it.key() == int(Assistant) ? ai : on);
+    for (QWidget* s : std::as_const(m_separators)) s->setVisible(s == m_assistantSep ? ai : on);
 }
 
 void RightBar::setChromeHidden(bool hidden)

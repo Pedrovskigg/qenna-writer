@@ -1,5 +1,6 @@
 #include "TopToolbar.h"
 
+#include "AiGate.h"
 #include "MiraPersonality.h"
 
 #include <QAction>
@@ -482,6 +483,15 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     m_groupButtons = loadButtonLayout();
     rebuildGroupLayout();
 
+    // A estrela da assistente só existe com chave de API (ver AiGate.h).
+    connect(AiGate::instance(), &AiGate::enabledChanged, this, [this](bool on) {
+        if (miraButton && !m_rightBarButtons.contains(miraButton)) miraButton->setVisible(on);
+        if (ribbonActive()) rebuildRibbonPages();
+        else rebuildGroupLayout();
+        refreshLayout();
+        updateGeometry();
+    });
+
     buildSizeMenu();
     buildSpacingMenu();
     buildAlignMenu();
@@ -652,7 +662,7 @@ void TopToolbar::rebuildGroupLayout()
         for (const QString& bid : m_groupButtons.value(gid)) {
             QToolButton* b = m_buttonsById.value(bid);
             if (!b) continue;
-            if (m_rightBarButtons.contains(b)) { b->hide(); continue; }   // mora na RightBar
+            if (parkedButton(b)) { b->hide(); continue; }   // mora na RightBar (ou é a IA sem chave)
             g->addButton(b, bid);
         }
         g->refreshEmptyPlaceholder();
@@ -1373,6 +1383,11 @@ QRect TopToolbar::repetitionsButtonGlobalRect() const
     return anchorRect(repetitionsButton);
 }
 
+bool TopToolbar::parkedButton(QToolButton* b) const
+{
+    return m_rightBarButtons.contains(b) || (b == miraButton && !AiGate::enabled());
+}
+
 void TopToolbar::setProjectButtonsInRightBar(bool on)
 {
     const QList<QToolButton*> project = { construtorButton, refMenuButton, pensarioButton,
@@ -1382,7 +1397,7 @@ void TopToolbar::setProjectButtonsInRightBar(bool on)
     if (want == m_rightBarButtons) return;
     m_rightBarButtons = want;
     if (m_editMode) setEditMode(false);
-    for (QToolButton* b : project) if (b) b->setVisible(!on);
+    for (QToolButton* b : project) if (b) b->setVisible(!on && (b != miraButton || AiGate::enabled()));
     if (ribbonActive()) rebuildRibbonPages();
     else rebuildGroupLayout();
     refreshLayout();

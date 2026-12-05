@@ -7,6 +7,7 @@
 
 #include "CarouselViewport.h"
 #include "EditorLayout.h"
+#include "AiGate.h"
 #include "IconUtils.h"
 #include "MiraPersonality.h"
 #include "SceneBreaks.h"
@@ -930,7 +931,7 @@ void TopToolbar::rebuildRibbonPages()
 
     auto put = [this](QBoxLayout* lay, QToolButton* b, int role, const QString& label, int tab) {
         if (!b) return;
-        if (m_rightBarButtons.contains(b)) return;   // mora na RightBar (fica no estacionamento)
+        if (parkedButton(b)) return;   // mora na RightBar ou é a IA sem chave (fica no estacionamento)
         styleRibbonButton(b, role, label);
         lay->addWidget(b, 0, role == Big ? Qt::AlignTop : Qt::AlignVCenter);
         m_ribbonTabOf.insert(b, tab);
@@ -1026,7 +1027,8 @@ void TopToolbar::rebuildRibbonPages()
             put(full ? group(tr("Criar")) : row, construtorButton, r, tr("Construtor"), tab);
             put(full ? group(tr("Anotar")) : row, pensarioButton, r, tr("Pensário"), tab);
             put(full ? group(tr("Consultar")) : row, refMenuButton, r, tr("Referência"), tab);
-            put(full ? group(tr("Conversar")) : row, miraButton, r, assistant, tab);
+            if (AiGate::enabled())   // sem chave, nem o grupo "Conversar" aparece
+                put(full ? group(tr("Conversar")) : row, miraButton, r, assistant, tab);
         } else {   // Ambiente
             const int r = full ? Big : Inline;
             QBoxLayout* g = group(tr("Modos"));

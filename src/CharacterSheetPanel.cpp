@@ -1,4 +1,5 @@
 #include "CharacterSheetPanel.h"
+#include "AiGate.h"
 #include <QTextDocument>
 #include <QTextBlock>
 #include <QRegularExpression>
@@ -354,7 +355,7 @@ protected:
                            QCoreApplication::translate("CharacterSheetPanel", "Remover") }
             : QStringList{ QCoreApplication::translate("CharacterSheetPanel", "Escolher"),
                            QCoreApplication::translate("CharacterSheetPanel", "Gerar") };
-        if (!onGenerate) labels.removeAll(QCoreApplication::translate("CharacterSheetPanel", "Gerar"));
+        if (!canGenerate()) labels.removeAll(QCoreApplication::translate("CharacterSheetPanel", "Gerar"));
         const QFont f = Tracks::uiFont(11, QFont::Medium);
         const QFontMetricsF fm(f);
         const qreal ph = 20, gap = 4;
@@ -387,9 +388,11 @@ protected:
 
 private:
     qreal m_radius = 6;
+    // "Gerar" é da IA: só com chave de API (ver AiGate.h).
+    bool canGenerate() const { return onGenerate && AiGate::enabled(); }
     QList<std::function<void()>> pillActions() const
     {
-        if (!onGenerate) return m_pix.isNull() ? QList<std::function<void()>>{ onPick }
+        if (!canGenerate()) return m_pix.isNull() ? QList<std::function<void()>>{ onPick }
                                              : QList<std::function<void()>>{ onPick, onRemove };
         if (!m_pix.isNull()) return { onPick, onGenerate, onRemove };
         return { onPick, onGenerate };

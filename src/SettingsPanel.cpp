@@ -1,4 +1,6 @@
 #include "SettingsPanel.h"
+
+#include "AiGate.h"
 #include "carto/CartoGl.h"
 #include "BugReportView.h"
 #include "BugReports.h"
@@ -982,6 +984,7 @@ SettingsPanel::SettingsPanel(QWidget* parent)
     }
     connect(m_aiApiKeyEdit, &QLineEdit::editingFinished, this, [this]() {
         QSettings().setValue(QStringLiteral("ai/apiKey"), m_aiApiKeyEdit->text().trimmed());
+        AiGate::instance()->refresh();   // sem chave, a assistente some da interface
     });
     connect(m_aiBaseUrlEdit, &QLineEdit::editingFinished, this, [this]() {
         QSettings().setValue(QStringLiteral("ai/baseUrl"), m_aiBaseUrlEdit->text().trimmed());

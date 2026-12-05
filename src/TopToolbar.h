@@ -437,6 +437,8 @@ private:
     QHash<QString, QStringList> m_groupButtons;
     bool m_editMode = false;
     QSet<QToolButton*> m_rightBarButtons;   // vazio = todos aqui
+    // Fora da barra: mora na RightBar, ou é a estrela da IA sem chave de API.
+    bool parkedButton(QToolButton* b) const;
 
     void buildGroups();
     void rebuildGroupLayout();

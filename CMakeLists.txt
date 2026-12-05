@@ -150,6 +150,8 @@ qt_add_executable(qenna-writer
     src/MiraStyleStore.h
     src/MiraUserMemoryStore.cpp
     src/MiraUserMemoryStore.h
+    src/AiGate.cpp
+    src/AiGate.h
     src/MiraPersonalityDialog.cpp
     src/MiraPersonalityDialog.h
     src/ImageGalleryDialog.cpp

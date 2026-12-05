@@ -97,6 +97,7 @@ private:
     QHash<int, QToolButton*> m_buttons;
     QHash<QObject*, int> m_watched;
     QList<QWidget*> m_separators;
+    QWidget* m_assistantSep = nullptr;   // o fio acima da estrela, que some junto com ela
     QLabel* m_reminderBadge = nullptr;
     QLabel* m_pensarioBadge = nullptr;
     QTimer* m_hideTimer = nullptr;

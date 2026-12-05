@@ -1,4 +1,5 @@
 #include "TimelineFillPanel.h"
+#include "AiGate.h"
 
 #include "AIClient.h"
 #include "MiraPersonality.h"
@@ -728,7 +729,7 @@ void TimelineFillPanel::showCurrent()
         connect(m_fields[i].txa, &QTextEdit::textChanged, this, [this, i]() {
             if (i < m_fields.size() && m_aiBtn && i == 0)
                 m_aiBtn->setVisible(m_fields[0].txa->toPlainText().trimmed().isEmpty()
-                                    && !QSettings().value(QStringLiteral("ai/apiKey")).toString().isEmpty());
+                                    && AiGate::enabled());
         });
     }
 
@@ -829,7 +830,7 @@ void TimelineFillPanel::refreshDerived()
     }
     if (m_aiBtn && !m_ai)
         m_aiBtn->setVisible(f0.txa->toPlainText().trimmed().isEmpty()
-                            && !QSettings().value(QStringLiteral("ai/apiKey")).toString().isEmpty());
+                            && AiGate::enabled());
 
     m_progress->refresh();
     m_countLbl->setText(tr("%1 de %2").arg(m_idx + 1).arg(m_queue.size()));

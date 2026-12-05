@@ -184,6 +184,7 @@
 #include "GroupsPanel.h"
 #include "MarkerHoverPopup.h"
 #include "AIChatPanel.h"
+#include "AiGate.h"
 #include "AISelectionChat.h"
 #include "MiraPersonality.h"
 #include "MarkerPickPopup.h"
@@ -1337,13 +1338,23 @@ void MainWindow::setupEditor()
         [this]() { addSelectionToConstrutorMention(); });
     selectionPopup->addAction(QStringLiteral("elements/map.svg"), tr("Salvar como menção ao Território..."),
         [this]() { addSelectionToTerritorioMention(); });
-    selectionPopup->addAction(QStringLiteral("add-image.svg"), tr("Gerar imagem disso..."),
+    QToolButton* selGenImageBtn = selectionPopup->addAction(QStringLiteral("add-image.svg"), tr("Gerar imagem disso..."),
         [this]() { generateImageFromSelection(); });
     selectionPopup->beginGroup(tr("Ouvir e revisar"));
     selectionPopup->addAction(QStringLiteral("read-aloud.svg"), tr("Ler em voz alta"),
         [this]() { readAloudSelectionOrFromCursor(); });
-    selectionPopup->addAction(QStringLiteral("elements/star.svg"), tr("Revisar com a %1").arg(miraAssistantName()),
+    QToolButton* selReviewAiBtn = selectionPopup->addAction(QStringLiteral("elements/star.svg"), tr("Revisar com a %1").arg(miraAssistantName()),
         [this]() { openAISelectionChat(); });
+    // Os dois da IA só aparecem com chave de API (ver AiGate.h).
+    {
+        const QPointer<QToolButton> genImg(selGenImageBtn), review(selReviewAiBtn);
+        auto applyAi = [genImg, review](bool on) {
+            if (genImg) genImg->setVisible(on);
+            if (review) review->setVisible(on);
+        };
+        applyAi(AiGate::enabled());
+        connect(AiGate::instance(), &AiGate::enabledChanged, selectionPopup, applyAi);
+    }
 
     selectionPopup->beginGroup(tr("Alinhar"));
     selectionPopup->addAction(QStringLiteral("align-left.svg"), tr("Alinhar à esquerda"),
@@ -3479,7 +3490,14 @@ void MainWindow::setupEditor()
     });
     aiChatPanel->raise();
     connect(toolbar, &TopToolbar::miraToggleRequested, this, [this]() {
-        if (aiChatPanel) aiChatPanel->togglePanel();
+        if (aiChatPanel && AiGate::enabled()) aiChatPanel->togglePanel();
+    });
+    // Apagou a chave: a assistente some da interface, então o que estiver
+    // aberto dela fecha junto (o resto se esconde sozinho, ver AiGate.h).
+    connect(AiGate::instance(), &AiGate::enabledChanged, this, [this](bool on) {
+        if (on) return;
+        if (aiChatPanel && aiChatPanel->isPanelOpen()) aiChatPanel->closePanel();
+        closeAISelectionChat();
     });
 
     // O botão Construtor da TopToolbar abre o Criador de Mundos (a
@@ -3763,7 +3781,7 @@ void MainWindow::setupEditor()
     });
     auto* miraShortcut = new QShortcut(QKeySequence(Qt::Key_F9), this);
     connect(miraShortcut, &QShortcut::activated, this, [this]() {
-        if (aiChatPanel) aiChatPanel->togglePanel();
+        if (aiChatPanel && AiGate::enabled()) aiChatPanel->togglePanel();
     });
     auto* readerPreviewShortcut = new QShortcut(QKeySequence(Qt::Key_F8), this);
     connect(readerPreviewShortcut, &QShortcut::activated, this, [this]() { openReaderPreview(QString()); });
@@ -4569,6 +4587,7 @@ void MainWindow::setupEditor()
 
     connect(drawerListPanel, &DrawerListPanel::generateCharacterImageRequested, this,
             [this](const QString& /*drawerKey*/, const QString& itemId) {
+        if (!AiGate::enabled()) return;
         const DrawerItem* item = projectModel->findDrawerItem(itemId);
         if (!item || item->elementId.isEmpty() || !elementsStore) return;
         const Element* e = elementsStore->findElement(item->elementId);
@@ -10997,7 +11016,7 @@ void MainWindow::refreshDrawerSceneStrip()
 
 void MainWindow::openAISelectionChat()
 {
-    if (!editor) return;
+    if (!editor || !AiGate::enabled()) return;
     QTextCursor cur = editor->textCursor();
     if (!cur.hasSelection()) return;
 
@@ -12495,7 +12514,7 @@ QString MainWindow::currentEditorDocTitle() const
 
 void MainWindow::generateImageFromSelection()
 {
-    if (!editor) return;
+    if (!editor || !AiGate::enabled()) return;
     QTextCursor cur = editor->textCursor();
     if (!cur.hasSelection()) return;
 

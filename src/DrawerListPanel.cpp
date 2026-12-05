@@ -1,4 +1,5 @@
 #include "DrawerListPanel.h"
+#include "AiGate.h"
 #include "FlowLayout.h"
 #include "SheetDialogs.h"
 #include "DrawerViews.h"
@@ -1859,7 +1860,7 @@ void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& g
         });
     }
 
-    if (item->elementType == QStringLiteral("character")) {
+    if (item->elementType == QStringLiteral("character") && AiGate::enabled()) {   // IA só com chave
         auto* genImgAct = menu.addAction(tr("Gerar imagem do personagem…"));
         connect(genImgAct, &QAction::triggered, this, [this, drawerKey, itemId]() {
             emit generateCharacterImageRequested(drawerKey, itemId);
