@@ -2260,12 +2260,18 @@ void MainMenuDialog::applyDialogStyle()
             border: 1px solid %8;
             border-radius: @radius-panel;
         }
-        QFrame#libCard, QFrame#libAct {
+        QFrame#libCard {
+            background: %5;
+            border: 1px solid transparent;
+            border-radius: @radius-panel;
+        }
+        QFrame#libAct {
             background: %5;
             border: 1px solid %6;
             border-radius: @radius-panel;
         }
-        QFrame#libCard:hover, QFrame#libAct:hover { border-color: %9; background: %7; }
+        QFrame#libCard:hover { background: %7; }
+        QFrame#libAct:hover { border-color: %9; background: %7; }
         QFrame#libTile { background: transparent; border: none; }
         QPushButton#libGo {
             background: %9;
