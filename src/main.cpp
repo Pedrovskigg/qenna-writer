@@ -34,6 +34,11 @@
 #include "QuickCover.h"
 #include "WindowChrome.h"
 #include "Theme.h"
+#include "Typist.h"
+#include "TypistOverlay.h"
+#include "SpellEditor.h"
+#include "ThemesPanel.h"
+#include <QKeyEvent>
 
 namespace {
 
@@ -451,6 +456,117 @@ void grabTopLevels(const QString &dir, const QString &tag)
     }
 }
 
+// QENNA_SMOKE_TYPIST=1: aplica o Qenna's 100 Typist, datilografa um texto e
+// fotografa a máquina batendo, parada, abaixada, sem as letras tortinhas e
+// com outro Personalizar.
+SpellEditor *smokeEditor()
+{
+    SpellEditor *best = nullptr;
+    for (QWidget *top : QApplication::topLevelWidgets())
+        for (SpellEditor *e : top->findChildren<SpellEditor *>())
+            if (e->isVisible() && (!best || e->width() > best->width())) best = e;
+    return best;
+}
+
+void smokeType(const QString &text, int i, std::function<void(int)> onChar, std::function<void()> done)
+{
+    if (i >= text.size()) { done(); return; }
+    SpellEditor *e = smokeEditor();
+    if (!e) { qInfo("smoke: editor NAO achado"); done(); return; }
+    const QChar ch = text.at(i);
+    const bool enter = ch == QChar(0x0A);
+    const int key = enter ? int(Qt::Key_Return) : ch == QLatin1Char(' ') ? int(Qt::Key_Space)
+                  : ch.toUpper().unicode() < 128 ? int(ch.toUpper().unicode()) : int(Qt::Key_unknown);
+    const QString tx = enter ? QString(QChar(0x0D)) : QString(ch);
+    QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier, tx);
+    QApplication::sendEvent(e, &press);
+    if (onChar) onChar(i);
+    QTimer::singleShot(25, qApp, [=]() {
+        if (SpellEditor *e2 = smokeEditor()) {
+            QKeyEvent release(QEvent::KeyRelease, key, Qt::NoModifier, tx);
+            QApplication::sendEvent(e2, &release);
+        }
+        QTimer::singleShot(30, qApp, [=]() { smokeType(text, i + 1, onChar, done); });
+    });
+}
+
+void runTypistSmoke(const QString &dir)
+{
+    // QENNA_SMOKE_TYPIST_MODE=head|machine: quem anda nas fotos 3 a 7
+    const QString mode = qEnvironmentVariable("QENNA_SMOKE_TYPIST_MODE");
+    if (!mode.isEmpty()) {
+        Typist::Look l = Typist::look();
+        l.mode = mode;
+        Typist::setLook(l);
+    }
+    Theme::Manager::instance()->setCurrent(Typist::kThemeId);
+    QTimer::singleShot(2500, qApp, [dir]() {
+        grabTopLevels(dir, QStringLiteral("3-typist-vazio"));
+        if (SpellEditor *e = smokeEditor()) e->setFocus();
+        const QString nl(QChar(0x0A));
+        const QString text = QStringLiteral("Era uma vez uma máquina de escrever que chegou aos cem downloads.") + nl
+            + QStringLiteral("Ela batia cada letra com vontade, e a campainha tocava no fim da linha "
+                             "como se dissesse: mais uma.") + nl + QStringLiteral("E o carro voltava.");
+        smokeType(text, 0, [dir](int i) {
+            if (i == 40) QTimer::singleShot(30, qApp, [dir]() { grabTopLevels(dir, QStringLiteral("4-batendo")); });
+        }, [dir]() {
+            QTimer::singleShot(600, qApp, [dir]() {
+                grabTopLevels(dir, QStringLiteral("5-escrito"));
+                QTimer::singleShot(4200, qApp, [dir]() {
+                    grabTopLevels(dir, QStringLiteral("6-abaixada"));
+                    Typist::Look l = Typist::look();
+                    l.jitter = false;
+                    Typist::setLook(l);
+                    QTimer::singleShot(1500, qApp, [dir]() {
+                        grabTopLevels(dir, QStringLiteral("7-retinho"));
+                        Typist::Look l2 = Typist::look();
+                        l2.jitter = true;
+                        l2.machine = QStringLiteral("#409492");
+                        l2.desk = QStringLiteral("oak");
+                        l2.window = QStringLiteral("rain");
+                        l2.paper = QStringLiteral("#fbfaf6");
+                        l2.mode = QStringLiteral("machine");
+                        Typist::setLook(l2);
+                        QTimer::singleShot(1500, qApp, [dir]() {
+                            smokeType(QStringLiteral(" Outra cor."), 0, nullptr, [dir]() {
+                                QTimer::singleShot(600, qApp, [dir]() {
+                                    grabTopLevels(dir, QStringLiteral("8-variante"));
+                                    // a ficha toma o lugar da folha: a máquina sai e volta
+                                    TypistOverlay *ov = nullptr;
+                                    for (QWidget *w : QApplication::topLevelWidgets())
+                                        if (!ov) ov = w->findChild<TypistOverlay *>();
+                                    if (ov) {
+                                        ov->setSuspended(true);
+                                        QApplication::processEvents();
+                                        grabTopLevels(dir, QStringLiteral("8b-suspensa"));
+                                        ov->setSuspended(false);
+                                        QApplication::processEvents();
+                                        grabTopLevels(dir, QStringLiteral("8c-voltou"));
+                                    }
+                                    // o Personalizar no painel de Temas
+                                    QWidget *mw = nullptr;
+                                    for (QWidget *w : QApplication::topLevelWidgets())
+                                        if (w->isVisible() && w->inherits("MainWindow")) mw = w;
+                                    auto *tp = new ThemesPanel(mw);
+                                    tp->resize(1500, 960);
+                                    tp->show();
+                                    QTimer::singleShot(2500, qApp, [dir, tp]() {
+                                        tp->grab().save(dir + QStringLiteral("/9-painel.png"));
+                                        tp->close();
+                                        Typist::resetLook();
+                                        qInfo("smoke: fim");
+                                        QTimer::singleShot(500, qApp, []() { qApp->quit(); });
+                                    });
+                                });
+                            });
+                        });
+                    });
+                });
+            });
+        });
+    });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -465,6 +581,7 @@ void runSmokeTest(const QString &dir)
         qInfo("smoke: nova ideia %s", fired ? "acionada" : "NAO achada");
         QTimer::singleShot(10000, qApp, [dir]() {
             grabTopLevels(dir, QStringLiteral("2-editor"));
+            if (qEnvironmentVariableIsSet("QENNA_SMOKE_TYPIST")) { runTypistSmoke(dir); return; }
             // tema escuro, pra conferir a barra de título nos prints da tela
             Theme::Manager::instance()->setCurrent(QStringLiteral("grace-dark"));
             QTimer::singleShot(3000, qApp, [dir]() {

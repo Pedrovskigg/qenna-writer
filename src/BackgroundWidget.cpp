@@ -5,6 +5,7 @@
 #include "MetalTexture.h"
 #include "PanelGlass.h"
 #include "Theme.h"
+#include "Typist.h"
 
 #include <QGuiApplication>
 #include <QImageReader>
@@ -30,6 +31,9 @@ BackgroundWidget::BackgroundWidget(QWidget* parent)
     connect(AnimBg::Notifier::instance(), &AnimBg::Notifier::changed, this, &BackgroundWidget::refreshAnimation);
     connect(AnimBg::Notifier::instance(), &AnimBg::Notifier::sceneEvent, this, [this](const QString& name) { if (m_anim) m_anim->event(name); });
     // Voltou pro Qenna: o relógio recomeça daqui, sem pular o tempo parado.
+    // Qenna's 100 Typist: a mesa muda com o Personalizar dele e com a câmera da máquina.
+    connect(Typist::Notifier::instance(), &Typist::Notifier::lookChanged, this, [this]() { if (m_anim) update(); });
+    connect(Typist::Notifier::instance(), &Typist::Notifier::rigChanged, this, [this]() { if (m_anim) update(); });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState) { m_clock.restart(); });
 }
 
@@ -220,6 +224,7 @@ void BackgroundWidget::refreshAnimation()
     if (!m_anim || key != m_animKey) {
         const double s = sceneScale();
         if (!m_anim) m_anim = std::make_unique<AnimBg::Stack>();
+        m_anim->setLive(true);
         m_anim->setup(t, cfg, width() / s, zonesFor(m_sheet, size(), s));
         m_animKey = key;
         m_clock.restart();
@@ -252,6 +257,18 @@ void BackgroundWidget::setSheetPages(const QList<QRect>& pages, const QRect& cli
     m_pagesClip = clip;
     for (const QRect& pg : std::as_const(m_pages)) dirty += pg.adjusted(-r, -r, r, r).intersected(m_pagesClip);
     if ((m_anim || m_paintShadow) && !dirty.isEmpty()) update(dirty);
+}
+
+void BackgroundWidget::setSheetShadowBottom(int y)
+{
+    if (y == m_shadowBottom) return;
+    const int old = m_shadowBottom < 0 ? height() : m_shadowBottom;
+    const int now = y < 0 ? height() : y;
+    m_shadowBottom = y;
+    if (m_sheet.isEmpty() || !(m_anim || m_paintShadow)) return;
+    // só a faixa entre a altura velha e a nova, na largura da sombra
+    const int r = qMax(2, Theme::pageShadowRadius()) * 2 + qAbs(Theme::pageShadowOffset());
+    update(QRect(m_sheet.left() - r, qMin(old, now) - 2, m_sheet.width() + 2 * r, qAbs(now - old) + 4));
 }
 
 void BackgroundWidget::setPaintsSheetShadow(bool on)
@@ -393,7 +410,12 @@ void BackgroundWidget::paintSheetShadow(QPainter& p)
         m_shadowKey = key;
     }
     if (!paged) {
+        if (m_shadowBottom >= 0) {
+            p.save();
+            p.setClipRect(QRect(0, 0, width(), m_shadowBottom), Qt::IntersectClip);
+        }
         p.drawImage(m_sheet.topLeft() + QPoint(-2 * r, -2 * r + off), m_shadow);
+        if (m_shadowBottom >= 0) p.restore();
         return;
     }
     p.save();

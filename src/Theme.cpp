@@ -3,6 +3,7 @@
 
 #include "CrashLogger.h"
 #include "MetalTexture.h"
+#include "Typist.h"
 
 #include <cmath>
 
@@ -20311,6 +20312,59 @@ void Manager::loadBundled()
         m_themes.append(t);
     }
     {
+        // Qenna's 100 Typist (05/12/2026), o Theme Especial nº 1: homenagem aos primeiros 100 downloads (a 2.8
+        // foi a primeira versão a passar de 100). Uma máquina de escrever de verdade na frente da folha, numa mesa
+        // de madeira com café, datilografando o que se escreve. A interface é a da mesa (nogueira escura com o
+        // dourado do decalque); a folha, a máquina, a mesa e a janela vêm do Personalizar dele (Typist.h).
+        // A mesa é a cena "typist" do AnimBackground; a máquina mora no TypistOverlay.
+        MiraTheme t;
+        t.id = Typist::kThemeId;
+        t.name = QStringLiteral("Qenna's 100 Typist");
+        t.bundled = true;
+        t.panelRadius = 6;
+        t.appBackground = QStringLiteral("#17100c");
+        t.panelBackground = QStringLiteral("#1f1611");
+        t.panelBorder = QStringLiteral("#3b2a1e");
+        t.textPrimary = QStringLiteral("#e9dcc4");
+        t.textMuted = QStringLiteral("#9c8768");
+        t.textBright = QStringLiteral("#fff6e6");
+        t.hoverOverlay = QStringLiteral("rgba(233,220,196,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(233,220,196,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(233,220,196,0.1)");
+        t.accentDefault = QStringLiteral("#c9a24a");
+        t.hoverStrong = QStringLiteral("rgba(233,220,196,0.12)");
+        t.borderStrong = QStringLiteral("rgba(233,220,196,0.22)");
+        t.focusBorder = QStringLiteral("rgba(201,162,74,0.5)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.25)");
+        t.disabledText = QStringLiteral("rgba(233,220,196,0.3)");
+        t.selectionRing = QStringLiteral("#f1d48a");
+        t.accentSuccess = QStringLiteral("#7fbf7a");
+        t.accentSuccessSoft = QStringLiteral("rgba(127,191,122,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(127,191,122,0.5)");
+        t.accentDanger = QStringLiteral("#d9584a");
+        t.accentDangerSoft = QStringLiteral("rgba(217,88,74,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(217,88,74,0.5)");
+        t.accentWarning = QStringLiteral("#e0a83a");
+        t.accentInfo = QStringLiteral("#8fb3c9");
+        t.accentInfoSoft = QStringLiteral("rgba(143,179,201,0.2)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(143,179,201,0.5)");
+        t.editorBackground = Typist::look().paper;
+        t.editorTextColor = Typist::inkFor(QColor(Typist::look().paper)).name();
+        t.docHeaderColor = QStringLiteral("#8a2a26");
+        // Título da folha (e o nome do tema no painel) na fonte de máquina de escrever
+        t.docHeaderFont = QStringLiteral("Special Elite");
+        t.editorOpacity = 100;
+        t.panelOpacity = 100;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(0,0,0,0.45)");
+        t.pageShadowRadius = 22;
+        t.pageShadowOffset = 4;
+        t.pageGlowEnabled = false;
+        t.backgroundMode = BgZoom;
+        t.animScene = Typist::kScene;
+        m_themes.append(t);
+    }
+    {
         // Echelon (leva 9, 22/11, inspirado em Splinter Cell): pátio industrial de madrugada na garoa, dois holofotes
         // varrendo o chão (a chuva aparece forte só no facho), guarda com lanterna, câmera com LED e os três pontinhos
         // verdes num canto escuro. Interface quase preta e fria, o verde do óculos só no destaque e no título. Cena em AnimLeva9.cpp.
@@ -21384,7 +21438,23 @@ void Manager::loadBundled()
     };
     // Temas Animados têm categoria própria, pela cena — não entram no mapa.
     for (MiraTheme& t : m_themes)
-        t.category = t.animScene.isEmpty() ? kCategory.value(t.id, QStringLiteral("colorful")) : QStringLiteral("animados");
+        t.category = t.animScene.isEmpty() ? kCategory.value(t.id, QStringLiteral("colorful"))
+                     : t.animScene == Typist::kScene ? QStringLiteral("especiais")
+                                                      : QStringLiteral("animados");
+}
+
+void Manager::refreshTypistPage()
+{
+    const QString paper = Typist::look().paper;
+    const QString ink = Typist::inkFor(QColor(paper)).name();
+    for (MiraTheme& t : m_themes) {
+        if (t.id != Typist::kThemeId) continue;
+        if (t.editorBackground == paper && t.editorTextColor == ink) return;
+        t.editorBackground = paper;
+        t.editorTextColor = ink;
+        break;
+    }
+    if (current().id == Typist::kThemeId) emit themeChanged();
 }
 
 void Manager::loadFromSettings()

@@ -303,6 +303,10 @@ public:
     // versão lançada, os mais novos primeiro.
     QStringList recentlyAdded() const;
 
+    // Qenna's 100 Typist: a cor da folha vem do Personalizar dele. Reaplica
+    // a folha (e a tinta) e avisa quem desenha, se o tema estiver em uso.
+    void refreshTypistPage();
+
 signals:
     void themeChanged();
     void customThemesChanged();

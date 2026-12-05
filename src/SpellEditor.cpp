@@ -165,6 +165,15 @@ void SpellEditor::setPageMargins(int left, int top, int right, int bottom)
     updateScreenplayColumn();
 }
 
+void SpellEditor::setTypistInset(int extraTop, int bottom)
+{
+    extraTop = qMax(0, extraTop);
+    if (extraTop == m_typistTop && bottom == m_typistBottom) return;
+    m_typistTop = extraTop;
+    m_typistBottom = bottom;
+    updateScreenplayColumn();
+}
+
 // ── Modo de página ───────────────────────────────────────────────────────────
 
 int SpellEditor::paperHeight() const
@@ -311,6 +320,9 @@ void SpellEditor::updateScreenplayColumn()
         // a MainWindow troca o padding do QSS pra o texto não mudar de lugar.
         m.setTop(0);
         m.setBottom(0);
+    } else {
+        m.setTop(m.top() + m_typistTop);
+        if (m_typistBottom >= 0) m.setBottom(m_typistBottom);
     }
     if (m_screenplayMode) {
         // Largura que o texto teria só com a margem da página.

@@ -26,8 +26,19 @@ public:
     // cursor). Sem portão, marca tudo.
     void setBlockGate(std::function<bool(const QTextBlock&)> gate) { m_gate = std::move(gate); }
 
+    // Qenna's 100 Typist: as letras saem um pouco mais altas ou mais baixas e
+    // com a tinta variando, como na máquina (o toggle "Letras tortinhas" do
+    // Personalizar). Só no editor principal.
+    void setTypistAware(bool on);
+    // A cor do texto do editor agora (com a transparência do modo foco).
+    void setTypistInk(const QColor& ink);
+
 protected:
     void highlightBlock(const QString& text) override;
+
+private:
+    void applyTypist(const QString& text);
+    void refreshTypist();
 
 private:
     SpellChecker* m_checker;
@@ -36,4 +47,8 @@ private:
     bool m_enabled = true;
     bool m_suspended = false;
     std::function<bool(const QTextBlock&)> m_gate;
+    bool m_typistAware = false;
+    bool m_typistOn = false;
+    QColor m_typistInk;
+    QColor m_baseInk;
 };

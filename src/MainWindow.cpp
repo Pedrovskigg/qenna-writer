@@ -198,6 +198,7 @@
 #include "ThemeWelcome.h"
 #include "SpellChecker.h"
 #include "SpellEditor.h"
+#include "TypistOverlay.h"
 #include "SpellHighlighter.h"
 #include "BackupService.h"
 #include "RenameDialog.h"
@@ -1232,6 +1233,7 @@ void MainWindow::setupEditor()
     });
     editor->setSpellChecker(spellChecker);
     spellHighlighter = new SpellHighlighter(editor->document(), spellChecker, this);
+    spellHighlighter->setTypistAware(true);
     // Livro inteiro: o corretor marca só o capítulo do cursor (o resto do livro
     // fica limpo e leve); trocar de capítulo leva os sublinhados junto.
     spellHighlighter->setBlockGate([this](const QTextBlock& b) {
@@ -3264,6 +3266,18 @@ void MainWindow::setupEditor()
     editorScroll->setStyleSheet(QStringLiteral("QScrollArea, QScrollArea > QWidget, QScrollArea > QWidget > QWidget { background: transparent; }"));
     layout->addWidget(editorScroll, /*stretch=*/1);
 
+    // Qenna's 100 Typist: a máquina mora por cima da viewport e acompanha a
+    // folha. Quando o carro anda, a folha anda junto: halo, vidro e barra de
+    // rolagem vão atrás.
+    m_typist = new TypistOverlay(editorScroll, editorColumnWidget, editor);
+    m_typist->setSheetMovedCallback([this]() {
+        positionPageGlow();
+        positionExternalScrollBar();
+    });
+    m_typist->setShadowBottomCallback([this](int y) {
+        if (backgroundWidget) backgroundWidget->setSheetShadowBottom(y);
+    });
+
     // Largura e margens internas — vêm do EditorLayout (global, QSettings).
     applyEditorLayout();
 
@@ -5248,6 +5262,7 @@ void MainWindow::applyTextColor()
     QPalette p = editor->palette();
     p.setColor(QPalette::Text, textColor);
     editor->setPalette(p);
+    if (spellHighlighter) spellHighlighter->setTypistInk(textColor);
 
     const bool wasModified = editor->document()->isModified();
     QTextDocument* doc = editor->document();
@@ -9376,6 +9391,8 @@ void MainWindow::positionExternalScrollBar()
         sbH
     );
     externalScrollBar->raise();
+    // Qenna's 100 Typist: a máquina passa na frente da barra.
+    if (m_typist && m_typist->isVisible()) externalScrollBar->stackUnder(m_typist);
     // externalScrollBar é filho de container, mesmo pai dos painéis flutuantes
     // (Pensário, RefMenu, Estatísticas...) — o raise() acima venceria o z-order
     // deles toda vez que o editor rolasse/redimensionasse (ex.: usuário rolando
@@ -10430,6 +10447,7 @@ void MainWindow::positionPageGlow()
     if (backgroundWidget)
         backgroundWidget->setSheetRect(sheet.isEmpty() || pageModeEnabled() ? QRect() : QRect(vp->mapTo(this, sheet.topLeft()), sheet.size()));
     syncDeskPages();
+    if (m_typist) m_typist->sync();
 
     const QColor c = parseColor(Theme::pageShadowColor());
     if (!Theme::pageGlowEnabled() || c.alpha() == 0) {
@@ -11173,6 +11191,8 @@ void MainWindow::showCharacterSheet(const QString& itemId)
     panel->openItem(itemId);
     // O contador passa a refletir a ficha em foco.
     if (wordCounter) wordCounter->setActiveSheetItem(itemId);
+    // A ficha não é datilografada: a máquina do Typist sai de cena.
+    if (m_typist) m_typist->setSuspended(true);
     positionCharacterSheet();
     panel->show();
     panel->raise();
@@ -11194,6 +11214,7 @@ void MainWindow::hideCharacterSheet()
 {
     if (characterSheetPanel && characterSheetPanel->isVisible())
         characterSheetPanel->hide();
+    if (m_typist) m_typist->setSuspended(false);
     // Contador volta ao escopo normal.
     if (wordCounter) wordCounter->setActiveSheetItem(QString());
     // Espelha o hide de showCharacterSheet() — sem isso a barra flutuante

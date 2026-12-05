@@ -1,6 +1,7 @@
 #include "ThemeScene.h"
 
 #include "AnimBackground.h"
+#include "Typist.h"
 #include "BackgroundOverlay.h"
 #include "MetalTexture.h"
 #include "PanelGlass.h"
@@ -1380,6 +1381,12 @@ void paintThumb(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, const Q
         ly += lineH + gap;
     }
     p.setOpacity(1);
+    // Qenna's 100 Typist: a máquina na frente da folha (e o destaque fica de fora: ela cobre o pé)
+    if (t.animScene == Typist::kScene) {
+        Typist::paintPreviewMachine(p, r, pg);
+        p.restore();
+        return;
+    }
     // Destaque
     p.setBrush(c.ac);
     p.drawRoundedRect(QRectF(r.left() + w * 0.30, r.bottom() - h * 0.10 - lineH, w * 0.18, lineH), lineH / 2, lineH / 2);
@@ -1406,6 +1413,7 @@ void paintScene(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, Scene s
     const QRectF all(0, 0, kSceneW, kSceneH);
     drawBackground(p, all, t, c.app, bg, true);
     p.save(); p.translate(0, g.dy); paintSheet(p, c, t); p.restore();
+    if (t.animScene == Typist::kScene) Typist::paintPreviewMachine(p, all, kSheet.translated(0, g.dy));
     if (!g.edge) paintTopBar(p, c, g);
     p.save(); p.translate(g.refDx, g.dy); paintRefMenu(p, c); p.restore();
     if (scene == Writing) paintCounter(p, c);

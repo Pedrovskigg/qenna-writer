@@ -50,6 +50,9 @@ public:
     // A mesa pinta a sombra da folha também fora dos Animados (no Mac, ver
     // MainWindow::applyPageShadow).
     void setPaintsSheetShadow(bool on);
+    // Qenna's 100 Typist: a folha entra na máquina nessa altura e a sombra
+    // dela para ali também. -1 = a folha inteira.
+    void setSheetShadowBottom(int y);
     // Modo de página: a folha não é um retângulo só. As folhas visíveis (nas
     // coordenadas deste widget) ganham cada uma a sua sombra, recortada na
     // área do editor. Vazio = fora do modo de página.
@@ -84,6 +87,7 @@ private:
     QTimer* m_timer = nullptr;
     QElapsedTimer m_clock;
     QRect m_sheet;
+    int m_shadowBottom = -1;
     QList<QRect> m_pages;
     QRect m_pagesClip;
     bool m_paintShadow = false;

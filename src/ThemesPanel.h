@@ -98,6 +98,10 @@ private:
     QWidget* buildAnimSection(QWidget* side);
     void refreshAnim();
     void editAnim(const std::function<void(AnimBg::Config&)>& change);
+    // Themes Especiais: o Personalizar do Qenna's 100 Typist (máquina, folha,
+    // mesa, janela, letras tortinhas, som, quem anda, abaixar na pausa).
+    QWidget* buildTypistSection(QWidget* side);
+    void refreshTypist();
 
     QString shownId() const;
     const Theme::MiraTheme* themeById(const QString& id) const;
@@ -134,6 +138,7 @@ private:
     QList<QPushButton*> m_sceneTabs;
     ThemesPanelDetail::ComparePreview* m_preview = nullptr;
     QLabel* m_nameLabel = nullptr;
+    QWidget* m_specialOrnament = nullptr;   // adorno dos Themes Especiais
     QToolButton* m_favButton = nullptr;
     QLabel* m_recBadge = nullptr;
     QLabel* m_authorLabel = nullptr;   // "por Fulano" + descrição, quando o tema tem autor
@@ -159,6 +164,17 @@ private:
     QCheckBox* m_realCheck = nullptr;
     QPushButton* m_animReset = nullptr;
     QTimer* m_animTimer = nullptr;
+    // Qenna's 100 Typist
+    QWidget* m_typistWrap = nullptr;
+    QLabel* m_typMachineKey = nullptr;
+    QLabel* m_typPaperKey = nullptr;
+    QLabel* m_typDeskKey = nullptr;
+    QList<QAbstractButton*> m_typMachine, m_typPaper, m_typDesk;
+    QList<QPushButton*> m_typWindow, m_typMode, m_typIdle;
+    QCheckBox* m_typJitter = nullptr;
+    QCheckBox* m_typSound = nullptr;
+    class QSlider* m_typVolume = nullptr;
+    QPushButton* m_typReset = nullptr;
 
     // Rodapé
     QLabel* m_usingLabel = nullptr;

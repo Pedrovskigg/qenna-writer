@@ -103,6 +103,8 @@ public:
     void paint(QPainter& p, double pxPerUnit);
     // Repassa um evento do app pras camadas (ver sceneEvent()).
     void event(const QString& name);
+    // É a mesa da janela (e não uma prévia do painel de Temas)?
+    void setLive(bool on);
 
 private:
     void tickHour();

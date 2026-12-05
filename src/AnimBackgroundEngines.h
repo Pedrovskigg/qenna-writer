@@ -38,6 +38,7 @@ struct Ctx {
     QColor neonA, neonB;
     double px = 1;              // pixels físicos por unidade da cena
     Pal pal;                    // a paleta, pra quem precisa dela já no init()
+    bool live = false;          // a mesa da janela (false = prévia do painel de Temas)
 };
 
 class Layer {

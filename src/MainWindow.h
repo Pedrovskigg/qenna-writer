@@ -111,6 +111,7 @@ class QProgressBar;
 class QTextBrowser;
 class AutoNavHint;
 class PageGlow;
+class TypistOverlay;
 class QToolButton;
 class FindBar;
 class GlobalSearchPanel;
@@ -771,6 +772,8 @@ private:
     int m_wheelOverscroll = 0;
     AutoNavHint *m_autoNavHint = nullptr;
     PageGlow *m_pageGlow = nullptr;
+    // Qenna's 100 Typist: a máquina de escrever na frente da folha.
+    TypistOverlay *m_typist = nullptr;
     mutable int m_pageMode = -1;   // -1 = ainda não lido do QSettings
     QTimer *m_autoNavProgressTimer = nullptr;
     int m_autoNavProgressMs = 0;

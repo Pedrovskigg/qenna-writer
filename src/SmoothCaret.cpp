@@ -279,6 +279,7 @@ QColor SmoothCaret::solidPageColor(qreal y) const {
     // autoFillBackground do viewport, então paleta e atributos não dizem a
     // verdade; o pixel diz. Opaco = página lisa; com alfa = translúcida.
     QWidget* vp = m_ed->viewport();
+    if (vp->height() <= 0 || vp->width() <= 1) return QColor();
     const int py = qBound(0, int(y), vp->height() - 1);
     m_grabbing = true;
     const QColor c = vp->grab(QRect(1, py, 1, 1)).toImage().pixelColor(0, 0);

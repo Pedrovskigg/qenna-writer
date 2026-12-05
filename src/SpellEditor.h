@@ -37,6 +37,12 @@ public:
     // Em roteiro, a margem cresce dos dois lados até sobrar a coluna de 60
     // caracteres da página-padrão (senão o diálogo esparrama na tela larga).
     void setPageMargins(int left, int top, int right, int bottom);
+    // Qenna's 100 Typist: a linha que se escreve fica na altura da máquina.
+    // extraTop = respiro a mais em cima (documento curto: o papel ainda está
+    // entrando); bottom >= 0 troca o de baixo (a área de texto acaba no rolo).
+    void setTypistInset(int extraTop, int bottom);
+    int typistTop() const { return m_typistTop; }
+    int typistBottom() const { return m_typistBottom; }
 
     // Modo de página (o "Layout de Impressão" do Word): o texto corre em folhas
     // de altura fixa (A4 na largura da página), com um vão entre elas. Quem
@@ -171,6 +177,8 @@ private:
     QTextCursor m_typedBlock;
     bool m_uppercasing = false;
     QMargins m_pageMargins;
+    int m_typistTop = 0;
+    int m_typistBottom = -1;
     bool m_pageMode = false;
     bool m_fixingMargin = false;
     bool m_adjustingRange = false;

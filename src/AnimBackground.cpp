@@ -3,6 +3,7 @@
 #include "AnimKit.h"
 
 #include "Theme.h"
+#include "Typist.h"
 
 #include <QCache>
 #include <QElapsedTimer>
@@ -1996,6 +1997,8 @@ public:
 
 std::unique_ptr<Layer> makeScene(const QString& id)
 {
+    // Qenna's 100 Typist: a mesa de madeira com café (TypistDesk.cpp)
+    if (id == Typist::kScene) return Typist::makeDeskLayer();
     // natureza com volume (AnimNature.cpp): farol, charneca, campina e céu estrelado
     if (auto l = makeNature(id)) return l;
     if (id == QLatin1String("pines")) return std::make_unique<Forest>();
@@ -2254,6 +2257,8 @@ void Stack::tickHour()
     c.tod = d->cont ? QStringLiteral("real") : nearestTod(c.hour);
 }
 
+void Stack::setLive(bool on) { d->c.live = on; }
+
 void Stack::event(const QString& name)
 {
     d->each([&](Layer& l) { l.event(name); });
@@ -2311,6 +2316,7 @@ void paintPreview(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, bool 
     const Config cfg = config(t);
     QString key = t.id + QLatin1Char('#') + encode(cfg) + QLatin1Char('#') + QString::number(int(W)) + QLatin1Char('#') + QString::number(intensity());
     if (cfg.tod == QLatin1String("real")) key += QLatin1Char('#') + QString::number(int(clockHour() * 4));
+    if (t.animScene == Typist::kScene) key += QLatin1Char('#') + Typist::lookKey();
     p.save();
     p.setClipRect(r, Qt::IntersectClip);
     p.translate(r.topLeft());
