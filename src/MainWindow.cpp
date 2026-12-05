@@ -7869,6 +7869,10 @@ void MainWindow::startBackup(bool automatic)
             showBackupToast(tr("Backup concluído"), saved, BackupToastState::Done);
         } else if (error.isEmpty() || quiet) {
             if (m_backupToast) m_backupToast->hide();
+        } else if (!zipPath.isEmpty()) {
+            // Arquivo que não deu pra ler: cópia parcial guardada como "(incompleto)".
+            if (automatic) m_backupFailWarnedThisSession = true;
+            showBackupToast(tr("Backup incompleto"), error, BackupToastState::Failed);
         } else if (automatic) {
             m_backupFailWarnedThisSession = true;
             showBackupToast(tr("Backup automático falhou"), error, BackupToastState::Failed);

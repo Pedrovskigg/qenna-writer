@@ -11,6 +11,7 @@
 #include <QFileInfo>
 #include <QSet>
 #include <QSettings>
+#include <QThread>
 #include <QTimer>
 
 namespace {
@@ -24,6 +25,26 @@ QString stateKey(const QString& prefix, const QString& projectRoot)
 
 // Quanto tempo cada fatia pode segurar a janela antes de devolver a vez.
 constexpr int kSliceMs = 12;
+
+// Lê o arquivo inteiro. Antivírus, OneDrive/Dropbox ou outro programa às vezes
+// seguram o arquivo por um instante: tenta de novo antes de desistir.
+bool readWhole(const QString& path, QByteArray* out)
+{
+    for (int attempt = 0; attempt < 3; ++attempt) {
+        if (attempt) QThread::msleep(150);
+        QFile f(path);
+        if (!f.open(QIODevice::ReadOnly)) continue;
+        const qint64 expected = f.size();
+        QByteArray data = f.readAll();
+        const bool whole = f.error() == QFileDevice::NoError && data.size() >= expected;
+        f.close();
+        if (whole) {
+            *out = std::move(data);
+            return true;
+        }
+    }
+    return false;
+}
 
 // Imagem, áudio e afins já vêm comprimidos: tentar de novo só gasta tempo.
 bool worthCompressing(const QString& path)
@@ -159,10 +180,13 @@ void Job::processSlice()
     slice.start();
     while (m_next < m_files.size() && slice.elapsed() < kSliceMs) {
         const QString filePath = m_files.at(m_next++);
-        QFile f(filePath);
-        if (!f.open(QIODevice::ReadOnly)) continue;
-        const QByteArray data = f.readAll();
-        f.close();
+        QByteArray data;
+        if (!readWhole(filePath, &data)) {
+            // Nunca pular em silêncio: o arquivo vai pra lista e o backup termina
+            // como incompleto, dizendo o que ficou de fora.
+            m_skipped.append(root.relativeFilePath(filePath));
+            continue;
+        }
         m_doneBytes += data.size();
         m_zip->addFile(root.relativeFilePath(filePath), data, worthCompressing(filePath));
         if (m_zip->failed()) {
@@ -187,12 +211,35 @@ void Job::completeArchive()
         fail(tr("Não foi possível gravar o arquivo de backup em: %1").arg(m_zipPath));
         return;
     }
+    // Faltou arquivo: a cópia é guardada (quase tudo é melhor que nada), mas com
+    // "(incompleto)" no nome, e o backup NÃO conta como feito — o lembrete
+    // continua avisando até sair um backup inteiro.
+    if (!m_skipped.isEmpty()) {
+        const QString base = m_zipPath.chopped(4); // tira o ".zip"
+        m_zipPath = base + QStringLiteral(" (%1).zip").arg(tr("incompleto"));
+    }
     QFile::remove(m_zipPath); // dois backups no mesmo minuto: fica o mais novo
     if (!QFile::rename(m_part.fileName(), m_zipPath)) {
         fail(tr("Não foi possível gravar o arquivo de backup em: %1").arg(m_zipPath));
         return;
     }
     m_partHandled = true; // virou o .zip, não existe mais o que limpar
+
+    if (!m_skipped.isEmpty()) {
+        QString which = m_skipped.first();
+        if (m_skipped.size() > 1)
+            which = tr("%1 e mais %n arquivo(s)", nullptr, int(m_skipped.size() - 1)).arg(which);
+        const QString error =
+            tr("%n arquivo(s) do projeto não puderam ser lidos e ficaram de fora: %1.", nullptr, int(m_skipped.size())).arg(which)
+            + QStringLiteral("\n\n")
+            + tr("Feche o programa que pode estar usando o arquivo (antivírus, OneDrive, Dropbox) e faça o backup de novo. "
+                 "A cópia parcial foi guardada em:\n%1").arg(m_zipPath);
+        m_finished = true;
+        m_timer->stop();
+        emit finished(false, m_zipPath, error);
+        return;
+    }
+
     markBackupDone(m_root, QDateTime::currentMSecsSinceEpoch());
     finishWith(true, QString());
 }

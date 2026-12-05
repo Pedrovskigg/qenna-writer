@@ -65,7 +65,9 @@ public:
 
 signals:
     void progress(int percent, int filesDone, int filesTotal);
-    // error vazio com ok=false quer dizer que foi cancelado.
+    // error vazio com ok=false quer dizer que foi cancelado. ok=false com zipPath
+    // preenchido: algum arquivo não pôde ser lido e a cópia parcial foi guardada
+    // como "(incompleto)" — nunca conta como backup feito.
     void finished(bool ok, const QString& zipPath, const QString& error);
 
 private:
@@ -82,6 +84,7 @@ private:
     bool m_finished = false;
     bool m_partHandled = false;
     QStringList m_files;
+    QStringList m_skipped; // caminhos relativos que não deu pra ler nem tentando de novo
     int m_next = 0;
     qint64 m_totalBytes = 0;
     qint64 m_doneBytes = 0;
