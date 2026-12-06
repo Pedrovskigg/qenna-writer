@@ -88,6 +88,7 @@ private:
     QString themesContent() const;
     QString builderContent() const;
     QString pensarioContent() const;
+    QString ganchosContent() const;
     QString bondsContent() const;
     QString worldMapContent() const;
     QString fantasyMapContent() const;

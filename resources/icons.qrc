@@ -247,6 +247,8 @@
         <file alias="readmode.svg">../src/assets/icons/readmode.svg</file>
         <file alias="refmenu.svg">../src/assets/icons/refmenu.svg</file>
         <file alias="pensario.svg">../src/assets/icons/pensario.svg</file>
+        <file alias="gancho.svg">../src/assets/icons/gancho.svg</file>
+        <file alias="gancho-cumprir.svg">../src/assets/icons/gancho-cumprir.svg</file>
         <file alias="construtor.svg">../src/assets/icons/constructor.svg</file>
         <file alias="worldmap.svg">../src/assets/icons/worldmap.svg</file>
         <file alias="reminder.svg">../src/assets/icons/reminder.svg</file>

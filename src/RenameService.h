@@ -8,6 +8,7 @@ class ProjectModel;
 class ElementsStore;
 class DialogueStore;
 class MemoriesStore;
+class GanchoStore;
 class MapPinsStore;
 class ConstrutorStore;
 class TerritorioStore;
@@ -113,6 +114,7 @@ public:
     // Opcionais: sem eles a renomeação funciona, só não atualiza as cópias.
     void setDialogueStore(DialogueStore* s) { m_dialogueStore = s; }
     void setMemoriesStore(MemoriesStore* s) { m_memoriesStore = s; }
+    void setGanchoStore(GanchoStore* s) { m_ganchoStore = s; }
     // Pin do mapa: guarda o id do item e o nome só como cache de exibição.
     void setMapPinsStore(MapPinsStore* s) { m_mapPinsStore = s; }
     // Construtor e Criador de Mundos guardam SNAPSHOT do trecho citado, igual
@@ -161,6 +163,7 @@ private:
     ElementsStore* m_elements = nullptr;
     DialogueStore* m_dialogueStore = nullptr;
     MemoriesStore* m_memoriesStore = nullptr;
+    GanchoStore* m_ganchoStore = nullptr;
     MapPinsStore* m_mapPinsStore = nullptr;
     ConstrutorStore* m_construtorStore = nullptr;
     TerritorioStore* m_territorioStore = nullptr;

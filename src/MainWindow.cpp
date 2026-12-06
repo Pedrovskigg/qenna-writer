@@ -165,6 +165,8 @@
 #include "TerritorioWindow.h"
 #include "HelpPanel.h"
 #include "StatsPanel.h"
+#include "GanchoPopup.h"
+#include "GanchosPanel.h"
 #include "GlossaryStore.h"
 #include "GlossaryIndex.h"
 #include "GlossaryInText.h"
@@ -1371,6 +1373,10 @@ void MainWindow::setupEditor()
         [this]() { openMarkerPickerForSelection(/*withComment=*/false); });
     selectionPopup->addAction(QStringLiteral("marker-comment.svg"), tr("Marcador com comentário"),
         [this]() { openMarkerPickerForSelection(/*withComment=*/true); });
+    selectionPopup->addAction(QStringLiteral("gancho.svg"), tr("Marcar como gancho"),
+        [this]() { markSelectionAsGancho(); });
+    selectionPopup->addAction(QStringLiteral("gancho-cumprir.svg"), tr("Cumprimento de gancho"),
+        [this]() { fulfillGanchoFromSelection(); });
     selectionPopup->addAction(QStringLiteral("glossary.svg"), tr("Adicionar ao Glossário"),
         [this]() {
             if (!editor || !glossaryAddPopup) return;
@@ -2620,6 +2626,32 @@ void MainWindow::setupEditor()
         }
     });
 
+    // Ganchos: o store grava sozinho a cada mudança (ganchos.json).
+    ganchoStore = new GanchoStore(this);
+    ganchoPopup = new GanchoPopup(this);
+    connect(ganchoPopup, &GanchoPopup::createConfirmed, this, [this](const QString& name) {
+        if (!ganchoStore || !m_pendingGancho.has_value()) return;
+        const QString id = ganchoStore->add(name, *m_pendingGancho);
+        m_pendingGancho.reset();
+        if (id.isEmpty()) return;
+        showReminderToast(tr("Gancho marcado"), tr("“%1” está nos Ganchos.").arg(name));
+        ganchoNoticeAfterChange(id);
+    });
+    connect(ganchoPopup, &GanchoPopup::fulfillChosen, this, [this](const QString& id, bool echo) {
+        if (!ganchoStore || !m_pendingGancho.has_value()) return;
+        const GanchoStore::Passage passage = *m_pendingGancho;
+        m_pendingGancho.reset();
+        const GanchoStore::Gancho* g = ganchoStore->find(id);
+        if (!g) return;
+        const QString name = g->name;
+        const bool ok = echo ? ganchoStore->addEcho(id, passage) : ganchoStore->fulfill(id, passage);
+        if (!ok) return;
+        if (echo) showReminderToast(tr("Eco marcado"), tr("O trecho volta a “%1”.").arg(name));
+        else showReminderToast(tr("Gancho cumprido"), tr("“%1” foi encerrado.").arg(name));
+        ganchoNoticeAfterChange(id);
+    });
+    connect(ganchoPopup, &GanchoPopup::cancelled, this, [this]() { m_pendingGancho.reset(); });
+
     // Modelos de ficha: store (sidecar JSON), salvos a partir de uma ficha
     // existente e reaproveitados ao criar novos personagens.
     sheetTemplatesStore = new SheetTemplatesStore(this);
@@ -3531,6 +3563,18 @@ void MainWindow::setupEditor()
         if (statsPanel) statsPanel->togglePanel();
     });
 
+    ganchosPanel = new GanchosPanel(projectModel, ganchoStore, container);
+    ganchosPanel->setTopInset(chromeInset(Qt::TopEdge));
+    ganchosPanel->setRightInset(chromeInset(Qt::RightEdge));
+    ganchosPanel->raise();
+    PanelMotion::installFromEdge(ganchosPanel, []() { return Qt::RightEdge; },
+        [this]() { PanelMotion::autoCascade(ganchosPanel, Qt::RightEdge); });
+    connect(ganchosPanel, &GanchosPanel::openPassageRequested, this, &MainWindow::openGanchoPassage);
+    connect(toolbar, &TopToolbar::ganchosToggleRequested, this, [this]() {
+        updatePanelInsets();
+        if (ganchosPanel) ganchosPanel->togglePanel();
+    });
+
     aiChatPanel = new AIChatPanel(projectModel, elementsStore, docCache, container);
     PanelMotion::installFromEdge(aiChatPanel, []() { return Qt::RightEdge; },
         [this]() { PanelMotion::autoCascade(aiChatPanel, Qt::RightEdge); });
@@ -3600,6 +3644,7 @@ void MainWindow::setupEditor()
             case RightBar::Reminders:  emit toolbar->reminderRequested(); break;
             case RightBar::Statistics: emit toolbar->statisticsRequested(); break;
             case RightBar::Assistant:  emit toolbar->miraToggleRequested(); break;
+            case RightBar::Ganchos:    emit toolbar->ganchosToggleRequested(); break;
             }
         });
         rightBar->isToolOpen = [this](RightBar::Tool t) -> bool {
@@ -3610,6 +3655,7 @@ void MainWindow::setupEditor()
             case RightBar::Reminders:  return remindersPanel && remindersPanel->isVisible();
             case RightBar::Statistics: return statsPanel && statsPanel->isPanelOpen();
             case RightBar::Assistant:  return aiChatPanel && aiChatPanel->isPanelOpen();
+            case RightBar::Ganchos:    return ganchosPanel && ganchosPanel->isPanelOpen();
             }
             return false;
         };
@@ -3618,6 +3664,7 @@ void MainWindow::setupEditor()
         rightBar->watchPanel(RightBar::Reminders, remindersPanel);
         rightBar->watchPanel(RightBar::Statistics, statsPanel);
         rightBar->watchPanel(RightBar::Assistant, aiChatPanel);
+        rightBar->watchPanel(RightBar::Ganchos, ganchosPanel);
         if (remindersStore) rightBar->setReminderBadge(remindersStore->hasActive());
     }
     if (markerStore) {
@@ -6329,7 +6376,7 @@ bool MainWindow::chromeBusy() const
 
     const QList<const QWidget*> panels = {
         drawerListPanel, manuscriptPanel, projectDrawerPanel, refMenuPanel, pensarioPanel, statsPanel,
-        aiChatPanel, ambiencePanel, helpPanel, remindersPanel, settingsPanel,
+        ganchosPanel, aiChatPanel, ambiencePanel, helpPanel, remindersPanel, settingsPanel,
         themesPanel, projectInfoPanel, characterSheetPanel, globalSearchPanel,
         timelinePanel, lousaPanel, groupsPanel, bondViewPanel,
         // Abertos pela LeftBar, mas filhos da janela (não são popup): sem eles
@@ -7565,6 +7612,10 @@ void MainWindow::applyProjectRoot(const QString& root)
         memoriesStore->setProjectRoot(root);
         if (pensarioPanel) pensarioPanel->setMemoriesStore(memoriesStore);
         memoriesStore->load();
+    }
+    if (ganchoStore) {
+        ganchoStore->setProjectRoot(root);
+        ganchoStore->load();
     }
     if (dialogueStore) {
         dialogueStore->setProjectRoot(root);
@@ -9524,6 +9575,7 @@ void MainWindow::positionExternalScrollBar()
     if (pensarioPanel && pensarioPanel->isVisible()) pensarioPanel->raise();
     if (refMenuPanel && refMenuPanel->isVisible()) refMenuPanel->raise();
     if (statsPanel && statsPanel->isVisible()) statsPanel->raise();
+    if (ganchosPanel && ganchosPanel->isVisible()) ganchosPanel->raise();
     positionAutoNavHint();
 }
 
@@ -9556,6 +9608,7 @@ void MainWindow::updatePanelInsets()
     const int right = chromeInset(Qt::RightEdge);
     if (pensarioPanel) { pensarioPanel->setTopInset(top); pensarioPanel->setRightInset(right); }
     if (statsPanel)    { statsPanel->setTopInset(top);    statsPanel->setRightInset(right); }
+    if (ganchosPanel)  { ganchosPanel->setTopInset(top);  ganchosPanel->setRightInset(right); }
     if (aiChatPanel)   { aiChatPanel->setTopInset(top);   aiChatPanel->setRightInset(right); }
     // RefMenu e janela propria: so guarda o valor e se afasta quando for abrir.
     if (refMenuPanel)  { refMenuPanel->setRightInset(right); }
@@ -12585,6 +12638,7 @@ void MainWindow::offerProjectWideRename(const QString& elementId, const QString&
     RenameService svc(projectModel, elementsStore, projectRoot);
     svc.setDialogueStore(dialogueStore);
     svc.setMemoriesStore(memoriesStore);
+    svc.setGanchoStore(ganchoStore);
     svc.setMapPinsStore(mapPinsStore);
     svc.setConstrutorStore(construtorStore);
     svc.setTerritorioStore(territorioStore);

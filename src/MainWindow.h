@@ -13,6 +13,7 @@ class CriadorWindow;
 #include "DialogueStore.h"
 #include "EditorHost.h"
 #include "MemoriesStore.h"
+#include "GanchoStore.h"
 #include "PresenceTypes.h"
 #include "RepetitionDetector.h"
 #include "BookSeams.h"
@@ -378,6 +379,12 @@ private:
     void addSelectionToMemory();
     // Abre a fonte da memória no editor e seleciona o trecho ("Ctrl+F" auto).
     void openMemoryInEditor(const MemoriesStore::Memory& mem);
+    // Ganchos (MainWindowGanchos.cpp).
+    bool ganchoPassageFromSelection(GanchoStore::Passage* out, QString* sourceLabel, QPoint* anchor);
+    void markSelectionAsGancho();
+    void fulfillGanchoFromSelection();
+    void openGanchoPassage(const GanchoStore::Passage& passage);
+    void ganchoNoticeAfterChange(const QString& id);
     // Abre o popup de "Salvar como menção ao sistema…" a partir da seleção atual.
     void addSelectionToConstrutorMention();
     void addSelectionToTerritorioMention();
@@ -593,6 +600,11 @@ private:
     HelpPanel *helpPanel = nullptr;
     GlossaryAddPopup *glossaryAddPopup = nullptr;
     MemoriesStore *memoriesStore = nullptr;
+    // Ganchos (06/12/2026): as pontas que a história abre e o trecho que as cumpre.
+    GanchoStore *ganchoStore = nullptr;
+    class GanchosPanel *ganchosPanel = nullptr;
+    class GanchoPopup *ganchoPopup = nullptr;
+    std::optional<GanchoStore::Passage> m_pendingGancho;
     class Thesaurus *thesaurus = nullptr;
     class ThesaurusPopup *thesaurusPopup = nullptr;
     class ReadAloudController *readAloud = nullptr;

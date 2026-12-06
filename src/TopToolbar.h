@@ -182,6 +182,7 @@ signals:
     void exportRequested();
     void refMenuToggleRequested();
     void pensarioToggleRequested();
+    void ganchosToggleRequested();
     void helpRequested();
     void construtorToggleRequested();
     void miraToggleRequested();
@@ -244,6 +245,7 @@ private:
     QToolButton *fullscreenButton;
     QToolButton *refMenuButton;
     QToolButton *pensarioButton;
+    QToolButton *ganchosButton = nullptr;
     QToolButton *helpButton;
     QToolButton *construtorButton;
     QToolButton *miraButton;

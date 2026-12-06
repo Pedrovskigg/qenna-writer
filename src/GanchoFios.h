@@ -1,0 +1,233 @@
+#pragma once
+
+// Desenho dos fios do painel de Ganchos (06/12/2026). Mora num cabeçalho
+// próprio só pra cobaia (output/ganchos-check.cpp) enxergar as linhas; quem
+// usa é o GanchosPanel.
+
+#include "GanchoStore.h"
+#include "Theme.h"
+
+#include <QEvent>
+#include <QHelpEvent>
+#include <QMouseEvent>
+#include <QPainter>
+#include <QPainterPath>
+#include <QStringList>
+#include <QToolTip>
+#include <QVector>
+#include <QWidget>
+
+#include <cmath>
+#include <functional>
+
+namespace GanchoFiosDraw {
+inline QColor themeColor(const QString& css) { return Theme::toColor(css); }
+inline QColor withAlpha(QColor c, double a) { c.setAlphaF(qBound(0.0, a, 1.0)); return c; }
+}
+
+// Desenho dos fios: eixo de capítulos em cima e uma linha por gancho. Pintado
+// à mão (QPainter), como a Partitura das Estatísticas.
+class GanchoFios : public QWidget {
+public:
+    struct Row {
+        QString id, name, sub;
+        GanchoStore::State state = GanchoStore::State::Open;
+        int plant = -1;        // índice no eixo; -1 = antes do escopo
+        int pay = -1;          // -1 = em aberto ou depois do escopo
+        bool payOutside = false;
+        QVector<int> echoes;
+    };
+
+    explicit GanchoFios(QWidget* parent) : QWidget(parent)
+    {
+        setMouseTracking(true);
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    }
+
+    std::function<void(const QString&)> onClick;
+
+    void setData(const QVector<Row>& rows, const QStringList& chapters, const QString& selected)
+    {
+        m_rows = rows;
+        m_chapters = chapters;
+        m_selected = selected;
+        m_hover = -1;
+        setFixedHeight(kAxisH + qMax(1, int(m_rows.size())) * kRowH + 6);
+        update();
+    }
+    void setSelected(const QString& id) { m_selected = id; update(); }
+    void setLabels(const QString& axis, const QString& end) { m_axisLabel = axis; m_endLabel = end; }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        const QColor text = GanchoFiosDraw::themeColor(Theme::textPrimary());
+        const QColor muted = GanchoFiosDraw::themeColor(Theme::textMuted());
+        const QColor line = GanchoFiosDraw::themeColor(Theme::subtleBorder());
+        const QColor thread = GanchoFiosDraw::themeColor(Theme::accentDanger());
+        const QColor accent = GanchoFiosDraw::themeColor(Theme::accentDefault());
+        const QColor bg = GanchoFiosDraw::themeColor(Theme::panelBackground());
+        const int n = m_chapters.size();
+        const QRectF tr = track();
+
+        // Eixo: número de cada capítulo e o "fim". Com muitos capítulos, pula
+        // rótulos pra caber (todo capítulo continua com sua coluna).
+        QFont small = font();
+        small.setPixelSize(11);
+        p.setFont(small);
+        const QFontMetrics fm(small);
+        const int step = qMax(1, int(std::ceil((n + 1) * 22.0 / qMax(1.0, tr.width()))));
+        p.setPen(muted);
+        p.drawText(QRectF(8, 0, labelW() - 8, kAxisH), Qt::AlignVCenter | Qt::AlignLeft, m_axisLabel);
+        for (int i = 0; i < n; ++i) {
+            if (i % step != 0 && i != n - 1) continue;
+            const QString s = QString::number(i + 1);
+            p.drawText(QRectF(X(i) - 14, 0, 28, kAxisH), Qt::AlignCenter, s);
+        }
+        p.drawText(QRectF(X(n) - 20, 0, 40, kAxisH), Qt::AlignCenter, m_endLabel);
+        p.setPen(QPen(line, 1));
+        p.drawLine(QPointF(0, kAxisH - 0.5), QPointF(width(), kAxisH - 0.5));
+
+        QFont nameFont = font();
+        nameFont.setPixelSize(13);
+        QFont subFont = font();
+        subFont.setPixelSize(11);
+        const QFontMetrics nfm(nameFont), sfm(subFont);
+
+        for (int r = 0; r < m_rows.size(); ++r) {
+            const Row& row = m_rows.at(r);
+            const QRectF rr(0, kAxisH + r * kRowH, width(), kRowH);
+            if (row.id == m_selected || r == m_hover) {
+                p.setPen(Qt::NoPen);
+                // a cor de hover do tema já vem translúcida: só suaviza mais no hover
+                QColor hl = GanchoFiosDraw::themeColor(Theme::hoverOverlay());
+                if (row.id != m_selected) hl.setAlphaF(hl.alphaF() * 0.6);
+                p.setBrush(hl);
+                p.drawRoundedRect(rr.adjusted(2, 2, -2, -2), 7, 7);
+                if (row.id == m_selected) {
+                    p.setBrush(accent);
+                    p.drawRoundedRect(QRectF(2, rr.top() + 8, 3, kRowH - 16), 1.5, 1.5);
+                }
+            }
+            // rótulo
+            const qreal lx = 10, lw = labelW() - 16;
+            p.setFont(nameFont);
+            p.setPen(row.state == GanchoStore::State::Decoy ? muted : text);
+            p.drawText(QRectF(lx, rr.top() + 4, lw, 18), Qt::AlignLeft | Qt::AlignVCenter,
+                       nfm.elidedText(row.name, Qt::ElideRight, int(lw)));
+            p.setFont(subFont);
+            p.setPen(muted);
+            p.drawText(QRectF(lx, rr.top() + 21, lw, 15), Qt::AlignLeft | Qt::AlignVCenter,
+                       sfm.elidedText(row.sub, Qt::ElideRight, int(lw)));
+
+            // grade fininha das colunas
+            p.setPen(QPen(GanchoFiosDraw::withAlpha(line, 0.55), 1));
+            for (int i = 0; i <= n; ++i) {
+                const qreal gx = tr.left() + tr.width() * i / qreal(n + 1);
+                p.drawLine(QPointF(gx, rr.top() + 9), QPointF(gx, rr.bottom() - 9));
+            }
+
+            const qreal cy = rr.center().y();
+            const qreal x0 = row.plant >= 0 ? X(row.plant) : tr.left();
+            if (row.state == GanchoStore::State::Paid) {
+                const qreal x1 = row.payOutside ? tr.right() : (row.pay >= 0 ? X(row.pay) : x0);
+                p.setPen(QPen(thread, 2.4, Qt::SolidLine, Qt::RoundCap));
+                p.drawLine(QPointF(x0, cy), QPointF(x1, cy));
+                for (int e : row.echoes) {
+                    if (e < 0) continue;
+                    p.setPen(QPen(GanchoFiosDraw::withAlpha(thread, 0.45), 2, Qt::SolidLine, Qt::RoundCap));
+                    p.drawLine(QPointF(x1, cy), QPointF(X(e), cy));
+                    p.setPen(QPen(thread, 2, Qt::SolidLine, Qt::RoundCap));
+                    p.drawLine(QPointF(X(e), cy - 5), QPointF(X(e), cy + 5));
+                }
+                if (row.plant >= 0) dot(p, QPointF(x0, cy), thread, bg, true);
+                if (!row.payOutside && row.pay >= 0) dot(p, QPointF(x1, cy), thread, bg, false);
+            } else if (row.state == GanchoStore::State::Open) {
+                const qreal xe = X(n) - 9;
+                QPen dash(thread, 2.2, Qt::CustomDashLine, Qt::FlatCap);
+                dash.setDashPattern({ 2.6, 1.8 });
+                p.setPen(dash);
+                if (xe > x0) p.drawLine(QPointF(x0, cy), QPointF(xe, cy));
+                // a ponta solta: o fio se enrola e sobra
+                QPainterPath curl;
+                curl.moveTo(xe, cy);
+                curl.cubicTo(xe + 5, cy, xe + 5, cy - 7, xe + 10, cy - 7);
+                curl.cubicTo(xe + 15, cy - 7, xe + 15, cy + 2, xe + 10, cy + 2);
+                curl.cubicTo(xe + 6, cy + 2, xe + 7, cy - 4, xe + 11, cy - 4);
+                curl.cubicTo(xe + 15, cy - 4, xe + 16, cy + 3, xe + 19, cy + 7);
+                p.setPen(QPen(thread, 2.0, Qt::SolidLine, Qt::RoundCap));
+                p.setBrush(Qt::NoBrush);
+                p.drawPath(curl);
+                if (row.plant >= 0) dot(p, QPointF(x0, cy), thread, bg, true);
+            } else {
+                const qreal xe = n > 0 ? X(n - 1) : x0;
+                QPen dots(GanchoFiosDraw::withAlpha(muted, 0.8), 1.8, Qt::DotLine, Qt::RoundCap);
+                p.setPen(dots);
+                if (xe > x0) p.drawLine(QPointF(x0, cy), QPointF(xe, cy));
+                if (row.plant >= 0) dot(p, QPointF(x0, cy), muted, bg, true);
+            }
+        }
+    }
+
+    void mouseMoveEvent(QMouseEvent* e) override
+    {
+        const int r = rowAt(e->position().y());
+        if (r != m_hover) { m_hover = r; update(); }
+        setCursor(r >= 0 ? Qt::PointingHandCursor : Qt::ArrowCursor);
+    }
+    void leaveEvent(QEvent*) override { if (m_hover != -1) { m_hover = -1; update(); } }
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        if (e->button() != Qt::LeftButton) return;
+        const int r = rowAt(e->position().y());
+        if (r >= 0 && onClick) onClick(m_rows.at(r).id);
+    }
+    bool event(QEvent* e) override
+    {
+        if (e->type() == QEvent::ToolTip) {
+            auto* he = static_cast<QHelpEvent*>(e);
+            if (he->pos().y() < kAxisH && he->pos().x() >= track().left()) {
+                const int n = m_chapters.size();
+                const int i = int((he->pos().x() - track().left()) / track().width() * (n + 1));
+                if (i >= 0 && i < n) { QToolTip::showText(he->globalPos(), m_chapters.at(i), this); return true; }
+            }
+            QToolTip::hideText();
+            e->ignore();
+            return true;
+        }
+        return QWidget::event(e);
+    }
+
+private:
+    static constexpr int kAxisH = 26;
+    static constexpr int kRowH = 42;
+
+    int labelW() const { return qBound(110, int(width() * 0.32), 180); }
+    QRectF track() const { return QRectF(labelW(), 0, qMax(40, width() - labelW() - 10), height()); }
+    qreal X(int idx) const
+    {
+        const QRectF t = track();
+        return t.left() + t.width() * (idx + 0.5) / qreal(m_chapters.size() + 1);
+    }
+    int rowAt(qreal y) const
+    {
+        if (y < kAxisH) return -1;
+        const int r = int((y - kAxisH) / kRowH);
+        return r < m_rows.size() ? r : -1;
+    }
+    static void dot(QPainter& p, const QPointF& c, const QColor& col, const QColor& bg, bool filled)
+    {
+        p.setPen(filled ? QPen(bg, 2) : QPen(col, 2.4));
+        p.setBrush(filled ? col : bg);
+        p.drawEllipse(c, filled ? 5.5 : 5.0, filled ? 5.5 : 5.0);
+    }
+
+    QVector<Row> m_rows;
+    QStringList m_chapters;
+    QString m_selected;
+    QString m_axisLabel, m_endLabel;
+    int m_hover = -1;
+};
+

@@ -16,7 +16,7 @@ class LeftBarLabels;
 // RightBar (13/11/2026, ideia do Pe): a irmã da LeftBar, do outro lado da folha.
 // A esquerda guarda o que você escreve (gavetas, mapa, linha do tempo); a direita
 // guarda as ferramentas do projeto: Criador de Mundos, Referência, Pensário,
-// Lembretes, Estatísticas e a assistente. Ligada, esses seis botões saem da
+// Ganchos, Lembretes, Estatísticas e a assistente. Ligada, esses seis botões saem da
 // barra de cima (ver TopToolbar::setProjectButtonsInRightBar).
 //
 // Mesmo desenho da LeftBar: mesma largura, mesma moldura, mesmos botões. Fica
@@ -24,7 +24,7 @@ class LeftBarLabels;
 class RightBar : public QWidget {
     Q_OBJECT
 public:
-    enum Tool { Construtor, Reference, Pensario, Reminders, Statistics, Assistant };
+    enum Tool { Construtor, Reference, Pensario, Reminders, Statistics, Assistant, Ganchos };
     Q_ENUM(Tool)
 
     explicit RightBar(QWidget* parent = nullptr);
@@ -47,6 +47,7 @@ public:
 
     void setReminderBadge(bool active);
     void pulsePensarioBadge();
+    void pulseGanchosBadge();
 
     // Modo focado: igual à LeftBar, some sem sair do layout (a folha não pula)
     // e volta com o mouse em cima.
@@ -79,6 +80,7 @@ private:
     void applyUiScale();
     void applyContentVisibility();
     void positionBadges();
+    void pulseBadge(QLabel* badge);
     void showLabels();
     void refreshLabels();
     void hideLabels(bool animated);
@@ -100,5 +102,6 @@ private:
     QWidget* m_assistantSep = nullptr;   // o fio acima da estrela, que some junto com ela
     QLabel* m_reminderBadge = nullptr;
     QLabel* m_pensarioBadge = nullptr;
+    QLabel* m_ganchosBadge = nullptr;
     QTimer* m_hideTimer = nullptr;
 };

@@ -1027,7 +1027,9 @@ void TopToolbar::rebuildRibbonPages()
         } else if (tab == 2) {   // Mundo
             const int r = full ? Big : Inline;
             put(full ? group(tr("Criar")) : row, construtorButton, r, tr("Construtor"), tab);
-            put(full ? group(tr("Anotar")) : row, pensarioButton, r, tr("Pensário"), tab);
+            QBoxLayout* anotar = full ? group(tr("Anotar")) : row;
+            put(anotar, pensarioButton, r, tr("Pensário"), tab);
+            put(anotar, ganchosButton, r, tr("Ganchos"), tab);
             put(full ? group(tr("Consultar")) : row, refMenuButton, r, tr("Referência"), tab);
             if (AiGate::enabled())   // sem chave, nem o grupo "Conversar" aparece
                 put(full ? group(tr("Conversar")) : row, miraButton, r, assistant, tab);

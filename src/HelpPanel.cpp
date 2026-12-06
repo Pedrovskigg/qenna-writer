@@ -295,6 +295,7 @@ void HelpPanel::buildTopics()
         { QStringLiteral("funcao-temas"), tr("Função de Temas") },
         { QStringLiteral("construtor"), tr("Criador de Mundos") },
         { QStringLiteral("pensario"), tr("Pensário") },
+        { QStringLiteral("ganchos"), tr("Ganchos") },
         { QStringLiteral("estatisticas"), tr("Estatísticas") },
         { QStringLiteral("vinculos"), tr("Vínculos") },
         { QStringLiteral("mapa-mundi"), tr("Mapa-múndi") },
@@ -313,7 +314,7 @@ void HelpPanel::buildTopics()
             QStringLiteral("meta-diaria-contador"), QStringLiteral("marcadores"), QStringLiteral("som-imersivo"),
             QStringLiteral("lembretes") } },
         { tr("Organizar"), QStringLiteral(":/icons/pensario.svg"),
-          { QStringLiteral("pensario"), QStringLiteral("memorias"), QStringLiteral("glossario"),
+          { QStringLiteral("pensario"), QStringLiteral("ganchos"), QStringLiteral("memorias"), QStringLiteral("glossario"),
             QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("criar-documentos") } },
         { tr("Mundo"),     QStringLiteral(":/icons/worldmap.svg"),
           { QStringLiteral("gavetas"), QStringLiteral("construtor"), QStringLiteral("vinculos"),
@@ -647,6 +648,7 @@ QString HelpPanel::contentFor(const QString& id) const
     if (id == QStringLiteral("funcao-temas")) return themesContent();
     if (id == QStringLiteral("construtor")) return builderContent();
     if (id == QStringLiteral("pensario")) return pensarioContent();
+    if (id == QStringLiteral("ganchos")) return ganchosContent();
     if (id == QStringLiteral("estatisticas")) return statsContent();
     if (id == QStringLiteral("vinculos")) return bondsContent();
     if (id == QStringLiteral("mapa-mundi")) return worldMapContent();
@@ -1556,6 +1558,38 @@ QString HelpPanel::markersContent() const
 }
 
 // Conteúdo escrito pelo usuário em help-panel/memories/, montado aqui em HTML.
+QString HelpPanel::ganchosContent() const
+{
+    QString html;
+    html += QStringLiteral("<p>%1</p>").arg(tr(
+        "Um gancho é um trecho que abre uma ponta na história: a carta que ninguém abriu, "
+        "a pergunta que ficou sem resposta, a arma na parede. Os Ganchos guardam essas pontas "
+        "e mostram quais você já fechou e quais ainda estão em aberto, pra nada ficar "
+        "esquecido no caminho."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>1- %1</b><br>%2</p>")
+        .arg(tr("Marcar."),
+             tr("Selecione o trecho no editor e escolha \"Marcar como gancho\" no menu de seleção. "
+                "Dê um nome curto (o Qenna já sugere um) e pronto."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
+        .arg(tr("Cumprir."),
+             tr("Quando escrever o trecho que paga, selecione e escolha \"Cumprimento de gancho\". "
+                "Escolha na lista qual gancho ele cumpre, e o gancho é encerrado. Se o trecho só volta "
+                "a um gancho já cumprido, marque como eco."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>3- %1</b><br>%2</p>")
+        .arg(tr("Acompanhar."),
+             tr("O botão Ganchos, na barra da direita, abre os fios: cada gancho é uma linha que nasce no "
+                "capítulo onde foi plantado. Cumprido, termina num anel. Em aberto, segue tracejado até o "
+                "fim do livro e fica solto. Clique num fio pra ver os dois trechos e ir até eles."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>4- %1</b><br>%2</p>")
+        .arg(tr("Pista falsa."),
+             tr("Plantou de propósito pra enganar o leitor? Marque o gancho como pista falsa. Ele sai das "
+                "pontas soltas e não conta como esquecido."));
+    html += QStringLiteral("<p>%1</p>").arg(tr(
+        "Nada é cobrado: os Ganchos não travam nem avisam sozinhos. Ponta solta no fim do livro "
+        "também pode ser escolha sua."));
+    return html;
+}
+
 QString HelpPanel::memoriesContent() const
 {
     QString html;

@@ -1,6 +1,7 @@
 #include "RenameService.h"
 
 #include "ConstrutorStore.h"
+#include "GanchoStore.h"
 #include "DialogueStore.h"
 #include "ElementsStore.h"
 #include "MapPinsStore.h"
@@ -583,6 +584,7 @@ bool RenameService::apply(const Plan& plan, QString* error) {
     if (!appliedTerms.isEmpty()) {
         if (m_dialogueStore) m_dialogueStore->replaceInTexts(appliedTerms);
         if (m_memoriesStore) m_memoriesStore->replaceInTexts(appliedTerms);
+        if (m_ganchoStore) m_ganchoStore->replaceInTexts(appliedTerms);
         if (m_construtorStore) m_construtorStore->replaceInMentionTexts(appliedTerms);
         if (m_territorioStore) m_territorioStore->replaceInMentionTexts(appliedTerms);
     }
