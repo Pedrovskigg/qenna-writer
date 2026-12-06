@@ -65,7 +65,10 @@ private:
     double headX() const;        // onde a cabeça está, em mm do mundo
     void onKeyPress(int key, Qt::KeyboardModifiers mods, const QString& text);
     void afterKey(const KeyInfo& k);
-    void placePaper();
+    void placePaper(bool scroll = true);
+    // A faixa embaixo que a máquina cobre, recuada ou não (refeita a cada
+    // mudança de tamanho: medida velha deixava texto escondido ou folha vazia).
+    void refreshInset();
     void setShiftTarget(double target, bool animate);
     void applyShift();
     void setLowered(bool on);

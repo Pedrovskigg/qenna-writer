@@ -42,6 +42,12 @@ TypistOverlay::TypistOverlay(QScrollArea* scroll, QWidget* column, SpellEditor* 
 
     editor->installEventFilter(this);
     editor->viewport()->installEventFilter(this);
+    // Outro capítulo na folha: o cabeçalho e a altura mudam, a reserva é refeita.
+    connect(editor, &QTextEdit::textChanged, this, [this]() {
+        if (!m_active) return;
+        QPointer<TypistOverlay> self(this);
+        QTimer::singleShot(0, this, [self]() { if (self) self->refreshInset(); });
+    });
     scroll->viewport()->installEventFilter(this);
     column->installEventFilter(this);
 
@@ -168,6 +174,8 @@ void TypistOverlay::sync()
         // Acabou de entrar no tema: a máquina sobe e a linha vai pro rolo.
         m_lower = m_lowerTarget = 0;
         QTimer::singleShot(0, this, [this]() { afterKey(KeyInfo{ false, false, false, true, QString() }); });
+    } else {
+        refreshInset();
     }
     update();
 }
@@ -190,7 +198,7 @@ void TypistOverlay::rebuildMachine()
 
 void TypistOverlay::paintEvent(QPaintEvent*)
 {
-    if (!m_active || !m_machine.ready()) return;
+    if (!m_active || !m_machine.ready() || !m_rig.valid) return;
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
     p.setRenderHint(QPainter::SmoothPixmapTransform, true);
@@ -357,10 +365,10 @@ void TypistOverlay::applyShift()
 
 // A linha do cursor na altura do rolo: o papel entra por baixo (documento
 // curto ganha respiro em cima) e o texto de baixo some dentro da máquina.
-void TypistOverlay::placePaper()
+void TypistOverlay::placePaper(bool scroll)
 {
     SpellEditor* e = m_editor;
-    if (!e || e->isPageMode()) return;
+    if (!e || e->isPageMode() || !m_rig.valid) return;
     const QPoint edWin = e->mapTo(window(), QPoint(0, 0));
     const QFontMetricsF fm(e->currentFont());
     const double T = m_rig.py - edWin.y() + fm.descent() + 1;
@@ -385,7 +393,15 @@ void TypistOverlay::placePaper()
     const double D = qMax<double>(cr.bottom() + 1 + sv, e->document()->documentMargin() + lineH);
     const int extra = qBound(0, int(T - top0 - D), qMax(0, int(T - top0 - lineH - 4)));
     const int B = qMax(0, h - int(std::lround(T)) - padBottom);
+    if (m_lowerTarget >= 0.5) {
+        // Recuada ela ainda cobre o pé da folha: a reserva embaixo encolhe só o
+        // que ela desceu (antes soltava tudo e o fim do texto ficava atrás dela,
+        // sem ter como rolar até ele). O respiro de cima fica: o papel não pula.
+        e->setTypistInset(e->typistTop(), qMax(0, B - int(std::lround(lowerDistance()))));
+        return;
+    }
     e->setTypistInset(extra, B);
+    if (!scroll) return;
     const int vpH = e->viewport()->height();
     const int want = qMax(0, int(std::lround(D)) - vpH);
     e->verticalScrollBar()->setValue(want);
@@ -402,12 +418,16 @@ void TypistOverlay::setLowered(bool on)
     const double target = on ? 1.0 : 0.0;
     if (qFuzzyCompare(m_lowerTarget + 1, target + 1)) return;
     m_lowerTarget = target;
-    if (on && m_editor && !m_editor->isPageMode()) {
-        // A máquina desce e devolve o texto de baixo (o respiro de cima fica:
-        // o papel não pula).
-        m_editor->setTypistInset(m_editor->typistTop(), -1);
-    }
+    // A máquina desce e devolve o texto que ela não cobre mais.
+    if (on) placePaper(false);
     ensureTicking();
+}
+
+void TypistOverlay::refreshInset()
+{
+    if (!m_active || !m_editor || m_editor->isPageMode()) return;
+    // Só a reserva: rolar aqui tiraria o texto do lugar a cada relayout.
+    placePaper(false);
 }
 
 // ---------------------------------------------------------------- teclado
@@ -630,6 +650,12 @@ bool TypistOverlay::eventFilter(QObject* obj, QEvent* ev)
             if (!m_down.isEmpty()) {
                 m_down.clear();
                 update();
+            }
+            break;
+        case QEvent::Resize:
+            if (m_active) {
+                QPointer<TypistOverlay> self(this);
+                QTimer::singleShot(0, this, [self]() { if (self) self->refreshInset(); });
             }
             break;
         case QEvent::Show:

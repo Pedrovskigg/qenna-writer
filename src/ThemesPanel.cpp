@@ -667,8 +667,11 @@ private:
             // Enquanto a foto grande carrega, a pequena da grade segura a prévia.
             if (bg.isNull()) bg = ImageCache::instance()->get(t.backgroundImage, ImageCache::kThumbCap);
         }
-        const QString key = QStringLiteral("%1|%2|%3x%4@%5|%6").arg(fp).arg(m_scene).arg(width()).arg(height())
-                                .arg(dpr).arg(bg.cacheKey());
+        QString key = QStringLiteral("%1|%2|%3x%4@%5|%6").arg(fp).arg(m_scene).arg(width()).arg(height())
+                          .arg(dpr).arg(bg.cacheKey());
+        // O Typist muda de cara no Personalizar sem mudar de tema: o visual
+        // dele entra na chave, senão a prévia ficava com a máquina antiga.
+        if (t.id == Typist::kThemeId) key += QLatin1Char('|') + Typist::lookKey();
         const auto it = m_cache.constFind(key);
         if (it != m_cache.constEnd()) return it.value();
         QPixmap pm(QSize(qCeil(width() * dpr), qCeil(height() * dpr)));
@@ -2690,6 +2693,15 @@ QWidget* ThemesPanel::buildTypistSection(QWidget* side)
     connect(Typist::Notifier::instance(), &Typist::Notifier::lookChanged, this, [this]() {
         refreshTypist();
         if (m_grid) m_grid->update();
+        // A prévia guarda uma cópia do tema: a cor da folha nova só chega
+        // entregando o tema de novo (o Personalizar não troca de tema).
+        if (m_preview && m_zoomPreview) {
+            const Theme::MiraTheme& cur = Theme::Manager::instance()->current();
+            const Theme::MiraTheme* shown = themeById(shownId());
+            if (!shown) shown = &cur;
+            m_preview->setThemes(cur, *shown);
+            m_zoomPreview->setThemes(cur, *shown);
+        }
         if (m_preview) m_preview->update();
         if (m_zoomPreview) m_zoomPreview->update();
     });
