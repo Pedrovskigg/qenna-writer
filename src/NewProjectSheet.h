@@ -1,10 +1,9 @@
 #pragma once
 // Folha de Novo projeto: tudo numa folha (no lugar das três janelas de antes —
-// template, detalhes, pasta). À esquerda a capa, que abre a capa rápida com o
-// mouse (ver QuickCover); à direita título, autor (lembrado do último
-// projeto), gêneros, sinopse, livro ou roteiro e com o que o projeto começa. A
-// pasta é uma linha no rodapé, lembrando a última usada. Editando a capa, o
-// lado direito dá lugar aos controles dela ("troca de lado").
+// template, detalhes, pasta). À esquerda a capa, que abre o Estúdio da capa
+// rápida com o mouse (ver QuickCover e CoverStudio); à direita título, autor
+// (lembrado do último projeto), gêneros, sinopse, livro ou roteiro e com o
+// que o projeto começa. A pasta é uma linha no rodapé, lembrando a última usada.
 
 #include "QuickCover.h"
 #include "SheetDialog.h"
@@ -17,7 +16,6 @@ class QLineEdit;
 class QStackedWidget;
 class QTextEdit;
 class QuickCoverCanvas;
-class QuickCoverPanel;
 class TagEdit;
 
 class NewProjectSheet : public SheetDialog {
@@ -36,8 +34,8 @@ public:
     void setExisting(const Existing& e);
     // true = a capa não foi mexida: grava a de antes (cover/coverBg/quickCover iguais)
     bool keepsOriginalCover() const { return m_asIs; }
-    // Abre já na capa rápida ("Criar capa" no menu do livro, no menu principal).
-    void openCoverEditor() { setEditing(true); }
+    // Abre já no Estúdio da capa ("Criar capa" no menu do livro, no menu principal).
+    void openCoverEditor() { m_openStudioOnShow = true; }
 
     QString projectName() const;
     QString author() const;
@@ -59,18 +57,17 @@ public slots:
     void accept() override;
 
 protected:
-    void keyPressEvent(QKeyEvent* e) override;
+    void showEvent(QShowEvent* e) override;
 
 private:
-    void setEditing(bool on);
-    void pickImage();
+    void openStudio();
     void loadCover();
-    void exportImage();
     void refreshPath();
     void refreshCanvasTexts();
 
     QuickCover::Spec m_spec;
     bool m_openedOnce = false;
+    bool m_openStudioOnShow = false;
     bool m_editMode = false;
     bool m_asIs = false;             // editando: a capa de antes, intocada
     Existing m_existing;
@@ -81,8 +78,6 @@ private:
     QString m_importPath;
     QWidget* m_pathRow = nullptr;
     QuickCoverCanvas* m_canvas = nullptr;
-    QuickCoverPanel* m_panel = nullptr;
-    QLabel* m_canvasHint = nullptr;
     QStackedWidget* m_right = nullptr;
     QLineEdit* m_title = nullptr;
     QLineEdit* m_author = nullptr;

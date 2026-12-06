@@ -3676,6 +3676,779 @@ Questa azione non può essere annullata.</translation>
     </message>
 </context>
 <context>
+    <name>CoverStudio</name>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="371"/>
+        <location filename="../src/CoverStudio.cpp" line="427"/>
+        <source>Capa rápida</source>
+        <translation>Copertina rapida</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="431"/>
+        <source>Estúdio</source>
+        <translation>Studio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="449"/>
+        <source>Desfazer (Ctrl+Z)</source>
+        <translation>Annulla (Ctrl+Z)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="450"/>
+        <source>Refazer (Ctrl+Y)</source>
+        <translation>Ripeti (Ctrl+Y)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="468"/>
+        <source>Salvar como imagem</source>
+        <translation>Salva come immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="471"/>
+        <source>Cancelar</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="473"/>
+        <source>Pronto</source>
+        <translation>Fatto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="492"/>
+        <location filename="../src/CoverStudio.cpp" line="1260"/>
+        <source>Modelos</source>
+        <translation>Modelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="493"/>
+        <source>Títulos</source>
+        <translation>Titoli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="494"/>
+        <location filename="../src/CoverStudio.cpp" line="1262"/>
+        <source>Fotos</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="495"/>
+        <location filename="../src/CoverStudio.cpp" line="797"/>
+        <location filename="../src/CoverStudio.cpp" line="1263"/>
+        <location filename="../src/CoverStudio.cpp" line="1493"/>
+        <location filename="../src/CoverStudio.cpp" line="1966"/>
+        <source>Texto</source>
+        <translation>Testo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="496"/>
+        <source>Símbolo</source>
+        <translation>Simbolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="497"/>
+        <location filename="../src/CoverStudio.cpp" line="801"/>
+        <location filename="../src/CoverStudio.cpp" line="1967"/>
+        <location filename="../src/CoverStudio.cpp" line="1971"/>
+        <source>Forma</source>
+        <translation>Forma</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="498"/>
+        <location filename="../src/CoverStudio.cpp" line="803"/>
+        <location filename="../src/CoverStudio.cpp" line="1266"/>
+        <location filename="../src/CoverStudio.cpp" line="1974"/>
+        <source>Imagem</source>
+        <translation>Immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="499"/>
+        <source>Ajustes</source>
+        <translation>Impostazioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="500"/>
+        <location filename="../src/CoverStudio.cpp" line="1268"/>
+        <source>Camadas</source>
+        <translation>Livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="786"/>
+        <source>%1 na capa</source>
+        <translation>%1 sulla copertina</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="793"/>
+        <source>Título</source>
+        <translation>Titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="794"/>
+        <source>Autor</source>
+        <translation>Autore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="795"/>
+        <source>Símbolo %1</source>
+        <translation>Simbolo %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="856"/>
+        <source>Pouco contraste com a foto nesse ponto (%1:1). Um contorno, uma sombra ou o degradê resolvem.</source>
+        <translation>Poco contrasto con la foto in questo punto (%1:1). Un contorno, un&apos;ombra o la sfumatura risolvono.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="902"/>
+        <source>Guardar as mudanças da capa?</source>
+        <translation>Salvare le modifiche alla copertina?</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="913"/>
+        <source>Salvar capa como imagem</source>
+        <translation>Salva copertina come immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="915"/>
+        <source>PNG (*.png)</source>
+        <translation>PNG (*.png)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="919"/>
+        <source>Capa salva em %1</source>
+        <translation>Copertina salvata in %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="925"/>
+        <source>Escolher foto da capa</source>
+        <translation>Scegli la foto della copertina</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="926"/>
+        <location filename="../src/CoverStudio.cpp" line="942"/>
+        <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
+        <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="941"/>
+        <source>Escolher imagem</source>
+        <translation>Scegli immagine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1084"/>
+        <source>Cores da foto</source>
+        <translation>Colori della foto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1261"/>
+        <source>Estilos de título</source>
+        <translation>Stili del titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1264"/>
+        <source>Símbolos</source>
+        <translation>Simboli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1265"/>
+        <source>Formas</source>
+        <translation>Forme</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1267"/>
+        <source>Ajustes do fundo</source>
+        <translation>Impostazioni dello sfondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1290"/>
+        <source>Cada modelo troca fonte, posição e efeitos do título e do autor, na sua foto. O texto e o que você adicionou ficam.</source>
+        <translation>Ogni modello cambia font, posizione ed effetti del titolo e dell&apos;autore, sulla tua foto. Il testo e ciò che hai aggiunto restano.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1311"/>
+        <source>Modelo %1 aplicado · Ctrl+Z desfaz</source>
+        <translation>Modello %1 applicato · Ctrl+Z annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1343"/>
+        <source>Escolha um texto na capa pra trocar o estilo dele.</source>
+        <translation>Scegli un testo sulla copertina per cambiarne lo stile.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1348"/>
+        <source>Um clique troca fonte, cor e efeitos do &lt;b&gt;título&lt;/b&gt;. O texto e o lugar ficam.</source>
+        <translation>Un clic cambia font, colore ed effetti del &lt;b&gt;titolo&lt;/b&gt;. Il testo e la posizione restano.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1349"/>
+        <source>Um clique troca fonte, cor e efeitos do &lt;b&gt;texto escolhido&lt;/b&gt;. O texto e o lugar ficam.</source>
+        <translation>Un clic cambia font, colore ed effetti del &lt;b&gt;testo scelto&lt;/b&gt;. Il testo e la posizione restano.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1368"/>
+        <source>%1 · Ctrl+Z desfaz</source>
+        <translation>%1 · Ctrl+Z annulla</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1426"/>
+        <source>Do computador</source>
+        <translation>Dal computer</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1435"/>
+        <source>Sem foto:</source>
+        <translation>Senza foto:</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1437"/>
+        <source>Capa só com uma cor de fundo</source>
+        <translation>Copertina solo con un colore di sfondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1440"/>
+        <source>Cor de fundo</source>
+        <translation>Colore di sfondo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1443"/>
+        <source>As fotos dos temas não foram encontradas.</source>
+        <translation>Le foto dei temi non sono state trovate.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1444"/>
+        <source>%1 fotos dos temas, livres de direitos</source>
+        <translation>%1 foto dei temi, libere da diritti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1490"/>
+        <source>Clique pra pôr um texto na capa. Depois é só arrastar, escrever e escolher o estilo.</source>
+        <translation>Clicca per mettere un testo sulla copertina. Poi basta trascinare, scrivere e scegliere lo stile.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1494"/>
+        <source>Subtítulo</source>
+        <translation>Sottotitolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1494"/>
+        <source>Um romance</source>
+        <translation>Un romanzo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1495"/>
+        <source>Frase de capa</source>
+        <translation>Frase di copertina</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1495"/>
+        <source>Uma frase que prende o leitor</source>
+        <translation>Una frase che cattura il lettore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1496"/>
+        <source>Série ou volume</source>
+        <translation>Serie o volume</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1496"/>
+        <source>Livro um</source>
+        <translation>Libro uno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1535"/>
+        <source>Clique num símbolo pra pôr na capa. Ele ganha cor e acabamento como um texto.</source>
+        <translation>Clicca su un simbolo per metterlo sulla copertina. Riceve colore e finitura come un testo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1572"/>
+        <source>Clique numa forma pra pôr na capa: faixa, moldura, selo, fio. Ela ganha cor, contorno e acabamento.</source>
+        <translation>Clicca su una forma per metterla sulla copertina: fascia, cornice, sigillo, filetto. Riceve colore, contorno e finitura.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1617"/>
+        <source>Um PNG com fundo transparente fica por cima da foto: brasão, assinatura, ilustração, o selo de uma editora.</source>
+        <translation>Un PNG con sfondo trasparente sta sopra la foto: stemma, firma, illustrazione, il marchio di un editore.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1621"/>
+        <source>Escolher imagem do computador</source>
+        <translation>Scegli immagine dal computer</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/CoverStudio.cpp" line="1632"/>
+        <source>Na capa: %n imagem(ns). Escolha uma na capa ou nas Camadas pra mexer.</source>
+        <translation>
+            <numerusform>Sulla copertina: %n immagine. Sceglila sulla copertina o in Livelli per modificarla.</numerusform>
+            <numerusform>Sulla copertina: %n immagini. Scegline una sulla copertina o in Livelli per modificarla.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1656"/>
+        <source>Foto</source>
+        <translation>Foto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1657"/>
+        <source>Zoom</source>
+        <translation>Zoom</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1658"/>
+        <source>Foco ↔</source>
+        <translation>Fuoco ↔</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1659"/>
+        <source>Foco ↕</source>
+        <translation>Fuoco ↕</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1694"/>
+        <source>Filtro</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1696"/>
+        <location filename="../src/CoverStudio.cpp" line="2364"/>
+        <source>Brilho</source>
+        <translation>Luminosità</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1697"/>
+        <source>Contraste</source>
+        <translation>Contrasto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1698"/>
+        <source>Saturação</source>
+        <translation>Saturazione</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1699"/>
+        <source>Temperatura</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1702"/>
+        <source>Zoom, foco e filtros aparecem quando a capa tem foto (gaveta Fotos).</source>
+        <translation>Zoom, fuoco e filtri compaiono quando la copertina ha una foto (cassetto Foto).</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1707"/>
+        <location filename="../src/CoverStudio.cpp" line="2248"/>
+        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <source>Degradê</source>
+        <translation>Sfumatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1708"/>
+        <source>Nenhum</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1708"/>
+        <source>Embaixo</source>
+        <translation>In basso</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1709"/>
+        <source>Em cima</source>
+        <translation>In alto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1709"/>
+        <source>Os dois</source>
+        <translation>Entrambi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1710"/>
+        <source>Vinheta</source>
+        <translation>Vignettatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1711"/>
+        <location filename="../src/CoverStudio.cpp" line="1723"/>
+        <location filename="../src/CoverStudio.cpp" line="1932"/>
+        <location filename="../src/CoverStudio.cpp" line="2251"/>
+        <location filename="../src/CoverStudio.cpp" line="2258"/>
+        <location filename="../src/CoverStudio.cpp" line="2312"/>
+        <source>Cor</source>
+        <translation>Colore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1711"/>
+        <source>Cor do degradê</source>
+        <translation>Colore della sfumatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1712"/>
+        <location filename="../src/CoverStudio.cpp" line="2245"/>
+        <source>Força</source>
+        <translation>Intensità</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1713"/>
+        <location filename="../src/CoverStudio.cpp" line="1717"/>
+        <location filename="../src/CoverStudio.cpp" line="2242"/>
+        <location filename="../src/CoverStudio.cpp" line="2326"/>
+        <location filename="../src/CoverStudio.cpp" line="2365"/>
+        <source>Tamanho</source>
+        <translation>Dimensione</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1715"/>
+        <source>Grão</source>
+        <translation>Grana</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1716"/>
+        <source>Quanto</source>
+        <translation>Quantità</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1719"/>
+        <source>Moldura</source>
+        <translation>Cornice</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1720"/>
+        <source>Sem moldura</source>
+        <translation>Senza cornice</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1720"/>
+        <source>Com moldura</source>
+        <translation>Con cornice</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1723"/>
+        <source>Cor da moldura</source>
+        <translation>Colore della cornice</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1724"/>
+        <location filename="../src/CoverStudio.cpp" line="2318"/>
+        <location filename="../src/CoverStudio.cpp" line="2357"/>
+        <source>Espessura</source>
+        <translation>Spessore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1725"/>
+        <source>Margem</source>
+        <translation>Margine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1736"/>
+        <source>De cima pra baixo, como na capa. Arraste pra mudar a ordem; duplo clique renomeia.</source>
+        <translation>Dall&apos;alto in basso, come sulla copertina. Trascina per cambiare l&apos;ordine; doppio clic rinomina.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1817"/>
+        <source>cor</source>
+        <translation>colore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1817"/>
+        <source>foto</source>
+        <translation>foto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1818"/>
+        <source>degradê</source>
+        <translation>sfumatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1819"/>
+        <source>grão</source>
+        <translation>grana</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1820"/>
+        <source>moldura</source>
+        <translation>cornice</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1821"/>
+        <source>Fundo: %1</source>
+        <translation>Sfondo: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1840"/>
+        <source>Pra frente</source>
+        <translation>Porta avanti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1841"/>
+        <source>Pra trás</source>
+        <translation>Porta indietro</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1842"/>
+        <location filename="../src/CoverStudio.cpp" line="1990"/>
+        <source>Duplicar (Ctrl+D)</source>
+        <translation>Duplica (Ctrl+D)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1903"/>
+        <source>Fonte</source>
+        <translation>Carattere</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1915"/>
+        <source>Menor</source>
+        <translation>Più piccolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1921"/>
+        <source>Maior</source>
+        <translation>Più grande</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1950"/>
+        <source>Negrito</source>
+        <translation>Grassetto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1951"/>
+        <source>Itálico</source>
+        <translation>Corsivo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1952"/>
+        <source>Tudo maiúsculo</source>
+        <translation>Tutto maiuscolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1953"/>
+        <source>Alinhamento</source>
+        <translation>Allineamento</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1966"/>
+        <location filename="../src/CoverStudio.cpp" line="1969"/>
+        <location filename="../src/CoverStudio.cpp" line="1971"/>
+        <source>Acabamento</source>
+        <translation>Finitura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1967"/>
+        <location filename="../src/CoverStudio.cpp" line="1969"/>
+        <location filename="../src/CoverStudio.cpp" line="1972"/>
+        <location filename="../src/CoverStudio.cpp" line="1974"/>
+        <source>Efeitos</source>
+        <translation>Effetti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1969"/>
+        <location filename="../src/CoverStudio.cpp" line="2262"/>
+        <location filename="../src/CoverStudio.cpp" line="2321"/>
+        <location filename="../src/CoverStudio.cpp" line="2327"/>
+        <source>Girar</source>
+        <translation>Ruota</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1972"/>
+        <source>Posição</source>
+        <translation>Posizione</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1993"/>
+        <source>Título e autor não saem; esconda nas Camadas</source>
+        <translation>Titolo e autore non si tolgono; nascondili in Livelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1993"/>
+        <source>Apagar (Delete)</source>
+        <translation>Elimina (Canc)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2031"/>
+        <source>Fechar (Esc)</source>
+        <translation>Chiudi (Esc)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2135"/>
+        <location filename="../src/CoverStudio.cpp" line="2215"/>
+        <source>buscar fonte (%1)</source>
+        <translation>cerca carattere (%1)</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2209"/>
+        <source>É o título do projeto. Enter quebra a linha só na capa.</source>
+        <translation>È il titolo del progetto. Invio va a capo solo sulla copertina.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2210"/>
+        <source>É o autor do projeto. Enter quebra a linha só na capa.</source>
+        <translation>È l&apos;autore del progetto. Invio va a capo solo sulla copertina.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2238"/>
+        <source>Sem sublinhado</source>
+        <translation>Senza sottolineatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2238"/>
+        <source>Sublinhado</source>
+        <translation>Sottolineato</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2248"/>
+        <source>Cor sólida</source>
+        <translation>Colore pieno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2253"/>
+        <location filename="../src/CoverStudio.cpp" line="2314"/>
+        <source>Segunda cor</source>
+        <translation>Secondo colore</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2254"/>
+        <location filename="../src/CoverStudio.cpp" line="2315"/>
+        <source>Direção</source>
+        <translation>Direzione</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2257"/>
+        <source>O metal usa a cor do texto.</source>
+        <translation>Il metallo usa il colore del testo.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2257"/>
+        <source>O metal tem a cor dele.</source>
+        <translation>Il metallo ha il suo colore.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2264"/>
+        <source>Deitado</source>
+        <translation>Orizzontale</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2264"/>
+        <source>Em pé</source>
+        <translation>In piedi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2268"/>
+        <source>Curva</source>
+        <translation>Curva</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <source>reto</source>
+        <translation>dritto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <source>arco</source>
+        <translation>arco</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <source>tigela</source>
+        <translation>coppa</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2273"/>
+        <source>Entrelinha</source>
+        <translation>Interlinea</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2274"/>
+        <source>Espaço letras</source>
+        <translation>Spaziatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2275"/>
+        <location filename="../src/CoverStudio.cpp" line="2322"/>
+        <source>Largura</source>
+        <translation>Larghezza</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2277"/>
+        <location filename="../src/CoverStudio.cpp" line="2324"/>
+        <location filename="../src/CoverStudio.cpp" line="2353"/>
+        <source>Opacidade</source>
+        <translation>Opacità</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <source>Cheia</source>
+        <translation>Piena</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <source>Vazada</source>
+        <translation>Vuota</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2317"/>
+        <location filename="../src/CoverStudio.cpp" line="2356"/>
+        <source>Contorno</source>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2317"/>
+        <location filename="../src/CoverStudio.cpp" line="2356"/>
+        <source>Cor do contorno</source>
+        <translation>Colore del contorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2319"/>
+        <source>Cantos</source>
+        <translation>Angoli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2323"/>
+        <source>Altura</source>
+        <translation>Altezza</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2332"/>
+        <source>Espelhar</source>
+        <translation>Specchia</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2349"/>
+        <source>Espelhar na horizontal</source>
+        <translation>Rifletti in orizzontale</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2350"/>
+        <source>Espelhar na vertical</source>
+        <translation>Rifletti in verticale</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2360"/>
+        <source>Sombra</source>
+        <translation>Ombra</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2360"/>
+        <source>Cor da sombra</source>
+        <translation>Colore dell&apos;ombra</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2361"/>
+        <source>Desfoque</source>
+        <translation>Sfocatura</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2362"/>
+        <source>Distância ↔</source>
+        <translation>Distanza ↔</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2363"/>
+        <source>Distância ↕</source>
+        <translation>Distanza ↕</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2364"/>
+        <source>Cor do brilho</source>
+        <translation>Colore del bagliore</translation>
+    </message>
+</context>
+<context>
     <name>CriadorMap</name>
     <message>
         <location filename="../src/CriadorMap.cpp" line="182"/>
@@ -19517,201 +20290,193 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
 <context>
     <name>NewProjectSheet</name>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="62"/>
+        <location filename="../src/NewProjectSheet.cpp" line="65"/>
         <source>+ gênero</source>
         <translation>+ genere</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="112"/>
+        <location filename="../src/NewProjectSheet.cpp" line="115"/>
         <source>Tirar</source>
         <translation>Togli</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="139"/>
-        <location filename="../src/NewProjectSheet.cpp" line="438"/>
+        <location filename="../src/NewProjectSheet.cpp" line="142"/>
         <source>Novo projeto</source>
         <translation>Nuovo progetto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="161"/>
         <source>clique num texto pra editar · arraste pra mover</source>
-        <translation>clicca su un testo per modificarlo · trascina per spostarlo</translation>
+        <translation type="vanished">clicca su un testo per modificarlo · trascina per spostarlo</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="180"/>
+        <location filename="../src/NewProjectSheet.cpp" line="177"/>
         <source>Título do projeto</source>
         <translation>Titolo del progetto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="192"/>
+        <location filename="../src/NewProjectSheet.cpp" line="189"/>
         <source>Ex: Maria Silva</source>
         <translation>Es.: Maria Silva</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="199"/>
+        <location filename="../src/NewProjectSheet.cpp" line="196"/>
         <source>do último projeto</source>
         <translation>dall&apos;ultimo progetto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="207"/>
+        <location filename="../src/NewProjectSheet.cpp" line="204"/>
         <source>Autor</source>
         <translation>Autore</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="209"/>
+        <location filename="../src/NewProjectSheet.cpp" line="206"/>
         <source>Gêneros</source>
         <translation>Generi</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="211"/>
+        <location filename="../src/NewProjectSheet.cpp" line="208"/>
         <source>Escreva uma breve sinopse…</source>
         <translation>Scrivi una breve sinossi…</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="212"/>
+        <location filename="../src/NewProjectSheet.cpp" line="209"/>
         <source>Sinopse (opcional)</source>
         <translation>Sinossi (facoltativa)</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="220"/>
+        <location filename="../src/NewProjectSheet.cpp" line="217"/>
         <source>Livro</source>
         <translation>Libro</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="220"/>
+        <location filename="../src/NewProjectSheet.cpp" line="217"/>
         <source>Roteiro</source>
         <translation>Sceneggiatura</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="219"/>
+        <location filename="../src/NewProjectSheet.cpp" line="216"/>
         <source>É um</source>
         <translation>È un</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="278"/>
+        <location filename="../src/NewProjectSheet.cpp" line="275"/>
         <source>Em branco</source>
         <translation>Vuoto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="278"/>
+        <location filename="../src/NewProjectSheet.cpp" line="275"/>
         <source>Com gavetas básicas</source>
         <translation>Con cassetti di base</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="278"/>
+        <location filename="../src/NewProjectSheet.cpp" line="275"/>
         <source>Completo</source>
         <translation>Completo</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="277"/>
+        <location filename="../src/NewProjectSheet.cpp" line="274"/>
         <source>Começa</source>
         <translation>Inizia</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="243"/>
+        <location filename="../src/NewProjectSheet.cpp" line="240"/>
         <source>Já tem o roteiro em outro programa? Traga o arquivo Fountain.</source>
         <translation>Hai già la sceneggiatura in un altro programma? Porta qui il file Fountain.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="244"/>
+        <location filename="../src/NewProjectSheet.cpp" line="241"/>
         <source>escolher arquivo</source>
         <translation>scegli file</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="249"/>
+        <location filename="../src/NewProjectSheet.cpp" line="246"/>
         <source>%1 · %2 cenas · %3 personagens</source>
         <translation>%1 · %2 scene · %3 personaggi</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="251"/>
+        <location filename="../src/NewProjectSheet.cpp" line="248"/>
         <source>tirar</source>
         <translation>togli</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="256"/>
+        <location filename="../src/NewProjectSheet.cpp" line="253"/>
         <source>Trazer roteiro</source>
         <translation>Importa sceneggiatura</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="257"/>
+        <location filename="../src/NewProjectSheet.cpp" line="254"/>
         <source>Roteiro Fountain (*.fountain *.spmd *.txt)</source>
         <translation>Sceneggiatura Fountain (*.fountain *.spmd *.txt)</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="293"/>
+        <location filename="../src/NewProjectSheet.cpp" line="290"/>
         <source>Projeto limpo, sem gavetas prontas. Dá pra criar depois.</source>
         <translation>Progetto pulito, senza cassetti pronti. Puoi crearli dopo.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="294"/>
+        <location filename="../src/NewProjectSheet.cpp" line="291"/>
         <source>Planejamento, Personagens, Cenários, Objetos e Notas. Dá pra mudar depois.</source>
         <translation>Pianificazione, Personaggi, Ambientazioni, Oggetti e Note. Puoi cambiarlo dopo.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="295"/>
+        <location filename="../src/NewProjectSheet.cpp" line="292"/>
         <source>Lore, base de dados, pesquisa e planejamento detalhado. Dá pra mudar depois.</source>
         <translation>Lore, database, ricerca e pianificazione dettagliata. Puoi cambiarlo dopo.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="314"/>
+        <location filename="../src/NewProjectSheet.cpp" line="301"/>
         <source>Criar projeto</source>
         <translation>Crea progetto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="345"/>
+        <location filename="../src/NewProjectSheet.cpp" line="332"/>
         <source>trocar</source>
         <translation>cambia</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="349"/>
+        <location filename="../src/NewProjectSheet.cpp" line="336"/>
         <source>Onde salvar o projeto?</source>
         <translation>Dove salvare il progetto?</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="380"/>
+        <location filename="../src/NewProjectSheet.cpp" line="367"/>
+        <location filename="../src/NewProjectSheet.cpp" line="428"/>
         <source>Título</source>
         <translation>Titolo</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="437"/>
         <source>Editar projeto · capa rápida</source>
-        <translation>Modifica progetto · copertina rapida</translation>
+        <translation type="vanished">Modifica progetto · copertina rapida</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="437"/>
-        <location filename="../src/NewProjectSheet.cpp" line="498"/>
+        <location filename="../src/NewProjectSheet.cpp" line="472"/>
         <source>Editar projeto</source>
         <translation>Modifica progetto</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="438"/>
         <source>Novo projeto · capa rápida</source>
-        <translation>Nuovo progetto · copertina rapida</translation>
+        <translation type="vanished">Nuovo progetto · copertina rapida</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="456"/>
-        <location filename="../src/NewProjectSheet.cpp" line="471"/>
+        <location filename="../src/NewProjectSheet.cpp" line="458"/>
         <source>Escolher imagem da capa</source>
         <translation>Scegli l&apos;immagine di copertina</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="457"/>
-        <location filename="../src/NewProjectSheet.cpp" line="472"/>
+        <location filename="../src/NewProjectSheet.cpp" line="459"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="485"/>
         <source>Salvar capa como imagem</source>
-        <translation>Salva copertina come immagine</translation>
+        <translation type="vanished">Salva copertina come immagine</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="487"/>
         <source>PNG (*.png)</source>
-        <translation>PNG (*.png)</translation>
+        <translation type="vanished">PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="499"/>
+        <location filename="../src/NewProjectSheet.cpp" line="473"/>
         <source>Salvar</source>
         <translation>Salva</translation>
     </message>
@@ -29196,7 +29961,7 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
     </message>
     <message>
         <location filename="../src/NewProjectFlow.cpp" line="29"/>
-        <location filename="../src/NewProjectSheet.cpp" line="41"/>
+        <location filename="../src/NewProjectSheet.cpp" line="44"/>
         <source>Novo Projeto</source>
         <translation>Nuovo Progetto</translation>
     </message>
@@ -29243,18 +30008,243 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
     </message>
 </context>
 <context>
+    <name>QuickCover</name>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="844"/>
+        <source>Texto</source>
+        <translation>Testo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1380"/>
+        <location filename="../src/QuickCover.cpp" line="1395"/>
+        <source>Thriller</source>
+        <translation>Thriller</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1381"/>
+        <location filename="../src/QuickCover.cpp" line="1396"/>
+        <source>Romance</source>
+        <translation>Romance</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1382"/>
+        <source>Fantasia</source>
+        <translation>Fantasy</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1383"/>
+        <source>Literário</source>
+        <translation>Letterario</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1384"/>
+        <source>Ficção científica</source>
+        <translation>Fantascienza</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1385"/>
+        <source>Terror</source>
+        <translation>Horror</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1386"/>
+        <source>Minimalista</source>
+        <translation>Minimalista</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1387"/>
+        <source>Título de lado</source>
+        <translation>Titolo di lato</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1391"/>
+        <source>Dourado em arco</source>
+        <translation>Dorato ad arco</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1392"/>
+        <source>Entalhado na pedra</source>
+        <translation>Inciso nella pietra</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1393"/>
+        <source>Relevo clássico</source>
+        <translation>Rilievo classico</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1394"/>
+        <source>Neon</source>
+        <translation>Neon</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1397"/>
+        <source>Prata fria</source>
+        <translation>Argento freddo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1398"/>
+        <source>Gótico</source>
+        <translation>Gotico</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1399"/>
+        <source>Máquina de escrever</source>
+        <translation>Macchina da scrivere</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1400"/>
+        <source>Só o contorno</source>
+        <translation>Solo il contorno</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1401"/>
+        <source>Cobre medieval</source>
+        <translation>Rame medievale</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1402"/>
+        <source>Degradê de pôr do sol</source>
+        <translation>Sfumatura del tramonto</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1508"/>
+        <source>Detalhe do modelo</source>
+        <translation>Dettaglio del modello</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1547"/>
+        <source>Nenhum</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1547"/>
+        <source>Relevo</source>
+        <translation>Rilievo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1548"/>
+        <source>Entalhe</source>
+        <translation>Incisione</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1548"/>
+        <source>Laser</source>
+        <translation>Laser</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1549"/>
+        <source>Ouro</source>
+        <translation>Oro</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1549"/>
+        <source>Prata</source>
+        <translation>Argento</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1550"/>
+        <source>Cobre</source>
+        <translation>Rame</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1550"/>
+        <source>Metal na cor</source>
+        <translation>Metallo a colore</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1557"/>
+        <source>Original</source>
+        <translation>Originale</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1557"/>
+        <source>P&amp;B</source>
+        <translation>B/N</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1558"/>
+        <source>P&amp;B quente</source>
+        <translation>B/N caldo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1558"/>
+        <source>Sépia</source>
+        <translation>Seppia</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1559"/>
+        <source>Vintage</source>
+        <translation>Vintage</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1559"/>
+        <source>Desbotado</source>
+        <translation>Sbiadito</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1560"/>
+        <source>Quente</source>
+        <translation>Caldo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1560"/>
+        <source>Frio</source>
+        <translation>Freddo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1561"/>
+        <source>Noir</source>
+        <translation>Noir</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1561"/>
+        <source>Dramático</source>
+        <translation>Drammatico</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1562"/>
+        <source>Negativo</source>
+        <translation>Negativo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1569"/>
+        <source>Retângulo</source>
+        <translation>Rettangolo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1569"/>
+        <source>Círculo</source>
+        <translation>Cerchio</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1570"/>
+        <source>Triângulo</source>
+        <translation>Triangolo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1570"/>
+        <source>Losango</source>
+        <translation>Rombo</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1571"/>
+        <source>Linha</source>
+        <translation>Linea</translation>
+    </message>
+</context>
+<context>
     <name>QuickCoverCanvas</name>
     <message>
         <source>Capa rápida</source>
         <translation type="vanished">Copertina rapida</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="284"/>
+        <location filename="../src/QuickCoverWidgets.cpp" line="193"/>
         <source>CAPA RÁPIDA</source>
         <translation>COPERTINA RAPIDA</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="285"/>
+        <location filename="../src/QuickCoverWidgets.cpp" line="194"/>
         <source>CARREGAR CAPA</source>
         <translation>CARICA COPERTINA</translation>
     </message>
@@ -29262,226 +30252,180 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
 <context>
     <name>QuickCoverPanel</name>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="393"/>
         <source>Foto</source>
-        <translation>Foto</translation>
+        <translation type="vanished">Foto</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="393"/>
         <source>Degradê</source>
-        <translation>Sfumatura</translation>
+        <translation type="vanished">Sfumatura</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="393"/>
         <source>Grão</source>
-        <translation>Grana</translation>
+        <translation type="vanished">Grana</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="393"/>
         <source>Texto</source>
-        <translation>Testo</translation>
+        <translation type="vanished">Testo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="429"/>
         <source>Salvar como imagem</source>
-        <translation>Salva come immagine</translation>
+        <translation type="vanished">Salva come immagine</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="430"/>
         <source>Salvar a capa como imagem (PNG, 1600×2400)</source>
-        <translation>Salva la copertina come immagine (PNG, 1600×2400)</translation>
+        <translation type="vanished">Salva la copertina come immagine (PNG, 1600×2400)</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="438"/>
         <source>Pronto</source>
-        <translation>Fatto</translation>
+        <translation type="vanished">Fatto</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="478"/>
         <source>Sem foto, só cor:</source>
-        <translation>Senza foto, solo colore:</translation>
+        <translation type="vanished">Senza foto, solo colore:</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="483"/>
         <source>Cor da capa</source>
-        <translation>Colore della copertina</translation>
+        <translation type="vanished">Colore della copertina</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="484"/>
         <source>Cor de fundo (sem foto)</source>
-        <translation>Colore di sfondo (senza foto)</translation>
+        <translation type="vanished">Colore di sfondo (senza foto)</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="498"/>
         <source>Usar uma imagem do computador</source>
-        <translation>Usa un&apos;immagine dal computer</translation>
+        <translation type="vanished">Usa un&apos;immagine dal computer</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="507"/>
         <source>1 foto dos temas</source>
-        <translation>1 foto dei temi</translation>
+        <translation type="vanished">1 foto dei temi</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="508"/>
         <source>%1 fotos dos temas</source>
-        <translation>%1 foto dei temi</translation>
+        <translation type="vanished">%1 foto dei temi</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="589"/>
         <source>Nenhum</source>
-        <translation>Nessuno</translation>
+        <translation type="vanished">Nessuno</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="589"/>
         <source>Embaixo</source>
-        <translation>In basso</translation>
+        <translation type="vanished">In basso</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="589"/>
         <source>Em cima</source>
-        <translation>In alto</translation>
+        <translation type="vanished">In alto</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="589"/>
         <source>Os dois</source>
-        <translation>Entrambi</translation>
+        <translation type="vanished">Entrambi</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="589"/>
         <source>Vinheta</source>
-        <translation>Vignettatura</translation>
+        <translation type="vanished">Vignettatura</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="615"/>
         <source>escuro</source>
-        <translation>scuro</translation>
+        <translation type="vanished">scuro</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="616"/>
         <source>claro</source>
-        <translation>chiaro</translation>
+        <translation type="vanished">chiaro</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="663"/>
         <source>força</source>
-        <translation>intensità</translation>
+        <translation type="vanished">intensità</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="664"/>
-        <location filename="../src/QuickCoverWidgets.cpp" line="708"/>
         <source>tamanho</source>
-        <translation>dimensione</translation>
+        <translation type="vanished">dimensione</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="665"/>
         <source>O mesmo degradê do fundo dos temas.</source>
-        <translation>La stessa sfumatura dello sfondo dei temi.</translation>
+        <translation type="vanished">La stessa sfumatura dello sfondo dei temi.</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="707"/>
         <source>quanto</source>
-        <translation>quantità</translation>
+        <translation type="vanished">quantità</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="709"/>
         <source>Fino é película; grande vira mancha (perolado, feltro, pedra). O mesmo grão dos temas.</source>
-        <translation>Fine è pellicola; grande diventa macchia (perlato, feltro, pietra). La stessa grana dei temi.</translation>
+        <translation type="vanished">Fine è pellicola; grande diventa macchia (perlato, feltro, pietra). La stessa grana dei temi.</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="734"/>
         <source>+ texto</source>
-        <translation>+ testo</translation>
+        <translation type="vanished">+ testo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="735"/>
         <source>Uma linha a mais na capa (série, frase de efeito)</source>
-        <translation>Una riga in più sulla copertina (serie, slogan)</translation>
+        <translation type="vanished">Una riga in più sulla copertina (serie, slogan)</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="742"/>
         <source>Livro um</source>
-        <translation>Libro uno</translation>
+        <translation type="vanished">Libro uno</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="768"/>
         <source>remover</source>
-        <translation>rimuovi</translation>
+        <translation type="vanished">rimuovi</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="769"/>
         <source>Tirar este texto da capa</source>
-        <translation>Togli questo testo dalla copertina</translation>
+        <translation type="vanished">Togli questo testo dalla copertina</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="816"/>
         <source>Negrito</source>
-        <translation>Grassetto</translation>
+        <translation type="vanished">Grassetto</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="817"/>
         <source>Itálico</source>
-        <translation>Corsivo</translation>
+        <translation type="vanished">Corsivo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="818"/>
         <source>Sublinhado</source>
-        <translation>Sottolineato</translation>
+        <translation type="vanished">Sottolineato</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="824"/>
         <source>Menor</source>
-        <translation>Più piccolo</translation>
+        <translation type="vanished">Più piccolo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="825"/>
         <source>Maior</source>
-        <translation>Più grande</translation>
+        <translation type="vanished">Più grande</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="831"/>
-        <location filename="../src/QuickCoverWidgets.cpp" line="832"/>
         <source>Cor do texto</source>
-        <translation>Colore del testo</translation>
+        <translation type="vanished">Colore del testo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="861"/>
         <source>buscar fonte (%1)</source>
-        <translation>cerca carattere (%1)</translation>
+        <translation type="vanished">cerca carattere (%1)</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="925"/>
         <source>título</source>
-        <translation>titolo</translation>
+        <translation type="vanished">titolo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="926"/>
         <source>autor</source>
-        <translation>autore</translation>
+        <translation type="vanished">autore</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="926"/>
         <source>texto seu</source>
-        <translation>testo tuo</translation>
+        <translation type="vanished">testo tuo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="927"/>
         <source>Editando: &lt;b style=&apos;color:%1&apos;&gt;%2&lt;/b&gt;</source>
-        <translation>Stai modificando: &lt;b style=&apos;color:%1&apos;&gt;%2&lt;/b&gt;</translation>
+        <translation type="vanished">Stai modificando: &lt;b style=&apos;color:%1&apos;&gt;%2&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="928"/>
         <source>Clique num texto da capa pra trocar</source>
-        <translation>Clicca su un testo della copertina per cambiare</translation>
+        <translation type="vanished">Clicca su un testo della copertina per cambiare</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="937"/>
         <source>Enter quebra a linha</source>
-        <translation>Invio va a capo</translation>
+        <translation type="vanished">Invio va a capo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCoverWidgets.cpp" line="938"/>
         <source>É o mesmo %1 da folha. Enter quebra a linha só na capa.</source>
-        <translation>È lo stesso %1 del foglio. Invio va a capo solo in copertina.</translation>
+        <translation type="vanished">È lo stesso %1 del foglio. Invio va a capo solo in copertina.</translation>
     </message>
     <message>
         <source>É o mesmo %1 da folha</source>

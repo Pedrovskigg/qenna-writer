@@ -397,6 +397,10 @@ qt_add_executable(qenna-writer
     src/QuickCover.h
     src/QuickCoverWidgets.cpp
     src/QuickCoverWidgets.h
+    src/CoverStage.cpp
+    src/CoverStage.h
+    src/CoverStudio.cpp
+    src/CoverStudio.h
     src/QuickSavePopup.cpp
     src/WindowChrome.cpp
     src/WindowChrome.h
