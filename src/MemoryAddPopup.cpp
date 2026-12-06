@@ -164,7 +164,7 @@ void MemoryAddPopup::applyTheme()
           Theme::panelBorder(),       // 2
           Theme::textPrimary(),       // 3
           Theme::textMuted(),         // 4
-          Theme::editorBackground(),  // 5
+          Theme::inputBackground(),   // 5 (a cor de campo dos painéis: a da folha pode ser clara num tema de painel escuro)
           Theme::hoverOverlay(),      // 6
           Theme::textBright(),        // 7 (source label)
           Theme::accentDefault())));   // 8

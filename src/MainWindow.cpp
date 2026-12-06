@@ -2629,9 +2629,9 @@ void MainWindow::setupEditor()
     // Ganchos: o store grava sozinho a cada mudança (ganchos.json).
     ganchoStore = new GanchoStore(this);
     ganchoPopup = new GanchoPopup(this);
-    connect(ganchoPopup, &GanchoPopup::createConfirmed, this, [this](const QString& name) {
+    connect(ganchoPopup, &GanchoPopup::createConfirmed, this, [this](const QString& name, int dueIn) {
         if (!ganchoStore || !m_pendingGancho.has_value()) return;
-        const QString id = ganchoStore->add(name, *m_pendingGancho);
+        const QString id = ganchoStore->add(name, *m_pendingGancho, dueIn);
         m_pendingGancho.reset();
         if (id.isEmpty()) return;
         showReminderToast(tr("Gancho marcado"), tr("“%1” está nos Ganchos.").arg(name));
@@ -3574,6 +3574,21 @@ void MainWindow::setupEditor()
         updatePanelInsets();
         if (ganchosPanel) ganchosPanel->togglePanel();
     });
+    // Prazo dos ganchos: confere ao trocar de capítulo (inclusive andando pelo
+    // livro inteiro), ao criar ou reordenar capítulos e ao mudar um prazo.
+    {
+        auto* dueTimer = new QTimer(this);
+        dueTimer->setSingleShot(true);
+        dueTimer->setInterval(600);
+        connect(dueTimer, &QTimer::timeout, this, &MainWindow::checkGanchoDeadlines);
+        auto kick = [dueTimer]() { dueTimer->start(); };
+        if (editorHost) {
+            connect(editorHost, &EditorHost::viewModeChanged, this, kick);
+            connect(editorHost, &EditorHost::scopeChanged, this, kick);
+        }
+        if (projectModel) connect(projectModel, &ProjectModel::chaptersChanged, this, kick);
+        if (ganchoStore) connect(ganchoStore, &GanchoStore::changed, this, kick);
+    }
 
     aiChatPanel = new AIChatPanel(projectModel, elementsStore, docCache, container);
     PanelMotion::installFromEdge(aiChatPanel, []() { return Qt::RightEdge; },

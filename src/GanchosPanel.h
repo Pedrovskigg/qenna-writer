@@ -14,6 +14,7 @@ class QLineEdit;
 class QMenu;
 class QPushButton;
 class QScrollArea;
+class GanchoDueStepper;
 class QToolButton;
 class QVBoxLayout;
 class QHBoxLayout;
@@ -46,6 +47,11 @@ public:
     QString chapterTag(const GanchoStore::Passage& p) const;     // "cap. 3"
     QString chapterLong(const GanchoStore::Passage& p) const;    // "Capítulo 3 — Título"
     QString waitingText(const GanchoStore::Gancho& g) const;     // "esperando há 2 capítulos"
+    // Prazo: capítulo combinado (posição no livro do gancho, 0 = o primeiro);
+    // -1 = sem prazo. Vencido = aberto e o livro já chegou nesse capítulo.
+    int dueOrdinal(const GanchoStore::Gancho& g) const;
+    bool isOverdue(const GanchoStore::Gancho& g) const;
+    QString openStatusText(const GanchoStore::Gancho& g) const;  // espera + prazo, numa linha
 
 signals:
     void openPassageRequested(GanchoStore::Passage passage);
@@ -97,6 +103,9 @@ private:
     QLabel* m_payHead = nullptr;
     QLabel* m_payText = nullptr;
     QLabel* m_echoes = nullptr;
+    QWidget* m_dueRow = nullptr;
+    GanchoDueStepper* m_dueSpin = nullptr;
+    QLabel* m_dueNote = nullptr;
     QPushButton* m_goPlant = nullptr;
     QPushButton* m_goPay = nullptr;
     QPushButton* m_toggleState = nullptr;

@@ -8,6 +8,7 @@ class QLabel;
 class QLineEdit;
 class QPushButton;
 class QScrollArea;
+class GanchoDueStepper;
 class QVBoxLayout;
 class QWidget;
 
@@ -35,7 +36,8 @@ public:
                         const QVector<Option>& paid);
 
 signals:
-    void createConfirmed(QString name);
+    // dueIn: fechar em até N capítulos depois deste (0 = sem prazo).
+    void createConfirmed(QString name, int dueIn);
     void fulfillChosen(QString ganchoId, bool echo);
     void cancelled();
 
@@ -58,6 +60,7 @@ private:
     QLabel* m_preview = nullptr;
     QWidget* m_createBox = nullptr;
     QLineEdit* m_nameEdit = nullptr;
+    GanchoDueStepper* m_dueSpin = nullptr;
     QWidget* m_fulfillBox = nullptr;
     QScrollArea* m_scroll = nullptr;
     QWidget* m_optionsHost = nullptr;

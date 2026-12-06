@@ -14,6 +14,7 @@
 #include <QPushButton>
 #include <QScreen>
 #include <QScrollArea>
+#include "GanchoDueStepper.h"
 #include <QVBoxLayout>
 
 namespace {
@@ -80,6 +81,18 @@ void GanchoPopup::buildUi()
         if (m_okBtn) m_okBtn->setEnabled(!t.trimmed().isEmpty());
     });
     cl->addWidget(m_nameEdit);
+    // Prazo (ideia do Pe): passou do capítulo e o gancho ainda está aberto, o
+    // Qenna avisa. Opcional; "Sem prazo" é o padrão.
+    auto* dueRow = new QHBoxLayout();
+    dueRow->setSpacing(8);
+    auto* dueLabel = new QLabel(tr("Fechar em até"), m_createBox);
+    dueLabel->setObjectName(QStringLiteral("gpFieldLabel"));
+    dueRow->addWidget(dueLabel);
+    m_dueSpin = new GanchoDueStepper(m_createBox);
+    m_dueSpin->setToolTip(tr("Quantos capítulos depois deste o gancho deve fechar. Chegando lá com ele aberto, o Qenna avisa."));
+    dueRow->addWidget(m_dueSpin);
+    dueRow->addStretch(1);
+    cl->addLayout(dueRow);
     auto* row = new QHBoxLayout();
     row->addStretch(1);
     m_cancelBtn = new QPushButton(tr("Cancelar"), m_createBox);
@@ -144,6 +157,14 @@ void GanchoPopup::applyTheme()
         "  padding: 4px 6px; font-size: 12px;"
         "}"
         "QLineEdit:focus { border-color: %8; }"
+        "QToolButton#dueStep {"
+        "  background: %5; color: %3; border: 1px solid %2;"
+        "  border-radius: @radius-control; font-size: 14px; font-weight: 600;"
+        "}"
+        "QToolButton#dueStep:hover { border-color: %8; }"
+        "QToolButton#dueStep:pressed { background: %6; }"
+        "QToolButton#dueStep:disabled { color: %4; }"
+        "QLabel#dueValue { color: %3; font-size: 12px; }"
         "QScrollArea#gpScroll, QWidget#gpOptions { background: transparent; }"
         "QPushButton {"
         "  background: transparent; color: %3;"
@@ -163,7 +184,7 @@ void GanchoPopup::applyTheme()
           Theme::panelBorder(),       // 2
           Theme::textPrimary(),       // 3
           Theme::textMuted(),         // 4
-          Theme::editorBackground(),  // 5
+          Theme::inputBackground(),   // 5 (a cor de campo dos painéis: a da folha pode ser clara num tema de painel escuro)
           Theme::hoverOverlay(),      // 6
           Theme::textBright(),        // 7
           Theme::accentDefault(),     // 8
@@ -189,6 +210,7 @@ void GanchoPopup::presentCreate(const QPoint& globalAnchor, const QString& selec
     m_createBox->setVisible(true);
     m_fulfillBox->setVisible(false);
     m_nameEdit->setText(suggestedName);
+    m_dueSpin->setValue(0);
     m_okBtn->setEnabled(!suggestedName.trimmed().isEmpty());
     placeAt(globalAnchor);
     m_nameEdit->setFocus();
@@ -283,8 +305,9 @@ void GanchoPopup::emitCreate()
 {
     const QString name = m_nameEdit->text().trimmed();
     if (name.isEmpty()) return;
+    const int due = m_dueSpin ? m_dueSpin->value() : 0;
     hide();
-    emit createConfirmed(name);
+    emit createConfirmed(name, due);
 }
 
 bool GanchoPopup::eventFilter(QObject* /*watched*/, QEvent* event)

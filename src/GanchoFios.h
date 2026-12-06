@@ -35,6 +35,8 @@ public:
         int plant = -1;        // índice no eixo; -1 = antes do escopo
         int pay = -1;          // -1 = em aberto ou depois do escopo
         bool payOutside = false;
+        int due = -1;          // coluna do prazo (aberto com prazo); -1 = sem prazo ou fora do eixo
+        bool overdue = false;  // o livro já passou do capítulo do prazo
         QVector<int> echoes;
     };
 
@@ -118,7 +120,7 @@ protected:
             p.drawText(QRectF(lx, rr.top() + 4, lw, 18), Qt::AlignLeft | Qt::AlignVCenter,
                        nfm.elidedText(row.name, Qt::ElideRight, int(lw)));
             p.setFont(subFont);
-            p.setPen(muted);
+            p.setPen(row.overdue ? thread : muted);
             p.drawText(QRectF(lx, rr.top() + 21, lw, 15), Qt::AlignLeft | Qt::AlignVCenter,
                        sfm.elidedText(row.sub, Qt::ElideRight, int(lw)));
 
@@ -145,6 +147,21 @@ protected:
                 if (row.plant >= 0) dot(p, QPointF(x0, cy), thread, bg, true);
                 if (!row.payOutside && row.pay >= 0) dot(p, QPointF(x1, cy), thread, bg, false);
             } else if (row.state == GanchoStore::State::Open) {
+                // prazo: uma bandeirinha na coluna do capítulo combinado
+                if (row.due >= 0 && row.due < n) {
+                    const qreal fx = X(row.due);
+                    p.setPen(QPen(row.overdue ? thread : GanchoFiosDraw::withAlpha(text, 0.55), 1.6, Qt::SolidLine, Qt::RoundCap));
+                    p.drawLine(QPointF(fx, cy - 11), QPointF(fx, cy + 9));
+                    QPainterPath flag;
+                    flag.moveTo(fx, cy - 11);
+                    flag.lineTo(fx + 8, cy - 8);
+                    flag.lineTo(fx, cy - 5);
+                    flag.closeSubpath();
+                    p.setPen(Qt::NoPen);
+                    p.setBrush(row.overdue ? thread : GanchoFiosDraw::withAlpha(text, 0.55));
+                    p.drawPath(flag);
+                    p.setBrush(Qt::NoBrush);
+                }
                 const qreal xe = X(n) - 9;
                 QPen dash(thread, 2.2, Qt::CustomDashLine, Qt::FlatCap);
                 dash.setDashPattern({ 2.6, 1.8 });

@@ -20,6 +20,7 @@
 #include <QScrollArea>
 #include <QSettings>
 #include <QShowEvent>
+#include "GanchoDueStepper.h"
 #include <QTimer>
 #include <QToolButton>
 #include <QToolTip>
@@ -200,6 +201,27 @@ void GanchosPanel::buildUi()
     m_echoes->setWordWrap(true);
     dl->addWidget(m_echoes);
 
+    // Prazo (ideia do Pe): fechar em até N capítulos; vencido com o gancho
+    // aberto, o Qenna avisa uma vez.
+    m_dueRow = new QWidget(m_detail);
+    auto* dr = new QHBoxLayout(m_dueRow);
+    dr->setContentsMargins(0, 0, 0, 0);
+    dr->setSpacing(8);
+    auto* dueLabel = new QLabel(tr("Fechar em até"), m_dueRow);
+    dueLabel->setObjectName(QStringLiteral("gnCardHead"));
+    dr->addWidget(dueLabel);
+    m_dueSpin = new GanchoDueStepper(m_dueRow);
+    m_dueSpin->setToolTip(tr("Quantos capítulos depois do gancho ele deve fechar. Chegando lá com ele aberto, o Qenna avisa."));
+    m_dueSpin->onChanged = [this](int n) {
+        if (m_store && !m_selected.isEmpty()) m_store->setDueIn(m_selected, n);
+    };
+    dr->addWidget(m_dueSpin);
+    m_dueNote = new QLabel(m_dueRow);
+    m_dueNote->setObjectName(QStringLiteral("gnEchoes"));
+    m_dueNote->setWordWrap(true);
+    dr->addWidget(m_dueNote, 1);
+    dl->addWidget(m_dueRow);
+
     auto* acts = new QHBoxLayout();
     acts->setSpacing(2);
     auto link = [this](const QString& t) {
@@ -344,6 +366,33 @@ QString GanchosPanel::chapterLong(const GanchoStore::Passage& p) const
     return s;
 }
 
+int GanchosPanel::dueOrdinal(const GanchoStore::Gancho& g) const
+{
+    if (g.dueIn <= 0) return -1;
+    const int i = ordinalInManuscript(g.plant.chapterId);
+    return i < 0 ? -1 : i + g.dueIn;
+}
+
+bool GanchosPanel::isOverdue(const GanchoStore::Gancho& g) const
+{
+    if (g.state != GanchoStore::State::Open || !m_model) return false;
+    const int d = dueOrdinal(g);
+    if (d < 0) return false;
+    const Chapter* ch = m_model->findChapter(g.plant.chapterId);
+    if (!ch) return false;
+    // o livro já tem o capítulo do prazo (ou passou dele)
+    return int(m_model->orderedChaptersForManuscript(ch->manuscriptId).size()) - 1 >= d;
+}
+
+QString GanchosPanel::openStatusText(const GanchoStore::Gancho& g) const
+{
+    const int d = dueOrdinal(g);
+    if (d < 0) return waitingText(g);
+    // curto: cabe embaixo do nome no fio
+    if (isOverdue(g)) return tr("prazo vencido (cap. %1)").arg(d + 1);
+    return tr("prazo: cap. %1").arg(d + 1);
+}
+
 QString GanchosPanel::waitingText(const GanchoStore::Gancho& g) const
 {
     // Conta até o último capítulo do livro onde o gancho foi plantado.
@@ -390,8 +439,19 @@ void GanchosPanel::refresh()
         const bool inScope = r.plant >= 0 || r.pay >= 0;
         if (!inScope) continue;
         switch (g.state) {
-        case GanchoStore::State::Open:
-            r.sub = waitingText(g); open.append(r); ++nOpen; break;
+        case GanchoStore::State::Open: {
+            r.sub = openStatusText(g);
+            r.overdue = isOverdue(g);
+            const int d = dueOrdinal(g);
+            if (d >= 0) {
+                // a coluna do prazo no eixo atual (mesmo livro do gancho)
+                const Chapter* pc = m_model ? m_model->findChapter(g.plant.chapterId) : nullptr;
+                const QList<const Chapter*> list = pc ? m_model->orderedChaptersForManuscript(pc->manuscriptId)
+                                                      : QList<const Chapter*>();
+                if (d < list.size() && list.at(d)) r.due = axisIndex(list.at(d)->id);
+            }
+            open.append(r); ++nOpen; break;
+        }
         case GanchoStore::State::Paid:
             r.sub = tr("cumprido no %1").arg(chapterTag(g.pay)); paid.append(r); ++nPaid; break;
         case GanchoStore::State::Decoy:
@@ -456,6 +516,27 @@ void GanchosPanel::rebuildDetail()
         break;
     }
     m_goPay->setVisible(g->state == GanchoStore::State::Paid);
+    // prazo: editável no aberto; no cumprido, diz se fechou dentro dele
+    m_dueRow->setVisible(g->state != GanchoStore::State::Decoy);
+    m_dueSpin->setVisible(g->state == GanchoStore::State::Open);
+    m_dueSpin->setValue(g->dueIn);   // só mostra, não regrava
+    QString note;
+    const int d = dueOrdinal(*g);
+    if (g->state == GanchoStore::State::Open) {
+        if (d >= 0) note = isOverdue(*g) ? tr("Passou do prazo: era até o cap. %1.").arg(d + 1)
+                                         : tr("Até o cap. %1.").arg(d + 1);
+    } else if (g->state == GanchoStore::State::Paid && d >= 0) {
+        const Chapter* pc = m_model ? m_model->findChapter(g->pay.chapterId) : nullptr;
+        const Chapter* plc = m_model ? m_model->findChapter(g->plant.chapterId) : nullptr;
+        const int payAt = (pc && plc && pc->manuscriptId == plc->manuscriptId) ? ordinalInManuscript(g->pay.chapterId) : -1;
+        if (payAt >= 0)
+            note = payAt <= d ? tr("Cumprido dentro do prazo (até o cap. %1).").arg(d + 1)
+                              : tr("Cumprido %1 depois do prazo (era até o cap. %2).")
+                                    .arg(payAt - d == 1 ? tr("1 capítulo") : tr("%1 capítulos").arg(payAt - d))
+                                    .arg(d + 1);
+    }
+    m_dueNote->setText(note);
+    if (g->state == GanchoStore::State::Paid) m_dueRow->setVisible(!note.isEmpty());
     QStringList echoes;
     for (const auto& e : g->echoes) echoes << chapterTag(e);
     m_echoes->setText(tr("Ecos: %1").arg(echoes.join(QStringLiteral(", "))));
@@ -705,6 +786,14 @@ void GanchosPanel::applyTheme()
             font-family: 'Lora','Crimson Text',serif;
         }
         #gnEchoes { color: %4; font-size: 12px; }
+        #dueStep {
+            color: %3; background: %6; border: 1px solid %9;
+            border-radius: @radius-control; font-size: 14px; font-weight: 600;
+        }
+        #dueStep:hover { border-color: %8; }
+        #dueStep:pressed { background: %7; }
+        #dueStep:disabled { color: %4; }
+        #dueValue { color: %3; font-size: 12px; }
         #gnLink, #gnLinkDanger {
             color: %8; background: transparent; border: none;
             border-radius: @radius-control; padding: 4px 8px; font-size: 12px;

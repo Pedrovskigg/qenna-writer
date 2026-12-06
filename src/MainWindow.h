@@ -385,6 +385,7 @@ private:
     void fulfillGanchoFromSelection();
     void openGanchoPassage(const GanchoStore::Passage& passage);
     void ganchoNoticeAfterChange(const QString& id);
+    void checkGanchoDeadlines();
     // Abre o popup de "Salvar como menção ao sistema…" a partir da seleção atual.
     void addSelectionToConstrutorMention();
     void addSelectionToTerritorioMention();

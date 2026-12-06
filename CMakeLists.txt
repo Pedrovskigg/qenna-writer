@@ -347,6 +347,7 @@ qt_add_executable(qenna-writer
     src/GanchosPanel.cpp
     src/GanchosPanel.h
     src/GanchoFios.h
+    src/GanchoDueStepper.h
     src/HelpPanel.cpp
     src/HelpPanel.h
     src/GlossaryAddPopup.cpp

@@ -13,6 +13,7 @@
 #include "SpellEditor.h"
 #include "TopToolbar.h"
 
+#include <QDateTime>
 #include <QRegularExpression>
 #include <QTextCursor>
 #include <QTextDocument>
@@ -106,6 +107,7 @@ void MainWindow::fulfillGanchoFromSelection()
         o.title = g.name;
         if (g.state == GanchoStore::State::Open) {
             o.subtitle = QStringLiteral("%1 · %2").arg(ganchosPanel->chapterTag(g.plant), ganchosPanel->waitingText(g));
+            if (g.dueIn > 0) o.subtitle += QStringLiteral(" · ") + ganchosPanel->openStatusText(g);
             open.append(o);
         } else if (g.state == GanchoStore::State::Paid) {
             o.subtitle = tr("cumprido no %1").arg(ganchosPanel->chapterTag(g.pay));
@@ -124,6 +126,54 @@ void MainWindow::ganchoNoticeAfterChange(const QString& id)
         if (ganchosPanel) ganchosPanel->focusGancho(id);   // já abre nele
         if (rightBar && rightBar->isVisible()) rightBar->pulseGanchosBadge();
     }
+}
+
+void MainWindow::checkGanchoDeadlines()
+{
+    if (!ganchoStore || !ganchosPanel || !editorHost || !projectModel) return;
+    // Onde a pessoa está escrevendo agora (no livro inteiro, o capítulo do cursor).
+    const EditorHost::ViewMode vm = editorHost->scopeViewMode();
+    if (vm.type != EditorHost::ChapterDoc && vm.type != EditorHost::SceneDoc) return;
+    const Chapter* here = projectModel->findChapter(vm.chapterId);
+    if (!here) return;
+    int hereAt = -1;
+    const QList<const Chapter*> order = projectModel->orderedChaptersForManuscript(here->manuscriptId);
+    for (int i = 0; i < order.size(); ++i)
+        if (order.at(i) && order.at(i)->id == here->id) { hereAt = i; break; }
+    if (hereAt < 0) return;
+
+    // Chegou no capítulo do prazo (ou passou dele) e o gancho segue aberto:
+    // avisa uma vez por gancho. Mudar o prazo ou reabrir arma o aviso de novo.
+    QStringList names;
+    QList<int> dues;
+    QStringList ids;
+    for (const GanchoStore::Gancho& g : ganchoStore->ganchos()) {
+        if (g.state != GanchoStore::State::Open || g.dueIn <= 0 || g.warned) continue;
+        // Acabou de ser marcado (com o prazo já vencido): não atropela o aviso
+        // de "Gancho marcado"; avisa na próxima troca de capítulo.
+        if (g.createdAt > 0 && QDateTime::currentMSecsSinceEpoch() - g.createdAt < 8000) continue;
+        const Chapter* pc = projectModel->findChapter(g.plant.chapterId);
+        if (!pc || pc->manuscriptId != here->manuscriptId) continue;
+        const int d = ganchosPanel->dueOrdinal(g);
+        if (d < 0 || hereAt < d) continue;
+        names << g.name;
+        dues << d;
+        ids << g.id;
+    }
+    if (ids.isEmpty()) return;
+    for (const QString& id : std::as_const(ids)) ganchoStore->markWarned(id);
+
+    if (ids.size() == 1) {
+        showReminderToast(tr("Gancho em aberto"),
+            tr("“%1” era pra fechar até o cap. %2 e ainda está aberto.").arg(names.first()).arg(dues.first() + 1));
+    } else {
+        QStringList quoted;
+        for (const QString& n : std::as_const(names)) quoted << QStringLiteral("“%1”").arg(n);
+        showReminderToast(tr("Ganchos em aberto"),
+            tr("%1 ganchos passaram do prazo e ainda estão abertos: %2.").arg(ids.size()).arg(quoted.join(QStringLiteral(", "))));
+    }
+    if (ganchosPanel->isPanelOpen()) ganchosPanel->refresh();
+    else if (rightBar && rightBar->isVisible()) rightBar->pulseGanchosBadge();
 }
 
 void MainWindow::openGanchoPassage(const GanchoStore::Passage& p)

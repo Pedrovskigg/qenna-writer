@@ -114,6 +114,8 @@ bool GanchoStore::load()
         for (const QJsonValue& e : o.value(QStringLiteral("echoes")).toArray())
             g.echoes.append(passageFromJson(e.toObject()));
         g.createdAt = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
+        g.dueIn = qMax(0, o.value(QStringLiteral("dueIn")).toInt(0));
+        g.warned = o.value(QStringLiteral("warned")).toBool(false);
         // Cumprido sem trecho de cumprimento não se sustenta: volta pra aberto.
         if (g.state == State::Paid && !g.pay.isValid()) g.state = State::Open;
         m_ganchos.append(g);
@@ -141,6 +143,8 @@ bool GanchoStore::save() const
             o.insert(QStringLiteral("echoes"), ea);
         }
         if (g.createdAt > 0) o.insert(QStringLiteral("createdAt"), g.createdAt);
+        if (g.dueIn > 0) o.insert(QStringLiteral("dueIn"), g.dueIn);
+        if (g.warned) o.insert(QStringLiteral("warned"), true);
         arr.append(o);
     }
     QJsonObject root;
@@ -173,7 +177,7 @@ void GanchoStore::commit()
     emit changed();
 }
 
-QString GanchoStore::add(const QString& name, const Passage& plant)
+QString GanchoStore::add(const QString& name, const Passage& plant, int dueIn)
 {
     if (!plant.isValid()) return QString();
     Gancho g;
@@ -181,6 +185,7 @@ QString GanchoStore::add(const QString& name, const Passage& plant)
     g.name = name.trimmed();
     g.plant = stamped(plant);
     g.createdAt = g.plant.at;
+    g.dueIn = qMax(0, dueIn);
     m_ganchos.append(g);
     commit();
     return g.id;
@@ -229,6 +234,27 @@ bool GanchoStore::reopen(const QString& id)
     g->state = State::Open;
     g->pay = Passage();
     g->echoes.clear();
+    g->warned = false;
+    commit();
+    return true;
+}
+
+bool GanchoStore::setDueIn(const QString& id, int chapters)
+{
+    Gancho* g = findMutable(id);
+    chapters = qMax(0, chapters);
+    if (!g || g->dueIn == chapters) return false;
+    g->dueIn = chapters;
+    g->warned = false;
+    commit();
+    return true;
+}
+
+bool GanchoStore::markWarned(const QString& id)
+{
+    Gancho* g = findMutable(id);
+    if (!g || g->warned) return false;
+    g->warned = true;
     commit();
     return true;
 }
