@@ -35,6 +35,11 @@
 #include <QVBoxLayout>
 #include <QVariantAnimation>
 #include <QEasingCurve>
+#include <QDialog>
+#include <QGuiApplication>
+#include <QKeyEvent>
+#include <QMouseEvent>
+#include <QScreen>
 
 // Uma linha só. Quando o texto não cabe, ele corre para o lado devagar, como o
 // letreiro do telejornal, até aparecer inteiro e recomeçar (pedido do Pe,
@@ -586,6 +591,70 @@ void RecadosBell::refresh()
 
 // ============================== Leitor ==============================
 
+namespace {
+
+// Imagem do recado: a miniatura recortada abre a foto inteira (pedido do Pe,
+// 06/12: "a galera vai querer ver melhor" os prints do app).
+class RecadoPic : public QLabel {
+public:
+    using QLabel::QLabel;
+    QImage full;
+    std::function<void()> onClick;
+protected:
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        if (e->button() == Qt::LeftButton && onClick) { onClick(); e->accept(); return; }
+        QLabel::mousePressEvent(e);
+    }
+};
+
+// Janela da imagem ampliada: até 90% da tela, clique ou Esc fecha.
+class RecadoImageViewer : public QDialog {
+public:
+    RecadoImageViewer(QWidget* parent, const QImage& img, const QString& title) : QDialog(parent)
+    {
+        setAttribute(Qt::WA_DeleteOnClose);
+        setWindowTitle(title);
+        setWindowModality(Qt::WindowModal);
+        setStyleSheet(QStringLiteral("QDialog { background: #111; }"));
+        auto* l = new QVBoxLayout(this);
+        l->setContentsMargins(0, 0, 0, 0);
+        auto* view = new QLabel(this);
+        view->setAlignment(Qt::AlignCenter);
+        view->setCursor(Qt::PointingHandCursor);
+        view->setToolTip(QCoreApplication::translate("RecadosDialog", "Clique para fechar"));
+        l->addWidget(view);
+        const QScreen* screen = parent ? parent->screen() : QGuiApplication::primaryScreen();
+        const QSize maxSize = screen ? screen->availableGeometry().size() * 0.9 : QSize(1400, 900);
+        const qreal dpr = screen ? screen->devicePixelRatio() : 1.0;
+        QImage shown = img;
+        const QSize logical = img.size() / dpr;
+        if (logical.width() > maxSize.width() || logical.height() > maxSize.height())
+            shown = img.scaled(maxSize * dpr, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        QPixmap pm = QPixmap::fromImage(shown);
+        pm.setDevicePixelRatio(dpr);
+        view->setPixmap(pm);
+        setFixedSize(pm.deviceIndependentSize().toSize());
+    }
+protected:
+    void mousePressEvent(QMouseEvent*) override { close(); }
+};
+
+// O corpo do recado com os parágrafos separados (cada linha do JSON é um
+// parágrafo). Antes ia tudo colado num bloco só.
+QString recadoBodyHtml(const QString& text)
+{
+    QStringList ps;
+    for (const QString& line : text.split(QChar(0x0A))) {
+        const QString t = line.trimmed();
+        if (t.isEmpty()) continue;
+        ps << QStringLiteral("<p style=\"margin:0 0 12px 0; line-height:125%;\">%1</p>").arg(t.toHtmlEscaped());
+    }
+    return ps.join(QString());
+}
+
+} // namespace
+
 RecadosDialog::RecadosDialog(QWidget* parent)
     : QDialog(parent)
 {
@@ -638,20 +707,32 @@ RecadosDialog::RecadosDialog(QWidget* parent)
         col->addSpacing(10);
 
         if (!r.imageUrl.isEmpty()) {
-            auto* pic = new QLabel(inner);
+            auto* pic = new RecadoPic(inner);
             pic->setObjectName(QStringLiteral("recPic"));
+            pic->setCursor(Qt::PointingHandCursor);
+            pic->setToolTip(tr("Clique para ampliar"));
+            const QString picTitle = r.title;
+            QPointer<RecadoPic> picGuard(pic);
+            pic->onClick = [this, picGuard, picTitle]() {
+                if (!picGuard || picGuard->full.isNull()) return;
+                auto* v = new RecadoImageViewer(this, picGuard->full, picTitle);
+                v->show();
+                v->raise();
+                v->activateWindow();
+            };
             pic->hide();
             col->addWidget(pic);
             col->addSpacing(12);
             QNetworkRequest req{QUrl(r.imageUrl)};
             req.setTransferTimeout(15000);
             QNetworkReply* reply = feed->network()->get(req);
-            QPointer<QLabel> guard(pic);
+            QPointer<RecadoPic> guard(pic);
             connect(reply, &QNetworkReply::finished, this, [reply, guard, textW]() {
                 reply->deleteLater();
                 if (!guard || reply->error() != QNetworkReply::NoError) return;
                 QImage img;
                 if (!img.loadFromData(reply->readAll())) return;
+                guard->full = img;
                 const qreal dpr = guard->devicePixelRatioF();
                 QImage scaled = img.scaledToWidth(int(textW * dpr), Qt::SmoothTransformation);
                 if (scaled.height() > 300 * dpr)
@@ -663,8 +744,10 @@ RecadosDialog::RecadosDialog(QWidget* parent)
             });
         }
 
-        auto* body = new QLabel(r.body, inner);
+        auto* body = new QLabel(inner);
         body->setObjectName(QStringLiteral("recBodyBig"));
+        body->setTextFormat(Qt::RichText);
+        body->setText(recadoBodyHtml(r.body));
         body->setWordWrap(true);
         body->setTextInteractionFlags(Qt::TextSelectableByMouse);
         col->addWidget(body);
