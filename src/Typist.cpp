@@ -1179,8 +1179,20 @@ void paintMug(QPainter& p, const Rig& R, double mx, double mz)
         const double t = M_PI * i / 16;
         hp.append(R.pr(mx - r + 3 - 23 * std::sin(t) * (1 + 0.12 * std::sin(t * 2)), h - 18 - 25 * (1 - std::cos(t)), mz - 2 * std::sin(t)));
     }
-    strokePath(p, line(hp), pen(mul(CER, 0.55), 10 * hw0, Qt::RoundCap, Qt::RoundJoin));
-    strokePath(p, line(hp), pen(mul(CER, 1.02), 6.5 * hw0, Qt::RoundCap, Qt::RoundJoin));
+    // A asa na mesma luz do corpo: a luz vem da frente, pela esquerda, e a
+    // sombra cai pra trás, à direita (06/12, o Pe riscou a seta). Então o lado
+    // de fora da asa (virado pra esquerda) acende e o de dentro (virado pra
+    // caneca) fica na sombra. Antes ela era chapada e com contorno escuro em
+    // volta toda, como desenho animado.
+    auto shifted = [&](double dx) {
+        QVector<QPointF> v = hp;
+        for (QPointF& q : v) q.rx() += dx * hw0;
+        return v;
+    };
+    strokePath(p, line(shifted(1.3)), pen(mul(CER, 0.5), 8.5 * hw0, Qt::RoundCap, Qt::RoundJoin));
+    strokePath(p, line(hp), pen(mul(CER, 0.74), 8 * hw0, Qt::RoundCap, Qt::RoundJoin));
+    strokePath(p, line(shifted(-1.4)), pen(mul(CER, 0.9), 4.4 * hw0, Qt::RoundCap, Qt::RoundJoin));
+    strokePath(p, line(shifted(-2.2)), pen(mul(CER, 1.02), 1.5 * hw0, Qt::RoundCap, Qt::RoundJoin));
     QVector<QPointF> side = ring(R, mx, h, mz, r, M_PI, 2 * M_PI, 20);
     QVector<QPointF> lo = ring(R, mx, 0, mz, r, M_PI, 2 * M_PI, 20);
     std::reverse(lo.begin(), lo.end());
@@ -1191,12 +1203,39 @@ void paintMug(QPainter& p, const Rig& R, double mx, double mz)
     g.setColorAt(0.5, mul(CER, 0.86));
     g.setColorAt(1, mul(CER, 0.42));
     fillPoly(p, side + lo, g);
-    fillPoly(p, ring(R, mx, h, mz, r, 0, 2 * M_PI, 32), mul(CER, 0.95));
+    {
+        // a beirada: acesa à esquerda, apagando pra direita, como o corpo
+        QLinearGradient rim(L0.x(), 0, R0.x(), 0);
+        rim.setColorAt(0, mul(CER, 0.92));
+        rim.setColorAt(0.3, mul(CER, 1.04));
+        rim.setColorAt(1, mul(CER, 0.66));
+        fillPoly(p, ring(R, mx, h, mz, r, 0, 2 * M_PI, 32), rim);
+    }
     fillPoly(p, ring(R, mx, h, mz, r - 3.5, 0, 2 * M_PI, 32), mul(CER, 0.62));
-    fillPoly(p, ring(R, mx, h - 9, mz, r - 3.8, 0, 2 * M_PI, 32),
-             rGrad(0.42, 0.4, 0.7, { { 0, QColor(0x6b, 0x40, 0x26) }, { 0.6, QColor(0x3a, 0x1f, 0x10) }, { 1, QColor(0x1c, 0x0e, 0x06) } }));
-    strokePath(p, line(ring(R, mx, h - 8.9, mz, r - 12, M_PI * 1.15, M_PI * 1.45, 8)), pen(rgba("#c89a6a", 0.45), 1.2 * hw0, Qt::RoundCap));
-    strokePath(p, line(ring(R, mx, h + 0.2, mz, r - 0.5, M_PI * 1.05, M_PI * 1.5, 10)), pen(rgba("#ffffff", 0.6), 1 * hw0, Qt::RoundCap));
+    // O café fica abaixo da borda: recortado pela abertura da caneca, a
+    // beirada da frente esconde um pedaço dele e a parede de dentro aparece
+    // atrás (sem o recorte, a frente do café descia por cima da beirada e ele
+    // parecia um disco apoiado na caneca, 06/12).
+    {
+        QPainterPath mouth;
+        mouth.addPolygon(poly(ring(R, mx, h, mz, r - 3.5, 0, 2 * M_PI, 48)));
+        mouth.closeSubpath();
+        p.save();
+        p.setClipPath(mouth, Qt::IntersectClip);
+        // parede de dentro: a da esquerda fica na sombra da própria borda e a
+        // da direita, virada pra luz, acende
+        QLinearGradient wall(L0.x(), 0, R0.x(), 0);
+        wall.setColorAt(0, mul(CER, 0.36));
+        wall.setColorAt(0.55, mul(CER, 0.55));
+        wall.setColorAt(1, mul(CER, 0.8));
+        fillPoly(p, ring(R, mx, h + 1, mz, r - 3.5, 0, 2 * M_PI, 40), wall);
+        fillPoly(p, ring(R, mx, h - 11, mz, r - 3.8, 0, 2 * M_PI, 40),
+                 rGrad(0.42, 0.4, 0.7, { { 0, QColor(0x6b, 0x40, 0x26) }, { 0.6, QColor(0x3a, 0x1f, 0x10) }, { 1, QColor(0x1c, 0x0e, 0x06) } }));
+        p.restore();
+    }
+    // (06/12: saíram o reflexo marrom no café e o brilho branco da borda,
+    // que caíam no meio do café como dois riscos soltos; o Pe achou o bug.
+    // O brilho do café fica só no degradê de cima.)
 }
 
 void buildDeskCache(DeskCache& dc, const Rig& R, const Look& l, double dpr, bool preview)
