@@ -28,7 +28,11 @@ public:
     static bool ensureProjectDirs(const QString& root, QString* error = nullptr);
     static bool ensureManuscriptDirs(const QString& root, const QString& manuscriptId, QString* error = nullptr);
 
+    // Grava o índice guardando a gravação anterior em previousIndexPath(), e
+    // se recusa a gravar um índice vazio por cima de um cheio ou ilegível.
     static bool writeIndex(const QString& root, const QJsonObject& index, QString* error = nullptr);
+    static QString previousIndexPath(const QString& root);
+    static bool indexLooksEmpty(const QJsonObject& index);
     static QJsonObject readIndex(const QString& root, bool* ok = nullptr, QString* error = nullptr);
 
     static WriteOutcome writeChapter(const QString& root, const QString& relativeFile, const QString& html, QString* error = nullptr);

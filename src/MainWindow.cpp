@@ -88,6 +88,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QJsonDocument>
 #include <QUuid>
 #ifdef Q_OS_WIN
 #include <windows.h>   // CREATE_NO_WINDOW, ao soltar o instalador de update
@@ -2801,6 +2802,9 @@ void MainWindow::setupEditor()
             QString loadErr;
             if (!loadProjectFrom(autoPath, &loadErr)) {
                 qWarning("Falha no autoload: %s", qUtf8Printable(loadErr));
+                // Antes só ia pro log: a pessoa precisa saber que o projeto não abriu.
+                QMessageBox::warning(this, tr("Erro ao abrir"),
+                    tr("Não foi possível abrir o projeto:\n%1").arg(loadErr));
             }
         }
         // Sem projeto carregado? Abre o Main Menu — espera a window
@@ -7690,6 +7694,63 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
         return false;
     }
 
+    // Lê o índice ANTES de esvaziar a memória e apontar tudo pro projeto: se
+    // a leitura falhar, nada muda e nada é gravado. (06/12/2026: a luz caiu,
+    // o índice do A Motorista não abriu, o projeto ficou aberto vazio e o
+    // salvamento automático gravou o vazio por cima.)
+    const QString indexPath = ProjectStorage::indexPath(root);
+    bool hasIndex = QFile::exists(indexPath);
+    QJsonObject indexObj;
+    QString recoveredNote;
+    // Sem índice mas com a cópia anterior ao lado: o índice sumiu (não é
+    // projeto novo). Cai no mesmo resgate de quando ele está ilegível.
+    const bool indexMissing = !hasIndex && QFile::exists(ProjectStorage::previousIndexPath(root));
+    if (hasIndex || indexMissing) {
+        bool ok = false;
+        QString readErr = tr("O arquivo project.mira.json sumiu da pasta do projeto.");
+        if (hasIndex) indexObj = ProjectStorage::readIndex(root, &ok, &readErr);
+        if (!ok) {
+            // Índice ilegível: volta pra gravação anterior, guardada ao lado.
+            // O ilegível não é apagado: muda de nome e fica na pasta.
+            const QString prevPath = ProjectStorage::previousIndexPath(root);
+            bool prevOk = false;
+            QJsonObject prevObj;
+            if (QFile::exists(prevPath)) {
+                QFile pf(prevPath);
+                if (pf.open(QIODevice::ReadOnly)) {
+                    QJsonParseError pe;
+                    const QJsonDocument pd = QJsonDocument::fromJson(pf.readAll(), &pe);
+                    prevOk = pe.error == QJsonParseError::NoError && pd.isObject()
+                          && !ProjectStorage::indexLooksEmpty(pd.object());
+                    if (prevOk) prevObj = pd.object();
+                }
+            }
+            const QString when = QFileInfo(prevPath).lastModified().toString(QStringLiteral("dd/MM/yyyy HH:mm"));
+            const QString keptName = QStringLiteral("project.mira.json.ilegivel-%1")
+                .arg(QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd-HHmmss")));
+            if (!prevOk || (hasIndex && !QFile::rename(indexPath, ProjectStorage::joinPath(root, keptName)))) {
+                if (errorOut) {
+                    *errorOut = tr("O Qenna não conseguiu ler o índice deste projeto (project.mira.json) e não "
+                                   "mexeu em nada. Se o computador acabou de ligar, espere um pouco e tente de "
+                                   "novo. Se continuar, restaure o índice de um backup do projeto.\n\n%1").arg(readErr);
+                }
+                return false;
+            }
+            indexObj = prevObj;
+            const bool wasMissing = !hasIndex;
+            hasIndex = true;
+            if (wasMissing) {
+                recoveredNote = tr("O índice deste projeto (project.mira.json) tinha sumido da pasta. O Qenna abriu "
+                                   "a cópia da gravação anterior, de %1: o texto dos capítulos não é afetado, mas "
+                                   "uma mudança feita nos últimos instantes pode não estar aí.").arg(when);
+            } else recoveredNote = tr("O índice deste projeto estava ilegível (isso acontece quando a luz cai ou o "
+                               "computador desliga no meio de uma gravação). O Qenna abriu a cópia da gravação "
+                               "anterior, de %1: o texto dos capítulos não é afetado, mas uma mudança feita nos "
+                               "últimos instantes antes do problema pode não estar aí.\n\nO arquivo ilegível foi "
+                               "guardado na pasta do projeto como %2.").arg(when, keptName);
+        }
+    }
+
     // Limpa estado em memória.
     if (editorHost) editorHost->disable();
     if (docCache) docCache->clear();
@@ -7716,18 +7777,9 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
 
     applyProjectRoot(root);
 
-    // Carrega index, se existir.
-    const QString indexPath = ProjectStorage::indexPath(root);
-    if (QFile::exists(indexPath)) {
-        bool ok = false;
-        QString readErr;
-        const QJsonObject obj = ProjectStorage::readIndex(root, &ok, &readErr);
-        if (!ok) {
-            if (errorOut) *errorOut = readErr;
-            loadingToast->deleteLater();
-            return false;
-        }
-        projectModel->loadFromJson(obj);
+    // Carrega o índice lido lá em cima, se existir.
+    if (hasIndex) {
+        projectModel->loadFromJson(indexObj);
         applyProjectTypeDefaults();
     }
 
@@ -7758,6 +7810,13 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
     // Mostra a janela principal agora que tem projeto pra editar. Útil quando
     // o app começou escondido (sem autoOpen) e o user escolheu pelo menu.
     if (!isVisible()) show();
+    if (!recoveredNote.isEmpty()) {
+        // Grava já o índice recuperado, pra o projeto não ficar sem project.mira.json.
+        if (projectSaver) projectSaver->saveProject();
+        QTimer::singleShot(0, this, [this, recoveredNote]() {
+            QMessageBox::information(this, tr("Projeto recuperado"), recoveredNote);
+        });
+    }
     return true;
 }
 

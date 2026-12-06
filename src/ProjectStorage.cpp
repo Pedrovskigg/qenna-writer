@@ -5,9 +5,11 @@
 #include <QFileInfo>
 #include <QSaveFile>
 #include <QJsonDocument>
+#include <QJsonArray>
 #include <QDateTime>
 #include <QRegularExpression>
 #include <QTextStream>
+#include <QThread>
 
 namespace {
 
@@ -48,7 +50,14 @@ QString readTextSync(const QString& absolutePath, bool* ok, QString* error) {
         setError(error, QStringLiteral("Arquivo não existe: %1").arg(absolutePath));
         return QString();
     }
-    if (!file.open(QIODevice::ReadOnly)) {
+    // Logo depois de ligar o PC o antivírus ou o indexador às vezes seguram o
+    // arquivo por um instante: tenta de novo antes de dar a leitura por perdida.
+    bool opened = file.open(QIODevice::ReadOnly);
+    for (int attempt = 0; !opened && attempt < 4; ++attempt) {
+        QThread::msleep(150);
+        opened = file.open(QIODevice::ReadOnly);
+    }
+    if (!opened) {
         setError(error, QStringLiteral("Falha ao abrir %1: %2").arg(absolutePath, file.errorString()));
         return QString();
     }
@@ -176,11 +185,44 @@ bool ProjectStorage::ensureManuscriptDirs(const QString& root, const QString& ma
     return true;
 }
 
+QString ProjectStorage::previousIndexPath(const QString& root) {
+    return joinPath(root, QStringLiteral("project.mira.json.anterior"));
+}
+
+bool ProjectStorage::indexLooksEmpty(const QJsonObject& index) {
+    const QJsonObject data = index.value(QStringLiteral("data")).toObject();
+    return index.value(QStringLiteral("chapters")).toArray().isEmpty()
+        && index.value(QStringLiteral("drawers")).toArray().isEmpty()
+        && data.value(QStringLiteral("manuscripts")).toArray().isEmpty();
+}
+
 bool ProjectStorage::writeIndex(const QString& root, const QJsonObject& index, QString* error) {
     if (!ensureProjectDirs(root, error)) return false;
+    const QString target = indexPath(root);
+    // Mesma ideia da trava dos capítulos: um índice vazio nunca grava por cima
+    // de um índice com capítulos, gavetas ou manuscritos, nem por cima de um
+    // que não dá pra ler. (06/12/2026: depois de uma queda de luz o projeto
+    // abriu vazio e o salvamento automático apagou o índice do A Motorista.)
+    if (indexLooksEmpty(index) && QFile::exists(target)) {
+        bool ok = false;
+        const QJsonObject existing = readIndex(root, &ok);
+        if (!ok || !indexLooksEmpty(existing)) {
+            setError(error, QStringLiteral("Bloqueado: índice vazio por cima de %1").arg(target));
+            qWarning("%s", qUtf8Printable(QStringLiteral("Bloqueado: índice vazio por cima de %1").arg(target)));
+            return false;
+        }
+    }
     const QJsonDocument doc(index);
     const QString json = QString::fromUtf8(doc.toJson(QJsonDocument::Indented));
-    return writeTextAtomic(indexPath(root), json, error);
+    // A gravação de agora guarda a anterior ao lado: se a luz cair no meio
+    // e o índice novo sair estragado, a abertura volta pra essa cópia.
+    if (QFile::exists(target)) {
+        const QString prev = previousIndexPath(root);
+        QFile::remove(prev);
+        if (!QFile::copy(target, prev))
+            qWarning("Cópia do índice anterior falhou; seguindo com a gravação");
+    }
+    return writeTextAtomic(target, json, error);
 }
 
 QJsonObject ProjectStorage::readIndex(const QString& root, bool* ok, QString* error) {
