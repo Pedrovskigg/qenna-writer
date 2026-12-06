@@ -3,6 +3,7 @@
 #include "AnchorUtils.h"
 #include "CarouselViewport.h"
 #include "Theme.h"
+#include "TypistSound.h"
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -22,6 +23,7 @@
 #include <QScreen>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QSignalBlocker>
 #include <QSlider>
 #include <QTimer>
 #include <QUrl>
@@ -757,6 +759,47 @@ QWidget* AmbiencePanel::buildGridPage()
     connect(m_mineTile, &QAbstractButton::clicked, this, [this]() { setView(View::Category, Mgr::Mine); });
     m_mineTile->setVisible(m_manager && !m_manager->tracksIn(Mgr::Mine).isEmpty());
     v->addWidget(m_mineTile);
+
+    // O som da máquina de escrever ao digitar, em qualquer tema (05/12/2026).
+    auto* tw = new QHBoxLayout();
+    tw->setContentsMargins(0, 2, 0, 0);
+    tw->setSpacing(8);
+    auto* keys = new Btn(Btn::Pill, Icon::None, tr("Máquina de escrever"), page);
+    keys->setToolTip(tr("O som das teclas enquanto você escreve. No tema Qenna's 100 Typist vale o som do próprio tema."));
+    tw->addWidget(keys);
+    auto* vol = new QSlider(Qt::Horizontal, page);
+    vol->setObjectName(QStringLiteral("ambVolume"));
+    vol->setRange(0, 100);
+    vol->setPageStep(10);
+    vol->setFocusPolicy(Qt::NoFocus);
+    vol->setToolTip(tr("Volume das teclas"));
+    tw->addWidget(vol, 1);
+    auto* num = new QLabel(page);
+    num->setObjectName(QStringLiteral("ambSub"));
+    num->setFixedWidth(24);
+    num->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    tw->addWidget(num);
+    v->addLayout(tw);
+    auto* twHint = new QLabel(tr("O som das teclas enquanto você escreve, em qualquer tema."), page);
+    twHint->setObjectName(QStringLiteral("ambHint"));
+    twHint->setWordWrap(true);
+    v->addWidget(twHint);
+    const auto showKeys = [keys, vol, num]() {
+        const bool on = TypistSound::everywhere();
+        keys->setOn(on);
+        const QSignalBlocker block(vol);
+        vol->setValue(TypistSound::everywhereVolume());
+        vol->setEnabled(on);
+        num->setText(QString::number(TypistSound::everywhereVolume()));
+    };
+    showKeys();
+    connect(keys, &QAbstractButton::clicked, this, []() {
+        TypistSound::setEverywhere(!TypistSound::everywhere());
+        if (TypistSound::everywhere()) TypistSound::instance()->key();   // pra ouvir na hora
+    });
+    connect(vol, &QSlider::valueChanged, this, [](int v) { TypistSound::setEverywhereVolume(v); });
+    connect(vol, &QSlider::sliderReleased, this, []() { TypistSound::instance()->key(); });
+    connect(TypistSound::instance(), &TypistSound::everywhereChanged, this, showKeys);
     return page;
 }
 

@@ -5,7 +5,14 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
+#include <QFontMetrics>
+#include <QKeyEvent>
 #include <QRandomGenerator>
+#include <QSettings>
+#include <QTextBlock>
+#include <QTextCursor>
+#include <QTextEdit>
+#include <QTimer>
 #include <QSoundEffect>
 #include <QStandardPaths>
 #include <QUrl>
@@ -152,17 +159,110 @@ bool TypistSound::ensure()
     return ok;
 }
 
+namespace {
+const QString kEverywhereKey = QStringLiteral("ambience/typewriterKeys");
+const QString kEverywhereVolKey = QStringLiteral("ambience/typewriterKeysVolume");
+// Lidos uma vez: o som é pedido a cada tecla.
+bool& everywhereFlag()
+{
+    static bool on = QSettings().value(kEverywhereKey, false).toBool();
+    return on;
+}
+int& everywhereVol()
+{
+    static int v = qBound(0, QSettings().value(kEverywhereVolKey, 60).toInt(), 100);
+    return v;
+}
+}
+
+bool TypistSound::everywhere() { return everywhereFlag(); }
+
+void TypistSound::setEverywhere(bool on)
+{
+    if (on == everywhereFlag()) return;
+    everywhereFlag() = on;
+    QSettings().setValue(kEverywhereKey, on);
+    emit instance()->everywhereChanged();
+}
+
+int TypistSound::everywhereVolume() { return everywhereVol(); }
+
+void TypistSound::setEverywhereVolume(int percent)
+{
+    percent = qBound(0, percent, 100);
+    if (percent == everywhereVol()) return;
+    everywhereVol() = percent;
+    QSettings().setValue(kEverywhereVolKey, percent);
+    emit instance()->everywhereChanged();
+}
+
+// O editor de fora do tema: tecla, espaço, apagar, Enter (o carro voltando)
+// e a campainha perto do fim da linha, como na máquina.
+void TypistSound::attachEditor(QTextEdit* editor)
+{
+    if (m_editor == editor) return;
+    if (m_editor) m_editor->removeEventFilter(this);
+    m_editor = editor;
+    if (editor) editor->installEventFilter(this);
+}
+
+bool TypistSound::eventFilter(QObject* obj, QEvent* ev)
+{
+    if (obj != m_editor || ev->type() != QEvent::KeyPress) return QObject::eventFilter(obj, ev);
+    if (Typist::active() || !everywhere() || everywhereVolume() <= 0 || m_editor->isReadOnly()) return false;
+    auto* ke = static_cast<QKeyEvent*>(ev);
+    const Qt::KeyboardModifiers mods = ke->modifiers();
+    if ((mods & Qt::ControlModifier) && !(mods & Qt::AltModifier)) return false;   // atalho
+    const int k = ke->key();
+    const QString text = ke->text();
+    if (k == Qt::Key_Backspace || k == Qt::Key_Delete) {
+        back();
+    } else if (k == Qt::Key_Return || k == Qt::Key_Enter) {
+        carriageReturn(m_editor->textCursor().positionInBlock() < 25);
+        m_haveLast = false;
+        return false;
+    } else if (text == QLatin1String(" ")) {
+        space();
+    } else if (!text.isEmpty() && text.at(0).isPrint()) {
+        key();
+    } else {
+        return false;
+    }
+    // A campainha: a letra passou do ponto, a poucas letras do fim da linha.
+    QPointer<QTextEdit> ed = m_editor;
+    QTimer::singleShot(0, this, [this, ed]() {
+        if (!ed) return;
+        const QRect cr = ed->cursorRect();
+        const int bellX = ed->viewport()->width() - 4 - 7 * QFontMetrics(ed->currentFont()).averageCharWidth();
+        if (m_haveLast && qAbs(cr.top() - m_lastLineY) < cr.height() / 2 && m_lastX < bellX && cr.left() >= bellX) bell();
+        m_haveLast = true;
+        m_lastLineY = cr.top();
+        m_lastX = cr.left();
+    });
+    return false;
+}
+
 void TypistSound::play(const QString& name)
 {
-    const Typist::Look l = Typist::look();
-    if (!l.sound || l.volume <= 0) return;
+    // No tema, o som do tema; fora dele, o do Som Imersivo.
+    bool on = false;
+    int volume = 0;
+    if (Typist::active()) {
+        const Typist::Look l = Typist::look();
+        on = l.sound;
+        volume = l.volume;
+    } else {
+        on = everywhere();
+        volume = everywhereVolume();
+    }
+    if (!on || volume <= 0) return;
     if (!ensure()) return;
     auto it = m_fx.find(name);
     if (it == m_fx.end() || it->isEmpty()) return;
     int& n = m_next[name];
     QSoundEffect* fx = it->at(n % it->size());
     ++n;
-    fx->setVolume(l.volume / 100.0);
+    fx->setVolume(volume / 100.0);
     fx->play();
 }
 

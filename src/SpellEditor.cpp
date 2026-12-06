@@ -1,4 +1,5 @@
 #include "SpellEditor.h"
+#include "DropCap.h"
 #include <QPaintEvent>
 #include <QToolTip>
 
@@ -22,6 +23,10 @@
 #include <QResizeEvent>
 #include <QScrollBar>
 #include <QPixmap>
+#include <QPointer>
+#include <QRegion>
+#include <QTextLayout>
+#include <QFontMetricsF>
 #include <QTextBlock>
 #include <QTextCursor>
 #include <QTextDocument>
@@ -683,6 +688,70 @@ bool SpellEditor::event(QEvent* e)
     return r;
 }
 
+// Letra capitular: o realce deixou no texto um espaço invisível marcado
+// (DropCap::MarkProperty); aqui a letra grande é desenhada por cima, na linha
+// de base da primeira linha do parágrafo.
+void SpellEditor::paintDropCaps(const QRect& area)
+{
+    QVector<QRect> painted;
+    QVector<QRgb> paintedColors;
+    const int top = verticalScrollBar()->value();
+    const QTextBlock first = cursorForPosition(QPoint(0, 0)).block();
+    const QTextBlock last = cursorForPosition(QPoint(0, viewport()->height())).block();
+    QPainter p(viewport());
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setRenderHint(QPainter::TextAntialiasing);
+    for (QTextBlock b = first; b.isValid(); b = b.next()) {
+        const QTextLayout* layout = b.layout();
+        if (layout && layout->lineCount() > 0) {
+            for (const QTextLayout::FormatRange& r : layout->formats()) {
+                if (!r.format.boolProperty(DropCap::MarkProperty)) continue;
+                const QFont font = qvariant_cast<QFont>(r.format.property(DropCap::FontProperty));
+                const QString text = r.format.stringProperty(DropCap::TextProperty);
+                // A cor do texto como ele aparece: a do trecho, ou a que uma camada
+                // por cima pinta (o modo foco acende o parágrafo atual assim).
+                const int at = b.position() + r.start;
+                QTextCursor c(b);
+                c.setPosition(at + 1);
+                QBrush ink = c.charFormat().foreground();
+                for (const QTextEdit::ExtraSelection& sel : extraSelections()) {
+                    if (sel.cursor.selectionStart() <= at && at < sel.cursor.selectionEnd()
+                        && sel.format.hasProperty(QTextFormat::ForegroundBrush))
+                        ink = sel.format.foreground();
+                }
+                const QColor color = ink.style() != Qt::NoBrush ? ink.color() : palette().color(QPalette::Text);
+                const QTextLine line = layout->lineForTextPosition(r.start);
+                if (!line.isValid()) break;
+                const QRectF blockRect = document()->documentLayout()->blockBoundingRect(b);
+                const QPointF origin(blockRect.left() + line.cursorToX(r.start) - horizontalScrollBar()->value(),
+                                     blockRect.top() + line.y() + line.ascent() - top);
+                const QRect box = QFontMetricsF(font).boundingRect(text).translated(origin).toAlignedRect().adjusted(-2, -2, 2, 2);
+                painted.append(box);
+                paintedColors.append(color.rgba());
+                if (!box.intersects(area)) break;
+                p.setFont(font);
+                p.setPen(color);
+                p.drawText(origin, text);
+                break;
+            }
+        }
+        if (b == last) break;
+    }
+    // A letra passa do alto da linha: se ela mudou de lugar, o pedaço antigo
+    // fora da linha não seria repintado sozinho.
+    // Idem quando muda a cor (o modo foco acende outro parágrafo).
+    if (painted != m_dropCapRects || paintedColors != m_dropCapColors) {
+        m_dropCapColors = paintedColors;
+        QRegion dirty;
+        for (const QRect& r : std::as_const(m_dropCapRects)) dirty += r;
+        for (const QRect& r : std::as_const(painted)) dirty += r;
+        m_dropCapRects = painted;
+        if (!dirty.isEmpty()) QTimer::singleShot(0, viewport(), [vp = QPointer<QWidget>(viewport()), dirty]() {
+            if (vp) vp->update(dirty);
+        });
+    }
+}
+
 void SpellEditor::paintEvent(QPaintEvent* event)
 {
     if (m_beforePaint) m_beforePaint();
@@ -698,6 +767,7 @@ void SpellEditor::paintEvent(QPaintEvent* event)
         m_underlay(under, event->rect().translated(at));
     }
     QTextEdit::paintEvent(event);
+    paintDropCaps(event->rect());
     if (m_pulseLength > 0 && m_pulse > 0
         && m_pulseStart + m_pulseLength < document()->characterCount()) {
         QTextCursor a(document());

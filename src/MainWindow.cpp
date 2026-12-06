@@ -112,6 +112,7 @@
 #include "DialogueDetector.h"
 #include "DocCache.h"
 #include "BookSeams.h"
+#include "DropCap.h"
 #include "DrawerCreateDialog.h"
 #include "DrawerQuickPopup.h"
 #include "WindowChrome.h"
@@ -199,6 +200,7 @@
 #include "SpellChecker.h"
 #include "SpellEditor.h"
 #include "TypistOverlay.h"
+#include "TypistSound.h"
 #include "SpellHighlighter.h"
 #include "BackupService.h"
 #include "RenameDialog.h"
@@ -1238,6 +1240,60 @@ void MainWindow::setupEditor()
     // fica limpo e leve); trocar de capítulo leva os sublinhados junto.
     spellHighlighter->setBlockGate([this](const QTextBlock& b) {
         return !editorHost || !editorHost->isBook() || editorHost->inScope(b);
+    });
+    // Letra capitular: o primeiro parágrafo com texto do capítulo (sozinho, na
+    // primeira cena, ou depois de cada abertura no livro inteiro). Gaveta,
+    // manuscrito solto e roteiro não têm.
+    spellHighlighter->setDropCapGate([this](const QTextBlock& b) {
+        if (!editorHost || !editor || editor->isScreenplayMode()) return false;
+        if (BookSeams::isSeam(b) || b.text().trimmed().isEmpty()) return false;
+        const EditorHost::ViewMode vm = editorHost->viewMode();
+        for (QTextBlock p = b.previous(); p.isValid(); p = p.previous()) {
+            if (BookSeams::isSeam(p)) return vm.type == EditorHost::BookDoc;
+            if (!p.text().trimmed().isEmpty()) return false;
+        }
+        return vm.type == EditorHost::ChapterDoc || (vm.type == EditorHost::SceneDoc && vm.sceneIndex == 0);
+    });
+    // Ligar, desligar, trocar o estilo ou o tema: refaz só os blocos que abrem capítulo.
+    auto refreshAllDropCaps = [this]() {
+        if (!spellHighlighter || !editor) return;
+        QTextBlock prev;
+        for (QTextBlock b = editor->document()->begin(); b.isValid(); b = b.next()) {
+            const bool opensText = !b.text().trimmed().isEmpty()
+                                   && (!prev.isValid() || prev.text().trimmed().isEmpty() || BookSeams::isSeam(prev));
+            if (opensText) spellHighlighter->rehighlightBlock(b);
+            prev = b;
+        }
+    };
+    connect(DropCap::notifier(), &DropCap::Notifier::changed, this, refreshAllDropCaps);
+    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, refreshAllDropCaps);
+    connect(editorHost, &EditorHost::contentLoaded, this, [this, refreshAllDropCaps]() {
+        QTimer::singleShot(0, this, refreshAllDropCaps);
+    });
+    // Escreveu perto do começo do capítulo (apagou o primeiro parágrafo, abriu um
+    // antes dele): o que abre o capítulo pode ter mudado. Fora do começo, nada.
+    // Formato mudando (o próprio realce repintando) chega com removido == adicionado:
+    // ignorar, senão a capitular se repinta sem parar.
+    connect(editor->document(), &QTextDocument::contentsChange, this, [this](int pos, int removed, int added) {
+        if (removed == added || !DropCap::enabled() || !spellHighlighter) return;
+        QTimer::singleShot(0, this, [this, pos]() {
+            if (!spellHighlighter || !editor) return;
+            QTextDocument* doc = editor->document();
+            QTextBlock b = doc->findBlock(qMin(pos, doc->characterCount() - 1));
+            int filled = 0;
+            QTextBlock top = b;
+            for (QTextBlock p = b; p.isValid(); p = p.previous()) {
+                if (BookSeams::isSeam(p)) break;
+                top = p;
+                if (!p.text().trimmed().isEmpty() && ++filled > 2) return;
+            }
+            int seen = 0;
+            for (QTextBlock n = top; n.isValid() && seen < 3; n = n.next()) {
+                if (n != top && BookSeams::isSeam(n)) break;
+                spellHighlighter->rehighlightBlock(n);
+                if (!n.text().trimmed().isEmpty()) ++seen;
+            }
+        });
     });
     connect(editorHost, &EditorHost::scopeChanged, this, [this](const QString& previousChapterId) {
         if (!spellHighlighter || !editorHost || !editor) return;
@@ -3270,6 +3326,8 @@ void MainWindow::setupEditor()
     // folha. Quando o carro anda, a folha anda junto: halo, vidro e barra de
     // rolagem vão atrás.
     m_typist = new TypistOverlay(editorScroll, editorColumnWidget, editor);
+    // O som da máquina fora do tema (ligado no Som Imersivo).
+    TypistSound::instance()->attachEditor(editor);
     m_typist->setSheetMovedCallback([this]() {
         positionPageGlow();
         positionExternalScrollBar();

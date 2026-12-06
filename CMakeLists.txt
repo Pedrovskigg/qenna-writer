@@ -616,9 +616,11 @@ qt_add_executable(qenna-writer
     src/TimelineTracksView.h
     src/SceneBreaks.cpp
     src/BookSeams.cpp
+    src/DropCap.cpp
     src/EditorHostBook.cpp
     src/SceneBreaks.h
     src/BookSeams.h
+    src/DropCap.h
     src/SheetDialog.cpp
     src/SheetDialog.h
     src/SheetDialogs.cpp
@@ -660,6 +662,7 @@ qt_add_executable(qenna-writer
     resources/brushes.qrc
     resources/silhouettes.qrc
     resources/whatsnew.qrc
+    resources/fonts.qrc
     $<$<PLATFORM_ID:Windows>:resources/mira.rc>
 )
 

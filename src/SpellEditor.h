@@ -6,6 +6,7 @@
 #include <QSet>
 #include <QTextCursor>
 #include <QTextEdit>
+#include <QVector>
 #include <functional>
 
 #include "NameAutocorrect.h"
@@ -197,6 +198,10 @@ private:
     std::function<void()> m_beforePaint;
     std::function<void(QPainter&, const QRect&)> m_underlay;
     QList<QPair<QRect, QString>> m_overlayTips;
+    // Onde a letra capitular foi desenhada da última vez (pra limpar quando ela muda).
+    QVector<QRect> m_dropCapRects;
+    QVector<QRgb> m_dropCapColors;
+    void paintDropCaps(const QRect& area);
 
     QStringList m_autocorrectSource;
     NameAutocorrect m_autocorrect;

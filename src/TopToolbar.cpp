@@ -7,6 +7,8 @@
 #include <QApplication>
 #include <QButtonGroup>
 #include <QDoubleValidator>
+#include <QFontDatabase>
+#include <QRegularExpression>
 #include <QEasingCurve>
 #include <QFont>
 #include <QFontMetrics>
@@ -35,6 +37,7 @@
 #include <QWidgetAction>
 
 #include "CarouselViewport.h"
+#include "DropCap.h"
 #include "FontPickerPopup.h"
 #include "IconUtils.h"
 #include "Theme.h"
@@ -199,6 +202,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     readModeBadge   = makeBadge(QStringLiteral("modeBadge"));
     focusModeBadge  = makeBadge(QStringLiteral("modeBadge"));
     indentBadge     = makeBadge(QStringLiteral("modeBadge"));
+    dropCapBadge    = makeBadge(QStringLiteral("modeBadge"));
 
     focusOffIcon = loadModeIcon(QStringLiteral("focusmode-off.svg"));
     focusOnIcon  = loadModeIcon(QStringLiteral("focusmode-on.svg"));
@@ -379,6 +383,22 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
         emit firstLineIndentToggled(on);
     });
 
+    // Letra capitular (05/12/2026, pedido do Pe): o mesmo das Configurações,
+    // à mão no editor. A luzinha acende enquanto ela estiver ligada.
+    m_dropCapButton = makeIconButton(this);
+    m_dropCapButton->setObjectName(QStringLiteral("ttbInline"));
+    bindIcon(m_dropCapButton, QStringLiteral("drop-cap.svg"));
+    m_dropCapButton->setProperty("ribbonIcon", QStringLiteral("drop-cap.svg"));
+    m_dropCapButton->setToolTip(tr("Letra capitular"));
+    m_dropCapButton->setPopupMode(QToolButton::InstantPopup);
+    {
+        auto* menu = new QMenu(m_dropCapButton);
+        menu->setObjectName(QStringLiteral("ttbSpacingMenu"));
+        connect(menu, &QMenu::aboutToShow, this, &TopToolbar::rebuildDropCapMenu);
+        m_dropCapButton->setMenu(menu);
+    }
+    connect(DropCap::notifier(), &DropCap::Notifier::changed, this, [this]() { positionModeBadges(); });
+
     alignButton->setObjectName(QStringLiteral("ttbAlign"));
     alignButton->setPopupMode(QToolButton::InstantPopup);
     alignButton->setToolTip(tr("Alinhamento"));
@@ -511,7 +531,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
         searchButton, alignButton, imageButton, m_pageButton, reminderButton,
         immersiveSoundButton, themePanelButton, settingsButton, fullscreenButton,
         refMenuButton, pensarioButton, construtorButton, miraButton,
-        indentButton,
+        indentButton, m_dropCapButton,
     };
 
     connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
@@ -561,6 +581,7 @@ void TopToolbar::buildGroups()
         { QStringLiteral("size"),           sizeButton },
         { QStringLiteral("lineHeight"),     lineHeightButton },
         { QStringLiteral("indent"),         indentButton },
+        { QStringLiteral("dropCap"),        m_dropCapButton },
         { QStringLiteral("align"),          alignButton },
         { QStringLiteral("bold"),           boldButton },
         { QStringLiteral("italic"),         italicButton },
@@ -594,6 +615,7 @@ QHash<QString, QStringList> TopToolbar::defaultButtonLayout() const
                                        QStringLiteral("export"), QStringLiteral("help") } },
         { QStringLiteral("editor"),  { QStringLiteral("font"), QStringLiteral("size"),
                                        QStringLiteral("lineHeight"), QStringLiteral("indent"),
+                                       QStringLiteral("dropCap"),
                                        QStringLiteral("align"), QStringLiteral("bold"),
                                        QStringLiteral("italic"), QStringLiteral("underline"),
                                        QStringLiteral("strikethrough"), QStringLiteral("image"),
@@ -1067,7 +1089,7 @@ void TopToolbar::applyRootStyle()
             "}").arg(Theme::accentDanger())));
     }
 
-    for (QLabel *badge : { readModeBadge, focusModeBadge, indentBadge }) {
+    for (QLabel *badge : { readModeBadge, focusModeBadge, indentBadge, dropCapBadge }) {
         if (!badge) continue;
         // Keep the theme's square corners, but cap the radius for this tiny badge.
         const int radius = qMin(Theme::controlRadius(), badge->width() / 2);
@@ -1522,6 +1544,55 @@ void TopToolbar::positionModeBadges()
     if (indentBadge) {
         indentBadge->setVisible(indentButton && indentButton->isChecked());
         positionBadge(indentBadge, indentButton);
+    }
+    if (dropCapBadge) {
+        dropCapBadge->setVisible(m_dropCapButton && DropCap::enabled());
+        positionBadge(dropCapBadge, m_dropCapButton);
+    }
+}
+
+// Montado a cada abertura: a capitular também muda pelas Configurações.
+void TopToolbar::rebuildDropCapMenu()
+{
+    QMenu* menu = m_dropCapButton ? m_dropCapButton->menu() : nullptr;
+    if (!menu) return;
+    menu->clear();
+
+    QAction* on = menu->addAction(tr("Letra capitular"));
+    on->setCheckable(true);
+    on->setChecked(DropCap::enabled());
+    connect(on, &QAction::toggled, this, [](bool v) { DropCap::setEnabled(v); });
+    menu->addSeparator();
+
+    menu->addAction(tr("Fonte"))->setEnabled(false);
+    QAction* font = menu->addAction(DropCap::family() + QStringLiteral("…"));
+    font->setFont(QFont(DropCap::family(), menu->font().pointSize() + 1));
+    connect(font, &QAction::triggered, this, [this]() {
+        if (!m_dropCapPicker) {
+            m_dropCapPicker = new FontPickerPopup(this);
+            connect(m_dropCapPicker, &FontPickerPopup::fontSelected, this, [](const QString& fam) {
+                DropCap::setFamily(fam);
+                DropCap::setEnabled(true);   // escolheu a letra: é pra ver
+            });
+        }
+        static const QRegularExpression opticalSize(QStringLiteral("\\d+pt"));
+        QStringList families;
+        for (const QString& f : QFontDatabase::families())
+            if (!opticalSize.match(f).hasMatch() && f != DropCap::spacerFamily()) families << f;
+        families.removeDuplicates();
+        families.sort(Qt::CaseInsensitive);
+        m_dropCapPicker->setFontFamilies(families, DropCap::family());
+        m_dropCapPicker->showNear(QRect(m_dropCapButton->mapToGlobal(QPoint(0, 0)), m_dropCapButton->size()), m_barSide);
+    });
+
+    menu->addSeparator();
+    menu->addAction(tr("Tamanho"))->setEnabled(false);
+    for (const auto& s : { qMakePair(2, tr("2 linhas")), qMakePair(3, tr("3 linhas")) }) {
+        QAction* a = menu->addAction(s.second);
+        a->setCheckable(true);
+        a->setChecked(DropCap::lines() == s.first);
+        const int n = s.first;
+        connect(a, &QAction::triggered, this, [n]() { DropCap::setLines(n); });
     }
 }
 

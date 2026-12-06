@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/fonts">
+        <!-- Fonte vazia (só espaço, nenhum desenho), gerada pelo Qenna: reserva o lugar da letra capitular no editor. Ver DropCap.h. -->
+        <file alias="QennaDropCapSpacer.ttf">fonts/QennaDropCapSpacer.ttf</file>
+    </qresource>
+</RCC>

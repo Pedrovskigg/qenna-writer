@@ -992,6 +992,7 @@ void TopToolbar::rebuildRibbonPages()
                 put(a, m_ribbonScope, Small, QString(), tab);
                 put(b, lineHeightButton, Inline, QString(), tab);
                 put(b, indentButton, Small, QString(), tab);
+                put(b, m_dropCapButton, Small, QString(), tab);
                 b->addStretch(1);
                 put(group(tr("Página")), m_pageButton, Big, tr("Página"), tab);
                 put(group(tr("Inserir")), imageButton, Big, tr("Imagem"), tab);
@@ -1006,6 +1007,7 @@ void TopToolbar::rebuildRibbonPages()
                 put(g, alignButton, Inline, QString(), tab);
                 put(g, lineHeightButton, Inline, QString(), tab);
                 put(g, indentButton, Small, QString(), tab);
+                put(g, m_dropCapButton, Small, QString(), tab);
                 g = group(QString());
                 put(g, m_pageButton, Inline, tr("Página"), tab);
                 put(g, imageButton, Inline, tr("Imagem"), tab);

@@ -6,6 +6,8 @@
 #include "BugReports.h"
 #include "ElementCreateDialog.h"
 #include "BookSeams.h"
+#include "DropCap.h"
+#include "FontPickerPopup.h"
 #include "SceneBreaks.h"
 #include "SheetDialogs.h"
 #include "GlossaryInText.h"
@@ -30,6 +32,7 @@
 #include <QComboBox>
 #include <QCoreApplication>
 #include <QFileDialog>
+#include <QFontDatabase>
 #include <QGridLayout>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -37,6 +40,7 @@
 #include <QMessageBox>
 #include <QPainter>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
@@ -749,6 +753,58 @@ SettingsPanel::SettingsPanel(QWidget* parent)
             QSignalBlocker block(nodeHeadCheck);
             nodeHeadCheck->setChecked(BookSeams::nodeInHeader());
         }
+    });
+
+    // Letra capitular (ver DropCap): a primeira letra do capítulo, grande. Só desenho.
+    auto* dropCapCheck = new ToggleSwitch(this);
+    dropCapCheck->setChecked(DropCap::enabled());
+    const QString dropCapHint = tr("A primeira letra do primeiro parágrafo de cada capítulo sai grande e sobe acima "
+                                   "da linha, como em abertura de livro. Parágrafo que começa com travessão fica sem. "
+                                   "Só muda o desenho na tela; o arquivo e a exportação não mudam.");
+    addRow(Writing, tr("Letra capitular"), tr("A primeira letra do capítulo, grande."), dropCapCheck, dropCapHint);
+    connect(dropCapCheck, &ToggleSwitch::toggled, this, [](bool on) { DropCap::setEnabled(on); });
+    QList<QWidget*> dropCapRows;
+    auto* dcSize = new QComboBox(this);
+    dcSize->addItem(tr("2 linhas"), 2);
+    dcSize->addItem(tr("3 linhas"), 3);
+    dcSize->setCurrentIndex(DropCap::lines() == 2 ? 0 : 1);
+    connect(dcSize, qOverload<int>(&QComboBox::currentIndexChanged), this, [dcSize](int i) {
+        DropCap::setLines(dcSize->itemData(i).toInt());
+    });
+    dropCapRows << addRow(Writing, tr("Tamanho da capitular"), QString(), new Segmented(dcSize, this), dropCapHint, true);
+    // A fonte da letra sai do mesmo seletor da barra de cima: qualquer uma vale.
+    auto* dcFont = new QPushButton(this);
+    dcFont->setObjectName(QStringLiteral("dropCapFontButton"));
+    dcFont->setCursor(Qt::PointingHandCursor);
+    dcFont->setFixedWidth(kControlWidth);
+    const auto showDropCapFamily = [dcFont]() {
+        const QString fam = DropCap::family();
+        dcFont->setText(fam);
+        // O nome escrito na própria fonte, pra ver a letra sem abrir o editor.
+        dcFont->setStyleSheet(QStringLiteral("QPushButton#dropCapFontButton { font-family: \"%1\"; font-size: 15px; }")
+                                  .arg(fam));
+    };
+    showDropCapFamily();
+    auto* dcPicker = new FontPickerPopup(this);
+    connect(dcPicker, &FontPickerPopup::fontSelected, this, [showDropCapFamily](const QString& fam) {
+        DropCap::setFamily(fam);
+        showDropCapFamily();
+    });
+    connect(dcFont, &QPushButton::clicked, this, [dcFont, dcPicker]() {
+        static const QRegularExpression opticalSize(QStringLiteral("\\d+pt"));
+        QStringList families;
+        for (const QString& f : QFontDatabase::families())
+            if (!opticalSize.match(f).hasMatch() && f != DropCap::spacerFamily()) families << f;
+        families.removeDuplicates();
+        families.sort(Qt::CaseInsensitive);
+        dcPicker->setFontFamilies(families, DropCap::family());
+        dcPicker->showNear(QRect(dcFont->mapToGlobal(QPoint(0, 0)), dcFont->size()));
+    });
+    dropCapRows << addRow(Writing, tr("Fonte da capitular"), tr("Qualquer fonte do Qenna ou do seu computador."),
+                          dcFont, dropCapHint, true);
+    for (QWidget* r : dropCapRows) r->setEnabled(DropCap::enabled());
+    connect(dropCapCheck, &QCheckBox::toggled, this, [dropCapRows](bool on) {
+        for (QWidget* r : dropCapRows) r->setEnabled(on);
     });
 
     auto* caretCheck = new ToggleSwitch(this);

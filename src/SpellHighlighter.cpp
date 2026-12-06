@@ -1,11 +1,15 @@
 #include "SpellHighlighter.h"
 
+#include "DropCap.h"
 #include "SpellChecker.h"
 #include "Theme.h"
 #include "Typist.h"
 
 #include <QColor>
+#include <QFontMetricsF>
 #include <QRegularExpressionMatchIterator>
+#include <QTextBlock>
+#include <QTextLayout>
 #include <QTextDocument>
 #include <QVarLengthArray>
 
@@ -141,4 +145,99 @@ void SpellHighlighter::highlightBlock(const QString& text)
     }
     // Por último: as letras da máquina se juntam ao que já foi marcado.
     applyTypist(text);
+    applyDropCap(text);
+}
+
+// A primeira letra do capítulo cresce e sobe acima da linha (DropCap, "Elevada").
+// Na máquina de escrever não tem letra grande: lá fica desligada.
+void SpellHighlighter::applyDropCap(const QString& text)
+{
+    if (m_typistOn || !m_dropCapGate || !DropCap::enabled()) return;
+    const QTextBlock blk = currentBlock();
+    if (!m_dropCapGate(blk)) return;
+    int start = 0, length = 0;
+    if (!DropCap::span(text, &start, &length)) return;
+
+    // O tamanho do corpo onde a letra está (formato do trecho, senão o do documento).
+    QFont body = document()->defaultFont();
+    for (auto fi = blk.begin(); !fi.atEnd(); ++fi) {
+        const QTextFragment frag = fi.fragment();
+        if (!frag.isValid()) continue;
+        const int a = frag.position() - blk.position();
+        if (start >= a && start < a + frag.length()) {
+            body = frag.charFormat().font().resolve(body);
+            break;
+        }
+    }
+    const qreal k = DropCap::scale();
+    const bool px = body.pixelSize() > 0;
+    const auto sized = [&](QFont f, qreal factor) {
+        if (px) f.setPixelSize(qMax(1, qRound(body.pixelSize() * factor)));
+        else f.setPointSizeF(body.pointSizeF() * factor);
+        return f;
+    };
+    QFont big = sized(body, k);
+    big.setFamilies(QStringList{ DropCap::family() });
+    const QString capText = text.mid(start, length);
+    const QFontMetricsF bodyFm(body), bigFm(big);
+
+    // Quanto a letra sobe acima do texto normal. A entrelinha proporcional
+    // multiplica a linha inteira, então a reserva é dividida por ela: a linha
+    // cresce no total o mesmo tanto que a letra pede (como no navegador), e a
+    // letra pode passar um pouco do topo da linha.
+    const qreal glyphTop = -bigFm.tightBoundingRect(capText).top();
+    const qreal rise = qMax<qreal>(0, glyphTop - bodyFm.ascent());
+    const QTextBlockFormat bf = blk.blockFormat();
+    const qreal spacing = bf.lineHeightType() == QTextBlockFormat::ProportionalHeight && bf.lineHeight() > 100
+        ? bf.lineHeight() / 100.0 : 1.0;
+    // ...mas só até onde há espaço vazio acima: no começo do documento o que
+    // passasse da margem seria cortado; depois de outro parágrafo (a abertura
+    // de capítulo no livro), a letra não pode encostar no texto de cima.
+    // (O Qt ignora a margem de cima do primeiro parágrafo e, entre dois
+    // parágrafos, usa só a maior das duas margens.)
+    qreal room = 0;
+    const QTextBlock above = blk.previous();
+    if (!above.isValid()) {
+        room = document()->documentMargin();
+    } else {
+        const QTextBlockFormat af = above.blockFormat();
+        room = qMax(bf.topMargin(), af.bottomMargin());
+        const QTextLayout* al = above.layout();
+        if (al && al->lineCount() > 0 && af.lineHeightType() == QTextBlockFormat::ProportionalHeight
+            && af.lineHeight() > 100)
+            room += al->lineAt(al->lineCount() - 1).height() * (af.lineHeight() / 100.0 - 1);
+    }
+    room = qMax<qreal>(0, room - 3);
+    const qreal reserve = qMax(rise / spacing, rise - room);
+
+    // A reserva é o próprio caractere numa fonte vazia (DropCap::spacerFamily),
+    // que não desce abaixo da linha de base: assim só o alto da linha cresce.
+    QFont holder = body;
+    holder.setFamilies(QStringList{ DropCap::spacerFamily() });
+    const qreal holderAscent = QFontMetricsF(holder).ascent();
+    const qreal holderFactor = holderAscent > 0 ? qMax<qreal>(1, (bodyFm.ascent() + reserve) / holderAscent) : 1;
+    holder = sized(holder, holderFactor);
+    const QFontMetricsF holderFm(holder);
+    const qreal gap = bigFm.height() * 0.03;
+
+    for (int i = start; i < start + length; ++i) {
+        const QString ch = text.mid(i, 1);
+        QTextCharFormat f = format(i);
+        f.setVerticalAlignment(QTextCharFormat::AlignBaseline);
+        f.setBaselineOffset(0);
+        f.setFontFamilies(holder.families());
+        if (px) f.setProperty(QTextFormat::FontPixelSize, holder.pixelSize());
+        else f.setFontPointSize(holder.pointSizeF());
+        // O espaço que o caractere ocupa vira o da letra grande.
+        const qreal advance = bigFm.horizontalAdvance(ch) + (i == start + length - 1 ? gap : 0);
+        f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+        f.setFontLetterSpacing(advance - holderFm.horizontalAdvance(ch));
+        f.setForeground(Qt::transparent);
+        if (i == start) {
+            f.setProperty(DropCap::MarkProperty, true);
+            f.setProperty(DropCap::FontProperty, big);
+            f.setProperty(DropCap::TextProperty, capText);
+        }
+        setFormat(i, 1, f);
+    }
 }
