@@ -341,6 +341,9 @@ private:
     void applyHeaderStyles();
     void clearLayout(class QLayout* lay);
 
+    // Roteiro (07/12): a gaveta diz roteiro e sequência em vez de livro e
+    // capítulo, pra quem escolheu roteiro não achar que errou na criação.
+    bool isScript() const;
     ProjectModel* m_model;
     DialogueStore* m_dialogueStore = nullptr;
     WordCounter* m_wordCounter = nullptr;

@@ -216,7 +216,7 @@ QWidget* ManuscriptPanel::makeSimpleChapterRow(const Chapter& c, const RowInk& i
     const bool empty = words <= 0;
     auto* row = new MsRow(this);
     row->setRowHeight(32);
-    row->setToolTip(empty ? tr("Capítulo vazio") : tr("%1 palavras").arg(MsPaint::fmtInt(words)));
+    row->setToolTip(empty ? (isScript() ? tr("Sequência vazia") : tr("Capítulo vazio")) : tr("%1 palavras").arg(MsPaint::fmtInt(words)));
     row->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
         p.setRenderHint(QPainter::Antialiasing);
         const QRectF box = QRectF(r).adjusted(6, 1, -6, -1);
@@ -356,17 +356,17 @@ QWidget* ManuscriptPanel::makeCoverBlock(bool large, const RowInk& ink) {
     auto* txt = new QVBoxLayout;
     txt->setSpacing(3);
     txt->addStretch(1);
-    txt->addWidget(label(tr("Livro %1").arg(number).toUpper(), w, caps(9, 2.4), ink.accent));
+    txt->addWidget(label((isScript() ? tr("Roteiro %1") : tr("Livro %1")).arg(number).toUpper(), w, caps(9, 2.4), ink.accent));
     QFont tf = fontOf(MsFonts::cormorant(), large ? 23 : 20, QFont::DemiBold, true);
     txt->addWidget(label(m->title.isEmpty() ? tr("(sem título)") : m->title, w, tf, ink.bright, true));
     const int words = m_wordCounter ? m_wordCounter->countManuscript(msId) : 0;
     const int chs = readingChapters().size();
-    txt->addWidget(label(large ? tr("%n capítulo(s)", "", chs) + kSep() + tr("%1 palavras").arg(MsPaint::fmtInt(words))
+    txt->addWidget(label(large ? (isScript() ? tr("%n sequência(s)", "", chs) : tr("%n capítulo(s)", "", chs)) + kSep() + tr("%1 palavras").arg(MsPaint::fmtInt(words))
                                : tr("%1 palavras").arg(MsPaint::fmtInt(words)),
                          w, ui(11), ink.muted));
     if (large && m_model->manuscripts().size() > 1) {
         auto* sw = new QToolButton(w);
-        sw->setText(QStringLiteral("⇄  ") + tr("Trocar de livro"));
+        sw->setText(QStringLiteral("⇄  ") + (isScript() ? tr("Trocar de roteiro") : tr("Trocar de livro")));
         sw->setCursor(Qt::PointingHandCursor);
         const bool overCover = (m_style == Style::Aura);
         sw->setStyleSheet(QStringLiteral(
@@ -386,7 +386,7 @@ QWidget* ManuscriptPanel::makeCoverBlock(bool large, const RowInk& ink) {
 }
 
 QWidget* ManuscriptPanel::makeDashedNewChapter(const QColor& color) {
-    auto* b = new QPushButton(QStringLiteral("＋  ") + tr("Novo capítulo"), m_bottom);
+    auto* b = new QPushButton(QStringLiteral("＋  ") + (isScript() ? tr("Nova sequência") : tr("Novo capítulo")), m_bottom);
     b->setCursor(Qt::PointingHandCursor);
     b->setStyleSheet(Theme::qss(QStringLiteral(
         "QPushButton { color: %1; background: transparent; border: 1px dashed %2; border-radius: @radius-control;"
@@ -517,7 +517,7 @@ void ManuscriptPanel::updateChapterSelectHero() {
     d.tint = tint;
     d.eyebrow = pi >= 0 ? partLabel(parts.at(pi)).toUpper() : (m && !m->title.isEmpty() ? m->title.toUpper() : QString());
     const bool special = c->type != QStringLiteral("chapter");
-    d.big = special ? m_model->chapterTypeName(*c) : tr("Capítulo %1").arg(m_model->chapterNumberLabel(*c));
+    d.big = special ? m_model->chapterTypeName(*c) : (isScript() ? tr("Sequência %1") : tr("Capítulo %1")).arg(m_model->chapterNumberLabel(*c));
     d.title = special ? c->title : chapterTitleOnly(*c);
     QStringList meta;
     if (words > 0) {
@@ -526,7 +526,7 @@ void ManuscriptPanel::updateChapterSelectHero() {
         if (!pov.isEmpty()) meta << elementName(pov);
         if (!c->timeMarker.trimmed().isEmpty()) meta << c->timeMarker.trimmed();
     } else {
-        meta << tr("Capítulo em branco");
+        meta << (isScript() ? tr("Sequência em branco") : tr("Capítulo em branco"));
     }
     d.meta = meta.join(kSep());
     d.preview = isPreview;
@@ -554,7 +554,7 @@ void ManuscriptPanel::updateChapterSelectHero() {
     }
     if (m_heroGo) {
         if (auto* t = m_heroGo->findChild<QLabel*>(QStringLiteral("csGoText")))
-            t->setText((c->id == m_curChapterId ? tr("Continuar") : tr("Abrir capítulo")).toUpper());
+            t->setText((c->id == m_curChapterId ? tr("Continuar") : (isScript() ? tr("Abrir sequência") : tr("Abrir capítulo"))).toUpper());
         if (auto* s = m_heroGo->findChild<QLabel*>(QStringLiteral("csGoSmall")))
             s->setText(here >= 0 && c->scenes.size() > 1 ? tr("cena %1 de %2").arg(here + 1).arg(c->scenes.size())
                                                          : (words > 0 ? tr("do começo") : tr("começar a escrever")));
@@ -694,7 +694,7 @@ void ManuscriptPanel::buildAlbumTop() {
     if (reading.isEmpty()) return;
     const QList<ManuscriptPart> parts = partsForDisplay(reading);
     const QList<AlbumPage> pages = albumPages(reading, parts, partIndexByChapter(reading, parts), MsPaint::bookColor(activeManuscriptId()),
-        [this](int a, int b) { return tr("Capítulos %1–%2").arg(a).arg(b); }, tr("Abertura"));
+        [this](int a, int b) { return (isScript() ? tr("Sequências %1–%2") : tr("Capítulos %1–%2")).arg(a).arg(b); }, tr("Abertura"));
     if (m_albumPage < 0 || m_albumPage >= pages.size()) {
         m_albumPage = 0;
         for (int p = 0; p < pages.size(); ++p)
@@ -751,7 +751,7 @@ void ManuscriptPanel::buildAlbumView(const QList<Chapter>&) {
     const QList<Chapter> reading = readingChapters();
     const QList<ManuscriptPart> parts = partsForDisplay(reading);
     const QList<AlbumPage> pages = albumPages(reading, parts, partIndexByChapter(reading, parts), MsPaint::bookColor(activeManuscriptId()),
-        [this](int a, int b) { return tr("Capítulos %1–%2").arg(a).arg(b); }, tr("Abertura"));
+        [this](int a, int b) { return (isScript() ? tr("Sequências %1–%2") : tr("Capítulos %1–%2")).arg(a).arg(b); }, tr("Abertura"));
     if (pages.isEmpty()) return;
     const AlbumPage& page = pages.at(std::clamp(m_albumPage, 0, int(pages.size()) - 1));
     const int pageW = std::max(220, width() - 16 - 8);
@@ -1157,7 +1157,7 @@ void ManuscriptPanel::rebuildColumnsSide() {
     hl->setContentsMargins(0, 4, 0, 4);
     hl->setSpacing(0);
     const bool special = c->type != QStringLiteral("chapter");
-    const QString head = special ? m_model->chapterTypeName(*c).toUpper() : tr("Capítulo %1").arg(m_model->chapterNumberLabel(*c)).toUpper();
+    const QString head = special ? m_model->chapterTypeName(*c).toUpper() : (isScript() ? tr("Sequência %1") : tr("Capítulo %1")).arg(m_model->chapterNumberLabel(*c)).toUpper();
     auto* h = label(head, host, caps(9.5, 2.0), tcol(Theme::textMuted()));
     h->setContentsMargins(12, 6, 8, 4);
     hl->addWidget(h);
@@ -1189,8 +1189,8 @@ void ManuscriptPanel::rebuildColumnsSide() {
         for (int i = 0; i < c->scenes.size(); ++i) sceneRow(sceneTitle(*c, i), i, true, isCurrent(chId, i));
     } else {
         const bool empty = chapterWords(chId) <= 0;
-        sceneRow(empty ? tr("Começar a escrever") : tr("Abrir capítulo"), -1, false, chId == m_curChapterId);
-        auto* note = label(empty ? tr("Capítulo vazio.") : tr("Capítulo de uma cena só."), host,
+        sceneRow(empty ? tr("Começar a escrever") : (isScript() ? tr("Abrir sequência") : tr("Abrir capítulo")), -1, false, chId == m_curChapterId);
+        auto* note = label(empty ? (isScript() ? tr("Sequência vazia.") : tr("Capítulo vazio.")) : tr("Capítulo de uma cena só."), host,
                            fontOf(QStringLiteral("Source Serif 4"), 12.5, QFont::Normal, true), tcol(Theme::textMuted()), true);
         note->setContentsMargins(12, 6, 8, 0);
         hl->addWidget(note);
@@ -1215,7 +1215,7 @@ void ManuscriptPanel::buildDrumTop() {
         MsDrum::Item it;
         const bool special = c.type != QStringLiteral("chapter");
         it.number = special ? QString() : m_model->chapterNumberLabel(c);
-        it.label = special ? m_model->chapterTypeName(c).toUpper() : tr("Capítulo %1").arg(it.number).toUpper();
+        it.label = special ? m_model->chapterTypeName(c).toUpper() : (isScript() ? tr("Sequência %1") : tr("Capítulo %1")).arg(it.number).toUpper();
         it.title = chapterTitleOnly(c);
         it.empty = chapterWords(c.id) <= 0;
         items << it;
@@ -1277,7 +1277,7 @@ void ManuscriptPanel::buildDrumView() {
         note->setAlignment(Qt::AlignCenter);
         note->setContentsMargins(0, 6, 0, 2);
         add(note);
-        row(empty ? tr("Começar a escrever") : tr("Abrir capítulo"), -1, chId == m_curChapterId);
+        row(empty ? tr("Começar a escrever") : (isScript() ? tr("Abrir sequência") : tr("Abrir capítulo")), -1, chId == m_curChapterId);
     }
 }
 
@@ -1484,7 +1484,7 @@ void ManuscriptPanel::buildLayersView() {
         });
         wireRow(r, QStringLiteral("chapter"), chId);
     }
-    add(makeAddRow(tr("Novo capítulo"), QStringLiteral("addChapter")));
+    add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
 }
 
 // ============================================================ Comando
@@ -1789,7 +1789,7 @@ void ManuscriptPanel::buildCommandView() {
         l->addWidget(go, 0, Qt::AlignLeft);
         add(w);
     } else if (q.isEmpty()) {
-        add(makeAddRow(tr("Novo capítulo"), QStringLiteral("addChapter")));
+        add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
     }
     if (m_cmdKb >= m_cmdVis.size()) m_cmdKb = m_cmdVis.isEmpty() ? -1 : 0;
 }
@@ -1956,7 +1956,7 @@ void ManuscriptPanel::buildCarouselHead() {
     }
     const Manuscript* m = m_model->findManuscript(active);
     const QString title = m && !m->title.isEmpty() ? m->title : tr("(sem título)");
-    const QString meta = tr("livro %1 de %2 · %n capítulo(s)", "", readingChapters().size()).arg(cur + 1).arg(mss.size());
+    const QString meta = (isScript() ? tr("roteiro %1 de %2 · %n sequência(s)", "", readingChapters().size()) : tr("livro %1 de %2 · %n capítulo(s)", "", readingChapters().size())).arg(cur + 1).arg(mss.size());
     auto* car = new MsCarousel(this);
     car->setItems(items, cur, m_carouselFrom, title, meta, bookAccent(active, panelIsDark()));
     m_carouselFrom = -1;
@@ -2038,11 +2038,11 @@ void ManuscriptPanel::buildBottomNew() {
             count->setText(tr("<b>%1</b> de %2").arg(idx + 1).arg(total));
             m_drumCount = count;
         } else {
-            count->setText(tr("%n capítulo(s)", "", total));
+            count->setText((isScript() ? tr("%n sequência(s)", "", total) : tr("%n capítulo(s)", "", total)));
         }
         l->addWidget(count);
         l->addStretch(1);
-        auto* add = textButton(QStringLiteral("＋ ") + tr("Novo capítulo"), w, accent, tcol(Theme::textBright()), 12);
+        auto* add = textButton(QStringLiteral("＋ ") + (isScript() ? tr("Nova sequência") : tr("Novo capítulo")), w, accent, tcol(Theme::textBright()), 12);
         connect(add, &QToolButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
         l->addWidget(add);
         m_bottomLayout->addWidget(w);
@@ -2050,7 +2050,7 @@ void ManuscriptPanel::buildBottomNew() {
     }
     case Style::ChapterSelect:
         m_bottomLayout->addWidget(hints({ QStringLiteral("↑↓|") + tr("escolher"), QStringLiteral("↵|") + tr("abrir"),
-                                          QStringLiteral("Tab|") + tr("livro") }));
+                                          QStringLiteral("Tab|") + (isScript() ? tr("roteiro") : tr("livro")) }));
         break;
     case Style::Command:
         m_bottomLayout->addWidget(hints({ QStringLiteral("↑↓|") + tr("andar"), QStringLiteral("→|") + tr("cenas"),
@@ -2470,7 +2470,7 @@ void ManuscriptPanel::buildFramesView(const QList<Chapter>& chs) {
         const bool special = c.type != QStringLiteral("chapter");
         const QString num = m_model->chapterNumberLabel(c);
         const QString kicker = (special || num.isEmpty()) ? m_model->chapterTypeName(c).toUpper()
-                                                        : tr("Capítulo %1").arg(num).toUpper();
+                                                        : (isScript() ? tr("Sequência %1") : tr("Capítulo %1")).arg(num).toUpper();
         const QString title = chapterTitleOnly(c);
         const int words = chapterWords(c.id);
         const QString meta = words > 0

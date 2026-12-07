@@ -2295,6 +2295,10 @@ QString ProjectModel::chapterTypeName(const Chapter& chapter) const {
         const QString lbl = chapter.typeLabel.trimmed();
         return lbl.isEmpty() ? tr("Outro") : lbl;
     }
+    // Roteiro (07/12): o capítulo comum vira "Sequência" (o mesmo nome que o
+    // import do .fountain já dá). Prólogo, epílogo e interlúdio ficam.
+    if (isScreenplay() && (chapter.type.isEmpty() || chapter.type == QStringLiteral("chapter")))
+        return tr("Sequência");
     const QString label = findChapterTypeLabel(chapter.type);
     return label.isEmpty() ? tr("Capítulo") : label;
 }

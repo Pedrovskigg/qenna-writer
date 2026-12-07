@@ -18074,9 +18074,9 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     <name>ManuscriptPanel</name>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="568"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1776"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1809"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1987"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1777"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1810"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1988"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="202"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1413"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="2078"/>
@@ -18095,19 +18095,19 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1078"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1771"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1842"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1904"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1958"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1993"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2789"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4367"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4431"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4622"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4876"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5063"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5507"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5626"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1772"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1843"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1905"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1959"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1994"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2790"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4368"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4432"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4623"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4877"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5064"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5508"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5627"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="194"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="361"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="846"/>
@@ -18127,12 +18127,12 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Nessun manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2354"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2355"/>
         <source>Crie um manuscrito pra começar.</source>
         <translation>Crea un manoscritto per iniziare.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2355"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2356"/>
         <source>Nenhum capítulo ainda.</source>
         <translation>Nessun capitolo per ora.</translation>
     </message>
@@ -18142,65 +18142,65 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Scena %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3486"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3487"/>
         <source>Renomear manuscrito</source>
         <translation>Rinomina manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1868"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3491"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1869"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3492"/>
         <source>Visualizar como e-reader</source>
         <translation>Visualizza come e-reader</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3537"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3538"/>
         <source>Excluir manuscrito</source>
         <translation>Elimina manoscritto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3563"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3564"/>
         <source>Exportar para DOCX…</source>
         <translation>Esporta in DOCX…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3565"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3566"/>
         <source>Em breve</source>
         <translation>Prossimamente</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3567"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3568"/>
         <source>Renomear capítulo</source>
         <translation>Rinomina capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3572"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3664"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3573"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3665"/>
         <source>Elementos presentes…</source>
         <translation>Elementi presenti…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3577"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3692"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3578"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3693"/>
         <source>Abrir no Menu de Referência</source>
         <translation>Apri nel Menu di Riferimento</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3645"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3646"/>
         <source>Excluir capítulo</source>
         <translation>Elimina capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3659"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3660"/>
         <source>Renomear cena</source>
         <translation>Rinomina scena</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3669"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3670"/>
         <source>Criar variação</source>
         <translation>Crea variante</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3699"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3700"/>
         <source>Excluir cena</source>
         <translation>Elimina scena</translation>
     </message>
@@ -18236,6 +18236,11 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Classico</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="620"/>
+        <source>Criar nova sequência</source>
+        <translation>Crea nuova sequenza</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanel.cpp" line="870"/>
         <source>Capítulo</source>
         <translation>Capitolo</translation>
@@ -18246,14 +18251,34 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Scrivere un capitolo alla volta</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="870"/>
+        <source>Sequência</source>
+        <translation>Sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="870"/>
+        <source>Escrever uma sequência de cada vez</source>
+        <translation>Scrivere una sequenza alla volta</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanel.cpp" line="871"/>
         <source>Livro inteiro</source>
         <translation>Libro intero</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="871"/>
+        <source>Roteiro inteiro</source>
+        <translation>Sceneggiatura intera</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanel.cpp" line="872"/>
         <source>Abrir o livro inteiro no editor, com todos os capítulos em sequência</source>
         <translation>Aprire il libro intero nell&apos;editor, con tutti i capitoli in sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="872"/>
+        <source>Abrir o roteiro inteiro no editor, com todas as sequências em ordem</source>
+        <translation>Apri l&apos;intera sceneggiatura nell&apos;editor, con tutte le sequenze in ordine</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1308"/>
@@ -18432,8 +18457,8 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1326"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2786"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5146"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2787"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5147"/>
         <source>Sumário</source>
         <translation>Indice</translation>
     </message>
@@ -18614,29 +18639,140 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1531"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2425"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2426"/>
         <source>Nova parte</source>
         <translation>Nuova parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3496"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1751"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1825"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1898"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4420"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4614"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5055"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5622"/>
+        <source>Roteiro</source>
+        <translation>Sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="1865"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2362"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2427"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="389"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1487"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1792"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="2045"/>
+        <source>Nova sequência</source>
+        <translation>Nuova sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="1912"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5632"/>
+        <source>roteiro %1 de %2 · %3 sequências · %4 palavras</source>
+        <translation>sceneggiatura %1 di %2 · %3 sequenze · %4 parole</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ManuscriptPanel.cpp" line="1966"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1959"/>
+        <source>roteiro %1 de %2 · %n sequência(s)</source>
+        <translation>
+            <numerusform>sceneggiatura %1 di %2 · %n sequenza</numerusform>
+            <numerusform>sceneggiatura %1 di %2 · %n sequenze</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="2282"/>
+        <source>Ritmo do roteiro</source>
+        <translation>Ritmo della sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="2356"/>
+        <source>Nenhuma sequência ainda.</source>
+        <translation>Ancora nessuna sequenza.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../src/ManuscriptPanel.cpp" line="3239"/>
+        <source>%n sequências</source>
+        <translation>
+            <numerusform>%n sequenza</numerusform>
+            <numerusform>%n sequenze</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="3497"/>
         <source>Voltar a um capítulo por vez</source>
         <translation>Tornare a un capitolo alla volta</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3496"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3497"/>
         <source>Abrir manuscrito completo</source>
         <translation>Apri manoscritto completo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5134"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3497"/>
+        <source>Voltar a uma sequência por vez</source>
+        <translation>Torna a una sequenza alla volta</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="3504"/>
+        <source>Cor do roteiro…</source>
+        <translation>Colore della sceneggiatura…</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="3511"/>
+        <source>Cor do roteiro</source>
+        <translation>Colore della sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="3568"/>
+        <source>Renomear sequência</source>
+        <translation>Rinomina sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="3646"/>
+        <source>Excluir sequência</source>
+        <translation>Elimina sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="4690"/>
+        <source>%1% do roteiro revisitado</source>
+        <translation>%1% della sceneggiatura rivisitata</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="4876"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="359"/>
+        <source>Roteiro %1</source>
+        <translation>Sceneggiatura %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5078"/>
+        <source>Roteiro %1 de %2</source>
+        <translation>Sceneggiatura %1 di %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5079"/>
+        <source>Roteiro %1 da série %2</source>
+        <translation>Sceneggiatura %1 della serie %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5135"/>
         <source>Sinopse deste livro</source>
         <translation>Sinossi di questo libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5134"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5135"/>
         <source>Sinopse deste livro…</source>
         <translation>Sinossi di questo libro…</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5135"/>
+        <source>Sinopse deste roteiro</source>
+        <translation>Sinossi di questa sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5135"/>
+        <source>Sinopse deste roteiro…</source>
+        <translation>Sinossi di questa sceneggiatura…</translation>
     </message>
     <message>
         <source>Nome da parte:</source>
@@ -18654,19 +18790,19 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1751"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1824"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="1897"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4419"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4613"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5054"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5621"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1825"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1898"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4420"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4614"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5055"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5622"/>
         <source>Livro</source>
         <translation>Libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1864"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2361"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2426"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1865"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2362"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2427"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="389"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1487"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1792"/>
@@ -18675,23 +18811,23 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Nuovo capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1872"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1873"/>
         <source>Estatísticas</source>
         <translation>Statistiche</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1899"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1900"/>
         <source>Capa</source>
         <translation>Copertina</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1911"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5631"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1912"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5632"/>
         <source>livro %1 de %2 · %3 capítulos · %4 palavras</source>
         <translation>libro %1 di %2 · %3 capitoli · %4 parole</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="1965"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1966"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1959"/>
         <source>livro %1 de %2 · %n capítulo(s)</source>
         <translation>
@@ -18700,71 +18836,71 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2063"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2064"/>
         <source>Onde você parou</source>
         <translation>Dove ti eri fermato</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2081"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2082"/>
         <source>Continuar ›</source>
         <translation>Continua ›</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2090"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2091"/>
         <source>antes: %1 (%2)</source>
         <translation>prima: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2116"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2117"/>
         <source>%1 de %2 finais</source>
         <translation>%1 di %2 finali</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2131"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2543"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3589"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2132"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2544"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3590"/>
         <source>Sem status</source>
         <translation>Senza stato</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2141"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2142"/>
         <source>Mostrar só estes</source>
         <translation>Mostra solo questi</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2163"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2181"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2164"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2182"/>
         <source>Leitura</source>
         <translation>Lettura</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2164"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2181"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2165"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2182"/>
         <source>História</source>
         <translation>Backstory</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2165"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2166"/>
         <source>Na ordem em que o leitor lê</source>
         <translation>Nell&apos;ordine in cui legge il lettore</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2166"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2167"/>
         <source>Na ordem em que as coisas acontecem (pelo &quot;quando se passa&quot;)</source>
         <translation>Nell&apos;ordine in cui accadono le cose (dal &quot;quando si svolge&quot;)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2174"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2175"/>
         <source>Preencha o &quot;quando se passa&quot; dos capítulos (Renomear capítulo) pra ver a ordem da história.</source>
         <translation>Compila il &quot;quando si svolge&quot; dei capitoli (Rinomina capitolo) per vedere l&apos;ordine della storia.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2184"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2185"/>
         <source>A leitura segue a ordem da história.</source>
         <translation>La lettura segue l&apos;ordine della storia.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="2185"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2186"/>
         <source>%n capítulo(s) fora da ordem da história</source>
         <translation>
             <numerusform>%n capitolo fuori dall&apos;ordine della storia</numerusform>
@@ -18772,27 +18908,27 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2192"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2193"/>
         <source>Defina o narrador de cada capítulo pelo botão direito (Narrador).</source>
         <translation>Imposta il narratore di ogni capitolo con il clic destro (Narratore).</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2210"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2211"/>
         <source>sem narrador</source>
         <translation>senza narratore</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2241"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2242"/>
         <source>%1 narradores · &lt;b&gt;%2&lt;/b&gt; narra %3 de %4</source>
         <translation>%1 narratori · &lt;b&gt;%2&lt;/b&gt; narra %3 di %4</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2251"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2252"/>
         <source>&lt;b&gt;%1&lt;/b&gt; narra %2 de %3: %4</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; narra %2 di %3: %4</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="2252"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2253"/>
         <source>maior intervalo sem %1: %n capítulo(s)</source>
         <translation>
             <numerusform>intervallo più lungo senza %1: %n capitolo</numerusform>
@@ -18800,32 +18936,32 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2281"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2282"/>
         <source>Ritmo do livro</source>
         <translation>Ritmo del libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2282"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2283"/>
         <source>%1 palavras · média %2</source>
         <translation>%1 parole · media %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2297"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2298"/>
         <source>Passe o mouse nas barras. Azul = diálogo.</source>
         <translation>Passa il mouse sulle barre. Blu = dialogo.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2299"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2300"/>
         <source>&lt;b&gt;%1&lt;/b&gt; · %2 palavras · %3% diálogo</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; · %2 parole · %3% dialogo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2387"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2388"/>
         <source>Nenhum capítulo com esse status.</source>
         <translation>Nessun capitolo con questo stato.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="2460"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2461"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1407"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1455"/>
         <source>%n cap.</source>
@@ -18835,25 +18971,25 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2502"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2503"/>
         <source>Mostrar os capítulos desta parte</source>
         <translation>Mostra i capitoli di questa parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2502"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2503"/>
         <source>Recolher esta parte</source>
         <translation>Comprimi questa parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2544"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2545"/>
         <source>clique pra trocar</source>
         <translation>clic per cambiare</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="2556"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2892"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3039"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3125"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2557"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2893"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3040"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3126"/>
         <source>%n versões</source>
         <translation>
             <numerusform>%n versione</numerusform>
@@ -18861,47 +18997,47 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2557"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2558"/>
         <source>Versão ativa: %1</source>
         <translation>Versione attiva: %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2557"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2566"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3681"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2558"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2567"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3682"/>
         <source>(sem nome)</source>
         <translation>(senza nome)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2576"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2577"/>
         <source>Nova variação</source>
         <translation>Nuova variante</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2590"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2591"/>
         <source>Você parou aqui</source>
         <translation>Ti sei fermato qui</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2641"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2642"/>
         <source>Posição na leitura</source>
         <translation>Posizione nella lettura</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="2655"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2656"/>
         <source>Narrador: %1</source>
         <translation>Narratore: %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="1967"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="2965"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3123"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3239"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3323"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3434"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4628"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4802"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4980"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="1968"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="2966"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3124"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3240"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3324"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3435"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4629"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4803"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4981"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="219"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="257"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="364"/>
@@ -18918,7 +19054,7 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>%1 parole</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="3238"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3239"/>
         <source>%n capítulos</source>
         <translation>
             <numerusform>%n capitolo</numerusform>
@@ -18926,7 +19062,7 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="3240"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3241"/>
         <source>%n finais</source>
         <translation>
             <numerusform>%n finale</numerusform>
@@ -18934,8 +19070,8 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="3324"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3435"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3325"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3436"/>
         <source>%n cenas</source>
         <translation>
             <numerusform>%n scena</numerusform>
@@ -18943,17 +19079,17 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3352"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3353"/>
         <source>largura = tamanho da cena</source>
         <translation>larghezza = lunghezza della scena</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3377"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3378"/>
         <source>Lendo a linha de %1: &lt;b&gt;%2 de %3&lt;/b&gt;</source>
         <translation>Lettura della linea di %1: &lt;b&gt;%2 di %3&lt;/b&gt;</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="3378"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3379"/>
         <source>Linha de %1: %n capítulo(s)</source>
         <translation>
             <numerusform>Linea di %1: %n capitolo</numerusform>
@@ -18961,108 +19097,108 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3381"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3382"/>
         <source>Ler a linha ›</source>
         <translation>Leggi la linea ›</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3382"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3383"/>
         <source>Próximo ›</source>
         <translation>Avanti ›</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3382"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3383"/>
         <source>Recomeçar</source>
         <translation>Ricomincia</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3431"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3432"/>
         <source>Quando: %1</source>
         <translation>Quando: %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3433"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3434"/>
         <source>POV: %1</source>
         <translation>POV: %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3439"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4797"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3440"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4798"/>
         <source>Sem resumo ainda.</source>
         <translation>Ancora nessun riassunto.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3455"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3456"/>
         <source>Aparecem: %1</source>
         <translation>Compaiono: %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3459"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3460"/>
         <source>diálogo %1%</source>
         <translation>dialogo %1%</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3585"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3586"/>
         <source>Status</source>
         <translation>Stato</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3601"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3602"/>
         <source>Narrador</source>
         <translation>Narratore</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3614"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3615"/>
         <source>%1 (sugerido)</source>
         <translation>%1 (suggerito)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3625"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3626"/>
         <source>Nenhum personagem cadastrado</source>
         <translation>Nessun personaggio registrato</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3629"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3630"/>
         <source>Sem narrador definido</source>
         <translation>Nessun narratore impostato</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3635"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3636"/>
         <source>Tirar o começo de parte daqui</source>
         <translation>Togli l&apos;inizio di parte da qui</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3638"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3639"/>
         <source>Começar uma parte aqui…</source>
         <translation>Inizia una parte qui…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3677"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3678"/>
         <source>Versão ativa</source>
         <translation>Versione attiva</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3713"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3714"/>
         <source>Renomear parte…</source>
         <translation>Rinomina parte…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3720"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3721"/>
         <source>Renomear parte</source>
         <translation>Rinomina parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3727"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3728"/>
         <source>Cor…</source>
         <translation>Colore…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3733"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3734"/>
         <source>Cor da parte</source>
         <translation>Colore della parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3740"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3741"/>
         <source>Desfazer a parte (os capítulos ficam)</source>
         <translation>Annulla la parte (i capitoli restano)</translation>
     </message>
@@ -19072,17 +19208,17 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Trascina per cambiare la larghezza</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3503"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3504"/>
         <source>Cor do livro…</source>
         <translation>Colore del libro…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3510"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3511"/>
         <source>Cor do livro</source>
         <translation>Colore del libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3519"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3520"/>
         <source>Cor automática</source>
         <translation>Colore automatico</translation>
     </message>
@@ -19153,7 +19289,7 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1531"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3720"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3721"/>
         <source>Nome da parte</source>
         <translation>Nome della parte</translation>
     </message>
@@ -19163,35 +19299,35 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Crea</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3503"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3504"/>
         <source>Cor da lombada…</source>
         <translation>Colore del dorso…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3530"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4680"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3531"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4681"/>
         <source>Começar nova revisão</source>
         <translation>Inizia una nuova revisione</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3531"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3532"/>
         <source>Zera o quanto de cada capítulo você já passou</source>
         <translation>Azzera quanto di ogni capitolo hai già percorso</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3556"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3557"/>
         <source>Trocar desenho…</source>
         <translation>Cambia disegno…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4278"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4279"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1476"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1884"/>
         <source>vazio</source>
         <translation>vuoto</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="4280"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4281"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="524"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="777"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1476"/>
@@ -19203,22 +19339,22 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4389"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4390"/>
         <source>a saga</source>
         <translation>la saga</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4425"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4426"/>
         <source>LIVRO %1 DE %2</source>
         <translation>LIBRO %1 DI %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4466"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4467"/>
         <source>SUMÁRIO</source>
         <translation>INDICE</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="4576"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4577"/>
         <source>%1 palavras · cerca de %n lauda(s)</source>
         <translation>
             <numerusform>%1 parole · circa %n cartella</numerusform>
@@ -19226,118 +19362,118 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4629"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4630"/>
         <source>%1 · %2 palavras</source>
         <translation>%1 · %2 parole</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4633"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4634"/>
         <source>▸ Continuar de onde parou</source>
         <translation>▸ Riprendi da dove eri rimasto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4654"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4655"/>
         <source>Botão direito: começar nova revisão</source>
         <translation>Clic destro: inizia una nuova revisione</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4689"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4690"/>
         <source>%1% do livro revisitado</source>
         <translation>%1% del libro rivisto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4696"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4697"/>
         <source>cap. %1 · %2</source>
         <translation>cap. %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4723"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4724"/>
         <source>Revisado até o fim</source>
         <translation>Rivisto fino alla fine</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4724"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4725"/>
         <source>Você foi até %1% deste capítulo</source>
         <translation>Sei arrivato al %1% di questo capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4725"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4726"/>
         <source>Ainda não passou por aqui nesta revisão</source>
         <translation>Non sei ancora passato di qui in questa revisione</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4794"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4795"/>
         <source>CAP. %1</source>
         <translation>CAP. %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4801"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4802"/>
         <source>imagem própria</source>
         <translation>immagine propria</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4875"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4876"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="359"/>
         <source>Livro %1</source>
         <translation>Libro %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4921"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4922"/>
         <source>cena %1 de %2 · onde você parou</source>
         <translation>scena %1 di %2 · dove eri rimasto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4923"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4924"/>
         <source>onde você parou</source>
         <translation>dove eri rimasto</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4940"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4941"/>
         <source>CONTINUAR</source>
         <translation>CONTINUA</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5077"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5078"/>
         <source>Livro %1 de %2</source>
         <translation>Libro %1 di %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5078"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5079"/>
         <source>Livro %1 da saga %2</source>
         <translation>Libro %1 della saga %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5109"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5110"/>
         <source>PÁGINAS</source>
         <translation>PAGINE</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5110"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5111"/>
         <source>PALAVRAS</source>
         <translation>PAROLE</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5111"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5112"/>
         <source>CAPÍTULOS</source>
         <translation>CAPITOLI</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5119"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5120"/>
         <source>Sinopse</source>
         <translation>Sinossi</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5121"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5122"/>
         <source>Sem sinopse ainda.</source>
         <translation>Ancora nessuna sinossi.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5128"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5129"/>
         <source>escrever</source>
         <translation>scrivi</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5128"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5129"/>
         <source>editar</source>
         <translation>modifica</translation>
     </message>
@@ -19346,109 +19482,124 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation type="vanished">Sinossi di questo libro:</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5201"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5202"/>
         <source>Da mesma série</source>
         <translation>Della stessa serie</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5238"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5239"/>
         <source>Trocar desenho</source>
         <translation>Cambia disegno</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5245"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5246"/>
         <source>cap. %1</source>
         <translation>cap. %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5275"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5276"/>
         <source>Só este capítulo</source>
         <translation>Solo questo capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5276"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5277"/>
         <source>O livro todo</source>
         <translation>Tutto il libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5359"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5277"/>
+        <source>O roteiro todo</source>
+        <translation>Tutta la sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5360"/>
         <source>Automático</source>
         <translation>Automatico</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5375"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5376"/>
         <source>o desenho continua crescendo com o capítulo; só muda a fundação</source>
         <translation>il disegno continua a crescere con il capitolo; cambia solo la base</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5397"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5405"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5398"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5406"/>
         <source>Cor do desenho</source>
         <translation>Colore del disegno</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5405"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5406"/>
         <source>Cor dos desenhos do livro</source>
         <translation>Colore dei disegni del libro</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5421"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5406"/>
+        <source>Cor dos desenhos do roteiro</source>
+        <translation>Colore dei disegni della sceneggiatura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5422"/>
         <source>Cor dos desenhos do livro…</source>
         <translation>Colore dei disegni del libro…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5421"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5422"/>
         <source>Cor do desenho…</source>
         <translation>Colore del disegno…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5427"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5422"/>
+        <source>Cor dos desenhos do roteiro…</source>
+        <translation>Colore dei disegni della sceneggiatura…</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="5428"/>
         <source>Voltar à cor da parte</source>
         <translation>Torna al colore della parte</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5441"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5442"/>
         <source>Usar imagem minha…</source>
         <translation>Usa una mia immagine…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5441"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5442"/>
         <source>Trocar imagem…</source>
         <translation>Cambia immagine…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5445"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5446"/>
         <source>Imagem do capítulo</source>
         <translation>Immagine del capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5446"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5447"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5456"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5470"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5457"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5471"/>
         <source>Recortar imagem do capítulo</source>
         <translation>Ritaglia immagine del capitolo</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5463"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5464"/>
         <source>Recortar…</source>
         <translation>Ritaglia…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5478"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5479"/>
         <source>Voltar ao desenho</source>
         <translation>Torna al disegno</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5510"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5511"/>
         <source>A SAGA</source>
         <translation>LA SAGA</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5510"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5511"/>
         <source>A SAGA %1</source>
         <translation>LA SAGA %1</translation>
     </message>
@@ -19462,6 +19613,11 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <source>Capítulo vazio</source>
         <translation>Capitolo vuoto</translation>
     </message>
+    <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="219"/>
+        <source>Sequência vazia</source>
+        <translation>Sequenza vuota</translation>
+    </message>
     <message numerus="yes">
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="364"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="2041"/>
@@ -19471,10 +19627,24 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
             <numerusform>%n capitoli</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="364"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="2041"/>
+        <source>%n sequência(s)</source>
+        <translation>
+            <numerusform>%n sequenza</numerusform>
+            <numerusform>%n sequenze</numerusform>
+        </translation>
+    </message>
     <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="369"/>
         <source>Trocar de livro</source>
         <translation>Cambia libro</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="369"/>
+        <source>Trocar de roteiro</source>
+        <translation>Cambia sceneggiatura</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="520"/>
@@ -19485,9 +19655,22 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Capitolo %1</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="520"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1160"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1218"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="2473"/>
+        <source>Sequência %1</source>
+        <translation>Sequenza %1</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="529"/>
         <source>Capítulo em branco</source>
         <translation>Capitolo in bianco</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="529"/>
+        <source>Sequência em branco</source>
+        <translation>Sequenza in bianco</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="533"/>
@@ -19517,6 +19700,13 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Apri capitolo</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="557"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1192"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1280"/>
+        <source>Abrir sequência</source>
+        <translation>Apri sequenza</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="559"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1502"/>
         <source>cena %1 de %2</source>
@@ -19544,6 +19734,12 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="893"/>
         <source>Abertura</source>
         <translation>Apertura</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="697"/>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="754"/>
+        <source>Sequências %1–%2</source>
+        <translation>Sequenze %1–%2</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="718"/>
@@ -19759,6 +19955,11 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <translation>Capitolo di una sola scena.</translation>
     </message>
     <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="1193"/>
+        <source>Sequência vazia.</source>
+        <translation>Sequenza vuota.</translation>
+    </message>
+    <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1230"/>
         <source>Rodinha do mouse, arrastar ou as setas · Enter abre · digite o número pra pular</source>
         <translation>Rotella del mouse, trascina o le frecce · Invio apre · digita il numero per saltare</translation>
@@ -19861,6 +20062,11 @@ Il file illeggibile è stato conservato nella cartella del progetto come %2.</tr
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="2053"/>
         <source>livro</source>
         <translation>libro</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanelStyles2.cpp" line="2053"/>
+        <source>roteiro</source>
+        <translation>sceneggiatura</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="2056"/>
@@ -23636,7 +23842,7 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
     </message>
     <message>
         <location filename="../src/ProjectModel.cpp" line="2248"/>
-        <location filename="../src/ProjectModel.cpp" line="2299"/>
+        <location filename="../src/ProjectModel.cpp" line="2303"/>
         <source>Capítulo</source>
         <translation>Capitolo</translation>
     </message>
@@ -23676,113 +23882,118 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
         <translation>Altro</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2501"/>
+        <location filename="../src/ProjectModel.cpp" line="2301"/>
+        <source>Sequência</source>
+        <translation>Sequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/ProjectModel.cpp" line="2505"/>
         <source>Idade</source>
         <translation>Età</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2476"/>
-        <location filename="../src/ProjectModel.cpp" line="2502"/>
+        <location filename="../src/ProjectModel.cpp" line="2480"/>
+        <location filename="../src/ProjectModel.cpp" line="2506"/>
         <source>Origem</source>
         <translation>Origine</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2503"/>
+        <location filename="../src/ProjectModel.cpp" line="2507"/>
         <source>Gênero</source>
         <translation>Genere</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2504"/>
+        <location filename="../src/ProjectModel.cpp" line="2508"/>
         <source>Estado civil</source>
         <translation>Stato civile</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2505"/>
+        <location filename="../src/ProjectModel.cpp" line="2509"/>
         <source>Ocupação</source>
         <translation>Occupazione</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2507"/>
+        <location filename="../src/ProjectModel.cpp" line="2511"/>
         <source>História</source>
         <translation>Backstory</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2508"/>
+        <location filename="../src/ProjectModel.cpp" line="2512"/>
         <source>Conexões</source>
         <translation>Collegamenti</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2509"/>
+        <location filename="../src/ProjectModel.cpp" line="2513"/>
         <source>Função narrativa</source>
         <translation>Funzione narrativa</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2510"/>
+        <location filename="../src/ProjectModel.cpp" line="2514"/>
         <source>Desenvolvimento</source>
         <translation>Sviluppo</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2469"/>
+        <location filename="../src/ProjectModel.cpp" line="2473"/>
         <source>Tipo de lugar</source>
         <translation>Tipo di luogo</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2470"/>
+        <location filename="../src/ProjectModel.cpp" line="2474"/>
         <source>Localização</source>
         <translation>Posizione</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2471"/>
+        <location filename="../src/ProjectModel.cpp" line="2475"/>
         <source>Atmosfera</source>
         <translation>Atmosfera</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2472"/>
+        <location filename="../src/ProjectModel.cpp" line="2476"/>
         <source>Descrição Geral</source>
         <translation>Descrizione generale</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2473"/>
+        <location filename="../src/ProjectModel.cpp" line="2477"/>
         <source>História e marcas</source>
         <translation>Storia e tracce</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2475"/>
+        <location filename="../src/ProjectModel.cpp" line="2479"/>
         <source>Tipo de objeto</source>
         <translation>Tipo di oggetto</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2477"/>
+        <location filename="../src/ProjectModel.cpp" line="2481"/>
         <source>Com quem está</source>
         <translation>Chi lo custodisce</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2478"/>
+        <location filename="../src/ProjectModel.cpp" line="2482"/>
         <source>Estado atual</source>
         <translation>Stato attuale</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2479"/>
+        <location filename="../src/ProjectModel.cpp" line="2483"/>
         <source>Traço distintivo</source>
         <translation>Tratto distintivo</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2480"/>
+        <location filename="../src/ProjectModel.cpp" line="2484"/>
         <source>Aparência e presença</source>
         <translation>Aspetto e presenza</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2481"/>
+        <location filename="../src/ProjectModel.cpp" line="2485"/>
         <source>Uso e limites</source>
         <translation>Uso e limiti</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2482"/>
+        <location filename="../src/ProjectModel.cpp" line="2486"/>
         <source>História e vínculos</source>
         <translation>Storia e legami</translation>
     </message>
     <message>
-        <location filename="../src/ProjectModel.cpp" line="2483"/>
+        <location filename="../src/ProjectModel.cpp" line="2487"/>
         <source>Importância na história</source>
         <translation>Importanza nella storia</translation>
     </message>
