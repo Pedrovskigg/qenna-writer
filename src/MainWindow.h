@@ -85,6 +85,7 @@ class AmbienceManager;
 class AmbiencePanel;
 class GlossaryStore;
 class HelpPanel;
+class OnboardingTour;
 class GlossaryAddPopup;
 class MemoriesStore;
 class MemoryAddPopup;
@@ -203,6 +204,10 @@ private:
     void onNewProjectRequested();
     void onNewIdeaRequested();
     void maybeOfferThemeWelcome();
+    // Passeio de boas-vindas (07/12/2026; MainWindowTour.cpp): a janelinha no
+    // projeto novo e os balões nas barras. invite=false: direto no passeio (Ajuda).
+    void maybeOfferTour();
+    void startTour(bool invite);
     void onOpenProjectRequested();
     void onSettingsRequested();
     void onExportRequested();
@@ -333,6 +338,7 @@ private:
     // Folha de personagem/cenário/objeto aberta ao lado da gaveta (sem modal):
     // uma de cada vez, e fecha ao trocar de projeto.
     QPointer<QDialog> m_elementSheet;
+    QPointer<OnboardingTour> m_tour;
     QPointer<QPropertyAnimation> m_toolbarFade;
     QPointer<QPropertyAnimation> m_leftBarFade;
     // Reage a LeftBar trocar de lado (ordem no layout, hotzone do modo focado,

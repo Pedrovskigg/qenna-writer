@@ -876,6 +876,16 @@ MainWindow::MainWindow(QWidget *parent)
             && (!s.value(QStringLiteral("recentProjects/list")).toStringList().isEmpty()
                 || s.contains(QStringLiteral("theme/currentId"))))
             s.setValue(QStringLiteral("onboarding/themeChosen"), true);
+        // Passeio de boas-vindas (07/12/2026): quem já usava o Qenna quando ele
+        // chegou não é perguntado (acha o passeio na Ajuda). A marca "known" só
+        // é gravada uma vez, no primeiro boot com o passeio: assim quem é novo
+        // e disse "Agora não" continua sendo perguntado no projeto seguinte.
+        if (!s.contains(QStringLiteral("onboarding/tourKnown"))) {
+            if (!s.value(QStringLiteral("recentProjects/list")).toStringList().isEmpty()
+                || s.contains(QStringLiteral("theme/currentId")))
+                s.setValue(QStringLiteral("onboarding/tourSeen"), true);
+            s.setValue(QStringLiteral("onboarding/tourKnown"), true);
+        }
     }
     baseWindowTitle = tr("Qenna Writer");
     setWindowTitle(baseWindowTitle);
@@ -2404,6 +2414,13 @@ void MainWindow::setupEditor()
     connect(toolbar, &TopToolbar::helpRequested, this, [this]() {
         if (!helpPanel || !toolbar) return;
         helpPanel->openNear(toolbar->helpButtonGlobalRect(), toolbar->barSide());
+    });
+    // "Fazer o passeio guiado" no Comece aqui: a Ajuda sai da frente e o passeio começa.
+    connect(helpPanel, &HelpPanel::tourRequested, this, [this]() {
+        if (helpPanel) helpPanel->hide();
+        raise();
+        activateWindow();
+        startTour(false);
     });
     // Autocomplete de menções (@) no editor principal.
     mentionPopup = new MentionPopup(projectModel, this, this);
@@ -9224,6 +9241,7 @@ void MainWindow::onNewProjectRequested()
     if (mainMenuDialog && mainMenuDialog->isVisible()) mainMenuDialog->accept();
     if (!isVisible()) show();
     maybeOfferThemeWelcome();
+    maybeOfferTour();
 }
 
 void MainWindow::onNewIdeaRequested()
@@ -9256,6 +9274,7 @@ void MainWindow::onNewIdeaRequested()
     raise();
     activateWindow();
     maybeOfferThemeWelcome();
+    maybeOfferTour();
 }
 
 // Primeiro projeto ou primeira ideia: a janela de escolher o tema (uma vez só).

@@ -52,6 +52,7 @@ qt_add_executable(qenna-writer
     src/CrashLogger.h
     src/MainWindow.cpp
     src/MainWindowGanchos.cpp
+    src/MainWindowTour.cpp
     src/MainWindow.h
     src/ExportPanel.cpp
     src/ExportPanel.h
@@ -69,7 +70,9 @@ qt_add_executable(qenna-writer
     src/TopToolbarRibbon.cpp
     src/TopToolbarFind.cpp
     src/ThemeWelcome.cpp
+    src/OnboardingTour.cpp
     src/ThemeWelcome.h
+    src/OnboardingTour.h
     src/TopToolbar.h
     src/IconUtils.cpp
     src/IconUtils.h

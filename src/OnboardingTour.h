@@ -1,0 +1,115 @@
+#pragma once
+
+#include <QList>
+#include <QObject>
+#include <QPointer>
+#include <QRect>
+#include <QSet>
+#include <QString>
+#include <QStringList>
+#include <QTimer>
+#include <QVariantAnimation>
+#include <functional>
+
+class QCheckBox;
+class QLabel;
+class QToolButton;
+class QWidget;
+class TourCard;
+class TourShade;
+
+// Passeio de boas-vindas (07/12/2026, desenho do Pe; Tutorial Lab 1,
+// F1MvV84qEdDh4mrxx6Aq6z). Projeto novo → a janelinha "Quer uma ajuda pra
+// começar?". Aceitou → balões nas três barras, um passo de cada vez: a parte
+// apontada fica com um anel, o resto escurece de leve, e o balão sai dela com
+// uma setinha. Nada trava: a camada deixa o clique passar (dá pra mexer no app
+// durante o passeio), fazer o que o balão pede só marca o passo como feito, e
+// Próximo/Pular funcionam sempre.
+//
+// O alvo de cada passo é uma função, chamada de novo a cada instante: a barra
+// muda de estilo, de lado, gira de aba, e o anel vai atrás. Quem monta os
+// passos é a MainWindow (MainWindowTour.cpp), que enxerga as barras.
+class OnboardingTour : public QObject
+{
+    Q_OBJECT
+public:
+    struct Step {
+        int section = 0;                     // índice em sections
+        QString title;
+        std::function<QString()> text;       // pode mudar (a aba aberta, por exemplo)
+        std::function<QRect()> target;       // em coordenadas do host; vazio = sem alvo
+        QString todo;                        // "Clique no Q pra espiar." (vazio = passo sem ação)
+        std::function<QString()> did;        // "Isso. ..." quando a ação foi feita
+        std::function<bool()> poll;          // a ação foi feita? (consultado no relógio)
+        QString key;                         // ação marcada de fora (markDone)
+        std::function<void()> enter;         // ao entrar no passo
+    };
+
+    OnboardingTour(QWidget* host, const QStringList& sections, const QList<Step>& steps,
+                   const QString& endText);
+    ~OnboardingTour() override;
+
+    void openInvite();    // a janelinha
+    void startTour();     // direto no passeio (a Ajuda chama assim)
+    void markDone(const QString& key);
+    bool inTour() const { return m_state == Tour || m_state == End; }
+    // Onde moram os painéis (a MainWindow põe os dela no editorContainer). O que
+    // abrir ali DURANTE o passeio aparece claro, fora da sombra.
+    void addPanelHost(QWidget* w);
+
+signals:
+    // Respondeu a janelinha: aceitou ou não, e se marcou "não perguntar".
+    void inviteAnswered(bool accepted, bool dontAskAgain);
+    // O passeio acabou: completed = chegou no fim; false = pulou.
+    void finished(bool completed);
+
+protected:
+    bool eventFilter(QObject* watched, QEvent* e) override;
+
+private:
+    enum State { Idle, Invite, Tour, End };
+
+    void go(State s, int step = 0);
+    void next();
+    void back();
+    void close(bool completed);
+    void refresh(bool force);
+    void place();
+    bool trackPanels();   // true = mudou o que está aberto e claro
+    void ensureOnTop();
+    QRect currentTarget() const;
+    void applyStyle();
+
+    QPointer<QWidget> m_host;
+    TourShade* m_shade = nullptr;
+    TourCard* m_card = nullptr;
+    QStringList m_sections;
+    QList<Step> m_steps;
+    QString m_endText;
+    State m_state = Idle;
+    int m_step = 0;
+    QList<bool> m_done;
+    QRect m_lastTarget;
+    QString m_lastText;
+    QString m_lastDid;
+    QList<QPointer<QWidget>> m_panelHosts;
+    QSet<QWidget*> m_initialKids;     // aberto quando o passeio começou: fica escurecido (só comparação)
+    bool m_snapshot = false;
+    QList<QPointer<QWidget>> m_bright; // aberto durante o passeio: fica claro
+    QTimer m_clock;
+    QVariantAnimation m_pulse;
+
+    // Peças do balão.
+    QLabel* m_where = nullptr;
+    QWidget* m_pips = nullptr;
+    QLabel* m_title = nullptr;
+    QLabel* m_text = nullptr;
+    QWidget* m_actionRow = nullptr;
+    QLabel* m_actionIcon = nullptr;   // ✓ ou → desenhados (a fonte da interface nem sempre tem os símbolos)
+    QLabel* m_action = nullptr;
+    QCheckBox* m_noAsk = nullptr;
+    QToolButton* m_skip = nullptr;
+    QToolButton* m_back = nullptr;
+    QToolButton* m_next = nullptr;
+    QToolButton* m_later = nullptr;
+};

@@ -1288,6 +1288,60 @@ QRect TopToolbar::anchorRect(QToolButton* b) const
     return QRect(b->mapToGlobal(QPoint(0, 0)), b->size());
 }
 
+namespace {
+QRect tourGlobalRect(const QWidget* w)
+{
+    if (!w || !w->isVisible() || w->width() < 2 || w->height() < 2) return QRect();
+    return QRect(w->mapToGlobal(QPoint(0, 0)), w->size());
+}
+}
+
+QRect TopToolbar::tourFileRect() const
+{
+    return ribbonActive() ? tourGlobalRect(m_ribbonFile) : QRect();
+}
+
+QRect TopToolbar::tourSwitcherRect() const
+{
+    if (!ribbonActive()) return QRect();
+    if (m_ribbonReelMode) return tourGlobalRect(m_ribbonReel);
+    QRect r;
+    for (QToolButton* t : m_ribbonTabs) r = r.united(tourGlobalRect(t));
+    return r;
+}
+
+QRect TopToolbar::tourPageRect() const
+{
+    if (!ribbonActive() || !m_ribbonStack || !m_ribbonCarousel) return QRect();
+    const QRect clip = tourGlobalRect(m_ribbonCarousel);
+    if (clip.isNull()) return QRect();
+    QRect r;
+    if (QWidget* page = m_ribbonStack->currentWidget()) {
+        for (QWidget* w : page->findChildren<QWidget*>()) {
+            if (!qobject_cast<QToolButton*>(w) && w != m_inlineFind) continue;
+            r = r.united(tourGlobalRect(w));
+        }
+    }
+    return r.intersected(clip);
+}
+
+QRect TopToolbar::tourCornerRect() const
+{
+    if (!ribbonActive()) return QRect();
+    return tourGlobalRect(m_ribbonSave).united(tourGlobalRect(m_ribbonModeBtn));
+}
+
+QString TopToolbar::ribbonTabName(int idx) const
+{
+    return (idx >= 0 && idx < m_ribbonTabs.size()) ? m_ribbonTabs.at(idx)->text() : QString();
+}
+
+bool TopToolbar::backstageOpen() const
+{
+    const auto* b = findChild<QWidget*>(QStringLiteral("ribbonBackstage"));
+    return b && b->isVisible();
+}
+
 void TopToolbar::showBackstage()
 {
     const QList<Backstage::Item> items = {

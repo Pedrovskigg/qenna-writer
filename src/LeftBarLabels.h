@@ -41,6 +41,7 @@ public:
     struct Head { int y = 0; QString text; };
 
     explicit LeftBarLabels(QWidget* parent) : QWidget(parent) {
+        setObjectName(QStringLiteral("barLabels"));   // o passeio (OnboardingTour) deixa a faixa por cima
         setMouseTracking(true);
         setAttribute(Qt::WA_NoSystemBackground);
         hide();

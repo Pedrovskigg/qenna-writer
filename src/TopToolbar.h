@@ -117,6 +117,22 @@ public:
     QRect repetitionsButtonGlobalRect() const;
     QRect reminderButtonGlobalRect() const;
     QRect helpButtonGlobalRect() const;
+    // Passeio de boas-vindas (OnboardingTour, 07/12/2026): onde estão as partes
+    // da faixa que os balões apontam, em coordenadas globais. Retângulo vazio =
+    // a parte não está na tela (clássica, barra na lateral, faixa recolhida).
+    QRect tourFileRect() const;        // o Q
+    QRect tourSwitcherRect() const;    // o rolo, ou a fileira de abas
+    QRect tourPageRect() const;        // os botões da aba aberta
+    QRect tourCornerRect() const;      // Salvar e as opções da faixa
+    bool tourReelMode() const { return ribbonActive() && m_ribbonReelMode; }
+    int ribbonTabIndex() const { return m_ribbonTab; }
+    QList<int> ribbonTabsShown() const { return ribbonVisibleTabs(); }
+    QString ribbonTabName(int idx) const;
+    bool backstageOpen() const;        // o menu do Q aberto
+    // anchorRect público: revela o botão (troca a aba, rola o carrossel) e diz onde ele ficou.
+    QRect tourAnchorRect(QToolButton* b) const { return anchorRect(b); }
+    // Botão pelo id estável ("help", "construtor", "refMenu", "pensario", "ganchos"...).
+    QToolButton* buttonById(const QString& id) const { return m_buttonsById.value(id); }
 
     // Troca o lado da barra AO VIVO (antes exigia reiniciar o app). Reconfigura
     // orientacao, layout, folha de estilo e a natureza dos botoes de tipografia

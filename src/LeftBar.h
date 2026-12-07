@@ -103,6 +103,8 @@ public:
 
     // Acesso pontual a um botão fixo (pra plugar hover/tooltips externos).
     QToolButton* fixedButton(FixedAction action) const;
+    // As gavetas que estão na tela agora (o passeio de boas-vindas aponta pra elas).
+    QList<QToolButton*> drawerButtons() const { return m_drawerButtons.values(); }
 
     // Modo focado: esconde botões/separadores e torna o fundo transparente,
     // mantendo a largura (não sai do layout) pra não deslocar o editor. A

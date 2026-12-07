@@ -674,6 +674,11 @@ QString HelpPanel::startHereContent() const
         "O Qenna Writer é um programa voltado para a escrita criativa e conta com "
         "inúmeras opções para torná-la mais fácil, organizada e aprofundada."));
     html += QStringLiteral("<p>%1</p>").arg(tr("Vamos começar!"));
+    // O passeio de boas-vindas mora aqui pra quem quiser rever (07/12/2026).
+    html += QStringLiteral("<p><a href='tour:start' style='color:%1;text-decoration:none;font-weight:600;'>%2</a>"
+                           "<br><span style='color:%3;'>%4</span></p>")
+                .arg(Theme::accentDefault(), tr("Fazer o passeio guiado pelas barras"),
+                     Theme::textMuted(), tr("Balões curtinhos mostram o que tem em cada barra do app."));
     html += QStringLiteral("<p>%1</p>").arg(tr("Aqui, está a sua interface básica de usuário."));
     html += QStringLiteral(
         "<p align='center'>"
@@ -2872,6 +2877,10 @@ void HelpPanel::onAnchorClicked(const QUrl& url)
     if (url.scheme() == QStringLiteral("go")) {
         if (m_searchMode) setSearchMode(false);
         selectTopic(url.path());
+        return;
+    }
+    if (url.scheme() == QStringLiteral("tour")) {
+        emit tourRequested();
         return;
     }
     if (url.scheme() != QStringLiteral("zoom")) return;

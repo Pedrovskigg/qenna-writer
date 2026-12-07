@@ -31,6 +31,10 @@ public:
     void openNear(const QRect& anchorGlobal, Qt::Edge barSide = Qt::TopEdge);
     void openTopic(const QString& id);   // abre direto num tópico (o "?" de outra janela)
 
+signals:
+    // "Fazer o passeio guiado" no Comece aqui (OnboardingTour, 07/12/2026).
+    void tourRequested();
+
 private slots:
     void onTopicSelected();
     void onAnchorClicked(const QUrl& url);
