@@ -14,6 +14,12 @@ for the craft of creative writing.
 
 Website: [qennawriter.com](https://qennawriter.com)
 
+> **Qenna Writer lives here.** Every release and download related to Qenna lives
+> only on [qennawriter.com](https://qennawriter.com) and here on our GitHub
+> ([qenna-writer](https://github.com/Pedrovskigg/qenna-writer)). Don't download it
+> anywhere else. Watch out for scams. If you have any questions, you can reach me
+> at `qennawriter@gmail.com`.
+
 ---
 
 The market for writing software has become an expensive land grab —
