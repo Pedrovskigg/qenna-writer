@@ -17965,82 +17965,107 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation>Pasa el ratón por la barra y aparecen los nombres.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="206"/>
+        <location filename="../src/MainWindowTour.cpp" line="209"/>
         <source>Seu livro mora aqui</source>
         <translation>Tu libro vive aquí</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="208"/>
+        <location filename="../src/MainWindowTour.cpp" line="209"/>
+        <source>Seu roteiro mora aqui</source>
+        <translation>Tu guion vive aquí</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindowTour.cpp" line="212"/>
+        <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda o roteiro, dividido em sequências e cenas. É ali que você cria a primeira sequência. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
+        <translation>&lt;b&gt;Manuscritos&lt;/b&gt; guarda el guion, dividido en secuencias y escenas. Ahí creas tu primera secuencia. Justo debajo están el &lt;b&gt;Outline&lt;/b&gt; y los &lt;b&gt;Grupos&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindowTour.cpp" line="214"/>
         <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda os capítulos e as cenas. É ali que você cria o primeiro capítulo. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Manuscritos&lt;/b&gt; guarda los capítulos y las escenas. Ahí creas tu primer capítulo. Justo debajo están el &lt;b&gt;Outline&lt;/b&gt; y los &lt;b&gt;Grupos&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="215"/>
+        <location filename="../src/MainWindowTour.cpp" line="221"/>
         <source>Clique em Manuscritos.</source>
         <translation>Haz clic en Manuscritos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="216"/>
+        <location filename="../src/MainWindowTour.cpp" line="222"/>
         <source>Isso. É ali que ficam os capítulos.</source>
         <translation>Eso es. Ahí viven los capítulos.</translation>
     </message>
     <message>
         <location filename="../src/MainWindowTour.cpp" line="222"/>
+        <source>Isso. É ali que fica o roteiro.</source>
+        <translation>Eso es. Ahí vive el guion.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindowTour.cpp" line="228"/>
         <source>Gavetas</source>
         <translation>Cajones</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="224"/>
+        <location filename="../src/MainWindowTour.cpp" line="231"/>
+        <source>Personagens, cenários, objetos e notas: tudo que não é roteiro vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
+        <translation>Personajes, escenarios, objetos y notas: todo lo que no es el guion va en un cajón. El &lt;b&gt;+&lt;/b&gt; crea uno nuevo.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindowTour.cpp" line="232"/>
         <source>Personagens, cenários, objetos e notas: tudo que não é capítulo vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
         <translation>Personajes, escenarios, objetos y notas: todo lo que no es capítulo va en un cajón. El &lt;b&gt;+&lt;/b&gt; crea uno nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="231"/>
+        <location filename="../src/MainWindowTour.cpp" line="239"/>
         <source>Abra uma gaveta.</source>
         <translation>Abre un cajón.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="232"/>
+        <location filename="../src/MainWindowTour.cpp" line="240"/>
         <source>Isso. Cada gaveta guarda fichas e documentos.</source>
         <translation>Eso es. Cada cajón guarda fichas y documentos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="240"/>
+        <location filename="../src/MainWindowTour.cpp" line="248"/>
         <source>O mundo da história</source>
         <translation>El mundo de la historia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="242"/>
+        <location filename="../src/MainWindowTour.cpp" line="251"/>
+        <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do roteiro.</source>
+        <translation>El &lt;b&gt;Creador de Mundos&lt;/b&gt; reúne mapas, galaxias, sistemas y las fichas de lugares y objetos. La &lt;b&gt;Referencia&lt;/b&gt; (F6) abre un documento, una ficha o una búsqueda al lado de la hoja, sin que salgas del guion.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindowTour.cpp" line="253"/>
         <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do capítulo.</source>
         <translation>El &lt;b&gt;Creador de Mundos&lt;/b&gt; reúne mapas, galaxias, sistemas y las fichas de lugares y objetos. La &lt;b&gt;Referencia&lt;/b&gt; (F6) abre un documento, una ficha o una búsqueda al lado de la hoja, sin que salgas del capítulo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="247"/>
+        <location filename="../src/MainWindowTour.cpp" line="258"/>
         <source>Anotar e acompanhar</source>
         <translation>Anotar y seguir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="249"/>
+        <location filename="../src/MainWindowTour.cpp" line="260"/>
         <source>&lt;b&gt;Pensário&lt;/b&gt; (F4): notas, memórias, diálogos e glossário. &lt;b&gt;Ganchos&lt;/b&gt;: os trechos que prometem algo ao leitor e onde a promessa se cumpre. Depois, &lt;b&gt;Lembretes&lt;/b&gt; (F7) e &lt;b&gt;Estatísticas&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Pensario&lt;/b&gt; (F4): notas, memorias, diálogos y glosario. &lt;b&gt;Ganchos&lt;/b&gt;: los fragmentos que le prometen algo al lector y dónde se cumple la promesa. Después, &lt;b&gt;Recordatorios&lt;/b&gt; (F7) y &lt;b&gt;Estadísticas&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="279"/>
+        <location filename="../src/MainWindowTour.cpp" line="290"/>
         <source>Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;, dentro do Q.</source>
         <translation>Si quieres volver a ver este recorrido, está en la &lt;b&gt;Ayuda&lt;/b&gt;, dentro de la Q.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="280"/>
+        <location filename="../src/MainWindowTour.cpp" line="291"/>
         <source>Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;.</source>
         <translation>Si quieres volver a ver este recorrido, está en la &lt;b&gt;Ayuda&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="281"/>
+        <location filename="../src/MainWindowTour.cpp" line="292"/>
         <source>Tudo bem. O passeio fica na Ajuda, dentro do Q.</source>
         <translation>Está bien. El recorrido está en la Ayuda, dentro de la Q.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="282"/>
+        <location filename="../src/MainWindowTour.cpp" line="293"/>
         <source>Tudo bem. O passeio fica na Ajuda.</source>
         <translation>Está bien. El recorrido está en la Ayuda.</translation>
     </message>

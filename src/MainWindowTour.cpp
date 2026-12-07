@@ -203,8 +203,14 @@ void MainWindow::startTour(bool invite)
 
     OnboardingTour::Step ms;
     ms.section = 1;
-    ms.title = tr("Seu livro mora aqui");
-    ms.text = [this]() {
+    // Roteiro (07/12): o passeio fala a língua do projeto. Quem escolheu
+    // roteiro não pode ler "livro" e achar que errou na criação.
+    const bool script = projectModel && projectModel->isScreenplay();
+    ms.title = script ? tr("Seu roteiro mora aqui") : tr("Seu livro mora aqui");
+    ms.text = [this, script]() {
+        if (script)
+            return tr("<b>Manuscritos</b> guarda o roteiro, dividido em sequências e cenas. É ali que você cria a primeira "
+                      "sequência. Logo abaixo ficam o <b>Outline</b> e os <b>Grupos</b>.");
         return tr("<b>Manuscritos</b> guarda os capítulos e as cenas. É ali que você cria o primeiro capítulo. Logo "
                   "abaixo ficam o <b>Outline</b> e os <b>Grupos</b>.");
     };
@@ -213,14 +219,16 @@ void MainWindow::startTour(bool invite)
                              lb->fixedButton(LeftBar::Groups) }));
     };
     ms.todo = tr("Clique em Manuscritos.");
-    ms.did = [this]() { return tr("Isso. É ali que ficam os capítulos."); };
+    ms.did = [this, script]() { return script ? tr("Isso. É ali que fica o roteiro.") : tr("Isso. É ali que ficam os capítulos."); };
     ms.key = QStringLiteral("ms");
     steps << ms;
 
     OnboardingTour::Step dr;
     dr.section = 1;
     dr.title = tr("Gavetas");
-    dr.text = [this]() {
+    dr.text = [this, script]() {
+        if (script)
+            return tr("Personagens, cenários, objetos e notas: tudo que não é roteiro vai numa gaveta. O <b>+</b> cria uma nova.");
         return tr("Personagens, cenários, objetos e notas: tudo que não é capítulo vai numa gaveta. O <b>+</b> cria uma nova.");
     };
     dr.target = [lb, unite, orBar]() {
@@ -238,7 +246,10 @@ void MainWindow::startTour(bool invite)
     OnboardingTour::Step world;
     world.section = 2;
     world.title = tr("O mundo da história");
-    world.text = [this]() {
+    world.text = [this, script]() {
+        if (script)
+            return tr("O <b>Criador de Mundos</b> junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A "
+                      "<b>Referência</b> (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do roteiro.");
         return tr("O <b>Criador de Mundos</b> junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A "
                   "<b>Referência</b> (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do capítulo.");
     };
