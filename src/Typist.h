@@ -40,6 +40,8 @@ struct Look {
     QString paper = QStringLiteral("#f3ecdc");     // cor da folha
     QString desk = QStringLiteral("leather");      // id de deskPresets() ou #rrggbb (mesa pintada)
     QString window = QStringLiteral("rain");       // none | night | rain | day
+    QString wall = QStringLiteral("plaster");      // plaster | green | panel | brick (07/12: parede com material)
+    QString frame = QStringLiteral("wood");        // caixilho da janela: wood | paint
     bool jitter = true;                            // letras tortinhas (datilografia realista)
     bool sound = true;
     int volume = 70;                               // 0..100

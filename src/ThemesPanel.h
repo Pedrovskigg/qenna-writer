@@ -170,7 +170,7 @@ private:
     QLabel* m_typPaperKey = nullptr;
     QLabel* m_typDeskKey = nullptr;
     QList<QAbstractButton*> m_typMachine, m_typPaper, m_typDesk;
-    QList<QPushButton*> m_typWindow, m_typMode, m_typIdle;
+    QList<QPushButton*> m_typWindow, m_typWall, m_typFrame, m_typMode, m_typIdle;
     QCheckBox* m_typJitter = nullptr;
     QCheckBox* m_typSound = nullptr;
     class QSlider* m_typVolume = nullptr;

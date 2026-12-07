@@ -28,7 +28,7 @@ namespace Typist {
 
 bool Look::operator==(const Look& o) const
 {
-    return machine == o.machine && paper == o.paper && desk == o.desk && window == o.window && jitter == o.jitter
+    return machine == o.machine && paper == o.paper && desk == o.desk && window == o.window && wall == o.wall && frame == o.frame && jitter == o.jitter
         && sound == o.sound && volume == o.volume && mode == o.mode && idle == o.idle;
 }
 
@@ -48,6 +48,8 @@ void loadLook()
     g_look.paper = s.value(QStringLiteral("paper"), def.paper).toString();
     g_look.desk = s.value(QStringLiteral("desk"), def.desk).toString();
     g_look.window = s.value(QStringLiteral("window"), def.window).toString();
+    g_look.wall = s.value(QStringLiteral("wall"), def.wall).toString();
+    g_look.frame = s.value(QStringLiteral("frame"), def.frame).toString();
     g_look.jitter = s.value(QStringLiteral("jitter"), def.jitter).toBool();
     g_look.sound = s.value(QStringLiteral("sound"), def.sound).toBool();
     g_look.volume = qBound(0, s.value(QStringLiteral("volume"), def.volume).toInt(), 100);
@@ -68,6 +70,8 @@ void saveLook()
     s.setValue(QStringLiteral("paper"), g_look.paper);
     s.setValue(QStringLiteral("desk"), g_look.desk);
     s.setValue(QStringLiteral("window"), g_look.window);
+    s.setValue(QStringLiteral("wall"), g_look.wall);
+    s.setValue(QStringLiteral("frame"), g_look.frame);
     s.setValue(QStringLiteral("jitter"), g_look.jitter);
     s.setValue(QStringLiteral("sound"), g_look.sound);
     s.setValue(QStringLiteral("volume"), g_look.volume);
@@ -100,7 +104,7 @@ void resetLook() { setLook(Look()); }
 QString lookKey()
 {
     const Look l = look();
-    return l.machine + QLatin1Char('|') + l.paper + QLatin1Char('|') + l.desk + QLatin1Char('|') + l.window;
+    return l.machine + QLatin1Char('|') + l.paper + QLatin1Char('|') + l.desk + QLatin1Char('|') + l.window + QLatin1Char('|') + l.wall + QLatin1Char('|') + l.frame;
 }
 
 QList<Preset> machinePresets()
@@ -1111,9 +1115,20 @@ QString Machine::codeForKey(int qtKey, const QString& text)
 
 namespace {
 
+// ================================================================ ambiente
+// Refeito em 07/12/2026 (Lab typist-ambiente, concepts/typist-ambiente). O Pe
+// achava a parede, a janela e a mesa "meio off": a mesa parecia um assoalho
+// (tábuas correndo pro fundo, emendas convergindo) e a janela era um adesivo
+// 2D numa cena 3D. Agora tudo usa a câmera da máquina: a mesa é o plano y=0 e
+// encosta na parede (z=WZ); as tábuas correm de lado a lado, com veio de anéis
+// de tronco; a janela tem a espessura da parede (vão), guarnição, peitoril com
+// testeira e caixilho com baguetes; a luz é a mesma luminária (frente,
+// esquerda, alta), então o lado direito do vão acende e o esquerdo fica na
+// sombra. A câmera olha 28° pra baixo: só ~16 cm de parede aparecem acima da
+// mesa, por isso as peças da janela são finas e o peitoril fica baixo.
+
 struct DeskCfg {
     QColor top;
-    QColor wall;
     bool planks = true;
     QColor mat;         // inválida = sem forro
     bool stitch = false;
@@ -1121,15 +1136,290 @@ struct DeskCfg {
 
 DeskCfg deskCfg(const QString& v)
 {
-    const QColor walnut(96, 62, 40), walnutWall(0x2a, 0x1d, 0x16);
-    if (v == QLatin1String("oak")) return { QColor(176, 128, 82), QColor(0x3b, 0x2c, 0x22), true, QColor(), false };
-    if (v == QLatin1String("ebony")) return { QColor(46, 36, 31), QColor(0x14, 0x10, 0x11), true, QColor(), false };
-    if (v == QLatin1String("felt")) return { walnut, walnutWall, true, QColor(44, 92, 62), false };
-    if (v == QLatin1String("leather")) return { walnut, walnutWall, true, QColor(96, 30, 34), true };
-    if (v == QLatin1String("concrete")) return { QColor(122, 118, 112), QColor(0x2b, 0x2a, 0x29), false, QColor(), false };
+    const QColor walnut(96, 62, 40);
+    if (v == QLatin1String("oak")) return { QColor(176, 128, 82), true, QColor(), false };
+    if (v == QLatin1String("ebony")) return { QColor(46, 36, 31), true, QColor(), false };
+    if (v == QLatin1String("felt")) return { walnut, true, QColor(44, 92, 62), false };
+    if (v == QLatin1String("leather")) return { walnut, true, QColor(96, 30, 34), true };
+    if (v == QLatin1String("concrete")) return { QColor(122, 118, 112), false, QColor(), false };
     const QColor c(v);
-    if (v.startsWith(QLatin1Char('#')) && c.isValid()) return { c, mul(c, 0.28), true, QColor(), false };
-    return { walnut, walnutWall, true, QColor(), false };
+    if (v.startsWith(QLatin1Char('#')) && c.isValid()) return { c, true, QColor(), false };
+    return { walnut, true, QColor(), false };
+}
+
+constexpr double WZ = 440, SASH = 40, SILL = 18, ST = 11, NOSE = 20, CAS = 40, CASD = 9, RAIL = 18, STILE = 24, MUL = 9;
+constexpr double TR = 1.4;   // texels por mm das texturas
+
+QColor wallBase(const QString& w)
+{
+    if (w == QLatin1String("green")) return QColor(60, 88, 72);
+    if (w == QLatin1String("panel")) return QColor(112, 74, 48);
+    if (w == QLatin1String("brick")) return QColor(146, 72, 50);
+    return QColor(150, 128, 104);
+}
+
+// ---- ruído
+inline double ih(int x, int y, int s)
+{
+    quint32 h = quint32(x) * 374761393u + quint32(y) * 668265263u + quint32(s) * 1442695041u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    h ^= h >> 16;
+    return h / 4294967296.0;
+}
+double vn(double x, double y, int s)
+{
+    const double fx = std::floor(x), fy = std::floor(y);
+    const int xi = int(fx), yi = int(fy);
+    const double xf = x - fx, yf = y - fy, u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const double a = ih(xi, yi, s), b = ih(xi + 1, yi, s), c = ih(xi, yi + 1, s), d = ih(xi + 1, yi + 1, s);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+double fbm(double x, double y, int o, int s)
+{
+    double t = 0, a = 0.5, f = 1, n = 0;
+    for (int i = 0; i < o; ++i) {
+        t += a * vn(x * f, y * f, s + i * 17);
+        n += a;
+        a *= 0.5;
+        f *= 2.03;
+    }
+    return t / n;
+}
+
+// ---- tábuas: o miolo do tronco corre quase paralelo à tábua, um pouco
+// inclinado; onde ele chega perto da superfície os anéis fecham em "catedral"
+struct Board {
+    double a, b, vp, d0, al, uo, fr, tone;
+    int s;
+};
+QVector<Board> mkBoards(double v0, double v1, double wMin, double wVar, int seed)
+{
+    QVector<Board> B;
+    double v = v0;
+    for (int i = 0; v < v1; ++i) {
+        const double bw = wMin + ih(i, 1, seed) * wVar;
+        B.append({ v, v + bw, v + bw * (0.25 + ih(i, 2, seed) * 0.5), 5 + ih(i, 3, seed) * 36,
+                   (ih(i, 4, seed) < 0.5 ? -1 : 1) * (0.012 + ih(i, 5, seed) * 0.045), (ih(i, 6, seed) - 0.5) * 1100,
+                   1 / (2.6 + ih(i, 7, seed) * 2.2), 0.86 + ih(i, 8, seed) * 0.28, seed * 100 + i * 31 });
+        v += bw;
+    }
+    return B;
+}
+// o tom e o lenho tardio (0..1) num ponto: u ao longo da tábua, v atravessando
+std::pair<double, double> woodK(double u, double v, const Board& b)
+{
+    const double dv = v - b.vp, dp = b.d0 + b.al * (u - b.uo);
+    const double R = std::sqrt(dv * dv + dp * dp) + 5 * (fbm(u / 220, v / 38, 3, b.s) - 0.5) + 1.2 * (vn(u / 30, v / 6, b.s + 5) - 0.5);
+    const double f = R * b.fr - std::floor(R * b.fr);
+    const double late = f > 0.58 ? std::pow((f - 0.58) / 0.42, 1.6) : 0;
+    const double fig = 0.9 + 0.2 * fbm(u / 300, v / 70, 2, b.s + 9);
+    const double pore = vn(u / 9, v / 1.3, b.s + 3) > 0.8 ? 0.84 : 1;
+    return { b.tone * fig * pore, late };
+}
+
+inline QRgb rgbK(const QColor& c, double kr, double kg, double kb)
+{
+    return qRgb(qBound(0, int(c.red() * kr), 255), qBound(0, int(c.green() * kg), 255), qBound(0, int(c.blue() * kb), 255));
+}
+
+// Uma textura e as metades dela (cada nível com metade da altura): a mesa vista
+// de longe espreme muitas linhas da textura numa linha da tela, e sem a média o
+// veio vira chuvisco.
+using Mip = QVector<QImage>;
+Mip mipOf(const QImage& img)
+{
+    Mip m{ img };
+    while (m.last().height() > 2 && m.size() < 8)
+        m.append(m.last().scaled(m.last().width(), m.last().height() / 2, Qt::IgnoreAspectRatio, Qt::SmoothTransformation));
+    return m;
+}
+const Mip& cachedTex(const QString& key, const std::function<QImage()>& make)
+{
+    static QHash<QString, Mip> cache;
+    auto it = cache.find(key);
+    if (it != cache.end()) return it.value();
+    if (cache.size() > 5) cache.clear();
+    return cache.insert(key, mipOf(make())).value();
+}
+
+const Mip& deskTex(const DeskCfg& c, double xR, double z0)
+{
+    const QString key = QStringLiteral("d|%1|%2|%3|%4").arg(c.planks).arg(c.top.name()).arg(xR).arg(z0);
+    return cachedTex(key, [&]() {
+        const int w = qCeil(2 * xR * TR), h = qCeil((WZ - z0) * TR);
+        QImage img(w, h, QImage::Format_RGB32);
+        const QColor base = c.top;
+        if (!c.planks) {
+            // cimento queimado: manchas largas da desempenadeira, quase sem grão
+            for (int r = 0; r < h; ++r) {
+                auto* ln = reinterpret_cast<QRgb*>(img.scanLine(r));
+                const double z = z0 + r / TR;
+                for (int col = 0; col < w; ++col) {
+                    const double x = -xR + col / TR;
+                    double k = 0.88 + 0.2 * fbm(x / 420, z / 300, 4, 3) + 0.06 * (fbm(x / 60, z / 60, 3, 4) - 0.5) + 0.018 * (vn(x / 2.5, z / 2.5, 9) - 0.5);
+                    if (vn(x / 3, z / 3, 21) > 0.95) k *= 0.9;
+                    ln[col] = rgbK(base, k, k, k);
+                }
+            }
+            return img;
+        }
+        const QVector<Board> B = mkBoards(z0 - 10, WZ + 10, 120, 85, 7);
+        int bi = 0;
+        for (int r = 0; r < h; ++r) {
+            auto* ln = reinterpret_cast<QRgb*>(img.scanLine(r));
+            const double z = z0 + r / TR;
+            while (bi + 1 < B.size() && z >= B[bi].b) ++bi;
+            const Board& b = B[bi];
+            const double e = qMin(z - b.a, b.b - z), seam = e < 1.4 ? 0.45 + 0.55 * std::pow(qMax(0.0, e) / 1.4, 1.5) : 1;
+            for (int col = 0; col < w; ++col) {
+                const double x = -xR + col / TR;
+                const auto [k, late] = woodK(x, z, b);
+                ln[col] = rgbK(base, k * (1.18 - 0.6 * late) * seam, k * (1.18 - 0.66 * late) * seam, k * (1.18 - 0.7 * late) * seam);
+            }
+        }
+        return img;
+    });
+}
+
+const Mip& wallTex(const QString& kind, double xR, double yR)
+{
+    const QString key = QStringLiteral("w|%1|%2|%3").arg(kind).arg(xR).arg(yR);
+    return cachedTex(key, [&]() {
+        const int w = qCeil(2 * xR * TR), h = qCeil(yR * TR);
+        QImage img(w, h, QImage::Format_RGB32);
+        const QColor base = wallBase(kind);
+        const double PW = 92;
+        const bool panel = kind == QLatin1String("panel"), brick = kind == QLatin1String("brick");
+        const QVector<Board> B = panel ? mkBoards(-xR - PW, xR + PW, PW, 0, 11) : QVector<Board>();
+        // a linha 0 da textura é o pé da parede (y=0)
+        for (int r = 0; r < h; ++r) {
+            auto* ln = reinterpret_cast<QRgb*>(img.scanLine(r));
+            const double y = r / TR;
+            for (int col = 0; col < w; ++col) {
+                const double x = -xR + col / TR;
+                if (panel) {
+                    const int i = qBound(0, int(std::floor((x + xR + PW) / PW)), int(B.size()) - 1);
+                    const Board& b = B[i];
+                    const double u = x - b.a;
+                    const auto [k, late] = woodK(y, x, b);
+                    const double g = u < 2.2 ? 0.36 : u < 4.6 ? 1.2 : u > PW - 3.5 ? 0.7 : 1;
+                    ln[col] = rgbK(base, k * (1.1 - 0.4 * late) * g, k * (1.1 - 0.46 * late) * g, k * (1.1 - 0.48 * late) * g);
+                } else if (brick) {
+                    const double CH = 75;
+                    const int n = int(std::floor(y / CH));
+                    const double yy = y - n * CH, xx = x + (n & 1) * 112.5 + 4000;
+                    const int m = int(std::floor(xx / 225));
+                    const double u = xx - m * 225;
+                    if (yy < 10 || u < 10) {
+                        // junta funda: o tijolo de cima e o da esquerda fazem sombra nela
+                        const double sh = yy < 10 ? (yy > 6 ? 0.5 : 0.86) : (u < 3.2 ? 0.6 : 0.88), k = (0.8 + 0.12 * vn(x / 3, y / 3, 4)) * sh;
+                        ln[col] = qRgb(qBound(0, int(166 * k), 255), qBound(0, int(156 * k), 255), qBound(0, int(142 * k), 255));
+                        continue;
+                    }
+                    const double tone = 0.78 + ih(n, m, 3) * 0.34, hue = ih(n, m, 5) - 0.5;
+                    double k = tone * (0.9 + 0.16 * fbm(x / 40, y / 25, 3, n * 7 + m)) * (0.94 + 0.12 * vn(x / 1.8, y / 1.8, 8));
+                    if (yy > CH - 2.5) k *= 1.14;
+                    else if (yy < 13) k *= 0.84;
+                    if (u > 222) k *= 0.86;
+                    else if (u < 12.5) k *= 1.08;
+                    ln[col] = rgbK(base, k * (1 + 0.16 * hue), k, k * (1 - 0.16 * hue));
+                } else {
+                    const double k = 0.86 + 0.18 * fbm(x / 110, y / 110, 4, 1) + 0.07 * (fbm(x / 12, y / 12, 2, 2) - 0.5) + 0.05 * (vn(x / 1.3, y / 1.3, 5) - 0.5);
+                    ln[col] = rgbK(base, k, k, k);
+                }
+            }
+        }
+        return img;
+    });
+}
+
+// Plano inverso: que profundidade (mesa) ou altura (parede) cai numa linha da tela.
+template <typename F>
+double solveDec(F fn, double target, double lo, double hi)
+{
+    for (int i = 0; i < 42; ++i) {
+        const double m = (lo + hi) / 2;
+        if (fn(m) > target) lo = m;
+        else hi = m;
+    }
+    return (lo + hi) / 2;
+}
+double zOnDesk(const Rig& R, double sy) { return solveDec([&](double z) { return R.pr(0, 0, z).y(); }, sy, -900, WZ); }
+double yOnWall(const Rig& R, double sy) { return solveDec([&](double y) { return R.pr(0, y, WZ).y(); }, sy, -60, 900); }
+
+// Uma linha da tela = uma faixa do plano numa profundidade só: cada linha
+// recebe a fatia certa da textura na escala certa (perspectiva exata).
+// map(topo, base da linha) -> { linha A, linha B da textura, x0, largura }.
+void drawRows(QPainter& p, double dpr, double y0, double y1, const Mip& mip,
+              const std::function<std::array<double, 4>(double, double)>& map)
+{
+    p.save();
+    p.setRenderHint(QPainter::SmoothPixmapTransform, true);
+    p.setRenderHint(QPainter::Antialiasing, false);
+    const int a = qMax(0, int(std::floor(y0 * dpr))), b = int(std::ceil(y1 * dpr));
+    for (int i = a; i < b; ++i) {
+        const auto m = map(i / dpr, (i + 1) / dpr);
+        const double span = std::abs(m[1] - m[0]);
+        int lv = 0;
+        while (lv + 1 < mip.size() && span / double(1 << lv) > 2.0) ++lv;
+        const QImage& img = mip[lv];
+        const double sc = double(img.height()) / mip[0].height();
+        double r0 = qMin(m[0], m[1]) * sc, r1 = qMax(m[0], m[1]) * sc;
+        r0 = qBound(0.0, r0, double(img.height() - 1));
+        r1 = qBound(r0, r1, double(img.height()));
+        if (r1 - r0 < 1) {
+            const double c = std::floor((r0 + r1) / 2);
+            r0 = qBound(0.0, c, double(img.height() - 1));
+            r1 = r0 + 1;
+        }
+        p.drawImage(QRectF(m[2], i / dpr, m[3], 1.05 / dpr), img, QRectF(0, r0, img.width(), r1 - r0));
+    }
+    p.restore();
+}
+
+QPolygonF quad(const Rig& R, std::array<V3, 4> v)
+{
+    QPolygonF q;
+    for (const V3& a : v) q << R.pr(a.x, a.y, a.z);
+    return q;
+}
+
+// cor de uma face plana pela luz da luminária, mais fraca à direita da tela
+QColor faceC(const Rig& R, const QColor& c, V3 n, double sx, double m = 1, double s = 0.05)
+{
+    const double fall = 1 - 0.32 * qBound(0.0, sx / R.winW, 1.0);
+    return shade(c, n, { 0.36, s, 16, m * fall });
+}
+
+struct Sky {
+    QColor top, bot, refl;
+};
+Sky skyFor(const QString& kind)
+{
+    if (kind == QLatin1String("day")) return { QColor(0x6f, 0xa6, 0xd6), QColor(0xd2, 0xe4, 0xee), QColor(176, 204, 226) };
+    if (kind == QLatin1String("rain")) return { QColor(0x19, 0x21, 0x2b), QColor(0x36, 0x41, 0x4f), QColor(96, 110, 130) };
+    return { QColor(0x08, 0x10, 0x26), QColor(0x1a, 0x27, 0x47), QColor(70, 92, 140) };
+}
+
+struct Lcg {
+    qint64 s;
+    double operator()()
+    {
+        s = (s * 16807) % 2147483647;
+        return double(s) / 2147483647.0;
+    }
+};
+
+void dropAt(QPainter& x, double dx, double dy, double rr)
+{
+    x.setPen(Qt::NoPen);
+    x.setBrush(QColor(0, 0, 0, 56));
+    x.drawEllipse(QPointF(dx, dy + rr * 0.28), rr, rr * 1.05);
+    x.setBrush(QColor(190, 205, 225, 77));
+    x.drawEllipse(QPointF(dx, dy), rr * 0.92, rr);
+    x.setBrush(QColor(255, 255, 255, 97));
+    const double hr = qMax(0.35, rr * 0.22);
+    x.drawEllipse(QPointF(dx - rr * 0.32, dy - rr * 0.38), hr, hr);
 }
 
 const QImage& noiseTile()
@@ -1147,12 +1437,6 @@ const QImage& noiseTile()
     }
     return img;
 }
-
-struct DeskCache {
-    QString key;
-    QImage wall, desk;   // a parede inteira; o tampo + café (transparente acima da borda)
-    double bk = 0;       // y da borda de trás da mesa
-};
 
 void paintMug(QPainter& p, const Rig& R, double mx, double mz)
 {
@@ -1238,77 +1522,192 @@ void paintMug(QPainter& p, const Rig& R, double mx, double mz)
     // O brilho do café fica só no degradê de cima.)
 }
 
-void buildDeskCache(DeskCache& dc, const Rig& R, const Look& l, double dpr, bool preview)
+struct DeskCache {
+    QString key;
+    QImage room;        // parede, janela (vidro transparente), mesa e café
+    QImage sky;         // lá fora, sem o que se mexe
+    double gb = 0, gr = 0;
+    bool win = false;
+};
+
+// Lá fora: o prédio da frente e a cidade (você olha pra baixo, então vê os
+// andares e os telhados), a lua na noite limpa, morros no dia.
+void buildSky(DeskCache& dc, const Rig& R, const QString& kind, double dpr)
+{
+    dc.sky = QImage();
+    if (!dc.win) return;
+    const double W = R.winW, gb = std::ceil(dc.gb) + 2, vis = qMax(40.0, dc.gr - 44), hz = dc.gr;
+    const Sky sk = skyFor(kind);
+    dc.sky = QImage(QSize(qCeil(W * dpr), qCeil(gb * dpr)), QImage::Format_ARGB32_Premultiplied);
+    dc.sky.setDevicePixelRatio(dpr);
+    QPainter x(&dc.sky);
+    x.setRenderHint(QPainter::Antialiasing, true);
+    QLinearGradient g(0, 0, 0, gb);
+    g.setColorAt(0, sk.top);
+    g.setColorAt(1, sk.bot);
+    x.fillRect(QRectF(0, 0, W, gb), g);
+    Lcg rnd{ 11 };
+    x.setPen(Qt::NoPen);
+    if (kind == QLatin1String("day")) {
+        auto ridge = [&](const QColor& c, double h0, double amp, double scale, int seed, double step) {
+            QPainterPath path(QPointF(0, gb));
+            for (double i = 0; i <= W + step; i += step) path.lineTo(i, hz - vis * h0 + vis * amp * fbm(i / scale, seed * 0.5, 3, seed));
+            path.lineTo(W, gb);
+            path.closeSubpath();
+            x.setBrush(c);
+            x.drawPath(path);
+        };
+        ridge(QColor(0x9f, 0xb8, 0xc6), 0.62, 0.18, 260, 5, 8);
+        ridge(QColor(0x86, 0xa3, 0xa8), 0.44, 0.16, 150, 8, 6);
+        const QColor tc[3] = { QColor(0x6f, 0x8f, 0x72), QColor(0x5a, 0x7a, 0x5c), QColor(0x46, 0x65, 0x4a) };
+        for (int k = 0; k < 3; ++k) {
+            x.setBrush(tc[k]);
+            const double base = hz - vis * (0.28 - k * 0.1);
+            for (double i = -20; i < W + 20; i += 10 + rnd() * 14) {
+                const double rr = (10 + rnd() * 16) * (1 + k * 0.35);
+                x.drawEllipse(QPointF(i, base + rnd() * 8), rr, rr);
+            }
+            x.fillRect(QRectF(0, base + 8, W, gb), tc[k]);
+        }
+        QLinearGradient hz2(0, 0, 0, gb);
+        hz2.setColorAt(0, QColor(255, 255, 255, 0));
+        hz2.setColorAt(1, QColor(230, 240, 245, 46));
+        x.fillRect(QRectF(0, 0, W, gb), hz2);
+        return;
+    }
+    if (kind == QLatin1String("night")) {
+        for (int i = 0; i < 160; ++i) {
+            const double sx = rnd() * W, sy = rnd() * (hz - vis * 0.45), rr = 0.4 + rnd() * 0.9;
+            x.setBrush(QColor(255, 250, 235, int(255 * (0.3 + rnd() * 0.6))));
+            x.drawEllipse(QPointF(sx, sy), rr, rr);
+        }
+        const QPointF moon(W * 0.85, qMax(64.0, hz - vis * 0.78));
+        QRadialGradient halo(moon, 64);
+        halo.setColorAt(0, QColor(255, 246, 222, 71));
+        halo.setColorAt(1, QColor(255, 246, 222, 0));
+        x.fillRect(QRectF(moon.x() - 64, moon.y() - 64, 128, 128), halo);
+        x.setBrush(QColor(0xf3, 0xec, 0xd8));
+        x.drawEllipse(moon, 13, 13);
+        x.setBrush(QColor(205, 196, 172, 140));
+        x.drawEllipse(moon + QPointF(4, -3), 3.4, 3.4);
+        x.drawEllipse(moon + QPointF(-5, 4), 2.4, 2.4);
+    }
+    {
+        // brilho da cidade acima dos telhados
+        QLinearGradient cg(0, hz - vis * 0.7, 0, hz);
+        cg.setColorAt(0, QColor(255, 150, 80, 0));
+        cg.setColorAt(1, kind == QLatin1String("rain") ? QColor(255, 170, 110, 41) : QColor(255, 150, 80, 31));
+        x.fillRect(QRectF(0, 0, W, gb), cg);
+    }
+    // duas fileiras de prédios: a de trás mais clara (névoa), a da frente
+    // escura com janelas acesas; na chuva, tudo desfocado
+    auto city = [&](QPainter& c) {
+        c.setPen(Qt::NoPen);
+        struct Row { double hgt; QColor c1, c2; double lit; };
+        const Row rows[2] = { { 0.62, QColor(0x18, 0x22, 0x3a), QColor(0x2a, 0x31, 0x48), 0.06 },
+                              { 0.4, QColor(0x0b, 0x0f, 0x1b), QColor(0x11, 0x16, 0x2a), 0.2 } };
+        for (int layer = 0; layer < 2; ++layer) {
+            const Row& rw = rows[layer];
+            double px = -30;
+            while (px < W + 30) {
+                const double bw = 40 + rnd() * (layer ? 120 : 80), bh = vis * (rw.hgt * (0.55 + rnd() * 0.6)), bt = hz - bh;
+                const QColor bc = rnd() < 0.5 ? rw.c1 : rw.c2;
+                c.fillRect(QRectF(px, bt, bw, gb - bt), bc);
+                if (rnd() < 0.3) c.fillRect(QRectF(px + bw * 0.2, bt - 6 - rnd() * 8, bw * 0.18, 14), bc);
+                const double cw = layer ? 7 : 5, chh = layer ? 9 : 7;
+                for (double wy = bt + 5; wy < gb; wy += chh + 4)
+                    for (double wx = px + 4; wx < px + bw - cw - 2; wx += cw + 4) {
+                        if (rnd() < rw.lit) {
+                            const bool warm = rnd() < 0.8;
+                            const QColor wc = warm ? QColor(255, int(190 + rnd() * 40), int(110 + rnd() * 40), int(255 * (0.45 + rnd() * 0.45)))
+                                                   : QColor(170, 200, 255, int(255 * (0.3 + rnd() * 0.3)));
+                            c.fillRect(QRectF(wx, wy, cw, chh), wc);
+                        }
+                    }
+                px += bw + (layer ? rnd() * 6 : rnd() * 14);
+            }
+        }
+    };
+    if (kind == QLatin1String("rain")) {
+        x.drawImage(QPointF(0, 0), blurred(QSize(qCeil(W), qCeil(gb)), dpr, city, 2.6));
+        for (int i = 0; i < 46; ++i) {
+            const double bx = rnd() * W, by = hz - rnd() * vis * 0.35, rr = 5 + rnd() * 12;
+            const QColor cc = rnd() < 0.7 ? QColor(255, 190, 120) : QColor(150, 190, 255);
+            QColor c0 = cc, c1 = cc, c2 = cc;
+            c0.setAlphaF(0.5);
+            c1.setAlphaF(0.18);
+            c2.setAlphaF(0);
+            QRadialGradient b(QPointF(bx, by), rr);
+            b.setColorAt(0, c0);
+            b.setColorAt(0.6, c1);
+            b.setColorAt(1, c2);
+            x.fillRect(QRectF(bx - rr, by - rr, rr * 2, rr * 2), b);
+        }
+        x.fillRect(QRectF(0, 0, W, gb), QColor(70, 80, 96, 71));
+        // gotas paradas no vidro
+        const int n = int(std::lround(W * vis / 900));
+        for (int i = 0; i < n; ++i) {
+            const double dx = rnd() * W, dy = rnd() * gb, rr = 0.7 + std::pow(rnd(), 2) * 2.8;
+            dropAt(x, dx, dy, rr);
+        }
+    } else {
+        city(x);
+    }
+}
+
+void buildDeskCache(DeskCache& dc, const Rig& R, const Look& l, double dpr, bool)
 {
     const DeskCfg c = deskCfg(l.desk);
-    const double W = R.winW, H = R.winH, ZW = 430, zN = -700;
-    const double bk = R.pr(0, 0, ZW).y();
-    dc.bk = bk;
-    const QSize px(qMax(1, qCeil(W * dpr)), qMax(1, qCeil(H * dpr)));
-    // parede
-    dc.wall = QImage(px, QImage::Format_ARGB32_Premultiplied);
-    dc.wall.setDevicePixelRatio(dpr);
-    {
-        QPainter p(&dc.wall);
-        p.setRenderHint(QPainter::Antialiasing, true);
-        QLinearGradient g(0, 0, 0, qMax(1.0, bk));
-        g.setColorAt(0, towardWhite(c.wall, 0.06).lighter(125));
-        g.setColorAt(1, c.wall);
-        p.fillRect(QRectF(0, 0, W, H), g);
-        QRadialGradient lamp(W * 0.28, H * 0.06, qMax(W, H) * 0.6);
-        lamp.setColorAt(0, QColor(255, 190, 110, 66));
-        lamp.setColorAt(0.7, QColor(255, 190, 110, 0));
-        p.fillRect(QRectF(0, 0, W, H), lamp);
-        p.fillRect(QRectF(0, 0, W, H), QBrush(noiseTile()));
-    }
-    // tampo, forro, luz, borda e o café
-    dc.desk = QImage(px, QImage::Format_ARGB32_Premultiplied);
-    dc.desk.setDevicePixelRatio(dpr);
-    dc.desk.fill(Qt::transparent);
-    QPainter p(&dc.desk);
+    const double W = R.winW, H = R.winH;
+    const double bk = R.pr(0, 0, WZ).y();
+    const double yTop = yOnWall(R, -30) + 30;
+    const double fWall = R.ppx(0, 0, WZ);
+    // as texturas cobrem a tela com folga, em degraus (não refaz a cada pixel de redimensionamento)
+    const double xR = std::ceil((qMax(R.cx, W - R.cx) / fWall + 120) / 150) * 150;
+    const bool win = l.window != QLatin1String("none") && !l.window.isEmpty();
+    const double XO = qBound(240.0, (W - R.cx) / R.ppx(0, SILL, WZ) * 0.8, 1200.0);
+    const double zS = WZ + SASH, BX = XO + CAS + 22;
+    const QColor PAINT = l.frame == QLatin1String("paint") ? QColor(196, 184, 162) : QColor(96, 64, 42);
+    const QColor base = wallBase(l.wall);
+    dc.win = win;
+    dc.gb = R.pr(0, SILL, WZ).y();
+    dc.gr = R.pr(0, SILL + RAIL, zS).y();
+
+    dc.room = QImage(QSize(qMax(1, qCeil(W * dpr)), qMax(1, qCeil(H * dpr))), QImage::Format_ARGB32_Premultiplied);
+    dc.room.setDevicePixelRatio(dpr);
+    dc.room.fill(Qt::transparent);
+    QPainter p(&dc.room);
     p.setRenderHint(QPainter::Antialiasing, true);
+
+    // 1. parede
     {
-        QLinearGradient sh(0, bk - 46, 0, bk);
-        sh.setColorAt(0, QColor(0, 0, 0, 0));
-        sh.setColorAt(1, QColor(0, 0, 0, 128));
-        p.fillRect(QRectF(0, bk - 46, W, 46), sh);
+        const Mip& wt = wallTex(l.wall, xR, std::ceil((yTop + 60) / 100) * 100);
+        drawRows(p, dpr, 0, bk + 1, wt, [&](double sa, double sb) -> std::array<double, 4> {
+            const double ya = yOnWall(R, sa), yb = yOnWall(R, sb), f = R.ppx(0, (ya + yb) / 2, WZ);
+            return { ya * TR, yb * TR, R.cx - xR * f, 2 * xR * f };
+        });
+        p.save();
+        p.setCompositionMode(QPainter::CompositionMode_Multiply);
+        QRadialGradient g(W * 0.14, -H * 0.3, qMax(W, H) * 1.05);
+        g.setColorAt(0, QColor(255, 228, 190));
+        g.setColorAt(0.42, QColor(190, 164, 136));
+        g.setColorAt(1, QColor(78, 70, 66));
+        p.fillRect(QRectF(0, 0, W, bk + 2), g);
+        p.restore();
+        QLinearGradient ao(0, bk - 30, 0, bk);
+        ao.setColorAt(0, QColor(0, 0, 0, 0));
+        ao.setColorAt(1, QColor(0, 0, 0, 128));
+        p.fillRect(QRectF(0, bk - 30, W, 30), ao);
     }
-    const QRectF surf(0, bk, W, H - bk);
-    p.fillRect(surf, c.top);
-    if (c.planks) {
-        const double PW = 150;
-        for (double x = -3000; x < 3000; x += PW) {
-            const QPointF a = R.pr(x, 0, ZW), b = R.pr(x + PW, 0, ZW), cc = R.pr(x + PW, 0, zN), dd = R.pr(x, 0, zN);
-            const double mn = std::min({ a.x(), b.x(), cc.x(), dd.x() }), mx = std::max({ a.x(), b.x(), cc.x(), dd.x() });
-            if (mx < 0 || mn > W) continue;
-            const double v = 0.86 + hashf(x * 0.37 + 1) * 0.24;
-            fillPoly(p, { a, b, cc, dd }, mul(c.top, v));
-            QPainterPath g1, g2;
-            for (int j = 0; j < 8; ++j) {
-                const double x0 = x + 7 + j * (PW - 14) / 7 + (hashf(x + j) * 10 - 5), ph = hashf(x * 3 + j) * 6, amp = 1.5 + hashf(x + j * 7) * 5,
-                             fr = 70 + hashf(x * 5 + j) * 90;
-                QVector<QPointF> pts;
-                for (int k = 0; k <= 18; ++k) {
-                    const double z = ZW + (zN - ZW) * k / 18;
-                    pts.append(R.pr(x0 + std::sin(z / fr + ph) * amp, 0, z));
-                }
-                (j % 3 ? g1 : g2).addPath(line(pts));
-            }
-            QColor d1 = mul(c.top, 0.6), l1 = mul(c.top, 1.25);
-            d1.setAlphaF(0.4);
-            l1.setAlphaF(0.22);
-            strokePath(p, g1, pen(d1, 1));
-            strokePath(p, g2, pen(l1, 1.4));
-            const double zs = ZW - 80 - hashf(x * 1.7) * 560;
-            strokePath(p, line({ R.pr(x, 0, zs), R.pr(x + PW, 0, zs) }), pen(mul(c.top, 0.42), 1.2));
-            strokePath(p, line({ a, dd }), pen(mul(c.top, 0.36), 1.5));
-            strokePath(p, line({ R.pr(x + 2, 0, ZW), R.pr(x + 2, 0, zN) }), pen(QColor(255, 255, 255, 18), 1));
-        }
+    // 2. a mesa
+    {
+        const double z0 = std::floor((zOnDesk(R, H + 4) - 40) / 150) * 150;
+        const Mip& dt = deskTex(c, xR, z0);
+        drawRows(p, dpr, bk, H, dt, [&](double sa, double sb) -> std::array<double, 4> {
+            const double za = zOnDesk(R, sa), zb = zOnDesk(R, sb), f = R.ppx(0, 0, (za + zb) / 2);
+            return { (za - z0) * TR, (zb - z0) * TR, R.cx - xR * f, 2 * xR * f };
+        });
     }
-    p.save();
-    p.setOpacity(c.planks ? 0.35 : 0.9);
-    p.fillRect(surf, QBrush(noiseTile()));
-    p.restore();
     if (c.mat.isValid()) {
         const double mx = 340, z0 = -330, z1 = 250;
         const QVector<QPointF> q = { R.pr(-mx, 0.6, z1), R.pr(mx, 0.6, z1), R.pr(mx, 0.6, z0), R.pr(-mx, 0.6, z0) };
@@ -1329,7 +1728,7 @@ void buildDeskCache(DeskCache& dc, const Rig& R, const Look& l, double dpr, bool
         p.restore();
         QColor e = mul(c.mat, 1.5);
         e.setAlphaF(0.5);
-        strokePath(p, line({ R.pr(-mx, 0.6, z0), R.pr(mx, 0.6, z0) }), pen(e, 1 * R.K));
+        strokePath(p, line({ R.pr(-mx, 0.6, z1), R.pr(mx, 0.6, z1) }), pen(e, 1 * R.K));
         if (c.stitch) {
             const double i = 9;
             QPen sp = pen(rgba("#d9b27a", 0.55), 0.5 * R.K);
@@ -1340,23 +1739,158 @@ void buildDeskCache(DeskCache& dc, const Rig& R, const Look& l, double dpr, bool
         }
     }
     {
-        QLinearGradient far(0, bk, 0, H);
-        far.setColorAt(0, QColor(0, 0, 0, 158));
-        far.setColorAt(0.45, QColor(0, 0, 0, 31));
-        far.setColorAt(1, QColor(0, 0, 0, 77));
-        p.fillRect(surf, far);
-        QRadialGradient lamp(W * 0.24, bk + (H - bk) * 0.3, qMax(W, H) * 0.62);
-        lamp.setColorAt(0, QColor(0xff, 0xc4, 0x7a, 77));
-        lamp.setColorAt(0.5, QColor(0xff, 0xb0, 0x60, 20));
-        lamp.setColorAt(1, QColor(0, 0, 0, 89));
-        p.fillRect(surf, lamp);
+        p.save();
+        p.setCompositionMode(QPainter::CompositionMode_Multiply);
+        QRadialGradient g(W * 0.2, bk + (H - bk) * 0.62, qMax(W, H) * 0.9);
+        g.setColorAt(0, QColor(255, 240, 218));
+        g.setColorAt(0.5, QColor(208, 188, 166));
+        g.setColorAt(1, QColor(112, 102, 96));
+        p.fillRect(QRectF(0, bk, W, H - bk), g);
+        QLinearGradient back(0, bk, 0, bk + (H - bk) * 0.32);
+        back.setColorAt(0, QColor(140, 132, 128));
+        back.setColorAt(1, QColor(255, 255, 255));
+        p.fillRect(QRectF(0, bk, W, (H - bk) * 0.32), back);
+        p.restore();
+        // brilho quente da luminária no verniz
+        p.save();
+        p.setCompositionMode(QPainter::CompositionMode_Screen);
+        QRadialGradient glow(W * 0.17, bk + (H - bk) * 0.5, W * 0.38);
+        glow.setColorAt(0, QColor(255, 170, 90, 31));
+        glow.setColorAt(1, QColor(255, 170, 90, 0));
+        p.fillRect(QRectF(0, bk, W, H - bk), glow);
+        // a janela refletida no verniz, no fundo da mesa
+        if (win && !c.mat.isValid()) {
+            const double xl = R.pr(-XO, 0, WZ).x(), xr = R.pr(XO, 0, WZ).x(), hh = (H - bk) * 0.2;
+            QImage o(QSize(qCeil(W * dpr), qMax(1, qCeil(hh * dpr))), QImage::Format_ARGB32_Premultiplied);
+            o.setDevicePixelRatio(dpr);
+            o.fill(Qt::transparent);
+            {
+                QPainter x(&o);
+                QColor r0 = skyFor(l.window).refl, r1 = r0;
+                r0.setAlphaF(c.planks ? 0.26 : 0.16);
+                r1.setAlphaF(0);
+                QLinearGradient v(0, 0, 0, hh);
+                v.setColorAt(0, r0);
+                v.setColorAt(1, r1);
+                x.fillRect(QRectF(0, 0, W, hh), v);
+                x.setCompositionMode(QPainter::CompositionMode_DestinationIn);
+                QLinearGradient hg(xl, 0, xr, 0);
+                hg.setColorAt(0, QColor(0, 0, 0, 0));
+                hg.setColorAt(0.06, QColor(0, 0, 0, 255));
+                hg.setColorAt(0.94, QColor(0, 0, 0, 255));
+                hg.setColorAt(1, QColor(0, 0, 0, 0));
+                x.fillRect(QRectF(0, 0, W, hh), hg);
+            }
+            p.drawImage(QPointF(0, bk), o);
+        }
+        p.restore();
+        QLinearGradient cs(0, bk, 0, bk + 9);
+        cs.setColorAt(0, QColor(0, 0, 0, 140));
+        cs.setColorAt(1, QColor(0, 0, 0, 0));
+        p.fillRect(QRectF(0, bk, W, 9), cs);
+        strokePath(p, line({ QPointF(0, bk + 0.5), QPointF(W, bk + 0.5) }), pen(c.planks ? QColor(255, 226, 190, 41) : QColor(255, 255, 255, 26), 1));
     }
-    {
-        QColor e = mul(c.top, 1.5);
-        e.setAlphaF(0.55);
-        strokePath(p, line({ QPointF(0, bk), QPointF(W, bk) }), pen(e, 1.6));
+    // 3. a janela
+    if (win) {
+        {
+            // sombra do peitoril na parede, logo abaixo dele
+            const double nb = R.pr(0, SILL - ST, WZ).y(), xl = R.pr(-BX, SILL - ST, WZ).x(), xr = R.pr(BX, SILL - ST, WZ).x();
+            QLinearGradient g(0, nb, 0, nb + 22);
+            g.setColorAt(0, QColor(0, 0, 0, 140));
+            g.setColorAt(1, QColor(0, 0, 0, 0));
+            p.fillRect(QRectF(xl + 4, nb, xr - xl - 8, qMax(0.0, qMin(22.0, bk - nb))), g);
+        }
+        // o vão
+        p.save();
+        p.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+        fillPoly(p, quad(R, { V3{ -XO, SILL, WZ }, V3{ XO, SILL, WZ }, V3{ XO, yTop, WZ }, V3{ -XO, yTop, WZ } }), QColor(0, 0, 0));
+        p.restore();
+        {
+            // o quarto refletido de leve no vidro: quente do lado da luminária
+            QLinearGradient g(0, 0, W, 0);
+            g.setColorAt(0, QColor(255, 196, 130, 26));
+            g.setColorAt(0.45, QColor(255, 196, 130, 0));
+            g.setColorAt(1, QColor(255, 220, 190, 9));
+            fillPoly(p, quad(R, { V3{ -XO, SILL, zS }, V3{ XO, SILL, zS }, V3{ XO, yTop, zS }, V3{ -XO, yTop, zS } }), g);
+        }
+        // caixilho: travessa de baixo, baguetes, montantes
+        const double yR = SILL + RAIL, xm = STILE * 0.7, xg = (xm + XO - STILE) / 2, yH = yR + 290;
+        fillPoly(p, quad(R, { V3{ -XO, yR, zS }, V3{ XO, yR, zS }, V3{ XO, yR, zS + 14 }, V3{ -XO, yR, zS + 14 } }), faceC(R, PAINT, { 0, 1, 0 }, W * 0.3, 0.9));
+        for (int sd : { -1, 1 }) {
+            const double x = sd * xg, sx = R.pr(x, yR, zS).x();
+            const double xs = x - sd * MUL / 2;
+            fillPoly(p, quad(R, { V3{ xs, yR, zS }, V3{ xs, yTop, zS }, V3{ xs, yTop, zS + 12 }, V3{ xs, yR, zS + 12 } }), faceC(R, PAINT, { double(-sd), 0, 0 }, sx, 0.85));
+            fillPoly(p, quad(R, { V3{ x - MUL / 2, yR, zS }, V3{ x + MUL / 2, yR, zS }, V3{ x + MUL / 2, yTop, zS }, V3{ x - MUL / 2, yTop, zS } }), faceC(R, PAINT, { 0, 0, -1 }, sx, 0.9));
+            const double xi = sd * (XO - STILE);
+            fillPoly(p, quad(R, { V3{ xi, yR, zS }, V3{ xi, yTop, zS }, V3{ xi, yTop, zS + 14 }, V3{ xi, yR, zS + 14 } }), faceC(R, PAINT, { double(-sd), 0, 0 }, sx, 0.85));
+            fillPoly(p, quad(R, { V3{ sd * XO, SILL, zS }, V3{ xi, SILL, zS }, V3{ xi, yTop, zS }, V3{ sd * XO, yTop, zS } }), faceC(R, PAINT, { 0, 0, -1 }, sx, sd < 0 ? 0.78 : 0.92));
+        }
+        fillPoly(p, quad(R, { V3{ -xm, yR, zS }, V3{ xm, yR, zS }, V3{ xm, yTop, zS }, V3{ -xm, yTop, zS } }), faceC(R, PAINT, { 0, 0, -1 }, W / 2, 0.9));
+        if (yH < yTop) {
+            fillPoly(p, quad(R, { V3{ -XO, yH + MUL, zS }, V3{ XO, yH + MUL, zS }, V3{ XO, yH + MUL, zS + 12 }, V3{ -XO, yH + MUL, zS + 12 } }), faceC(R, PAINT, { 0, 1, 0 }, W * 0.3, 0.9));
+            fillPoly(p, quad(R, { V3{ -XO, yH, zS }, V3{ XO, yH, zS }, V3{ XO, yH + MUL, zS }, V3{ -XO, yH + MUL, zS } }), faceC(R, PAINT, { 0, 0, -1 }, W * 0.3, 0.9));
+        }
+        {
+            const QPolygonF q = quad(R, { V3{ -XO, SILL, zS }, V3{ XO, SILL, zS }, V3{ XO, yR, zS }, V3{ -XO, yR, zS } });
+            QLinearGradient g(q[0].x(), 0, q[1].x(), 0);
+            g.setColorAt(0, faceC(R, PAINT, { 0, 0, -1 }, 0, 0.82));
+            g.setColorAt(1, faceC(R, PAINT, { 0, 0, -1 }, W, 0.92));
+            fillPoly(p, q, g);
+        }
+        {
+            // o fundo do peitoril, dentro do vão
+            const QPolygonF q = quad(R, { V3{ -XO, SILL, WZ }, V3{ XO, SILL, WZ }, V3{ XO, SILL, zS }, V3{ -XO, SILL, zS } });
+            QLinearGradient g(0, q[2].y(), 0, q[0].y());
+            g.setColorAt(0, faceC(R, PAINT, { 0, 1, 0 }, W * 0.3, 0.7));
+            g.setColorAt(1, faceC(R, PAINT, { 0, 1, 0 }, W * 0.3, 0.95));
+            fillPoly(p, q, g);
+        }
+        // as laterais do vão (a espessura da parede): a da esquerda na sombra, a da direita acesa
+        const QColor rev = l.wall == QLatin1String("panel") ? PAINT : base;
+        for (int sd : { -1, 1 }) {
+            const QPolygonF q = quad(R, { V3{ sd * XO, SILL, WZ }, V3{ sd * XO, SILL, zS }, V3{ sd * XO, yTop, zS }, V3{ sd * XO, yTop, WZ } });
+            QLinearGradient g(q[0].x(), 0, q[1].x(), 0);
+            g.setColorAt(0, faceC(R, rev, { double(-sd), 0, 0 }, q[0].x(), 1));
+            g.setColorAt(1, faceC(R, rev, { double(-sd), 0, 0 }, q[0].x(), 0.62));
+            fillPoly(p, q, g);
+        }
+        // guarnição em volta do vão: o retorno, a frente e um filete
+        for (int sd : { -1, 1 }) {
+            const double sx = R.pr(sd * XO, yTop, WZ).x();
+            fillPoly(p, quad(R, { V3{ sd * XO, SILL, WZ - CASD }, V3{ sd * XO, SILL, WZ }, V3{ sd * XO, yTop, WZ }, V3{ sd * XO, yTop, WZ - CASD } }), faceC(R, PAINT, { double(-sd), 0, 0 }, sx));
+            fillPoly(p, quad(R, { V3{ sd * XO, SILL, WZ - CASD }, V3{ sd * (XO + CAS), SILL, WZ - CASD }, V3{ sd * (XO + CAS), yTop, WZ - CASD }, V3{ sd * XO, yTop, WZ - CASD } }),
+                     faceC(R, PAINT, { 0, 0, -1 }, sx));
+            const double xq = sd * (XO + CAS * 0.42);
+            strokePath(p, line({ R.pr(xq, SILL, WZ - CASD), R.pr(xq, yTop, WZ - CASD) }), pen(QColor(0, 0, 0, 41), 1.4));
+            strokePath(p, line({ R.pr(xq + 2, SILL, WZ - CASD), R.pr(xq + 2, yTop, WZ - CASD) }), pen(QColor(255, 240, 220, 31), 1));
+            if (sd > 0) {
+                // a guarnição da direita joga sombra na parede (a luz vem da esquerda)
+                const double e = R.pr(XO + CAS, yTop, WZ).x();
+                QLinearGradient g(e, 0, e + 16, 0);
+                g.setColorAt(0, QColor(0, 0, 0, 97));
+                g.setColorAt(1, QColor(0, 0, 0, 0));
+                p.fillRect(QRectF(e, 0, 16, R.pr(XO + CAS, SILL, WZ).y()), g);
+            }
+        }
+        // peitoril: o tampo saindo da parede e a testeira
+        {
+            const QPolygonF top = quad(R, { V3{ -BX, SILL, WZ - NOSE }, V3{ BX, SILL, WZ - NOSE }, V3{ BX, SILL, WZ }, V3{ -BX, SILL, WZ } });
+            QLinearGradient g(0, 0, W, 0);
+            g.setColorAt(0, faceC(R, PAINT, { 0, 1, 0 }, 0, 1, 0.12));
+            g.setColorAt(1, faceC(R, PAINT, { 0, 1, 0 }, W, 1, 0.12));
+            fillPoly(p, top, g);
+            const QPolygonF nose = quad(R, { V3{ -BX, SILL - ST, WZ - NOSE }, V3{ BX, SILL - ST, WZ - NOSE }, V3{ BX, SILL, WZ - NOSE }, V3{ -BX, SILL, WZ - NOSE } });
+            QLinearGradient n(0, 0, W, 0);
+            n.setColorAt(0, faceC(R, PAINT, { 0, 0, -1 }, 0, 0.95));
+            n.setColorAt(1, faceC(R, PAINT, { 0, 0, -1 }, W, 0.95));
+            fillPoly(p, nose, n);
+            strokePath(p, line({ R.pr(-BX, SILL - 0.5, WZ - NOSE), R.pr(BX, SILL - 0.5, WZ - NOSE) }), pen(QColor(255, 244, 226, 115), 1.2));
+            strokePath(p, line({ R.pr(-BX, SILL - ST, WZ - NOSE), R.pr(BX, SILL - ST, WZ - NOSE) }), pen(QColor(0, 0, 0, 89), 1));
+        }
     }
     paintMug(p, R, -262, 105);
+    p.end();
+    buildSky(dc, R, l.window, dpr);
 }
 
 DeskCache& cacheFor(bool preview)
@@ -1365,120 +1899,76 @@ DeskCache& cacheFor(bool preview)
     return preview ? prev : live;
 }
 
-// A janela atrás da mesa: o vidro de baixo, o peitoril e o caixilho. A parte
-// de cima passa do alto da tela.
-void paintWindow(QPainter& p, const Rig& R, double bk, const QString& kind, double t)
+// O que se mexe lá fora: estrelas piscando, nuvens, chuva caindo e gotas que
+// escorrem no vidro (param e descem de novo). Tudo calculado pelo tempo, sem
+// guardar estado entre quadros.
+void paintOutside(QPainter& x, const DeskCache& dc, const Rig& R, const QString& kind, double t)
 {
-    if (kind == QLatin1String("none") || kind.isEmpty() || bk < 40) return;
-    const double W = R.winW;
-    const double sill = bk - qMax(16.0, bk * 0.13);
-    const double x0 = W * 0.08, x1 = W * 0.92, top = -20;
-    const QRectF glass(x0, top, x1 - x0, sill - top);
-    p.save();
-    p.setRenderHint(QPainter::Antialiasing, true);
-    // vidro
-    p.save();
-    p.setClipRect(glass, Qt::IntersectClip);
-    QLinearGradient sky(0, top, 0, sill);
-    if (kind == QLatin1String("day")) {
-        sky.setColorAt(0, QColor(0x7f, 0xb6, 0xe2));
-        sky.setColorAt(1, QColor(0xd9, 0xea, 0xf3));
-    } else if (kind == QLatin1String("rain")) {
-        sky.setColorAt(0, QColor(0x1a, 0x22, 0x2c));
-        sky.setColorAt(1, QColor(0x33, 0x3d, 0x48));
-    } else {
-        sky.setColorAt(0, QColor(0x07, 0x0d, 0x22));
-        sky.setColorAt(1, QColor(0x1c, 0x28, 0x46));
-    }
-    p.fillRect(glass, sky);
-    QRandomGenerator g(41);
+    if (!dc.win || dc.sky.isNull()) return;
+    const double W = R.winW, gb = dc.gb + 2;
+    x.drawImage(QPointF(0, 0), dc.sky);
+    x.save();
+    x.setRenderHint(QPainter::Antialiasing, true);
+    x.setPen(Qt::NoPen);
     if (kind == QLatin1String("night")) {
-        for (int i = 0; i < 140; ++i) {
-            const double x = glass.left() + g.generateDouble() * glass.width(), y = glass.top() + g.generateDouble() * glass.height() * 0.95;
-            const double tw = 0.55 + 0.45 * std::sin(t * (0.8 + g.generateDouble() * 2) + i);
-            const double rr = 0.5 + g.generateDouble() * 1.1;
-            p.setPen(Qt::NoPen);
-            p.setBrush(QColor(255, 250, 235, int(200 * tw)));
-            p.drawEllipse(QPointF(x, y), rr, rr);
+        Lcg r{ 3 };
+        for (int i = 0; i < 26; ++i) {
+            const double sx = r() * W, sy = r() * dc.gr * 0.5;
+            const double a = qMax(0.0, std::sin(t * (0.7 + (i % 5) * 0.3) + i)) * 0.7;
+            x.setBrush(QColor(255, 250, 235, int(255 * a)));
+            x.drawEllipse(QPointF(sx, sy), 0.9, 0.9);
         }
-        const QPointF moon(x0 + (x1 - x0) * 0.14, glass.top() + glass.height() * 0.45);
-        QRadialGradient halo(moon, 70);
-        halo.setColorAt(0, QColor(255, 245, 220, 70));
-        halo.setColorAt(1, QColor(255, 245, 220, 0));
-        p.fillRect(QRectF(moon.x() - 70, moon.y() - 70, 140, 140), halo);
-        p.setBrush(QColor(0xf4, 0xee, 0xdc));
-        p.drawEllipse(moon, 16, 16);
-        p.setBrush(QColor(0xdc, 0xd4, 0xbe, 120));
-        p.drawEllipse(moon + QPointF(5, -3), 4, 4);
-        p.drawEllipse(moon + QPointF(-6, 5), 3, 3);
     } else if (kind == QLatin1String("day")) {
-        p.setPen(Qt::NoPen);
-        for (int i = 0; i < 7; ++i) {
-            const double cx = glass.left() + std::fmod(g.generateDouble() * glass.width() + t * (4 + i), glass.width() + 200) - 100;
-            const double cy = glass.top() + glass.height() * (0.3 + g.generateDouble() * 0.5);
-            for (int k = 0; k < 5; ++k) {
-                p.setBrush(QColor(255, 255, 255, 120));
-                p.drawEllipse(QPointF(cx + (k - 2) * 18, cy + std::sin(k * 1.7) * 5), 26 - std::abs(k - 2) * 5, 13 - std::abs(k - 2) * 2);
-            }
+        x.setBrush(QColor(255, 255, 255, 107));
+        for (int i = 0; i < 6; ++i) {
+            const double cx = std::fmod(i * 397 + t * (5 + i * 1.3), W + 300) - 150, cy = dc.gr * (0.12 + 0.09 * (i % 3));
+            for (int k = 0; k < 5; ++k)
+                x.drawEllipse(QPointF(cx + (k - 2) * 20, cy + std::sin(k * 1.7) * 4), 28 - std::abs(k - 2) * 6, 12 - std::abs(k - 2) * 2);
         }
     } else if (kind == QLatin1String("rain")) {
-        // luzes da cidade borradas lá fora
-        for (int i = 0; i < 40; ++i) {
-            const double x = glass.left() + g.generateDouble() * glass.width(), y = sill - 10 - g.generateDouble() * glass.height() * 0.4;
-            const double rr = 4 + g.generateDouble() * 9;
-            QRadialGradient b(QPointF(x, y), rr);
-            const QColor col = i % 3 ? QColor(255, 196, 120, 90) : QColor(150, 190, 255, 70);
-            b.setColorAt(0, col);
-            b.setColorAt(1, QColor(col.red(), col.green(), col.blue(), 0));
-            p.fillRect(QRectF(x - rr, y - rr, rr * 2, rr * 2), b);
+        Lcg r{ 5 };
+        QPainterPath streaks;
+        const int n = int(W / 14);
+        for (int i = 0; i < n; ++i) {
+            const double sx = r() * W, sp = 420 + r() * 260, len = 12 + r() * 14;
+            const double sy = std::fmod(r() * 997 + t * sp, gb + 40) - 20;
+            streaks.moveTo(sx, sy);
+            streaks.lineTo(sx - 3, sy + len);
         }
-        // riscos de chuva e gotas escorrendo no vidro
-        p.setPen(pen(QColor(200, 215, 235, 60), 1));
-        for (int i = 0; i < 90; ++i) {
-            const double x = glass.left() + g.generateDouble() * glass.width();
-            const double sp = 380 + g.generateDouble() * 260, len = 10 + g.generateDouble() * 14;
-            const double y = glass.top() + std::fmod(g.generateDouble() * 999 + t * sp, glass.height() + 40) - 20;
-            p.drawLine(QPointF(x, y), QPointF(x - 2, y + len));
-        }
-        for (int i = 0; i < 46; ++i) {
-            const double x = glass.left() + g.generateDouble() * glass.width();
-            const double sp = 6 + g.generateDouble() * 26;
-            const double y = glass.top() + std::fmod(g.generateDouble() * 999 + t * sp, glass.height() + 20) - 10;
-            const double rr = 1.2 + g.generateDouble() * 2.2;
-            p.setPen(Qt::NoPen);
-            p.setBrush(QColor(220, 230, 245, 70));
-            p.drawEllipse(QPointF(x, y), rr * 0.8, rr);
-            p.setBrush(QColor(255, 255, 255, 110));
-            p.drawEllipse(QPointF(x - rr * 0.25, y - rr * 0.3), rr * 0.3, rr * 0.3);
+        x.strokePath(streaks, pen(QColor(200, 215, 235, 31), 1));
+        // gotas escorrendo: a velocidade vai a zero de tempos em tempos
+        Lcg d{ 17 };
+        const int nd = qMax(6, int(W / 70));
+        const double travel = gb + 40;
+        for (int i = 0; i < nd; ++i) {
+            const double x0 = d() * W, rr = 1.6 + d() * 1.8, P = 2.5 + d() * 3, ph = d() * 20, v = 18 + d() * 22;
+            auto prog = [&](double tt) {
+                const double u = tt + ph;
+                return (u - std::sin(2 * M_PI * u / P) * P / (2 * M_PI)) * v;
+            };
+            auto pos = [&](double tt) { return std::fmod(prog(tt), travel) - 20; };
+            const double y = pos(t);
+            const qint64 cyc = qint64(std::floor(prog(t) / travel));
+            Lcg jx{ cyc * 7 + i + 1 };
+            const double dx = x0 + (jx() - 0.5) * 60;
+            QPainterPath trail;
+            bool first = true;
+            for (int k = 12; k >= 0; --k) {
+                const double yy = pos(t - k * 0.06);
+                if (yy > y) continue;
+                const QPointF q(dx + std::sin(yy * 0.09) * 1.2, yy);
+                if (first) {
+                    trail.moveTo(q);
+                    first = false;
+                } else {
+                    trail.lineTo(q);
+                }
+            }
+            if (!first) x.strokePath(trail, pen(QColor(200, 214, 232, 41), rr * 0.7, Qt::RoundCap, Qt::RoundJoin));
+            dropAt(x, dx + std::sin(y * 0.09) * 1.2, y, rr);
         }
     }
-    // reflexo no vidro
-    QLinearGradient refl(glass.topLeft(), glass.bottomRight());
-    refl.setColorAt(0, QColor(255, 255, 255, 0));
-    refl.setColorAt(0.45, QColor(255, 255, 255, 14));
-    refl.setColorAt(0.55, QColor(255, 255, 255, 0));
-    p.fillRect(glass, refl);
-    p.restore();
-    // caixilho: moldura, montantes e travessa
-    const QColor frame(0x3a, 0x2a, 0x1e), frameHi(0x5a, 0x43, 0x30);
-    const double fw = qMax(8.0, W * 0.008);
-    auto bar = [&](const QRectF& r) {
-        p.fillRect(r, frame);
-        p.fillRect(QRectF(r.left(), r.top(), r.width(), qMin(2.0, r.height())), frameHi);
-        p.fillRect(QRectF(r.left(), r.top(), qMin(2.0, r.width()), r.height()), frameHi);
-    };
-    bar(QRectF(x0 - fw, top, fw, sill - top));
-    bar(QRectF(x1, top, fw, sill - top));
-    for (int i = 1; i < 4; ++i) bar(QRectF(x0 + (x1 - x0) * i / 4 - fw * 0.4, top, fw * 0.8, sill - top));
-    bar(QRectF(x0 - fw, sill - glass.height() * 0.62, x1 - x0 + 2 * fw, fw * 0.8));
-    // peitoril com sombra embaixo
-    p.fillRect(QRectF(x0 - fw * 2.2, sill, x1 - x0 + fw * 4.4, qMax(6.0, fw * 0.9)), QColor(0x4e, 0x3a, 0x29));
-    p.fillRect(QRectF(x0 - fw * 2.2, sill, x1 - x0 + fw * 4.4, 2), QColor(0x7a, 0x5e, 0x44));
-    QLinearGradient sd(0, sill + fw * 0.9, 0, sill + fw * 0.9 + 14);
-    sd.setColorAt(0, QColor(0, 0, 0, 110));
-    sd.setColorAt(1, QColor(0, 0, 0, 0));
-    p.fillRect(QRectF(x0 - fw * 2.2, sill + fw * 0.9, x1 - x0 + fw * 4.4, 14), sd);
-    p.restore();
+    x.restore();
 }
 
 void paintSteam(QPainter& p, const Rig& R, double mx, double mz, double t)
@@ -1511,14 +2001,16 @@ void paintDesk(QPainter& p, const Rig& R, const Look& l, double time, bool previ
     if (!R.valid) return;
     const double dpr = qMax(1.0, qAbs(p.deviceTransform().m11()));
     DeskCache& dc = cacheFor(preview);
-    const QString key = QStringLiteral("%1|%2|%3|%4|%5|%6|%7").arg(R.winW).arg(R.winH).arg(R.cx).arg(R.py).arg(R.K).arg(l.desk).arg(dpr, 0, 'f', 2);
+    const QString key = QStringLiteral("%1|%2|%3|%4|%5|%6|%7|%8|%9")
+                            .arg(R.winW).arg(R.winH).arg(R.cx).arg(R.py).arg(R.K)
+                            .arg(l.desk + QLatin1Char('|') + l.wall + QLatin1Char('|') + l.frame)
+                            .arg(l.window).arg(dpr, 0, 'f', 2).arg(preview);
     if (dc.key != key) {
         buildDeskCache(dc, R, l, dpr, preview);
         dc.key = key;
     }
-    p.drawImage(QPointF(0, 0), dc.wall);
-    paintWindow(p, R, dc.bk, l.window, time);
-    p.drawImage(QPointF(0, 0), dc.desk);
+    paintOutside(p, dc, R, l.window, time);
+    p.drawImage(QPointF(0, 0), dc.room);
     paintSteam(p, R, -262, 105, time);
 }
 

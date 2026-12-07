@@ -523,7 +523,8 @@ void runTypistSmoke(const QString &dir)
                         l2.jitter = true;
                         l2.machine = QStringLiteral("#409492");
                         l2.desk = QStringLiteral("oak");
-                        l2.window = QStringLiteral("rain");
+                        l2.window = QStringLiteral("night");
+                        l2.wall = QStringLiteral("brick");
                         l2.paper = QStringLiteral("#fbfaf6");
                         l2.mode = QStringLiteral("machine");
                         Typist::setLook(l2);

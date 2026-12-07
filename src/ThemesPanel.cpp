@@ -1742,8 +1742,8 @@ void ThemesPanel::refreshSide()
     // Qenna's 100 Typist: o que se está comemorando (texto do Pe, 05/12/2026). Não abre foto.
     const bool typist = shown->id == Typist::kThemeId;
     if (typist)
-        m_loreCard->setText(tr("O Qenna's 100 Typist é um theme único e especial! Criado para celebrar os "
-                               "primeiros 100 downloads do Qenna Writer!<br>Obrigado a todos que fizeram parte disso."));
+        m_loreCard->setText(tr("O Qenna's 100 Typist é um theme único e especial! Criado para celebrar o "
+                               "recorde de downloads do Qenna Writer!<br>Obrigado a todos que fizeram parte disso."));
     m_loreCard->setCursor(redemption || johnMary || typist ? Qt::ArrowCursor : Qt::PointingHandCursor);
     m_loreCard->setVisible(shown->id == QLatin1String("tifu") || shown->id == QLatin1String("tommy") || redemption || johnMary || typist);
     const bool fav = mgr->isFavorite(shown->id);
@@ -2650,6 +2650,15 @@ QWidget* ThemesPanel::buildTypistSection(QWidget* side)
                          { QStringLiteral("rain"), tr("Chuva") }, { QStringLiteral("day"), tr("Dia") } },
                        m_typWindow, [](Typist::Look& l, const QString& v) { l.window = v; }));
 
+    v->addWidget(key(tr("Parede")));
+    v->addLayout(chips({ { QStringLiteral("plaster"), tr("Reboco") }, { QStringLiteral("green"), tr("Verde") },
+                         { QStringLiteral("panel"), tr("Lambri") }, { QStringLiteral("brick"), tr("Tijolo") } },
+                       m_typWall, [](Typist::Look& l, const QString& v) { l.wall = v; }));
+
+    v->addWidget(key(tr("Caixilho da janela")));
+    v->addLayout(chips({ { QStringLiteral("wood"), tr("Madeira") }, { QStringLiteral("paint"), tr("Pintado") } },
+                       m_typFrame, [](Typist::Look& l, const QString& v) { l.frame = v; }));
+
     m_typJitter = new QCheckBox(tr("Letras tortinhas (como numa máquina de verdade)"), m_typistWrap);
     m_typJitter->setCursor(Qt::PointingHandCursor);
     m_typJitter->setToolTip(tr("Cada letra sai um pouco mais alta ou mais baixa, com a tinta variando. Desligado, o texto sai retinho, como no editor."));
@@ -2736,6 +2745,8 @@ void ThemesPanel::refreshTypist()
     m_typPaperKey->setText(tr("Folha: %1").arg(Typist::presetName(Typist::paperPresets(), l.paper)));
     m_typDeskKey->setText(tr("Mesa: %1").arg(Typist::presetName(Typist::deskPresets(), l.desk)));
     for (QPushButton* b : m_typWindow) b->setChecked(b->property("typValue").toString() == l.window);
+    for (QPushButton* b : m_typWall) b->setChecked(b->property("typValue").toString() == l.wall);
+    for (QPushButton* b : m_typFrame) b->setChecked(b->property("typValue").toString() == l.frame);
     for (QPushButton* b : m_typMode) b->setChecked(b->property("typValue").toString() == l.mode);
     for (QPushButton* b : m_typIdle) b->setChecked(b->property("typValue").toString().toInt() == l.idle);
     {

@@ -40575,8 +40575,8 @@ The ones you apply show up in this list, the latest first.</translation>
     </message>
     <message>
         <location filename="../src/ThemesPanel.cpp" line="1745"/>
-        <source>O Qenna&apos;s 100 Typist é um theme único e especial! Criado para celebrar os primeiros 100 downloads do Qenna Writer!&lt;br&gt;Obrigado a todos que fizeram parte disso.</source>
-        <translation>Qenna&apos;s 100 Typist is a unique, special theme! Made to celebrate Qenna Writer&apos;s first 100 downloads!&lt;br&gt;Thank you to everyone who was part of it.</translation>
+        <source>O Qenna&apos;s 100 Typist é um theme único e especial! Criado para celebrar o recorde de downloads do Qenna Writer!&lt;br&gt;Obrigado a todos que fizeram parte disso.</source>
+        <translation>Qenna&apos;s 100 Typist is a unique, special theme! Made to celebrate Qenna Writer&apos;s download record!&lt;br&gt;Thank you to everyone who was part of it.</translation>
     </message>
     <message>
         <location filename="../src/ThemesPanel.cpp" line="2569"/>
@@ -40610,76 +40610,116 @@ The ones you apply show up in this list, the latest first.</translation>
     </message>
     <message>
         <location filename="../src/ThemesPanel.cpp" line="2653"/>
+        <source>Parede</source>
+        <translation>Wall</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2654"/>
+        <source>Reboco</source>
+        <translation>Plaster</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2654"/>
+        <source>Verde</source>
+        <translation>Green</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2655"/>
+        <source>Lambri</source>
+        <translation>Paneling</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2655"/>
+        <source>Tijolo</source>
+        <translation>Brick</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2658"/>
+        <source>Caixilho da janela</source>
+        <translation>Window frame</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2659"/>
+        <source>Madeira</source>
+        <translation>Wood</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2659"/>
+        <source>Pintado</source>
+        <translation>Painted</translation>
+    </message>
+    <message>
+        <location filename="../src/ThemesPanel.cpp" line="2662"/>
         <source>Letras tortinhas (como numa máquina de verdade)</source>
         <translation>Wobbly letters (like a real typewriter)</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2655"/>
+        <location filename="../src/ThemesPanel.cpp" line="2664"/>
         <source>Cada letra sai um pouco mais alta ou mais baixa, com a tinta variando. Desligado, o texto sai retinho, como no editor.</source>
         <translation>Each letter lands a little higher or lower, and the ink varies. Off, the text comes out straight, like in the editor.</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2661"/>
+        <location filename="../src/ThemesPanel.cpp" line="2670"/>
         <source>Som da máquina</source>
         <translation>Typewriter sound</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2667"/>
+        <location filename="../src/ThemesPanel.cpp" line="2676"/>
         <source>Volume</source>
         <translation>Volume</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2675"/>
+        <location filename="../src/ThemesPanel.cpp" line="2684"/>
         <source>Quem anda a cada letra</source>
         <translation>What moves with each letter</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2676"/>
+        <location filename="../src/ThemesPanel.cpp" line="2685"/>
         <source>A folha</source>
         <translation>The paper</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2676"/>
+        <location filename="../src/ThemesPanel.cpp" line="2685"/>
         <source>A máquina</source>
         <translation>The typewriter</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2676"/>
+        <location filename="../src/ThemesPanel.cpp" line="2685"/>
         <source>Só a fita</source>
         <translation>Just the ribbon</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2679"/>
+        <location filename="../src/ThemesPanel.cpp" line="2688"/>
         <source>Abaixar a máquina quando parar de escrever</source>
         <translation>Lower the typewriter when you stop writing</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2680"/>
+        <location filename="../src/ThemesPanel.cpp" line="2689"/>
         <source>Nunca</source>
         <translation>Never</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2680"/>
+        <location filename="../src/ThemesPanel.cpp" line="2689"/>
         <source>Depois de 3 s</source>
         <translation>After 3 s</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2680"/>
+        <location filename="../src/ThemesPanel.cpp" line="2689"/>
         <source>Depois de 6 s</source>
         <translation>After 6 s</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2735"/>
+        <location filename="../src/ThemesPanel.cpp" line="2744"/>
         <source>Máquina: %1</source>
         <translation>Typewriter: %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2736"/>
+        <location filename="../src/ThemesPanel.cpp" line="2745"/>
         <source>Folha: %1</source>
         <translation>Paper: %1</translation>
     </message>
     <message>
-        <location filename="../src/ThemesPanel.cpp" line="2737"/>
+        <location filename="../src/ThemesPanel.cpp" line="2746"/>
         <source>Mesa: %1</source>
         <translation>Desk: %1</translation>
     </message>
@@ -41010,7 +41050,7 @@ You can send this file to anyone who uses Qenna.</translation>
     </message>
     <message>
         <location filename="../src/ThemesPanel.cpp" line="2464"/>
-        <location filename="../src/ThemesPanel.cpp" line="2683"/>
+        <location filename="../src/ThemesPanel.cpp" line="2692"/>
         <source>Voltar ao padrão do tema</source>
         <translation>Back to the theme&apos;s default</translation>
     </message>
@@ -43515,107 +43555,107 @@ Open it from the home screen (&quot;Load folder&quot;) if it doesn&apos;t show u
 <context>
     <name>Typist</name>
     <message>
-        <location filename="../src/Typist.cpp" line="108"/>
+        <location filename="../src/Typist.cpp" line="112"/>
         <source>Bordô</source>
         <translation>Oxblood</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="109"/>
+        <location filename="../src/Typist.cpp" line="113"/>
         <source>Verde-sálvia</source>
         <translation>Sage green</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="110"/>
+        <location filename="../src/Typist.cpp" line="114"/>
         <source>Azul-marinho</source>
         <translation>Navy blue</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="111"/>
+        <location filename="../src/Typist.cpp" line="115"/>
         <source>Turquesa</source>
         <translation>Teal</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="112"/>
+        <location filename="../src/Typist.cpp" line="116"/>
         <source>Mostarda</source>
         <translation>Mustard</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="113"/>
+        <location filename="../src/Typist.cpp" line="117"/>
         <source>Rosa</source>
         <translation>Pink</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="114"/>
+        <location filename="../src/Typist.cpp" line="118"/>
         <source>Creme</source>
         <translation>Cream</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="115"/>
+        <location filename="../src/Typist.cpp" line="119"/>
         <source>Grafite</source>
         <translation>Graphite</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="120"/>
+        <location filename="../src/Typist.cpp" line="124"/>
         <source>Datilografia</source>
         <translation>Typing paper</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="121"/>
+        <location filename="../src/Typist.cpp" line="125"/>
         <source>Branca</source>
         <translation>White</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="122"/>
+        <location filename="../src/Typist.cpp" line="126"/>
         <source>Envelhecida</source>
         <translation>Aged</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="123"/>
+        <location filename="../src/Typist.cpp" line="127"/>
         <source>Kraft</source>
         <translation>Kraft</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="124"/>
+        <location filename="../src/Typist.cpp" line="128"/>
         <source>Cinza</source>
         <translation>Gray</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="125"/>
+        <location filename="../src/Typist.cpp" line="129"/>
         <source>Rosada</source>
         <translation>Blush</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="130"/>
+        <location filename="../src/Typist.cpp" line="134"/>
         <source>Nogueira</source>
         <translation>Walnut</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="131"/>
+        <location filename="../src/Typist.cpp" line="135"/>
         <source>Carvalho</source>
         <translation>Oak</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="132"/>
+        <location filename="../src/Typist.cpp" line="136"/>
         <source>Ébano</source>
         <translation>Ebony</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="133"/>
+        <location filename="../src/Typist.cpp" line="137"/>
         <source>Feltro verde</source>
         <translation>Green felt</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="134"/>
+        <location filename="../src/Typist.cpp" line="138"/>
         <source>Couro vinho</source>
         <translation>Burgundy leather</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="135"/>
+        <location filename="../src/Typist.cpp" line="139"/>
         <source>Concreto</source>
         <translation>Concrete</translation>
     </message>
     <message>
-        <location filename="../src/Typist.cpp" line="142"/>
+        <location filename="../src/Typist.cpp" line="146"/>
         <source>personalizada</source>
         <translation>custom</translation>
     </message>
