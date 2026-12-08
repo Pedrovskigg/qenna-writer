@@ -11895,6 +11895,9 @@ void MainWindow::showCartoPanel()
     if (!cartoPanel) {
         cartoPanel = new carto::Panel(this);
         connect(cartoPanel, &carto::Panel::closeRequested, this, [this]() { leftBar->clearSelection(); });
+        // Dicas do Mapa (Tutorial Lab 4): na primeira vez que o editor abre com um mundo.
+        cartoPanel->tipsDue = [this]() { return toolTipsDue(QStringLiteral("mapa")); };
+        connect(cartoPanel, &carto::Panel::tipsFinished, this, [this](bool) { markToolTipsSeen(QStringLiteral("mapa")); });
         if (!projectRoot.isEmpty()) cartoPanel->setProjectRoot(projectRoot);
         connectCartoProject();
     }

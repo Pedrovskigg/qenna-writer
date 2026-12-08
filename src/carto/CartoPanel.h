@@ -28,6 +28,7 @@ class QLineEdit;
 class QSlider;
 class QSpinBox;
 class QToolButton;
+class OnboardingTour;
 
 namespace galaxy { class Panel; class NewGalaxy; }
 
@@ -56,9 +57,15 @@ public:
     void setProjectLink(const ProjectLink& link);   // Explorar: o projeto (gavetas, grupos, Criador de Mundos)
     void newMapWindow();   // a janela Novo mapa (o Criador de Mundos pede)
     void flushPending();                            // grava já o que estava esperando (o programa vai fechar)
+    // Dicas do Mapa (08/12/2026, Tutorial Lab 4): balões na primeira vez que o
+    // editor abre com um mundo. A MainWindow diz se elas ainda estão devendo.
+    std::function<bool()> tipsDue;
+    void startTips();
+    bool tipsRunning() const;
 
 signals:
     void closeRequested();
+    void tipsFinished(bool completed);
 
 protected:
     void resizeEvent(QResizeEvent*) override;
@@ -81,6 +88,11 @@ private:
     };
 
     void buildUi();
+    // dicas (CartoTips.cpp)
+    void maybeStartTips();
+    bool tipsEscHasJob() const;
+    QRect tipRect(const QList<QWidget*>& ws) const;
+    QPointer<OnboardingTour> m_tips;
     void buildBrushCard();
     // docas das camadas (CartoPanelDocks.cpp)
     void buildRealmCard();

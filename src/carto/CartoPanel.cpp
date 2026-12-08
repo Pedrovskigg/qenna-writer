@@ -8,6 +8,7 @@
 #include "CartoIcons.h"
 #include "CartoImage.h"
 #include "CartoRing.h"
+#include "../OnboardingTour.h"
 #include "../SheetDialogs.h"
 #include "../galaxy/GalaxyNewGalaxy.h"
 #include "../galaxy/GalaxyPanel.h"
@@ -177,6 +178,7 @@ void Panel::openGalaxy(const QString& id)
     if (m_saveTimer->isActive()) saveNow();
     const int i = m_store.indexOf(id);
     if (i < 0) return;
+    if (m_tips) delete m_tips.data();   // a galáxia tem ferramentas próprias: as dicas do Mapa saem (voltam depois)
     dropEarth();
     m_mapId = id;
     m_store.setActiveId(id);
@@ -433,9 +435,9 @@ void Panel::buildUi()
     buildExportCard();
     // Novo mapa (29/10): no primeiro mapa do projeto, no "Novo mapa…" e no "Regenerar mapa"
     m_newMap = new NewMap(this);
-    m_newMap->accepted = [this](const NewMapChoice& c, NewMap::Mode mode) { m_firstRun = false; leaveGalaxy(); applyNewMap(c, mode != NewMap::Mode::New); };
+    m_newMap->accepted = [this](const NewMapChoice& c, NewMap::Mode mode) { m_firstRun = false; leaveGalaxy(); applyNewMap(c, mode != NewMap::Mode::New); maybeStartTips(); };
     m_newMap->wantGalaxy = [this]() { openNewGalaxy(false); };
-    m_newMap->dismissed = [this]() { m_canvas->setFocus(); syncUi(); };
+    m_newMap->dismissed = [this]() { m_canvas->setFocus(); syncUi(); maybeStartTips(); };
 
     m_ring = new Ring(this);
     m_ring->setItems({
@@ -982,6 +984,7 @@ void Panel::showEvent(QShowEvent*)
     positionOverlays();
     followActive();
     ensureMap();
+    maybeStartTips();
 }
 void Panel::changeEvent(QEvent* e)
 {
@@ -1124,8 +1127,11 @@ void Panel::saveNow()
     m_savePool->start([job]() { writeSave(*job); });
 }
 
-void Panel::hideEvent(QHideEvent*)
+void Panel::hideEvent(QHideEvent* e)
 {
+    // Fechou o Mapa no meio das dicas: elas saem junto, sem contar como vistas
+    // (voltam na próxima vez). Minimizar não conta.
+    if (!e->spontaneous() && m_tips) delete m_tips.data();
     setPlaying(false);
     if (m_saveTimer->isActive()) saveNow();
     if (m_galaxyOpen) m_galaxy->saveNow();

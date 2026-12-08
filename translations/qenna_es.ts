@@ -9960,6 +9960,16 @@ Selecciona un fragmento que abra un hilo en la historia y usa &quot;Marcar como 
         <translation>¡Vamos a empezar!</translation>
     </message>
     <message>
+        <location filename="../src/HelpPanel.cpp" line="684"/>
+        <source>Rever as dicas da Lousa e do Mapa</source>
+        <translation>Volver a ver los consejos de la Pizarra y del Mapa</translation>
+    </message>
+    <message>
+        <location filename="../src/HelpPanel.cpp" line="685"/>
+        <source>Os balões que explicam a Lousa e o Mapa aparecem de novo na próxima vez que você abrir cada um.</source>
+        <translation>Los globos que explican la Pizarra y el Mapa aparecen de nuevo la próxima vez que abras cada uno.</translation>
+    </message>
+    <message>
         <location filename="../src/HelpPanel.cpp" line="686"/>
         <source>Aqui, está a sua interface básica de usuário.</source>
         <translation>Aquí está tu interfaz básica de usuario.</translation>
@@ -11852,14 +11862,12 @@ Selecciona un fragmento que abra un hilo en la historia y usa &quot;Marcar como 
         <translation>Globos cortos muestran qué hay en cada barra de la app.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="684"/>
         <source>Rever as dicas da Lousa</source>
-        <translation>Volver a ver los consejos de la Pizarra</translation>
+        <translation type="vanished">Volver a ver los consejos de la Pizarra</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="685"/>
         <source>Os balões que explicam a Lousa aparecem de novo na próxima vez que você abrir.</source>
-        <translation>Los globos que explican la Pizarra aparecen de nuevo la próxima vez que la abras.</translation>
+        <translation type="vanished">Los globos que explican la Pizarra aparecen de nuevo la próxima vez que la abras.</translation>
     </message>
     <message>
         <location filename="../src/HelpPanel.cpp" line="702"/>
@@ -16627,9 +16635,9 @@ Deseja instalá-lo agora? (rápido, sem precisar de internet)</source>
         <location filename="../src/MainWindow.cpp" line="5213"/>
         <location filename="../src/MainWindow.cpp" line="6900"/>
         <location filename="../src/MainWindow.cpp" line="6999"/>
-        <location filename="../src/MainWindow.cpp" line="12109"/>
-        <location filename="../src/MainWindow.cpp" line="12174"/>
-        <location filename="../src/MainWindow.cpp" line="12231"/>
+        <location filename="../src/MainWindow.cpp" line="12112"/>
+        <location filename="../src/MainWindow.cpp" line="12177"/>
+        <location filename="../src/MainWindow.cpp" line="12234"/>
         <source>Cena %1</source>
         <translation>Escena %1</translation>
     </message>
@@ -16711,21 +16719,21 @@ Deseja instalá-lo agora? (rápido, sem precisar de internet)</source>
         <translation>Justificar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12107"/>
-        <location filename="../src/MainWindow.cpp" line="12118"/>
-        <location filename="../src/MainWindow.cpp" line="12172"/>
-        <location filename="../src/MainWindow.cpp" line="12183"/>
-        <location filename="../src/MainWindow.cpp" line="12229"/>
-        <location filename="../src/MainWindow.cpp" line="12240"/>
+        <location filename="../src/MainWindow.cpp" line="12110"/>
+        <location filename="../src/MainWindow.cpp" line="12121"/>
+        <location filename="../src/MainWindow.cpp" line="12175"/>
+        <location filename="../src/MainWindow.cpp" line="12186"/>
+        <location filename="../src/MainWindow.cpp" line="12232"/>
+        <location filename="../src/MainWindow.cpp" line="12243"/>
         <source>Capítulo</source>
         <translation>Capítulo</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6901"/>
         <location filename="../src/MainWindow.cpp" line="7000"/>
-        <location filename="../src/MainWindow.cpp" line="12110"/>
-        <location filename="../src/MainWindow.cpp" line="12175"/>
-        <location filename="../src/MainWindow.cpp" line="12232"/>
+        <location filename="../src/MainWindow.cpp" line="12113"/>
+        <location filename="../src/MainWindow.cpp" line="12178"/>
+        <location filename="../src/MainWindow.cpp" line="12235"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
@@ -16932,8 +16940,8 @@ Deseja instalá-lo agora? (rápido, sem precisar de internet)</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4904"/>
         <location filename="../src/MainWindow.cpp" line="11329"/>
-        <location filename="../src/MainWindow.cpp" line="12133"/>
-        <location filename="../src/MainWindow.cpp" line="12966"/>
+        <location filename="../src/MainWindow.cpp" line="12136"/>
+        <location filename="../src/MainWindow.cpp" line="12969"/>
         <source>(sem nome)</source>
         <translation>(sin nombre)</translation>
     </message>
@@ -17192,12 +17200,12 @@ El contenido existente puede sobrescribirse.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12893"/>
+        <location filename="../src/MainWindow.cpp" line="12896"/>
         <source>Salvar “%1” em</source>
         <translation>Guardar «%1» en</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12966"/>
+        <location filename="../src/MainWindow.cpp" line="12969"/>
         <source>✓ Salvo em %1</source>
         <translation>✓ Guardado en %1</translation>
     </message>
@@ -17688,123 +17696,123 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation>(evento sin título)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11918"/>
+        <location filename="../src/MainWindow.cpp" line="11921"/>
         <source>Escreva um capítulo pra ler como e-book</source>
         <translation>Escribe un capítulo para leerlo como e-book</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11931"/>
+        <location filename="../src/MainWindow.cpp" line="11934"/>
         <source>Manuscrito</source>
         <translation>Manuscrito</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11932"/>
+        <location filename="../src/MainWindow.cpp" line="11935"/>
         <source>%1 · 1 capítulo</source>
         <translation>%1 · 1 capítulo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11933"/>
+        <location filename="../src/MainWindow.cpp" line="11936"/>
         <source>%1 · %2 capítulos</source>
         <translation>%1 · %2 capítulos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12045"/>
-        <location filename="../src/MainWindow.cpp" line="12056"/>
+        <location filename="../src/MainWindow.cpp" line="12048"/>
+        <location filename="../src/MainWindow.cpp" line="12059"/>
         <source>da cena</source>
         <translation>de la escena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12049"/>
-        <location filename="../src/MainWindow.cpp" line="12050"/>
-        <location filename="../src/MainWindow.cpp" line="12069"/>
+        <location filename="../src/MainWindow.cpp" line="12052"/>
+        <location filename="../src/MainWindow.cpp" line="12053"/>
+        <location filename="../src/MainWindow.cpp" line="12072"/>
         <source>Narrativa</source>
         <translation>Narrativa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12053"/>
+        <location filename="../src/MainWindow.cpp" line="12056"/>
         <source>sem capítulo: vai pros Soltos</source>
         <translation>sin capítulo: va a Sueltos</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12054"/>
+        <location filename="../src/MainWindow.cpp" line="12057"/>
         <source>sem data: fica onde a cena está</source>
         <translation>sin fecha: queda donde está la escena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12055"/>
+        <location filename="../src/MainWindow.cpp" line="12058"/>
         <source>quando: &lt;b&gt;%1&lt;/b&gt; · %2</source>
         <translation>cuándo: &lt;b&gt;%1&lt;/b&gt; · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12056"/>
+        <location filename="../src/MainWindow.cpp" line="12059"/>
         <source>do capítulo</source>
         <translation>del capítulo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12060"/>
+        <location filename="../src/MainWindow.cpp" line="12063"/>
         <source>Evento “%1” na linha</source>
         <translation>Evento «%1» en la línea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12070"/>
+        <location filename="../src/MainWindow.cpp" line="12073"/>
         <source>✓ Na Timeline · %1</source>
         <translation>✓ En la Timeline · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12071"/>
+        <location filename="../src/MainWindow.cpp" line="12074"/>
         <source>✓ Na Timeline · %1, %2</source>
         <translation>✓ En la Timeline · %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12072"/>
+        <location filename="../src/MainWindow.cpp" line="12075"/>
         <source>ver</source>
         <translation>ver</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3741"/>
-        <location filename="../src/MainWindow.cpp" line="12123"/>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
-        <location filename="../src/MainWindow.cpp" line="12245"/>
+        <location filename="../src/MainWindow.cpp" line="12126"/>
+        <location filename="../src/MainWindow.cpp" line="12191"/>
+        <location filename="../src/MainWindow.cpp" line="12248"/>
         <source>Documento</source>
         <translation>Documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12719"/>
+        <location filename="../src/MainWindow.cpp" line="12722"/>
         <source>Renomear</source>
         <translation>Renombrar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12720"/>
+        <location filename="../src/MainWindow.cpp" line="12723"/>
         <source>Não foi possível renomear.</source>
         <translation>No se pudo renombrar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12751"/>
+        <location filename="../src/MainWindow.cpp" line="12754"/>
         <source>Capítulo sem título</source>
         <translation>Capítulo sin título</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12755"/>
+        <location filename="../src/MainWindow.cpp" line="12758"/>
         <source>Documento sem título</source>
         <translation>Documento sin título</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12781"/>
+        <location filename="../src/MainWindow.cpp" line="12784"/>
         <source>Salvar imagem gerada</source>
         <translation>Guardar imagen generada</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12782"/>
+        <location filename="../src/MainWindow.cpp" line="12785"/>
         <source>PNG (*.png)</source>
         <translation>PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12859"/>
+        <location filename="../src/MainWindow.cpp" line="12862"/>
         <source>Criar documento</source>
         <translation>Crear documento</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12860"/>
+        <location filename="../src/MainWindow.cpp" line="12863"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation>Crea un cajón antes de usar esta función.</translation>
     </message>
@@ -17841,24 +17849,24 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation>Alinear</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12491"/>
-        <location filename="../src/MainWindow.cpp" line="12501"/>
-        <location filename="../src/MainWindow.cpp" line="12531"/>
+        <location filename="../src/MainWindow.cpp" line="12494"/>
+        <location filename="../src/MainWindow.cpp" line="12504"/>
+        <location filename="../src/MainWindow.cpp" line="12534"/>
         <source>Editar fala</source>
         <translation>Editar línea</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12492"/>
+        <location filename="../src/MainWindow.cpp" line="12495"/>
         <source>Esta fala mudou ou saiu do texto desde que o Pensário foi aberto. Atualize a lista e tente de novo.</source>
         <translation>Esta línea cambió o salió del texto desde que se abrió el Pensario. Actualiza la lista e inténtalo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12532"/>
+        <location filename="../src/MainWindow.cpp" line="12535"/>
         <source>Não foi possível abrir o texto de origem desta fala. Nada foi alterado.</source>
         <translation>No se pudo abrir el texto de origen de esta línea. No se cambió nada.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12502"/>
+        <location filename="../src/MainWindow.cpp" line="12505"/>
         <source>Não foi possível localizar esta fala com segurança no texto de origem. Ela não foi alterada; abra o texto para conferir a ocorrência.</source>
         <translation>No se pudo localizar esta línea con seguridad en el texto de origen. No se modificó; abre el texto para comprobar cuál es la aparición.</translation>
     </message>
@@ -17910,286 +17918,290 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation>El fragmento cambió desde que fue marcado. Abrí su capítulo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="83"/>
+        <location filename="../src/MainWindowTour.cpp" line="84"/>
         <source>Barra de ferramentas</source>
         <translation>Barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="83"/>
+        <location filename="../src/MainWindowTour.cpp" line="84"/>
         <source>Barra de cima</source>
         <translation>Barra superior</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="84"/>
         <location filename="../src/MainWindowTour.cpp" line="85"/>
+        <location filename="../src/MainWindowTour.cpp" line="86"/>
         <source>Barra da esquerda</source>
         <translation>Barra izquierda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="84"/>
         <location filename="../src/MainWindowTour.cpp" line="85"/>
+        <location filename="../src/MainWindowTour.cpp" line="86"/>
         <source>Barra da direita</source>
         <translation>Barra derecha</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="85"/>
+        <location filename="../src/MainWindowTour.cpp" line="86"/>
         <source>Ferramentas do projeto</source>
         <translation>Herramientas del proyecto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="94"/>
+        <location filename="../src/MainWindowTour.cpp" line="95"/>
         <source>O Q é o Arquivo</source>
         <translation>La Q es el menú Archivo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="96"/>
+        <location filename="../src/MainWindowTour.cpp" line="97"/>
         <source>Novo projeto, Abrir, Salvar, Exportar e Ler como e-book. A &lt;b&gt;Ajuda&lt;/b&gt;, os &lt;b&gt;Temas&lt;/b&gt; e as &lt;b&gt;Configurações&lt;/b&gt; também moram aqui.</source>
         <translation>Nuevo proyecto, Abrir, Guardar, Exportar y Leer como e-book. La &lt;b&gt;Ayuda&lt;/b&gt;, los &lt;b&gt;Temas&lt;/b&gt; y la &lt;b&gt;Configuración&lt;/b&gt; también están aquí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="100"/>
+        <location filename="../src/MainWindowTour.cpp" line="101"/>
         <source>Clique no Q pra espiar.</source>
         <translation>Haz clic en la Q para echar un vistazo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="101"/>
+        <location filename="../src/MainWindowTour.cpp" line="102"/>
         <source>Isso. Clique fora pra fechar.</source>
         <translation>Eso es. Haz clic fuera para cerrar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="109"/>
+        <location filename="../src/MainWindowTour.cpp" line="110"/>
         <source>As abas numa roda</source>
         <translation>Las pestañas en una rueda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="109"/>
+        <location filename="../src/MainWindowTour.cpp" line="110"/>
         <source>As abas da barra</source>
         <translation>Las pestañas de la barra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="113"/>
+        <location filename="../src/MainWindowTour.cpp" line="114"/>
         <source>A barra tem as abas %1. Gire a rodinha do mouse em cima do nome, ou arraste pra cima e pra baixo, pra trocar.</source>
         <translation>La barra tiene las pestañas %1. Gira la rueda del ratón sobre el nombre, o arrastra hacia arriba y hacia abajo, para cambiar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="115"/>
+        <location filename="../src/MainWindowTour.cpp" line="116"/>
         <source>A barra tem as abas %1. Clique no nome de uma aba pra trocar.</source>
         <translation>La barra tiene las pestañas %1. Haz clic en el nombre de una pestaña para cambiar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="118"/>
+        <location filename="../src/MainWindowTour.cpp" line="119"/>
         <source>Gire uma vez.</source>
         <translation>Gírala una vez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="118"/>
+        <location filename="../src/MainWindowTour.cpp" line="119"/>
         <source>Troque de aba uma vez.</source>
         <translation>Cambia de pestaña una vez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="119"/>
+        <location filename="../src/MainWindowTour.cpp" line="120"/>
         <source>Isso. Agora você está na aba %1.</source>
         <translation>Eso es. Ahora estás en la pestaña %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="126"/>
+        <location filename="../src/MainWindowTour.cpp" line="127"/>
         <source>O que tem em cada aba</source>
         <translation>Qué hay en cada pestaña</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="132"/>
+        <location filename="../src/MainWindowTour.cpp" line="133"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: fonte e tamanho, negrito e itálico, alinhamento e espaçamento, letra capitular, página e margens, imagem e a busca.</source>
         <translation>En la pestaña &lt;b&gt;%1&lt;/b&gt;: fuente y tamaño, negrita y cursiva, alineación y espaciado, letra capitular, página y márgenes, imagen y la búsqueda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="134"/>
+        <location filename="../src/MainWindowTour.cpp" line="135"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Repetições&lt;/b&gt; grifa as palavras repetidas no texto, e &lt;b&gt;Ler em voz alta&lt;/b&gt; lê o texto pra você.</source>
         <translation>En la pestaña &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Repeticiones&lt;/b&gt; resalta las palabras repetidas en el texto, y &lt;b&gt;Leer en voz alta&lt;/b&gt; te lee el texto.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="136"/>
+        <location filename="../src/MainWindowTour.cpp" line="137"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: o Criador de Mundos, o Pensário, os Ganchos e a Referência.</source>
         <translation>En la pestaña &lt;b&gt;%1&lt;/b&gt;: el Creador de Mundos, el Pensario, los Ganchos y la Referencia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="137"/>
+        <location filename="../src/MainWindowTour.cpp" line="138"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Editor focado&lt;/b&gt; e &lt;b&gt;Modo foco&lt;/b&gt; tiram o que distrai. Depois, Som imersivo, Temas e Tela cheia.</source>
         <translation>En la pestaña &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Editor enfocado&lt;/b&gt; y &lt;b&gt;Modo enfoque&lt;/b&gt; quitan lo que distrae. Después, Sonido inmersivo, Temas y Pantalla completa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="140"/>
+        <location filename="../src/MainWindowTour.cpp" line="141"/>
         <source>Clique numa aba e a faixa desce com os botões dela.</source>
         <translation>Haz clic en una pestaña y la cinta baja con sus botones.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="141"/>
+        <location filename="../src/MainWindowTour.cpp" line="142"/>
         <source>Passe o mouse num botão pra ver o nome.</source>
         <translation>Pasa el ratón sobre un botón para ver su nombre.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="151"/>
+        <location filename="../src/MainWindowTour.cpp" line="152"/>
         <source>Salvar e o jeito da barra</source>
         <translation>Guardar y el aspecto de la barra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="153"/>
+        <location filename="../src/MainWindowTour.cpp" line="154"/>
         <source>O disquete salva (Ctrl+S). Ao lado, você escolhe como a barra aparece. Nas Configurações ela pode até ir pra lateral.</source>
         <translation>El disquete guarda (Ctrl+S). Al lado, eliges cómo se ve la barra. En la Configuración puede incluso ir al costado.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="161"/>
+        <location filename="../src/MainWindowTour.cpp" line="162"/>
         <source>A barra de ferramentas</source>
         <translation>La barra de herramientas</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="161"/>
+        <location filename="../src/MainWindowTour.cpp" line="162"/>
         <source>A barra de cima</source>
         <translation>La barra superior</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="163"/>
+        <location filename="../src/MainWindowTour.cpp" line="164"/>
         <source>Projeto, formatação do texto, página, imagem, busca e o ambiente de escrita ficam aqui. Passe o mouse num botão pra ver o nome. Segure um ícone pra reorganizar a barra.</source>
         <translation>Proyecto, formato del texto, página, imagen, búsqueda y el ambiente de escritura están aquí. Pasa el ratón sobre un botón para ver su nombre. Mantén pulsado un icono para reorganizar la barra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="173"/>
+        <location filename="../src/MainWindowTour.cpp" line="174"/>
         <source>A Ajuda</source>
         <translation>La Ayuda</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="174"/>
+        <location filename="../src/MainWindowTour.cpp" line="175"/>
         <source>Cada função do Qenna explicada, com imagens. Este passeio também fica guardado lá.</source>
         <translation>Cada función de Qenna explicada, con imágenes. Este recorrido también queda guardado allí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="191"/>
+        <location filename="../src/MainWindowTour.cpp" line="192"/>
         <source>Pra planejar</source>
         <translation>Para planificar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="197"/>
+        <location filename="../src/MainWindowTour.cpp" line="198"/>
         <source>&lt;b&gt;Informações do projeto&lt;/b&gt;, &lt;b&gt;Lousa&lt;/b&gt; de planejamento, &lt;b&gt;Linha do tempo&lt;/b&gt; e &lt;b&gt;Mapa&lt;/b&gt; do mundo.</source>
         <translation>&lt;b&gt;Información del proyecto&lt;/b&gt;, &lt;b&gt;Pizarra&lt;/b&gt; de planificación, &lt;b&gt;Línea de tiempo&lt;/b&gt; y &lt;b&gt;Mapa&lt;/b&gt; de tu mundo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="198"/>
+        <location filename="../src/MainWindowTour.cpp" line="199"/>
         <source>&lt;b&gt;Informações do projeto&lt;/b&gt;, &lt;b&gt;Lousa&lt;/b&gt; de planejamento e &lt;b&gt;Linha do tempo&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Información del proyecto&lt;/b&gt;, &lt;b&gt;Pizarra&lt;/b&gt; de planificación y &lt;b&gt;Línea de tiempo&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="200"/>
+        <location filename="../src/MainWindowTour.cpp" line="201"/>
         <source>Passe o mouse na barra e os nomes aparecem.</source>
         <translation>Pasa el ratón por la barra y aparecen los nombres.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="214"/>
+        <location filename="../src/MainWindowTour.cpp" line="215"/>
         <source>Seu livro mora aqui</source>
         <translation>Tu libro vive aquí</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="214"/>
+        <location filename="../src/MainWindowTour.cpp" line="215"/>
         <source>Seu roteiro mora aqui</source>
         <translation>Tu guion vive aquí</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="217"/>
+        <location filename="../src/MainWindowTour.cpp" line="218"/>
         <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda o roteiro, dividido em sequências e cenas. É ali que você cria a primeira sequência. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Manuscritos&lt;/b&gt; guarda el guion, dividido en secuencias y escenas. Ahí creas tu primera secuencia. Justo debajo están el &lt;b&gt;Outline&lt;/b&gt; y los &lt;b&gt;Grupos&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="219"/>
+        <location filename="../src/MainWindowTour.cpp" line="220"/>
         <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda os capítulos e as cenas. É ali que você cria o primeiro capítulo. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Manuscritos&lt;/b&gt; guarda los capítulos y las escenas. Ahí creas tu primer capítulo. Justo debajo están el &lt;b&gt;Outline&lt;/b&gt; y los &lt;b&gt;Grupos&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="226"/>
+        <location filename="../src/MainWindowTour.cpp" line="227"/>
         <source>Clique em Manuscritos.</source>
         <translation>Haz clic en Manuscritos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="227"/>
+        <location filename="../src/MainWindowTour.cpp" line="228"/>
         <source>Isso. É ali que ficam os capítulos.</source>
         <translation>Eso es. Ahí viven los capítulos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="227"/>
+        <location filename="../src/MainWindowTour.cpp" line="228"/>
         <source>Isso. É ali que fica o roteiro.</source>
         <translation>Eso es. Ahí vive el guion.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="233"/>
+        <location filename="../src/MainWindowTour.cpp" line="234"/>
         <source>Gavetas</source>
         <translation>Cajones</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="236"/>
+        <location filename="../src/MainWindowTour.cpp" line="237"/>
         <source>Personagens, cenários, objetos e notas: tudo que não é roteiro vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
         <translation>Personajes, escenarios, objetos y notas: todo lo que no es el guion va en un cajón. El &lt;b&gt;+&lt;/b&gt; crea uno nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="237"/>
+        <location filename="../src/MainWindowTour.cpp" line="238"/>
         <source>Personagens, cenários, objetos e notas: tudo que não é capítulo vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
         <translation>Personajes, escenarios, objetos y notas: todo lo que no es capítulo va en un cajón. El &lt;b&gt;+&lt;/b&gt; crea uno nuevo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="244"/>
+        <location filename="../src/MainWindowTour.cpp" line="245"/>
         <source>Abra uma gaveta.</source>
         <translation>Abre un cajón.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="245"/>
+        <location filename="../src/MainWindowTour.cpp" line="246"/>
         <source>Isso. Cada gaveta guarda fichas e documentos.</source>
         <translation>Eso es. Cada cajón guarda fichas y documentos.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="253"/>
+        <location filename="../src/MainWindowTour.cpp" line="254"/>
         <source>O mundo da história</source>
         <translation>El mundo de la historia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="256"/>
+        <location filename="../src/MainWindowTour.cpp" line="257"/>
         <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do roteiro.</source>
         <translation>El &lt;b&gt;Creador de Mundos&lt;/b&gt; reúne mapas, galaxias, sistemas y las fichas de lugares y objetos. La &lt;b&gt;Referencia&lt;/b&gt; (F6) abre un documento, una ficha o una búsqueda al lado de la hoja, sin que salgas del guion.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="258"/>
+        <location filename="../src/MainWindowTour.cpp" line="259"/>
         <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do capítulo.</source>
         <translation>El &lt;b&gt;Creador de Mundos&lt;/b&gt; reúne mapas, galaxias, sistemas y las fichas de lugares y objetos. La &lt;b&gt;Referencia&lt;/b&gt; (F6) abre un documento, una ficha o una búsqueda al lado de la hoja, sin que salgas del capítulo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="263"/>
+        <location filename="../src/MainWindowTour.cpp" line="264"/>
         <source>Anotar e acompanhar</source>
         <translation>Anotar y seguir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="265"/>
+        <location filename="../src/MainWindowTour.cpp" line="266"/>
         <source>&lt;b&gt;Pensário&lt;/b&gt; (F4): notas, memórias, diálogos e glossário. &lt;b&gt;Ganchos&lt;/b&gt;: os trechos que prometem algo ao leitor e onde a promessa se cumpre. Depois, &lt;b&gt;Lembretes&lt;/b&gt; (F7) e &lt;b&gt;Estatísticas&lt;/b&gt;.</source>
         <translation>&lt;b&gt;Pensario&lt;/b&gt; (F4): notas, memorias, diálogos y glosario. &lt;b&gt;Ganchos&lt;/b&gt;: los fragmentos que le prometen algo al lector y dónde se cumple la promesa. Después, &lt;b&gt;Recordatorios&lt;/b&gt; (F7) y &lt;b&gt;Estadísticas&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="295"/>
+        <location filename="../src/MainWindowTour.cpp" line="296"/>
         <source>Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;, dentro do Q.</source>
         <translation>Si quieres volver a ver este recorrido, está en la &lt;b&gt;Ayuda&lt;/b&gt;, dentro de la Q.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="296"/>
+        <location filename="../src/MainWindowTour.cpp" line="297"/>
         <source>Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;.</source>
         <translation>Si quieres volver a ver este recorrido, está en la &lt;b&gt;Ayuda&lt;/b&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="297"/>
+        <location filename="../src/MainWindowTour.cpp" line="298"/>
         <source>Tudo bem. O passeio fica na Ajuda, dentro do Q.</source>
         <translation>Está bien. El recorrido está en la Ayuda, dentro de la Q.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="298"/>
+        <location filename="../src/MainWindowTour.cpp" line="299"/>
         <source>Tudo bem. O passeio fica na Ajuda.</source>
         <translation>Está bien. El recorrido está en la Ayuda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="353"/>
+        <location filename="../src/MainWindowTour.cpp" line="364"/>
+        <source>Pronto. Na próxima vez que você abrir a Lousa ou o Mapa, as dicas aparecem.</source>
+        <translation>Listo. La próxima vez que abras la Pizarra o el Mapa, aparecerán los consejos.</translation>
+    </message>
+    <message>
         <source>Pronto. Na próxima vez que você abrir a Lousa, as dicas dela aparecem.</source>
-        <translation>Listo. La próxima vez que abras la Pizarra, aparecerán sus consejos.</translation>
+        <translation type="vanished">Listo. La próxima vez que abras la Pizarra, aparecerán sus consejos.</translation>
     </message>
 </context>
 <context>
@@ -31225,7 +31237,7 @@ Las estadísticas son estimaciones y no garantizan precisión absoluta con el co
         <translation>%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="37"/>
+        <location filename="../src/MainWindowTour.cpp" line="38"/>
         <source>%1 e %2</source>
         <translation>%1 y %2</translation>
     </message>
@@ -48230,12 +48242,12 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
 <context>
     <name>carto::Panel</name>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="44"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="45"/>
         <source>Completo</source>
         <translation>Completo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="45"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="46"/>
         <source>Atlas</source>
         <translation>Atlas</translation>
     </message>
@@ -48244,150 +48256,151 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Tinta</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="47"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="48"/>
         <source>Terreno</source>
         <translation>Terreno</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoBuild.cpp" line="46"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="52"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="53"/>
         <source>Ilha</source>
         <translation>Isla</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="53"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="54"/>
         <source>Região</source>
         <translation>Región</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="54"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="55"/>
         <source>Mundo</source>
         <translation>Mundo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="55"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="56"/>
         <source>Épico</source>
         <translation>Épico</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="56"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="57"/>
         <source>Continente</source>
         <translation>Continente</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="57"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="58"/>
         <source>Supercontinente</source>
         <translation>Supercontinente</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="63"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="64"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="388"/>
         <source>Terra</source>
         <translation>Tierra</translation>
     </message>
     <message>
         <location filename="../src/carto/CartoBuild.cpp" line="421"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="64"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="65"/>
         <source>Mar</source>
         <translation>Mar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="65"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="66"/>
         <source>Montanha</source>
         <translation>Montaña</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="66"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="67"/>
         <source>Suavizar</source>
         <translation>Suavizar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="67"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="68"/>
         <location filename="../src/carto/CartoPanelUi.cpp" line="39"/>
         <source>Rio</source>
         <translation>Río</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="68"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="69"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="576"/>
         <source>Úmido</source>
         <translation>Húmedo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="69"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="70"/>
         <source>Seco</source>
         <translation>Seco</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="70"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="71"/>
         <source>Frio</source>
         <translation>Frío</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="83"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="84"/>
         <source>Noite</source>
         <translation>Noche</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="84"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="85"/>
         <source>Amanhecer</source>
         <translation>Amanecer</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="85"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="86"/>
         <source>Manhã</source>
         <translation>Mañana</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="86"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="87"/>
         <source>Meio-dia</source>
         <translation>Mediodía</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="87"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="88"/>
         <source>Tarde</source>
         <translation>Tarde</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="88"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="89"/>
         <source>Entardecer</source>
         <translation>Atardecer</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="89"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="90"/>
         <source>Anoitecer</source>
         <translation>Anochecer</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="97"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="903"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="1029"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="1310"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="98"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="905"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1032"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1316"/>
+        <location filename="../src/carto/CartoTips.cpp" line="233"/>
         <source>Mapa</source>
         <translation>Mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="147"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="148"/>
         <source>Galáxia</source>
         <translation>Galaxia</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="190"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="192"/>
         <source>Não deu pra abrir essa galáxia: o arquivo dela sumiu ou está estragado.</source>
         <translation>No se pudo abrir esta galaxia: su archivo falta o está dañado.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="235"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="237"/>
         <source>Regenerar galáxia</source>
         <translation>Regenerar galaxia</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="298"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="300"/>
         <source>Clique pra trocar o nome do mapa</source>
         <translation>Haz clic para cambiar el nombre del mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="316"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="318"/>
         <source>Trocar, criar, renomear ou excluir mapas</source>
         <translation>Cambiar, crear, renombrar o eliminar mapas</translation>
     </message>
@@ -48400,33 +48413,33 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Rehacer (Ctrl+Y)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="320"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="322"/>
         <source>Gerar mapa (G)</source>
         <translation>Generar mapa (G)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="320"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="443"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="322"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="445"/>
         <source>Gerar</source>
         <translation>Generar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="349"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="351"/>
         <source>Enquadrar (F)</source>
         <translation>Encuadrar (F)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="351"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="353"/>
         <source>Ajustes</source>
         <translation>Ajustes</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="354"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="356"/>
         <source>Régua: distância e tempo de viagem (R)</source>
         <translation>Regla: distancia y tiempo de viaje (R)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="357"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="359"/>
         <source>Exportar imagem (PNG pro livro)</source>
         <translation>Exportar imagen (PNG para el libro)</translation>
     </message>
@@ -48435,129 +48448,132 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Cerrar el mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="378"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="380"/>
         <location filename="../src/carto/CartoPanelUi.cpp" line="115"/>
         <source>Passar o dia (P)</source>
         <translation>Pasar el día (P)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="387"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="389"/>
         <source>Ferramentas (ou botão direito no mapa)</source>
         <translation>Herramientas (o clic derecho en el mapa)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="442"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="894"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="444"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="896"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="25"/>
         <source>Mover</source>
         <translation>Mover</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="444"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="885"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="446"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="887"/>
         <source>Área</source>
         <translation>Área</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="445"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="499"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="884"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="926"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="447"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="501"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="886"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="928"/>
         <source>Pincel</source>
         <translation>Pincel</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="446"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="884"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="926"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="448"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="886"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="928"/>
         <source>Clima</source>
         <translation>Clima</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="447"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="449"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="136"/>
+        <location filename="../src/carto/CartoTips.cpp" line="180"/>
         <source>Territórios</source>
         <translation>Territorios</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="448"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="450"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="892"/>
+        <location filename="../src/carto/CartoTips.cpp" line="194"/>
         <source>Construir</source>
         <translation>Construir</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="449"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="891"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="451"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="893"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="371"/>
+        <location filename="../src/carto/CartoTips.cpp" line="208"/>
         <source>Nomes</source>
         <translation>Nombres</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="450"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="893"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="452"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="895"/>
         <source>Explorar</source>
         <translation>Explorar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="531"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="533"/>
         <source>RELEVO</source>
         <translation>RELIEVE</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="532"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="534"/>
         <source>CLIMA</source>
         <translation>CLIMA</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="545"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="547"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="421"/>
         <location filename="../src/carto/CartoPanelUi.cpp" line="272"/>
         <source>TAMANHO</source>
         <translation>TAMAÑO</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="546"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="548"/>
         <source>FORÇA</source>
         <translation>FUERZA</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="559"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="561"/>
         <source>Shift inverte o pincel (Terra vira Mar, Úmido vira Seco). [&#xa0;e&#xa0;] mudam o tamanho.</source>
         <translation>Shift invierte el pincel (Tierra se vuelve Mar, Húmedo se vuelve Seco). [&#xa0;y&#xa0;] cambian el tamaño.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="571"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="573"/>
         <source>Mapa de clima</source>
         <translation>Mapa de clima</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="576"/>
         <source>Gélido</source>
         <translation>Gélido</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="576"/>
         <source>Temperado</source>
         <translation>Templado</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="574"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="576"/>
         <source>Árido</source>
         <translation>Árido</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="586"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="588"/>
         <source>É o que a terra vira em cada lugar. Pinte com Úmido, Seco e Frio, até no mar. Terra bem baixa e úmida em clima quente vira pântano.</source>
         <translation>Es en lo que se convierte la tierra en cada lugar. Pinta con Húmedo, Seco y Frío, incluso en el mar. La tierra muy baja y húmeda en clima cálido se vuelve pantano.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1551"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1557"/>
         <source>Este mapa ainda está vazio. Desenhe o território aqui pra usar o &quot;ver no mapa&quot;.</source>
         <translation>Este mapa aún está vacío. Dibuja el territorio aquí para usar &quot;ver en el mapa&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1555"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1561"/>
         <source>Esse território não está no mapa aberto. Abra o mapa onde ele foi desenhado.</source>
         <translation>Este territorio no está en el mapa abierto. Abre el mapa donde fue dibujado.</translation>
     </message>
@@ -48666,7 +48682,7 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Cuanto más grande, más espacio para dibujar y más pesado se vuelve.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="601"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="603"/>
         <source>Ajustes do mapa</source>
         <translation>Ajustes del mapa</translation>
     </message>
@@ -48691,94 +48707,94 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Tonos variados, texturas y luz de atardecer (V)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="611"/>
         <source>Baixa</source>
         <translation>Baja</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="611"/>
         <source>Média</source>
         <translation>Media</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="611"/>
         <source>Alta</source>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="609"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="611"/>
         <source>Ultra</source>
         <translation>Ultra</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="610"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="612"/>
         <source>QUALIDADE DO TERRENO</source>
         <translation>CALIDAD DEL TERRENO</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="616"/>
         <source>Metade da resolução: bem mais leve, mais pixelado</source>
         <translation>La mitad de la resolución: mucho más ligero, más pixelado</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="614"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="616"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="629"/>
         <source>Um meio-termo entre leveza e nitidez</source>
         <translation>Un punto medio entre ligereza y nitidez</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="615"/>
-        <location filename="../src/carto/CartoPanel.cpp" line="628"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="617"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="630"/>
         <source>O desenho de sempre</source>
         <translation>El dibujo de siempre</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="615"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="617"/>
         <source>Mais nítido de perto e de longe, e mais pesado</source>
         <translation>Más nítido de cerca y de lejos, y más pesado</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="622"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="624"/>
         <source>QUALIDADE DOS SPRITES</source>
         <translation>CALIDAD DE LOS SPRITES</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="624"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="626"/>
         <source>Árvores, casas, castelos e tudo o que fica de pé no mapa. A quantidade não muda, só a nitidez.</source>
         <translation>Árboles, casas, castillos y todo lo que está de pie en el mapa. La cantidad no cambia, solo la nitidez.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="627"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="629"/>
         <source>Metade dos pixels: bem mais leve, serrilhado</source>
         <translation>La mitad de los píxeles: mucho más ligero, dentado</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="628"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="630"/>
         <source>Mais pixels que a tela: contornos mais lisos, e mais pesado</source>
         <translation>Más píxeles que la pantalla: contornos más suaves, y más pesado</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="635"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="637"/>
         <source>INTERFACE</source>
         <translation>INTERFAZ</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="638"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="640"/>
         <source>Astrolábio</source>
         <translation>Astrolabio</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="638"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="640"/>
         <source>Cartela</source>
         <translation>Cartela</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="639"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="641"/>
         <source>O instrumento no canto junta vista, rotação, inclinação e hora; as ferramentas abrem num anel</source>
         <translation>El instrumento de la esquina reúne vista, giro, inclinación y hora; las herramientas se abren en un anillo</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="640"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="642"/>
         <source>Vistas na pílula de cima, ferramentas na barra do lado; a bússola no canto gira o mapa</source>
         <translation>Vistas en la píldora de arriba, herramientas en la barra lateral; la brújula de la esquina gira el mapa</translation>
     </message>
@@ -48787,85 +48803,85 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">La leyenda del mapa es la paleta; la rosa de los vientos gira el mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="659"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="661"/>
         <source>Cartela no mapa (legenda, escala e título)</source>
         <translation>Cartela en el mapa (leyenda, escala y título)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="664"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="666"/>
         <source>Árvores, casas e castelos</source>
         <translation>Árboles, casas y castillos</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="670"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="672"/>
         <source>Giro leve (para computador mais fraco)</source>
         <translation>Giro ligero (para ordenadores más lentos)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="675"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="677"/>
         <source>Girar e inclinar só torcem a pintura pronta, e o relevo aparece quando você solta. Desligado, o mapa gira em 3D.</source>
         <translation>Girar e inclinar solo tuercen la pintura terminada, y el relieve aparece al soltar. Desactivado, el mapa gira en 3D.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="676"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="678"/>
         <source>Moldura do mapa (onde dá pra desenhar)</source>
         <translation>Marco del mapa (donde se puede dibujar)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Pintar</source>
         <translation>Pintar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Neutro</source>
         <translation>Neutral</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="888"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="890"/>
         <location filename="../src/carto/CartoPanelDocks.cpp" line="165"/>
         <source>Semear</source>
         <translation>Sembrar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="892"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="894"/>
         <source>Régua</source>
         <translation>Regla</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="905"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="907"/>
         <source>semente %1</source>
         <translation>semilla %1</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="905"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="907"/>
         <source>da imagem</source>
         <translation>de imagen</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="909"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="911"/>
         <source> · pintando…</source>
         <translation> · pintando…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="935"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="937"/>
         <source>%1 × %2 px</source>
         <translation>%1 × %2 px</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="940"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="942"/>
         <source>Área: arraste um retângulo pra criar terra · roda: zoom · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>Área: arrastra un rectángulo para crear tierra · rueda: zoom · botón derecho: herramientas (arrastrando gira e inclina)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="941"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="943"/>
         <source>%1 · Shift inverte · [ e ] tamanho · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>%1 · Shift invierte · [ y ] tamaño · botón derecho: herramientas (arrastrando gira e inclina)</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="942"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="944"/>
         <source>Territórios: semear, pintar ou neutro (na doca) · Ctrl+Z desfaz · botão direito: ferramentas</source>
         <translation>Territorios: sembrar, pintar o neutral (en el panel) · Ctrl+Z deshace · botón derecho: herramientas</translation>
     </message>
@@ -48874,17 +48890,17 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Construir: elige en el panel · Q/E giran lo seleccionado · Supr lo elimina · Ctrl+Z deshace</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="944"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="946"/>
         <source>Nomes: clique num nome pra editar, arraste pra mover · clique no mapa pra pôr um nome novo (arrastando, ele segue o traço) · Delete esconde</source>
         <translation>Nombres: haz clic en un nombre para editarlo, arrastra para moverlo · haz clic en el mapa para poner un nombre nuevo (arrastrando, sigue el trazo) · Supr oculta</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="945"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="947"/>
         <source>Régua: clique pra marcar o caminho · duplo clique termina · Esc limpa</source>
         <translation>Regla: haz clic para marcar el camino · doble clic termina · Esc borra</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="947"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="949"/>
         <source>Arraste pra mover · roda: zoom · botão direito: ferramentas (arrastado gira e inclina)</source>
         <translation>Arrastra para mover · rueda: zoom · botón derecho: herramientas (arrastrando gira e inclina)</translation>
     </message>
@@ -48901,57 +48917,57 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <translation type="vanished">Crear</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="234"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="236"/>
         <source>Novo mapa…</source>
         <translation>Nuevo mapa…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="235"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="237"/>
         <source>Regenerar mapa</source>
         <translation>Regenerar mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="236"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="238"/>
         <source>Renomear…</source>
         <translation>Renombrar…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="240"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="242"/>
         <source>Excluir este mapa…</source>
         <translation>Eliminar este mapa…</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="245"/>
         <source>Excluir mapa</source>
         <translation>Eliminar mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="243"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="245"/>
         <source>Excluir o mapa &quot;%1&quot;?</source>
         <translation>¿Eliminar el mapa &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="244"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="246"/>
         <source>O mapa some do projeto. Um backup do projeto traz ele de volta.</source>
         <translation>El mapa sale del proyecto. Una copia de seguridad del proyecto lo trae de vuelta.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="244"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="246"/>
         <source>Excluir</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="360"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="362"/>
         <source>Como usar o Mapa</source>
         <translation>Cómo usar el Mapa</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1154"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1160"/>
         <source>Neste mapa o terreno é a imagem: Área, Pincel e Clima ficam desligados.</source>
         <translation>En este mapa el terreno es la imagen: Área, Pincel y Clima quedan desactivados.</translation>
     </message>
     <message>
-        <location filename="../src/carto/CartoPanel.cpp" line="1266"/>
+        <location filename="../src/carto/CartoPanel.cpp" line="1272"/>
         <source>O Completo abre quando o mapa tiver um território, uma construção ou um nome. Crie um pelas ferramentas ou gere com territórios e locais.</source>
         <translation>Completo se abre cuando el mapa tenga un territorio, una construcción o un nombre. Crea uno con las herramientas o genera con territorios y lugares.</translation>
     </message>
@@ -50664,6 +50680,116 @@ del día siguiente, siempre se reinicia a esa hora.</translation>
         <location filename="../src/carto/CartoPanelUi.cpp" line="346"/>
         <source>Imagem salva: %1</source>
         <translation>Imagen guardada: %1</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="83"/>
+        <source>O anel de ferramentas</source>
+        <translation>El anillo de herramientas</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="86"/>
+        <source>Botão direito no mapa abre o anel. Nele moram &lt;b&gt;Territórios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nomes&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; e &lt;b&gt;Gerar&lt;/b&gt;. Neste mapa o terreno é a imagem, então Área, Pincel e Clima ficam desligados.</source>
+        <translation>El clic derecho en el mapa abre el anillo. En él están &lt;b&gt;Territorios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nombres&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; y &lt;b&gt;Generar&lt;/b&gt;. En este mapa el terreno es la imagen, así que Área, Pincel y Clima quedan desactivados.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="90"/>
+        <source>Botão direito no mapa abre o anel. Nele moram &lt;b&gt;Pincel&lt;/b&gt;, &lt;b&gt;Clima&lt;/b&gt;, &lt;b&gt;Área&lt;/b&gt;, &lt;b&gt;Territórios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nomes&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; e &lt;b&gt;Gerar&lt;/b&gt;. Mover, Área, Pincel e Clima também ficam aqui na barra.</source>
+        <translation>El clic derecho en el mapa abre el anillo. En él están &lt;b&gt;Pincel&lt;/b&gt;, &lt;b&gt;Clima&lt;/b&gt;, &lt;b&gt;Área&lt;/b&gt;, &lt;b&gt;Territorios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nombres&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; y &lt;b&gt;Generar&lt;/b&gt;. Mover, Área, Pincel y Clima también están aquí en la barra.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="93"/>
+        <source>Botão direito no mapa abre o anel, e este botão também. Nele moram &lt;b&gt;Pincel&lt;/b&gt;, &lt;b&gt;Clima&lt;/b&gt;, &lt;b&gt;Área&lt;/b&gt;, &lt;b&gt;Territórios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nomes&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; e &lt;b&gt;Gerar&lt;/b&gt;. Com o botão direito arrastado, o mapa gira e inclina.</source>
+        <translation>El clic derecho en el mapa abre el anillo, y este botón también. En él están &lt;b&gt;Pincel&lt;/b&gt;, &lt;b&gt;Clima&lt;/b&gt;, &lt;b&gt;Área&lt;/b&gt;, &lt;b&gt;Territorios&lt;/b&gt;, &lt;b&gt;Construir&lt;/b&gt;, &lt;b&gt;Nombres&lt;/b&gt;, &lt;b&gt;Explorar&lt;/b&gt; y &lt;b&gt;Generar&lt;/b&gt;. Arrastrando con el botón derecho, el mapa gira y se inclina.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="103"/>
+        <source>Abra o anel: botão direito no mapa.</source>
+        <translation>Abre el anillo: clic derecho en el mapa.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="104"/>
+        <source>Isso. Escolha uma ferramenta nele.</source>
+        <translation>Eso es. Elige una herramienta en él.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="112"/>
+        <source>Relevo</source>
+        <translation>Relieve</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="114"/>
+        <source>&lt;b&gt;Terra&lt;/b&gt; cria chão, &lt;b&gt;Mar&lt;/b&gt; afunda, &lt;b&gt;Montanha&lt;/b&gt; levanta serra, &lt;b&gt;Suavizar&lt;/b&gt; aplaina e &lt;b&gt;Rio&lt;/b&gt; cava o leito. Shift inverte: Terra vira Mar, Montanha vira erosão. Pra desenhar, o mapa passa sozinho pra vista Terreno.</source>
+        <translation>&lt;b&gt;Tierra&lt;/b&gt; crea suelo, &lt;b&gt;Mar&lt;/b&gt; lo hunde, &lt;b&gt;Montaña&lt;/b&gt; levanta sierras, &lt;b&gt;Suavizar&lt;/b&gt; allana y &lt;b&gt;Río&lt;/b&gt; excava el cauce. Shift invierte: Tierra se vuelve Mar, Montaña se vuelve erosión. Para dibujar, el mapa pasa solo a la vista Terreno.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="131"/>
+        <source>Tamanho e força</source>
+        <translation>Tamaño y fuerza</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="133"/>
+        <source>&lt;b&gt;[&lt;/b&gt; e &lt;b&gt;]&lt;/b&gt; mudam o tamanho do pincel. A força é o quanto cada passada mexe: baixa pra retocar, alta pra esculpir.</source>
+        <translation>&lt;b&gt;[&lt;/b&gt; y &lt;b&gt;]&lt;/b&gt; cambian el tamaño del pincel. La fuerza es cuánto cambia cada pasada: baja para retocar, alta para esculpir.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="147"/>
+        <source>Biomas</source>
+        <translation>Biomas</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="149"/>
+        <source>O &lt;b&gt;Clima&lt;/b&gt; pinta o que a terra vira: &lt;b&gt;Úmido&lt;/b&gt;, &lt;b&gt;Seco&lt;/b&gt; e &lt;b&gt;Frio&lt;/b&gt;, até no mar. Enquanto você pinta, o mapa vira o mapa de clima, e a legenda diz o que é cada cor. Terra bem baixa e úmida em clima quente vira pântano.</source>
+        <translation>El &lt;b&gt;Clima&lt;/b&gt; pinta en qué se convierte la tierra: &lt;b&gt;Húmedo&lt;/b&gt;, &lt;b&gt;Seco&lt;/b&gt; y &lt;b&gt;Frío&lt;/b&gt;, incluso en el mar. Mientras pintas, el mapa se vuelve el mapa de clima, y la leyenda dice qué es cada color. Tierra muy baja y húmeda en clima cálido se vuelve pantano.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="162"/>
+        <source>Vistas</source>
+        <translation>Vistas</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="162"/>
+        <source>Vistas e o Astrolábio</source>
+        <translation>Vistas y el Astrolabio</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="165"/>
+        <source>&lt;b&gt;Completo&lt;/b&gt; mostra tudo, &lt;b&gt;Terreno&lt;/b&gt; é a vista de desenhar, ao lado fica o &lt;b&gt;Atlas&lt;/b&gt;, e o botão de arte abre Tinta, Pergaminho, Carta náutica e outras. &lt;b&gt;Inclinação&lt;/b&gt; deita o mapa e &lt;b&gt;Hora&lt;/b&gt; muda a luz do dia.</source>
+        <translation>&lt;b&gt;Completo&lt;/b&gt; muestra todo, &lt;b&gt;Terreno&lt;/b&gt; es la vista para dibujar, al lado está el &lt;b&gt;Atlas&lt;/b&gt;, y el botón de arte abre Tinta, Pergamino, Carta náutica y otras. &lt;b&gt;Inclinación&lt;/b&gt; tumba el mapa y &lt;b&gt;Hora&lt;/b&gt; cambia la luz del día.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="168"/>
+        <source>&lt;b&gt;Completo&lt;/b&gt; mostra tudo, &lt;b&gt;Terreno&lt;/b&gt; é a vista de desenhar, ao lado fica o &lt;b&gt;Atlas&lt;/b&gt;, e embaixo a vista de arte (Tinta, Pergaminho, Carta náutica e outras). Arraste no meio pra girar, o arco da direita inclina e o sol na borda muda a hora.</source>
+        <translation>&lt;b&gt;Completo&lt;/b&gt; muestra todo, &lt;b&gt;Terreno&lt;/b&gt; es la vista para dibujar, al lado está el &lt;b&gt;Atlas&lt;/b&gt;, y abajo la vista de arte (Tinta, Pergamino, Carta náutica y otras). Arrastra en el centro para girar, el arco de la derecha inclina y el sol en el borde cambia la hora.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="182"/>
+        <source>&lt;b&gt;+ Novo território&lt;/b&gt; cria um reino. &lt;b&gt;Semear&lt;/b&gt;: clique no mapa e ele cresce pelo terreno, seguindo serra, vale e costa. &lt;b&gt;Pintar&lt;/b&gt; dá mais área pra ele, e &lt;b&gt;Neutro&lt;/b&gt; pinta terra sem dono, que nenhum território atravessa.</source>
+        <translation>&lt;b&gt;+ Nuevo territorio&lt;/b&gt; crea un reino. &lt;b&gt;Sembrar&lt;/b&gt;: haz clic en el mapa y crece por el terreno, siguiendo sierras, valles y costas. &lt;b&gt;Pintar&lt;/b&gt; le da más área, y &lt;b&gt;Neutral&lt;/b&gt; pinta tierra sin dueño, que ningún territorio cruza.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="196"/>
+        <source>Castelos, Únicos, Pincéis (vila, cidade, plantação, floresta, estrada), Mais, Lendas, Mar e Monumentos. Clique no mapa pra pôr, e a bandeira do castelo pega a cor do território. A setinha seleciona pra arrastar, girar (Q e E) ou apagar.</source>
+        <translation>Castillos, Únicos, Pinceles (aldea, ciudad, cultivo, bosque, camino), Más, Leyendas, Mar y Monumentos. Haz clic en el mapa para poner, y la bandera del castillo toma el color del territorio. La flechita selecciona para arrastrar, girar (Q y E) o borrar.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="210"/>
+        <source>Clique num nome pra editar e arraste pra mover. Clique no mapa pra pôr um nome novo; arrastando enquanto clica, ele segue o traço do rio, da estrada ou da serra. &lt;b&gt;Sugerir nomes pelo relevo&lt;/b&gt; deixa o Qenna batizar por você.</source>
+        <translation>Haz clic en un nombre para editarlo y arrástralo para moverlo. Haz clic en el mapa para poner un nombre nuevo; si arrastras mientras haces clic, sigue el trazo del río, del camino o de la sierra. &lt;b&gt;Sugerir nombres por el relieve&lt;/b&gt; deja que Qenna bautice por ti.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="222"/>
+        <source>Do lado</source>
+        <translation>Al lado</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="224"/>
+        <source>&lt;b&gt;Enquadrar&lt;/b&gt; (F), &lt;b&gt;Régua&lt;/b&gt; (distância e tempo de viagem), &lt;b&gt;Exportar imagem&lt;/b&gt; em PNG pro livro, &lt;b&gt;Ajustes&lt;/b&gt;, e o &lt;b&gt;?&lt;/b&gt; abre o Como usar o Mapa. E não precisa salvar: tudo se salva sozinho.</source>
+        <translation>&lt;b&gt;Encuadrar&lt;/b&gt; (F), &lt;b&gt;Regla&lt;/b&gt; (distancia y tiempo de viaje), &lt;b&gt;Exportar imagen&lt;/b&gt; en PNG para el libro, &lt;b&gt;Ajustes&lt;/b&gt;, y el &lt;b&gt;?&lt;/b&gt; abre Cómo usar el Mapa. Y no hace falta guardar: todo se guarda solo.</translation>
+    </message>
+    <message>
+        <location filename="../src/carto/CartoTips.cpp" line="234"/>
+        <source>Fecha as dicas do Mapa.</source>
+        <translation>Cierra los consejos del Mapa.</translation>
     </message>
 </context>
 <context>

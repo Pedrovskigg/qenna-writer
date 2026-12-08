@@ -596,6 +596,7 @@ qt_add_executable(qenna-writer
     src/carto/CartoPanel.h
     src/carto/CartoPanelDocks.cpp
     src/carto/CartoPanelUi.cpp
+    src/carto/CartoTips.cpp
     src/carto/CartoCartela.cpp
     src/carto/CartoCartela.h
     src/carto/CartoNewMap.cpp

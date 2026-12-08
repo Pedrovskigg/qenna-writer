@@ -9,6 +9,7 @@
 #include "LeftBar.h"
 #include "OnboardingTour.h"
 #include "LousaPanel.h"
+#include "carto/CartoPanel.h"
 #include "RightBar.h"
 #include "ThemeWelcome.h"
 #include "TopToolbar.h"
@@ -344,11 +345,21 @@ void MainWindow::replayToolTips()
     QSettings s;
     s.setValue(kToolTips, true);
     s.remove(QStringLiteral("onboarding/tip"));
-    if (lousaPanel && lousaPanel->isVisible()) {
+    // Se a Lousa ou o Mapa já estão abertos, as dicas começam ali mesmo (o
+    // que estiver por cima); a outra fica pra quando abrir.
+    const bool lousaOpen = lousaPanel && lousaPanel->isVisible() && !lousaPanel->isMinimized();
+    const bool mapOpen = cartoPanel && cartoPanel->isVisible() && !cartoPanel->isMinimized();
+    if (mapOpen && (!lousaOpen || cartoPanel->isActiveWindow())) {
+        cartoPanel->raise();
+        cartoPanel->activateWindow();
+        if (!cartoPanel->tipsRunning()) cartoPanel->startTips();
+        return;
+    }
+    if (lousaOpen) {
         lousaPanel->raise();
         lousaPanel->activateWindow();
         if (!lousaPanel->tipsRunning()) lousaPanel->startTips();
         return;
     }
-    showEditorToast(tr("Pronto. Na próxima vez que você abrir a Lousa, as dicas dela aparecem."), 3200);
+    showEditorToast(tr("Pronto. Na próxima vez que você abrir a Lousa ou o Mapa, as dicas aparecem."), 3200);
 }
