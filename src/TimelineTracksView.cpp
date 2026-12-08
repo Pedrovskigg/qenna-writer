@@ -1209,6 +1209,61 @@ qreal TimelineTracksView::lanesContentH() const
 qreal TimelineTracksView::castContentH() const { return kCastTop + m_data.chars.size() * kCastRow + 12.0; }
 int TimelineTracksView::sx() const { return m_hbar ? m_hbar->value() : 0; }
 
+namespace {
+QRect areaRect(const QScrollArea* a, const QWidget* to)
+{
+    if (!a || !a->isVisible()) return QRect();
+    const QWidget* vp = a->viewport();
+    return QRect(vp->mapTo(to, QPoint(0, 0)), vp->size());
+}
+} // namespace
+
+QRect TimelineTracksView::tipLaneGutter() const
+{
+    if (m_data.lanes.isEmpty()) return QRect();
+    const QPoint o = m_lanes->mapTo(this, QPoint(0, 0));
+    const QRect r(o.x() + 2, o.y() + 6, kGutter - 4, int(m_data.lanes.size() * laneH()) + 4);
+    return r.intersected(areaRect(m_laneArea, this));
+}
+
+QRect TimelineTracksView::tipLaneRow(int lane) const
+{
+    if (lane < 0 || lane >= m_data.lanes.size()) return QRect();
+    const QString id = m_data.lanes[lane].id;
+    int last = -1;
+    for (const auto& e : m_data.events)
+        if (e.laneId == id && e.col > last) last = e.col;
+    const QPoint o = m_lanes->mapTo(this, QPoint(0, 0));
+    const qreal top = yLane(lane) - lineOff() + 4;
+    const qreal right = last < 0 ? kGutter : kGutter + xCol(last) - sx() + colW() / 2.0;
+    const QRect r(o.x() + 2, o.y() + int(top), int(right) - 2, int(laneH()) - 8);
+    return r.intersected(areaRect(m_laneArea, this));
+}
+
+QRect TimelineTracksView::tipEventRect(const QString& id) const
+{
+    const Tracks::Event* e = m_data.event(id);
+    if (!e || e->col < 0) return QRect();
+    const int li = m_data.laneIndex(e->laneId);
+    if (li < 0) return QRect();
+    const qreal cx = kGutter + xCol(e->col) - sx();
+    const qreal cy = yLane(li);
+    const QRect vis = areaRect(m_laneArea, this);
+    const QPoint c = m_lanes->mapTo(this, QPoint(int(cx), int(cy)));
+    if (!vis.contains(c) || c.x() < vis.left() + kGutter + 8) return QRect();
+    const int h = m_density == Dots ? 30 : (m_density == Titles ? 62 : 120);
+    const int w = int(colW()) - 12;
+    return QRect(c.x() - w / 2, c.y() - 15, w, h).intersected(vis);
+}
+
+QRect TimelineTracksView::tipCastGutter() const
+{
+    if (m_data.chars.isEmpty()) return QRect();
+    const QPoint o = m_cast->mapTo(this, QPoint(0, 0));
+    const QRect r(o.x() + 2, o.y() + 4, kGutter - 4, int(castContentH()) - 4);
+    return r.intersected(areaRect(m_castArea, this));
+}
+
 void TimelineTracksView::setData(const Tracks::Data& data)
 {
     const int prevEditor = m_data.editorCol;

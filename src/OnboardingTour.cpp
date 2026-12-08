@@ -504,7 +504,8 @@ void OnboardingTour::refresh(bool force)
 
         int inSec = 0, k = 0;
         for (int i = 0; i < m_steps.size(); ++i) {
-            if (m_steps.at(i).section != s.section) continue;
+            // Balão que pula (não tem o que mostrar agora) não entra na conta.
+            if (m_steps.at(i).section != s.section || (i != m_step && skipped(i))) continue;
             ++inSec;
             if (i <= m_step) ++k;
         }

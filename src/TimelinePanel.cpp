@@ -1,4 +1,5 @@
 #include "TimelinePanel.h"
+#include "OnboardingTour.h"
 #include "ColorPopover.h"
 
 #include "CrashLogger.h"
@@ -24,6 +25,7 @@
 #include <QPainterPath>
 #include <QPropertyAnimation>
 #include <QShowEvent>
+#include <QHideEvent>
 #include <QStackedWidget>
 #include <QStyle>
 #include <QTimer>
@@ -1952,6 +1954,15 @@ void TimelinePanel::showEvent(QShowEvent* e)
     } else {
         refreshNewUi();
     }
+    maybeStartTips();
+}
+
+void TimelinePanel::hideEvent(QHideEvent* e)
+{
+    // Fechou a Timeline no meio das dicas: elas saem sem contar como vistas
+    // (voltam na próxima vez). Minimizar não conta.
+    if (!e->spontaneous() && m_tips) delete m_tips.data();
+    QWidget::hideEvent(e);
 }
 
 void TimelinePanel::onExportEventAsDoc(const TimelineEvent& event)
@@ -2314,6 +2325,7 @@ void TimelinePanel::buildNewUi(QWidget* body)
     add->setCursor(Qt::PointingHandCursor);
     add->setToolTip(tr("Novo evento (vai para \"Soltos\" até você arrastá-lo para uma linha)"));
     add->setFixedHeight(28);
+    m_addBtn = add;
     top->addSpacing(4);
     top->addWidget(add);
     connect(add, &QPushButton::clicked, this, [this]() {

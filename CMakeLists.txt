@@ -624,6 +624,7 @@ qt_add_executable(qenna-writer
     src/TimelineEventPopup.cpp
     src/TimelineEventPopup.h
     src/TimelinePanel.cpp
+    src/TimelineTips.cpp
     src/TimelinePanel.h
     src/TimelineBranchPopup.cpp
     src/TimelineBranchPopup.h

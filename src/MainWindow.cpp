@@ -11663,6 +11663,8 @@ TimelinePanel* MainWindow::ensureTimelinePanel()
         timelinePanel->setElementsStore(elementsStore);
         timelinePanel->setTerritorioStore(territorioStore);
         timelinePanel->setPresenceProvider(m_presenceProvider);
+        timelinePanel->tipsDue = [this](const QString& id) { return toolTipsDue(id); };
+        timelinePanel->tipsSeen = [this](const QString& id) { markToolTipsSeen(id); };
         timelinePanel->setDocTextResolver([this](const QString& key) {
             // "full:" = capítulo inteiro, pro resumo pela IA no Preencher
             if (key.startsWith(QStringLiteral("full:"))) return docTextForLink(key.mid(5), 0);

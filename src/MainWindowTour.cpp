@@ -10,6 +10,7 @@
 #include "OnboardingTour.h"
 #include "LousaPanel.h"
 #include "carto/CartoPanel.h"
+#include "TimelinePanel.h"
 #include "RightBar.h"
 #include "ThemeWelcome.h"
 #include "TopToolbar.h"
@@ -347,20 +348,19 @@ void MainWindow::replayToolTips()
     s.setValue(kToolTips, true);
     s.remove(QStringLiteral("onboarding/tip"));
     armToolTips();
-    // Se a Lousa ou o Mapa já estão abertos, as dicas começam ali mesmo (o
-    // que estiver por cima); a outra fica pra quando abrir.
-    const bool lousaOpen = lousaPanel && lousaPanel->isVisible() && !lousaPanel->isMinimized();
-    const bool mapOpen = cartoPanel && cartoPanel->isVisible() && !cartoPanel->isMinimized();
-    if (mapOpen && (!lousaOpen || cartoPanel->isActiveWindow())) {
-        cartoPanel->raise();
-        cartoPanel->activateWindow();
-        if (!cartoPanel->tipsRunning()) cartoPanel->startTips();
-        return;
-    }
-    if (lousaOpen) {
-        lousaPanel->raise();
-        lousaPanel->activateWindow();
-        if (!lousaPanel->tipsRunning()) lousaPanel->startTips();
+    // Se a Lousa, o Mapa ou a Timeline já estão abertos, as dicas começam ali
+    // mesmo (no que estiver por cima); os outros ficam pra quando abrir.
+    auto open = [](QWidget* w) { return w && w->isVisible() && !w->isMinimized(); };
+    QWidget* pick = nullptr;
+    for (QWidget* w : { static_cast<QWidget*>(cartoPanel), static_cast<QWidget*>(lousaPanel),
+                        static_cast<QWidget*>(timelinePanel) })
+        if (open(w) && (!pick || w->isActiveWindow())) pick = w;
+    if (pick) {
+        pick->raise();
+        pick->activateWindow();
+        if (pick == cartoPanel && !cartoPanel->tipsRunning()) cartoPanel->startTips();
+        else if (pick == lousaPanel && !lousaPanel->tipsRunning()) lousaPanel->startTips();
+        else if (pick == timelinePanel && !timelinePanel->tipsRunning()) timelinePanel->startTips();
         return;
     }
     showEditorToast(tr("Pronto. As dicas de cada ferramenta aparecem de novo na próxima vez que você abrir ela."), 3200);

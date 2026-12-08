@@ -9534,11 +9534,6 @@ Selecione um trecho que abre uma ponta na história e use &quot;Marcar como ganc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="685"/>
-        <source>Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa e Mapa) aparecem de novo na próxima vez que você abrir cada uma.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../src/HelpPanel.cpp" line="773"/>
         <source>Clique com o botão direito na barra da esquerda (ou vá em Configurações → Aparência → Estilo da barra lateral). A Clássica é a de fábrica. Gavetas com cor põe as gavetas em ladrilhos coloridos, numa bandeja. A Barra com nomes fica larga, com tudo escrito, e as gavetas abrem como árvore ali mesmo. No Tambor de gavetas, as gavetas giram como um tambor e a do meio acende. Lê a cena acende as gavetas de quem aparece no capítulo aberto, com um numerinho.</source>
         <translation type="unfinished"></translation>
@@ -10837,6 +10832,11 @@ Selecione um trecho que abre uma ponta na história e use &quot;Marcar como ganc
     <message>
         <location filename="../src/HelpPanel.cpp" line="302"/>
         <source>Mapa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/HelpPanel.cpp" line="685"/>
+        <source>Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa, Mapa e Linha do Tempo) aparecem de novo na próxima vez que você abrir cada uma.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -14793,9 +14793,9 @@ ou cole com Ctrl+V</source>
         <location filename="../src/MainWindow.cpp" line="5213"/>
         <location filename="../src/MainWindow.cpp" line="6900"/>
         <location filename="../src/MainWindow.cpp" line="6999"/>
-        <location filename="../src/MainWindow.cpp" line="12113"/>
-        <location filename="../src/MainWindow.cpp" line="12178"/>
-        <location filename="../src/MainWindow.cpp" line="12235"/>
+        <location filename="../src/MainWindow.cpp" line="12115"/>
+        <location filename="../src/MainWindow.cpp" line="12180"/>
+        <location filename="../src/MainWindow.cpp" line="12237"/>
         <source>Cena %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -14876,21 +14876,21 @@ ou cole com Ctrl+V</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12111"/>
-        <location filename="../src/MainWindow.cpp" line="12122"/>
-        <location filename="../src/MainWindow.cpp" line="12176"/>
-        <location filename="../src/MainWindow.cpp" line="12187"/>
-        <location filename="../src/MainWindow.cpp" line="12233"/>
-        <location filename="../src/MainWindow.cpp" line="12244"/>
+        <location filename="../src/MainWindow.cpp" line="12113"/>
+        <location filename="../src/MainWindow.cpp" line="12124"/>
+        <location filename="../src/MainWindow.cpp" line="12178"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
+        <location filename="../src/MainWindow.cpp" line="12235"/>
+        <location filename="../src/MainWindow.cpp" line="12246"/>
         <source>Capítulo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6901"/>
         <location filename="../src/MainWindow.cpp" line="7000"/>
-        <location filename="../src/MainWindow.cpp" line="12114"/>
-        <location filename="../src/MainWindow.cpp" line="12179"/>
-        <location filename="../src/MainWindow.cpp" line="12236"/>
+        <location filename="../src/MainWindow.cpp" line="12116"/>
+        <location filename="../src/MainWindow.cpp" line="12181"/>
+        <location filename="../src/MainWindow.cpp" line="12238"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15146,8 +15146,8 @@ ou cole com Ctrl+V</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4904"/>
         <location filename="../src/MainWindow.cpp" line="11330"/>
-        <location filename="../src/MainWindow.cpp" line="12137"/>
-        <location filename="../src/MainWindow.cpp" line="12970"/>
+        <location filename="../src/MainWindow.cpp" line="12139"/>
+        <location filename="../src/MainWindow.cpp" line="12972"/>
         <source>(sem nome)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15558,59 +15558,59 @@ Conteúdo existente pode ser sobrescrito.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11776"/>
+        <location filename="../src/MainWindow.cpp" line="11778"/>
         <source>Este projeto ainda não tem mapa. Crie um no Mapa e desenhe os territórios pra usar o &quot;ver no mapa&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11922"/>
+        <location filename="../src/MainWindow.cpp" line="11924"/>
         <source>Escreva um capítulo pra ler como e-book</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11935"/>
+        <location filename="../src/MainWindow.cpp" line="11937"/>
         <source>Manuscrito</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11936"/>
+        <location filename="../src/MainWindow.cpp" line="11938"/>
         <source>%1 · 1 capítulo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11937"/>
+        <location filename="../src/MainWindow.cpp" line="11939"/>
         <source>%1 · %2 capítulos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12495"/>
-        <location filename="../src/MainWindow.cpp" line="12505"/>
-        <location filename="../src/MainWindow.cpp" line="12535"/>
+        <location filename="../src/MainWindow.cpp" line="12497"/>
+        <location filename="../src/MainWindow.cpp" line="12507"/>
+        <location filename="../src/MainWindow.cpp" line="12537"/>
         <source>Editar fala</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12496"/>
+        <location filename="../src/MainWindow.cpp" line="12498"/>
         <source>Esta fala mudou ou saiu do texto desde que o Pensário foi aberto. Atualize a lista e tente de novo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12506"/>
+        <location filename="../src/MainWindow.cpp" line="12508"/>
         <source>Não foi possível localizar esta fala com segurança no texto de origem. Ela não foi alterada; abra o texto para conferir a ocorrência.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12536"/>
+        <location filename="../src/MainWindow.cpp" line="12538"/>
         <source>Não foi possível abrir o texto de origem desta fala. Nada foi alterado.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12897"/>
+        <location filename="../src/MainWindow.cpp" line="12899"/>
         <source>Salvar “%1” em</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12970"/>
+        <location filename="../src/MainWindow.cpp" line="12972"/>
         <source>✓ Salvo em %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15817,108 +15817,108 @@ Conteúdo existente pode ser sobrescrito.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11812"/>
+        <location filename="../src/MainWindow.cpp" line="11814"/>
         <source>(evento sem título)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12049"/>
-        <location filename="../src/MainWindow.cpp" line="12060"/>
+        <location filename="../src/MainWindow.cpp" line="12051"/>
+        <location filename="../src/MainWindow.cpp" line="12062"/>
         <source>da cena</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12053"/>
-        <location filename="../src/MainWindow.cpp" line="12054"/>
-        <location filename="../src/MainWindow.cpp" line="12073"/>
+        <location filename="../src/MainWindow.cpp" line="12055"/>
+        <location filename="../src/MainWindow.cpp" line="12056"/>
+        <location filename="../src/MainWindow.cpp" line="12075"/>
         <source>Narrativa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12057"/>
+        <location filename="../src/MainWindow.cpp" line="12059"/>
         <source>sem capítulo: vai pros Soltos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12058"/>
+        <location filename="../src/MainWindow.cpp" line="12060"/>
         <source>sem data: fica onde a cena está</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12059"/>
+        <location filename="../src/MainWindow.cpp" line="12061"/>
         <source>quando: &lt;b&gt;%1&lt;/b&gt; · %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12060"/>
+        <location filename="../src/MainWindow.cpp" line="12062"/>
         <source>do capítulo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12064"/>
+        <location filename="../src/MainWindow.cpp" line="12066"/>
         <source>Evento “%1” na linha</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12074"/>
+        <location filename="../src/MainWindow.cpp" line="12076"/>
         <source>✓ Na Timeline · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12075"/>
+        <location filename="../src/MainWindow.cpp" line="12077"/>
         <source>✓ Na Timeline · %1, %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12076"/>
+        <location filename="../src/MainWindow.cpp" line="12078"/>
         <source>ver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3741"/>
-        <location filename="../src/MainWindow.cpp" line="12127"/>
-        <location filename="../src/MainWindow.cpp" line="12192"/>
-        <location filename="../src/MainWindow.cpp" line="12249"/>
+        <location filename="../src/MainWindow.cpp" line="12129"/>
+        <location filename="../src/MainWindow.cpp" line="12194"/>
+        <location filename="../src/MainWindow.cpp" line="12251"/>
         <source>Documento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12723"/>
+        <location filename="../src/MainWindow.cpp" line="12725"/>
         <source>Renomear</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12724"/>
+        <location filename="../src/MainWindow.cpp" line="12726"/>
         <source>Não foi possível renomear.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12755"/>
+        <location filename="../src/MainWindow.cpp" line="12757"/>
         <source>Capítulo sem título</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12759"/>
+        <location filename="../src/MainWindow.cpp" line="12761"/>
         <source>Documento sem título</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12785"/>
+        <location filename="../src/MainWindow.cpp" line="12787"/>
         <source>Salvar imagem gerada</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12786"/>
+        <location filename="../src/MainWindow.cpp" line="12788"/>
         <source>PNG (*.png)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12863"/>
+        <location filename="../src/MainWindow.cpp" line="12865"/>
         <source>Criar documento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12864"/>
+        <location filename="../src/MainWindow.cpp" line="12866"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -15991,269 +15991,269 @@ Conteúdo existente pode ser sobrescrito.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="84"/>
+        <location filename="../src/MainWindowTour.cpp" line="85"/>
         <source>Barra de ferramentas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="84"/>
+        <location filename="../src/MainWindowTour.cpp" line="85"/>
         <source>Barra de cima</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="85"/>
         <location filename="../src/MainWindowTour.cpp" line="86"/>
+        <location filename="../src/MainWindowTour.cpp" line="87"/>
         <source>Barra da esquerda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="85"/>
         <location filename="../src/MainWindowTour.cpp" line="86"/>
+        <location filename="../src/MainWindowTour.cpp" line="87"/>
         <source>Barra da direita</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="86"/>
+        <location filename="../src/MainWindowTour.cpp" line="87"/>
         <source>Ferramentas do projeto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="95"/>
+        <location filename="../src/MainWindowTour.cpp" line="96"/>
         <source>O Q é o Arquivo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="97"/>
+        <location filename="../src/MainWindowTour.cpp" line="98"/>
         <source>Novo projeto, Abrir, Salvar, Exportar e Ler como e-book. A &lt;b&gt;Ajuda&lt;/b&gt;, os &lt;b&gt;Temas&lt;/b&gt; e as &lt;b&gt;Configurações&lt;/b&gt; também moram aqui.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="101"/>
+        <location filename="../src/MainWindowTour.cpp" line="102"/>
         <source>Clique no Q pra espiar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="102"/>
+        <location filename="../src/MainWindowTour.cpp" line="103"/>
         <source>Isso. Clique fora pra fechar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="110"/>
+        <location filename="../src/MainWindowTour.cpp" line="111"/>
         <source>As abas numa roda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="110"/>
+        <location filename="../src/MainWindowTour.cpp" line="111"/>
         <source>As abas da barra</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="114"/>
+        <location filename="../src/MainWindowTour.cpp" line="115"/>
         <source>A barra tem as abas %1. Gire a rodinha do mouse em cima do nome, ou arraste pra cima e pra baixo, pra trocar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="116"/>
+        <location filename="../src/MainWindowTour.cpp" line="117"/>
         <source>A barra tem as abas %1. Clique no nome de uma aba pra trocar.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="119"/>
+        <location filename="../src/MainWindowTour.cpp" line="120"/>
         <source>Gire uma vez.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="119"/>
+        <location filename="../src/MainWindowTour.cpp" line="120"/>
         <source>Troque de aba uma vez.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="120"/>
+        <location filename="../src/MainWindowTour.cpp" line="121"/>
         <source>Isso. Agora você está na aba %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="127"/>
+        <location filename="../src/MainWindowTour.cpp" line="128"/>
         <source>O que tem em cada aba</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="133"/>
+        <location filename="../src/MainWindowTour.cpp" line="134"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: fonte e tamanho, negrito e itálico, alinhamento e espaçamento, letra capitular, página e margens, imagem e a busca.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="135"/>
+        <location filename="../src/MainWindowTour.cpp" line="136"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Repetições&lt;/b&gt; grifa as palavras repetidas no texto, e &lt;b&gt;Ler em voz alta&lt;/b&gt; lê o texto pra você.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="137"/>
+        <location filename="../src/MainWindowTour.cpp" line="138"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: o Criador de Mundos, o Pensário, os Ganchos e a Referência.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="138"/>
+        <location filename="../src/MainWindowTour.cpp" line="139"/>
         <source>Na aba &lt;b&gt;%1&lt;/b&gt;: &lt;b&gt;Editor focado&lt;/b&gt; e &lt;b&gt;Modo foco&lt;/b&gt; tiram o que distrai. Depois, Som imersivo, Temas e Tela cheia.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="141"/>
+        <location filename="../src/MainWindowTour.cpp" line="142"/>
         <source>Clique numa aba e a faixa desce com os botões dela.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="142"/>
+        <location filename="../src/MainWindowTour.cpp" line="143"/>
         <source>Passe o mouse num botão pra ver o nome.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="152"/>
+        <location filename="../src/MainWindowTour.cpp" line="153"/>
         <source>Salvar e o jeito da barra</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="154"/>
+        <location filename="../src/MainWindowTour.cpp" line="155"/>
         <source>O disquete salva (Ctrl+S). Ao lado, você escolhe como a barra aparece. Nas Configurações ela pode até ir pra lateral.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="162"/>
+        <location filename="../src/MainWindowTour.cpp" line="163"/>
         <source>A barra de ferramentas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="162"/>
+        <location filename="../src/MainWindowTour.cpp" line="163"/>
         <source>A barra de cima</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="164"/>
+        <location filename="../src/MainWindowTour.cpp" line="165"/>
         <source>Projeto, formatação do texto, página, imagem, busca e o ambiente de escrita ficam aqui. Passe o mouse num botão pra ver o nome. Segure um ícone pra reorganizar a barra.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="174"/>
+        <location filename="../src/MainWindowTour.cpp" line="175"/>
         <source>A Ajuda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="175"/>
+        <location filename="../src/MainWindowTour.cpp" line="176"/>
         <source>Cada função do Qenna explicada, com imagens. Este passeio também fica guardado lá.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="192"/>
+        <location filename="../src/MainWindowTour.cpp" line="193"/>
         <source>Pra planejar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="198"/>
+        <location filename="../src/MainWindowTour.cpp" line="199"/>
         <source>&lt;b&gt;Informações do projeto&lt;/b&gt;, &lt;b&gt;Lousa&lt;/b&gt; de planejamento, &lt;b&gt;Linha do tempo&lt;/b&gt; e &lt;b&gt;Mapa&lt;/b&gt; do mundo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="199"/>
+        <location filename="../src/MainWindowTour.cpp" line="200"/>
         <source>&lt;b&gt;Informações do projeto&lt;/b&gt;, &lt;b&gt;Lousa&lt;/b&gt; de planejamento e &lt;b&gt;Linha do tempo&lt;/b&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="201"/>
+        <location filename="../src/MainWindowTour.cpp" line="202"/>
         <source>Passe o mouse na barra e os nomes aparecem.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="215"/>
+        <location filename="../src/MainWindowTour.cpp" line="216"/>
         <source>Seu livro mora aqui</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="215"/>
+        <location filename="../src/MainWindowTour.cpp" line="216"/>
         <source>Seu roteiro mora aqui</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="218"/>
+        <location filename="../src/MainWindowTour.cpp" line="219"/>
         <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda o roteiro, dividido em sequências e cenas. É ali que você cria a primeira sequência. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="220"/>
+        <location filename="../src/MainWindowTour.cpp" line="221"/>
         <source>&lt;b&gt;Manuscritos&lt;/b&gt; guarda os capítulos e as cenas. É ali que você cria o primeiro capítulo. Logo abaixo ficam o &lt;b&gt;Outline&lt;/b&gt; e os &lt;b&gt;Grupos&lt;/b&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="227"/>
+        <location filename="../src/MainWindowTour.cpp" line="228"/>
         <source>Clique em Manuscritos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="228"/>
+        <location filename="../src/MainWindowTour.cpp" line="229"/>
         <source>Isso. É ali que ficam os capítulos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="228"/>
+        <location filename="../src/MainWindowTour.cpp" line="229"/>
         <source>Isso. É ali que fica o roteiro.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="234"/>
+        <location filename="../src/MainWindowTour.cpp" line="235"/>
         <source>Gavetas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="237"/>
+        <location filename="../src/MainWindowTour.cpp" line="238"/>
         <source>Personagens, cenários, objetos e notas: tudo que não é roteiro vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="238"/>
+        <location filename="../src/MainWindowTour.cpp" line="239"/>
         <source>Personagens, cenários, objetos e notas: tudo que não é capítulo vai numa gaveta. O &lt;b&gt;+&lt;/b&gt; cria uma nova.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="245"/>
+        <location filename="../src/MainWindowTour.cpp" line="246"/>
         <source>Abra uma gaveta.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="246"/>
+        <location filename="../src/MainWindowTour.cpp" line="247"/>
         <source>Isso. Cada gaveta guarda fichas e documentos.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="254"/>
+        <location filename="../src/MainWindowTour.cpp" line="255"/>
         <source>O mundo da história</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="257"/>
+        <location filename="../src/MainWindowTour.cpp" line="258"/>
         <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do roteiro.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="259"/>
+        <location filename="../src/MainWindowTour.cpp" line="260"/>
         <source>O &lt;b&gt;Criador de Mundos&lt;/b&gt; junta mapas, galáxias, sistemas e as fichas de lugares e objetos. A &lt;b&gt;Referência&lt;/b&gt; (F6) abre um documento, uma ficha ou uma busca ao lado da folha, sem você sair do capítulo.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="264"/>
+        <location filename="../src/MainWindowTour.cpp" line="265"/>
         <source>Anotar e acompanhar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="266"/>
+        <location filename="../src/MainWindowTour.cpp" line="267"/>
         <source>&lt;b&gt;Pensário&lt;/b&gt; (F4): notas, memórias, diálogos e glossário. &lt;b&gt;Ganchos&lt;/b&gt;: os trechos que prometem algo ao leitor e onde a promessa se cumpre. Depois, &lt;b&gt;Lembretes&lt;/b&gt; (F7) e &lt;b&gt;Estatísticas&lt;/b&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="296"/>
+        <location filename="../src/MainWindowTour.cpp" line="297"/>
         <source>Cada ferramenta tem as dicas dela, que aparecem na primeira vez que você abrir. Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;, dentro do Q.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="297"/>
+        <location filename="../src/MainWindowTour.cpp" line="298"/>
         <source>Cada ferramenta tem as dicas dela, que aparecem na primeira vez que você abrir. Se quiser rever este passeio, ele fica na &lt;b&gt;Ajuda&lt;/b&gt;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16263,12 +16263,12 @@ Conteúdo existente pode ser sobrescrito.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="298"/>
+        <location filename="../src/MainWindowTour.cpp" line="299"/>
         <source>Tudo bem. O passeio fica na Ajuda, dentro do Q.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="299"/>
+        <location filename="../src/MainWindowTour.cpp" line="300"/>
         <source>Tudo bem. O passeio fica na Ajuda.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20103,7 +20103,7 @@ Conteúdo existente pode ser sobrescrito.</source>
     </message>
     <message>
         <location filename="../src/OnboardingTour.cpp" line="287"/>
-        <location filename="../src/OnboardingTour.cpp" line="533"/>
+        <location filename="../src/OnboardingTour.cpp" line="534"/>
         <source>Próximo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20113,37 +20113,37 @@ Conteúdo existente pode ser sobrescrito.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="513"/>
+        <location filename="../src/OnboardingTour.cpp" line="514"/>
         <source>%1 · %2 de %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="533"/>
+        <location filename="../src/OnboardingTour.cpp" line="534"/>
         <source>Entendi</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="539"/>
+        <location filename="../src/OnboardingTour.cpp" line="540"/>
         <source>Quer uma ajuda pra começar?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="540"/>
+        <location filename="../src/OnboardingTour.cpp" line="541"/>
         <source>Um passeio curtinho pelas três barras do Qenna: o que tem em cada uma e onde ficam as coisas. Dá pra sair quando quiser.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="548"/>
+        <location filename="../src/OnboardingTour.cpp" line="549"/>
         <source>Quero ajuda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="554"/>
+        <location filename="../src/OnboardingTour.cpp" line="555"/>
         <source>Pronto, é isso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/OnboardingTour.cpp" line="562"/>
+        <location filename="../src/OnboardingTour.cpp" line="563"/>
         <source>Começar a escrever</source>
         <translation type="unfinished"></translation>
     </message>
@@ -29312,7 +29312,7 @@ Selecione um trecho e use o marcador com comentário para que ele apareça aqui.
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindowTour.cpp" line="38"/>
+        <location filename="../src/MainWindowTour.cpp" line="39"/>
         <source>%1 e %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -39608,265 +39608,265 @@ Esse arquivo pode ser enviado pra qualquer pessoa que use o Qenna.</source>
 <context>
     <name>TimelinePanel</name>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="114"/>
+        <location filename="../src/TimelinePanel.cpp" line="116"/>
         <source>Linha do tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="139"/>
-        <location filename="../src/TimelinePanel.cpp" line="2209"/>
+        <location filename="../src/TimelinePanel.cpp" line="141"/>
+        <location filename="../src/TimelinePanel.cpp" line="2220"/>
         <source>Linha do Tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="145"/>
+        <location filename="../src/TimelinePanel.cpp" line="147"/>
         <source>+ Timeline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="145"/>
-        <location filename="../src/TimelinePanel.cpp" line="513"/>
+        <location filename="../src/TimelinePanel.cpp" line="147"/>
+        <location filename="../src/TimelinePanel.cpp" line="515"/>
         <source>Nova linha do tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="150"/>
+        <location filename="../src/TimelinePanel.cpp" line="152"/>
         <source>Alternar entre Trilho, Ramificações e Espiral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="151"/>
+        <location filename="../src/TimelinePanel.cpp" line="153"/>
         <source>Narrativa: presença dos personagens por cena  ·  História: eventos do enredo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="159"/>
+        <location filename="../src/TimelinePanel.cpp" line="161"/>
         <source>Focar em uma linha (esmaece o resto)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="164"/>
+        <location filename="../src/TimelinePanel.cpp" line="166"/>
         <source>Alcance do foco em saltos pelas conexões</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/TimelinePanel.cpp" line="168"/>
-        <location filename="../src/TimelinePanel.cpp" line="368"/>
-        <source>Só a linha</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../src/TimelinePanel.cpp" line="169"/>
-        <location filename="../src/TimelinePanel.cpp" line="369"/>
-        <source>1 salto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../src/TimelinePanel.cpp" line="170"/>
         <location filename="../src/TimelinePanel.cpp" line="370"/>
+        <source>Só a linha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelinePanel.cpp" line="171"/>
+        <location filename="../src/TimelinePanel.cpp" line="371"/>
+        <source>1 salto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelinePanel.cpp" line="172"/>
+        <location filename="../src/TimelinePanel.cpp" line="372"/>
         <source>%1 saltos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="182"/>
-        <location filename="../src/TimelinePanel.cpp" line="422"/>
+        <location filename="../src/TimelinePanel.cpp" line="184"/>
+        <location filename="../src/TimelinePanel.cpp" line="424"/>
         <source>Personagem: Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="182"/>
-        <location filename="../src/TimelinePanel.cpp" line="2303"/>
+        <location filename="../src/TimelinePanel.cpp" line="184"/>
+        <location filename="../src/TimelinePanel.cpp" line="2314"/>
         <source>Filtrar eventos por personagem presente</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="190"/>
-        <location filename="../src/TimelinePanel.cpp" line="494"/>
+        <location filename="../src/TimelinePanel.cpp" line="192"/>
+        <location filename="../src/TimelinePanel.cpp" line="496"/>
         <source>Território: Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="190"/>
+        <location filename="../src/TimelinePanel.cpp" line="192"/>
         <source>Filtrar eventos por território (onde aconteceu)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="198"/>
+        <location filename="../src/TimelinePanel.cpp" line="200"/>
         <source>Personagens (legado)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="198"/>
+        <location filename="../src/TimelinePanel.cpp" line="200"/>
         <source>Trilhas dedicadas por personagem (substituídas pela presença mostrada no evento + filtro acima). Religa a geração automática dessas trilhas.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="206"/>
+        <location filename="../src/TimelinePanel.cpp" line="208"/>
         <source>UI nova</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="206"/>
+        <location filename="../src/TimelinePanel.cpp" line="208"/>
         <source>Voltar para a Linha do Tempo nova</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="212"/>
-        <location filename="../src/TimelinePanel.cpp" line="2344"/>
+        <location filename="../src/TimelinePanel.cpp" line="214"/>
+        <location filename="../src/TimelinePanel.cpp" line="2356"/>
         <source>Fechar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="240"/>
-        <location filename="../src/TimelinePanel.cpp" line="682"/>
+        <location filename="../src/TimelinePanel.cpp" line="242"/>
+        <location filename="../src/TimelinePanel.cpp" line="684"/>
         <source>Novo evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="300"/>
+        <location filename="../src/TimelinePanel.cpp" line="302"/>
         <source>Trilho</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="301"/>
-        <location filename="../src/TimelinePanel.cpp" line="3123"/>
+        <location filename="../src/TimelinePanel.cpp" line="303"/>
+        <location filename="../src/TimelinePanel.cpp" line="3135"/>
         <source>Ramificações</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="302"/>
-        <location filename="../src/TimelinePanel.cpp" line="3131"/>
+        <location filename="../src/TimelinePanel.cpp" line="304"/>
+        <location filename="../src/TimelinePanel.cpp" line="3143"/>
         <source>Espiral</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="306"/>
-        <location filename="../src/TimelinePanel.cpp" line="1298"/>
-        <location filename="../src/TimelinePanel.cpp" line="1549"/>
-        <location filename="../src/TimelinePanel.cpp" line="2855"/>
+        <location filename="../src/TimelinePanel.cpp" line="308"/>
+        <location filename="../src/TimelinePanel.cpp" line="1300"/>
+        <location filename="../src/TimelinePanel.cpp" line="1551"/>
+        <location filename="../src/TimelinePanel.cpp" line="2867"/>
         <source>Narrativa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="306"/>
+        <location filename="../src/TimelinePanel.cpp" line="308"/>
         <source>História</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="316"/>
+        <location filename="../src/TimelinePanel.cpp" line="318"/>
         <source>Mostrar tudo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="324"/>
-        <location filename="../src/TimelinePanel.cpp" line="362"/>
-        <location filename="../src/TimelinePanel.cpp" line="2821"/>
-        <location filename="../src/TimelinePanel.cpp" line="3490"/>
+        <location filename="../src/TimelinePanel.cpp" line="326"/>
+        <location filename="../src/TimelinePanel.cpp" line="364"/>
+        <location filename="../src/TimelinePanel.cpp" line="2833"/>
+        <location filename="../src/TimelinePanel.cpp" line="3502"/>
         <source>Linha</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="359"/>
+        <location filename="../src/TimelinePanel.cpp" line="361"/>
         <source>Foco</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="364"/>
+        <location filename="../src/TimelinePanel.cpp" line="366"/>
         <source>Foco: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="391"/>
-        <location filename="../src/TimelinePanel.cpp" line="466"/>
-        <location filename="../src/TimelinePanel.cpp" line="3075"/>
-        <location filename="../src/TimelinePanel.cpp" line="3094"/>
+        <location filename="../src/TimelinePanel.cpp" line="393"/>
+        <location filename="../src/TimelinePanel.cpp" line="468"/>
+        <location filename="../src/TimelinePanel.cpp" line="3087"/>
+        <location filename="../src/TimelinePanel.cpp" line="3106"/>
         <source>Todos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="423"/>
+        <location filename="../src/TimelinePanel.cpp" line="425"/>
         <source>Personagem: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="495"/>
+        <location filename="../src/TimelinePanel.cpp" line="497"/>
         <source>Território: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="513"/>
+        <location filename="../src/TimelinePanel.cpp" line="515"/>
         <source>Editar linha do tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="522"/>
+        <location filename="../src/TimelinePanel.cpp" line="524"/>
         <source>Nome da timeline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="524"/>
+        <location filename="../src/TimelinePanel.cpp" line="526"/>
         <source>Nome:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="528"/>
+        <location filename="../src/TimelinePanel.cpp" line="530"/>
         <source>Principal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="529"/>
+        <location filename="../src/TimelinePanel.cpp" line="531"/>
         <source>Secundária</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="530"/>
+        <location filename="../src/TimelinePanel.cpp" line="532"/>
         <source>Backstory / Flashback</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="533"/>
+        <location filename="../src/TimelinePanel.cpp" line="535"/>
         <source>Importância:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="550"/>
+        <location filename="../src/TimelinePanel.cpp" line="552"/>
         <source>Cor da timeline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="553"/>
+        <location filename="../src/TimelinePanel.cpp" line="555"/>
         <source>Cor:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="559"/>
-        <location filename="../src/TimelinePanel.cpp" line="1996"/>
+        <location filename="../src/TimelinePanel.cpp" line="561"/>
+        <location filename="../src/TimelinePanel.cpp" line="2007"/>
         <source>Criar</source>
         <translation type="unfinished">Criar</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="559"/>
+        <location filename="../src/TimelinePanel.cpp" line="561"/>
         <source>Salvar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="560"/>
-        <location filename="../src/TimelinePanel.cpp" line="1995"/>
+        <location filename="../src/TimelinePanel.cpp" line="562"/>
+        <location filename="../src/TimelinePanel.cpp" line="2006"/>
         <source>Cancelar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="627"/>
+        <location filename="../src/TimelinePanel.cpp" line="629"/>
         <source>Linha automática</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="628"/>
+        <location filename="../src/TimelinePanel.cpp" line="630"/>
         <source>&quot;%1&quot; é gerada automaticamente a partir do manuscrito e reaparece sozinha enquanto houver conteúdo correspondente — não dá pra excluir direto.</source>
         <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/TimelinePanel.cpp" line="638"/>
+        <location filename="../src/TimelinePanel.cpp" line="640"/>
         <source>Excluir &quot;%1&quot;? Isso também apaga %n evento(s) marcado(s) nessa linha.</source>
         <translation type="unfinished">
             <numerusform></numerusform>
@@ -39874,395 +39874,601 @@ Esse arquivo pode ser enviado pra qualquer pessoa que use o Qenna.</source>
         </translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="640"/>
+        <location filename="../src/TimelinePanel.cpp" line="642"/>
         <source>Excluir &quot;%1&quot;?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="641"/>
+        <location filename="../src/TimelinePanel.cpp" line="643"/>
         <source>Excluir linha do tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="988"/>
+        <location filename="../src/TimelinePanel.cpp" line="990"/>
         <source>Trilha na linha do tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="989"/>
+        <location filename="../src/TimelinePanel.cpp" line="991"/>
         <source>%1 é um personagem secundário e aparece na obra.
 
 Quer acompanhá-lo com uma trilha na linha do tempo?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="991"/>
+        <location filename="../src/TimelinePanel.cpp" line="993"/>
         <source>Este personagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1032"/>
-        <location filename="../src/TimelinePanel.cpp" line="1040"/>
-        <location filename="../src/TimelinePanel.cpp" line="3048"/>
+        <location filename="../src/TimelinePanel.cpp" line="1034"/>
+        <location filename="../src/TimelinePanel.cpp" line="1042"/>
+        <location filename="../src/TimelinePanel.cpp" line="3060"/>
         <source>Personagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1079"/>
-        <location filename="../src/TimelinePanel.cpp" line="1221"/>
+        <location filename="../src/TimelinePanel.cpp" line="1081"/>
+        <location filename="../src/TimelinePanel.cpp" line="1223"/>
         <source>Cena %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1300"/>
+        <location filename="../src/TimelinePanel.cpp" line="1302"/>
         <source>Flashback</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1551"/>
+        <location filename="../src/TimelinePanel.cpp" line="1553"/>
         <source>outra linha</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1557"/>
+        <location filename="../src/TimelinePanel.cpp" line="1559"/>
         <source>Continua em: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1557"/>
+        <location filename="../src/TimelinePanel.cpp" line="1559"/>
         <source>Retoma: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1587"/>
+        <location filename="../src/TimelinePanel.cpp" line="1589"/>
         <source>Ramificação: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1963"/>
-        <location filename="../src/TimelinePanel.cpp" line="1970"/>
-        <location filename="../src/TimelinePanel.cpp" line="2437"/>
+        <location filename="../src/TimelinePanel.cpp" line="1974"/>
+        <location filename="../src/TimelinePanel.cpp" line="1981"/>
+        <location filename="../src/TimelinePanel.cpp" line="2449"/>
         <source>Exportar como documento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1964"/>
+        <location filename="../src/TimelinePanel.cpp" line="1975"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1977"/>
+        <location filename="../src/TimelinePanel.cpp" line="1988"/>
         <source>Nome do documento:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="1983"/>
+        <location filename="../src/TimelinePanel.cpp" line="1994"/>
         <source>Gaveta de destino:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2239"/>
+        <location filename="../src/TimelinePanel.cpp" line="2250"/>
         <source>Trilhos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2240"/>
+        <location filename="../src/TimelinePanel.cpp" line="2251"/>
         <source>Trança</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2259"/>
-        <location filename="../src/TimelinePanel.cpp" line="2262"/>
+        <location filename="../src/TimelinePanel.cpp" line="2270"/>
+        <location filename="../src/TimelinePanel.cpp" line="2273"/>
         <source>Buscar evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2306"/>
+        <location filename="../src/TimelinePanel.cpp" line="2317"/>
         <source>Filtrar eventos pelo lugar onde aconteceram</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2312"/>
-        <location filename="../src/TimelinePanel.cpp" line="2774"/>
-        <location filename="../src/TimelinePanel.cpp" line="2790"/>
+        <location filename="../src/TimelinePanel.cpp" line="2323"/>
+        <location filename="../src/TimelinePanel.cpp" line="2786"/>
+        <location filename="../src/TimelinePanel.cpp" line="2802"/>
+        <location filename="../src/TimelineTips.cpp" line="275"/>
         <source>Evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2315"/>
+        <location filename="../src/TimelinePanel.cpp" line="2326"/>
         <source>Novo evento (vai para &quot;Soltos&quot; até você arrastá-lo para uma linha)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2334"/>
+        <location filename="../src/TimelinePanel.cpp" line="2346"/>
         <source>Mais</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2418"/>
+        <location filename="../src/TimelinePanel.cpp" line="2430"/>
         <source>Cor da linha…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2422"/>
+        <location filename="../src/TimelinePanel.cpp" line="2434"/>
         <source>Editar linha…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2424"/>
+        <location filename="../src/TimelinePanel.cpp" line="2436"/>
         <source>Excluir linha…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2436"/>
+        <location filename="../src/TimelinePanel.cpp" line="2448"/>
         <source>Editar evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2439"/>
+        <location filename="../src/TimelinePanel.cpp" line="2451"/>
         <source>Remover</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2495"/>
+        <location filename="../src/TimelinePanel.cpp" line="2507"/>
         <source>salvo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3140"/>
+        <location filename="../src/TimelinePanel.cpp" line="3152"/>
         <source>Preencher datas e resumos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2509"/>
+        <location filename="../src/TimelinePanel.cpp" line="2521"/>
         <source>+ roda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2481"/>
+        <location filename="../src/TimelinePanel.cpp" line="2493"/>
         <source>Preencher um capítulo por vez, começando pelo primeiro sem data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2521"/>
+        <location filename="../src/TimelinePanel.cpp" line="2533"/>
         <source>Pontos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2521"/>
+        <location filename="../src/TimelinePanel.cpp" line="2533"/>
         <source>Títulos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2521"/>
+        <location filename="../src/TimelinePanel.cpp" line="2533"/>
         <source>Resumos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2655"/>
-        <location filename="../src/TimelinePanel.cpp" line="3060"/>
+        <location filename="../src/TimelinePanel.cpp" line="2667"/>
+        <location filename="../src/TimelinePanel.cpp" line="3072"/>
         <source>Sem título</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2689"/>
-        <location filename="../src/TimelinePanel.cpp" line="2695"/>
+        <location filename="../src/TimelinePanel.cpp" line="2701"/>
+        <location filename="../src/TimelinePanel.cpp" line="2707"/>
         <source>%1 · Cena %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2782"/>
+        <location filename="../src/TimelinePanel.cpp" line="2794"/>
         <source>na seleção do editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2783"/>
+        <location filename="../src/TimelinePanel.cpp" line="2795"/>
         <source>na seleção do editor · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2784"/>
+        <location filename="../src/TimelinePanel.cpp" line="2796"/>
         <source>aqui na Timeline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2785"/>
+        <location filename="../src/TimelinePanel.cpp" line="2797"/>
         <source>na Lousa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2786"/>
+        <location filename="../src/TimelinePanel.cpp" line="2798"/>
         <source>pelo botão + Evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2787"/>
+        <location filename="../src/TimelinePanel.cpp" line="2799"/>
         <source>Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2788"/>
+        <location filename="../src/TimelinePanel.cpp" line="2800"/>
         <source>Timeline</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2789"/>
+        <location filename="../src/TimelinePanel.cpp" line="2801"/>
         <source>Lousa</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2790"/>
+        <location filename="../src/TimelinePanel.cpp" line="2802"/>
         <source>+ Evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2829"/>
-        <location filename="../src/TimelinePanel.cpp" line="2842"/>
+        <location filename="../src/TimelinePanel.cpp" line="2841"/>
+        <location filename="../src/TimelinePanel.cpp" line="2854"/>
         <source>automática</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2830"/>
-        <location filename="../src/TimelinePanel.cpp" line="2834"/>
-        <location filename="../src/TimelinePanel.cpp" line="2858"/>
+        <location filename="../src/TimelinePanel.cpp" line="2842"/>
+        <location filename="../src/TimelinePanel.cpp" line="2846"/>
+        <location filename="../src/TimelinePanel.cpp" line="2870"/>
         <source>linha principal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2831"/>
-        <location filename="../src/TimelinePanel.cpp" line="2847"/>
+        <location filename="../src/TimelinePanel.cpp" line="2843"/>
+        <location filename="../src/TimelinePanel.cpp" line="2859"/>
         <source>linha criada por você</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2837"/>
+        <location filename="../src/TimelinePanel.cpp" line="2849"/>
         <source>antes do início da história</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2838"/>
+        <location filename="../src/TimelinePanel.cpp" line="2850"/>
         <source>antes de %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2844"/>
+        <location filename="../src/TimelinePanel.cpp" line="2856"/>
         <source>automática · nasceu no Cap %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2845"/>
+        <location filename="../src/TimelinePanel.cpp" line="2857"/>
         <source>ramificação automática</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2929"/>
+        <location filename="../src/TimelinePanel.cpp" line="2941"/>
         <source>1 capítulo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2929"/>
+        <location filename="../src/TimelinePanel.cpp" line="2941"/>
         <source>%1 capítulos</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2930"/>
+        <location filename="../src/TimelinePanel.cpp" line="2942"/>
         <source>1 linha</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2930"/>
+        <location filename="../src/TimelinePanel.cpp" line="2942"/>
         <source>%1 linhas</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2931"/>
+        <location filename="../src/TimelinePanel.cpp" line="2943"/>
         <source>1 personagem</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2931"/>
+        <location filename="../src/TimelinePanel.cpp" line="2943"/>
         <source>%1 personagens</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2954"/>
+        <location filename="../src/TimelinePanel.cpp" line="2966"/>
         <source>todos os capítulos têm data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2955"/>
+        <location filename="../src/TimelinePanel.cpp" line="2967"/>
         <source>Nenhum capítulo tem data ainda · Preencher agora</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2956"/>
-        <location filename="../src/TimelinePanel.cpp" line="2958"/>
+        <location filename="../src/TimelinePanel.cpp" line="2968"/>
+        <location filename="../src/TimelinePanel.cpp" line="2970"/>
         <source>1 capítulo sem data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2956"/>
-        <location filename="../src/TimelinePanel.cpp" line="2958"/>
+        <location filename="../src/TimelinePanel.cpp" line="2968"/>
+        <location filename="../src/TimelinePanel.cpp" line="2970"/>
         <source>%1 capítulos sem data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="2957"/>
+        <location filename="../src/TimelinePanel.cpp" line="2969"/>
         <source>Preencher</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3049"/>
+        <location filename="../src/TimelinePanel.cpp" line="3061"/>
         <source>Lugar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3106"/>
+        <location filename="../src/TimelinePanel.cpp" line="3118"/>
         <source>Nenhum evento tem lugar ainda</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3120"/>
+        <location filename="../src/TimelinePanel.cpp" line="3132"/>
         <source>Outros modos (motor atual)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3147"/>
+        <location filename="../src/TimelinePanel.cpp" line="3159"/>
         <source>Nova linha manual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3149"/>
+        <location filename="../src/TimelinePanel.cpp" line="3161"/>
         <source>UI Legado</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3409"/>
+        <location filename="../src/TimelinePanel.cpp" line="3421"/>
         <source>Remover evento</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3410"/>
+        <location filename="../src/TimelinePanel.cpp" line="3422"/>
         <source>Remover &quot;%1&quot; da linha do tempo?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3455"/>
-        <location filename="../src/TimelinePanel.cpp" line="3512"/>
+        <location filename="../src/TimelinePanel.cpp" line="3467"/>
+        <location filename="../src/TimelinePanel.cpp" line="3524"/>
         <source>Cap %1, parágrafo %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3550"/>
+        <location filename="../src/TimelinePanel.cpp" line="3562"/>
         <source>Cor da linha · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="402"/>
-        <location filename="../src/TimelinePanel.cpp" line="476"/>
-        <location filename="../src/TimelinePanel.cpp" line="1987"/>
-        <location filename="../src/TimelinePanel.cpp" line="2889"/>
+        <location filename="../src/TimelinePanel.cpp" line="404"/>
+        <location filename="../src/TimelinePanel.cpp" line="478"/>
+        <location filename="../src/TimelinePanel.cpp" line="1998"/>
+        <location filename="../src/TimelinePanel.cpp" line="2901"/>
         <source>(sem nome)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="95"/>
+        <source>O quadro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="96"/>
+        <source>A barra</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="133"/>
+        <source>Diga quando se passa</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="136"/>
+        <source>&lt;b&gt;Preencher&lt;/b&gt; vai de uma sequência por vez: quando se passa (&quot;Dia 5&quot;, &quot;20 anos antes&quot;, &quot;Verão de 1999&quot;) e um resumo de uma ou duas frases. Com as datas, a Timeline põe tudo na ordem da história.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="139"/>
+        <source>&lt;b&gt;Preencher&lt;/b&gt; vai de um capítulo por vez: quando se passa (&quot;Dia 5&quot;, &quot;20 anos antes&quot;, &quot;Verão de 1999&quot;) e um resumo de uma ou duas frases. Com as datas, a Timeline põe tudo na ordem da história.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="144"/>
+        <source>Clique aqui embaixo pra preencher.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="145"/>
+        <source>Isso. Ctrl+Enter salva e vai pro próximo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="155"/>
+        <source>Linhas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="158"/>
+        <source>&lt;b&gt;Narrativa&lt;/b&gt; é a história andando. Quando ela se divide (sequências de outro ponto de vista, um &quot;enquanto isso&quot;), a Timeline abre uma linha nova sozinha e marca onde as duas voltam a se encontrar. O que se passa antes da data em que o roteiro começa vai pra &lt;b&gt;Flashback&lt;/b&gt;. Clique no nome pra focar uma linha; no traço colorido, pra trocar a cor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="162"/>
+        <source>&lt;b&gt;Narrativa&lt;/b&gt; é a história andando. Quando ela se divide (capítulos de outro ponto de vista, um &quot;enquanto isso&quot;), a Timeline abre uma linha nova sozinha e marca onde as duas voltam a se encontrar. O que se passa antes da data em que o livro começa vai pra &lt;b&gt;Flashback&lt;/b&gt;. Clique no nome pra focar uma linha; no traço colorido, pra trocar a cor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="174"/>
+        <source>Uma bolinha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="177"/>
+        <source>Clique numa bolinha e o painel do lado mostra a sequência: o resumo, quem está nela, o que vem antes e depois, e &lt;b&gt;Abrir no editor&lt;/b&gt;. Clique no vazio ou Esc fecha.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="179"/>
+        <source>Clique numa bolinha e o painel do lado mostra o capítulo: o resumo, quem está nele, o que vem antes e depois, e &lt;b&gt;Abrir no editor&lt;/b&gt;. Clique no vazio ou Esc fecha.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="183"/>
+        <source>Clique numa bolinha.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="184"/>
+        <source>Isso. Esc fecha o painel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="192"/>
+        <source>Arrastar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="194"/>
+        <source>Não concorda com a linha que a Timeline escolheu? Arraste a bolinha pra outra. A escolha é sua: a detecção não desfaz, e o painel ganha um &lt;b&gt;Desfazer&lt;/b&gt;. Duplo clique num lugar vazio de uma linha cria um evento ali.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="205"/>
+        <source>Elenco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="208"/>
+        <source>Uma faixa por personagem, a partir das fichas da gaveta de Personagens: o ponto é sequência em que ele aparece, e o mouse num buraco longo diz por quantas sequências ele sumiu. Clique num nome pra acender só as cenas dele. A divisória entre as linhas e o elenco se arrasta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="211"/>
+        <source>Uma faixa por personagem, a partir das fichas da gaveta de Personagens: o ponto é capítulo em que ele aparece, e o mouse num buraco longo diz por quantos capítulos ele sumiu. Clique num nome pra acender só as cenas dele. A divisória entre as linhas e o elenco se arrasta.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="223"/>
+        <source>De perto ou de longe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="226"/>
+        <source>&lt;b&gt;Ctrl + roda&lt;/b&gt; do mouse, ou aqui embaixo: &lt;b&gt;Pontos&lt;/b&gt; pra ver o roteiro inteiro de longe, &lt;b&gt;Títulos&lt;/b&gt;, e &lt;b&gt;Resumos&lt;/b&gt; pra ler a história pela própria Timeline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="228"/>
+        <source>&lt;b&gt;Ctrl + roda&lt;/b&gt; do mouse, ou aqui embaixo: &lt;b&gt;Pontos&lt;/b&gt; pra ver o livro inteiro de longe, &lt;b&gt;Títulos&lt;/b&gt;, e &lt;b&gt;Resumos&lt;/b&gt; pra ler a história pela própria Timeline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="241"/>
+        <source>Sua linha do tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="242"/>
+        <source>Cada sequência é uma bolinha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="242"/>
+        <source>Cada capítulo é uma bolinha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="246"/>
+        <source>Ela se monta sozinha a partir do seu roteiro: cada sequência vira uma bolinha, na ordem em que a história acontece. Você não desenha nada. Está vazia porque o projeto ainda não tem roteiro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="248"/>
+        <source>Ela se monta sozinha a partir do seu livro: cada capítulo vira uma bolinha, na ordem em que a história acontece. Você não desenha nada. Está vazia porque o projeto ainda não tem livro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="251"/>
+        <source>As sequências do seu roteiro já estão aqui, na linha &lt;b&gt;Narrativa&lt;/b&gt;. Bolinha &lt;b&gt;vazada&lt;/b&gt;, em laranja, é sequência sem data: a Timeline ainda não sabe quando ela se passa, então segue a ordem de leitura.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="254"/>
+        <source>Os capítulos do seu livro já estão aqui, na linha &lt;b&gt;Narrativa&lt;/b&gt;. Bolinha &lt;b&gt;vazada&lt;/b&gt;, em laranja, é capítulo sem data: a Timeline ainda não sabe quando ele se passa, então segue a ordem de leitura.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="278"/>
+        <source>Pro que não é sequência: uma guerra de cem anos atrás, um nascimento, uma reunião que ninguém viu. O evento criado aqui nasce em &lt;b&gt;Soltos&lt;/b&gt; até você arrastar ele pra uma linha. Também dá pra criar do editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt;) e de um card da Lousa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="282"/>
+        <source>Pro que não é capítulo: uma guerra de cem anos atrás, um nascimento, uma reunião que ninguém viu. O evento criado aqui nasce em &lt;b&gt;Soltos&lt;/b&gt; até você arrastar ele pra uma linha. Também dá pra criar do editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt;) e de um card da Lousa.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="295"/>
+        <source>Trilhos e Trança</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="297"/>
+        <source>&lt;b&gt;Trilhos&lt;/b&gt; põe as linhas da história lado a lado. &lt;b&gt;Trança&lt;/b&gt; liga a ordem em que o leitor lê à ordem em que as coisas acontecem: fio que cruza pra trás é flashback, e fios que caem no mesmo ponto são o mesmo dia.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="315"/>
+        <source>Buscar e filtrar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="317"/>
+        <source>A &lt;b&gt;lupa&lt;/b&gt; acha um evento pelo nome. &lt;b&gt;Personagem&lt;/b&gt; acende só os eventos em que ele está, e &lt;b&gt;Lugar&lt;/b&gt;, os que aconteceram num território do mapa. O resto esmaece, nada some, e o × no filtro desliga.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="329"/>
+        <source>No ⋯</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="331"/>
+        <source>&lt;b&gt;Preencher datas e resumos&lt;/b&gt;, &lt;b&gt;Nova linha manual&lt;/b&gt; (uma subtrama que você mesmo separa), os modos &lt;b&gt;Ramificações&lt;/b&gt; e &lt;b&gt;Espiral&lt;/b&gt;, e a &lt;b&gt;UI Legado&lt;/b&gt;, a Timeline antiga. E não precisa salvar: tudo se salva sozinho.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="336"/>
+        <source>Quando o roteiro tiver sequências com data, a Timeline mostra as dicas do quadro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="337"/>
+        <source>Quando o livro tiver capítulos com data, a Timeline mostra as dicas do quadro.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="347"/>
+        <source>Fecha as dicas da Linha do Tempo.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

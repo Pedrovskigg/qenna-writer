@@ -50,6 +50,13 @@ public:
     // número realçado na régua. col < 0 = nenhum.
     void setFillHighlight(int col, int span);
 
+    // Dicas da Timeline (Tutorial Lab 5): onde o anel mira, em coordenadas
+    // desta vista. Vazio = não está à vista agora.
+    QRect tipLaneGutter() const;               // os nomes das linhas
+    QRect tipLaneRow(int lane) const;          // nome + bolinhas de uma linha
+    QRect tipEventRect(const QString& id) const; // bolinha + título
+    QRect tipCastGutter() const;               // os nomes do Elenco
+
 signals:
     void eventClicked(const QString& id);
     void backgroundClicked();

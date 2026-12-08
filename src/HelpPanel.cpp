@@ -682,7 +682,7 @@ QString HelpPanel::startHereContent() const
     html += QStringLiteral("<p><a href='tips:tools' style='color:%1;text-decoration:none;font-weight:600;'>%2</a>"
                            "<br><span style='color:%3;'>%4</span></p>")
                 .arg(Theme::accentDefault(), tr("Rever as dicas das ferramentas"),
-                     Theme::textMuted(), tr("Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa e Mapa) aparecem de novo na próxima vez que você abrir cada uma."));
+                     Theme::textMuted(), tr("Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa, Mapa e Linha do Tempo) aparecem de novo na próxima vez que você abrir cada uma."));
     html += QStringLiteral("<p>%1</p>").arg(tr("Aqui, está a sua interface básica de usuário."));
     html += QStringLiteral(
         "<p align='center'>"
