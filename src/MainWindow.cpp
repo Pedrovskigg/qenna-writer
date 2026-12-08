@@ -8570,10 +8570,11 @@ void MainWindow::startUpdateDownload()
     return;
 #endif
 #ifdef Q_OS_LINUX
-    // No Linux o app é um AppImage: um arquivo só, que se troca pelo novo.
-    // Fora de um AppImage (compilado na mão, pacote de distro) ou numa pasta
-    // sem permissão de escrita, não tem o que trocar: abre a página.
-    if (!linuxSelfUpdatePossible()) {
+    // No Linux o app é um AppImage (um arquivo só, que se troca pelo novo) ou
+    // o nosso .deb (baixa o novo e o sistema instala, pedindo a senha). Fora
+    // disso (compilado na mão, pacote de outra pessoa) ou numa pasta sem
+    // permissão de escrita, não tem o que trocar: abre a página.
+    if (!linuxSelfUpdatePossible() && !linuxDebUpdatePossible()) {
         if (!m_updateDownloadUrl.isEmpty()) QDesktopServices::openUrl(QUrl(m_updateDownloadUrl));
         if (m_updateToast) m_updateToast->hide();
         return;
@@ -8599,7 +8600,9 @@ void MainWindow::startUpdateDownload()
 
     const QString tempDir = QStandardPaths::writableLocation(QStandardPaths::TempLocation);
 #ifdef Q_OS_LINUX
-    const QString fileName = QStringLiteral("qenna-writer-%1.AppImage").arg(m_updateVersion);
+    const QString fileName = linuxDebUpdatePossible()
+        ? QStringLiteral("qenna-writer-%1.deb").arg(m_updateVersion)
+        : QStringLiteral("qenna-writer-%1.AppImage").arg(m_updateVersion);
 #else
     const QString fileName = QStringLiteral("qenna-writer-setup-%1.exe").arg(m_updateVersion);
 #endif
@@ -8730,6 +8733,7 @@ void MainWindow::launchDownloadedInstaller(const QString& destPath)
         ::TerminateProcess(::GetCurrentProcess(), 0);
     }).detach();
 #elif defined(Q_OS_LINUX)
+    if (linuxDebUpdatePossible()) { installDebUpdate(destPath); return; }
     // O AppImage novo entra no lugar do que está rodando. No Linux dá pra
     // trocar um arquivo em uso: o processo atual segue com o antigo (que só
     // some do disco quando ele fecha) e quem abrir o caminho já pega o novo.
@@ -8767,6 +8771,59 @@ bool MainWindow::linuxSelfUpdatePossible() const
     if (appImage.isEmpty()) return false;
     const QFileInfo fi(appImage);
     return fi.isFile() && QFileInfo(fi.absolutePath()).isWritable();
+}
+
+bool MainWindow::linuxDebUpdatePossible() const
+{
+    if (!qEnvironmentVariableIsEmpty("APPIMAGE")) return false;
+    if (!QCoreApplication::applicationDirPath().startsWith(QLatin1String("/opt/qenna-writer"))) return false;
+    return !QStandardPaths::findExecutable(QStringLiteral("pkexec")).isEmpty()
+        && !QStandardPaths::findExecutable(QStringLiteral("apt-get")).isEmpty();
+}
+
+// O .deb novo, instalado pelo apt com a senha de administrador (a janela de
+// senha é a do próprio sistema, via pkexec). O app segue aberto enquanto
+// isso: o Linux deixa trocar os arquivos de um programa em uso, e o que está
+// rodando continua com os antigos até fechar. Deu certo, reabre na versão
+// nova. Senha cancelada: volta pro aviso, sem erro.
+void MainWindow::installDebUpdate(const QString& debPath)
+{
+    if (m_updateToastBtn) {
+        m_updateToastBtn->setEnabled(false);
+        m_updateToastBtn->setText(tr("Instalando…"));
+    }
+    if (m_updateToastCancelBtn) m_updateToastCancelBtn->hide();
+    if (m_updateToastProgress) m_updateToastProgress->hide();
+    if (m_updateToast) { m_updateToast->adjustSize(); positionUpdateToast(); }
+
+    auto* proc = new QProcess(this);
+    proc->setProcessChannelMode(QProcess::MergedChannels);
+    connect(proc, &QProcess::finished, this, [this, proc, debPath](int code, QProcess::ExitStatus st) {
+        const QString out = QString::fromLocal8Bit(proc->readAll()).trimmed();
+        proc->deleteLater();
+        // 126: a pessoa fechou a janela de senha; 127: senha não autorizada
+        if (st == QProcess::NormalExit && (code == 126 || code == 127)) {
+            resetUpdateToastIdle();
+            return;
+        }
+        if (st != QProcess::NormalExit || code != 0) {
+            // as duas últimas linhas do apt costumam dizer o porquê
+            const QStringList lines = out.split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+            QString why = lines.mid(qMax(0, int(lines.size()) - 2)).join(QLatin1Char(' '));
+            if (why.isEmpty()) why = tr("erro %1").arg(code);
+            if (why.contains(QLatin1String("lock"), Qt::CaseInsensitive))
+                why = tr("o sistema está instalando outra coisa agora. Tente de novo em alguns minutos.");
+            showUpdateDownloadError(tr("Não consegui instalar a versão nova: %1").arg(why));
+            return;
+        }
+        QFile::remove(debPath);
+        QSettings().remove(QStringLiteral("update/setupVersion"));
+        QProcess::startDetached(QStringLiteral("/opt/qenna-writer/bin/qenna-writer"), {});
+        qApp->quit();
+    });
+    proc->start(QStringLiteral("pkexec"),
+                { QStringLiteral("apt-get"), QStringLiteral("install"), QStringLiteral("-y"),
+                  QStringLiteral("--allow-downgrades"), QFileInfo(debPath).absoluteFilePath() });
 }
 #endif
 

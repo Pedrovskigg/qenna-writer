@@ -790,6 +790,13 @@ int main(int argc, char *argv[])
 
     const QString smokeDir = qEnvironmentVariable("QENNA_SMOKE");
     if (!smokeDir.isEmpty()) runSmokeTest(smokeDir);
+#ifdef Q_OS_LINUX
+    // Teste da atualização pelo .deb (linux-build.yml): QENNA_TEST_DEB_UPDATE=
+    // <arquivo.deb> instala esse .deb como se fosse a versão nova baixada.
+    const QString debTest = qEnvironmentVariable("QENNA_TEST_DEB_UPDATE");
+    if (!debTest.isEmpty())
+        QTimer::singleShot(5000, &window, [&window, debTest]() { window.runDebUpdateTest(debTest); });
+#endif
 
     return app.exec();
 }

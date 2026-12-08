@@ -130,6 +130,11 @@ public:
 
     void setAvailableFontFamilies(const QStringList &families);
     bool hasProjectLoaded() const { return !projectRoot.isEmpty(); }
+#ifdef Q_OS_LINUX
+    // Teste do .deb na nuvem (QENNA_TEST_DEB_UPDATE no main.cpp): instala o
+    // .deb dado pelo mesmo caminho da atualização de verdade.
+    void runDebUpdateTest(const QString& debPath) { launchDownloadedInstaller(debPath); }
+#endif
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -378,6 +383,10 @@ private:
     QString cachedUpdateSetup(const QString& version) const;
 #ifdef Q_OS_LINUX
     bool linuxSelfUpdatePossible() const;
+    // Instalado pelo .deb (em /opt/qenna-writer) e com a janela de senha do
+    // sistema (pkexec): a atualização baixa o .deb novo e instala sozinha.
+    bool linuxDebUpdatePossible() const;
+    void installDebUpdate(const QString& debPath);
 #endif
     QString updateActionText() const;
     UpdateBanner* menuUpdateBanner() const;

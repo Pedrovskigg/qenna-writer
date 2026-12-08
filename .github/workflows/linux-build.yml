@@ -207,6 +207,44 @@ jobs:
             ' 2>&1 | tee "deb-test/$tag.log"
           done
 
+      # A atualização pelo .deb, pelo caminho de verdade (launchDownloadedInstaller
+      # → pkexec apt-get install → reabre): instala este .deb, abre o app com
+      # QENNA_TEST_DEB_UPDATE apontando pra uma cópia "versão +teste" e confere
+      # se a versão instalada mudou e se o app voltou aberto. No container não
+      # há janela de senha: o pkexec é trocado por um que deixa passar.
+      - name: Testar a atualização pelo .deb (Ubuntu 24.04, Debian 12)
+        continue-on-error: true
+        run: |
+          rm -rf "$RUNNER_TEMP/debv2"
+          dpkg-deb -R qenna-writer-linux.deb "$RUNNER_TEMP/debv2"
+          sed -i "s/^Version: .*/Version: ${VERSION}+teste/" "$RUNNER_TEMP/debv2/DEBIAN/control"
+          dpkg-deb --root-owner-group -Zxz --build "$RUNNER_TEMP/debv2" qenna-writer-teste.deb
+          mkdir -p deb-test
+          for img in ubuntu:24.04 debian:12; do
+            tag=update-$(echo "$img" | tr ':.' '--')
+            docker run --rm -v "$PWD:/w" -w /w "$img" bash -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq >/dev/null
+              apt-get install -y -qq ./qenna-writer-linux.deb xvfb xauth >/tmp/apt.log 2>&1 || { echo "APT FALHOU"; tail -20 /tmp/apt.log; exit 1; }
+              printf "#!/bin/sh\nexec \"\$@\"\n" > /usr/local/bin/pkexec && chmod +x /usr/local/bin/pkexec
+              echo "antes: $(dpkg-query -W -f="\${Version}" qenna-writer)"
+              cp /w/qenna-writer-teste.deb /tmp/novo.deb
+              Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 &
+              sleep 2
+              DISPLAY=:99 QENNA_TEST_DEB_UPDATE=/tmp/novo.deb qenna-writer >/tmp/app.log 2>&1 &
+              for t in $(seq 1 90); do
+                sleep 1
+                v=$(dpkg-query -W -f="\${Version}" qenna-writer 2>/dev/null)
+                case "$v" in *+teste) echo "instalou a nova em ${t}s"; break ;; esac
+              done
+              sleep 10
+              echo "depois: $(dpkg-query -W -f="\${Version}" qenna-writer)"
+              if pgrep -f /opt/qenna-writer/bin/qenna-writer >/dev/null; then echo "APP REABRIU"; else echo "APP NAO REABRIU"; fi
+              [ -f /tmp/novo.deb ] && echo "deb baixado ficou pra tras" || echo "deb baixado apagado"
+              tail -15 /tmp/app.log
+            ' 2>&1 | tee "deb-test/$tag.log"
+          done
+
       # O teste roda o AppImage pronto, numa tela de mentira (Xvfb), e com a
       # pasta de assets do código fora do lugar: assim ele só acha fontes,
       # temas e dicionários se eles estiverem dentro do pacote, como no PC de
