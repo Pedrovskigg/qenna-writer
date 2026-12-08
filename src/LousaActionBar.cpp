@@ -78,6 +78,7 @@ void LousaActionBar::setButtons(const QVector<Btn>& buttons)
         }
         auto* tb = new QToolButton(this);
         tb->setObjectName(QStringLiteral("lousaActionBtn"));
+        tb->setProperty("lousaId", b.id);   // as dicas da Lousa acham o botão por aqui
         tb->setCursor(Qt::PointingHandCursor);
         tb->setFixedHeight(30);
         tb->setIconSize(QSize(16, 16));

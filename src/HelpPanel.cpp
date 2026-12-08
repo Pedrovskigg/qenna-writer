@@ -679,6 +679,10 @@ QString HelpPanel::startHereContent() const
                            "<br><span style='color:%3;'>%4</span></p>")
                 .arg(Theme::accentDefault(), tr("Fazer o passeio guiado pelas barras"),
                      Theme::textMuted(), tr("Balões curtinhos mostram o que tem em cada barra do app."));
+    html += QStringLiteral("<p><a href='tips:lousa' style='color:%1;text-decoration:none;font-weight:600;'>%2</a>"
+                           "<br><span style='color:%3;'>%4</span></p>")
+                .arg(Theme::accentDefault(), tr("Rever as dicas da Lousa"),
+                     Theme::textMuted(), tr("Os balões que explicam a Lousa aparecem de novo na próxima vez que você abrir."));
     html += QStringLiteral("<p>%1</p>").arg(tr("Aqui, está a sua interface básica de usuário."));
     html += QStringLiteral(
         "<p align='center'>"
@@ -2881,6 +2885,10 @@ void HelpPanel::onAnchorClicked(const QUrl& url)
     }
     if (url.scheme() == QStringLiteral("tour")) {
         emit tourRequested();
+        return;
+    }
+    if (url.scheme() == QStringLiteral("tips")) {
+        emit toolTipsRequested();
         return;
     }
     if (url.scheme() != QStringLiteral("zoom")) return;

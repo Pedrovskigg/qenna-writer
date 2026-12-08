@@ -34,6 +34,7 @@ public:
 signals:
     // "Fazer o passeio guiado" no Comece aqui (OnboardingTour, 07/12/2026).
     void tourRequested();
+    void toolTipsRequested();   // "Rever as dicas da Lousa"
 
 private slots:
     void onTopicSelected();

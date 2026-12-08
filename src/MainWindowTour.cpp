@@ -8,6 +8,7 @@
 #include "HelpPanel.h"
 #include "LeftBar.h"
 #include "OnboardingTour.h"
+#include "LousaPanel.h"
 #include "RightBar.h"
 #include "ThemeWelcome.h"
 #include "TopToolbar.h"
@@ -21,6 +22,10 @@
 namespace {
 const QString kTourSeen = QStringLiteral("onboarding/tourSeen");
 const QString kTourNoAsk = QStringLiteral("onboarding/tourNoAsk");
+// Dicas das ferramentas (07/12/2026): só pra quem aceitou a ajuda na janelinha
+// (ou pediu de novo na Ajuda). Cada ferramenta tem a sua marca de vista.
+const QString kToolTips = QStringLiteral("onboarding/toolTips");
+QString toolTipSeenKey(const QString& id) { return QStringLiteral("onboarding/tip/") + id; }
 
 // "A", "A e B", "A, B e C" — cada nome em negrito.
 QString boldList(const QStringList& names)
@@ -297,7 +302,10 @@ void MainWindow::startTour(bool invite)
     connect(m_tour, &OnboardingTour::inviteAnswered, this, [this, laterToast](bool accepted, bool noAsk) {
         QSettings s;
         if (noAsk) s.setValue(kTourNoAsk, true);
-        if (accepted) s.setValue(kTourSeen, true);
+        if (accepted) {
+            s.setValue(kTourSeen, true);
+            s.setValue(kToolTips, true);
+        }
         else showEditorToast(laterToast, 2600);
     });
     connect(m_tour, &OnboardingTour::finished, this, [this, laterToast](bool completed) {
@@ -316,4 +324,31 @@ void MainWindow::startTour(bool invite)
 
     if (invite) m_tour->openInvite();
     else m_tour->startTour();
+}
+
+bool MainWindow::toolTipsDue(const QString& id) const
+{
+    QSettings s;
+    if (!s.value(kToolTips, false).toBool() || s.value(toolTipSeenKey(id), false).toBool()) return false;
+    // O passeio das barras rodando: as dicas esperam a próxima vez que a ferramenta abrir.
+    return !(m_tour && m_tour->inTour());
+}
+
+void MainWindow::markToolTipsSeen(const QString& id)
+{
+    QSettings().setValue(toolTipSeenKey(id), true);
+}
+
+void MainWindow::replayToolTips()
+{
+    QSettings s;
+    s.setValue(kToolTips, true);
+    s.remove(QStringLiteral("onboarding/tip"));
+    if (lousaPanel && lousaPanel->isVisible()) {
+        lousaPanel->raise();
+        lousaPanel->activateWindow();
+        if (!lousaPanel->tipsRunning()) lousaPanel->startTips();
+        return;
+    }
+    showEditorToast(tr("Pronto. Na próxima vez que você abrir a Lousa, as dicas dela aparecem."), 3200);
 }

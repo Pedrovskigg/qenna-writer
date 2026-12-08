@@ -208,6 +208,10 @@ private:
     // projeto novo e os balões nas barras. invite=false: direto no passeio (Ajuda).
     void maybeOfferTour();
     void startTour(bool invite);
+    // Dicas das ferramentas (07/12/2026): é hora de mostrar as desta ferramenta?
+    bool toolTipsDue(const QString& id) const;
+    void markToolTipsSeen(const QString& id);
+    void replayToolTips();   // Ajuda › "Rever as dicas da Lousa"
     void onOpenProjectRequested();
     void onSettingsRequested();
     void onExportRequested();

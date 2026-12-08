@@ -43,6 +43,7 @@ public:
         std::function<bool()> poll;          // a ação foi feita? (consultado no relógio)
         QString key;                         // ação marcada de fora (markDone)
         std::function<void()> enter;         // ao entrar no passo
+        std::function<bool()> skip;          // true = pula este passo (não tem o que mostrar agora)
     };
 
     OnboardingTour(QWidget* host, const QStringList& sections, const QList<Step>& steps,
@@ -56,6 +57,12 @@ public:
     // Onde moram os painéis (a MainWindow põe os dela no editorContainer). O que
     // abrir ali DURANTE o passeio aparece claro, fora da sombra.
     void addPanelHost(QWidget* w);
+    // Dicas de uma ferramenta (Lousa, 07/12/2026): sem fim de passeio (o
+    // último passo fecha com "Entendi"), o texto do Pular é da ferramenta, e o
+    // Esc fica com a ferramenta enquanto ela tiver o que cancelar (sair da
+    // caneta, desmarcar um card).
+    void setSkipTip(const QString& tip);
+    void setEscBusy(std::function<bool()> busy) { m_escBusy = std::move(busy); }
 
 signals:
     // Respondeu a janelinha: aceitou ou não, e se marcou "não perguntar".
@@ -78,6 +85,8 @@ private:
     bool trackPanels();   // true = mudou o que está aberto e claro
     void ensureOnTop();
     QRect currentTarget() const;
+    bool skipped(int i) const;
+    int nextShown(int from, int dir) const;   // próximo passo que aparece (-1 = nenhum)
     void applyStyle();
 
     QPointer<QWidget> m_host;
@@ -96,6 +105,7 @@ private:
     QSet<QWidget*> m_initialKids;     // aberto quando o passeio começou: fica escurecido (só comparação)
     bool m_snapshot = false;
     QList<QPointer<QWidget>> m_bright; // aberto durante o passeio: fica claro
+    std::function<bool()> m_escBusy;
     QTimer m_clock;
     QVariantAnimation m_pulse;
 

@@ -24,6 +24,7 @@ class LousaMinimap;
 class LousaCheatSheet;
 class LousaSearchBar;
 class CardItem;
+class OnboardingTour;
 class QKeyEvent;
 class QLabel;
 class QListWidget;
@@ -63,12 +64,19 @@ public:
     // Seletor com miniatura de cada lousa. Devolve o id ("" = cancelou).
     QString pickBoard(QWidget* parent, const QPoint& globalPos) const;
 
+    // Dicas da Lousa (07/12/2026, Tutorial Lab 3): os balões que explicam a
+    // Lousa na primeira vez que ela abre. Quem decide se é hora é a MainWindow.
+    void startTips();
+    bool tipsRunning() const;
+
 signals:
     void closeRequested();
     // Pedido para criar um evento na Timeline a partir de um card de texto.
     void createTimelineEventRequested(const QString& title, const QString& description);
     // Abrir um documento/capítulo no editor (DocCache::itemKey / chapterKey).
     void openDocKeyRequested(const QString& docKey);
+    // As dicas acabaram (completed = chegou no fim; false = pulou).
+    void tipsFinished(bool completed);
 
 protected:
     void resizeEvent(QResizeEvent* event) override;
@@ -77,6 +85,7 @@ protected:
     void keyReleaseEvent(QKeyEvent* event) override;
     bool eventFilter(QObject* o, QEvent* e) override;
     void showEvent(QShowEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
 
 private slots:
     void applyTheme();
@@ -270,6 +279,10 @@ private:
     QList<QPair<int, QString>> m_searchHits;   // (0 = card, 1 = área), id
     int m_searchIndex = -1;
 
+    QPointer<OnboardingTour> m_tips;
+    QRect tipDockRect(const QStringList& kinds) const;   // botões da barra de baixo, unidos
+    QRect tipActionRect(const QStringList& ids) const;   // botões da barra do card, unidos
+    bool tipEscHasJob() const;                           // o Esc tem o que cancelar na Lousa
     QString m_cutCardId;   // card recortado (Ctrl+X), aguardando colar
 
     // Preview flutuante de card (hover)

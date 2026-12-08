@@ -2422,6 +2422,11 @@ void MainWindow::setupEditor()
         activateWindow();
         startTour(false);
     });
+    // "Rever as dicas da Lousa" no Comece aqui.
+    connect(helpPanel, &HelpPanel::toolTipsRequested, this, [this]() {
+        if (helpPanel) helpPanel->hide();
+        replayToolTips();
+    });
     // Autocomplete de menções (@) no editor principal.
     mentionPopup = new MentionPopup(projectModel, this, this);
     mentionPopup->setIncludeManuscripts(
@@ -4045,6 +4050,10 @@ void MainWindow::setupEditor()
                 });
                 lousaPanel->setProjectModel(projectModel);
                 lousaPanel->setElementsStore(elementsStore);
+                // Dicas da Lousa: viu até o fim ou pulou, não voltam (a Ajuda religa).
+                connect(lousaPanel, &LousaPanel::tipsFinished, this, [this](bool) {
+                    markToolTipsSeen(QStringLiteral("lousa"));
+                });
                 if (!projectRoot.isEmpty())
                     lousaPanel->setProjectRoot(projectRoot);
             }
@@ -4057,6 +4066,12 @@ void MainWindow::setupEditor()
                     lousaPanel->raise();
                     lousaPanel->activateWindow();
                     leftBar->setActiveFixedAction(LeftBar::Whiteboard);
+                    // Primeira vez que a Lousa abre: as dicas dela, depois de ela assentar.
+                    if (toolTipsDue(QStringLiteral("lousa")))
+                        QTimer::singleShot(450, lousaPanel, [this]() {
+                            if (lousaPanel && lousaPanel->isVisible() && toolTipsDue(QStringLiteral("lousa")))
+                                lousaPanel->startTips();
+                        });
                 };
                 const QVector<LousaBoardMeta> boards = lousaPanel->boardList();
                 if (boards.size() > 1) {

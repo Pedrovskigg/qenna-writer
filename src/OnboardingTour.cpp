@@ -374,7 +374,28 @@ void OnboardingTour::openInvite()
 
 void OnboardingTour::startTour()
 {
-    go(Tour, 0);
+    const int first = nextShown(0, +1);
+    if (first < 0) { close(true); return; }
+    go(Tour, first);
+}
+
+void OnboardingTour::setSkipTip(const QString& tip)
+{
+    m_skip->setToolTip(tip);
+}
+
+bool OnboardingTour::skipped(int i) const
+{
+    if (i < 0 || i >= m_steps.size()) return true;
+    const Step& s = m_steps.at(i);
+    return s.skip && s.skip();
+}
+
+int OnboardingTour::nextShown(int from, int dir) const
+{
+    for (int i = from; i >= 0 && i < m_steps.size(); i += dir)
+        if (!skipped(i)) return i;
+    return -1;
 }
 
 void OnboardingTour::markDone(const QString& key)
@@ -417,14 +438,22 @@ void OnboardingTour::go(State s, int step)
 void OnboardingTour::next()
 {
     if (m_state != Tour) return;
-    if (m_step + 1 < m_steps.size()) go(Tour, m_step + 1);
+    const int n = nextShown(m_step + 1, +1);
+    if (n >= 0) go(Tour, n);
+    else if (m_endText.isEmpty()) close(true);   // dicas de ferramenta: acabou no último balão
     else go(End);
 }
 
 void OnboardingTour::back()
 {
-    if (m_state == End) { go(Tour, int(m_steps.size()) - 1); return; }
-    if (m_state == Tour && m_step > 0) go(Tour, m_step - 1);
+    if (m_state == End) {
+        const int last = nextShown(int(m_steps.size()) - 1, -1);
+        if (last >= 0) go(Tour, last);
+        return;
+    }
+    if (m_state != Tour) return;
+    const int p = nextShown(m_step - 1, -1);
+    if (p >= 0) go(Tour, p);
 }
 
 void OnboardingTour::close(bool completed)
@@ -459,11 +488,16 @@ void OnboardingTour::refresh(bool force)
         if (!m_done.at(m_step) && s.poll && s.poll()) { m_done[m_step] = true; changed = true; }
         const QString text = s.text ? s.text() : QString();
         const QString did = (m_done.at(m_step) && s.did) ? s.did() : QString();
-        if (text != m_lastText || did != m_lastDid) changed = true;
+        // Voltar e "Entendi" dependem de quais passos aparecem agora (um passo
+        // pode pular conforme o que está marcado na ferramenta).
+        const bool backOn = nextShown(m_step - 1, -1) >= 0;
+        const bool lastOn = m_endText.isEmpty() && nextShown(m_step + 1, +1) < 0;
+        const QString sig = text + QLatin1Char(backOn ? '1' : '0') + QLatin1Char(lastOn ? '1' : '0');
+        if (sig != m_lastText || did != m_lastDid) changed = true;
         const QRect t = currentTarget();
         if (t != m_lastTarget) changed = true;
         if (!changed) { ensureOnTop(); return; }
-        m_lastText = text;
+        m_lastText = sig;
         m_lastDid = did;
         m_lastTarget = t;
 
@@ -474,7 +508,7 @@ void OnboardingTour::refresh(bool force)
             if (i <= m_step) ++k;
         }
         static_cast<TourPips*>(m_pips)->set(int(m_sections.size()), s.section);
-        m_pips->show();
+        m_pips->setVisible(m_sections.size() > 1);   // uma ferramenta só: sem trilhas
         m_where->setText(tr("%1 · %2 de %3").arg(m_sections.value(s.section)).arg(k).arg(inSec));
         m_where->show();
         m_title->setText(s.title);
@@ -494,8 +528,8 @@ void OnboardingTour::refresh(bool force)
         m_noAsk->hide();
         m_later->hide();
         m_skip->show();
-        m_back->setVisible(m_step > 0);
-        m_next->setText(tr("Próximo"));
+        m_back->setVisible(backOn);
+        m_next->setText(lastOn ? tr("Entendi") : tr("Próximo"));
         m_shade->hole = t.isNull() ? QRect() : t.adjusted(-kHolePad, -kHolePad, kHolePad, kHolePad);
     } else if (m_state == Invite) {
         if (!changed) { ensureOnTop(); return; }
@@ -680,7 +714,8 @@ bool OnboardingTour::eventFilter(QObject* watched, QEvent* e)
             QWidget* f = QApplication::focusWidget();
             const bool typing = f && m_state != Invite
                 && (qobject_cast<QLineEdit*>(f) || qobject_cast<QAbstractSpinBox*>(f));
-            if (!typing) {
+            const bool toolBusy = m_state == Tour && m_escBusy && m_escBusy();
+            if (!typing && !toolBusy) {
                 if (m_state == Invite) m_later->click();
                 else close(false);
                 return true;
