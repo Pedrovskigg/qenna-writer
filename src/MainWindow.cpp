@@ -7733,6 +7733,7 @@ void MainWindow::applyProjectRoot(const QString& root)
     const QString name = QDir(root).dirName();
     baseWindowTitle = name.isEmpty() ? tr("Qenna Writer") : tr("Qenna Writer — %1").arg(name);
     setWindowTitle(baseWindowTitle);
+    armToolTips();   // dicas das ferramentas ainda devendo (Tutorial Lab 2)
 }
 
 bool MainWindow::confirmDiscardOrSave(bool* discarded)

@@ -59,6 +59,7 @@ public:
     // gaveta que aparecem na folha aberta (id, título). Vazio esconde.
     void setSceneHighlight(const QString& heading, const QList<QPair<QString, QString>>& items);
     bool isPanelOpen() const { return !m_currentKey.isEmpty(); }
+    bool showsCharacters() const { return currentDrawerIsCharacter(); }   // dicas da gaveta (Tutorial Lab 2)
     QString currentDrawerKey() const { return m_currentKey; }
     bool heightIsUserSet() const { return m_heightUserSet; }
     int desiredHeight() const { return m_desiredHeight; }

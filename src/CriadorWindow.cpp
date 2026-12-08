@@ -3586,3 +3586,22 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     pl->addStretch(1);
     return page;
 }
+
+// Dicas do Criador (Tutorial Lab 2): a lista dos tipos, as abas, a régua do
+// ano, o "Segredos à vista" e o botão do mapa.
+QList<QWidget*> CriadorWindow::tipParts(const QString& part) const
+{
+    QList<QWidget*> out;
+    if (part == QLatin1String("rail")) out << m_rail;
+    else if (part == QLatin1String("ruler")) out << m_ruler;
+    else if (part == QLatin1String("reader")) out << m_readerBtn;
+    else if (part == QLatin1String("tabs") || part == QLatin1String("map")) {
+        if (!m_tabs) return out;
+        for (QToolButton* b : m_tabs->findChildren<QToolButton*>(QString(), Qt::FindDirectChildrenOnly)) {
+            const bool map = b->objectName() == QLatin1String("crMapBtn");
+            if ((part == QLatin1String("map")) == map && b->objectName() != QString()) out << b;
+        }
+    }
+    out.removeAll(nullptr);
+    return out;
+}

@@ -31,6 +31,8 @@ class GanchoFios;
 class GanchosPanel : public QWidget {
     Q_OBJECT
 public:
+    // Dicas da ferramenta (Tutorial Lab 2): o que os balões apontam.
+    QList<QWidget*> tipParts(const QString& part) const;
     explicit GanchosPanel(ProjectModel* model, GanchoStore* store, QWidget* parent = nullptr);
 
     void togglePanel();

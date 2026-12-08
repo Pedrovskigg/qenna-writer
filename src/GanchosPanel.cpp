@@ -808,3 +808,13 @@ void GanchosPanel::applyTheme()
     if (m_fios) m_fios->update();
     updateLegend();
 }
+
+// Dicas dos Ganchos (Tutorial Lab 2): a lista (ou o vazio) e o título.
+QList<QWidget*> GanchosPanel::tipParts(const QString& part) const
+{
+    QList<QWidget*> out;
+    if (part == QLatin1String("list")) out << ((m_empty && m_empty->isVisible()) ? static_cast<QWidget*>(m_empty) : static_cast<QWidget*>(m_scroll));
+    else if (part == QLatin1String("header")) out << m_header;
+    out.removeAll(nullptr);
+    return out;
+}

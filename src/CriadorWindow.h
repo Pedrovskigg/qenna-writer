@@ -50,6 +50,8 @@ class CriadorWindow : public QWidget {
     Q_OBJECT
 public:
     explicit CriadorWindow(const WorldCatalog::Sources& sources, QWidget* parent = nullptr);
+    // Dicas da ferramenta (Tutorial Lab 2): o que os balões apontam.
+    QList<QWidget*> tipParts(const QString& part) const;
 
     void setSources(const WorldCatalog::Sources& sources);   // troca de projeto
     void setGalaxyLink(const carto::ProjectLink& link);      // o que o Navegador precisa do projeto (o mesmo do Mapa)

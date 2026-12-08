@@ -1990,3 +1990,37 @@ void PensarioPanel::rebuildBoard() {
     }
     m_boardLay->addWidget(arrow(QString(QChar(0x203A)), 1));
 }
+
+// Dicas do Pensário (Tutorial Lab 2): os cinco cadernos (no trilho, na doca,
+// nas divisórias ou nas abas, conforme o estilo), o gerador de nomes, a ordem
+// dos comentários, a lista e o botão de estilo.
+QList<QWidget*> PensarioPanel::tipParts(const QString& part) const
+{
+    QList<QWidget*> out;
+    if (part == QLatin1String("books") || part == QLatin1String("names")) {
+        const bool names = part == QLatin1String("names");
+        for (QWidget* host : { m_rail, m_dock, m_dividers }) {
+            if (!host || !host->isVisible()) continue;
+            for (QAbstractButton* b : host->findChildren<QAbstractButton*>()) {
+                const QVariant v = b->property("pnTab");
+                if (v.isValid() && b->isVisible() && (v.toInt() == int(Tab::Names)) == names) out << b;
+            }
+        }
+        if (out.isEmpty()) {
+            if (names) out << m_namesBtn;
+            else out << m_tabComments << m_tabNotes << m_tabMemories << m_tabDialogues << m_tabGlossary;
+        }
+    } else if (part == QLatin1String("sort")) out << m_sortBtn;
+    else if (part == QLatin1String("list")) out << m_stack;
+    else if (part == QLatin1String("style")) out << m_styleBtn;
+    out.removeAll(nullptr);
+    return out;
+}
+
+void PensarioPanel::tipShowComments()
+{
+    if (m_tab == Tab::Comments && !m_lensView) return;
+    m_lensView = false;
+    selectTab(Tab::Comments);
+    applyStyleLayout();
+}

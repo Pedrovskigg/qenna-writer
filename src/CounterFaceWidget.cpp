@@ -478,3 +478,9 @@ void CounterFaceWidget::leaveEvent(QEvent* e)
     }
     QWidget::leaveEvent(e);
 }
+
+QRect CounterFaceWidget::statsRect() const
+{
+    if (m_statsRect.isEmpty()) return QRect();
+    return QRectF(m_statsRect.topLeft() * m_scale, m_statsRect.size() * m_scale).toAlignedRect();
+}

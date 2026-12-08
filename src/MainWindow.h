@@ -211,7 +211,16 @@ private:
     // Dicas das ferramentas (07/12/2026): é hora de mostrar as desta ferramenta?
     bool toolTipsDue(const QString& id) const;
     void markToolTipsSeen(const QString& id);
-    void replayToolTips();   // Ajuda › "Rever as dicas da Lousa"
+    void replayToolTips();   // Ajuda › "Rever as dicas das ferramentas"
+    // As das ferramentas da janela (Tutorial Lab 2, MainWindowToolTips.cpp): um
+    // vigia vê qual está aberta e solta os balões dela na primeira vez.
+    void armToolTips();
+    void pollToolTips();
+    bool toolTipToolOpen(const QString& id) const;
+    void startToolTipsFor(const QString& id);
+    QTimer* m_toolTipPoll = nullptr;
+    QPointer<OnboardingTour> m_toolTip;
+    QString m_toolTipId, m_toolTipCandidate;
     void onOpenProjectRequested();
     void onSettingsRequested();
     void onExportRequested();

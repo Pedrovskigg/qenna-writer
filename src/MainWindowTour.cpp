@@ -293,8 +293,8 @@ void MainWindow::startTour(bool invite)
     steps << world << notes;
 
     const QString endText = ribbon
-        ? tr("Se quiser rever este passeio, ele fica na <b>Ajuda</b>, dentro do Q.")
-        : tr("Se quiser rever este passeio, ele fica na <b>Ajuda</b>.");
+        ? tr("Cada ferramenta tem as dicas dela, que aparecem na primeira vez que você abrir. Se quiser rever este passeio, ele fica na <b>Ajuda</b>, dentro do Q.")
+        : tr("Cada ferramenta tem as dicas dela, que aparecem na primeira vez que você abrir. Se quiser rever este passeio, ele fica na <b>Ajuda</b>.");
     const QString laterToast = ribbon ? tr("Tudo bem. O passeio fica na Ajuda, dentro do Q.")
                                       : tr("Tudo bem. O passeio fica na Ajuda.");
 
@@ -306,6 +306,7 @@ void MainWindow::startTour(bool invite)
         if (accepted) {
             s.setValue(kTourSeen, true);
             s.setValue(kToolTips, true);
+            armToolTips();
         }
         else showEditorToast(laterToast, 2600);
     });
@@ -345,6 +346,7 @@ void MainWindow::replayToolTips()
     QSettings s;
     s.setValue(kToolTips, true);
     s.remove(QStringLiteral("onboarding/tip"));
+    armToolTips();
     // Se a Lousa ou o Mapa já estão abertos, as dicas começam ali mesmo (o
     // que estiver por cima); a outra fica pra quando abrir.
     const bool lousaOpen = lousaPanel && lousaPanel->isVisible() && !lousaPanel->isMinimized();
@@ -361,5 +363,5 @@ void MainWindow::replayToolTips()
         if (!lousaPanel->tipsRunning()) lousaPanel->startTips();
         return;
     }
-    showEditorToast(tr("Pronto. Na próxima vez que você abrir a Lousa ou o Mapa, as dicas aparecem."), 3200);
+    showEditorToast(tr("Pronto. As dicas de cada ferramenta aparecem de novo na próxima vez que você abrir ela."), 3200);
 }

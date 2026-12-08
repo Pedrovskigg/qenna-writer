@@ -223,6 +223,7 @@ OnboardingTour::OnboardingTour(QWidget* host, const QStringList& sections, const
 
     m_shade = new TourShade(host);
     m_card = new TourCard(host);
+    m_card->setProperty("tourCard", true);   // o Contador não encolhe com clique no balão
 
     auto* lay = new QVBoxLayout(m_card);
     lay->setSpacing(0);

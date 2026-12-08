@@ -848,7 +848,8 @@ bool WordCountPanel::eventFilter(QObject* watched, QEvent* event)
         QWidget* hit = QApplication::widgetAt(gp);
         bool insidePanel = false;
         for (QWidget* p = hit; p; p = p->parentWidget()) {
-            if (p == this) { insidePanel = true; break; }
+            // o balão das dicas (Tutorial Lab 2) fala do Contador aberto: clicar nele não fecha
+            if (p == this || p->property("tourCard").toBool()) { insidePanel = true; break; }
         }
         if (!insidePanel)
             setFullMode(false); // não consome o evento: clique no editor segue normal
@@ -1598,4 +1599,26 @@ void WordCountPanel::openCompactContextMenu(const QPoint& globalPos)
     });
 
     menu.exec(globalPos);
+}
+
+// Dicas do Contador (Tutorial Lab 2): o mostrador, a meta, a sequência, o
+// sprint, o mês e o cantinho de cima (Estatísticas e a setinha).
+QList<QWidget*> WordCountPanel::tipParts(const QString& part) const
+{
+    QList<QWidget*> out;
+    if (part == QLatin1String("face")) out << m_face;
+    else if (part == QLatin1String("goal")) out << m_goalScopeSeg << m_goalTypeSeg << m_goalValueSpin;
+    else if (part == QLatin1String("streak")) { for (int i = 0; i < 4; ++i) out << m_statNum[i] << m_statCap[i]; }
+    else if (part == QLatin1String("sprint")) out << m_sprintSetup << m_sprintActionBtn;
+    else if (part == QLatin1String("month")) out << m_calendar;
+    else if (part == QLatin1String("toggle")) out << m_toggleButton;
+    out.removeAll(nullptr);
+    return out;
+}
+
+void WordCountPanel::tipShowPage(int page)
+{
+    if (page < PageGoal || page > PageMonth || !m_fullMode) return;
+    if (m_stack && m_stack->currentIndex() == page) return;
+    showPage(page);
 }

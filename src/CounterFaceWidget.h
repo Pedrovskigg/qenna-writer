@@ -24,6 +24,7 @@ public:
     explicit CounterFaceWidget(QWidget* parent = nullptr);
 
     static bool isFaceStyle(const QString& key);
+    QRect statsRect() const;   // o "Estatísticas ›" em coordenadas do widget (vazio = não tem)
 
     struct Data {
         QString title;        // "Contador"

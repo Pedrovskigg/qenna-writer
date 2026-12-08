@@ -72,6 +72,7 @@ qt_add_executable(qenna-writer
     src/ThemeWelcome.cpp
     src/OnboardingTour.cpp
     src/LousaTips.cpp
+    src/MainWindowToolTips.cpp
     src/ThemeWelcome.h
     src/OnboardingTour.h
     src/TopToolbar.h

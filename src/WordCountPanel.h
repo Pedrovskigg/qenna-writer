@@ -29,6 +29,9 @@ class QVBoxLayout;
 class WordCountPanel : public QWidget {
     Q_OBJECT
 public:
+    // Dicas da ferramenta (Tutorial Lab 2): o que os balões apontam.
+    QList<QWidget*> tipParts(const QString& part) const;
+    void tipShowPage(int page);   // 0 Meta, 1 Sprint, 2 Mês
     WordCountPanel(WordCounter* counter, EditorHost* host, ProjectModel* model, QWidget* parent = nullptr);
 
     void setExpanded(bool expanded);
