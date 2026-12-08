@@ -113,6 +113,7 @@ public:
                      const QList<LegendItem>& legend);
     QRect blockRect(int index) const;
     int hoverIndex() const { return m_hover; }
+    void setScript(bool on) { m_script = on; update(); }   // roteiro: sequência
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
 
@@ -155,6 +156,7 @@ private:
     int m_hover = -1;
     int m_press = -1;
     QPoint m_pressPos;
+    bool m_script = false;
     int m_dropInsert = -1;   // capítulo arrastado: onde cai
     int m_dropTarget = -1;   // cena arrastada: em qual capítulo
 };
@@ -169,6 +171,7 @@ public:
     // wholeChapter: o capítulo não tem cenas e o único cartão é ele mesmo.
     void setCards(const QList<OutlineCardData>& cards, int selected, int editorScene, bool wholeChapter);
     void setSelected(int index);
+    void setScript(bool on) { m_script = on; update(); }
     QRect cardRect(int index) const;
     int count() const { return m_cards.size(); }
 
@@ -213,6 +216,7 @@ private:
     QPoint m_pressPos;
     int m_dropAt = -1;
     bool m_whole = false;
+    bool m_script = false;
 };
 
 // O cartão do capítulo que aparece com o mouse parado no bloco da régua.
@@ -224,6 +228,7 @@ public:
     static constexpr int kWidth = 360;   // largura do cartão em si
 
     void setCard(const OutlineCardData& d, bool inEditor);
+    void setScript(bool on);
     const OutlineCardData& card() const { return m_d; }
     void applyTheme();
 

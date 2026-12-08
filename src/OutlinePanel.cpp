@@ -1,4 +1,5 @@
 #include "OutlinePanel.h"
+#include "OnboardingTour.h"
 #include "SheetDialogs.h"
 #include "DialogueStore.h"
 #include "DocPreview.h"
@@ -815,6 +816,8 @@ void OutlinePanel::rebuild()
     m_msBtn->setText(m_model->manuscriptEffectiveTitle(msId));
     rebuildCast(msId);
     tallyDialogues();
+    m_script = m_model->isScreenplay();
+    applyScriptWords();
 
     const QList<const Chapter*> chs = m_model->orderedChaptersForManuscript(msId);
     // capítulo escolhido: o que já estava, senão o do editor, senão o primeiro
@@ -853,7 +856,8 @@ void OutlinePanel::rebuild()
     for (const auto& st : ProjectModel::workStatuses())
         if (usedStatus.contains(st.id)) legend << OutlineRuler::LegendItem{ st.label, QColor(st.color) };
 
-    m_stats->setText(tr("%1 capítulos · %2 cenas · %3 palavras")
+    m_stats->setText((m_script ? tr("%1 sequências · %2 cenas · %3 palavras")
+                               : tr("%1 capítulos · %2 cenas · %3 palavras"))
                          .arg(groupNumber(m_chapters.size()), groupNumber(scenes), groupNumber(words)));
     m_ruler->setChapters(m_chapters, currentIndex(), editorIdx, legend);
     fitRulerScroll();
@@ -874,6 +878,19 @@ void OutlinePanel::rebuild()
     }
 }
 
+void OutlinePanel::applyScriptWords()
+{
+    // Roteiro fala sequência e roteiro, como a gaveta de Manuscritos (o Pe,
+    // 07/12: num roteiro, "livro, livro, livro" faz achar que escolheu errado).
+    m_ruler->setScript(m_script);
+    m_grid->setScript(m_script);
+    m_hover->setScript(m_script);
+    m_msBtn->setToolTip(m_script ? tr("Qual roteiro") : tr("Qual livro"));
+    m_prevBtn->setToolTip(m_script ? tr("Sequência anterior (←)") : tr("Capítulo anterior (←)"));
+    m_nextBtn->setToolTip(m_script ? tr("Próxima sequência (→)") : tr("Próximo capítulo (→)"));
+    m_chTitle->setToolTip(m_script ? tr("Ler a sequência") : tr("Ler o capítulo"));
+}
+
 void OutlinePanel::refreshDetail()
 {
     const int cur = currentIndex();
@@ -883,7 +900,7 @@ void OutlinePanel::refreshDetail()
         m_unitLbl->clear();
         m_chTitle->hide();
         m_edTag->hide();
-        m_countLbl->setText(tr("Nenhum capítulo neste manuscrito."));
+        m_countLbl->setText(m_script ? tr("Nenhuma sequência neste roteiro.") : tr("Nenhum capítulo neste manuscrito."));
         m_grid->setCards({}, -1, -2, false);
         return;
     }
@@ -1131,10 +1148,14 @@ void OutlinePanel::showEvent(QShowEvent* event)
     m_lastShowEditorCh = m_editorChapterId;
     rebuild();
     setFocus();
+    maybeStartTips();
 }
 
 void OutlinePanel::hideEvent(QHideEvent* event)
 {
+    // Fechou o Outline no meio das dicas: elas saem sem contar como vistas
+    // (voltam na próxima vez). Minimizar não conta.
+    if (!event->spontaneous() && m_tips) delete m_tips.data();
     QWidget::hideEvent(event);
     hideHoverCard();
 }
@@ -1240,13 +1261,16 @@ void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const 
 
     QMenu menu(this);
     menu.setStyleSheet(menuQss(Colors::current()));
-    QAction* read = menu.addAction(isScene ? tr("Ler a cena aqui") : tr("Ler o capítulo aqui"));
+    const bool sc = m_script;
+    QAction* read = menu.addAction(isScene ? tr("Ler a cena aqui")
+                                           : sc ? tr("Ler a sequência aqui") : tr("Ler o capítulo aqui"));
     QAction* open = menu.addAction(isScene ? tr("Abrir cena no editor")
-                                           : tr("Abrir capítulo no editor"));
+                                           : sc ? tr("Abrir sequência no editor") : tr("Abrir capítulo no editor"));
     QAction* ref = menu.addAction(isScene ? tr("Abrir cena no menu de referência")
-                                          : tr("Abrir capítulo no menu de referência"));
+                                          : sc ? tr("Abrir sequência no menu de referência")
+                                               : tr("Abrir capítulo no menu de referência"));
     menu.addSeparator();
-    QAction* dialogues = menu.addAction(tr("Ver diálogos deste capítulo"));
+    QAction* dialogues = menu.addAction(sc ? tr("Ver diálogos desta sequência") : tr("Ver diálogos deste capítulo"));
 
     menu.addSeparator();
     QMenu* statusMenu = menu.addMenu(tr("Status"));
@@ -1268,7 +1292,8 @@ void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const 
     pov->setChecked(isScene ? ch->scenes.at(sceneIndex).povOther : ch->povOther);
 
     menu.addSeparator();
-    QAction* rename = menu.addAction(isScene ? tr("Renomear cena") : tr("Renomear capítulo"));
+    QAction* rename = menu.addAction(isScene ? tr("Renomear cena")
+                                             : sc ? tr("Renomear sequência") : tr("Renomear capítulo"));
     QAction* describe = menu.addAction(tr("Alterar descrição"));
 
     QAction* chosen = menu.exec(globalPos);
@@ -1311,7 +1336,7 @@ void OutlinePanel::promptRename(const QString& chapterId, int sceneIndex)
     const QString current = isScene ? ch->scenes.at(sceneIndex).title : ch->title;
     bool ok = false;
     const QString value = Sheets::askText(this,
-        isScene ? tr("Renomear cena") : tr("Renomear capítulo"),
+        isScene ? tr("Renomear cena") : m_script ? tr("Renomear sequência") : tr("Renomear capítulo"),
         tr("Título"), current, &ok, QString(), false, /*allowEmpty=*/true);
     if (!ok) return;
 

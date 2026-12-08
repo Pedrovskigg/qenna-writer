@@ -11582,6 +11582,8 @@ OutlinePanel* MainWindow::ensureOutlinePanel()
         outlinePanel->setWordCounter(wordCounter);
         outlinePanel->setDialogueStore(dialogueStore);
         outlinePanel->setElementsStore(elementsStore);
+        outlinePanel->tipsDue = [this](const QString& id) { return toolTipsDue(id); };
+        outlinePanel->tipsSeen = [this](const QString& id) { markToolTipsSeen(id); };
         outlinePanel->setDocTextResolver([this](const QString& key) {
             return docTextForLink(key);
         });

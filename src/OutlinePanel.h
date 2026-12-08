@@ -60,6 +60,14 @@ public:
     // capítulo que o Outline mostra ao abrir.
     void setEditorLocation(const QString& manuscriptId, const QString& chapterId, int sceneIndex);
 
+    // Dicas da primeira vez (Tutorial Lab 6, aprovado 08/12/2026): "outline"
+    // com capítulos, "outlineEmpty" (um balão só) sem. A MainWindow liga as
+    // duas funções nas chaves de onboarding.
+    std::function<bool(const QString&)> tipsDue;
+    std::function<void(const QString&)> tipsSeen;
+    void startTips();
+    bool tipsRunning() const;
+
 signals:
     void closeRequested();
     // sceneIndex < 0 = o capítulo inteiro.
@@ -196,6 +204,18 @@ private:
     void tallyDialogues();
     QHash<QString, QPair<int, int>> m_dlgScene;
     QHash<QString, QPair<int, int>> m_dlgChapter;
+
+    // Dicas (OutlineTips.cpp)
+    void maybeStartTips();
+    QRect tipRect(const QList<QWidget*>& ws) const;
+    QRect tipRulerBlock(int index) const;   // bloco à vista na faixa (vazio = rolou pra fora)
+    QRect tipGridRow(bool firstOnly) const;  // primeira linha de cartões (ou só o 1º)
+    QPointer<class OnboardingTour> m_tips;
+    int m_tipBlock = -1;
+    QRect m_tipHoverRect;           // bloco + cartão, guardado depois do ✓
+
+    bool m_script = false;          // roteiro: a UI fala sequência
+    void applyScriptWords();
 
     bool m_rebuilding = false;
     bool m_rebuildScheduled = false;

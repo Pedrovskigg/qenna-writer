@@ -434,7 +434,9 @@ void OutlineRuler::paintEvent(QPaintEvent*)
         lx += lfm.horizontalAdvance(s);
     }
     p.setPen(c.dim);
-    const QString caption = tr("O LIVRO INTEIRO · LARGURA = PALAVRAS · PARTE CLARA = DIÁLOGO · PASSE O MOUSE NUM CAPÍTULO");
+    const QString caption = m_script
+        ? tr("O ROTEIRO INTEIRO · LARGURA = PALAVRAS · PARTE CLARA = DIÁLOGO · PASSE O MOUSE NUMA SEQUÊNCIA")
+        : tr("O LIVRO INTEIRO · LARGURA = PALAVRAS · PARTE CLARA = DIÁLOGO · PASSE O MOUSE NUM CAPÍTULO");
     drawTextMid(&p, visL + kRulerPadX, kRulerPadTop, kRulerLabelH,
                 QFontMetricsF(lab).elidedText(caption, Qt::ElideRight,
                                               qMax(0.0, visR - visL - 2 * kRulerPadX - legW - 16)), lab);
@@ -442,7 +444,8 @@ void OutlineRuler::paintEvent(QPaintEvent*)
     if (m_ch.isEmpty()) {
         p.setPen(c.dim);
         drawTextMid(&p, kRulerPadX, kRulerPadTop + kRulerLabelH + kRulerGapLabel, kRulerRowH,
-                    tr("Este manuscrito ainda não tem capítulos."), Tracks::uiFont(13));
+                    m_script ? tr("Este roteiro ainda não tem sequências.")
+                             : tr("Este manuscrito ainda não tem capítulos."), Tracks::uiFont(13));
         return;
     }
 
@@ -830,7 +833,8 @@ void OutlineSceneGrid::paintEvent(QPaintEvent*)
         QFont f = Tracks::uiFont(12);
         f.setItalic(true);
         drawTextMid(&p, 2, m_layout.rects.last().bottom() + 8, kWholeNoteH - 8,
-                    tr("Este capítulo não é dividido em cenas."), f);
+                    m_script ? tr("Esta sequência não é dividida em cenas.")
+                             : tr("Este capítulo não é dividido em cenas."), f);
     }
 
     if (m_dropAt >= 0 && !m_layout.rects.isEmpty()) {
@@ -1044,6 +1048,11 @@ void OutlineHoverCard::setCard(const OutlineCardData& d, bool inEditor)
     // a altura segue o texto: o layout responde por heightForWidth
     resize(width(), layout()->heightForWidth(width()) > 0 ? layout()->heightForWidth(width())
                                                           : sizeHint().height());
+}
+
+void OutlineHoverCard::setScript(bool on)
+{
+    m_read->setText(on ? tr("Ler a sequência") : tr("Ler o capítulo"));
 }
 
 void OutlineHoverCard::applyTheme()
