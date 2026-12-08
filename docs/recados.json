@@ -1,6 +1,41 @@
 {
   "recados": [
     {
+      "id": "2026-12-penina-reel",
+      "date": "2026-12-08",
+      "tag": {
+        "pt": "Comunidade",
+        "en": "Community",
+        "es": "Comunidad",
+        "it": "Community",
+        "fr": "Communauté"
+      },
+      "title": {
+        "pt": "Uma booktuber falou do Qenna e eu ainda não me recuperei!",
+        "en": "A booktuber talked about Qenna and I still haven't recovered!",
+        "es": "¡Una booktuber habló de Qenna y todavía no me recupero!",
+        "it": "Una booktuber ha parlato di Qenna e non mi sono ancora ripreso!",
+        "fr": "Une booktubeuse a parlé de Qenna et je ne m'en suis toujours pas remis !"
+      },
+      "body": {
+        "pt": "Oi, meus lindos!\nPrecisava dividir isso com vocês: a Penina Baltrusch (@peninabaltrusch), booktuber, fez um reel no Instagram falando do Qenna Writer e eu QUASE CHOREI. Foi lindo.\nE ela entendeu direitinho o que o Qenna é: O nosso único pagamento são boas histórias.\nPenina, obrigado de coração!\nE vocês: corram lá ver o reel e deem um follow na Penina, ela merece demais!\nÉ isso, meus lindos. Dirijam com cuidado.\nCafeinado,",
+        "en": "Hi, lovely people!\nI had to share this with you: Penina Baltrusch (@peninabaltrusch), a booktuber, made a reel on Instagram about Qenna Writer and I ALMOST CRIED. It was beautiful.\nAnd she got exactly what Qenna is about: the only payment we ask for is good stories.\nPenina, thank you from the bottom of my heart!\nAnd you all: go watch the reel and give Penina a follow, she totally deserves it!\nThat's it, lovely people. Drive safely.\nCaffeinated,",
+        "es": "¡Hola, mis lindos!\nTenía que compartir esto con ustedes: Penina Baltrusch (@peninabaltrusch), booktuber, hizo un reel en Instagram hablando de Qenna Writer y CASI LLORO. Fue precioso.\nY ella entendió perfectamente lo que es Qenna: nuestro único pago son buenas historias.\n¡Penina, gracias de corazón!\nY ustedes: corran a ver el reel y sigan a Penina, ¡se lo merece muchísimo!\nEso es todo, mis lindos. Manejen con cuidado.\nCafeinado,",
+        "it": "Ciao, bellissimi!\nDovevo condividerlo con voi: Penina Baltrusch (@peninabaltrusch), booktuber, ha fatto un reel su Instagram parlando di Qenna Writer e QUASI PIANGEVO. È stato bellissimo.\nE ha capito perfettamente cos'è Qenna: il nostro unico pagamento sono le belle storie.\nPenina, grazie di cuore!\nE voi: correte a vedere il reel e seguite Penina, se lo merita davvero!\nÈ tutto, bellissimi. Guidate con prudenza.\nCaffeinato,",
+        "fr": "Coucou, mes chéris !\nIl fallait que je partage ça avec vous : Penina Baltrusch (@peninabaltrusch), booktubeuse, a fait un reel sur Instagram pour parler de Qenna Writer et j'ai FAILLI PLEURER. C'était magnifique.\nEt elle a parfaitement compris ce qu'est Qenna : notre seul paiement, ce sont de belles histoires.\nPenina, merci du fond du cœur !\nEt vous : foncez voir le reel et abonnez-vous à Penina, elle le mérite vraiment !\nC'est tout, mes chéris. Soyez prudents sur la route.\nCaféiné,"
+      },
+      "link": {
+        "url": "https://www.instagram.com/reel/DgsBi6ehqTH/",
+        "label": {
+          "pt": "Ver o reel da Penina",
+          "en": "Watch Penina's reel",
+          "es": "Ver el reel de Penina",
+          "it": "Guarda il reel di Penina",
+          "fr": "Voir le reel de Penina"
+        }
+      }
+    },
+    {
       "id": "2026-12-tres-ponto-zero",
       "date": "2026-12-06",
       "tag": {
