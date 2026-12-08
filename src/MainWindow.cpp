@@ -202,6 +202,7 @@
 #include "ThemeWelcome.h"
 #include "SpellChecker.h"
 #include "SpellEditor.h"
+#include "TrechoFont.h"
 #include "TypistOverlay.h"
 #include "TypistSound.h"
 #include "SpellHighlighter.h"
@@ -5002,6 +5003,24 @@ void MainWindow::setupToolbar()
     toolbar->setParagraphSpacingAfter(paragraphSpacingAfter);
 
     connect(toolbar, &TopToolbar::fontFamilyChanged, this, &MainWindow::setFontFamily);
+    connect(toolbar, &TopToolbar::trechoFontChanged, this, &MainWindow::setTrechoFont);
+    // O seletor pergunta, ao abrir, se dá pra ter fonte de trecho aqui (texto
+    // aberto, fora do roteiro) e se tem seleção, pra já vir na opção certa.
+    toolbar->setFontScopeProbe([this]() {
+        TopToolbar::FontScope s;
+        if (!editor || !editorHost || editorHost->viewMode().type == EditorHost::Disabled) return s;
+        const auto t = editorHost->viewMode().type;
+        const bool ms = t == EditorHost::ChapterDoc || t == EditorHost::SceneDoc || t == EditorHost::BookDoc;
+        if (ms && projectModel && projectModel->isScreenplay()) return s;
+        if (editorHost->viewMode().type == EditorHost::DrawerDoc && projectModel) {
+            const DrawerItem* it = projectModel->findDrawerItem(editorHost->viewMode().itemId);
+            if (it && it->isSheet) return s;   // ficha de personagem: painel próprio
+        }
+        s.available = true;
+        s.hasSelection = editor->textCursor().hasSelection();
+        s.trechoFamily = TrechoFont::familyOf(editor->currentCharFormat());
+        return s;
+    });
     connect(toolbar, &TopToolbar::fontSizeChanged, this, &MainWindow::setFontSize);
     connect(toolbar, &TopToolbar::lineHeightChanged, this, &MainWindow::setLineHeight);
     connect(toolbar, &TopToolbar::alignmentRequested, this,
@@ -5251,6 +5270,31 @@ void MainWindow::formatPastedRange(int from, int to)
     c.setPosition(to, QTextCursor::KeepAnchor);
     c.joinPreviousEditBlock();
     c.mergeBlockFormat(bf);
+    // Fonte: o colado de fora (Word, site) entra na fonte do projeto na hora,
+    // em vez de só na próxima vez que o capítulo abrir. O que veio de um
+    // trecho com fonte própria do Qenna (copiado de outro capítulo) fica.
+    {
+        QTextCharFormat projFont;
+        projFont.setFontFamilies({ currentFontFamily });
+        QVector<QPair<int, int>> runs;
+        for (QTextBlock b = editor->document()->findBlock(from); b.isValid() && b.position() < to; b = b.next()) {
+            for (auto it = b.begin(); !it.atEnd(); ++it) {
+                const QTextFragment f = it.fragment();
+                if (!f.isValid()) continue;
+                const int a = qMax(from, f.position()), z = qMin(to, f.position() + f.length());
+                if (z <= a || TrechoFont::isTrecho(f.charFormat())) continue;
+                if (!f.charFormat().hasProperty(QTextFormat::FontFamilies)
+                    || f.charFormat().fontFamilies().toStringList() == QStringList{ currentFontFamily }) continue;
+                runs.append({ a, z });
+            }
+        }
+        for (const auto& r : std::as_const(runs)) {
+            QTextCursor rc(editor->document());
+            rc.setPosition(r.first);
+            rc.setPosition(r.second, QTextCursor::KeepAnchor);
+            rc.mergeCharFormat(projFont);
+        }
+    }
     c.endEditBlock();
     // a quebra de cena perde o recuo e ganha o espaço dela (como no applyEditorStyle)
     SceneBreaks::applySpacing(editor->document(), false);
@@ -5495,7 +5539,11 @@ int MainWindow::sheetsLikeEditor(const QString& html, bool manuscript) const
     QTextCharFormat cf;
     cf.setFontFamilies({currentFontFamily});
     cf.setFontPointSize(currentFontSize);
-    c.mergeCharFormat(cf);
+    QTextCharFormat sizeOnly;
+    sizeOnly.setFontPointSize(currentFontSize);
+    mergeCharFormatsWhereNeeded(&d, [&cf, &sizeOnly](const QTextCharFormat& have) {
+        return TrechoFont::isTrecho(have) ? sizeOnly : cf;
+    });
     return SpellEditor::sheetsIn(&d, editor->pagePitch());
 }
 
@@ -5512,7 +5560,13 @@ void MainWindow::applyEditorFont()
     const bool scrpl = isMs && projectModel && projectModel->isScreenplay();
     fmt.setFontFamilies({scrpl ? QStringLiteral("Courier New") : currentFontFamily});
     fmt.setFontPointSize(scrpl ? 12.0 : currentFontSize);
-    mergeCharFormatsWhereNeeded(doc, [&fmt](const QTextCharFormat&) { return fmt; });
+    // Trecho com fonte própria (a carta, a mensagem) fica com a dele: só o
+    // tamanho acompanha o projeto.
+    QTextCharFormat sizeOnly;
+    sizeOnly.setFontPointSize(fmt.fontPointSize());
+    mergeCharFormatsWhereNeeded(doc, [&fmt, &sizeOnly](const QTextCharFormat& have) {
+        return TrechoFont::isTrecho(have) ? sizeOnly : fmt;
+    });
     doc->setModified(wasModified);
 }
 
@@ -5707,6 +5761,53 @@ void MainWindow::setFontFamily(const QString &family)
     if (refMenuPanel) refMenuPanel->setEditorFontFamily(currentFontFamily);
 }
 
+void MainWindow::setTrechoFont(const QString &family)
+{
+    if (!editor) return;
+    QTextCharFormat fmt;
+    const bool toProject = family.isEmpty() || family == currentFontFamily;
+    fmt.setFontFamilies(toProject
+        ? QStringList{ currentFontFamily }          // escolher a do projeto = voltar a ela
+        : TrechoFont::familiesFor(family));
+    // "Voltar à fonte do projeto" com o cursor dentro de uma carta, sem
+    // seleção: a carta inteira volta (o trecho contínuo com aquela fonte,
+    // mesmo atravessando parágrafos), não só o que for digitado depois.
+    const QString here = TrechoFont::familyOf(editor->currentCharFormat());
+    if (toProject && !editor->textCursor().hasSelection() && !here.isEmpty()) {
+        QTextDocument* doc = editor->document();
+        struct Frag { int from, to; bool match; };
+        QVector<Frag> frags;
+        for (QTextBlock b = doc->begin(); b.isValid(); b = b.next())
+            for (auto it = b.begin(); !it.atEnd(); ++it) {
+                const QTextFragment f = it.fragment();
+                if (f.isValid() && f.length() > 0)
+                    frags.append({ f.position(), f.position() + f.length(),
+                                   TrechoFont::familyOf(f.charFormat()) == here });
+            }
+        const int pos = editor->textCursor().position();
+        int at = -1;
+        for (int i = 0; i < frags.size(); ++i)
+            if (frags[i].match && frags[i].from < pos && pos <= frags[i].to) { at = i; break; }
+        if (at < 0)
+            for (int i = 0; i < frags.size(); ++i)
+                if (frags[i].match && frags[i].from <= pos && pos < frags[i].to) { at = i; break; }
+        if (at >= 0) {
+            int lo = at, hi = at;
+            // vizinho colado (ou separado só pela quebra de parágrafo)
+            while (lo > 0 && frags[lo - 1].match && frags[lo].from - frags[lo - 1].to <= 1) --lo;
+            while (hi + 1 < frags.size() && frags[hi + 1].match && frags[hi + 1].from - frags[hi].to <= 1) ++hi;
+            QTextCursor c(doc);
+            c.setPosition(frags[lo].from);
+            c.setPosition(frags[hi].to, QTextCursor::KeepAnchor);
+            c.mergeCharFormat(fmt);
+        }
+    }
+    // Com seleção: só ela. Sem seleção: o que for digitado daqui em diante.
+    editor->mergeCurrentCharFormat(fmt);
+    editor->setFocus();
+    syncInlineFormatButtons();
+}
+
 void MainWindow::setFontSize(qreal pt)
 {
     currentFontSize = pt;
@@ -5805,6 +5906,7 @@ void MainWindow::syncInlineFormatButtons()
         if (!curAlign) curAlign = editor->document()->defaultTextOption().alignment();
         if (!curAlign) curAlign = Qt::AlignLeft;
         toolbar->setCurrentAlignment(curAlign);
+        toolbar->setTrechoFontFamily(TrechoFont::familyOf(fmt));
     }
     if (selBoldBtn)      selBoldBtn->setChecked(b);
     if (selItalicBtn)    selItalicBtn->setChecked(i);
@@ -10268,7 +10370,8 @@ void MainWindow::runExport(const Exporter::Selection& sel)
     Exporter exporter(projectModel, projectRoot, exportDocStyle());
     QString err;
     bool nothing = false;
-    const bool ok = exporter.run(sel, this, &err, &nothing);
+    const bool ok = sel.formats.size() > 1 ? exporter.runMany(sel, this, &err, &nothing)
+                                           : exporter.run(sel, this, &err, &nothing);
     if (ok) {
         // Toast flutuante de sucesso (mesmo padrão da "Nova cena criada").
         if (editorContainer) {

@@ -1,4 +1,5 @@
 #include "Exporter.h"
+#include "TrechoFont.h"
 
 #include "BookSeams.h"
 #include "ProjectModel.h"
@@ -14,6 +15,7 @@
 #include "MapPinsStore.h"
 
 #include <QBuffer>
+#include <QRawFont>
 #include <QCoreApplication>
 #include <QSettings>
 #include <QApplication>
@@ -24,6 +26,7 @@
 #include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
+#include <QMessageBox>
 #include <QProgressDialog>
 #include <QFont>
 #include <QImage>
@@ -130,7 +133,47 @@ bool parseDataUrl(const QString& url, QString& mimeOut, QByteArray& bytesOut) {
 // passa por cima do CSS do livro: some o recuo, os parágrafos ganham vão de
 // página da web e o preto fixo pode sumir no modo noturno do leitor. Sobra só
 // o que é do texto: negrito, itálico, sublinhado, marcador, alinhamento.
-QString cleanBodyXhtml(const QString& body) {
+// Os arquivos de uma fonte que vem com o app, pra embutir no EPUB e no DOCX:
+// no máximo quatro (regular, negrito, itálico, negrito itálico). Prefere os
+// estáticos da pasta static/: o Word e muitos leitores de EPUB se perdem nos
+// "VariableFont". Fonte do sistema não tem arquivo aqui (vazio).
+struct EmbedFace { QString path; bool bold = false; bool italic = false; };
+QList<EmbedFace> bundledFaces(const QString& family)
+{
+    QStringList paths = TrechoFont::appFontFiles().value(family.toLower());
+    QStringList statics;
+    for (const QString& p : std::as_const(paths))
+        if (!p.contains(QLatin1String("VariableFont"), Qt::CaseInsensitive)) statics << p;
+    if (!statics.isEmpty()) paths = statics;
+    struct Pick { QString path; int weight = 0; int dist = 1 << 20; };
+    Pick picks[2][2];   // [itálico][negrito]
+    for (const QString& path : std::as_const(paths)) {
+        const QRawFont raw(path, 12);
+        if (!raw.isValid()) continue;
+        const int w = raw.weight();
+        const int italic = raw.style() == QFont::StyleNormal ? 0 : 1;
+        for (int bold = 0; bold < 2; ++bold) {
+            const int d = qAbs(w - (bold ? 700 : 400));
+            if (d < picks[italic][bold].dist) picks[italic][bold] = { path, w, d };
+        }
+    }
+    QList<EmbedFace> out;
+    QSet<QString> used;
+    for (int italic = 0; italic < 2; ++italic)
+        for (int bold = 0; bold < 2; ++bold) {
+            const Pick& pk = picks[italic][bold];
+            if (pk.path.isEmpty() || used.contains(pk.path)) continue;
+            if (bold && pk.weight < 600) continue;   // o "negrito" que é o próprio regular
+            used.insert(pk.path);
+            out.append({ pk.path, bold == 1, italic == 1 });
+        }
+    return out;
+}
+
+// O font-family sai de tudo, MENOS do trecho que a pessoa marcou com fonte
+// própria (TrechoFont.h): esse fica, sem a marca e com um genérico de reserva,
+// e o nome vai pra trechoFonts pra fonte poder ir junto no EPUB.
+QString cleanBodyXhtml(const QString& body, QSet<QString>* trechoFonts = nullptr) {
     static const QRegularExpression styleRe(QStringLiteral("\\sstyle=\"([^\"]*)\""));
     QString out;
     out.reserve(body.size());
@@ -144,6 +187,19 @@ QString cleanBodyXhtml(const QString& body) {
             const int colon = decl.indexOf(QChar(':'));
             if (colon < 0) continue;
             const QString prop = decl.left(colon).trimmed().toLower();
+            if (prop == QLatin1String("font-family") && decl.contains(TrechoFont::marker())) {
+                QString family;
+                for (QString f : decl.mid(colon + 1).split(QChar(','), Qt::SkipEmptyParts)) {
+                    f = f.trimmed();
+                    f.remove(QChar('\'')).remove(QChar('"'));
+                    if (!f.isEmpty() && f != TrechoFont::marker()) { family = f; break; }
+                }
+                if (!family.isEmpty()) {
+                    keep << QStringLiteral("font-family: '%1', serif").arg(family.toHtmlEscaped());
+                    if (trechoFonts) trechoFonts->insert(family);
+                }
+                continue;
+            }
             if (prop.startsWith(QLatin1String("margin")) || prop.startsWith(QLatin1String("-qt-"))
                 || prop == QLatin1String("text-indent") || prop == QLatin1String("color")
                 || prop == QLatin1String("font-family") || prop == QLatin1String("font-size"))
@@ -225,6 +281,35 @@ void Exporter::applyParagraphStyle(QTextDocument& doc, double bodyPointSize) con
         QFont f(m_style.fontFamily);
         f.setPointSizeF(target);
         doc.setDefaultFont(f);
+
+        // Fonte: o texto segue a do projeto (a padrão do documento, logo acima),
+        // menos o trecho com fonte própria (a carta, a mensagem; TrechoFont.h).
+        // Sem isto, um capítulo salvo quando o projeto tinha outra fonte saía
+        // com a antiga, e um texto colado do Word saía em Calibri.
+        struct Fix { int pos; int len; QTextCharFormat fmt; };
+        QVector<Fix> fixes;
+        const QStringList projectFamilies{ m_style.fontFamily };
+        for (QTextBlock blk = doc.begin(); blk.isValid(); blk = blk.next()) {
+            if (blk.userState() == kExportTitleBlock) continue;
+            for (QTextBlock::iterator it = blk.begin(); !it.atEnd(); ++it) {
+                const QTextFragment frag = it.fragment();
+                if (!frag.isValid() || frag.length() == 0) continue;
+                QTextCharFormat cf = frag.charFormat();
+                if (cf.isImageFormat() || TrechoFont::isTrecho(cf)) continue;
+                if (cf.fontFamilies().toStringList() == projectFamilies) continue;
+                // explícita, não apagada: o ODT não olha a fonte padrão do
+                // documento e escreveria a da interface (Segoe UI)
+                cf.clearProperty(QTextFormat::FontFamily);
+                cf.setFontFamilies(projectFamilies);
+                fixes.append({ frag.position(), frag.length(), cf });
+            }
+        }
+        for (const Fix& fx : std::as_const(fixes)) {
+            QTextCursor fc(&doc);
+            fc.setPosition(fx.pos);
+            fc.setPosition(fx.pos + fx.len, QTextCursor::KeepAnchor);
+            fc.setCharFormat(fx.fmt);
+        }
     }
 
     if (bodyPointSize > 0 && m_style.fontSize > 0) {
@@ -416,14 +501,17 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
     // A ordem dos filhos de <w:rPr> é fixada pelo schema OOXML (CT_RPr):
     // rFonts → b → i → strike → sz/szCs → u → shd. Fora de ordem, Word tolera
     // mas LibreOffice/Google Docs recusam o arquivo.
+    QSet<QString> usedFamilies;   // pra embutir as que vêm com o app (fontTable)
     auto runPropsXml = [&](const QTextCharFormat& f) -> QString {
         QString p;
         const QFont fnt = f.font();
         if (f.hasProperty(QTextFormat::FontFamilies)) {
             const QStringList fams = f.fontFamilies().toStringList();
-            if (!fams.isEmpty())
+            if (!fams.isEmpty()) {
                 p += QStringLiteral("<w:rFonts w:ascii=\"%1\" w:hAnsi=\"%1\" w:cs=\"%1\"/>")
                          .arg(escXml(fams.first()));
+                usedFamilies.insert(fams.first());
+            }
         }
         if (fnt.bold())      p += QStringLiteral("<w:b/>");
         if (fnt.italic())    p += QStringLiteral("<w:i/>");
@@ -621,6 +709,51 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         + QStringLiteral("</w:sectPr>"
         "</w:body></w:document>\n");
 
+    // ── Fontes embutidas ──
+    // As fontes que vêm com o Qenna não estão instaladas no Windows de quem
+    // abre o DOCX (o app carrega só pra ele): sem embutir, o Word troca a
+    // fonte do livro e a da carta por outra (achado do Pe, 08/12/2026). É o
+    // mesmo "Inserir fontes no arquivo" do Word: o arquivo vai ofuscado
+    // (.odttf, os 32 primeiros bytes XOR com a chave da fontTable, ECMA-376
+    // 17.8.1). Fonte do sistema (Courier New, Calibri) fica só no nome.
+    usedFamilies.insert(defFamily);
+    QString fontTableBody, fontRels;
+    QList<QPair<QString, QByteArray>> fontParts;   // word/fonts/... → bytes
+    {
+        QStringList fams(usedFamilies.begin(), usedFamilies.end());
+        fams.sort(Qt::CaseInsensitive);
+        int n = 0;
+        for (const QString& fam : std::as_const(fams)) {
+            QString embeds[4];   // regular, bold, italic, boldItalic (ordem do schema)
+            for (const EmbedFace& face : bundledFaces(fam)) {
+                QFile ff(face.path);
+                if (!ff.open(QIODevice::ReadOnly)) continue;
+                QByteArray data = ff.readAll();
+                if (data.size() < 32) continue;
+                const QUuid key = QUuid::createUuid();
+                QByteArray kb = QByteArray::fromHex(key.toString(QUuid::Id128).toLatin1());
+                std::reverse(kb.begin(), kb.end());
+                for (int i = 0; i < 32; ++i) data[i] = char(data[i] ^ kb[i % 16]);
+                ++n;
+                const QString rId = QStringLiteral("rIdFont%1").arg(n);
+                const QString part = QStringLiteral("fonts/font%1.odttf").arg(n);
+                fontParts.append({ QStringLiteral("word/") + part, data });
+                fontRels += QStringLiteral("<Relationship Id=\"%1\" "
+                    "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/font\" "
+                    "Target=\"%2\"/>").arg(rId, part);
+                const int slot = (face.italic ? 2 : 0) + (face.bold ? 1 : 0);
+                static const char* const tags[4] = { "embedRegular", "embedBold", "embedItalic", "embedBoldItalic" };
+                embeds[slot] = QStringLiteral("<w:%1 r:id=\"%2\" w:fontKey=\"%3\"/>")
+                    .arg(QLatin1String(tags[slot]), rId, key.toString(QUuid::WithBraces).toUpper());
+            }
+            const QString all = embeds[0] + embeds[1] + embeds[2] + embeds[3];
+            if (!all.isEmpty())
+                fontTableBody += QStringLiteral("<w:font w:name=\"%1\">").arg(escXml(fam)) + all
+                               + QStringLiteral("</w:font>");
+        }
+    }
+    const bool hasFonts = !fontParts.isEmpty();
+
     // ── document.xml.rels: estilos (rId1) + imagens ──
     QString rels =
         QStringLiteral("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
@@ -636,6 +769,13 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         rels += QStringLiteral("<Relationship Id=\"rIdHdr\" "
             "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/header\" "
             "Target=\"header1.xml\"/>");
+    if (hasFonts)
+        rels += QStringLiteral("<Relationship Id=\"rIdFonts\" "
+            "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable\" "
+            "Target=\"fontTable.xml\"/>"
+            "<Relationship Id=\"rIdSettings\" "
+            "Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings\" "
+            "Target=\"settings.xml\"/>");
     rels += QStringLiteral("</Relationships>\n");
 
     // ── Empacota ──
@@ -658,6 +798,12 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         + (!hasHeader ? QString() : QStringLiteral(
             "<Override PartName=\"/word/header1.xml\" "
             "ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml\"/>"))
+        + (!hasFonts ? QString() : QStringLiteral(
+            "<Default Extension=\"odttf\" ContentType=\"application/vnd.openxmlformats-officedocument.obfuscatedFont\"/>"
+            "<Override PartName=\"/word/fontTable.xml\" "
+            "ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml\"/>"
+            "<Override PartName=\"/word/settings.xml\" "
+            "ContentType=\"application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml\"/>"))
         + QStringLiteral("</Types>\n")).toUtf8());
     zip.addFile(QStringLiteral("_rels/.rels"), QByteArrayLiteral(
         "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
@@ -695,6 +841,24 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
     zip.addFile(QStringLiteral("word/document.xml"), document.toUtf8());
     zip.addFile(QStringLiteral("word/styles.xml"), styles.toUtf8());
     zip.addFile(QStringLiteral("word/_rels/document.xml.rels"), rels.toUtf8());
+    if (hasFonts) {
+        zip.addFile(QStringLiteral("word/fontTable.xml"), (QStringLiteral(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
+            "<w:fonts xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" "
+            "xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\">")
+            + fontTableBody + QStringLiteral("</w:fonts>\n")).toUtf8());
+        zip.addFile(QStringLiteral("word/_rels/fontTable.xml.rels"), (QStringLiteral(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
+            "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">")
+            + fontRels + QStringLiteral("</Relationships>\n")).toUtf8());
+        // Sem o embedTrueTypeFonts o Word ignora as fontes que vieram no arquivo.
+        zip.addFile(QStringLiteral("word/settings.xml"), QByteArrayLiteral(
+            "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n"
+            "<w:settings xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\">"
+            "<w:embedTrueTypeFonts/></w:settings>\n"));
+        for (const auto& fp : std::as_const(fontParts))
+            zip.addFile(fp.first, fp.second, /*compress=*/true);
+    }
     for (const Img& im : images)
         zip.addFile(QStringLiteral("word/") + im.path, im.bytes, /*compress=*/false);
     return zip.finish();
@@ -1964,7 +2128,7 @@ QString Exporter::itemBodyXhtml(const QString& rawHtml, bool includeMarkers,
                  QStringLiteral("<br/>"));
     body.replace(QRegularExpression(QStringLiteral("<hr>"), QRegularExpression::CaseInsensitiveOption),
                  QStringLiteral("<hr/>"));
-    return cleanBodyXhtml(body);
+    return cleanBodyXhtml(body, &m_epubTrechoFonts);
 }
 
 const Manuscript* Exporter::singleManuscriptInSelection(const Selection& sel) const {
@@ -2150,6 +2314,7 @@ QByteArray Exporter::buildEpub(const Selection& sel) const {
     QStringList imageMimes;
     int imgCounter = 0;
     int counter = 0;
+    m_epubTrechoFonts.clear();
 
     // Capítulos (com a abertura no estilo do editor e a capitular) e depois
     // os documentos de gaveta, na ordem do livro.
@@ -2235,7 +2400,32 @@ QByteArray Exporter::buildEpub(const Selection& sel) const {
     }
 
     // ── CSS ──
-    const QString css = epubCss();
+    QString css = epubCss();
+
+    // ── Fontes dos trechos com fonte própria ──
+    // Só as que vêm com o app (OFL, pode embutir). Fonte do sistema fica só no
+    // nome: o leitor usa se tiver, senão cai na serifada dele. Por família, no
+    // máximo quatro arquivos: o regular, o negrito e os itálicos dos dois.
+    QList<QPair<QString, QByteArray>> fontFiles;   // OEBPS/fonts/... → bytes
+    QStringList fontMimes;
+    {
+        QStringList fams(m_epubTrechoFonts.begin(), m_epubTrechoFonts.end());
+        fams.sort(Qt::CaseInsensitive);
+        int fontCounter = 0;
+        for (const QString& fam : std::as_const(fams)) {
+            for (const EmbedFace& face : bundledFaces(fam)) {
+                QFile f(face.path);
+                if (!f.open(QIODevice::ReadOnly)) continue;
+                const bool otf = face.path.endsWith(QLatin1String(".otf"), Qt::CaseInsensitive);
+                const QString file = QStringLiteral("fonts/font%1.%2").arg(++fontCounter).arg(otf ? QLatin1String("otf") : QLatin1String("ttf"));
+                fontFiles.append({ file, f.readAll() });
+                fontMimes.append(otf ? QStringLiteral("font/otf") : QStringLiteral("font/ttf"));
+                css += QStringLiteral("@font-face { font-family: '%1'; src: url(%2); font-weight: %3; font-style: %4; }\n")
+                    .arg(fam, file, face.bold ? QStringLiteral("bold") : QStringLiteral("normal"),
+                         face.italic ? QStringLiteral("italic") : QStringLiteral("normal"));
+            }
+        }
+    }
 
     // ── Monta os XMLs ──
     QString manifest, spine, navList, ncxNav;
@@ -2251,6 +2441,10 @@ QByteArray Exporter::buildEpub(const Selection& sel) const {
     for (int i = 0; i < images.size(); ++i) {
         manifest += QStringLiteral("    <item id=\"bimg_%1\" href=\"%2\" media-type=\"%3\"/>\n")
             .arg(QString::number(i + 1), images.at(i).first, imageMimes.at(i));
+    }
+    for (int i = 0; i < fontFiles.size(); ++i) {
+        manifest += QStringLiteral("    <item id=\"font_%1\" href=\"%2\" media-type=\"%3\"/>\n")
+            .arg(QString::number(i + 1), fontFiles.at(i).first, fontMimes.at(i));
     }
     if (hasCover) {
         manifest += QStringLiteral("    <item id=\"cover-image\" href=\"%1\" media-type=\"%2\" properties=\"cover-image\"/>\n")
@@ -2335,6 +2529,8 @@ QByteArray Exporter::buildEpub(const Selection& sel) const {
         zip.addFile(QStringLiteral("OEBPS/") + it.filename, pageXhtml(it.title, it.body, it.opening).toUtf8());
     for (const auto& img : images)
         zip.addFile(QStringLiteral("OEBPS/") + img.first, img.second, /*compress=*/false);
+    for (const auto& ff : fontFiles)
+        zip.addFile(QStringLiteral("OEBPS/") + ff.first, ff.second, /*compress=*/false);
     if (hasCover) {
         zip.addFile(QStringLiteral("OEBPS/") + coverFilename, coverBytes, /*compress=*/false);
         const QString coverPage =
@@ -2449,6 +2645,115 @@ bool Exporter::run(const Selection& sel, QWidget* dialogParent,
     f.write(zipBytes);
     f.close();
     return true;
+}
+
+bool Exporter::runMany(const Selection& sel, QWidget* dialogParent,
+                       QString* error, bool* nothingExported) {
+    if (nothingExported) *nothingExported = false;
+    QList<Format> fmts = sel.formats;
+    if (fmts.size() <= 1) {
+        Selection one = sel;
+        if (!fmts.isEmpty()) one.format = fmts.first();
+        one.formats.clear();
+        return run(one, dialogParent, error, nothingExported);
+    }
+
+    auto label = [](Format f) {
+        return f == Format::Fountain ? QStringLiteral("Fountain") : formatExt(f).toUpper();
+    };
+
+    // Destino PRIMEIRO, uma vez só: quem marcou três formatos escolhe a pasta
+    // e o nome e pode ir tomar um café enquanto a fila anda.
+    QString base = safeName(m_model ? m_model->projectName() : QString());
+    if (const Manuscript* solo = singleManuscriptInSelection(sel); solo && sel.itemIds.isEmpty())
+        base = safeName(m_model->manuscriptEffectiveTitle(solo->id));
+    QStringList labels, patterns;
+    for (Format f : std::as_const(fmts)) {
+        labels << label(f);
+        patterns << QStringLiteral("*.") + formatExt(f);
+    }
+    const QString filter = subTr(QT_TRANSLATE_NOOP("Exporter", "Arquivos %1 (%2)"))
+        .arg(labels.join(QStringLiteral(" + ")), patterns.join(QLatin1Char(' ')));
+    const QString chosen = QFileDialog::getSaveFileName(
+        dialogParent,
+        subTr(QT_TRANSLATE_NOOP("Exporter", "Exportar em %1")).arg(labels.join(QStringLiteral(", "))),
+        base + QStringLiteral(".") + formatExt(fmts.first()), filter);
+    if (chosen.isEmpty()) return false;   // cancelado
+    // O nome escolhido, sem a extensão (vale pra todos os formatos)
+    QString stem = chosen;
+    {
+        const QFileInfo fi(chosen);
+        for (Format f : std::as_const(fmts))
+            if (fi.suffix().compare(formatExt(f), Qt::CaseInsensitive) == 0) {
+                stem = fi.absolutePath() + QLatin1Char('/') + fi.completeBaseName();
+                break;
+            }
+    }
+
+    // Gera e grava um formato por vez.
+    QProgressDialog progress(QString(), QString(), 0, fmts.size(), dialogParent);
+    progress.setWindowTitle(subTr(QT_TRANSLATE_NOOP("Exporter", "Exportando")));
+    progress.setWindowModality(Qt::ApplicationModal);
+    progress.setCancelButton(nullptr);
+    progress.setMinimumDuration(0);
+    progress.setAutoClose(false);
+    QStringList written, failed;
+    bool askedOverwrite = false;
+    for (int i = 0; i < fmts.size(); ++i) {
+        const Format f = fmts.at(i);
+        progress.setLabelText(subTr(QT_TRANSLATE_NOOP("Exporter",
+            "Exportando %1 (%2 de %3)… Esse processo pode levar alguns instantes.\n"
+            "Não encerre o programa caso ele pare de responder."))
+            .arg(label(f)).arg(i + 1).arg(fmts.size()));
+        progress.setValue(i);
+        progress.show();
+        QApplication::processEvents();
+
+        Selection one = sel;
+        one.format = f;
+        one.formats.clear();
+        const QList<OutFile> files = buildFiles(one);
+        if (files.isEmpty()) continue;   // ex.: Fountain com só gaveta marcada
+
+        QString dest;
+        QByteArray bytes;
+        if (files.size() == 1) {
+            dest = stem + QStringLiteral(".") + formatExt(f);
+            bytes = files.first().bytes;
+        } else {
+            ZipWriter zip;
+            for (const OutFile& of : files) zip.addFile(of.path, of.bytes);
+            bytes = zip.finish();
+            dest = stem + QStringLiteral(" (") + label(f) + QStringLiteral(").zip");
+        }
+        // O diálogo já perguntou pelo arquivo que a pessoa escolheu; os outros
+        // nomes ela não viu. Se algum já existe, pergunta uma vez por todos.
+        if (dest != chosen && QFileInfo::exists(dest) && !askedOverwrite) {
+            askedOverwrite = true;
+            progress.hide();
+            const auto ans = QMessageBox::question(dialogParent,
+                subTr(QT_TRANSLATE_NOOP("Exporter", "Exportar")),
+                subTr(QT_TRANSLATE_NOOP("Exporter",
+                    "Já existe um arquivo com esse nome na pasta (%1). Substituir os que já existirem?"))
+                    .arg(QFileInfo(dest).fileName()));
+            if (ans != QMessageBox::Yes) break;
+            progress.show();
+        }
+        QFile out(dest);
+        if (out.open(QIODevice::WriteOnly)) {
+            out.write(bytes);
+            out.close();
+            written << QFileInfo(dest).fileName();
+        } else {
+            failed << QFileInfo(dest).fileName();
+        }
+    }
+    progress.setValue(fmts.size());
+
+    if (!failed.isEmpty() && error)
+        *error = subTr(QT_TRANSLATE_NOOP("Exporter", "Não foi possível gravar: %1")).arg(failed.join(QStringLiteral(", ")));
+    if (written.isEmpty() && failed.isEmpty() && !askedOverwrite && nothingExported) *nothingExported = true;
+    return !written.isEmpty() && failed.isEmpty();
 }
 
 // ─────────────────────────── Prévia do painel ───────────────────────────

@@ -2,6 +2,7 @@
 #include "PerfProbe.h"
 #include "carto/CartoGl.h"
 #include "AppPaths.h"
+#include "TrechoFont.h"
 #include <QCoreApplication>
 #include <QDir>
 #include <QDirIterator>
@@ -341,6 +342,7 @@ QStringList registerCustomFonts()
             for (const QString &family : QFontDatabase::applicationFontFamilies(id)) {
                 if (kOpticalSizeRe.match(family).hasMatch()) continue;
                 families.insert(family);
+                TrechoFont::appFontFiles()[family.toLower()].append(path);
             }
         }
     }

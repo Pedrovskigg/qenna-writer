@@ -53,6 +53,13 @@ private:
     Exporter::Selection currentSelection() const;
     Exporter::Format currentFormat() const;
     void selectFormat(const QString& f);
+    // Vários formatos de uma vez (08/12/2026): os botões ligam e desligam,
+    // sempre fica pelo menos um. m_format é o que a prévia mostra (o último
+    // ligado); m_formats, todos os que vão sair.
+    void toggleFormat(const QString& f);
+    void applyFormats();
+    QList<Exporter::Format> selectedFormats() const;
+    static Exporter::Format formatOf(const QString& f);
     void setSingleDocument(bool single);
     // Liga/desliga as opções conforme formato e modo (o formato de editora só
     // existe em página fixa e num arquivo só; o roteiro troca por numerar as
@@ -87,6 +94,8 @@ private:
     QLabel* m_navLabel = nullptr;
 
     QList<QPushButton*> m_formatBtns;
+    class QMenu* m_moreMenu = nullptr;     // roteiro: ODT e EPUB no "Mais"
+    QLabel* m_formatHint = nullptr;
     QPushButton* m_pickBtn = nullptr;
     QLabel* m_pickText = nullptr;
     QLabel* m_pickCaret = nullptr;
@@ -124,6 +133,7 @@ private:
 
     Exporter::SubmissionInfo m_submission;
     QString m_format = QStringLiteral("pdf");
+    QStringList m_formats{ QStringLiteral("pdf") };
     bool m_single = true;
     bool m_listOpen = false;
     int m_totalLeaves = 0;

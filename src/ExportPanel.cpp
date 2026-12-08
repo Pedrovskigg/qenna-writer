@@ -183,6 +183,8 @@ ExportPanel::ExportPanel(ProjectModel* model, QWidget* parent)
     }
     const bool screenplay = m_model && m_model->isScreenplay();
     m_format = QSettings().value(QStringLiteral("ui/exportFormat"), QStringLiteral("pdf")).toString();
+    m_formats = QSettings().value(QStringLiteral("ui/exportFormats")).toStringList();
+    if (!m_formats.contains(m_format)) m_formats.append(m_format);
 
     auto* root = new QHBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
@@ -362,24 +364,31 @@ ExportPanel::ExportPanel(ProjectModel* model, QWidget* parent)
         for (const QString& f : fronts) {
             auto* b = tabBtn(f == QLatin1String("fountain") ? QStringLiteral("Fountain") : f.toUpper(), w);
             b->setProperty("fmt", f);
-            connect(b, &QPushButton::clicked, this, [this, f]() { selectFormat(f); });
+            connect(b, &QPushButton::clicked, this, [this, f]() { toggleFormat(f); });
             m_formatBtns.append(b);
             h->addWidget(b);
         }
         if (screenplay) {
             auto* more = tabBtn(tr("Mais") + QStringLiteral(" ▾"), w);
             more->setProperty("fmt", QStringLiteral("more"));
-            auto* menu = new QMenu(more);
-            for (const QString& f : { QStringLiteral("odt"), QStringLiteral("epub") })
-                menu->addAction(f.toUpper(), this, [this, f]() { selectFormat(f); });
-            connect(more, &QPushButton::clicked, this, [this, more, menu]() {
-                more->setChecked(m_format == QLatin1String("odt") || m_format == QLatin1String("epub"));
-                menu->popup(more->mapToGlobal(QPoint(0, more->height())));
+            m_moreMenu = new QMenu(more);
+            for (const QString& f : { QStringLiteral("odt"), QStringLiteral("epub") }) {
+                QAction* a = m_moreMenu->addAction(f.toUpper(), this, [this, f]() { toggleFormat(f); });
+                a->setCheckable(true);
+                a->setData(f);
+            }
+            connect(more, &QPushButton::clicked, this, [this, more]() {
+                applyFormats();   // o clique inverteu o "checked" do botão; devolve
+                m_moreMenu->popup(more->mapToGlobal(QPoint(0, more->height())));
             });
             m_formatBtns.append(more);
             h->addWidget(more);
         }
         v->addWidget(w);
+        m_formatHint = new QLabel(side);
+        m_formatHint->setObjectName(QStringLiteral("exportHint"));
+        m_formatHint->setWordWrap(true);
+        v->addWidget(m_formatHint);
     }
 
     // O que vai: um seletor; a lista abre só quando pedida.
@@ -598,26 +607,77 @@ Exporter::Format ExportPanel::currentFormat() const {
     return Exporter::Format::Odt;
 }
 
+Exporter::Format ExportPanel::formatOf(const QString& f) {
+    if (f == QLatin1String("pdf"))  return Exporter::Format::Pdf;
+    if (f == QLatin1String("epub")) return Exporter::Format::Epub;
+    if (f == QLatin1String("docx")) return Exporter::Format::Docx;
+    if (f == QLatin1String("fountain")) return Exporter::Format::Fountain;
+    return Exporter::Format::Odt;
+}
+
+// Na ordem da fila: PDF, DOCX, EPUB, ODT, Fountain.
+QList<Exporter::Format> ExportPanel::selectedFormats() const {
+    QList<Exporter::Format> out;
+    for (const QString& f : { QStringLiteral("pdf"), QStringLiteral("docx"), QStringLiteral("epub"),
+                              QStringLiteral("odt"), QStringLiteral("fountain") })
+        if (m_formats.contains(f)) out.append(formatOf(f));
+    return out;
+}
+
 void ExportPanel::selectFormat(const QString& f) {
+    if (!m_formats.contains(f)) m_formats.append(f);
+    m_format = f;
+    applyFormats();
+}
+
+void ExportPanel::toggleFormat(const QString& f) {
+    if (m_formats.contains(f)) {
+        if (m_formats.size() == 1) { applyFormats(); return; }   // sempre fica um
+        m_formats.removeAll(f);
+        if (m_format == f) m_format = m_formats.last();
+    } else {
+        m_formats.append(f);
+        m_format = f;           // a prévia vai pro que acabou de ligar
+    }
+    applyFormats();
+}
+
+void ExportPanel::applyFormats() {
     const bool screenplay = m_model && m_model->isScreenplay();
     const QStringList valid = screenplay
         ? QStringList{ QStringLiteral("pdf"), QStringLiteral("docx"), QStringLiteral("fountain"), QStringLiteral("odt"), QStringLiteral("epub") }
         : QStringList{ QStringLiteral("pdf"), QStringLiteral("docx"), QStringLiteral("epub"), QStringLiteral("odt") };
-    m_format = valid.contains(f) ? f : QStringLiteral("pdf");
+    QStringList kept;
+    for (const QString& f : std::as_const(m_formats))
+        if (valid.contains(f) && !kept.contains(f)) kept.append(f);
+    if (kept.isEmpty()) kept.append(QStringLiteral("pdf"));
+    m_formats = kept;
+    if (!m_formats.contains(m_format)) m_format = m_formats.last();
     QSettings().setValue(QStringLiteral("ui/exportFormat"), m_format);
+    QSettings().setValue(QStringLiteral("ui/exportFormats"), m_formats);
     for (QPushButton* b : std::as_const(m_formatBtns)) {
         const QString bf = b->property("fmt").toString();
         if (bf == QLatin1String("more")) {
-            const bool inMore = (m_format == QLatin1String("odt") || m_format == QLatin1String("epub"));
-            b->setChecked(inMore);
-            b->setText((inMore ? m_format.toUpper() : tr("Mais")) + QStringLiteral(" ▾"));
+            QStringList inMore;
+            for (const QString& f : { QStringLiteral("odt"), QStringLiteral("epub") })
+                if (m_formats.contains(f)) inMore << f.toUpper();
+            b->setChecked(!inMore.isEmpty());
+            b->setText((inMore.isEmpty() ? tr("Mais") : inMore.join(QStringLiteral(" + "))) + QStringLiteral(" ▾"));
         } else {
-            b->setChecked(bf == m_format);
+            b->setChecked(m_formats.contains(bf));
         }
     }
+    if (m_moreMenu)
+        for (QAction* a : m_moreMenu->actions()) a->setChecked(m_formats.contains(a->data().toString()));
+    if (m_formatHint)
+        m_formatHint->setText(m_formats.size() == 1
+            ? tr("Dá pra marcar mais de um: sai um arquivo de cada, de uma vez.")
+            : tr("A prévia mostra o %1. Clique de novo num formato pra tirar.").arg(
+                  m_format == QLatin1String("fountain") ? QStringLiteral("Fountain") : m_format.toUpper()));
     m_page = 0;
     refreshOptions();
     recomputeCount();
+    schedulePreview();
 }
 
 void ExportPanel::setSingleDocument(bool single) {
@@ -632,17 +692,25 @@ void ExportPanel::setSingleDocument(bool single) {
 
 void ExportPanel::refreshOptions() {
     const bool screenplay = m_model && m_model->isScreenplay();
-    const bool paged = (m_format != QLatin1String("epub"));
-    const bool fountain = (m_format == QLatin1String("fountain"));
+    // Com vários formatos: a prévia segue o formato mostrado (m_format); as
+    // opções valem se algum dos marcados usa.
+    const bool hasEpub = m_formats.contains(QStringLiteral("epub"));
+    const bool hasFountain = m_formats.contains(QStringLiteral("fountain"));
+    const bool anyPage = m_formats.contains(QStringLiteral("pdf")) || m_formats.contains(QStringLiteral("docx"))
+                      || m_formats.contains(QStringLiteral("odt"));
+    const bool paged = anyPage || hasFountain;              // algum que não é EPUB
+    const bool fountain = hasFountain && !anyPage && !hasEpub;   // só Fountain
+    const bool shownPaged = (m_format != QLatin1String("epub"));
+    const bool shownFountain = (m_format == QLatin1String("fountain"));
 
     // EPUB: a prévia vira o leitor, com a barra e a trilha; a capitular e a
     // prévia grande só valem nele.
-    const bool epub = !paged;
+    const bool epub = !shownPaged;
     if (m_ebookTools) m_ebookTools->setVisible(epub);
     if (m_ebookStrip) m_ebookStrip->setVisible(epub);
     if (m_view) m_view->setVisible(!epub);
     if (m_ebookView) m_ebookView->setVisible(epub);
-    if (m_dropCapRow) m_dropCapRow->setVisible(epub);
+    if (m_dropCapRow) m_dropCapRow->setVisible(hasEpub);
     if (m_bigGroup) m_bigGroup->setVisible(epub);
 
     // EPUB sai sempre num arquivo só; Fountain não leva marcador.
@@ -650,6 +718,8 @@ void ExportPanel::refreshOptions() {
     if (m_separateBtn) m_separateBtn->setEnabled(paged);
     if (m_markersSwitch) m_markersSwitch->setEnabled(!fountain);
     if (m_bibleBtn) {
+        // a bíblia sai no formato mostrado na prévia
+        const bool paged = shownPaged, fountain = shownFountain;
         m_bibleBtn->setEnabled(paged && !fountain);
         m_bibleBtn->setToolTip(paged && !fountain
             ? tr("Um documento só com gavetas, fichas, vínculos, glossário, territórios, sistemas do mundo "
@@ -658,7 +728,7 @@ void ExportPanel::refreshOptions() {
     }
 
     if (screenplay) {
-        const bool on = paged && !fountain;
+        const bool on = anyPage;
         m_editorGroup->setVisible(true);
         m_editorSwitch->setEnabled(on);
         if (!on) { const QSignalBlocker b(m_editorSwitch); m_editorSwitch->setChecked(false); }
@@ -675,6 +745,7 @@ void ExportPanel::refreshOptions() {
     }
 
     // No EPUB o formato de editora não existe (o texto reflui): some o grupo.
+    // (Com EPUB e PDF marcados, vale só pro PDF.)
     m_editorGroup->setVisible(paged);
     const bool usable = paged && m_single;
     m_editorSwitch->setEnabled(usable);
@@ -687,7 +758,7 @@ void ExportPanel::refreshOptions() {
         hint = tr("Não vale no EPUB: o texto reflui, não tem página fixa.");
     else if (!m_single)
         hint = tr("Pede um arquivo só: as páginas são numeradas do manuscrito inteiro.");
-    else if (on && m_format == QLatin1String("odt"))
+    else if (on && m_formats.contains(QStringLiteral("odt")))
         { hint = tr("Em ODT o cabeçalho corrido não sai; pra mandar de verdade, use DOCX ou PDF."); warn = true; }
     else if (on && m_submission.legalName.trimmed().isEmpty())
         { hint = tr("Falta preencher os dados do autor."); warn = true; }
@@ -903,7 +974,7 @@ void ExportPanel::setListOpen(bool open) {
 void ExportPanel::refreshPickLabel() {
     if (!m_pickText) return;
     const Exporter::Selection sel = currentSelection();
-    const bool fountain = (m_format == QLatin1String("fountain"));
+    const bool fountain = m_formats == QStringList{ QStringLiteral("fountain") };
     const int items = fountain ? 0 : sel.itemIds.size();
     const int chs = sel.chapterIds.size();
     QString text;
@@ -932,8 +1003,8 @@ void ExportPanel::refreshPickLabel() {
 void ExportPanel::refreshSummary() {
     if (!m_summary) return;
     const Exporter::Selection sel = currentSelection();
-    const bool fountain = (m_format == QLatin1String("fountain"));
-    const bool epub = (m_format == QLatin1String("epub"));
+    const bool fountain = m_formats == QStringList{ QStringLiteral("fountain") };
+    const bool epub = m_formats == QStringList{ QStringLiteral("epub") };
     const int items = fountain ? 0 : sel.itemIds.size();
     QSet<QString> ms;
     QString firstMs;
@@ -947,13 +1018,36 @@ void ExportPanel::refreshSummary() {
         ++it;
     }
     const int chs = sel.chapterIds.size();
-    const int files = epub ? ((chs || items) ? 1 : 0) : (m_single ? ms.size() : chs) + items;
+    // Quantos arquivos cada formato rende (Fountain não leva gaveta; EPUB é um só).
+    auto filesFor = [&](const QString& f) {
+        const int its = f == QLatin1String("fountain") ? 0 : sel.itemIds.size();
+        if (f == QLatin1String("epub")) return (chs || its) ? 1 : 0;
+        return (m_single ? int(ms.size()) : chs) + its;
+    };
+    int files = 0;
+    for (const QString& f : std::as_const(m_formats)) files += filesFor(f);
     if (m_exportBtn) m_exportBtn->setEnabled(files > 0);
     if (files == 0) { m_summary->setText(tr("Nada escolhido ainda.")); return; }
+    if (m_formats.size() == 1) files = filesFor(m_formats.first());
 
     const QString ext = fountain ? QStringLiteral("fountain") : m_format;
     QString line1;
-    if (files == 1) {
+    if (m_formats.size() > 1) {
+        // Vários formatos: um pedaço por formato, na ordem da fila.
+        QString name;
+        if (chs) { name = m_model->manuscriptEffectiveTitle(firstMs); if (name.isEmpty()) name = tr("Manuscrito"); }
+        else name = tr("Documento");
+        QStringList outs;
+        for (Exporter::Format fmt : selectedFormats()) {
+            const QString f = Exporter::formatExt(fmt);
+            const int n = filesFor(f);
+            if (n == 0) continue;
+            const QString label = f == QLatin1String("fountain") ? QStringLiteral("Fountain") : f.toUpper();
+            outs << (n == 1 ? QStringLiteral("<b>%1.%2</b>").arg(name.toHtmlEscaped(), f)
+                            : tr("%1 num .zip").arg(QStringLiteral("<b>%1</b>").arg(tr("%1 arquivos %2").arg(n).arg(label))));
+        }
+        line1 = tr("Saem %1").arg(outs.join(QStringLiteral(" + ")));
+    } else if (files == 1) {
         QString name;
         if (chs) {
             name = m_model->manuscriptEffectiveTitle(firstMs);
@@ -985,6 +1079,7 @@ void ExportPanel::refreshSummary() {
 Exporter::Selection ExportPanel::currentSelection() const {
     Exporter::Selection sel;
     sel.format = currentFormat();
+    sel.formats = selectedFormats();
     sel.manuscriptMode = m_single ? Exporter::ManuscriptMode::SingleDocument
                                   : Exporter::ManuscriptMode::SeparateChapters;
     sel.includeMarkers = !m_markersSwitch || m_markersSwitch->isChecked();

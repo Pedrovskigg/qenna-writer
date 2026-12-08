@@ -180,6 +180,9 @@ private:
     void positionGlobalSearchPanel();
 
     void setFontFamily(const QString &family);
+    // Fonte só do trecho selecionado (ou do que for digitado daqui em diante);
+    // vazio devolve o trecho pra fonte do projeto. Ver TrechoFont.h.
+    void setTrechoFont(const QString &family);
     void setFontSize(qreal pt);
     void setLineHeight(int percent);
     void applyProjectTypeDefaults();

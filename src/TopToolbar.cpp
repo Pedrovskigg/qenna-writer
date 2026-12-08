@@ -357,13 +357,18 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     fontPicker = new FontPickerPopup(this);
     connect(fontPicker, &FontPickerPopup::fontSelected, this, [this](const QString &family) {
         currentFontFamily = family;
-        if (isVertical()) fontButton->setToolTip(family);
-        else { fontButton->setText(family); applyFontButtonStyle(); }
+        refreshFontButtonLabel();
         emit fontFamilyChanged(family);
+    });
+    connect(fontPicker, &FontPickerPopup::trechoFontSelected, this, [this](const QString &family) {
+        emit trechoFontChanged(family);
     });
     connect(fontButton, &QToolButton::clicked, this, [this]() {
         if (!fontPicker) return;
-        fontPicker->setFontFamilies(fontFamilies, currentFontFamily);
+        const FontScope scope = m_fontScopeProbe ? m_fontScopeProbe() : FontScope();
+        fontPicker->setScope(scope.available, scope.hasSelection, currentFontFamily, scope.trechoFamily);
+        fontPicker->setFontFamilies(fontFamilies,
+            scope.available && !scope.trechoFamily.isEmpty() ? scope.trechoFamily : currentFontFamily);
         const QRect anchor(fontButton->mapToGlobal(QPoint(0, 0)), fontButton->size());
         fontPicker->showNear(anchor, m_barSide);
     });
@@ -949,16 +954,14 @@ void TopToolbar::applyTypographyButtonMode()
         if (vertical) {
             fontButton->setToolButtonStyle(Qt::ToolButtonIconOnly);
             fontButton->setText(QString());
-            fontButton->setToolTip(currentFontFamily);
+            refreshFontButtonLabel();
         } else {
             // Solta o tamanho fixo que o modo lateral impôs — no topo a largura
             // é livre, ela acompanha o nome da fonte.
             fontButton->setMinimumSize(0, 0);
             fontButton->setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
             fontButton->setToolButtonStyle(Qt::ToolButtonTextOnly);
-            fontButton->setToolTip(QString());
-            fontButton->setText(currentFontFamily);
-            applyFontButtonStyle();
+            refreshFontButtonLabel();
         }
     }
 
@@ -1664,8 +1667,31 @@ void TopToolbar::setFontFamilies(const QStringList &families, const QString &cur
 {
     fontFamilies = families;
     currentFontFamily = current;
-    if (isVertical()) fontButton->setToolTip(currentFontFamily);
-    else { fontButton->setText(currentFontFamily); applyFontButtonStyle(); }
+    refreshFontButtonLabel();
+}
+
+void TopToolbar::setTrechoFontFamily(const QString &family)
+{
+    if (family == m_trechoFontFamily) return;
+    m_trechoFontFamily = family;
+    refreshFontButtonLabel();
+}
+
+// O botão mostra a fonte de onde o cursor está: a do trecho, se ele tiver uma
+// própria, senão a do projeto.
+void TopToolbar::refreshFontButtonLabel()
+{
+    if (!fontButton) return;
+    const bool trecho = !m_trechoFontFamily.isEmpty();
+    const QString shown = trecho ? m_trechoFontFamily : currentFontFamily;
+    if (isVertical()) {
+        fontButton->setToolTip(trecho ? tr("%1 (fonte deste trecho)").arg(shown) : shown);
+    } else {
+        fontButton->setText(shown);
+        fontButton->setToolTip(trecho ? tr("Fonte deste trecho. A do projeto é %1.").arg(currentFontFamily)
+                                      : QString());
+        applyFontButtonStyle();
+    }
 }
 
 void TopToolbar::setFontSize(qreal pt)
@@ -1895,7 +1921,8 @@ void TopToolbar::updateLineHeightButtonLabel()
 
 void TopToolbar::applyFontButtonStyle()
 {
-    QFont f(currentFontFamily, fontButtonPointSize(currentFontSize));
+    QFont f(m_trechoFontFamily.isEmpty() ? currentFontFamily : m_trechoFontFamily,
+            fontButtonPointSize(currentFontSize));
     f.setBold(true);
     fontButton->setFont(f);
 }

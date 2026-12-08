@@ -76,6 +76,9 @@ public:
         bool sceneNumbers = false;    // roteiro: número da cena nas margens
         bool dropCap = true;          // EPUB: letra capitular no começo de cada capítulo
         SubmissionInfo submission;
+        // Mais de um formato de uma vez (o painel marca vários): sai um de
+        // cada, lado a lado, com um destino só. Vazio ou um só = só `format`.
+        QList<Format> formats;
     };
 
     // O preset de submissão é sobre PÁGINA PAGINADA: num EPUB (texto que
@@ -108,6 +111,12 @@ public:
     // *nothingExported vira true se a seleção não produziu nenhum arquivo.
     bool run(const Selection& sel, QWidget* dialogParent,
              QString* error = nullptr, bool* nothingExported = nullptr);
+    // Vários formatos (sel.formats): pergunta o destino UMA vez, gera um
+    // formato por vez com o progresso "PDF (1 de 2)" e grava lado a lado
+    // (Nome.pdf, Nome.docx; vários arquivos de um formato vão num .zip dele).
+    bool runMany(const Selection& sel, QWidget* dialogParent,
+                 QString* error = nullptr, bool* nothingExported = nullptr);
+    static QString formatExt(Format fmt);   // "pdf", "docx"...
 
     // Monta um QTextDocument pronto pra EXIBIÇÃO (não exportação) com o
     // manuscrito inteiro: capa (se houver) seguida dos capítulos em ordem,
@@ -307,7 +316,6 @@ private:
                           QStringList& imageMimesOut, int& imgCounter) const;
 
     static QString safeName(const QString& s);
-    static QString formatExt(Format fmt);
 
     // bodyPointSize > 0 REESCALA o corpo pra esse tamanho (usado na exportação
     // pra papel, ver kExportBodyPt). 0 mantém o tamanho do editor — é o que o
@@ -322,4 +330,7 @@ private:
     ProjectModel* m_model;
     QString m_root;
     DocStyle m_style;
+    // Fontes de trecho (TrechoFont.h) que apareceram nos corpos do EPUB; o
+    // buildEpub embute as que vêm com o app.
+    mutable QSet<QString> m_epubTrechoFonts;
 };

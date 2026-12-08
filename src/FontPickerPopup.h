@@ -10,6 +10,8 @@
 class QLineEdit;
 class QListWidget;
 class QListWidgetItem;
+class QToolButton;
+class QWidget;
 
 class FontPickerPopup : public QFrame
 {
@@ -19,11 +21,18 @@ public:
     explicit FontPickerPopup(QWidget *parent = nullptr);
 
     void setFontFamilies(const QStringList &families, const QString &current);
+    // Escolha entre a fonte do projeto e a de um trecho (só o editor de texto
+    // liga isto; a capitular e os outros seletores ficam como sempre foram).
+    // trechoFamily = fonte própria onde o cursor está (vazio = a do projeto).
+    void setScope(bool available, bool hasSelection, const QString &projectFamily,
+                  const QString &trechoFamily);
     // barSide = lado da tela onde mora a barra do botão-anchor.
     void showNear(const QRect &anchorGlobal, Qt::Edge barSide = Qt::TopEdge);
 
 signals:
     void fontSelected(const QString &family);
+    // Escolhida com "só a seleção / só o que eu digitar". Vazio = voltar à do projeto.
+    void trechoFontSelected(const QString &family);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -49,6 +58,17 @@ private:
     void choose(const QString &family);
     void rememberRecent(const QString &family);
     void saveOpenState() const;
+    void setTrechoScope(bool trecho);
+
+    QWidget *m_scopeBar = nullptr;
+    QToolButton *m_scopeProject = nullptr;
+    QToolButton *m_scopeTrecho = nullptr;
+    QToolButton *m_resetTrecho = nullptr;
+    bool m_scopeAvailable = false;
+    bool m_trechoScope = false;
+    bool m_hasSelection = false;
+    QString m_projectFamily;
+    QString m_trechoFamily;
 
     QLineEdit *search;
     QListWidget *list;

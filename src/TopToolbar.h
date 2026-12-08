@@ -93,6 +93,17 @@ public:
     std::function<int()> pageHeightMaximum;
 
     void setFontFamilies(const QStringList &families, const QString &current);
+    // Fonte de trecho (TrechoFont.h). O seletor, ao abrir, pergunta à MainWindow
+    // se dá pra ter fonte de trecho no que está aberto e se há seleção.
+    struct FontScope {
+        bool available = false;     // texto aberto, fora do roteiro
+        bool hasSelection = false;
+        QString trechoFamily;       // fonte própria onde o cursor está (vazio = a do projeto)
+    };
+    void setFontScopeProbe(std::function<FontScope()> probe) { m_fontScopeProbe = std::move(probe); }
+    // O cursor entrou (ou saiu) de um trecho com fonte própria: o botão mostra
+    // a fonte dele. Vazio volta a mostrar a do projeto.
+    void setTrechoFontFamily(const QString &family);
     void setFontSize(qreal pt);
     void setLineHeightPercent(int percent);
     void setFirstLineIndentEnabled(bool enabled);
@@ -184,6 +195,8 @@ signals:
     // Grupo Página da faixa: liga/desliga o modo de página (a MainWindow aplica).
     void pageModeToggled(bool on);
     void fontFamilyChanged(const QString &family);
+    // Fonte só do trecho; vazio = devolver o trecho à fonte do projeto.
+    void trechoFontChanged(const QString &family);
     void fontSizeChanged(qreal pt);
     void lineHeightChanged(int percent);
     void firstLineIndentToggled(bool enabled);
@@ -278,6 +291,9 @@ private:
 
     QStringList fontFamilies;
     QString currentFontFamily;
+    QString m_trechoFontFamily;     // fonte própria do trecho do cursor
+    std::function<FontScope()> m_fontScopeProbe;
+    void refreshFontButtonLabel();
     qreal currentFontSize;
     int currentLineHeightPercent;
     int currentParaSpaceBefore = 0;

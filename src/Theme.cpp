@@ -23875,6 +23875,42 @@ QString globalStyleSheet()
             background-color: %8;
             color: %6;
         }
+        #fontPickerScopeLeft, #fontPickerScopeRight {
+            background-color: %10;
+            color: %5;
+            border: 1px solid %3;
+            padding: 5px 8px;
+            font-size: 12px;
+        }
+        #fontPickerScopeLeft {
+            border-top-left-radius: @radius-item;
+            border-bottom-left-radius: @radius-item;
+            border-right: none;
+        }
+        #fontPickerScopeRight {
+            border-top-right-radius: @radius-item;
+            border-bottom-right-radius: @radius-item;
+        }
+        #fontPickerScopeLeft:hover, #fontPickerScopeRight:hover {
+            background-color: %7;
+            color: %6;
+        }
+        #fontPickerScopeLeft:checked, #fontPickerScopeRight:checked {
+            background-color: %8;
+            color: %6;
+        }
+        #fontPickerReset {
+            background: transparent;
+            color: %5;
+            border: none;
+            padding: 3px 4px;
+            font-size: 12px;
+            text-align: left;
+        }
+        #fontPickerReset:hover {
+            color: %6;
+            text-decoration: underline;
+        }
         #imageInsertDialog {
             background-color: %2;
         }

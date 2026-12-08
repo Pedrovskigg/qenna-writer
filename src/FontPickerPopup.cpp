@@ -17,7 +17,9 @@
 #include <QRegularExpression>
 #include <QScreen>
 #include <QSettings>
+#include <QHBoxLayout>
 #include <QStyledItemDelegate>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 namespace {
@@ -289,9 +291,49 @@ FontPickerPopup::FontPickerPopup(QWidget *parent)
     // chegam por um caminho só (eventFilter).
     list->setFocusPolicy(Qt::NoFocus);
 
+    // Projeto inteiro | Só a seleção. Escondido fora do editor de texto.
+    m_scopeBar = new QWidget(this);
+    m_scopeBar->setObjectName(QStringLiteral("fontPickerScopeBar"));
+    auto *scopeLayout = new QVBoxLayout(m_scopeBar);
+    scopeLayout->setContentsMargins(0, 0, 0, 0);
+    scopeLayout->setSpacing(4);
+    auto *segments = new QHBoxLayout;
+    segments->setContentsMargins(0, 0, 0, 0);
+    segments->setSpacing(0);
+    m_scopeProject = new QToolButton(m_scopeBar);
+    m_scopeTrecho = new QToolButton(m_scopeBar);
+    m_scopeProject->setObjectName(QStringLiteral("fontPickerScopeLeft"));
+    m_scopeTrecho->setObjectName(QStringLiteral("fontPickerScopeRight"));
+    for (QToolButton *b : { m_scopeProject, m_scopeTrecho }) {
+        b->setCheckable(true);
+        b->setAutoRaise(true);
+        b->setFocusPolicy(Qt::NoFocus);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        segments->addWidget(b);
+    }
+    m_scopeProject->setText(tr("Projeto inteiro"));
+    m_scopeProject->setToolTip(tr("Troca a fonte do livro todo"));
+    scopeLayout->addLayout(segments);
+    m_resetTrecho = new QToolButton(m_scopeBar);
+    m_resetTrecho->setObjectName(QStringLiteral("fontPickerReset"));
+    m_resetTrecho->setAutoRaise(true);
+    m_resetTrecho->setFocusPolicy(Qt::NoFocus);
+    m_resetTrecho->setCursor(Qt::PointingHandCursor);
+    m_resetTrecho->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    scopeLayout->addWidget(m_resetTrecho);
+    m_scopeBar->hide();
+    connect(m_scopeProject, &QToolButton::clicked, this, [this]() { setTrechoScope(false); });
+    connect(m_scopeTrecho, &QToolButton::clicked, this, [this]() { setTrechoScope(true); });
+    connect(m_resetTrecho, &QToolButton::clicked, this, [this]() {
+        emit trechoFontSelected(QString());
+        hide();
+    });
+
     auto *layout = new QVBoxLayout(this);
     layout->setContentsMargins(8, 8, 8, 4);
     layout->setSpacing(6);
+    layout->addWidget(m_scopeBar);
     layout->addWidget(search);
     layout->addWidget(list);
 
@@ -358,6 +400,42 @@ void FontPickerPopup::setFontFamilies(const QStringList &families, const QString
         rebuildCatalog();
     }
     populate();
+}
+
+void FontPickerPopup::setScope(bool available, bool hasSelection, const QString &projectFamily,
+                               const QString &trechoFamily)
+{
+    m_scopeAvailable = available;
+    m_hasSelection = hasSelection;
+    m_projectFamily = projectFamily;
+    m_trechoFamily = trechoFamily;
+    m_scopeBar->setVisible(available);
+    if (!available) { m_trechoScope = false; return; }
+    m_scopeTrecho->setText(hasSelection ? tr("Só a seleção") : tr("Só o que eu digitar"));
+    m_scopeTrecho->setToolTip(hasSelection
+        ? tr("A fonte nova vale só pro texto selecionado; o resto continua na do projeto")
+        : tr("O que você digitar a partir daqui sai na fonte nova; o resto continua igual"));
+    // Sem o nome da fonte no texto: nome comprido (e francês) estourava a largura.
+    m_resetTrecho->setText(!hasSelection && !trechoFamily.isEmpty()
+        ? tr("Voltar este trecho à fonte do projeto")
+        : tr("Voltar à fonte do projeto"));
+    m_resetTrecho->setToolTip(tr("A fonte do projeto é %1").arg(projectFamily));
+    // Com seleção, ou com o cursor num trecho que já tem fonte própria, o mais
+    // provável é mexer no trecho. Sem nada disso, no projeto, como sempre foi.
+    setTrechoScope(hasSelection || !trechoFamily.isEmpty());
+}
+
+void FontPickerPopup::setTrechoScope(bool trecho)
+{
+    m_trechoScope = trecho;
+    m_scopeProject->setChecked(!trecho);
+    m_scopeTrecho->setChecked(trecho);
+    m_resetTrecho->setVisible(trecho && (m_hasSelection || !m_trechoFamily.isEmpty()));
+    // A fonte marcada na lista acompanha a opção.
+    const QString mark = trecho && !m_trechoFamily.isEmpty() ? m_trechoFamily : m_projectFamily;
+    if (!mark.isEmpty()) currentFamily = mark;
+    if (isVisible() && search->text().trimmed().isEmpty()) selectCurrentFont();
+    search->setFocus();
 }
 
 void FontPickerPopup::rebuildCatalog()
@@ -530,7 +608,8 @@ void FontPickerPopup::choose(const QString &family)
 {
     currentFamily = family;
     rememberRecent(family);
-    emit fontSelected(family);
+    if (m_scopeAvailable && m_trechoScope) emit trechoFontSelected(family);
+    else emit fontSelected(family);
     hide();
 }
 
