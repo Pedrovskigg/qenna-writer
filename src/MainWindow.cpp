@@ -1182,12 +1182,14 @@ void MainWindow::setupEditor()
     // Tema Animado que reage à troca de documento (Echelon: visão noturna por 2 s)
     connect(editorHost, &EditorHost::viewModeChanged, this, []() { AnimBg::sceneEvent(QStringLiteral("document")); });
     auto syncTimelineLocation = [this]() {
-        if (!timelinePanel) return;
+        if (!timelinePanel && !outlinePanel) return;
         const auto vm = editorHost->scopeViewMode();   // no livro inteiro: o capítulo do cursor
         const bool chapterish = vm.type == EditorHost::SceneDoc || vm.type == EditorHost::ChapterDoc;
-        timelinePanel->setEditorLocation(chapterish ? vm.manuscriptId : QString(),
-                                         chapterish ? vm.chapterId : QString(),
-                                         vm.type == EditorHost::SceneDoc ? vm.sceneIndex : -1);
+        const QString ms = chapterish ? vm.manuscriptId : QString();
+        const QString ch = chapterish ? vm.chapterId : QString();
+        const int sc = vm.type == EditorHost::SceneDoc ? vm.sceneIndex : -1;
+        if (timelinePanel) timelinePanel->setEditorLocation(ms, ch, sc);
+        if (outlinePanel) outlinePanel->setEditorLocation(ms, ch, sc);   // selo ✎ na régua
     };
     connect(editorHost, &EditorHost::viewModeChanged, this, syncTimelineLocation);
     connect(editorHost, &EditorHost::scopeChanged, this, syncTimelineLocation);
@@ -11602,6 +11604,12 @@ OutlinePanel* MainWindow::ensureOutlinePanel()
             return QString();
         });
         outlinePanel->setProjectRoot(projectRoot);
+        if (editorHost) {
+            const auto vm = editorHost->scopeViewMode();
+            if (vm.type == EditorHost::SceneDoc || vm.type == EditorHost::ChapterDoc)
+                outlinePanel->setEditorLocation(vm.manuscriptId, vm.chapterId,
+                                                vm.type == EditorHost::SceneDoc ? vm.sceneIndex : -1);
+        }
 
         connect(outlinePanel, &OutlinePanel::closeRequested, this, [this]() {
             leftBar->clearSelection();

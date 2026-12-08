@@ -222,6 +222,8 @@ qt_add_executable(qenna-writer
     src/ProjectDrawerPanel.h
     src/OutlinePanel.cpp
     src/OutlinePanel.h
+    src/OutlineViews.cpp
+    src/OutlineViews.h
     src/ChapterStatsDialog.cpp
     src/ChapterStatsDialog.h
     src/SceneUtils.cpp

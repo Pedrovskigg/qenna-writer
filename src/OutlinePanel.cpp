@@ -7,585 +7,117 @@
 #include "Theme.h"
 #include "WordCounter.h"
 
+#include <QAction>
 #include <QApplication>
 #include <QCloseEvent>
-#include <QComboBox>
-#include <QContextMenuEvent>
-#include <QDrag>
-#include <QDragEnterEvent>
-#include <QDragLeaveEvent>
-#include <QDragMoveEvent>
-#include <QDropEvent>
 #include <QHBoxLayout>
-#include <QInputDialog>
+#include <QHideEvent>
+#include <QKeyEvent>
 #include <QLabel>
 #include <QLocale>
 #include <QMenu>
-#include <QMimeData>
-#include <QMouseEvent>
+#include <QPainter>
+#include <QPainterPath>
 #include <QPushButton>
 #include <QScrollArea>
-#include <QSettings>
-#include <QSplitter>
 #include <QScrollBar>
-#include <QTextBrowser>
+#include <QSet>
 #include <QShowEvent>
+#include <QTextBrowser>
 #include <QTimer>
+#include <QToolButton>
+#include <QVariantAnimation>
 #include <QVBoxLayout>
 
 #include <algorithm>
 
+using OutlineDraw::Colors;
+
 namespace {
 
-constexpr const char* kSplitterKey = "ui/outlinePanel/splitter";
-constexpr const char* kSceneMime   = "application/x-qenna-outline-scene";
-constexpr const char* kChapterMime = "application/x-qenna-outline-chapter";
+// Corpo da gaveta de leitura. O manuscrito costuma estar em 16pt (tamanho de
+// página); numa coluna de 400px isso quebra a linha a cada cinco palavras.
+constexpr int kPreviewFontPt = 13;   // mesmo padrão do preview do RefMenu
 
-constexpr int kBigCardW   = 380;
-constexpr int kBigCardH   = 196;
-constexpr int kSmallCardW = 210;
-constexpr int kSmallCardH = 138;
-constexpr int kStatusBarH = 3;
-// Corpo do painel de leitura. O manuscrito costuma estar em 16pt (tamanho de
-// página); numa coluna lateral isso quebra a linha a cada cinco palavras.
-constexpr int kPreviewFontPt = 13;  // mesmo padrão do preview do RefMenu
-constexpr int kCastPanelW = 250;   // faixa colorida no topo do card grande
+// Quanto de prévia cabe sem o texto ser cortado no meio: o cartão do mouse
+// mostra umas quatro linhas, o de cena três.
+constexpr int kChapterPreviewChars = 220;
+constexpr int kScenePreviewChars = 120;
 
-// Quanto de prévia cabe em cada card sem o QLabel comer o fim do texto. São
-// medidas do que a caixa aguenta, não gosto: o card pequeno tem três linhas.
-constexpr int kBigPreviewChars   = 220;
-constexpr int kSmallPreviewChars = 105;
+constexpr int kHoverShowMs = 120;    // o mouse tem que PARAR no bloco
+constexpr int kHoverHideMs = 180;    // tempo de levar o mouse até o cartão
 
-QString packSceneRef(const QString& chapterId, int sceneIndex) {
-    return chapterId + QLatin1Char('|') + QString::number(sceneIndex);
-}
+QString groupNumber(int n) { return QLocale().toString(n); }
 
-bool unpackSceneRef(const QByteArray& raw, QString* chapterId, int* sceneIndex) {
-    const QString s = QString::fromUtf8(raw);
-    const int bar = s.lastIndexOf(QLatin1Char('|'));
-    if (bar <= 0) return false;
-    bool ok = false;
-    const int idx = s.mid(bar + 1).toInt(&ok);
-    if (!ok) return false;
-    *chapterId = s.left(bar);
-    *sceneIndex = idx;
-    return true;
-}
-
-QString groupNumber(int n) {
-    return QLocale().toString(n); // milhar com separador, como o resto do app
-}
-
-// "2.500 palavras" com o número em destaque e a unidade apagada.
-QLabel* makeMetaLabel(int value, const QString& unit, QWidget* parent) {
-    auto* lbl = new QLabel(parent);
-    lbl->setTextFormat(Qt::RichText);
-    lbl->setText(QStringLiteral("<span style='color:%1'>%2</span> %3")
-                     .arg(Theme::textPrimary(), groupNumber(value), unit.toHtmlEscaped()));
-    lbl->setStyleSheet(QStringLiteral("font-size: 12px; color: %1;").arg(Theme::textMuted()));
-    return lbl;
-}
-
-void clearLayout(QLayout* layout) {
-    if (!layout) return;
-    while (QLayoutItem* item = layout->takeAt(0)) {
-        if (QWidget* w = item->widget()) { w->hide(); w->deleteLater(); }
-        delete item;
+QPixmap olIcon(const QString& kind, const QColor& c, int px = 16)
+{
+    const qreal dpr = 2.0;
+    QPixmap pm(QSize(px, px) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.scale(px / 16.0, px / 16.0);
+    p.setPen(QPen(c, 1.6, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    QPainterPath path;
+    if (kind == QLatin1String("close")) {
+        path.moveTo(4, 4); path.lineTo(12, 12); path.moveTo(12, 4); path.lineTo(4, 12);
+    } else if (kind == QLatin1String("left")) {
+        path.moveTo(10, 3.5); path.lineTo(5.5, 8); path.lineTo(10, 12.5);
+    } else if (kind == QLatin1String("right")) {
+        path.moveTo(6, 3.5); path.lineTo(10.5, 8); path.lineTo(6, 12.5);
+    } else if (kind == QLatin1String("down")) {
+        path.moveTo(4.5, 6.5); path.lineTo(8, 10); path.lineTo(11.5, 6.5);
     }
+    p.drawPath(path);
+    return pm;
+}
+
+QIcon olIconSet(const QString& kind, const QColor& normal, const QColor& disabled)
+{
+    QIcon icon;
+    icon.addPixmap(olIcon(kind, normal), QIcon::Normal);
+    icon.addPixmap(olIcon(kind, disabled), QIcon::Disabled);
+    return icon;
+}
+
+QString menuQss(const Colors& c)
+{
+    return Theme::qss(QStringLiteral(R"(
+        QMenu { background: %1; border: 1px solid %2; border-radius: @radius-control; padding: 4px; }
+        QMenu::item { color: %3; padding: 6px 14px 6px 10px; border-radius: @radius-item; font-size: 12px; }
+        QMenu::item:selected { background: %4; color: %5; }
+        QMenu::item:disabled { color: %6; }
+        QMenu::separator { height: 1px; background: %2; margin: 4px 6px; }
+        QMenu::indicator { width: 12px; height: 12px; }
+    )")).arg(c.panel.name(), c.edge2.name(), c.soft.name(),
+             Tracks::alpha(c.ink, 0.09).name(QColor::HexArgb), c.bright.name(), c.dim.name());
+}
+
+QString buttonQss(const Colors& c)
+{
+    return QStringLiteral(
+        "QPushButton#olBtn { background: transparent; color: %1; border: 1px solid %2; border-radius: 6px;"
+        " padding: 4px 10px; font-size: 12px; min-height: 18px; }"
+        "QPushButton#olBtn:hover { border-color: %3; color: %4; }")
+        .arg(c.soft.name(), c.edge2.name(), c.accent.name(), c.bright.name());
+}
+
+QToolButton* iconButton(QWidget* parent, const QString& tip)
+{
+    auto* b = new QToolButton(parent);
+    b->setObjectName(QStringLiteral("olIcon"));
+    b->setFixedSize(28, 28);
+    b->setCursor(Qt::PointingHandCursor);
+    b->setFocusPolicy(Qt::NoFocus);
+    b->setToolTip(tip);
+    return b;
 }
 
 } // namespace
 
 // ---------------------------------------------------------------------------
-// OutlineCard
-// ---------------------------------------------------------------------------
-
-OutlineCard::OutlineCard(Size size, const OutlineCardData& data, QWidget* parent)
-    : QFrame(parent)
-    , m_data(data)
-    , m_size(size)
-{
-    setAttribute(Qt::WA_StyledBackground, true);
-    setCursor(Qt::PointingHandCursor);
-    if (m_size == Big) {
-        setFixedWidth(kBigCardW);
-        setMinimumHeight(kBigCardH);
-    } else {
-        setFixedSize(kSmallCardW, kSmallCardH);
-    }
-    build();
-    applyFrameStyle();
-}
-
-void OutlineCard::build()
-{
-    const bool big = (m_size == Big);
-
-    auto* root = new QVBoxLayout(this);
-    root->setContentsMargins(0, 0, 0, 0);
-    root->setSpacing(0);
-
-    // Faixa de status no topo, só no card grande. Na cena o status é um
-    // pontinho ao lado do título — uma fila de faixas viraria arco-íris.
-    if (big) {
-        auto* bar = new QWidget(this);
-        bar->setFixedHeight(kStatusBarH);
-        bar->setStyleSheet(QStringLiteral("background: %1;")
-            .arg(m_data.statusColor.isEmpty() ? QStringLiteral("transparent") : m_data.statusColor));
-        root->addWidget(bar);
-    }
-
-    auto* body = new QVBoxLayout();
-    body->setContentsMargins(big ? 20 : 14, big ? 16 : 13, big ? 20 : 14, big ? 16 : 13);
-    body->setSpacing(big ? 10 : 7);
-
-    // --- título -----------------------------------------------------------
-    auto* titleRow = new QHBoxLayout();
-    titleRow->setContentsMargins(0, 0, 0, 0);
-    titleRow->setSpacing(8);
-
-    const bool showingScene = big && !m_data.parentHeading.isEmpty();
-    if (showingScene) {
-        // O capítulo vira o caminho de volta quando a cena está promovida.
-        auto* back = new QLabel(this);
-        back->setText(QStringLiteral("<a href='#' style='color:%1; text-decoration:none;'>%2</a>")
-                          .arg(Theme::textMuted(), m_data.parentHeading.toHtmlEscaped()));
-        back->setStyleSheet(QStringLiteral("font-size: 18px;"));
-        back->setCursor(Qt::PointingHandCursor);
-        back->setToolTip(tr("Voltar para o capítulo"));
-        connect(back, &QLabel::linkActivated, this, [this](const QString&) {
-            emit parentHeadingClicked(m_data.chapterId);
-        });
-        titleRow->addWidget(back);
-
-        auto* sep = new QLabel(QStringLiteral("·"), this);
-        sep->setStyleSheet(QStringLiteral("color: %1; font-size: 16px;").arg(Theme::textMuted()));
-        titleRow->addWidget(sep);
-    }
-
-    auto* heading = new QLabel(m_data.heading, this);
-    heading->setStyleSheet(QStringLiteral("font-size: %1px; font-weight: 600; color: %2;")
-        .arg(big ? 19 : 14)
-        .arg(showingScene ? Theme::accentDefault() : Theme::textBright()));
-    titleRow->addWidget(heading);
-
-    if (big) {
-        if (!m_data.statusLabel.isEmpty()) {
-            auto* pill = new QLabel(m_data.statusLabel, this);
-            pill->setStyleSheet(QStringLiteral(
-                "color: %1; font-size: 11px; border: 1px solid %1; border-radius: 9px; padding: 1px 8px;")
-                .arg(m_data.statusColor));
-            titleRow->addWidget(pill);
-        }
-        titleRow->addStretch();
-    } else {
-        titleRow->addStretch();
-        auto* dot = new QWidget(this);
-        dot->setFixedSize(7, 7);
-        dot->setStyleSheet(QStringLiteral("background: %1; border-radius: 3px;")
-            .arg(m_data.statusColor.isEmpty() ? Theme::borderStrong() : m_data.statusColor));
-        titleRow->addWidget(dot, 0, Qt::AlignVCenter);
-    }
-    body->addLayout(titleRow);
-
-    // --- resumo -----------------------------------------------------------
-    auto* summary = new QLabel(this);
-    summary->setWordWrap(true);
-    summary->setAlignment(Qt::AlignTop | Qt::AlignLeft);
-    if (m_data.summary.isEmpty()) {
-        summary->setText(tr("Sem descrição"));
-        summary->setStyleSheet(QStringLiteral("font-size: %1px; font-style: italic; color: %2;")
-            .arg(big ? 15 : 12).arg(Theme::disabledText()));
-    } else if (m_data.summaryIsPreview) {
-        // Prévia do texto, não descrição: itálico e apagada, pra a diferença
-        // ser visível sem precisar de rótulo ocupando linha no card.
-        summary->setText(m_data.summary);
-        summary->setStyleSheet(QStringLiteral("font-size: %1px; font-style: italic; color: %2;")
-            .arg(big ? 14 : 12).arg(Theme::textMuted()));
-        summary->setToolTip(tr("Começo do texto — este capítulo ainda não tem descrição."));
-    } else {
-        summary->setText(m_data.summary);
-        summary->setStyleSheet(QStringLiteral("font-size: %1px; color: %2;")
-            .arg(big ? 15 : 12)
-            .arg(big ? Theme::textPrimary() : Theme::textMuted()));
-        summary->setToolTip(m_data.summary);
-    }
-    body->addWidget(summary, /*stretch=*/1);
-
-    if (big) {
-        auto* rule = new QWidget(this);
-        rule->setFixedHeight(1);
-        rule->setStyleSheet(QStringLiteral("background: %1;").arg(Theme::panelBorder()));
-        body->addWidget(rule);
-    }
-
-    // --- metadados --------------------------------------------------------
-    if (big) {
-        auto* metaRow = new QHBoxLayout();
-        metaRow->setContentsMargins(0, 0, 0, 0);
-        metaRow->setSpacing(16);
-        metaRow->addWidget(makeMetaLabel(m_data.words, tr("palavras"), this));
-        metaRow->addWidget(makeMetaLabel(m_data.dialogues, tr("diálogos"), this));
-        if (!m_data.timeMarker.isEmpty()) {
-            auto* when = new QLabel(m_data.timeMarker, this);
-            when->setStyleSheet(QStringLiteral("font-size: 12px; color: %1;").arg(Theme::textMuted()));
-            metaRow->addWidget(when);
-        }
-        metaRow->addStretch();
-        if (m_data.povOther) {
-            auto* pov = new QLabel(tr("POV"), this);
-            pov->setToolTip(tr("Ponto de vista diferente do narrador principal."));
-            pov->setStyleSheet(QStringLiteral(
-                "color: %1; font-size: 11px; border: 1px solid %2; border-radius: 9px; padding: 1px 8px;")
-                .arg(Theme::textMuted(), Theme::panelBorder()));
-            metaRow->addWidget(pov);
-        }
-        body->addLayout(metaRow);
-
-        // Barra de ritmo: quanto do capítulo é fala e quanto é narração. É a
-        // pergunta que a contagem de palavras sozinha não responde — 7 mil
-        // palavras de conversa e 7 mil de descrição são capítulos diferentes.
-        if (m_data.dialogueWords >= 0 && m_data.words > 0) {
-            const int dlg = qBound(0, m_data.dialogueWords, m_data.words);
-            const int pct = qRound(100.0 * dlg / m_data.words);
-
-            auto* track = new QWidget(this);
-            track->setFixedHeight(4);
-            track->setStyleSheet(QStringLiteral("background: %1; border-radius: 2px;")
-                                     .arg(Theme::hoverOverlay()));
-            auto* trackLayout = new QHBoxLayout(track);
-            trackLayout->setContentsMargins(0, 0, 0, 0);
-            trackLayout->setSpacing(0);
-
-            auto* dialoguePart = new QWidget(track);
-            dialoguePart->setStyleSheet(QStringLiteral("background: %1; border-radius: 2px;")
-                                            .arg(Theme::accentInfo()));
-            trackLayout->addWidget(dialoguePart, qMax(1, pct));
-            if (pct < 100) trackLayout->addStretch(100 - pct);
-            body->addWidget(track);
-
-            auto* legend = new QLabel(tr("%1% diálogo · %2% narração")
-                                          .arg(pct).arg(100 - pct), this);
-            legend->setStyleSheet(QStringLiteral("font-size: 11px; color: %1;").arg(Theme::textMuted()));
-            body->addWidget(legend);
-        }
-
-        if (!m_data.characters.isEmpty()) {
-            auto* charRow = new QHBoxLayout();
-            charRow->setContentsMargins(0, 0, 0, 0);
-            charRow->setSpacing(6);
-
-            auto* prefix = new QLabel(tr("Em cena:"), this);
-            prefix->setStyleSheet(QStringLiteral("font-size: 12px; color: %1;").arg(Theme::textMuted()));
-            charRow->addWidget(prefix);
-
-            // Três cabem na largura do card; o resto vira "+N", com a lista
-            // inteira no tooltip.
-            constexpr int kMaxChips = 3;
-            for (int i = 0; i < m_data.characters.size() && i < kMaxChips; ++i) {
-                auto* chip = new QLabel(m_data.characters.at(i), this);
-                chip->setStyleSheet(QStringLiteral(
-                    "font-size: 12px; color: %1; background: %2; border-radius: 6px; padding: 1px 7px;")
-                    .arg(Theme::textPrimary(), Theme::hoverOverlay()));
-                charRow->addWidget(chip);
-            }
-            if (m_data.characters.size() > kMaxChips) {
-                auto* more = new QLabel(QStringLiteral("+%1").arg(m_data.characters.size() - kMaxChips), this);
-                more->setToolTip(m_data.characters.join(QStringLiteral(", ")));
-                more->setStyleSheet(QStringLiteral("font-size: 12px; color: %1;").arg(Theme::textMuted()));
-                charRow->addWidget(more);
-            }
-            charRow->addStretch();
-            body->addLayout(charRow);
-        }
-    } else {
-        auto* meta = new QLabel(tr("%1 pal. · %2 diál.")
-                                    .arg(groupNumber(m_data.words), groupNumber(m_data.dialogues)), this);
-        meta->setStyleSheet(QStringLiteral("font-size: 11px; color: %1;").arg(Theme::textMuted()));
-        body->addWidget(meta);
-
-        // Peso da cena dentro do capítulo: pra achar de longe a que inchou,
-        // sem comparar número com número.
-        auto* track = new QWidget(this);
-        track->setFixedHeight(2);
-        track->setStyleSheet(QStringLiteral("background: %1; border-radius: 1px;").arg(Theme::hoverOverlay()));
-        auto* trackLayout = new QHBoxLayout(track);
-        trackLayout->setContentsMargins(0, 0, 0, 0);
-        trackLayout->setSpacing(0);
-        auto* fill = new QWidget(track);
-        fill->setStyleSheet(QStringLiteral("background: %1; border-radius: 1px;").arg(Theme::accentDefault()));
-        const int weight = m_data.chapterWords > 0
-            ? qBound(1, int(1000.0 * m_data.words / m_data.chapterWords), 1000) : 1;
-        trackLayout->addWidget(fill, weight);
-        if (weight < 1000) trackLayout->addStretch(1000 - weight);
-        body->addWidget(track);
-    }
-
-    root->addLayout(body);
-}
-
-void OutlineCard::applyFrameStyle()
-{
-    const QString border = m_selected ? Theme::accentDefault() : Theme::panelBorder();
-    const QString bg = m_selected ? Theme::hoverOverlay() : Theme::panelBackground();
-    setStyleSheet(QStringLiteral(
-        "OutlineCard { background: %1; border: 1px solid %2; border-radius: %3px; }")
-        .arg(bg, border).arg(m_size == Big ? 14 : 11));
-}
-
-void OutlineCard::setSelected(bool on)
-{
-    if (m_selected == on) return;
-    m_selected = on;
-    applyFrameStyle();
-}
-
-void OutlineCard::setDimmed(bool on)
-{
-    if (m_dimmed == on) return;
-    m_dimmed = on;
-    // Opacidade de widget não existe fora de janela — apagar aqui é atenuar o
-    // conteúdo, e o conteúdo já nasce apagado o bastante nos cards de cena.
-    // Basta a borda perder o destaque, o que applyFrameStyle já faz.
-    applyFrameStyle();
-}
-
-void OutlineCard::mousePressEvent(QMouseEvent* event)
-{
-    if (event->button() == Qt::LeftButton) {
-        m_pressed = true;
-        m_pressPos = event->pos();
-    }
-    // accept() no press é o que faz o Qt continuar entregando os mouseMove a
-    // este widget — sem isso, o drag nunca começa.
-    event->accept();
-}
-
-void OutlineCard::mouseMoveEvent(QMouseEvent* event)
-{
-    if (!m_pressed) return;
-    if ((event->pos() - m_pressPos).manhattanLength() < QApplication::startDragDistance()) return;
-    // O card grande mostrando uma cena promovida não arrasta: seria ambíguo
-    // (move o capítulo ou a cena?). Despromova antes.
-    if (m_size == Big && !m_data.parentHeading.isEmpty()) return;
-
-    m_pressed = false;
-    emit dragStarted(m_data.chapterId, m_data.sceneIndex);
-
-    auto* mime = new QMimeData();
-    if (m_size == Small) {
-        mime->setData(QLatin1String(kSceneMime),
-                      packSceneRef(m_data.chapterId, m_data.sceneIndex).toUtf8());
-    } else {
-        mime->setData(QLatin1String(kChapterMime), m_data.chapterId.toUtf8());
-    }
-
-    auto* drag = new QDrag(this);
-    drag->setMimeData(mime);
-    drag->setPixmap(grab());
-    drag->setHotSpot(m_pressPos);
-    drag->exec(Qt::MoveAction);
-}
-
-void OutlineCard::mouseReleaseEvent(QMouseEvent* event)
-{
-    if (m_pressed && event->button() == Qt::LeftButton && rect().contains(event->pos()))
-        emit clicked(m_data.chapterId, m_data.sceneIndex);
-    m_pressed = false;
-    event->accept();
-}
-
-void OutlineCard::contextMenuEvent(QContextMenuEvent* event)
-{
-    emit contextMenuRequested(m_data.chapterId, m_data.sceneIndex, event->globalPos());
-    event->accept();
-}
-
-// ---------------------------------------------------------------------------
-// OutlineStrip
-// ---------------------------------------------------------------------------
-
-OutlineStrip::OutlineStrip(QWidget* parent)
-    : QWidget(parent)
-{
-    setAcceptDrops(true);
-
-    m_root = new QHBoxLayout(this);
-    m_root->setContentsMargins(0, 0, 0, 0);
-    m_root->setSpacing(18);
-
-    m_bigHost = new QWidget(this);
-    auto* bigLayout = new QVBoxLayout(m_bigHost);
-    bigLayout->setContentsMargins(0, 0, 0, 0);
-    bigLayout->setSpacing(0);
-    m_bigHost->setFixedWidth(kBigCardW);
-    m_root->addWidget(m_bigHost, 0, Qt::AlignTop);
-
-    m_queueHost = new QWidget(this);
-    auto* queueOuter = new QVBoxLayout(m_queueHost);
-    queueOuter->setContentsMargins(0, 2, 0, 0);
-    queueOuter->setSpacing(8);
-
-    m_queueLabel = new QLabel(tr("CENAS"), m_queueHost);
-    queueOuter->addWidget(m_queueLabel);
-
-    auto* queueRow = new QWidget(m_queueHost);
-    m_queueLayout = new QHBoxLayout(queueRow);
-    m_queueLayout->setContentsMargins(0, 0, 0, 0);
-    m_queueLayout->setSpacing(12);
-    queueOuter->addWidget(queueRow);
-    queueOuter->addStretch();
-
-    m_root->addWidget(m_queueHost, 1, Qt::AlignTop);
-
-}
-
-void OutlineStrip::setContent(const OutlineCardData& chapter,
-                              const QList<OutlineCardData>& scenes,
-                              int focusedScene)
-{
-    m_chapterId = chapter.chapterId;
-    m_sceneCount = scenes.size();
-    m_sceneCards.clear();
-    m_dropMarker = nullptr;
-
-    if (m_queueLabel) {
-        m_queueLabel->setStyleSheet(QStringLiteral("color: %1; font-size: 11px; letter-spacing: 1px;")
-                                        .arg(Theme::textMuted()));
-    }
-
-    clearLayout(m_bigHost ? m_bigHost->layout() : nullptr);
-    clearLayout(m_queueLayout);
-
-    // --- card grande ------------------------------------------------------
-    OutlineCardData bigData = chapter;
-    if (focusedScene >= 0 && focusedScene < scenes.size()) {
-        bigData = scenes.at(focusedScene);
-        bigData.parentHeading = chapter.heading;
-    }
-    auto* bigCard = new OutlineCard(OutlineCard::Big, bigData, m_bigHost);
-    connect(bigCard, &OutlineCard::clicked, this, &OutlineStrip::cardClicked);
-    connect(bigCard, &OutlineCard::parentHeadingClicked, this, &OutlineStrip::backToChapterRequested);
-    connect(bigCard, &OutlineCard::contextMenuRequested, this, &OutlineStrip::cardContextMenuRequested);
-    m_bigHost->layout()->addWidget(bigCard);
-
-    // --- fila de cenas ----------------------------------------------------
-    for (int i = 0; i < scenes.size(); ++i) {
-        auto* card = new OutlineCard(OutlineCard::Small, scenes.at(i), m_queueHost);
-        card->setSelected(i == focusedScene);
-        card->setDimmed(focusedScene >= 0 && i != focusedScene);
-        connect(card, &OutlineCard::clicked, this, &OutlineStrip::cardClicked);
-        connect(card, &OutlineCard::contextMenuRequested, this, &OutlineStrip::cardContextMenuRequested);
-        m_queueLayout->addWidget(card);
-        m_sceneCards.append(card);
-    }
-
-    // Um alvo de soltar só, sempre no fim. Num capítulo sem cenas ele é largo e
-    // diz o que está acontecendo; com cenas, é um "+" estreito depois da
-    // última. Antes eram dois elementos tracejados lado a lado no capítulo
-    // vazio, e a fila parecia ter dois buracos em vez de um alvo.
-    const bool empty = scenes.isEmpty();
-    auto* tail = new QLabel(empty ? tr("Capítulo sem divisão de cenas")
-                                  : QStringLiteral("+"), m_queueHost);
-    tail->setAlignment(Qt::AlignCenter);
-    tail->setFixedHeight(kSmallCardH);
-    if (empty) tail->setMinimumWidth(300);
-    else tail->setFixedWidth(74);
-    tail->setStyleSheet(QStringLiteral(
-        "color: %1; font-size: %2px; border: 1px dashed %3; border-radius: 11px;")
-        .arg(Theme::disabledText())
-        .arg(empty ? 12 : 20)
-        .arg(empty ? Theme::subtleBorder() : Theme::borderStrong()));
-    tail->setToolTip(tr("Solte uma cena aqui para movê-la para este capítulo."));
-    m_queueLayout->addWidget(tail);
-    m_queueLayout->addStretch();
-
-}
-
-int OutlineStrip::insertIndexAt(const QPoint& posInStrip) const
-{
-    if (m_sceneCards.isEmpty()) return 0;
-    for (int i = 0; i < m_sceneCards.size(); ++i) {
-        OutlineCard* card = m_sceneCards.at(i);
-        if (!card) continue;
-        const QPoint topLeft = card->mapTo(const_cast<OutlineStrip*>(this), QPoint(0, 0));
-        if (posInStrip.x() < topLeft.x() + card->width() / 2) return i;
-    }
-    return m_sceneCards.size();
-}
-
-void OutlineStrip::showDropMarkerAt(int index)
-{
-    if (!m_queueLayout) return;
-    if (!m_dropMarker) {
-        m_dropMarker = new QWidget(m_queueHost);
-        m_dropMarker->setFixedWidth(2);
-        m_dropMarker->setFixedHeight(kSmallCardH);
-        m_dropMarker->setStyleSheet(QStringLiteral("background: %1; border-radius: 1px;")
-                                        .arg(Theme::accentDefault()));
-    }
-    m_queueLayout->removeWidget(m_dropMarker);
-    m_queueLayout->insertWidget(qBound(0, index, m_queueLayout->count()), m_dropMarker);
-    m_dropMarker->show();
-}
-
-void OutlineStrip::clearDropMarker()
-{
-    if (!m_dropMarker) return;
-    if (m_queueLayout) m_queueLayout->removeWidget(m_dropMarker);
-    m_dropMarker->hide();
-    m_dropMarker->deleteLater();
-    m_dropMarker = nullptr;
-}
-
-void OutlineStrip::dragEnterEvent(QDragEnterEvent* event)
-{
-    // Só cena. Capítulo arrastado atravessa a faixa e é tratado pelo painel,
-    // que é quem conhece a ordem das faixas.
-    if (event->mimeData()->hasFormat(QLatin1String(kSceneMime)))
-        event->acceptProposedAction();
-    else
-        event->ignore();
-}
-
-void OutlineStrip::dragMoveEvent(QDragMoveEvent* event)
-{
-    if (!event->mimeData()->hasFormat(QLatin1String(kSceneMime))) return;
-    showDropMarkerAt(insertIndexAt(event->position().toPoint()));
-    event->acceptProposedAction();
-}
-
-void OutlineStrip::dragLeaveEvent(QDragLeaveEvent*)
-{
-    clearDropMarker();
-}
-
-void OutlineStrip::dropEvent(QDropEvent* event)
-{
-    const int targetIndex = insertIndexAt(event->position().toPoint());
-    clearDropMarker();
-
-    QString srcChapterId;
-    int srcIndex = -1;
-    if (!unpackSceneRef(event->mimeData()->data(QLatin1String(kSceneMime)),
-                        &srcChapterId, &srcIndex)) return;
-    if (srcIndex < 0) return;
-
-    if (srcChapterId == m_chapterId) {
-        // Soltar na própria posição, ou logo depois dela, não é movimento.
-        if (targetIndex == srcIndex || targetIndex == srcIndex + 1) {
-            event->acceptProposedAction();
-            return;
-        }
-        emit reorderSceneRequested(m_chapterId, srcIndex, targetIndex);
-    } else {
-        emit moveSceneToChapterRequested(srcChapterId, srcIndex, m_chapterId, targetIndex);
-    }
-    event->acceptProposedAction();
-}
-
-// ---------------------------------------------------------------------------
-// OutlinePanel
+// Construção
 // ---------------------------------------------------------------------------
 
 OutlinePanel::OutlinePanel(ProjectModel* model, QWidget* parent)
@@ -595,128 +127,327 @@ OutlinePanel::OutlinePanel(ProjectModel* model, QWidget* parent)
     setObjectName(QStringLiteral("outlinePanel"));
     setAttribute(Qt::WA_StyledBackground, true);
     setWindowTitle(tr("Outline"));
-    setAcceptDrops(true);
+    setFocusPolicy(Qt::StrongFocus);
     resize(1400, 820);
 
+    buildUi();
+
+    if (m_model) {
+        connect(m_model, &ProjectModel::chaptersChanged, this, &OutlinePanel::scheduleRebuild);
+        connect(m_model, &ProjectModel::manuscriptsChanged, this, &OutlinePanel::scheduleRebuild);
+        connect(m_model, &ProjectModel::loaded, this, [this]() {
+            m_msId.clear();
+            m_curId.clear();
+            m_previewChapterId.clear();
+            m_previewCache.clear();
+            m_avatarCache.clear();
+            setReadingOpen(false);
+            scheduleRebuild();
+        });
+    }
+    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, &OutlinePanel::applyTheme);
+
+    applyTheme();
+    rebuild();
+}
+
+void OutlinePanel::buildUi()
+{
     auto* root = new QVBoxLayout(this);
     root->setContentsMargins(0, 0, 0, 0);
     root->setSpacing(0);
 
-    // --- header -----------------------------------------------------------
-    m_header = new QWidget(this);
-    m_header->setObjectName(QStringLiteral("outlineHeader"));
-    auto* headerLayout = new QHBoxLayout(m_header);
-    headerLayout->setContentsMargins(20, 12, 14, 12);
-    headerLayout->setSpacing(12);
+    // --- barra de cima -----------------------------------------------------
+    m_top = new QWidget(this);
+    m_top->setObjectName(QStringLiteral("olTop"));
+    m_top->setAttribute(Qt::WA_StyledBackground);
+    m_top->setFixedHeight(48);
+    auto* top = new QHBoxLayout(m_top);
+    top->setContentsMargins(16, 0, 12, 0);
+    top->setSpacing(8);
 
-    auto* title = new QLabel(tr("Outline"), m_header);
-    title->setObjectName(QStringLiteral("outlineTitleLabel"));
-    headerLayout->addWidget(title);
+    m_topTitle = new QLabel(tr("Outline"), m_top);
+    m_topTitle->setObjectName(QStringLiteral("olTitle"));
+    top->addWidget(m_topTitle);
+    top->addSpacing(4);
 
-    m_combo = new QComboBox(m_header);
-    m_combo->setMinimumWidth(200);
-    headerLayout->addWidget(m_combo);
-    connect(m_combo, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int) {
-        if (m_rebuilding) return;
-        scheduleRebuild();
-    });
+    m_msBtn = new QToolButton(m_top);
+    m_msBtn->setObjectName(QStringLiteral("olMs"));
+    m_msBtn->setPopupMode(QToolButton::InstantPopup);
+    m_msBtn->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    m_msBtn->setLayoutDirection(Qt::RightToLeft);   // chevron à direita
+    m_msBtn->setCursor(Qt::PointingHandCursor);
+    m_msBtn->setFocusPolicy(Qt::NoFocus);
+    m_msBtn->setToolTip(tr("Qual livro"));
+    m_msBtn->setMenu(new QMenu(m_msBtn));
+    connect(m_msBtn->menu(), &QMenu::aboutToShow, this, &OutlinePanel::rebuildManuscriptMenu);
+    top->addWidget(m_msBtn);
+    top->addStretch(1);
 
-    headerLayout->addStretch();
+    m_stats = new QLabel(m_top);
+    m_stats->setObjectName(QStringLiteral("olStats"));
+    top->addWidget(m_stats);
+    top->addSpacing(6);
 
-    m_summaryLine = new QLabel(m_header);
-    m_summaryLine->setObjectName(QStringLiteral("outlineSummaryLabel"));
-    headerLayout->addWidget(m_summaryLine);
+    m_closeBtn = iconButton(m_top, tr("Fechar"));
+    top->addWidget(m_closeBtn);
+    connect(m_closeBtn, &QToolButton::clicked, this, [this]() { close(); });
+    root->addWidget(m_top);
 
-    m_closeBtn = new QPushButton(tr("Fechar"), m_header);
-    m_closeBtn->setCursor(Qt::PointingHandCursor);
-    headerLayout->addWidget(m_closeBtn);
-    connect(m_closeBtn, &QPushButton::clicked, this, [this]() { close(); });
+    // --- corpo: régua + capítulo | gaveta de leitura ----------------------
+    auto* body = new QWidget(this);
+    auto* bodyL = new QHBoxLayout(body);
+    bodyL->setContentsMargins(0, 0, 0, 0);
+    bodyL->setSpacing(0);
 
-    root->addWidget(m_header);
+    m_main = new QWidget(body);
+    m_main->setObjectName(QStringLiteral("olMain"));
+    m_main->setAttribute(Qt::WA_StyledBackground);
+    auto* mainL = new QVBoxLayout(m_main);
+    mainL->setContentsMargins(0, 0, 0, 0);
+    mainL->setSpacing(0);
 
-    // --- faixas -----------------------------------------------------------
-    m_scroll = new QScrollArea(this);
+    m_ruler = new OutlineRuler(m_main);
+    mainL->addWidget(m_ruler);
+    auto* sep = new QWidget(m_main);
+    sep->setObjectName(QStringLiteral("olSep"));
+    sep->setAttribute(Qt::WA_StyledBackground);
+    sep->setFixedHeight(1);
+    mainL->addWidget(sep);
+
+    m_scroll = new QScrollArea(m_main);
+    m_scroll->setObjectName(QStringLiteral("olScroll"));
     m_scroll->setWidgetResizable(true);
     m_scroll->setFrameShape(QFrame::NoFrame);
-    m_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    m_scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_scroll->setFocusPolicy(Qt::NoFocus);
 
-    m_stripHost = new QWidget(m_scroll);
-    m_stripLayout = new QVBoxLayout(m_stripHost);
-    m_stripLayout->setContentsMargins(20, 20, 20, 24);
-    m_stripLayout->setSpacing(20);
-    m_stripLayout->setAlignment(Qt::AlignTop);
-    m_scroll->setWidget(m_stripHost);
+    m_detail = new QWidget(m_scroll);
+    m_detail->setObjectName(QStringLiteral("olDetail"));
+    auto* detL = new QVBoxLayout(m_detail);
+    detL->setContentsMargins(18, 12, 18, 30);
+    detL->setSpacing(12);
 
-    // --- painel de leitura ------------------------------------------------
-    m_previewPane = new QWidget(this);
-    m_previewPane->setObjectName(QStringLiteral("outlinePreviewPane"));
-    m_previewPane->setAttribute(Qt::WA_StyledBackground, true);
-    auto* pvLayout = new QVBoxLayout(m_previewPane);
-    pvLayout->setContentsMargins(20, 18, 16, 18);
-    pvLayout->setSpacing(6);
+    auto* head = new QHBoxLayout();
+    head->setContentsMargins(0, 0, 0, 0);
+    head->setSpacing(10);
+    m_prevBtn = iconButton(m_detail, tr("Capítulo anterior (←)"));
+    m_unitLbl = new QLabel(m_detail);
+    m_unitLbl->setFont(Tracks::monoFont(11));
+    m_chTitle = new QPushButton(m_detail);
+    m_chTitle->setObjectName(QStringLiteral("olChTitle"));
+    m_chTitle->setFont(Tracks::serifFont(18, QFont::DemiBold));
+    m_chTitle->setCursor(Qt::PointingHandCursor);
+    m_chTitle->setFocusPolicy(Qt::NoFocus);
+    m_chTitle->setToolTip(tr("Ler o capítulo"));
+    m_edTag = new QLabel(tr("✎ no editor"), m_detail);
+    m_edTag->setFont(Tracks::monoFont(11));
+    m_countLbl = new QLabel(m_detail);
+    m_countLbl->setFont(Tracks::monoFont(11));
+    m_nextBtn = iconButton(m_detail, tr("Próximo capítulo (→)"));
+    head->addWidget(m_prevBtn);
+    head->addWidget(m_unitLbl);
+    head->addWidget(m_chTitle);
+    head->addWidget(m_edTag);
+    head->addWidget(m_countLbl);
+    head->addWidget(m_nextBtn);
+    head->addStretch(1);
+    detL->addLayout(head);
 
-    m_previewTitle = new QLabel(m_previewPane);
-    m_previewTitle->setObjectName(QStringLiteral("outlinePreviewTitle"));
-    m_previewTitle->setWordWrap(true);
-    pvLayout->addWidget(m_previewTitle);
+    m_grid = new OutlineSceneGrid(m_detail);
+    detL->addWidget(m_grid);
+    detL->addStretch(1);
+    m_scroll->setWidget(m_detail);
+    m_scroll->viewport()->installEventFilter(this);
+    mainL->addWidget(m_scroll, 1);
+    bodyL->addWidget(m_main, 1);
 
-    m_previewMeta = new QLabel(m_previewPane);
-    m_previewMeta->setObjectName(QStringLiteral("outlinePreviewMeta"));
-    pvLayout->addWidget(m_previewMeta);
+    // A gaveta: o contêiner anima a própria largura (0 ↔ 400) e a leitura
+    // fica encostada na borda direita dele, entrando da direita (como a
+    // Timeline faz com o painel do evento).
+    m_readHolder = new QWidget(body);
+    m_readHolder->setFixedWidth(0);
+    m_readHolder->installEventFilter(this);
+    m_reader = new QWidget(m_readHolder);
+    m_reader->setObjectName(QStringLiteral("olReader"));
+    m_reader->setAttribute(Qt::WA_StyledBackground);
+    m_reader->setFixedWidth(kReaderW);
+    bodyL->addWidget(m_readHolder);
+    m_readAnim = new QVariantAnimation(this);
+    m_readAnim->setDuration(220);
+    m_readAnim->setEasingCurve(QEasingCurve::OutCubic);
+    connect(m_readAnim, &QVariantAnimation::valueChanged, this, [this](const QVariant& v) {
+        m_readHolder->setFixedWidth(v.toInt());
+    });
 
-    m_preview = new QTextBrowser(m_previewPane);
+    auto* rl = new QVBoxLayout(m_reader);
+    rl->setContentsMargins(0, 0, 0, 0);
+    rl->setSpacing(0);
+    m_readHead = new QWidget(m_reader);
+    m_readHead->setObjectName(QStringLiteral("olReadHead"));
+    m_readHead->setAttribute(Qt::WA_StyledBackground);
+    auto* hl = new QVBoxLayout(m_readHead);
+    hl->setContentsMargins(18, 12, 12, 12);
+    hl->setSpacing(0);
+    auto* urow = new QHBoxLayout();
+    urow->setContentsMargins(0, 0, 0, 0);
+    urow->setSpacing(8);
+    m_rUnit = new QLabel(m_readHead);
+    m_rUnit->setFont(Tracks::uiFont(12));
+    m_rEdTag = new QLabel(tr("✎ no editor"), m_readHead);
+    m_rEdTag->setFont(Tracks::monoFont(11));
+    m_rClose = iconButton(m_readHead, tr("Fechar (Esc)"));
+    urow->addWidget(m_rUnit);
+    urow->addWidget(m_rEdTag);
+    urow->addStretch(1);
+    urow->addWidget(m_rClose);
+    hl->addLayout(urow);
+    m_rTitle = new QLabel(m_readHead);
+    m_rTitle->setFont(Tracks::serifFont(22, QFont::DemiBold));
+    m_rTitle->setWordWrap(true);
+    hl->addSpacing(2);
+    hl->addWidget(m_rTitle);
+    m_rMeta = new OutlineMetaRow(m_readHead);
+    hl->addSpacing(8);
+    hl->addWidget(m_rMeta);
+    auto* arow = new QHBoxLayout();
+    arow->setContentsMargins(0, 0, 0, 0);
+    arow->setSpacing(8);
+    m_rOpen = new QPushButton(tr("Abrir no editor"), m_readHead);
+    m_rMore = new QPushButton(QStringLiteral("⋯"), m_readHead);
+    m_rMore->setToolTip(tr("Mais opções"));
+    for (QPushButton* b : { m_rOpen, m_rMore }) {
+        b->setObjectName(QStringLiteral("olBtn"));
+        b->setCursor(Qt::PointingHandCursor);
+        b->setFocusPolicy(Qt::NoFocus);
+        arow->addWidget(b);
+    }
+    arow->addStretch(1);
+    hl->addSpacing(10);
+    hl->addLayout(arow);
+    rl->addWidget(m_readHead);
+
+    auto* pvWrap = new QWidget(m_reader);
+    auto* pvl = new QVBoxLayout(pvWrap);
+    pvl->setContentsMargins(22, 14, 10, 0);
+    pvl->setSpacing(0);
+    m_preview = new QTextBrowser(pvWrap);
     m_preview->setFrameShape(QFrame::NoFrame);
     m_preview->setOpenExternalLinks(false);
     m_preview->setOpenLinks(false);
-    pvLayout->addWidget(m_preview, /*stretch=*/1);
+    pvl->addWidget(m_preview);
+    rl->addWidget(pvWrap, 1);
 
-    m_previewEmpty = new QLabel(tr("Clique num capítulo ou numa cena para ler aqui."), m_previewPane);
-    m_previewEmpty->setAlignment(Qt::AlignCenter);
-    m_previewEmpty->setWordWrap(true);
-    pvLayout->addWidget(m_previewEmpty, /*stretch=*/1);
+    root->addWidget(body, 1);
 
-    m_splitter = new QSplitter(Qt::Horizontal, this);
-    m_splitter->setChildrenCollapsible(false);
-    m_splitter->addWidget(m_scroll);
-    m_splitter->addWidget(m_previewPane);
-    // As faixas absorvem o espaço extra quando a janela cresce; a leitura fica
-    // numa largura de coluna confortável em vez de virar um paredão de texto.
-    m_splitter->setStretchFactor(0, 1);
-    m_splitter->setStretchFactor(1, 0);
-    m_previewPane->setMinimumWidth(360);
-
-    // A largura escolhida sobrevive ao fechar o painel: arrastar o divisor e
-    // ver tudo voltar ao padrão na próxima abertura é o mesmo que ignorar a
-    // escolha de quem arrastou.
-    const QByteArray savedSplit = QSettings().value(QLatin1String(kSplitterKey)).toByteArray();
-    if (!savedSplit.isEmpty()) m_splitter->restoreState(savedSplit);
-    else m_splitter->setSizes({ 880, 500 });
-    connect(m_splitter, &QSplitter::splitterMoved, this, [this](int, int) {
-        QSettings().setValue(QLatin1String(kSplitterKey), m_splitter->saveState());
+    // --- cartão do capítulo no mouse --------------------------------------
+    m_hover = new OutlineHoverCard(this);
+    m_hover->hide();
+    m_hoverShow = new QTimer(this);
+    m_hoverShow->setSingleShot(true);
+    m_hoverHide = new QTimer(this);
+    m_hoverHide->setSingleShot(true);
+    connect(m_hoverShow, &QTimer::timeout, this, [this]() { showHoverCard(m_hoverPending); });
+    connect(m_hoverHide, &QTimer::timeout, this, &OutlinePanel::hideHoverCard);
+    connect(m_hover, &OutlineHoverCard::entered, m_hoverHide, &QTimer::stop);
+    connect(m_hover, &OutlineHoverCard::left, this, [this]() { m_hoverHide->start(kHoverHideMs); });
+    connect(m_hover, &OutlineHoverCard::readRequested, this, [this]() {
+        const QString id = m_hover->card().chapterId;
+        hideHoverCard();
+        openReading(id, -1);
     });
-    root->addWidget(m_splitter, /*stretch=*/1);
+    connect(m_hover, &OutlineHoverCard::openRequested, this, [this]() {
+        const QString id = m_hover->card().chapterId;
+        hideHoverCard();
+        emit openRequested(activeManuscriptId(), id, -1);
+    });
+    connect(m_hover, &OutlineHoverCard::menuRequested, this, [this](const QPoint& pos) {
+        const QString id = m_hover->card().chapterId;
+        hideHoverCard();
+        showCardMenu(id, -1, pos);
+    });
 
-    clearPreview();
+    // --- régua -------------------------------------------------------------
+    connect(m_ruler, &OutlineRuler::hovered, this, &OutlinePanel::onRulerHover);
+    connect(m_ruler, &OutlineRuler::picked, this, [this](int i) {
+        hideHoverCard();
+        setCurrent(i);
+    });
+    connect(m_ruler, &OutlineRuler::menuRequested, this, [this](int i, const QPoint& pos) {
+        hideHoverCard();
+        if (i >= 0 && i < m_chapters.size()) showCardMenu(m_chapters.at(i).card.chapterId, -1, pos);
+    });
+    connect(m_ruler, &OutlineRuler::dragStarted, this, &OutlinePanel::hideHoverCard);
+    connect(m_ruler, &OutlineRuler::chapterDropped, this, [this](const QString& id, int insert) {
+        int src = -1;
+        for (int i = 0; i < m_chapters.size(); ++i)
+            if (m_chapters.at(i).card.chapterId == id) { src = i; break; }
+        // Soltar no próprio lugar (ou logo depois dele) não é movimento.
+        if (src >= 0 && (insert == src || insert == src + 1)) return;
+        emit reorderChapterRequested(id, insert);
+    });
+    connect(m_ruler, &OutlineRuler::sceneDropped, this, [this](const QString& src, int idx, int target) {
+        if (target < 0 || target >= m_chapters.size()) return;
+        const OutlineChapterData& dst = m_chapters.at(target);
+        if (dst.card.chapterId == src) return;
+        // Na régua não há posição: a cena entra no fim do capítulo.
+        emit moveSceneToChapterRequested(src, idx, dst.card.chapterId, dst.scenes.size());
+    });
 
-    if (m_model) {
-        connect(m_model, &ProjectModel::chaptersChanged, this, &OutlinePanel::scheduleRebuild);
-        connect(m_model, &ProjectModel::manuscriptsChanged, this, [this]() {
-            syncCombo();
-            scheduleRebuild();
-        });
-        connect(m_model, &ProjectModel::loaded, this, [this]() {
-            syncCombo();
-            scheduleRebuild();
-        });
-    }
+    // --- capítulo e grade ---------------------------------------------------
+    connect(m_prevBtn, &QToolButton::clicked, this, [this]() { setCurrent(currentIndex() - 1); });
+    connect(m_nextBtn, &QToolButton::clicked, this, [this]() { setCurrent(currentIndex() + 1); });
+    connect(m_chTitle, &QPushButton::clicked, this, [this]() {
+        if (m_curId.isEmpty()) return;
+        if (m_previewChapterId == m_curId && m_previewSceneIndex < 0 && m_readHolder->maximumWidth() > 0)
+            closeReading();
+        else
+            openReading(m_curId, -1);
+    });
+    connect(m_grid, &OutlineSceneGrid::cardClicked, this, [this](int i) {
+        const int cur = currentIndex();
+        if (cur < 0) return;
+        const OutlineChapterData& d = m_chapters.at(cur);
+        const int scene = d.scenes.isEmpty() ? -1 : i;
+        const bool same = m_previewChapterId == d.card.chapterId && m_previewSceneIndex == scene
+                          && m_readHolder->maximumWidth() > 0;
+        if (same) closeReading();
+        else openReading(d.card.chapterId, scene);
+    });
+    connect(m_grid, &OutlineSceneGrid::cardMenuRequested, this, [this](int i, const QPoint& pos) {
+        const int cur = currentIndex();
+        if (cur < 0) return;
+        const OutlineChapterData& d = m_chapters.at(cur);
+        showCardMenu(d.card.chapterId, d.scenes.isEmpty() ? -1 : i, pos);
+    });
+    connect(m_grid, &OutlineSceneGrid::emptyClicked, this, &OutlinePanel::closeReading);
+    connect(m_grid, &OutlineSceneGrid::dragStarted, this, &OutlinePanel::hideHoverCard);
+    connect(m_grid, &OutlineSceneGrid::sceneDropped, this, [this](const QString& src, int idx, int at) {
+        if (m_curId.isEmpty() || idx < 0) return;
+        if (src == m_curId) {
+            if (at == idx || at == idx + 1) return;
+            emit reorderSceneRequested(m_curId, idx, at);
+        } else {
+            emit moveSceneToChapterRequested(src, idx, m_curId, at);
+        }
+    });
 
-    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
-            this, &OutlinePanel::applyTheme);
-
-    applyTheme();
-    syncCombo();
-    rebuild();
+    // --- gaveta ----------------------------------------------------------------
+    connect(m_rClose, &QToolButton::clicked, this, &OutlinePanel::closeReading);
+    connect(m_rOpen, &QPushButton::clicked, this, [this]() {
+        if (m_previewChapterId.isEmpty()) return;
+        emit openRequested(activeManuscriptId(), m_previewChapterId, m_previewSceneIndex);
+    });
+    connect(m_rMore, &QPushButton::clicked, this, [this]() {
+        if (m_previewChapterId.isEmpty()) return;
+        showCardMenu(m_previewChapterId, m_previewSceneIndex,
+                     m_rMore->mapToGlobal(QPoint(0, m_rMore->height() + 4)));
+    });
 }
+
+// ---------------------------------------------------------------------------
+// Fontes de dados
+// ---------------------------------------------------------------------------
 
 void OutlinePanel::setWordCounter(WordCounter* counter)
 {
@@ -724,8 +455,7 @@ void OutlinePanel::setWordCounter(WordCounter* counter)
     m_wordCounter = counter;
     if (m_wordCounter) {
         connect(m_wordCounter, &WordCounter::countsChanged, this, [this]() {
-            // Só com a janela aberta: as faixas inteiras são remontadas a cada
-            // emissão, e essas chegam a cada digitada no editor.
+            // Só com a janela aberta: as contagens mudam a cada digitada.
             if (isVisible()) scheduleRebuild();
         });
     }
@@ -746,26 +476,59 @@ void OutlinePanel::setElementsStore(ElementsStore* store)
     scheduleRebuild();
 }
 
-QString OutlinePanel::activeManuscriptId() const
+void OutlinePanel::setProjectRoot(const QString& root)
 {
-    if (m_combo && m_combo->currentIndex() >= 0)
-        return m_combo->currentData().toString();
-    return m_model ? m_model->activeManuscriptId() : QString();
+    m_projectRoot = root;
+    if (m_preview && !root.isEmpty()) {
+        // Sem isto, imagem referenciada por caminho relativo no HTML salvo não
+        // resolve e o documento aparece com buraco no lugar dela.
+        m_preview->setSearchPaths({ root, root + QStringLiteral("/content/images") });
+    }
 }
 
-void OutlinePanel::syncCombo()
+void OutlinePanel::setEditorLocation(const QString& manuscriptId, const QString& chapterId, int sceneIndex)
 {
-    if (!m_combo || !m_model) return;
-    const QString keep = activeManuscriptId();
+    if (m_editorMsId == manuscriptId && m_editorChapterId == chapterId && m_editorScene == sceneIndex) return;
+    m_editorMsId = manuscriptId;
+    m_editorChapterId = chapterId;
+    m_editorScene = sceneIndex;
+    if (isVisible()) scheduleRebuild();
+}
 
-    const bool was = m_rebuilding;
-    m_rebuilding = true;
-    m_combo->clear();
-    for (const auto& ms : m_model->manuscripts())
-        m_combo->addItem(m_model->manuscriptEffectiveTitle(ms.id), ms.id);
-    const int at = m_combo->findData(keep.isEmpty() ? m_model->activeManuscriptId() : keep);
-    if (at >= 0) m_combo->setCurrentIndex(at);
-    m_rebuilding = was;
+QString OutlinePanel::activeManuscriptId() const
+{
+    if (!m_model) return QString();
+    auto exists = [this](const QString& id) {
+        if (id.isEmpty()) return false;
+        for (const auto& ms : m_model->manuscripts())
+            if (ms.id == id) return true;
+        return false;
+    };
+    if (exists(m_msId)) return m_msId;
+    if (exists(m_editorMsId)) return m_editorMsId;
+    return m_model->activeManuscriptId();
+}
+
+void OutlinePanel::rebuildManuscriptMenu()
+{
+    QMenu* menu = m_msBtn ? m_msBtn->menu() : nullptr;
+    if (!menu || !m_model) return;
+    menu->clear();
+    const QString cur = activeManuscriptId();
+    for (const auto& ms : m_model->manuscripts()) {
+        QAction* a = menu->addAction(m_model->manuscriptEffectiveTitle(ms.id));
+        a->setCheckable(true);
+        a->setChecked(ms.id == cur);
+        const QString id = ms.id;
+        connect(a, &QAction::triggered, this, [this, id]() {
+            if (id == activeManuscriptId()) return;
+            m_msId = id;
+            m_curId.clear();
+            closeReading();
+            hideHoverCard();
+            rebuild();
+        });
+    }
 }
 
 void OutlinePanel::scheduleRebuild()
@@ -778,35 +541,6 @@ void OutlinePanel::scheduleRebuild()
     });
 }
 
-void OutlinePanel::showEvent(QShowEvent* event)
-{
-    QWidget::showEvent(event);
-    syncCombo();
-    rebuild();
-}
-
-void OutlinePanel::closeEvent(QCloseEvent* event)
-{
-    QWidget::closeEvent(event);
-    emit closeRequested();
-}
-
-QStringList OutlinePanel::charactersForDoc(const QString& docKey) const
-{
-    if (!m_elementsStore || docKey.isEmpty()) return {};
-    QStringList names;
-    for (const QString& id : m_elementsStore->docElementIds(docKey)) {
-        const Element* el = m_elementsStore->findElement(id);
-        if (!el || el->name.isEmpty()) continue;
-        // Só gente: cenário e objeto também moram no ElementsStore, mas o card
-        // fala "Em cena", não "elementos detectados".
-        if (el->type != QStringLiteral("character")) continue;
-        names.append(el->name);
-    }
-    names.sort(Qt::CaseInsensitive);
-    return names;
-}
-
 QString OutlinePanel::previewText(const QString& linkKey, int words, int maxChars) const
 {
     if (!m_docTextResolver || linkKey.isEmpty()) return QString();
@@ -817,47 +551,141 @@ QString OutlinePanel::previewText(const QString& linkKey, int words, int maxChar
     if (hit != m_previewCache.constEnd()) return hit.value();
 
     QString text = m_docTextResolver(linkKey).simplified();
-
-    // Corta numa fronteira de palavra e fecha com reticências. O limite vem de
-    // quanto REALMENTE cabe no card: cortar só no fim faria o QLabel comer as
-    // últimas linhas em silêncio, sem reticência nenhuma — que foi o que
-    // aconteceu na primeira versão, com um único limite pros dois tamanhos.
+    // Corta numa fronteira de palavra e fecha com reticências.
     if (text.size() > maxChars) {
         int cut = text.lastIndexOf(QLatin1Char(' '), maxChars);
         if (cut < maxChars / 2) cut = maxChars;   // palavra gigante: corta seco
         text = text.left(cut).trimmed() + QStringLiteral("…");
     }
-
-    // O cache cresce com o manuscrito; um projeto grande de 500 capítulos
-    // guardaria meio MB de prévia à toa. Esvaziar tudo é mais simples do que
-    // ter política de descarte, e a próxima remontagem repovoa só o visível.
+    // A contagem de palavras na chave invalida sozinha quando o texto muda;
+    // esvaziar de vez em quando segura o tamanho em projeto grande.
     if (m_previewCache.size() > 400) m_previewCache.clear();
     m_previewCache.insert(cacheKey, text);
     return text;
 }
 
-int OutlinePanel::dialogueWordsFor(const QString& chapterId, int sceneIndex) const
+void OutlinePanel::tallyDialogues()
 {
-    if (!m_dialogueStore) return -1;
-    // O store já soma por capítulo com a mesma regra de contagem do
-    // WordCounter; por cena não existe pronto, então soma na mão com a regra
-    // pública — que é a MESMA função, senão a proporção não fecharia.
-    if (sceneIndex < 0) return m_dialogueStore->dialogueWordsForChapter(chapterId);
-
-    int words = 0;
+    m_dlgScene.clear();
+    m_dlgChapter.clear();
+    if (!m_dialogueStore) return;
+    // Mesma regra do DialogueStore::dialogueWordsForChapter (fala sem a tag,
+    // contada como o WordCounter conta), senão a proporção não fecharia.
     for (const auto& dlg : m_dialogueStore->dialogues()) {
-        if (dlg.chapterId != chapterId || dlg.sceneIndex != sceneIndex) continue;
-        words += WordCounter::countWordsInPlain(dlg.text);
+        const int w = WordCounter::countWordsInPlain(dlg.spokenText());
+        auto& s = m_dlgScene[dlg.chapterId + QLatin1Char('|') + QString::number(dlg.sceneIndex)];
+        s.first += 1;
+        s.second += w;
+        auto& c = m_dlgChapter[dlg.chapterId];
+        c.first += 1;
+        c.second += w;
     }
-    return words;
 }
 
-OutlineCardData OutlinePanel::buildChapterCard(const Chapter& chapter) const
+void OutlinePanel::rebuildCast(const QString& manuscriptId)
+{
+    m_castInfo.clear();
+    if (!m_elementsStore || !m_model) return;
+
+    // Presença: em quantos capítulos/cenas a pessoa aparece no livro.
+    QHash<QString, int> presence;
+    auto count = [&](const QString& docKey) {
+        for (const QString& id : m_elementsStore->docElementIds(docKey)) presence[id] += 1;
+    };
+    for (const Chapter* ch : m_model->orderedChaptersForManuscript(manuscriptId)) {
+        if (!ch) continue;
+        if (ch->scenes.isEmpty()) count(ElementsStore::elementDocKeyForChapter(manuscriptId, ch->id));
+        for (const Scene& sc : ch->scenes)
+            count(ElementsStore::elementDocKeyForScene(manuscriptId, ch->id, sc.id));
+        if (!ch->scenes.isEmpty()) {
+            // quem só foi marcado no capítulo (não em cena) também conta
+            for (const QString& id : m_elementsStore->docElementIds(
+                     ElementsStore::elementDocKeyForChapter(manuscriptId, ch->id)))
+                if (!presence.contains(id)) presence[id] = 1;
+        }
+    }
+
+    QList<const Element*> cast;
+    for (auto it = presence.constBegin(); it != presence.constEnd(); ++it) {
+        const Element* el = m_elementsStore->findElement(it.key());
+        // Só gente: cenário e objeto também moram no ElementsStore.
+        if (el && el->type == QStringLiteral("character")) cast << el;
+    }
+    std::sort(cast.begin(), cast.end(), [&](const Element* a, const Element* b) {
+        const int pa = presence.value(a->id), pb = presence.value(b->id);
+        if (pa != pb) return pa > pb;
+        return a->name.localeAwareCompare(b->name) < 0;
+    });
+
+    // Mesma regra de cor da Timeline: narrador (ou o mais presente) no
+    // destaque, antagonista no perigo, o resto na paleta do tema pela ordem.
+    const Tracks::Palette pal = Tracks::Palette::onPanels();
+    const bool hasNarrator = std::any_of(cast.begin(), cast.end(), [](const Element* e) { return e->narrator; });
+    auto isAntagonist = [](const Element* e) { return e->role.contains(QStringLiteral("ANTAG"), Qt::CaseInsensitive); };
+    const bool hasAntagonist = std::any_of(cast.begin(), cast.end(), isAntagonist);
+    QList<QColor> palette = { pal.warning, pal.info, pal.success };
+    if (!hasAntagonist) palette << pal.danger;
+    int ci = 0;
+    bool accentUsed = false, dangerUsed = false;
+    for (int i = 0; i < cast.size(); ++i) {
+        const Element* e = cast.at(i);
+        CastInfo info;
+        info.presence = presence.value(e->id);
+        info.ch.id = e->id;
+        info.ch.name = e->name.isEmpty() ? tr("(sem nome)") : e->name;
+        if (!accentUsed && (e->narrator || (!hasNarrator && i == 0))) { info.ch.color = pal.accent; accentUsed = true; }
+        else if (!dangerUsed && isAntagonist(e)) { info.ch.color = pal.danger; dangerUsed = true; }
+        else if (ci < palette.size()) info.ch.color = palette.at(ci++);
+        else {
+            uint h = 0;
+            for (const QChar c : e->id) h = h * 131u + c.unicode();
+            info.ch.color = QColor::fromHsv(int(h % 360), 150, 210);
+        }
+        if (!e->image.isEmpty()) {
+            const QString key = e->id + QLatin1Char(':') + QString::number(e->image.size());
+            auto it = m_avatarCache.constFind(key);
+            if (it == m_avatarCache.constEnd()) {
+                const int comma = e->image.indexOf(QLatin1Char(','));
+                QImage img = QImage::fromData(QByteArray::fromBase64(e->image.mid(comma + 1).toLatin1()));
+                if (!img.isNull()) img = img.scaled(64, 64, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
+                it = m_avatarCache.insert(key, img);
+            }
+            info.ch.avatar = it.value();
+        }
+        m_castInfo.insert(e->id, info);
+    }
+}
+
+QList<Tracks::Character> OutlinePanel::castForDoc(const QString& docKey) const
+{
+    if (!m_elementsStore || docKey.isEmpty()) return {};
+    QList<const CastInfo*> found;
+    for (const QString& id : m_elementsStore->docElementIds(docKey)) {
+        auto it = m_castInfo.constFind(id);
+        if (it != m_castInfo.constEnd()) found << &it.value();
+    }
+    std::sort(found.begin(), found.end(), [](const CastInfo* a, const CastInfo* b) {
+        if (a->presence != b->presence) return a->presence > b->presence;
+        return a->ch.name.localeAwareCompare(b->ch.name) < 0;
+    });
+    QList<Tracks::Character> out;
+    for (const CastInfo* c : found) out << c->ch;
+    return out;
+}
+
+OutlineCardData OutlinePanel::buildChapterCard(const Chapter& chapter, int position, int count,
+                                               bool plainNumbering) const
 {
     OutlineCardData d;
     d.chapterId = chapter.id;
     d.sceneIndex = -1;
-    d.heading = m_model ? m_model->chapterDisplayLabel(chapter) : chapter.title;
+    const QString label = m_model ? m_model->chapterDisplayLabel(chapter) : chapter.title;
+    // "CAPÍTULO 3 DE 13" só quando todo o livro é de capítulos comuns; com
+    // prólogo/interlúdio no meio, "de 13" não fecharia com o número.
+    d.unit = (plainNumbering ? tr("%1 de %2").arg(label).arg(count) : label).toUpper();
+    Q_UNUSED(position);
+    d.number = m_model ? m_model->chapterNumberLabel(chapter) : QString();
+    d.title = chapter.title.trimmed().isEmpty() ? label : chapter.title.trimmed();
     d.summary = chapter.summary;
     d.statusId = chapter.status;
     d.statusLabel = ProjectModel::findWorkStatusLabel(chapter.status);
@@ -865,29 +693,35 @@ OutlineCardData OutlinePanel::buildChapterCard(const Chapter& chapter) const
     d.timeMarker = chapter.timeMarker;
     d.povOther = chapter.povOther;
     d.words = m_wordCounter ? m_wordCounter->countChapter(chapter.id) : 0;
-    d.chapterWords = d.words;
 
-    // Sem descrição escrita, o card mostra o começo do próprio capítulo. O
-    // Outline precisa servir pra quem nunca preenche formulário — que é o uso
-    // normal, não a exceção.
+    // Sem descrição escrita, o começo do próprio capítulo. O Outline tem que
+    // servir pra quem nunca preenche formulário, que é o uso normal.
     if (d.summary.isEmpty()) {
-        d.summary = previewText(QStringLiteral("ch:") + chapter.id, d.words, kBigPreviewChars);
+        d.summary = previewText(QStringLiteral("ch:") + chapter.id, d.words, kChapterPreviewChars);
         d.summaryIsPreview = !d.summary.isEmpty();
     }
-
     if (m_dialogueStore) {
-        int n = 0;
-        for (const auto& dlg : m_dialogueStore->dialogues())
-            if (dlg.chapterId == chapter.id) ++n;
-        d.dialogues = n;
+        const auto t = m_dlgChapter.value(chapter.id);
+        d.dialogues = t.first;
+        d.dialogueWords = t.second;
     }
-    d.dialogueWords = dialogueWordsFor(chapter.id, -1);
-    d.characters = charactersForDoc(
+    // Elenco do capítulo inteiro: quem foi marcado nele ou em qualquer cena.
+    QList<Tracks::Character> cast = castForDoc(
         ElementsStore::elementDocKeyForChapter(chapter.manuscriptId, chapter.id));
+    for (const Scene& sc : chapter.scenes) {
+        for (const auto& c : castForDoc(ElementsStore::elementDocKeyForScene(chapter.manuscriptId, chapter.id, sc.id))) {
+            const bool has = std::any_of(cast.begin(), cast.end(), [&](const Tracks::Character& x) { return x.id == c.id; });
+            if (!has) cast << c;
+        }
+    }
+    std::stable_sort(cast.begin(), cast.end(), [this](const Tracks::Character& a, const Tracks::Character& b) {
+        return m_castInfo.value(a.id).presence > m_castInfo.value(b.id).presence;
+    });
+    d.cast = cast;
     return d;
 }
 
-OutlineCardData OutlinePanel::buildSceneCard(const Chapter& chapter, int sceneIndex) const
+OutlineCardData OutlinePanel::buildSceneCard(const Chapter& chapter, int sceneIndex, bool withSummary) const
 {
     OutlineCardData d;
     if (sceneIndex < 0 || sceneIndex >= chapter.scenes.size()) return d;
@@ -895,288 +729,381 @@ OutlineCardData OutlinePanel::buildSceneCard(const Chapter& chapter, int sceneIn
 
     d.chapterId = chapter.id;
     d.sceneIndex = sceneIndex;
-    d.heading = sc.title.isEmpty() ? tr("Cena %1").arg(sceneIndex + 1) : sc.title;
-    d.summary = sc.summary;
+    d.unit = tr("Cena %1").arg(sceneIndex + 1).toUpper();
+    d.title = sc.title.trimmed();
     d.statusId = sc.status;
     d.statusLabel = ProjectModel::findWorkStatusLabel(sc.status);
     d.statusColor = ProjectModel::findWorkStatusColor(sc.status);
     d.timeMarker = sc.timeMarker;
     d.povOther = sc.povOther;
     d.words = m_wordCounter ? m_wordCounter->countScene(chapter.id, sceneIndex) : 0;
-    d.chapterWords = m_wordCounter ? m_wordCounter->countChapter(chapter.id) : 0;
 
-    // Mesma escada do capítulo, um degrau a mais: texto da própria cena
-    // primeiro; sem texto, herda a descrição do capítulo (como a Timeline faz);
-    // sem nada disso, o começo do capítulo.
-    if (d.summary.isEmpty()) {
-        d.summary = previewText(QStringLiteral("sc:") + sc.id, d.words, kSmallPreviewChars);
-        d.summaryIsPreview = !d.summary.isEmpty();
+    if (withSummary) {
+        // Texto da própria cena primeiro; sem texto, a descrição do capítulo
+        // (como a Timeline faz).
+        d.summary = sc.summary;
+        if (d.summary.isEmpty()) {
+            d.summary = previewText(QStringLiteral("sc:") + sc.id, d.words, kScenePreviewChars);
+            d.summaryIsPreview = !d.summary.isEmpty();
+        }
+        if (d.summary.isEmpty()) {
+            d.summary = chapter.summary;
+            d.summaryIsPreview = false;
+        }
+        d.cast = castForDoc(ElementsStore::elementDocKeyForScene(chapter.manuscriptId, chapter.id, sc.id));
     }
-    if (d.summary.isEmpty()) {
-        d.summary = chapter.summary;
-        d.summaryIsPreview = false;
-    }
-
     if (m_dialogueStore) {
-        int n = 0;
-        for (const auto& dlg : m_dialogueStore->dialogues())
-            if (dlg.chapterId == chapter.id && dlg.sceneIndex == sceneIndex) ++n;
-        d.dialogues = n;
+        const auto t = m_dlgScene.value(chapter.id + QLatin1Char('|') + QString::number(sceneIndex));
+        d.dialogues = t.first;
+        d.dialogueWords = t.second;
     }
-    d.dialogueWords = dialogueWordsFor(chapter.id, sceneIndex);
-    d.characters = charactersForDoc(
-        ElementsStore::elementDocKeyForScene(chapter.manuscriptId, chapter.id, sc.id));
     return d;
+}
+
+// ---------------------------------------------------------------------------
+// Reconstrução
+// ---------------------------------------------------------------------------
+
+int OutlinePanel::currentIndex() const
+{
+    for (int i = 0; i < m_chapters.size(); ++i)
+        if (m_chapters.at(i).card.chapterId == m_curId) return i;
+    return -1;
 }
 
 void OutlinePanel::rebuild()
 {
-    if (!m_stripLayout || !m_model) return;
-
+    if (!m_model || !m_ruler) return;
     m_rebuilding = true;
-    clearChapterDropMarker();
-    clearLayout(m_stripLayout);
-    m_strips.clear();
 
     const QString msId = activeManuscriptId();
-    for (const Chapter* ch : m_model->orderedChaptersForManuscript(msId)) {
-        if (!ch) continue;
+    m_msBtn->setText(m_model->manuscriptEffectiveTitle(msId));
+    rebuildCast(msId);
+    tallyDialogues();
 
-        QList<OutlineCardData> scenes;
-        scenes.reserve(ch->scenes.size());
-        for (int i = 0; i < ch->scenes.size(); ++i)
-            scenes.append(buildSceneCard(*ch, i));
-
-        int focused = m_focusedScene.value(ch->id, -1);
-        if (focused >= scenes.size()) {
-            // A cena em foco sumiu (foi movida ou apagada) — volta pro capítulo.
-            focused = -1;
-            m_focusedScene.remove(ch->id);
-        }
-
-        auto* strip = new OutlineStrip(m_stripHost);
-        strip->setContent(buildChapterCard(*ch), scenes, focused);
-
-        connect(strip, &OutlineStrip::cardClicked, this,
-                [this](const QString& chapterId, int sceneIndex) {
-            // Qualquer card carrega a leitura à direita. Card de cena, além
-            // disso, promove/despromove a cena no card grande da faixa.
-            loadPreview(chapterId, sceneIndex);
-            if (sceneIndex < 0) return;
-            if (m_focusedScene.value(chapterId, -1) == sceneIndex)
-                m_focusedScene.remove(chapterId);
-            else
-                m_focusedScene.insert(chapterId, sceneIndex);
-            scheduleRebuild();
-        });
-        connect(strip, &OutlineStrip::backToChapterRequested, this,
-                [this](const QString& chapterId) {
-            m_focusedScene.remove(chapterId);
-            scheduleRebuild();
-        });
-        connect(strip, &OutlineStrip::cardContextMenuRequested,
-                this, &OutlinePanel::showCardMenu);
-        connect(strip, &OutlineStrip::reorderSceneRequested,
-                this, &OutlinePanel::reorderSceneRequested);
-        connect(strip, &OutlineStrip::moveSceneToChapterRequested,
-                this, &OutlinePanel::moveSceneToChapterRequested);
-
-        m_stripLayout->addWidget(strip);
-        m_strips.append(strip);
+    const QList<const Chapter*> chs = m_model->orderedChaptersForManuscript(msId);
+    // capítulo escolhido: o que já estava, senão o do editor, senão o primeiro
+    auto has = [&](const QString& id) {
+        return std::any_of(chs.begin(), chs.end(), [&](const Chapter* c) { return c && c->id == id; });
+    };
+    if (!has(m_curId)) {
+        m_curId.clear();
+        if (m_editorMsId == msId && has(m_editorChapterId)) m_curId = m_editorChapterId;
+        else if (!chs.isEmpty() && chs.first()) m_curId = chs.first()->id;
     }
 
-    m_stripLayout->addStretch();
-    m_rebuilding = false;
-    updateSummaryLine();
-
-    // Mantém o que estava sendo lido: uma remontagem não pode esvaziar o painel
-    // de leitura na cara de quem está lendo.
-    if (!m_previewChapterId.isEmpty()) {
-        if (m_model->findChapter(m_previewChapterId)) loadPreview(m_previewChapterId, m_previewSceneIndex);
-        else clearPreview();
-    }
-}
-
-void OutlinePanel::updateSummaryLine()
-{
-    if (!m_summaryLine || !m_model) return;
-    int chapters = 0, scenes = 0, words = 0;
-    for (const Chapter* ch : m_model->orderedChaptersForManuscript(activeManuscriptId())) {
+    const bool plain = std::all_of(chs.begin(), chs.end(), [](const Chapter* c) {
+        return !c || c->type == QStringLiteral("chapter");
+    });
+    m_chapters.clear();
+    int scenes = 0, words = 0, editorIdx = -1;
+    QSet<QString> usedStatus;
+    for (int i = 0; i < chs.size(); ++i) {
+        const Chapter* ch = chs.at(i);
         if (!ch) continue;
-        ++chapters;
+        OutlineChapterData d;
+        d.card = buildChapterCard(*ch, i, chs.size(), plain);
+        for (int s = 0; s < ch->scenes.size(); ++s)
+            d.scenes << buildSceneCard(*ch, s, ch->id == m_curId);
+        if (!d.card.statusId.isEmpty()) usedStatus.insert(d.card.statusId);
+        for (const auto& s : d.scenes)
+            if (!s.statusId.isEmpty()) usedStatus.insert(s.statusId);
         scenes += ch->scenes.size();
-        if (m_wordCounter) words += m_wordCounter->countChapter(ch->id);
+        words += d.card.words;
+        if (m_editorMsId == msId && ch->id == m_editorChapterId) editorIdx = m_chapters.size();
+        m_chapters << d;
     }
-    m_summaryLine->setText(tr("%1 capítulos · %2 cenas · %3 palavras")
-                               .arg(groupNumber(chapters), groupNumber(scenes), groupNumber(words)));
-}
 
-int OutlinePanel::chapterInsertIndexAt(const QPoint& posInHost) const
-{
-    for (int i = 0; i < m_strips.size(); ++i) {
-        OutlineStrip* strip = m_strips.at(i);
-        if (!strip) continue;
-        if (posInHost.y() < strip->y() + strip->height() / 2) return i;
+    QList<OutlineRuler::LegendItem> legend;
+    for (const auto& st : ProjectModel::workStatuses())
+        if (usedStatus.contains(st.id)) legend << OutlineRuler::LegendItem{ st.label, QColor(st.color) };
+
+    m_stats->setText(tr("%1 capítulos · %2 cenas · %3 palavras")
+                         .arg(groupNumber(m_chapters.size()), groupNumber(scenes), groupNumber(words)));
+    m_ruler->setChapters(m_chapters, currentIndex(), editorIdx, legend);
+    refreshDetail();
+    m_rebuilding = false;
+
+    // A leitura aberta sobrevive à remontagem: não esvaziar na cara de quem lê.
+    if (!m_previewChapterId.isEmpty()) {
+        const Chapter* ch = m_model->findChapter(m_previewChapterId);
+        if (ch && ch->manuscriptId == msId && m_previewSceneIndex < ch->scenes.size())
+            loadPreview(m_previewChapterId, m_previewSceneIndex);
+        else
+            closeReading();
     }
-    return m_strips.size();
-}
-
-void OutlinePanel::showChapterDropMarkerAt(int index)
-{
-    if (!m_stripHost) return;
-    if (!m_chapterDropMarker) {
-        m_chapterDropMarker = new QWidget(m_stripHost);
-        m_chapterDropMarker->setFixedHeight(2);
-        m_chapterDropMarker->setStyleSheet(QStringLiteral("background: %1; border-radius: 1px;")
-                                               .arg(Theme::accentDefault()));
+    if (m_hover->isVisible()) {
+        if (m_hoverShown >= 0 && m_hoverShown < m_chapters.size()) showHoverCard(m_hoverShown);
+        else hideHoverCard();
     }
-    const int y = (index < m_strips.size() && m_strips.at(index))
-        ? m_strips.at(index)->y() - 10
-        : (m_strips.isEmpty() ? 10 : m_strips.last()->y() + m_strips.last()->height() + 8);
-    m_chapterDropMarker->setGeometry(20, y, qMax(0, m_stripHost->width() - 40), 2);
-    m_chapterDropMarker->show();
-    m_chapterDropMarker->raise();
 }
 
-void OutlinePanel::clearChapterDropMarker()
+void OutlinePanel::refreshDetail()
 {
-    if (!m_chapterDropMarker) return;
-    m_chapterDropMarker->hide();
-    m_chapterDropMarker->deleteLater();
-    m_chapterDropMarker = nullptr;
-}
-
-void OutlinePanel::dragEnterEvent(QDragEnterEvent* event)
-{
-    if (event->mimeData()->hasFormat(QLatin1String(kChapterMime)))
-        event->acceptProposedAction();
-}
-
-void OutlinePanel::dragMoveEvent(QDragMoveEvent* event)
-{
-    if (!event->mimeData()->hasFormat(QLatin1String(kChapterMime))) return;
-    if (!m_stripHost) return;
-    const QPoint posInHost = m_stripHost->mapFrom(this, event->position().toPoint());
-    showChapterDropMarkerAt(chapterInsertIndexAt(posInHost));
-    event->acceptProposedAction();
-}
-
-void OutlinePanel::dragLeaveEvent(QDragLeaveEvent*)
-{
-    clearChapterDropMarker();
-}
-
-void OutlinePanel::dropEvent(QDropEvent* event)
-{
-    if (!event->mimeData()->hasFormat(QLatin1String(kChapterMime))) return;
-    if (!m_stripHost) { clearChapterDropMarker(); return; }
-
-    const QPoint posInHost = m_stripHost->mapFrom(this, event->position().toPoint());
-    int targetIndex = chapterInsertIndexAt(posInHost);
-    clearChapterDropMarker();
-
-    const QString chapterId = QString::fromUtf8(event->mimeData()->data(QLatin1String(kChapterMime)));
-    if (chapterId.isEmpty()) return;
-
-    // Índice atual da faixa arrastada, pra não pedir um movimento que é parada.
-    int srcIndex = -1;
-    for (int i = 0; i < m_strips.size(); ++i)
-        if (m_strips.at(i) && m_strips.at(i)->chapterId() == chapterId) { srcIndex = i; break; }
-    if (srcIndex >= 0 && (targetIndex == srcIndex || targetIndex == srcIndex + 1)) {
-        event->acceptProposedAction();
+    const int cur = currentIndex();
+    m_prevBtn->setEnabled(cur > 0);
+    m_nextBtn->setEnabled(cur >= 0 && cur < m_chapters.size() - 1);
+    if (cur < 0) {
+        m_unitLbl->clear();
+        m_chTitle->hide();
+        m_edTag->hide();
+        m_countLbl->setText(tr("Nenhum capítulo neste manuscrito."));
+        m_grid->setCards({}, -1, -2, false);
         return;
     }
+    const OutlineChapterData& d = m_chapters.at(cur);
+    const bool inEditor = m_editorMsId == activeManuscriptId() && m_editorChapterId == d.card.chapterId;
+    m_unitLbl->setText(d.card.unit);
+    m_chTitle->setText(d.card.title);
+    m_chTitle->show();
+    m_edTag->setVisible(inEditor);
+    const int n = d.scenes.size();
+    m_countLbl->setText(n == 0 ? tr("· sem cenas") : n == 1 ? tr("· 1 cena") : tr("· %1 cenas").arg(n));
 
-    emit reorderChapterRequested(chapterId, targetIndex);
-    event->acceptProposedAction();
+    const bool whole = d.scenes.isEmpty();
+    const QList<OutlineCardData> cards = whole ? QList<OutlineCardData>{ d.card } : d.scenes;
+    int sel = -1;
+    if (m_previewChapterId == d.card.chapterId && m_readHolder->maximumWidth() > 0)
+        sel = whole ? 0 : m_previewSceneIndex;
+    m_grid->setCards(cards, sel, inEditor ? m_editorScene : -2, whole);
 }
 
-void OutlinePanel::setProjectRoot(const QString& root)
+void OutlinePanel::setCurrent(int index, bool closeIt)
 {
-    m_projectRoot = root;
-    if (m_preview && !root.isEmpty()) {
-        // Sem isto, imagem referenciada por caminho relativo no HTML salvo não
-        // resolve e o documento aparece com buraco no lugar dela.
-        m_preview->setSearchPaths({ root, root + QStringLiteral("/content/images") });
+    if (m_chapters.isEmpty()) return;
+    index = qBound(0, index, int(m_chapters.size()) - 1);
+    const QString id = m_chapters.at(index).card.chapterId;
+    if (id == m_curId) return;
+    m_curId = id;
+    if (closeIt) {
+        m_previewChapterId.clear();
+        m_previewSceneIndex = -1;
+        setReadingOpen(false);
+    }
+    rebuild();   // as cenas do capítulo novo precisam do resumo
+    m_scroll->verticalScrollBar()->setValue(0);
+}
+
+// ---------------------------------------------------------------------------
+// Gaveta de leitura
+// ---------------------------------------------------------------------------
+
+void OutlinePanel::setReadingOpen(bool open)
+{
+    if (!m_readHolder) return;
+    const int target = open ? kReaderW : 0;
+    if (m_readHolder->maximumWidth() == target && m_readAnim->state() != QAbstractAnimation::Running) return;
+    m_readAnim->stop();
+    m_readAnim->setStartValue(m_readHolder->maximumWidth());
+    m_readAnim->setEndValue(target);
+    m_readAnim->start();
+}
+
+void OutlinePanel::openReading(const QString& chapterId, int sceneIndex)
+{
+    loadPreview(chapterId, sceneIndex);
+    if (m_previewChapterId.isEmpty()) return;
+    setReadingOpen(true);
+    // seleciona no grid (o setReadingOpen anima; a seleção não pode esperar)
+    const int cur = currentIndex();
+    if (cur >= 0 && m_chapters.at(cur).card.chapterId == chapterId) {
+        const bool whole = m_chapters.at(cur).scenes.isEmpty();
+        m_grid->setSelected(whole ? 0 : sceneIndex);
+    } else {
+        m_grid->setSelected(-1);
     }
 }
 
-void OutlinePanel::clearPreview()
+void OutlinePanel::closeReading()
 {
     m_previewChapterId.clear();
     m_previewSceneIndex = -1;
-    if (m_preview) m_preview->clear();
-    if (m_preview) m_preview->setVisible(false);
-    if (m_previewTitle) m_previewTitle->setVisible(false);
-    if (m_previewMeta) m_previewMeta->setVisible(false);
-    if (m_previewEmpty) m_previewEmpty->setVisible(true);
+    setReadingOpen(false);
+    if (m_grid) m_grid->setSelected(-1);
 }
 
 void OutlinePanel::loadPreview(const QString& chapterId, int sceneIndex)
 {
     if (!m_model || !m_preview) return;
     const Chapter* ch = m_model->findChapter(chapterId);
-    if (!ch) { clearPreview(); return; }
+    if (!ch) { closeReading(); return; }
 
     const bool isScene = sceneIndex >= 0 && sceneIndex < ch->scenes.size();
     m_previewChapterId = chapterId;
     m_previewSceneIndex = isScene ? sceneIndex : -1;
 
-    // --- cabeçalho --------------------------------------------------------
+    // --- cabeçalho ---------------------------------------------------------
     const QString chapterLabel = m_model->chapterDisplayLabel(*ch);
-    QString title = chapterLabel;
-    if (isScene) {
-        const Scene& sc = ch->scenes.at(sceneIndex);
-        title += QStringLiteral(" · ")
-               + (sc.title.isEmpty() ? tr("Cena %1").arg(sceneIndex + 1) : sc.title);
-    } else if (!ch->title.isEmpty() && !chapterLabel.contains(ch->title)) {
-        title += QStringLiteral(" — ") + ch->title;
+    m_rUnit->setText(isScene ? tr("%1 · Cena %2").arg(chapterLabel).arg(sceneIndex + 1) : chapterLabel);
+    const bool inEditor = m_editorMsId == ch->manuscriptId && m_editorChapterId == chapterId
+                          && (!isScene || m_editorScene == sceneIndex);
+    m_rEdTag->setVisible(inEditor);
+
+    OutlineCardData card;
+    bool found = false;
+    for (const auto& d : m_chapters) {
+        if (d.card.chapterId != chapterId) continue;
+        if (!isScene) { card = d.card; found = true; }
+        else if (sceneIndex < d.scenes.size()) { card = d.scenes.at(sceneIndex); found = true; }
+        break;
     }
-    m_previewTitle->setText(title);
-    m_previewTitle->setVisible(true);
+    if (!found) card = isScene ? buildSceneCard(*ch, sceneIndex, false) : buildChapterCard(*ch, 0, 1, false);
+    QString title = card.title;
+    if (title.isEmpty()) title = isScene ? tr("Cena %1").arg(sceneIndex + 1) : chapterLabel;
+    m_rTitle->setText(title);
+    m_rMeta->setCard(card);
 
-    const int words = m_wordCounter
-        ? (isScene ? m_wordCounter->countScene(chapterId, sceneIndex)
-                   : m_wordCounter->countChapter(chapterId))
-        : 0;
-    QStringList bits;
-    bits << tr("%1 palavras").arg(groupNumber(words));
-    const int dlg = dialogueWordsFor(chapterId, isScene ? sceneIndex : -1);
-    if (dlg >= 0 && words > 0)
-        bits << tr("%1% diálogo").arg(qRound(100.0 * qBound(0, dlg, words) / words));
-    const QString when = isScene ? ch->scenes.at(sceneIndex).timeMarker : ch->timeMarker;
-    if (!when.isEmpty()) bits << when;
-    m_previewMeta->setText(bits.join(QStringLiteral(" · ")));
-    m_previewMeta->setVisible(true);
-
-    // --- corpo ------------------------------------------------------------
+    // --- corpo -------------------------------------------------------------
     QString html;
     if (m_docHtmlResolver) {
-        html = m_docHtmlResolver(isScene
-                                     ? QStringLiteral("sc:") + ch->scenes.at(sceneIndex).id
-                                     : QStringLiteral("ch:") + chapterId);
+        html = m_docHtmlResolver(isScene ? QStringLiteral("sc:") + ch->scenes.at(sceneIndex).id
+                                         : QStringLiteral("ch:") + chapterId);
     }
-
+    const int keepScroll = m_preview->verticalScrollBar()->value();
+    const bool same = m_preview->property("olKey").toString()
+                      == chapterId + QLatin1Char('|') + QString::number(m_previewSceneIndex);
     if (html.trimmed().isEmpty()) {
         m_preview->setHtml(QStringLiteral("<p style='color:%2;'><i>%1</i></p>")
                                .arg(tr("(documento vazio)"), Theme::textMuted()));
     } else {
         m_preview->setHtml(html);
-        // setHtml troca o documento, então a margem zerada na construção do
-        // widget não vale mais — tem que ser reaplicada a cada carga.
+        // setHtml troca o documento: a margem zerada tem que ser reaplicada.
         m_preview->document()->setDocumentMargin(0);
         // Ordem importa: primeiro o tamanho (mexe no charFormat de tudo),
-        // depois a cor — senão o merge de fonte reescreveria o foreground.
+        // depois a cor, senão o merge de fonte reescreveria o foreground.
         DocPreview::applyPreviewFontSize(m_preview->document(), kPreviewFontPt);
         // Obrigatório: o HTML salvo carrega a cor do tema da época em que foi
         // escrito. Sem isto, texto escrito no escuro some no claro.
         DocPreview::applyThemeTextColors(m_preview->document());
     }
-
-    m_preview->setVisible(true);
-    m_previewEmpty->setVisible(false);
-    m_preview->verticalScrollBar()->setValue(0);
+    m_preview->setProperty("olKey", chapterId + QLatin1Char('|') + QString::number(m_previewSceneIndex));
+    // Remontagem (digitação, contagem) não pode jogar quem lê de volta pro topo.
+    m_preview->verticalScrollBar()->setValue(same ? keepScroll : 0);
 }
+
+// ---------------------------------------------------------------------------
+// Cartão do capítulo no mouse
+// ---------------------------------------------------------------------------
+
+void OutlinePanel::onRulerHover(int index)
+{
+    if (index < 0) {
+        m_hoverShow->stop();
+        if (m_hover->isVisible()) m_hoverHide->start(kHoverHideMs);
+        return;
+    }
+    if (QApplication::mouseButtons() != Qt::NoButton) return;   // arrastando
+    m_hoverHide->stop();
+    m_hoverPending = index;
+    // Com o cartão já aberto, passar pro bloco vizinho troca na hora.
+    if (m_hover->isVisible()) showHoverCard(index);
+    else m_hoverShow->start(kHoverShowMs);
+}
+
+void OutlinePanel::showHoverCard(int index)
+{
+    if (index < 0 || index >= m_chapters.size() || !isVisible()) return;
+    int editorIdx = -1;
+    if (m_editorMsId == activeManuscriptId())
+        for (int i = 0; i < m_chapters.size(); ++i)
+            if (m_chapters.at(i).card.chapterId == m_editorChapterId) { editorIdx = i; break; }
+    m_hover->setCard(m_chapters.at(index).card, index == editorIdx);
+
+    const QRect br = m_ruler->blockRect(index);
+    const QPoint bl = m_ruler->mapTo(this, br.bottomLeft());
+    const int minX = m_main->mapTo(this, QPoint(12, 0)).x() - OutlineHoverCard::kShadow;
+    const int maxX = m_main->mapTo(this, QPoint(m_main->width() - 12, 0)).x()
+                     - OutlineHoverCard::kWidth - OutlineHoverCard::kShadow;
+    const int x = maxX < minX ? minX : qBound(minX, bl.x() - OutlineHoverCard::kShadow, maxX);
+    m_hover->move(x, bl.y() + 7);
+    m_hover->show();
+    m_hover->raise();
+    m_hoverShown = index;
+}
+
+void OutlinePanel::hideHoverCard()
+{
+    if (m_hoverShow) m_hoverShow->stop();
+    if (m_hoverHide) m_hoverHide->stop();
+    if (m_hover) m_hover->hide();
+    m_hoverShown = -1;
+}
+
+// ---------------------------------------------------------------------------
+// Eventos
+// ---------------------------------------------------------------------------
+
+void OutlinePanel::showEvent(QShowEvent* event)
+{
+    QWidget::showEvent(event);
+    // Ao abrir, mostra o capítulo em que o editor está, se ele mudou desde a
+    // última vez; senão fica onde a pessoa deixou.
+    if (!m_editorChapterId.isEmpty() && m_editorChapterId != m_lastShowEditorCh
+        && m_editorMsId == activeManuscriptId()) {
+        m_curId = m_editorChapterId;
+    }
+    m_lastShowEditorCh = m_editorChapterId;
+    rebuild();
+    setFocus();
+}
+
+void OutlinePanel::hideEvent(QHideEvent* event)
+{
+    QWidget::hideEvent(event);
+    hideHoverCard();
+}
+
+void OutlinePanel::closeEvent(QCloseEvent* event)
+{
+    QWidget::closeEvent(event);
+    emit closeRequested();
+}
+
+void OutlinePanel::keyPressEvent(QKeyEvent* event)
+{
+    switch (event->key()) {
+    case Qt::Key_Left:
+    case Qt::Key_Right: {
+        const int cur = currentIndex();
+        const int next = cur + (event->key() == Qt::Key_Right ? 1 : -1);
+        if (cur >= 0 && next >= 0 && next < m_chapters.size()) {
+            hideHoverCard();
+            setCurrent(next);
+        }
+        event->accept();
+        return;
+    }
+    case Qt::Key_Escape:
+        if (m_hover->isVisible()) { hideHoverCard(); event->accept(); return; }
+        if (m_readHolder->maximumWidth() > 0 || !m_previewChapterId.isEmpty()) {
+            closeReading();
+            setFocus();
+            event->accept();
+            return;
+        }
+        break;
+    default:
+        break;
+    }
+    QWidget::keyPressEvent(event);
+}
+
+bool OutlinePanel::eventFilter(QObject* obj, QEvent* ev)
+{
+    if (obj == m_readHolder && ev->type() == QEvent::Resize) {
+        m_reader->setGeometry(m_readHolder->width() - kReaderW, 0, kReaderW, m_readHolder->height());
+    } else if (m_scroll && obj == m_scroll->viewport() && ev->type() == QEvent::Wheel) {
+        hideHoverCard();
+    } else if (m_scroll && obj == m_scroll->viewport() && ev->type() == QEvent::MouseButtonPress) {
+        // clique no vazio embaixo da grade fecha a leitura (como no Lab)
+        closeReading();
+    }
+    return QWidget::eventFilter(obj, ev);
+}
+
+// ---------------------------------------------------------------------------
+// Menu do cartão (botão direito, ⋯)
+// ---------------------------------------------------------------------------
 
 void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const QPoint& globalPos)
 {
@@ -1187,6 +1114,8 @@ void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const 
     if (isScene && (sceneIndex >= ch->scenes.size())) return;
 
     QMenu menu(this);
+    menu.setStyleSheet(menuQss(Colors::current()));
+    QAction* read = menu.addAction(isScene ? tr("Ler a cena aqui") : tr("Ler o capítulo aqui"));
     QAction* open = menu.addAction(isScene ? tr("Abrir cena no editor")
                                            : tr("Abrir capítulo no editor"));
     QAction* ref = menu.addAction(isScene ? tr("Abrir cena no menu de referência")
@@ -1196,6 +1125,7 @@ void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const 
 
     menu.addSeparator();
     QMenu* statusMenu = menu.addMenu(tr("Status"));
+    statusMenu->setStyleSheet(menu.styleSheet());
     const QString current = isScene ? ch->scenes.at(sceneIndex).status : ch->status;
     QAction* none = statusMenu->addAction(tr("Sem estágio"));
     none->setCheckable(true);
@@ -1219,7 +1149,14 @@ void OutlinePanel::showCardMenu(const QString& chapterId, int sceneIndex, const 
     QAction* chosen = menu.exec(globalPos);
     if (!chosen) return;
 
-    if (chosen == open) {
+    if (chosen == read) {
+        if (ch->id != m_curId) {
+            // ler um capítulo de outro bloco leva o Outline até ele
+            for (int i = 0; i < m_chapters.size(); ++i)
+                if (m_chapters.at(i).card.chapterId == ch->id) { setCurrent(i, false); break; }
+        }
+        openReading(chapterId, sceneIndex);
+    } else if (chosen == open) {
         emit openRequested(ch->manuscriptId, chapterId, sceneIndex);
     } else if (chosen == ref) {
         emit openInRefMenuRequested(ch->manuscriptId, chapterId, sceneIndex);
@@ -1275,95 +1212,71 @@ void OutlinePanel::promptSummary(const QString& chapterId, int sceneIndex)
     else m_model->updateChapterSummary(chapterId, value.trimmed());
 }
 
+// ---------------------------------------------------------------------------
+// Tema
+// ---------------------------------------------------------------------------
+
 void OutlinePanel::applyTheme()
 {
-    setStyleSheet(Theme::panelQss(QStringLiteral("outlinePanel"), Theme::PanelKey::Drawers));
+    const Colors c = Colors::current();
+    auto css = [](const QColor& x) { return x.name(QColor::HexArgb); };
 
-    if (m_header) {
-        m_header->setStyleSheet(QStringLiteral(
-            "#outlineHeader { background: %1; border-bottom: 1px solid %2; }")
-            .arg(Theme::panelBackground(), Theme::panelBorder()));
-    }
-    if (auto* title = m_header ? m_header->findChild<QLabel*>(QStringLiteral("outlineTitleLabel")) : nullptr) {
-        title->setStyleSheet(QStringLiteral("color: %1; font-size: 20px; font-weight: 600;")
-                                 .arg(Theme::textBright()));
-    }
-    if (m_summaryLine) {
-        m_summaryLine->setStyleSheet(QStringLiteral("color: %1; font-size: 12px;")
-                                         .arg(Theme::textMuted()));
-    }
-    if (m_combo) {
-        m_combo->setStyleSheet(Theme::qss(QStringLiteral(R"(
-            QComboBox {
-                background: transparent;
-                color: %1;
-                border: 1px solid %2;
-                border-radius: @radius-control;
-                padding: 5px 10px;
-                font-size: 13px;
-            }
-            QComboBox:hover { border-color: %3; }
-            QComboBox::drop-down { border: none; width: 18px; }
-            QComboBox QAbstractItemView {
-                background: %4;
-                color: %1;
-                border: 1px solid %2;
-                selection-background-color: %5;
-            }
-        )")).arg(Theme::textBright(), Theme::panelBorder(), Theme::subtleBorder(),
-               Theme::panelBackground(), Theme::hoverOverlay()));
-    }
-    if (m_closeBtn) {
-        m_closeBtn->setStyleSheet(Theme::qss(QStringLiteral(R"(
-            QPushButton {
-                background: transparent;
-                color: %1;
-                border: 1px solid %2;
-                border-radius: @radius-control;
-                padding: 5px 16px;
-            }
-            QPushButton:hover { background: %3; }
-        )")).arg(Theme::textMuted(), Theme::panelBorder(), Theme::hoverOverlay()));
-    }
-    if (m_previewPane) {
-        m_previewPane->setStyleSheet(QStringLiteral(
-            "#outlinePreviewPane { background: %1; border-left: 1px solid %2; }")
-            .arg(Theme::panelBackground(), Theme::panelBorder()));
-    }
-    if (m_previewTitle) {
-        m_previewTitle->setStyleSheet(QStringLiteral("color: %1; font-size: 17px; font-weight: 600;")
-                                          .arg(Theme::textBright()));
-    }
-    if (m_previewMeta) {
-        m_previewMeta->setStyleSheet(QStringLiteral("color: %1; font-size: 11px;")
-                                         .arg(Theme::textMuted()));
-    }
-    if (m_previewEmpty) {
-        m_previewEmpty->setStyleSheet(QStringLiteral("color: %1; font-size: 13px; font-style: italic;")
-                                          .arg(Theme::disabledText()));
-    }
-    if (m_preview) {
-        // `padding: 0` NÃO é decoração: o stylesheet global do app tem
-        // `QTextEdit { padding: 80px 100px; }` pra dar margem de página ao
-        // editor, e QTextBrowser herda de QTextEdit — sem anular isso aqui, o
-        // texto perde 100px de cada lado dentro de um painel estreito. O
-        // preview do RefMenu faz o mesmo, pelo mesmo motivo.
-        m_preview->setStyleSheet(QStringLiteral(
-            "QTextBrowser { background: transparent; color: %1; border: none; padding: 0; }")
-            .arg(Theme::textPrimary()));
-        if (m_preview->viewport())
-            m_preview->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
-        // Recarrega: a correção de cor foi feita com o tema antigo.
-        if (!m_previewChapterId.isEmpty() && !m_rebuilding)
-            loadPreview(m_previewChapterId, m_previewSceneIndex);
-    }
-    if (m_scroll && m_scroll->viewport()) {
-        // Viewport não herda fundo transparente do pai — tem que ser explícito,
-        // senão fica com a cor nativa do estilo por cima do tema.
-        m_scroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
-    }
+    setStyleSheet(QStringLiteral("#outlinePanel { background: %1; }").arg(c.page.name()));
 
-    // As cores dos cards vêm do tema e são pintadas item a item, não por QSS
-    // herdado: trocar de tema exige remontar as faixas.
+    m_top->setStyleSheet(Theme::qss(QStringLiteral(R"(
+        QWidget#olTop { background: %1; border-bottom: 1px solid %2; }
+        QLabel#olTitle { color: %3; font-size: 14px; font-weight: 600; }
+        QToolButton#olMs { background: transparent; border: none; color: %3; font-family: '%4';
+                           font-size: 15px; padding: 0 6px; min-height: 28px; border-radius: @radius-control; }
+        QToolButton#olMs:hover { background: %5; }
+        QToolButton#olMs::menu-indicator { image: none; width: 0; }
+        QLabel#olStats { color: %6; font-size: 12px; }
+        QToolButton#olIcon { background: transparent; border: none; border-radius: @radius-control; }
+        QToolButton#olIcon:hover { background: %5; }
+    )")).arg(c.panel.name(), c.edge.name(), c.bright.name(), Tracks::serifFont(15).family(),
+             css(Tracks::alpha(c.ink, 0.08)), c.mute.name()));
+    m_msBtn->setIcon(QIcon(olIcon(QStringLiteral("down"), c.mute)));
+    m_msBtn->menu()->setStyleSheet(menuQss(c));
+    m_closeBtn->setIcon(QIcon(olIcon(QStringLiteral("close"), c.mute)));
+
+    m_main->setStyleSheet(QStringLiteral(
+        "QWidget#olMain { background: %1; } QWidget#olSep { background: %2; }"
+        "QWidget#olDetail { background: transparent; }"
+        "QToolButton#olIcon { background: transparent; border: none; border-radius: 6px; }"
+        "QToolButton#olIcon:hover { background: %3; }"
+        "QPushButton#olChTitle { background: transparent; border: none; color: %4; padding: 0; text-align: left; }"
+        "QPushButton#olChTitle:hover { color: %5; }")
+        .arg(c.page.name(), c.edge.name(), css(Tracks::alpha(c.ink, 0.08)), c.ink.name(), c.accent.name()));
+    m_scroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
+    m_unitLbl->setStyleSheet(QStringLiteral("color: %1;").arg(c.mute.name()));
+    m_countLbl->setStyleSheet(QStringLiteral("color: %1;").arg(c.mute.name()));
+    m_edTag->setStyleSheet(QStringLiteral("color: %1;").arg(c.accent.name()));
+    m_prevBtn->setIcon(olIconSet(QStringLiteral("left"), c.mute, Tracks::alpha(c.mute, 0.3)));
+    m_nextBtn->setIcon(olIconSet(QStringLiteral("right"), c.mute, Tracks::alpha(c.mute, 0.3)));
+
+    m_reader->setStyleSheet(QStringLiteral(
+        "QWidget#olReader { background: %1; border-left: 1px solid %2; }"
+        "QWidget#olReadHead { background: transparent; border-bottom: 1px solid %2; }"
+        "QToolButton#olIcon { background: transparent; border: none; border-radius: 6px; }"
+        "QToolButton#olIcon:hover { background: %3; }")
+        .arg(c.panel.name(), c.edge.name(), css(Tracks::alpha(c.ink, 0.08)))
+        + buttonQss(c));
+    m_rUnit->setStyleSheet(QStringLiteral("color: %1; background: transparent;").arg(c.mute.name()));
+    m_rEdTag->setStyleSheet(QStringLiteral("color: %1; background: transparent;").arg(c.accent.name()));
+    m_rTitle->setStyleSheet(QStringLiteral("color: %1; background: transparent;").arg(c.bright.name()));
+    m_rClose->setIcon(QIcon(olIcon(QStringLiteral("close"), c.mute)));
+    // `padding: 0` NÃO é decoração: o stylesheet global tem
+    // `QTextEdit { padding: 80px 100px; }` pra margem de página do editor, e
+    // QTextBrowser herda de QTextEdit: sem anular aqui, a leitura perde 100px
+    // de cada lado numa gaveta de 400.
+    m_preview->setStyleSheet(QStringLiteral(
+        "QTextBrowser { background: transparent; color: %1; border: none; padding: 0; }")
+        .arg(c.soft.name()));
+    if (m_preview->viewport())
+        m_preview->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
+
+    m_hover->applyTheme();
+
+    // As cores de status e do elenco vêm do tema e vão nos dados: remonta.
     if (!m_rebuilding) scheduleRebuild();
 }
