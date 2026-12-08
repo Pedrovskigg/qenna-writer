@@ -21,6 +21,10 @@
 #include <QPushButton>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QSettings>
+#include <QMouseEvent>
+#include <QResizeEvent>
+#include <QWheelEvent>
 #include <QSet>
 #include <QShowEvent>
 #include <QTextBrowser>
@@ -207,8 +211,24 @@ void OutlinePanel::buildUi()
     mainL->setContentsMargins(0, 0, 0, 0);
     mainL->setSpacing(0);
 
-    m_ruler = new OutlineRuler(m_main);
-    mainL->addWidget(m_ruler);
+    // A régua mora numa faixa que rola só na horizontal: cada bloco tem um
+    // mínimo (o título inteiro); se o livro não cabe, rola em vez de espremer.
+    m_rulerScroll = new QScrollArea(m_main);
+    m_rulerScroll->setObjectName(QStringLiteral("olRulerScroll"));
+    m_rulerScroll->setWidgetResizable(true);
+    m_rulerScroll->setFrameShape(QFrame::NoFrame);
+    m_rulerScroll->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    m_rulerScroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    m_rulerScroll->setFocusPolicy(Qt::NoFocus);
+    m_ruler = new OutlineRuler(m_rulerScroll);
+    m_rulerScroll->setWidget(m_ruler);
+    m_rulerScroll->viewport()->installEventFilter(this);
+    connect(m_rulerScroll->horizontalScrollBar(), &QScrollBar::valueChanged, this, [this]() {
+        hideHoverCard();
+        m_ruler->update();   // rótulo e legenda ficam presos à parte visível
+    });
+    connect(m_rulerScroll->horizontalScrollBar(), &QScrollBar::rangeChanged, this, &OutlinePanel::fitRulerScroll);
+    mainL->addWidget(m_rulerScroll);
     auto* sep = new QWidget(m_main);
     sep->setObjectName(QStringLiteral("olSep"));
     sep->setAttribute(Qt::WA_StyledBackground);
@@ -271,7 +291,8 @@ void OutlinePanel::buildUi()
     m_reader = new QWidget(m_readHolder);
     m_reader->setObjectName(QStringLiteral("olReader"));
     m_reader->setAttribute(Qt::WA_StyledBackground);
-    m_reader->setFixedWidth(kReaderW);
+    m_readerW = clampReaderW(QSettings().value(QStringLiteral("ui/outlinePanel/readerWidth"), 400).toInt());
+    m_reader->setFixedWidth(m_readerW);
     bodyL->addWidget(m_readHolder);
     m_readAnim = new QVariantAnimation(this);
     m_readAnim->setDuration(220);
@@ -338,6 +359,16 @@ void OutlinePanel::buildUi()
     pvl->addWidget(m_preview);
     rl->addWidget(pvWrap, 1);
 
+    // Alça na borda esquerda da leitura: arrasta pra alargar ou estreitar.
+    m_readGrip = new QWidget(m_reader);
+    m_readGrip->setObjectName(QStringLiteral("olGrip"));
+    m_readGrip->setAttribute(Qt::WA_StyledBackground);
+    m_readGrip->setCursor(Qt::SizeHorCursor);
+    m_readGrip->setToolTip(tr("Arraste para mudar a largura da leitura"));
+    m_readGrip->installEventFilter(this);
+    m_readGrip->setGeometry(0, 0, 6, 2000);
+    m_readGrip->raise();
+
     root->addWidget(body, 1);
 
     // --- cartão do capítulo no mouse --------------------------------------
@@ -378,6 +409,10 @@ void OutlinePanel::buildUi()
         if (i >= 0 && i < m_chapters.size()) showCardMenu(m_chapters.at(i).card.chapterId, -1, pos);
     });
     connect(m_ruler, &OutlineRuler::dragStarted, this, &OutlinePanel::hideHoverCard);
+    connect(m_ruler, &OutlineRuler::edgeScrollRequested, this, [this](int dx) {
+        QScrollBar* hb = m_rulerScroll->horizontalScrollBar();
+        hb->setValue(hb->value() + dx);
+    });
     connect(m_ruler, &OutlineRuler::chapterDropped, this, [this](const QString& id, int insert) {
         int src = -1;
         for (int i = 0; i < m_chapters.size(); ++i)
@@ -821,6 +856,7 @@ void OutlinePanel::rebuild()
     m_stats->setText(tr("%1 capítulos · %2 cenas · %3 palavras")
                          .arg(groupNumber(m_chapters.size()), groupNumber(scenes), groupNumber(words)));
     m_ruler->setChapters(m_chapters, currentIndex(), editorIdx, legend);
+    fitRulerScroll();
     refreshDetail();
     m_rebuilding = false;
 
@@ -882,6 +918,7 @@ void OutlinePanel::setCurrent(int index, bool closeIt)
     }
     rebuild();   // as cenas do capítulo novo precisam do resumo
     m_scroll->verticalScrollBar()->setValue(0);
+    revealBlock(index);
 }
 
 // ---------------------------------------------------------------------------
@@ -891,7 +928,12 @@ void OutlinePanel::setCurrent(int index, bool closeIt)
 void OutlinePanel::setReadingOpen(bool open)
 {
     if (!m_readHolder) return;
-    const int target = open ? kReaderW : 0;
+    if (open) {
+        // a janela pode ter encolhido desde que a largura foi escolhida
+        const int w = clampReaderW(m_readerW);
+        if (w != m_readerW) { m_readerW = w; m_reader->setFixedWidth(w); }
+    }
+    const int target = open ? m_readerW : 0;
     if (m_readHolder->maximumWidth() == target && m_readAnim->state() != QAbstractAnimation::Running) return;
     m_readAnim->stop();
     m_readAnim->setStartValue(m_readHolder->maximumWidth());
@@ -1030,6 +1072,50 @@ void OutlinePanel::hideHoverCard()
 }
 
 // ---------------------------------------------------------------------------
+// Faixa da régua e largura da leitura
+// ---------------------------------------------------------------------------
+
+void OutlinePanel::fitRulerScroll()
+{
+    if (!m_rulerScroll || !m_ruler) return;
+    // A faixa só cresce pra barra de rolagem quando a régua não cabe.
+    QScrollBar* hb = m_rulerScroll->horizontalScrollBar();
+    const bool needs = m_ruler->minimumWidth() > m_rulerScroll->viewport()->width() + (hb->isVisible() ? 0 : 0);
+    const int h = m_ruler->height() + (needs ? hb->sizeHint().height() : 0);
+    if (m_rulerScroll->height() != h) m_rulerScroll->setFixedHeight(h);
+}
+
+void OutlinePanel::revealBlock(int index)
+{
+    if (!m_rulerScroll || index < 0) return;
+    const QRect r = m_ruler->blockRect(index);
+    if (r.isEmpty()) return;
+    m_rulerScroll->ensureVisible(r.center().x(), r.center().y(), r.width() / 2 + 24, 0);
+}
+
+int OutlinePanel::clampReaderW(int w) const
+{
+    // Nem estreita a ponto de virar coluna de jornal, nem larga a ponto de
+    // engolir a régua e a grade.
+    const int maxW = qMax(320, width() - 460);
+    return qBound(320, w, qMin(maxW, 1100));
+}
+
+void OutlinePanel::resizeEvent(QResizeEvent* event)
+{
+    QWidget::resizeEvent(event);
+    hideHoverCard();
+    if (m_readHolder && m_readHolder->maximumWidth() > 0 && !m_gripDrag) {
+        const int w = clampReaderW(m_readerW);
+        if (w != m_readerW) {
+            m_readerW = w;
+            m_reader->setFixedWidth(w);
+            if (m_readAnim->state() != QAbstractAnimation::Running) m_readHolder->setFixedWidth(w);
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
 // Eventos
 // ---------------------------------------------------------------------------
 
@@ -1091,7 +1177,46 @@ void OutlinePanel::keyPressEvent(QKeyEvent* event)
 bool OutlinePanel::eventFilter(QObject* obj, QEvent* ev)
 {
     if (obj == m_readHolder && ev->type() == QEvent::Resize) {
-        m_reader->setGeometry(m_readHolder->width() - kReaderW, 0, kReaderW, m_readHolder->height());
+        m_reader->setGeometry(m_readHolder->width() - m_readerW, 0, m_readerW, m_readHolder->height());
+        if (m_readGrip) m_readGrip->setGeometry(0, 0, 6, m_readHolder->height());
+    } else if (obj == m_readGrip) {
+        if (ev->type() == QEvent::MouseButtonPress) {
+            auto* me = static_cast<QMouseEvent*>(ev);
+            if (me->button() == Qt::LeftButton) {
+                m_gripDrag = true;
+                m_gripStartX = me->globalPosition().toPoint().x();
+                m_gripStartW = m_readerW;
+                return true;
+            }
+        } else if (ev->type() == QEvent::MouseMove && m_gripDrag) {
+            auto* me = static_cast<QMouseEvent*>(ev);
+            // borda esquerda: puxar pra esquerda alarga
+            const int w = clampReaderW(m_gripStartW + (m_gripStartX - me->globalPosition().toPoint().x()));
+            if (w != m_readerW) {
+                m_readerW = w;
+                m_readAnim->stop();
+                m_reader->setFixedWidth(w);
+                m_readHolder->setFixedWidth(w);
+                m_reader->setGeometry(0, 0, w, m_readHolder->height());
+            }
+            return true;
+        } else if (ev->type() == QEvent::MouseButtonRelease && m_gripDrag) {
+            m_gripDrag = false;
+            QSettings().setValue(QStringLiteral("ui/outlinePanel/readerWidth"), m_readerW);
+            return true;
+        }
+    } else if (m_rulerScroll && obj == m_rulerScroll->viewport() && ev->type() == QEvent::Wheel) {
+        // roda do mouse na régua anda pro lado (quando ela rola)
+        auto* we = static_cast<QWheelEvent*>(ev);
+        QScrollBar* hb = m_rulerScroll->horizontalScrollBar();
+        if (hb->maximum() > 0) {
+            const int d = we->angleDelta().y() != 0 ? we->angleDelta().y() : we->angleDelta().x();
+            hb->setValue(hb->value() - d / 2);
+            hideHoverCard();
+        }
+        return true;
+    } else if (m_rulerScroll && obj == m_rulerScroll->viewport() && ev->type() == QEvent::Resize) {
+        QTimer::singleShot(0, this, &OutlinePanel::fitRulerScroll);
     } else if (m_scroll && obj == m_scroll->viewport() && ev->type() == QEvent::Wheel) {
         hideHoverCard();
     } else if (m_scroll && obj == m_scroll->viewport() && ev->type() == QEvent::MouseButtonPress) {
@@ -1248,6 +1373,15 @@ void OutlinePanel::applyTheme()
         "QPushButton#olChTitle:hover { color: %5; }")
         .arg(c.page.name(), c.edge.name(), css(Tracks::alpha(c.ink, 0.08)), c.ink.name(), c.accent.name()));
     m_scroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
+    m_rulerScroll->setStyleSheet(QStringLiteral(
+        "QScrollArea#olRulerScroll { background: transparent; }"
+        "QScrollBar:horizontal { background: transparent; height: 10px; margin: 0 18px 2px 18px; }"
+        "QScrollBar::handle:horizontal { background: %1; border-radius: 4px; min-width: 40px; margin: 1px 0; }"
+        "QScrollBar::handle:horizontal:hover { background: %2; }"
+        "QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }"
+        "QScrollBar::add-page:horizontal, QScrollBar::sub-page:horizontal { background: transparent; }")
+        .arg(css(Tracks::alpha(c.ink, 0.18)), css(Tracks::alpha(c.ink, 0.32))));
+    m_rulerScroll->viewport()->setStyleSheet(QStringLiteral("background: transparent;"));
     m_unitLbl->setStyleSheet(QStringLiteral("color: %1;").arg(c.mute.name()));
     m_countLbl->setStyleSheet(QStringLiteral("color: %1;").arg(c.mute.name()));
     m_edTag->setStyleSheet(QStringLiteral("color: %1;").arg(c.accent.name()));
@@ -1255,11 +1389,14 @@ void OutlinePanel::applyTheme()
     m_nextBtn->setIcon(olIconSet(QStringLiteral("right"), c.mute, Tracks::alpha(c.mute, 0.3)));
 
     m_reader->setStyleSheet(QStringLiteral(
+        "QWidget#olGrip { background: transparent; }"
+        "QWidget#olGrip:hover { background: %4; }"
         "QWidget#olReader { background: %1; border-left: 1px solid %2; }"
         "QWidget#olReadHead { background: transparent; border-bottom: 1px solid %2; }"
         "QToolButton#olIcon { background: transparent; border: none; border-radius: 6px; }"
         "QToolButton#olIcon:hover { background: %3; }")
-        .arg(c.panel.name(), c.edge.name(), css(Tracks::alpha(c.ink, 0.08)))
+        .arg(c.panel.name(), c.edge.name(), css(Tracks::alpha(c.ink, 0.08)),
+             css(Tracks::alpha(c.accent, 0.45)))
         + buttonQss(c));
     m_rUnit->setStyleSheet(QStringLiteral("color: %1; background: transparent;").arg(c.mute.name()));
     m_rEdTag->setStyleSheet(QStringLiteral("color: %1; background: transparent;").arg(c.accent.name()));

@@ -21,6 +21,7 @@
 #include <QtMath>
 
 #include <algorithm>
+#include <cmath>
 
 using Tracks::alpha;
 using Tracks::mix;
@@ -278,8 +279,8 @@ OutlineRuler::OutlineRuler(QWidget* parent) : QWidget(parent)
     setFixedHeight(int(kRulerPadTop + kRulerLabelH + kRulerGapLabel + kRulerRowH + kRulerPadBottom));
 }
 
-QSize OutlineRuler::sizeHint() const { return { 800, height() }; }
-QSize OutlineRuler::minimumSizeHint() const { return { 200, height() }; }
+QSize OutlineRuler::sizeHint() const { return { qMax(800, minimumWidth()), height() }; }
+QSize OutlineRuler::minimumSizeHint() const { return { minimumWidth(), height() }; }
 
 void OutlineRuler::setChapters(const QList<OutlineChapterData>& chapters, int current, int editor,
                                const QList<LegendItem>& legend)
@@ -289,6 +290,7 @@ void OutlineRuler::setChapters(const QList<OutlineChapterData>& chapters, int cu
     m_editor = editor;
     m_legend = legend;
     if (m_hover >= m_ch.size()) m_hover = -1;
+    computeMinWidths();
     relayout();
     update();
 }
@@ -299,27 +301,80 @@ QRect OutlineRuler::blockRect(int index) const
     return m_blocks.at(index).toAlignedRect();
 }
 
+namespace {
+constexpr qreal kBlockGap = 4;
+constexpr qreal kBlockMinFloor = 56;    // mesmo título curto: dá pra apontar e ler o número
+constexpr qreal kBlockMinCeil = 240;    // título enorme não vira um bloco de meia tela
+} // namespace
+
+void OutlineRuler::computeMinWidths()
+{
+    // Cada bloco precisa caber número + ✎ + título inteiro (pedido do Pe,
+    // 08/12: "não deixa eles quebrarem"). Se a soma passar da janela, a régua
+    // fica mais larga que ela e rola pro lado.
+    m_minW.clear();
+    const QFontMetricsF nf(Tracks::monoFont(11));
+    const QFontMetricsF tf(Tracks::serifFont(12.5, QFont::DemiBold));
+    qreal total = 0;
+    for (int i = 0; i < m_ch.size(); ++i) {
+        const OutlineCardData& c = m_ch.at(i).card;
+        QString numTxt = c.number;
+        if (i == m_editor) numTxt += QStringLiteral("✎");
+        qreal w = 8 + (numTxt.isEmpty() ? 0 : nf.horizontalAdvance(numTxt) + 5) + tf.horizontalAdvance(c.title) + 10;
+        w = qBound(kBlockMinFloor, std::ceil(w), kBlockMinCeil);
+        m_minW << w;
+        total += w;
+    }
+    if (!m_ch.isEmpty()) total += kBlockGap * (m_ch.size() - 1);
+    setMinimumWidth(int(std::ceil(total + 2 * kRulerPadX)));
+}
+
 void OutlineRuler::relayout()
 {
     m_blocks.clear();
     const int n = m_ch.size();
-    if (n == 0) return;
+    if (n == 0 || m_minW.size() != n) return;
     const QRectF row(kRulerPadX, kRulerPadTop + kRulerLabelH + kRulerGapLabel,
                      qMax(10.0, width() - 2 * kRulerPadX), kRulerRowH);
-    const qreal gap = n > 60 ? 2 : 4;
-    const qreal avail = qMax(qreal(n), row.width() - gap * (n - 1));
-    // Todo bloco tem um mínimo, pra capítulo curto (ou vazio) continuar dando
-    // pra apontar; o resto é dividido pelas palavras.
-    qreal minW = 26;
-    if (n * minW > avail) minW = qMax(3.0, avail / n);
-    qreal sum = 0;
-    for (const auto& c : m_ch) sum += qMax(0, c.card.words);
-    const qreal extra = qMax(0.0, avail - n * minW);
+    const qreal avail = row.width() - kBlockGap * (n - 1);
+
+    // Largura = palavras, respeitando o mínimo de cada um: acha a escala s em
+    // que soma(max(mínimo, s × palavras)) enche a régua. Assim a proporção só
+    // é sacrificada onde o título não caberia.
+    auto fill = [&](qreal s) {
+        qreal t = 0;
+        for (int i = 0; i < n; ++i) t += qMax(m_minW.at(i), s * qMax(0, m_ch.at(i).card.words));
+        return t;
+    };
+    qreal minSum = 0;
+    for (qreal w : m_minW) minSum += w;
+    qreal scale = 0;
+    if (minSum < avail) {
+        qreal lo = 0, hi = 1;
+        while (fill(hi) < avail && hi < 1e9) hi *= 2;
+        if (fill(hi) >= avail) {
+            for (int k = 0; k < 50; ++k) {
+                const qreal mid = (lo + hi) / 2;
+                (fill(mid) < avail ? lo : hi) = mid;
+            }
+            scale = hi;
+        }
+    }
+    QList<qreal> widths;
+    qreal used = 0;
+    for (int i = 0; i < n; ++i) {
+        widths << qMax(m_minW.at(i), scale * qMax(0, m_ch.at(i).card.words));
+        used += widths.last();
+    }
+    // livro sem palavras nenhuma: divide a sobra por igual
+    if (used < avail) {
+        const qreal add = (avail - used) / n;
+        for (qreal& w : widths) w += add;
+    }
     qreal x = row.left();
-    for (const auto& c : m_ch) {
-        const qreal w = minW + (sum > 0 ? extra * qMax(0, c.card.words) / sum : extra / n);
-        m_blocks << QRectF(x, row.top(), w, row.height());
-        x += w + gap;
+    for (int i = 0; i < n; ++i) {
+        m_blocks << QRectF(x, row.top(), widths.at(i), row.height());
+        x += widths.at(i) + kBlockGap;
     }
 }
 
@@ -360,13 +415,17 @@ void OutlineRuler::paintEvent(QPaintEvent*)
     const Colors c = Colors::current();
 
     // --- rótulo e legenda --------------------------------------------------
+    // A régua pode ser mais larga que a janela (rola): rótulo e legenda ficam
+    // presos à parte visível.
+    const QRect vis = visibleRegion().boundingRect().isEmpty() ? rect() : visibleRegion().boundingRect();
+    const qreal visL = vis.left(), visR = vis.left() + vis.width();
     QFont lab = Tracks::uiFont(11);
     lab.setLetterSpacing(QFont::PercentageSpacing, 104);
     const QFont legF = Tracks::uiFont(11.5);
     const QFontMetricsF lfm(legF);
     qreal legW = 0;
     for (const auto& it : m_legend) legW += 12 + lfm.horizontalAdvance(QStringLiteral("■ ") + it.label);
-    qreal lx = width() - kRulerPadX - legW;
+    qreal lx = visR - kRulerPadX - legW;
     for (const auto& it : m_legend) {
         lx += 12;
         const QString s = QStringLiteral("■ ") + it.label;
@@ -376,9 +435,9 @@ void OutlineRuler::paintEvent(QPaintEvent*)
     }
     p.setPen(c.dim);
     const QString caption = tr("O LIVRO INTEIRO · LARGURA = PALAVRAS · PARTE CLARA = DIÁLOGO · PASSE O MOUSE NUM CAPÍTULO");
-    drawTextMid(&p, kRulerPadX, kRulerPadTop, kRulerLabelH,
+    drawTextMid(&p, visL + kRulerPadX, kRulerPadTop, kRulerLabelH,
                 QFontMetricsF(lab).elidedText(caption, Qt::ElideRight,
-                                              qMax(0.0, width() - 2 * kRulerPadX - legW - 16)), lab);
+                                              qMax(0.0, visR - visL - 2 * kRulerPadX - legW - 16)), lab);
 
     if (m_ch.isEmpty()) {
         p.setPen(c.dim);
@@ -540,6 +599,14 @@ void OutlineRuler::dragEnterEvent(QDragEnterEvent* e)
 void OutlineRuler::dragMoveEvent(QDragMoveEvent* e)
 {
     const QMimeData* m = e->mimeData();
+    {
+        const QRect vis = visibleRegion().boundingRect();
+        const qreal x = e->position().x();
+        if (!vis.isEmpty() && vis.width() < width()) {
+            if (x < vis.left() + 40) emit edgeScrollRequested(-14);
+            else if (x > vis.right() - 40) emit edgeScrollRequested(14);
+        }
+    }
     if (m->hasFormat(chapterMime())) {
         m_dropInsert = insertIndexAt(e->position());
         m_dropTarget = -1;

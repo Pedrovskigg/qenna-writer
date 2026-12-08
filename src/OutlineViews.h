@@ -121,6 +121,8 @@ signals:
     void hovered(int index);          // -1 = saiu de todos
     void menuRequested(int index, QPoint globalPos);
     void dragStarted();
+    // Arrastando perto da borda visível (régua maior que a janela): rolar.
+    void edgeScrollRequested(int dx);
     void chapterDropped(QString chapterId, int insertIndex);
     void sceneDropped(QString srcChapterId, int srcIndex, int dstIndex);
 
@@ -139,6 +141,7 @@ protected:
 
 private:
     void relayout();
+    void computeMinWidths();
     int indexAt(const QPointF& pos) const;
     int insertIndexAt(const QPointF& pos) const;
     void setHover(int index);
@@ -146,6 +149,7 @@ private:
     QList<OutlineChapterData> m_ch;
     QList<LegendItem> m_legend;
     QList<QRectF> m_blocks;
+    QList<qreal> m_minW;     // largura mínima de cada bloco (o título cabe inteiro)
     int m_current = -1;
     int m_editor = -1;
     int m_hover = -1;

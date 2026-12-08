@@ -22310,27 +22310,27 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
 <context>
     <name>OutlineHoverCard</name>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="911"/>
+        <location filename="../src/OutlineViews.cpp" line="978"/>
         <source>✎ no editor</source>
         <translation>✎ en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="940"/>
+        <location filename="../src/OutlineViews.cpp" line="1007"/>
         <source>Ler o capítulo</source>
         <translation>Leer el capítulo</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="941"/>
+        <location filename="../src/OutlineViews.cpp" line="1008"/>
         <source>Abrir no editor</source>
         <translation>Abrir en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="943"/>
+        <location filename="../src/OutlineViews.cpp" line="1010"/>
         <source>Mais opções</source>
         <translation>Más opciones</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="972"/>
+        <location filename="../src/OutlineViews.cpp" line="1039"/>
         <source>Sem descrição</source>
         <translation>Sin descripción</translation>
     </message>
@@ -22338,18 +22338,18 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
 <context>
     <name>OutlinePanel</name>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="129"/>
-        <location filename="../src/OutlinePanel.cpp" line="169"/>
+        <location filename="../src/OutlinePanel.cpp" line="133"/>
+        <location filename="../src/OutlinePanel.cpp" line="173"/>
         <source>Outline</source>
         <translation>Outline</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="181"/>
+        <location filename="../src/OutlinePanel.cpp" line="185"/>
         <source>Qual livro</source>
         <translation>Qué libro</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="192"/>
+        <location filename="../src/OutlinePanel.cpp" line="196"/>
         <source>Fechar</source>
         <translation>Cerrar</translation>
     </message>
@@ -22358,187 +22358,192 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation type="vanished">Haz clic en un capítulo o una escena para leerlo aquí.</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1127"/>
+        <location filename="../src/OutlinePanel.cpp" line="1252"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="732"/>
-        <location filename="../src/OutlinePanel.cpp" line="952"/>
+        <location filename="../src/OutlinePanel.cpp" line="767"/>
+        <location filename="../src/OutlinePanel.cpp" line="994"/>
         <source>Cena %1</source>
         <translation>Escena %1</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="234"/>
+        <location filename="../src/OutlinePanel.cpp" line="254"/>
         <source>Capítulo anterior (←)</source>
         <translation>Capítulo anterior (←)</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="242"/>
+        <location filename="../src/OutlinePanel.cpp" line="262"/>
         <source>Ler o capítulo</source>
         <translation>Leer el capítulo</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="243"/>
-        <location filename="../src/OutlinePanel.cpp" line="297"/>
+        <location filename="../src/OutlinePanel.cpp" line="263"/>
+        <location filename="../src/OutlinePanel.cpp" line="318"/>
         <source>✎ no editor</source>
         <translation>✎ en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="247"/>
+        <location filename="../src/OutlinePanel.cpp" line="267"/>
         <source>Próximo capítulo (→)</source>
         <translation>Capítulo siguiente (→)</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="299"/>
+        <location filename="../src/OutlinePanel.cpp" line="320"/>
         <source>Fechar (Esc)</source>
         <translation>Cerrar (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="316"/>
+        <location filename="../src/OutlinePanel.cpp" line="337"/>
         <source>Abrir no editor</source>
         <translation>Abrir en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="318"/>
+        <location filename="../src/OutlinePanel.cpp" line="339"/>
         <source>Mais opções</source>
         <translation>Más opciones</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="635"/>
+        <location filename="../src/OutlinePanel.cpp" line="367"/>
+        <source>Arraste para mudar a largura da leitura</source>
+        <translation>Arrastra para cambiar el ancho de la lectura</translation>
+    </message>
+    <message>
+        <location filename="../src/OutlinePanel.cpp" line="670"/>
         <source>(sem nome)</source>
         <translation>(sin nombre)</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="685"/>
+        <location filename="../src/OutlinePanel.cpp" line="720"/>
         <source>%1 de %2</source>
         <translation>%1 de %2</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="821"/>
+        <location filename="../src/OutlinePanel.cpp" line="856"/>
         <source>%1 capítulos · %2 cenas · %3 palavras</source>
         <translation>%1 capítulos · %2 escenas · %3 palabras</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="78"/>
+        <location filename="../src/OutlineViews.cpp" line="79"/>
         <source>sem estágio</source>
         <translation>sin etapa</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="119"/>
+        <location filename="../src/OutlineViews.cpp" line="120"/>
         <source>%1 pal.</source>
         <translation>%1 pal.</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="120"/>
+        <location filename="../src/OutlineViews.cpp" line="121"/>
         <source>%1 palavras</source>
         <translation>%1 palabras</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="123"/>
+        <location filename="../src/OutlineViews.cpp" line="124"/>
         <source>%1% diálogo</source>
         <translation>%1% diálogo</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="850"/>
+        <location filename="../src/OutlinePanel.cpp" line="886"/>
         <source>Nenhum capítulo neste manuscrito.</source>
         <translation>No hay capítulos en este manuscrito.</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="861"/>
+        <location filename="../src/OutlinePanel.cpp" line="897"/>
         <source>· sem cenas</source>
         <translation>· sin escenas</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="861"/>
+        <location filename="../src/OutlinePanel.cpp" line="897"/>
         <source>· 1 cena</source>
         <translation>· 1 escena</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="861"/>
+        <location filename="../src/OutlinePanel.cpp" line="897"/>
         <source>· %1 cenas</source>
         <translation>· %1 escenas</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="937"/>
+        <location filename="../src/OutlinePanel.cpp" line="979"/>
         <source>%1 · Cena %2</source>
         <translation>%1 · Escena %2</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="967"/>
+        <location filename="../src/OutlinePanel.cpp" line="1009"/>
         <source>(documento vazio)</source>
         <translation>(documento vacío)</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1118"/>
+        <location filename="../src/OutlinePanel.cpp" line="1243"/>
         <source>Ler a cena aqui</source>
         <translation>Leer la escena aquí</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1118"/>
+        <location filename="../src/OutlinePanel.cpp" line="1243"/>
         <source>Ler o capítulo aqui</source>
         <translation>Leer el capítulo aquí</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1119"/>
+        <location filename="../src/OutlinePanel.cpp" line="1244"/>
         <source>Abrir cena no editor</source>
         <translation>Abrir escena en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1120"/>
+        <location filename="../src/OutlinePanel.cpp" line="1245"/>
         <source>Abrir capítulo no editor</source>
         <translation>Abrir capítulo en el editor</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1121"/>
+        <location filename="../src/OutlinePanel.cpp" line="1246"/>
         <source>Abrir cena no menu de referência</source>
         <translation>Abrir escena en el menú de referencia</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1122"/>
+        <location filename="../src/OutlinePanel.cpp" line="1247"/>
         <source>Abrir capítulo no menu de referência</source>
         <translation>Abrir capítulo en el menú de referencia</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1124"/>
+        <location filename="../src/OutlinePanel.cpp" line="1249"/>
         <source>Ver diálogos deste capítulo</source>
         <translation>Ver los diálogos de este capítulo</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1130"/>
+        <location filename="../src/OutlinePanel.cpp" line="1255"/>
         <source>Sem estágio</source>
         <translation>Sin etapa</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1141"/>
+        <location filename="../src/OutlinePanel.cpp" line="1266"/>
         <source>Ponto de vista de outro personagem</source>
         <translation>Punto de vista de otro personaje</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1146"/>
-        <location filename="../src/OutlinePanel.cpp" line="1189"/>
+        <location filename="../src/OutlinePanel.cpp" line="1271"/>
+        <location filename="../src/OutlinePanel.cpp" line="1314"/>
         <source>Renomear cena</source>
         <translation>Renombrar escena</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1146"/>
-        <location filename="../src/OutlinePanel.cpp" line="1189"/>
+        <location filename="../src/OutlinePanel.cpp" line="1271"/>
+        <location filename="../src/OutlinePanel.cpp" line="1314"/>
         <source>Renomear capítulo</source>
         <translation>Renombrar capítulo</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1147"/>
-        <location filename="../src/OutlinePanel.cpp" line="1206"/>
+        <location filename="../src/OutlinePanel.cpp" line="1272"/>
+        <location filename="../src/OutlinePanel.cpp" line="1331"/>
         <source>Alterar descrição</source>
         <translation>Cambiar la descripción</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1190"/>
+        <location filename="../src/OutlinePanel.cpp" line="1315"/>
         <source>Título</source>
         <translation>Título</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1206"/>
+        <location filename="../src/OutlinePanel.cpp" line="1331"/>
         <source>Uma ou duas frases…</source>
         <translation>Una o dos frases…</translation>
     </message>
@@ -22547,7 +22552,7 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
         <translation type="vanished">Título:</translation>
     </message>
     <message>
-        <location filename="../src/OutlinePanel.cpp" line="1208"/>
+        <location filename="../src/OutlinePanel.cpp" line="1333"/>
         <source>Esta descrição é a mesma que aparece na Timeline.</source>
         <translation>Esta es la misma descripción que aparece en la Línea de tiempo.</translation>
     </message>
@@ -22555,12 +22560,12 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
 <context>
     <name>OutlineRuler</name>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="378"/>
+        <location filename="../src/OutlineViews.cpp" line="437"/>
         <source>O LIVRO INTEIRO · LARGURA = PALAVRAS · PARTE CLARA = DIÁLOGO · PASSE O MOUSE NUM CAPÍTULO</source>
         <translation>EL LIBRO ENTERO · ANCHO = PALABRAS · PARTE CLARA = DIÁLOGO · PASA EL RATÓN POR UN CAPÍTULO</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="386"/>
+        <location filename="../src/OutlineViews.cpp" line="445"/>
         <source>Este manuscrito ainda não tem capítulos.</source>
         <translation>Este manuscrito aún no tiene capítulos.</translation>
     </message>
@@ -22568,13 +22573,13 @@ El archivo ilegible se guardó en la carpeta del proyecto como %2.</translation>
 <context>
     <name>OutlineSceneGrid</name>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="637"/>
-        <location filename="../src/OutlineViews.cpp" line="726"/>
+        <location filename="../src/OutlineViews.cpp" line="704"/>
+        <location filename="../src/OutlineViews.cpp" line="793"/>
         <source>Sem descrição</source>
         <translation>Sin descripción</translation>
     </message>
     <message>
-        <location filename="../src/OutlineViews.cpp" line="766"/>
+        <location filename="../src/OutlineViews.cpp" line="833"/>
         <source>Este capítulo não é dividido em cenas.</source>
         <translation>Este capítulo no está dividido en escenas.</translation>
     </message>

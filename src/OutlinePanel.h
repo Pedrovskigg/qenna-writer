@@ -75,6 +75,7 @@ protected:
     void closeEvent(class QCloseEvent* event) override;
     void showEvent(class QShowEvent* event) override;
     void hideEvent(class QHideEvent* event) override;
+    void resizeEvent(class QResizeEvent* event) override;
     void keyPressEvent(class QKeyEvent* event) override;
     bool eventFilter(QObject* obj, QEvent* ev) override;
 
@@ -137,6 +138,9 @@ private:
     // --- corpo ---
     QWidget* m_main = nullptr;
     OutlineRuler* m_ruler = nullptr;
+    QScrollArea* m_rulerScroll = nullptr;   // a régua rola pro lado quando não cabe
+    void fitRulerScroll();
+    void revealBlock(int index);
     QScrollArea* m_scroll = nullptr;
     QWidget* m_detail = nullptr;
     QToolButton* m_prevBtn = nullptr;
@@ -160,7 +164,13 @@ private:
     QPushButton* m_rMore = nullptr;
     QTextBrowser* m_preview = nullptr;
     QVariantAnimation* m_readAnim = nullptr;
-    static constexpr int kReaderW = 400;
+    // Largura da leitura: a pessoa arrasta a borda esquerda (a alça) e a
+    // escolha fica salva.
+    int m_readerW = 400;
+    QWidget* m_readGrip = nullptr;
+    int m_gripStartX = 0, m_gripStartW = 0;
+    bool m_gripDrag = false;
+    int clampReaderW(int w) const;
 
     // --- cartão do mouse ---
     OutlineHoverCard* m_hover = nullptr;
