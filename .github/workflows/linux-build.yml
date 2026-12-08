@@ -107,6 +107,106 @@ jobs:
           ls -la *.AppImage
           find AppDir/usr/plugins -maxdepth 1 -type d | sort
 
+      # .deb (issue #2, pedido pra entrar no deb-get): o mesmo conteúdo do
+      # AppImage, instalado em /opt/qenna-writer, com o comando qenna-writer
+      # e o atalho no menu. O nome não leva a versão, igual aos outros
+      # arquivos, pra o link "latest/download" do site não mudar.
+      # Depends: o que o próprio programa e as bibliotecas dele pedem (NEEDED,
+      # só o direto) e que não vai dentro do pacote, achado pelo dpkg. Cada
+      # um ganha a alternativa "t64" (Ubuntu 24.04 e Debian 13 renomearam
+      # várias bibliotecas, ex. libasound2 -> libasound2t64).
+      - name: Pacote .deb
+        run: |
+          set -e
+          R="$RUNNER_TEMP/deb/qenna-writer"
+          rm -rf "$RUNNER_TEMP/deb"
+          mkdir -p "$R/DEBIAN" "$R/opt/qenna-writer" "$R/usr/bin" \
+                   "$R/usr/share/applications" "$R/usr/share/icons/hicolor/256x256/apps"
+          cp -a AppDir/usr/. "$R/opt/qenna-writer/"
+          rm -rf "$R/opt/qenna-writer/share/applications" "$R/opt/qenna-writer/share/icons"
+          ln -s /opt/qenna-writer/bin/qenna-writer "$R/usr/bin/qenna-writer"
+          cp resources/linux/qenna-writer.desktop "$R/usr/share/applications/"
+          cp resources/linux/qenna-writer.png "$R/usr/share/icons/hicolor/256x256/apps/"
+
+          # sonames que algum ELF do pacote pede
+          find "$R/opt/qenna-writer" -type f | while read -r f; do
+            file -b "$f" | grep -q '^ELF' && objdump -p "$f" 2>/dev/null | awk '/NEEDED/ {print $2}'
+          done | sort -u > needed.txt
+          # menos os que o pacote já traz
+          find "$R/opt/qenna-writer" \( -type f -o -type l \) -name '*.so*' -printf '%f\n' | sort -u > inside.txt
+          comm -23 needed.txt inside.txt > outside.txt
+          : > pkgs.txt
+          while read -r so; do
+            p=$(ldconfig -p | awk -v s="$so" '$1 == s && /x86-64/ {print $NF; exit}')
+            [ -z "$p" ] && { echo "sem dono no sistema: $so"; continue; }
+            pkg=$(dpkg -S "$p" 2>/dev/null || dpkg -S "$(readlink -f "$p")" 2>/dev/null || true)
+            [ -n "$pkg" ] && echo "${pkg%%:*}" >> pkgs.txt || echo "sem pacote: $so ($p)"
+          done < outside.txt
+          DEPS=""
+          for pkg in $(sort -u pkgs.txt); do
+            case "$pkg" in
+              libc6) d="libc6 (>= 2.35)" ;;
+              lib*t64) d="$pkg" ;;
+              lib*) d="$pkg | ${pkg}t64" ;;
+              *) d="$pkg" ;;
+            esac
+            DEPS="${DEPS:+$DEPS, }$d"
+          done
+          echo "Depends: $DEPS"
+
+          SIZE=$(du -sk "$R" | cut -f1)
+          cat > "$R/DEBIAN/control" <<EOF
+          Package: qenna-writer
+          Version: ${VERSION}
+          Section: editors
+          Priority: optional
+          Architecture: amd64
+          Maintainer: P.H. Lobato <qennawriter@gmail.com>
+          Installed-Size: ${SIZE}
+          Depends: ${DEPS}
+          Recommends: speech-dispatcher, libpulse0
+          Homepage: https://qennawriter.com
+          Description: Creative writing editor for novels and worldbuilding
+           Qenna Writer is a desktop editor for fiction writers: manuscript with
+           chapters and scenes, character sheets, timeline, outline, world maps
+           and hundreds of themes.
+          EOF
+          # atualiza o menu e os ícones depois de instalar/remover
+          printf '#!/bin/sh\nset -e\ncommand -v update-desktop-database >/dev/null && update-desktop-database -q /usr/share/applications || true\ncommand -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q /usr/share/icons/hicolor || true\n' > "$R/DEBIAN/postinst"
+          cp "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
+          chmod 755 "$R/DEBIAN/postinst" "$R/DEBIAN/postrm"
+          cat "$R/DEBIAN/control"
+          dpkg-deb --root-owner-group -Zxz --build "$R" qenna-writer-linux.deb
+          ls -la qenna-writer-linux.deb
+
+      # O .deb instalado de verdade em sistemas limpos (cada um no seu
+      # container): o apt tem que achar as dependências, e o app tem que abrir
+      # e ficar de pé numa tela de mentira.
+      - name: Testar o .deb (Ubuntu 22.04, Ubuntu 24.04, Debian 12)
+        continue-on-error: true
+        run: |
+          mkdir -p deb-test
+          for img in ubuntu:22.04 ubuntu:24.04 debian:12; do
+            tag=$(echo "$img" | tr ':.' '--')
+            docker run --rm -v "$PWD:/w" -w /w "$img" bash -c '
+              export DEBIAN_FRONTEND=noninteractive
+              apt-get update -qq >/dev/null
+              apt-get install -y -qq ./qenna-writer-linux.deb xvfb xauth imagemagick >/tmp/apt.log 2>&1 || { echo "APT FALHOU"; tail -30 /tmp/apt.log; exit 1; }
+              echo "instalado: $(dpkg -s qenna-writer | grep Version)"
+              ls -la /usr/bin/qenna-writer /usr/share/applications/qenna-writer.desktop
+              echo "--- bibliotecas faltando:"
+              ldd /opt/qenna-writer/bin/qenna-writer | grep "not found" || echo "nenhuma"
+              Xvfb :99 -screen 0 1400x900x24 >/dev/null 2>&1 &
+              sleep 2
+              DISPLAY=:99 qenna-writer >/tmp/app.log 2>&1 &
+              PID=$!
+              sleep 25
+              DISPLAY=:99 import -window root /w/deb-test/'"$tag"'.png || true
+              if kill -0 $PID 2>/dev/null; then echo "APP VIVO apos 25s"; kill $PID; else echo "APP MORREU"; fi
+              tail -15 /tmp/app.log
+            ' 2>&1 | tee "deb-test/$tag.log"
+          done
+
       # O teste roda o AppImage pronto, numa tela de mentira (Xvfb), e com a
       # pasta de assets do código fora do lugar: assim ele só acha fontes,
       # temas e dicionários se eles estiverem dentro do pacote, como no PC de
@@ -142,7 +242,17 @@ jobs:
             app.log
             shots/
             grabs/
+            deb-test/
+            needed.txt
+            outside.txt
           if-no-files-found: ignore
+
+      - name: .deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: qenna-writer-linux-deb
+          path: qenna-writer-linux.deb
+          compression-level: 0
 
       - name: AppImage
         uses: actions/upload-artifact@v4
