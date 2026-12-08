@@ -468,6 +468,20 @@ If nothing happens, your system is missing FUSE, which AppImages use:
 Keep the file in a folder that belongs to you (your home folder, for
 example) and Qenna will update itself, just like on Windows.
 
+### .deb (Ubuntu, Mint, Debian)
+
+Prefer a regular install, with Qenna in the applications menu? Download
+[`qenna-writer-linux.deb`](https://github.com/Pedrovskigg/qenna-writer/releases/latest/download/qenna-writer-linux.deb)
+and double-click it, or from the folder you downloaded it to:
+
+```
+sudo apt install ./qenna-writer-linux.deb
+```
+
+Qenna is installed in `/opt/qenna-writer` and can be started from the menu
+or with `qenna-writer`. With the .deb, Qenna tells you when a new version
+comes out, and you install the new .deb the same way.
+
 ## Languages
 
 Qenna Writer is currently available in **PT-BR**, **EN-US**, **ES**,

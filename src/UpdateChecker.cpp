@@ -12,14 +12,22 @@
 #include <QUrl>
 
 namespace {
-// O instalador de cada sistema, entre os arquivos da release.
+// O instalador de cada sistema, entre os arquivos da release. No Linux,
+// quem instalou pelo .deb (o app mora em /opt/qenna-writer, fora de um
+// AppImage) recebe o .deb novo; o resto, o AppImage.
+QString installerSuffix()
+{
 #ifdef Q_OS_MACOS
-const QLatin1String kInstallerSuffix(".dmg");
+    return QStringLiteral(".dmg");
 #elif defined(Q_OS_LINUX)
-const QLatin1String kInstallerSuffix(".AppImage");
+    if (qEnvironmentVariableIsEmpty("APPIMAGE")
+        && QCoreApplication::applicationDirPath().startsWith(QLatin1String("/opt/qenna-writer")))
+        return QStringLiteral(".deb");
+    return QStringLiteral(".AppImage");
 #else
-const QLatin1String kInstallerSuffix(".exe");
+    return QStringLiteral(".exe");
 #endif
+}
 const char* kLatestReleaseUrl     = "https://api.github.com/repos/Pedrovskigg/qenna-writer/releases/latest";
 }
 
@@ -69,7 +77,7 @@ void UpdateChecker::onReplyFinished(QNetworkReply* reply)
     for (const QJsonValue& av : obj.value(QStringLiteral("assets")).toArray()) {
         const QJsonObject asset = av.toObject();
         const QString name = asset.value(QStringLiteral("name")).toString();
-        if (name.endsWith(kInstallerSuffix, Qt::CaseInsensitive)) {
+        if (name.endsWith(installerSuffix(), Qt::CaseInsensitive)) {
             downloadUrl = asset.value(QStringLiteral("browser_download_url")).toString();
             break;
         }
