@@ -152,6 +152,10 @@ jobs:
             esac
             DEPS="${DEPS:+$DEPS, }$d"
           done
+          # O Qt abre o OpenSSL do sistema só na hora do HTTPS (dlopen), então
+          # ele não aparece no NEEDED. Sem ele e sem os certificados, o app não
+          # vê versão nova nem baixa nada (achado no Debian 12 limpo).
+          DEPS="$DEPS, libssl3 | libssl3t64, ca-certificates"
           echo "Depends: $DEPS"
 
           SIZE=$(du -sk "$R" | cut -f1)
@@ -203,6 +207,7 @@ jobs:
               sleep 25
               DISPLAY=:99 import -window root /w/deb-test/'"$tag"'.png || true
               if kill -0 $PID 2>/dev/null; then echo "APP VIVO apos 25s"; kill $PID; else echo "APP MORREU"; fi
+              grep -q "TLS initialization failed" /tmp/app.log && echo "SEM HTTPS" || echo "HTTPS OK"
               tail -15 /tmp/app.log
             ' 2>&1 | tee "deb-test/$tag.log"
           done
@@ -225,7 +230,7 @@ jobs:
             docker run --rm -v "$PWD:/w" -w /w "$img" bash -c '
               export DEBIAN_FRONTEND=noninteractive
               apt-get update -qq >/dev/null
-              apt-get install -y -qq ./qenna-writer-linux.deb xvfb xauth >/tmp/apt.log 2>&1 || { echo "APT FALHOU"; tail -20 /tmp/apt.log; exit 1; }
+              apt-get install -y -qq ./qenna-writer-linux.deb xvfb xauth procps >/tmp/apt.log 2>&1 || { echo "APT FALHOU"; tail -20 /tmp/apt.log; exit 1; }
               printf "#!/bin/sh\nexec \"\$@\"\n" > /usr/local/bin/pkexec && chmod +x /usr/local/bin/pkexec
               echo "antes: $(dpkg-query -W -f="\${Version}" qenna-writer)"
               cp /w/qenna-writer-teste.deb /tmp/novo.deb
@@ -241,6 +246,7 @@ jobs:
               echo "depois: $(dpkg-query -W -f="\${Version}" qenna-writer)"
               if pgrep -f /opt/qenna-writer/bin/qenna-writer >/dev/null; then echo "APP REABRIU"; else echo "APP NAO REABRIU"; fi
               [ -f /tmp/novo.deb ] && echo "deb baixado ficou pra tras" || echo "deb baixado apagado"
+              grep -q "TLS initialization failed" /tmp/app.log && echo "SEM HTTPS" || echo "HTTPS OK"
               tail -15 /tmp/app.log
             ' 2>&1 | tee "deb-test/$tag.log"
           done

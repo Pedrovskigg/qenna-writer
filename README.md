@@ -479,8 +479,9 @@ sudo apt install ./qenna-writer-linux.deb
 ```
 
 Qenna is installed in `/opt/qenna-writer` and can be started from the menu
-or with `qenna-writer`. With the .deb, Qenna tells you when a new version
-comes out, and you install the new .deb the same way.
+or with `qenna-writer`. The .deb updates itself too: when a new version comes
+out, click to update, type your system password, and Qenna reopens on the new
+version.
 
 ## Languages
 
