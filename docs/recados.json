@@ -1,6 +1,32 @@
 {
   "recados": [
     {
+      "id": "2026-12-tres-ponto-zero-data",
+      "date": "2026-12-09",
+      "tag": {
+        "pt": "Novidade",
+        "en": "News",
+        "es": "Novedad",
+        "it": "Novità",
+        "fr": "Nouveauté"
+      },
+      "image": "https://qennawriter.com/img/blog-3-0-data.webp",
+      "title": {
+        "pt": "A versão 3.0 tem data e hora! Vem ver!",
+        "en": "Version 3.0 has a date and time! Come see!",
+        "es": "¡La versión 3.0 ya tiene fecha y hora! ¡Ven a ver!",
+        "it": "La versione 3.0 ha una data e un'ora! Vieni a vedere!",
+        "fr": "La version 3.0 a une date et une heure ! Viens voir !"
+      },
+      "body": {
+        "pt": "Olá, meus lindos! Tem tanta gente aqui agora que estou nervoso, desculpa 🥺\nEspero que todo mundo esteja gostando do Qenna e que ele esteja atendendo bem vocês, assim como sempre me atendeu. Lembrando que, qualquer coisa, é só gritar que eu venho.\nE agora estou passando rápido aqui para avisar que a versão 3.0 do Qenna está PRONTA.\nSó estou testando tudo para garantir que nada pegue fogo por aí.\nSe tudo correr bem, e correrá, ela vai chegar ESSA SEMANA 🥳\nSexta-feira (11/12), às 19:00 (horário de Brasília). Lembrando que é no padrão de sempre: o próprio app vai avisar vocês que tem atualização, não se preocupem!\nMuito obrigado por tudo! Pelas mensagens de carinho e por todo o apoio que vocês estão dando ao projeto. Sério, mal consigo acreditar. Obrigado mesmo, de coração! 🥺\nIndo embora antes que eu chore,",
+        "en": "Hello, lovely people! There are so many of you here now that I'm nervous, sorry 🥺\nI hope everyone is enjoying Qenna and that it's serving you well, just like it has always served me. And remember: if you need anything, just shout and I'll come running.\nNow I'm stopping by real quick to let you know that Qenna 3.0 is READY.\nI'm just testing everything to make sure nothing catches fire out there.\nIf all goes well, and it will, it's coming THIS WEEK 🥳\nFriday, December 11, at 7:00 PM Brasília time (UTC−3). As always, the app itself will let you know there's an update, don't worry!\nThank you so much for everything! For the sweet messages and for all the support you've been giving the project. Seriously, I can hardly believe it. Thank you, truly, from the bottom of my heart! 🥺\nLeaving before I cry,",
+        "es": "¡Hola, mis lindos! Hay tanta gente aquí ahora que estoy nervioso, perdón 🥺\nEspero que todos estén disfrutando de Qenna y que les esté sirviendo bien, como siempre me sirvió a mí. Recuerden: cualquier cosa, griten y yo vengo.\nAhora paso rapidito por aquí para avisar que la versión 3.0 de Qenna está LISTA.\nSolo estoy probando todo para asegurarme de que nada se prenda fuego por ahí.\nSi todo sale bien, y saldrá, llega ESTA SEMANA 🥳\nEl viernes 11 de diciembre, a las 19:00 (hora de Brasilia, UTC−3). Como siempre, la propia app les va a avisar que hay una actualización, ¡no se preocupen!\n¡Muchísimas gracias por todo! Por los mensajes de cariño y por todo el apoyo que le están dando al proyecto. En serio, casi no lo puedo creer. ¡Gracias de verdad, de corazón! 🥺\nMe voy antes de que llore,",
+        "it": "Ciao, bellissimi! Adesso qui siete così tanti che sono nervoso, scusate 🥺\nSpero che a tutti stia piacendo Qenna e che vi stia servendo bene, come ha sempre fatto con me. Ricordate: per qualsiasi cosa, basta un urlo e arrivo.\nAdesso passo di corsa per avvisarvi che la versione 3.0 di Qenna è PRONTA.\nSto solo testando tutto per essere sicuro che niente prenda fuoco.\nSe tutto va bene, e andrà bene, arriva QUESTA SETTIMANA 🥳\nVenerdì 11 dicembre, alle 19:00 (ora di Brasilia, UTC−3). Come sempre, sarà l'app stessa ad avvisarvi che c'è un aggiornamento, non preoccupatevi!\nGrazie mille di tutto! Per i messaggi d'affetto e per tutto il supporto che state dando al progetto. Davvero, quasi non ci credo. Grazie davvero, di cuore! 🥺\nMe ne vado prima di piangere,",
+        "fr": "Coucou, mes chéris ! Vous êtes tellement nombreux ici maintenant que je suis nerveux, pardon 🥺\nJ'espère que tout le monde aime Qenna et qu'il vous rend bien service, comme il l'a toujours fait pour moi. Et n'oubliez pas : au moindre souci, criez et j'arrive.\nJe passe en vitesse pour vous dire que la version 3.0 de Qenna est PRÊTE.\nJe teste juste tout pour être sûr que rien ne prenne feu.\nSi tout se passe bien, et ce sera le cas, elle arrive CETTE SEMAINE 🥳\nVendredi 11 décembre, à 19h00 (heure de Brasília, UTC−3). Comme d'habitude, l'appli elle-même vous préviendra qu'une mise à jour est disponible, pas d'inquiétude !\nMerci infiniment pour tout ! Pour vos messages adorables et pour tout le soutien que vous apportez au projet. Sérieusement, j'ai du mal à y croire. Merci vraiment, du fond du cœur ! 🥺\nJe file avant de pleurer,"
+      }
+    },
+    {
       "id": "2026-12-penina-reel",
       "date": "2026-12-08",
       "tag": {
