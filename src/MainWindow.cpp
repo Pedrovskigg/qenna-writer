@@ -1270,6 +1270,10 @@ void MainWindow::setupEditor()
             [this](const QString& code, bool ok, const QString& error) {
         if (ok) {
             showEditorToast(tr("Dicionário pronto: %1").arg(SpellChecker::labelForLanguage(code)));
+            // O baixado sobe pra lista dos instalados (sai do "(baixar)").
+            if (settingsPanel)
+                settingsPanel->setAvailableSpellLanguages(SpellChecker::availableLanguages(),
+                                                          SpellChecker::downloadableLanguages());
         } else {
             CrashLogger::log(QStringLiteral("SpellChecker: download de %1 falhou: %2").arg(code, error));
             showEditorToast(tr("Não foi possível baixar o dicionário (%1)").arg(error), 4000);
@@ -2444,6 +2448,9 @@ void MainWindow::setupEditor()
         if (!helpPanel || !toolbar) return;
         helpPanel->openNear(toolbar->helpButtonGlobalRect(), toolbar->barSide());
     });
+    // F1 abre a Ajuda (pedido do Pe, 09/12/2026), o mesmo que o "?" da barra.
+    auto* helpShortcut = new QShortcut(QKeySequence(Qt::Key_F1), this);
+    connect(helpShortcut, &QShortcut::activated, toolbar, &TopToolbar::helpRequested);
     // "Fazer o passeio guiado" no Comece aqui: a Ajuda sai da frente e o passeio começa.
     connect(helpPanel, &HelpPanel::tourRequested, this, [this]() {
         if (helpPanel) helpPanel->hide();
@@ -10297,7 +10304,8 @@ void MainWindow::onSettingsRequested()
 {
     if (!settingsPanel) {
         settingsPanel = new SettingsPanel(this);
-        settingsPanel->setAvailableSpellLanguages(SpellChecker::availableLanguages());
+        settingsPanel->setAvailableSpellLanguages(SpellChecker::availableLanguages(),
+                                                  SpellChecker::downloadableLanguages());
         connect(settingsPanel, &SettingsPanel::themesRequested, this, &MainWindow::onThemePanelRequested);
 
         connect(settingsPanel, &SettingsPanel::glossaryInTextChanged, this, [this](bool on) {

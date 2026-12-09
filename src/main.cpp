@@ -41,6 +41,15 @@
 #include "ThemesPanel.h"
 #include "A11y.h"
 #include "StatsPanel.h"
+#include <QTextDocument>
+#include <QHelpEvent>
+#include <QToolTip>
+#include "SettingsPanel.h"
+#include <QAbstractItemView>
+#include <QComboBox>
+#include <memory>
+#include <functional>
+#include "SpellChecker.h"
 #include "LousaScene.h"
 #include "LousaView.h"
 #include "LousaTypes.h"
@@ -683,6 +692,100 @@ static void runA11ySmoke(const QString &dir)
     });
 }
 
+// Dica longa em texto puro: o Qt não quebra linha nela, e a dica atravessava a tela inteira
+// ("Corrigir nomes automaticamente" nas Configurações, 09/12/2026). Na hora de mostrar, a dica
+// longa vai como texto formatado, que o Qt quebra numa largura de leitura. A propriedade toolTip
+// do widget não muda (o leitor de tela continua lendo o texto limpo).
+class LongToolTipWrapper : public QObject
+{
+public:
+    using QObject::QObject;
+    bool eventFilter(QObject *obj, QEvent *ev) override
+    {
+        if (ev->type() != QEvent::ToolTip || !obj->isWidgetType()) return false;
+        auto *w = static_cast<QWidget *>(obj);
+        const QString tip = w->toolTip();
+        if (tip.size() < 70 || Qt::mightBeRichText(tip)) return false;
+        const QString html = QStringLiteral("<p style='white-space:pre-wrap'>%1</p>").arg(tip.toHtmlEscaped());
+        QToolTip::showText(static_cast<QHelpEvent *>(ev)->globalPos(), html, w);
+        return true;
+    }
+};
+
+// QENNA_SMOKE_SPELL=<arquivo>: baixa alguns dicionários (inclusive os convertidos de ISO-8859) e
+// confere palavra certa e errada em cada um. Escreve o resultado no arquivo e fecha o app.
+void runSpellSmoke(const QString &outPath)
+{
+    struct Case { QString code; QStringList good; QStringList bad; };
+    auto cases = std::make_shared<QList<Case>>(QList<Case>{
+        { QStringLiteral("de_DE"), { QStringLiteral("Straße"), QStringLiteral("Häuser"), QStringLiteral("schön"), QStringLiteral("Mädchen") }, { QStringLiteral("Strasee"), QStringLiteral("Hausser") } },
+        { QStringLiteral("pl_PL"), { QStringLiteral("źdźbło"), QStringLiteral("żółć"), QStringLiteral("książka"), QStringLiteral("Łódź") }, { QStringLiteral("ksiazkaa") } },
+        { QStringLiteral("el_GR"), { QStringLiteral("καλημέρα"), QStringLiteral("θάλασσα"), QStringLiteral("Αθήνα") }, { QStringLiteral("καλημρεα") } },
+        { QStringLiteral("et_EE"), { QStringLiteral("tänan"), QStringLiteral("šokolaad"), QStringLiteral("õhtu") }, { QStringLiteral("tanaann") } },
+        { QStringLiteral("pt_PT"), { QStringLiteral("facto"), QStringLiteral("acção"), QStringLiteral("coração") }, { QStringLiteral("coraçaoo") } },
+        { QStringLiteral("ru_RU"), { QStringLiteral("привет"), QStringLiteral("книга") }, { QStringLiteral("привэт") } },
+    });
+    auto *sc = new SpellChecker(qApp);
+    auto log = std::make_shared<QString>();
+    auto idx = std::make_shared<int>(0);
+    auto next = std::make_shared<std::function<void()>>();
+    *next = [=]() {
+        if (*idx >= cases->size()) {
+            QFile f(outPath);
+            if (f.open(QIODevice::WriteOnly | QIODevice::Text)) f.write(log->toUtf8());
+            qInfo("smoke: spell fim");
+            QTimer::singleShot(200, qApp, &QCoreApplication::quit);
+            return;
+        }
+        const Case c = cases->at(*idx);
+        sc->setLanguage(c.code);
+        if (sc->isEnabled()) {
+            *log += c.code + QStringLiteral(" (já instalado)\n");
+        }
+    };
+    QObject::connect(sc, &SpellChecker::dictionaryDownloadFinished, qApp, [=](const QString &code, bool ok, const QString &err) {
+        const Case c = cases->at(*idx);
+        *log += QStringLiteral("%1 baixado=%2 %3 ligado=%4 rótulo=%5\n").arg(code, ok ? QStringLiteral("sim") : QStringLiteral("NAO"), err,
+                 sc->isEnabled() ? QStringLiteral("sim") : QStringLiteral("NAO"), SpellChecker::labelForLanguage(code));
+        for (const QString &w : c.good) *log += QStringLiteral("  certa  %1: %2\n").arg(w, sc->isCorrect(w) ? QStringLiteral("ok") : QStringLiteral("FALHOU"));
+        for (const QString &w : c.bad) *log += QStringLiteral("  errada %1: %2 (sugere %3)\n").arg(w, !sc->isCorrect(w) ? QStringLiteral("ok") : QStringLiteral("FALHOU"), sc->suggest(w).mid(0, 3).join(QStringLiteral(", ")));
+        ++*idx;
+        (*next)();
+    });
+    QTimer::singleShot(1500, qApp, [=]() { (*next)(); });
+}
+
+// QENNA_SMOKE_SPELLUI=<pasta>: abre as Configurações e fotografa a lista de idiomas do corretor aberta.
+void runSpellUiSmoke(const QString &dir)
+{
+    QTimer::singleShot(6000, qApp, [dir]() {
+        auto *panel = new SettingsPanel(nullptr);
+        panel->setAvailableSpellLanguages(SpellChecker::availableLanguages(), SpellChecker::downloadableLanguages());
+        panel->show();
+        QTimer::singleShot(1500, qApp, [dir]() {
+            QComboBox *combo = nullptr;
+            for (QWidget *w : QApplication::topLevelWidgets())
+                if (w->inherits("SettingsPanel"))
+                    for (QComboBox *c : w->findChildren<QComboBox *>())
+                        if (c->findText(QStringLiteral("Baixar outro idioma:")) >= 0) combo = c;
+            qInfo("smoke: combo %s itens=%d", combo ? "achado" : "NAO achado", combo ? combo->count() : 0);
+            if (!combo) { qApp->quit(); return; }
+            combo->setEnabled(true);
+            combo->showPopup();
+            QTimer::singleShot(800, qApp, [dir, combo]() {
+                QDir().mkpath(dir);
+                QWidget *pop = combo->view()->window();
+                combo->view()->scrollTo(combo->model()->index(combo->findText(QStringLiteral("Baixar outro idioma:")), 0), QAbstractItemView::PositionAtTop);
+                QTimer::singleShot(300, qApp, [dir, pop]() {
+                    pop->grab().save(dir + QStringLiteral("/combo.png"));
+                    qInfo("smoke: fim");
+                    qApp->quit();
+                });
+            });
+        });
+    });
+}
+
 // QENNA_SMOKE_STATS=<pasta>: com um projeto que abre sozinho (autoOpenProject no perfil de teste),
 // abre o painel de Estatísticas e fotografa.
 void runStatsSmoke(const QString &dir)
@@ -852,6 +955,7 @@ int main(int argc, char *argv[])
     // Leitor de tela: todo controle sem nome ganha o da dica / placeholder (issue #4).
     // QENNA_A11Y_NONAMER desliga (pra medir o antes); QENNA_A11Y_DUMP=<arquivo> lista quem segue sem nome.
     if (!qEnvironmentVariableIsSet("QENNA_A11Y_NONAMER")) A11yNamer::install();
+    app.installEventFilter(new LongToolTipWrapper(&app));
     if (qEnvironmentVariableIsSet("QENNA_A11Y_DUMP")) {
         const QString dumpFile = qEnvironmentVariable("QENNA_A11Y_DUMP");
         auto* dumpTimer = new QTimer(&app);
@@ -945,6 +1049,8 @@ int main(int argc, char *argv[])
 
     const QString smokeDir = qEnvironmentVariable("QENNA_SMOKE");
     if (!smokeDir.isEmpty()) runSmokeTest(smokeDir);
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELLUI")) runSpellUiSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELLUI"));
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELL")) runSpellSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELL"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_STATS")) runStatsSmoke(qEnvironmentVariable("QENNA_SMOKE_STATS"));
 #ifdef Q_OS_LINUX
     // Teste da atualização pelo .deb (linux-build.yml): QENNA_TEST_DEB_UPDATE=

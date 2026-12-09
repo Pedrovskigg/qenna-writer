@@ -1862,11 +1862,11 @@ void ManuscriptPanel::rebuildRail() {
     if (active.isEmpty()) { m_railLayout->addStretch(1); return; }
 
     // Ações do livro aberto, embaixo.
-    auto* add = railBtn(QString(), (isScript() ? tr("Nova sequência") : tr("Novo capítulo")));
+    auto* add = railBtn(QString(), (isScript() ? tr("Nova sequência (Ctrl+Shift+N)") : tr("Novo capítulo (Ctrl+Shift+N)")));
     add->setIcon(QIcon(circlePlusPixmap(QColor(Theme::accentDefault()), 20)));
     add->setIconSize(QSize(20, 20));
     connect(add, &QToolButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
-    auto* reader = railBtn(QString(), tr("Visualizar como e-reader"));
+    auto* reader = railBtn(QString(), tr("Visualizar como e-reader (F8)"));
     reader->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/ereader.svg"),
         QColor(Theme::textMuted()), QColor(Theme::textBright()), QColor(Theme::textBright()), QSize(18, 18)));
     connect(reader, &QToolButton::clicked, this, [this]() { emit previewEreaderRequested(activeManuscriptId()); });

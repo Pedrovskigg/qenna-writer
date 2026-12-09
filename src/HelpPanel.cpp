@@ -1482,6 +1482,7 @@ QString HelpPanel::keyboardShortcutsContent() const
 
     html += group(tr("Painéis e navegação"));
     html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("F1"), tr("Abrir a Ajuda."));
     html += row(QStringLiteral("F2"), tr("Abrir a Lousa."));
     html += row(QStringLiteral("F3"), tr("Abrir a Timeline."));
     html += row(QStringLiteral("F4"), tr("Abrir/fechar o Pensário."));
@@ -1489,6 +1490,7 @@ QString HelpPanel::keyboardShortcutsContent() const
     html += row(QStringLiteral("F5"), tr("Abrir os Grupos."));
     html += row(QStringLiteral("F6"), tr("Abrir/fechar o Menu de Referência."));
     html += row(QStringLiteral("F7"), tr("Abrir/fechar os Lembretes."));
+    html += row(QStringLiteral("F8"), tr("Ver o manuscrito como num e-reader."));
     html += row(QStringLiteral("F11"), tr("Ativar/sair da tela cheia."));
     html += row(QStringLiteral("F12"), tr("Voltar ao Menu Principal."));
     html += row(QStringLiteral("Ctrl+F10"), tr("Ativar/desativar o Modo Foco."));

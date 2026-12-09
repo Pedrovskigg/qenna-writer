@@ -860,6 +860,7 @@ void DrawerListPanel::updateActionBar() {
     if (!m_createBtn) return;
     const QString accent = currentDrawerColor();
     m_createBtn->setText(QStringLiteral("  ") + createButtonLabel());
+    m_createBtn->setToolTip(tr("%1 (Ctrl+N)").arg(createButtonLabel()));
     m_createBtn->setIcon(QIcon(circlePlusPixmap(QColor(accent), 18)));
     m_createBtn->setStyleSheet(createButtonQss(accent));
     updateSizeButton();

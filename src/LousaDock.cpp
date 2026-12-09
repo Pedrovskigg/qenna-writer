@@ -22,7 +22,7 @@ const ToolDef kTools[] = {
     { "sketch",    "sketch",    QT_TRANSLATE_NOOP("LousaDock", "Esboço"),     QT_TRANSLATE_NOOP("LousaDock", "Esboço: uma folha pra desenhar com pincel (dois cliques nela reabrem)"), false },
     { "character", "character", QT_TRANSLATE_NOOP("LousaDock", "Personagem"), QT_TRANSLATE_NOOP("LousaDock", "Personagem do projeto (Ctrl+Shift+C)"), true },
     { "doc",       "doc",       QT_TRANSLATE_NOOP("LousaDock", "Documento"),  QT_TRANSLATE_NOOP("LousaDock", "Documento ou capítulo do projeto (Ctrl+H)"), false },
-    { "area",      "area",      QT_TRANSLATE_NOOP("LousaDock", "Área"),       QT_TRANSLATE_NOOP("LousaDock", "Desenhar uma área (arraste no quadro)"), true },
+    { "area",      "area",      QT_TRANSLATE_NOOP("LousaDock", "Área"),       QT_TRANSLATE_NOOP("LousaDock", "Desenhar uma área (Ctrl+X sem nada marcado, ou arraste no quadro)"), true },
     { "connect",   "connect",   QT_TRANSLATE_NOOP("LousaDock", "Ligar"),      QT_TRANSLATE_NOOP("LousaDock", "Ligar dois cards: clique num e depois no outro"), false },
 };
 

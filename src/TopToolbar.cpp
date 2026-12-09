@@ -252,7 +252,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
         helpButton->setFont(helpFont);
     }
     helpButton->setText(QStringLiteral("?"));
-    helpButton->setToolTip(tr("Ajuda"));
+    helpButton->setToolTip(tr("Ajuda (F1)"));
     connect(helpButton, &QToolButton::clicked, this, &TopToolbar::helpRequested);
 
     // ---------------- Grupo B: Formatação inline ----------------

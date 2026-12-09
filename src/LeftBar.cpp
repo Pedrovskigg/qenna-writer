@@ -283,9 +283,9 @@ LeftBar::LeftBar(ProjectModel* model, QWidget* parent)
     makeFixedButton(QStringLiteral("projectinfo.svg"), QStringLiteral("i"),
                     tr("Informações do projeto"), Info);
     makeFixedButton(QStringLiteral("whiteboard.svg"), QStringLiteral("L"),
-                    tr("Lousa de planejamento"), Whiteboard);
+                    tr("Lousa de planejamento (F2)"), Whiteboard);
     makeFixedButton(QStringLiteral("timeline.svg"), QStringLiteral("T"),
-                    tr("Linha do tempo"), Timeline);
+                    tr("Linha do tempo (F3)"), Timeline);
     makeFixedButton(QStringLiteral("worldmap.svg"), QStringLiteral("M"),
                     tr("Mapa do mundo"), WorldMap);
     makeFixedButton(QStringLiteral("manuscriptpanel.svg"), QStringLiteral("T"),
@@ -293,7 +293,7 @@ LeftBar::LeftBar(ProjectModel* model, QWidget* parent)
     makeFixedButton(QStringLiteral("outline.svg"), QStringLiteral("O"),
                     tr("Outline"), Outline);
     makeFixedButton(QStringLiteral("groups.svg"), QStringLiteral("G"),
-                    tr("Grupos"), Groups);
+                    tr("Grupos (F5)"), Groups);
 
     m_groupsLayout = new QVBoxLayout();
     m_groupsLayout->setContentsMargins(0, 0, 0, 0);

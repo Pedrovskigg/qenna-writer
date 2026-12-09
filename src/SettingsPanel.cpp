@@ -880,7 +880,7 @@ SettingsPanel::SettingsPanel(QWidget* parent)
               "Clique com o botão direito numa delas para ver sugestões "
               "ou adicionar ao dicionário do projeto."));
     m_langCombo->setFixedWidth(kControlWidth);
-    addRow(Spelling, tr("Idioma do dicionário"), tr("Qual dicionário o corretor usa."), m_langCombo);
+    addRow(Spelling, tr("Idioma do dicionário"), tr("Qual dicionário o corretor usa. No fim da lista dá pra baixar outros idiomas e variantes (quase 70)."), m_langCombo);
     auto* nameFixCheck = new ToggleSwitch(this);
     nameFixCheck->setChecked(NameAutocorrect::enabledSetting());
     addRow(Spelling, tr("Corrigir nomes automaticamente"), tr("\"Elizbeth\" vira \"Elizabeth\" enquanto você digita."), nameFixCheck,
@@ -1633,7 +1633,8 @@ void SettingsPanel::setBackupRunButtonEnabled(bool enabled)
     if (m_backupRunBtn) m_backupRunBtn->setEnabled(enabled);
 }
 
-void SettingsPanel::setAvailableSpellLanguages(const QList<QPair<QString, QString>>& langs)
+void SettingsPanel::setAvailableSpellLanguages(const QList<QPair<QString, QString>>& langs,
+                                               const QList<QPair<QString, QString>>& downloadable)
 {
     m_blockSignals = true;
     const QString prev = spellLanguage();
@@ -1645,6 +1646,20 @@ void SettingsPanel::setAvailableSpellLanguages(const QList<QPair<QString, QStrin
                          SpellChecker::followAppValue());
     for (const auto& pair : langs) {
         m_langCombo->addItem(pair.second, pair.first);
+    }
+    if (!downloadable.isEmpty()) {
+        // Os do LibreOffice que ainda não estão no computador: escolher um baixa e já ativa
+        // (SpellChecker::setLanguage). O título do grupo não é escolhível.
+        m_langCombo->insertSeparator(m_langCombo->count());
+        m_langCombo->addItem(tr("Baixar outro idioma:"));
+        if (auto* model = qobject_cast<QStandardItemModel*>(m_langCombo->model()))
+            if (QStandardItem* head = model->item(m_langCombo->count() - 1))
+            {
+                head->setFlags(head->flags() & ~(Qt::ItemIsSelectable | Qt::ItemIsEnabled));
+                head->setData(QColor(Theme::accentDefault()), Qt::ForegroundRole);   // título do grupo, na cor do tema
+            }
+        for (const auto& pair : downloadable)
+            m_langCombo->addItem(tr("%1 · baixar").arg(pair.second), pair.first);
     }
     if (!prev.isEmpty()) {
         const int idx = m_langCombo->findData(prev);

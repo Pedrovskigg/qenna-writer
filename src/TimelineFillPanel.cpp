@@ -836,6 +836,7 @@ void TimelineFillPanel::refreshDerived()
     m_countLbl->setText(tr("%1 de %2").arg(m_idx + 1).arg(m_queue.size()));
     m_prevBtn->setEnabled(m_idx > 0);
     m_nextBtn->setText(m_idx >= m_queue.size() - 1 ? tr("Concluir") : tr("Salvar e próximo"));
+    m_nextBtn->setToolTip(tr("%1 (Ctrl+Enter)").arg(m_nextBtn->text()));
 }
 
 void TimelineFillPanel::commit(Fields& f)

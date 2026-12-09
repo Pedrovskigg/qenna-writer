@@ -27,7 +27,9 @@ public:
     explicit SettingsPanel(QWidget* parent = nullptr);
 
     // Popula a lista de idiomas disponíveis. {code, label}.
-    void setAvailableSpellLanguages(const QList<QPair<QString, QString>>& langs);
+    // downloadable: os que dá pra baixar (aparecem embaixo, em "Baixar outro idioma"; escolher baixa).
+    void setAvailableSpellLanguages(const QList<QPair<QString, QString>>& langs,
+                                    const QList<QPair<QString, QString>>& downloadable = {});
     void setSpellEnabled(bool enabled);
     void setSpellLanguage(const QString& code);
 

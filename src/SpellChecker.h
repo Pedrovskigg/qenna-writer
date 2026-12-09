@@ -60,6 +60,8 @@ public:
 
     // Idiomas instalados (embarcados + baixados). Retorna {code, label} ordenado.
     static QList<QPair<QString, QString>> availableLanguages();
+    // Os que dá pra baixar e ainda não estão no computador. {code, nome no próprio idioma}, em ordem de nome.
+    static QList<QPair<QString, QString>> downloadableLanguages();
 
     // ── Dicionário que acompanha o idioma do app ──
     // Decidido em 2026-09-12: quem usa o app em italiano escreve em italiano, e

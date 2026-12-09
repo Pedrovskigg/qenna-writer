@@ -284,7 +284,7 @@ void PensarioPanel::buildUi()
     m_mapBtn = new QToolButton(m_header);
     m_mapBtn->setObjectName(QStringLiteral("pnMapBtn"));
     m_mapBtn->setCursor(Qt::PointingHandCursor);
-    m_mapBtn->setToolTip(tr("Mapa-múndi"));
+    m_mapBtn->setToolTip(tr("Mapa-múndi (Shift+F4)"));
     m_mapBtn->setFixedSize(28, 28);
     m_mapBtn->setIconSize(QSize(18, 18));
     connect(m_mapBtn, &QToolButton::clicked, this, &PensarioPanel::openMapPanel);
