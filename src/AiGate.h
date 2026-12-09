@@ -19,6 +19,12 @@ class AiGate : public QObject
 public:
     static AiGate* instance();
     static bool enabled();
+    // Assistente escondida pra todo mundo (pedido do Pe, 08/12/2026): com isso
+    // ligado, enabled() é sempre falso, mesmo com chave salva, e a seção das
+    // Configurações some. A chave guardada não é apagada. Pra trazer a IA de
+    // volta, basta pôr kAssistantHidden = false.
+    static constexpr bool kAssistantHidden = true;
+    static bool assistantHidden() { return kAssistantHidden; }
 
     // Relê a chave do QSettings e avisa se o estado mudou.
     void refresh();

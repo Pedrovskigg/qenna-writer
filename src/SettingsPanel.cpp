@@ -1431,6 +1431,8 @@ void SettingsPanel::buildNav(QWidget* nav)
 
 void SettingsPanel::selectCategory(int category)
 {
+    // a seção da IA está escondida: quem a deixou aberta da última vez cai em Aparência
+    if (category == Assistant && AiGate::assistantHidden()) category = Appearance;
     m_category = category;
     QSettings().setValue(QStringLiteral("settings/lastCategory"), category);
     if (category == Bugs && m_bugView) m_bugView->activate();
@@ -1451,6 +1453,7 @@ void SettingsPanel::applyFilter()
     int anyHit = 0;
     for (Row& r : m_rows) {
         bool vis = !searching || r.haystack.contains(fq);
+        if (r.category == Assistant && AiGate::assistantHidden()) vis = false;
         if (r.widget == m_backupIntervalRow && !backupOn) vis = false;
         r.widget->setVisible(vis);
         r.title->setText(searching && vis ? highlighted(r.plainTitle, q) : r.plainTitle.toHtmlEscaped());
@@ -1460,13 +1463,15 @@ void SettingsPanel::applyFilter()
     }
     for (int c = 0; c < CategoryCount; ++c) {
         Section& s = m_sections[c];
-        s.widget->setVisible(searching ? hits[c] > 0 : c == m_category);
+        const bool hiddenCat = (c == Assistant && AiGate::assistantHidden());
+        s.widget->setVisible(!hiddenCat && (searching ? hits[c] > 0 : c == m_category));
         if (auto* info = s.widget->findChild<QPushButton*>(QStringLiteral("settingsInfoBtn")))
             info->setVisible(!searching);
         s.bigTitle->setVisible(!searching);
         s.subtitle->setVisible(!searching);
         s.smallTitle->setVisible(searching);
         if (m_navItems[c]) {
+            m_navItems[c]->setVisible(!hiddenCat);
             const QSignalBlocker block(m_navItems[c]);
             m_navItems[c]->setChecked(!searching && c == m_category);
             m_navItems[c]->setProperty("dim", searching && hits[c] == 0);

@@ -5,7 +5,7 @@
 
 AiGate::AiGate(QObject* parent)
     : QObject(parent)
-    , m_on(readKey())
+    , m_on(!kAssistantHidden && readKey())
 {
 }
 
@@ -27,7 +27,7 @@ bool AiGate::readKey()
 
 void AiGate::refresh()
 {
-    const bool on = readKey();
+    const bool on = !kAssistantHidden && readKey();
     if (on == m_on) return;
     m_on = on;
     emit enabledChanged(on);

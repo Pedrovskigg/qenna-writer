@@ -1,4 +1,5 @@
 #include "AIChatPanel.h"
+#include "AiGate.h"
 
 #include <algorithm>
 #include <memory>
@@ -1627,6 +1628,7 @@ void AIChatPanel::setProjectRoot(const QString& root)
     QSettings settings;
     if (!settings.value(QStringLiteral("ai/autoScanNewProjects"), false).toBool()) return;
     if (settings.value(QStringLiteral("ai/apiKey")).toString().isEmpty()) return;
+    if (!AiGate::enabled()) return;   // assistente escondida: nada gasta a chave por baixo dos panos
 
     // "1ª vez" = ainda não existe resumo salvo pra este projeto específico.
     // Projetos já escaneados antes não disparam de novo sozinhos — só o
