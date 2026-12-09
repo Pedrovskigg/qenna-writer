@@ -2533,7 +2533,7 @@ QWidget* LibraryViews::welcomeView(const LibraryHooks& hooks, QWidget* parent)
     quick->addSpacing(18);
     quick->addWidget(label(tr("Tema"), "libMuted", sans(12.5), root));
     const QStringList quickThemes = { QStringLiteral("grace-dark"), QStringLiteral("parchment"),
-                                      QStringLiteral("nord"), QStringLiteral("cafe") };
+                                      QStringLiteral("lousa"), QStringLiteral("cafe") };
     int shown = 0;
     for (const QString& id : quickThemes) {
         for (const Theme::MiraTheme& t : Theme::Manager::instance()->available()) {

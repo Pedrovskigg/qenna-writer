@@ -655,7 +655,16 @@ int main(int argc, char *argv[])
     // Tem que ser a primeira leitura do QSettings depois de nomear o app: logo
     // abaixo o idioma detectado já é gravado, e o registro deixaria de parecer
     // vazio numa instalação nova.
-    WhatsNewDialog::markFreshInstall(QSettings().allKeys().isEmpty());
+    const bool freshInstall = QSettings().allKeys().isEmpty();
+    WhatsNewDialog::markFreshInstall(freshInstall);
+    // Tema da primeira abertura (escolha do Pe, 08/12/2026): Code Dark Dimmed.
+    // O Grafite separava fundo e painel por 3 tons, e janela por cima (What's
+    // New, Main Menu) sumia no fundo. Gravado só em instalação nova: quem já
+    // usa o Qenna e nunca escolheu tema continua no Grafite, que segue sendo
+    // o padrão de quem não tem tema salvo. Gravado antes do Theme::Manager
+    // nascer, pra o Grafite não entrar nos "recentes" de quem nunca usou.
+    if (freshInstall)
+        QSettings().setValue(QStringLiteral("theme/currentId"), QStringLiteral("code-dark-dimmed"));
     QApplication::setWindowIcon(QIcon(":/app/mira.png"));
 #ifdef Q_OS_LINUX
     // No Wayland a janela não carrega ícone próprio: o sistema acha o ícone e o
