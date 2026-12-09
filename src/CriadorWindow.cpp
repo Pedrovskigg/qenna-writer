@@ -1291,7 +1291,7 @@ void CriadorWindow::rebuildFactions()
         t->setWordWrap(true);
         connect(t, &QLabel::linkActivated, this, [this](const QString& href) { if (href.startsWith(QStringLiteral("go:"))) navigate(href.mid(3)); });
         rl->addWidget(t, 1);
-        auto* per = new QLabel(QStringLiteral("%1 a %2").arg(r.from ? QString::number(*r.from) : QStringLiteral("?"), r.to ? QString::number(*r.to) : tr("hoje")), row);
+        auto* per = new QLabel(tr("%1 a %2").arg(r.from ? QString::number(*r.from) : QStringLiteral("?"), r.to ? QString::number(*r.to) : tr("hoje")), row);
         per->setObjectName(QStringLiteral("crPeriod"));
         rl->addWidget(per, 0, Qt::AlignTop);
         if (!on) { auto* fx = new QGraphicsOpacityEffect(row); fx->setOpacity(.5); row->setGraphicsEffect(fx); }
@@ -1330,7 +1330,7 @@ QWidget* CriadorWindow::buildDiplomacy(const WorldCatalog::Entry& e)
         auto* kind = new QLabel(kindText, row);
         kind->setObjectName(QStringLiteral("crValue"));
         rl->addWidget(kind);
-        rl->addWidget(chip(WorldStore::ownerKey(K::Faction, other), QStringLiteral("%1 a %2").arg(r.from ? QString::number(*r.from) : QStringLiteral("?"), r.to ? QString::number(*r.to) : tr("hoje")), {}));
+        rl->addWidget(chip(WorldStore::ownerKey(K::Faction, other), tr("%1 a %2").arg(r.from ? QString::number(*r.from) : QStringLiteral("?"), r.to ? QString::number(*r.to) : tr("hoje")), {}));
         if (!r.name.isEmpty()) { auto* n = new QLabel(QStringLiteral("· ") + r.name, row); n->setObjectName(QStringLiteral("crMuted")); rl->addWidget(n); }
         if (activeAt(r.from, r.to, m_year)) { auto* now = new QLabel(tr("em vigor"), row); now->setObjectName(QStringLiteral("crNow")); rl->addWidget(now); }
         rl->addStretch(1);
@@ -1693,7 +1693,7 @@ QWidget* CriadorWindow::buildDayPanel(int month, int day)
         t2->setObjectName(QStringLiteral("crFieldLabel"));
         vl->addWidget(t2);
         for (const auto& ev : ongoing)
-            vl->addWidget(evRow(ev, QStringLiteral(" <span style='opacity:.6'>%1 a %2</span>").arg(w->field(ev.key(), QStringLiteral("year")).toInt()).arg(w->field(ev.key(), QStringLiteral("endYear")).toInt())));
+            vl->addWidget(evRow(ev, QStringLiteral(" <span style='opacity:.6'>%1</span>").arg(tr("%1 a %2").arg(w->field(ev.key(), QStringLiteral("year")).toInt()).arg(w->field(ev.key(), QStringLiteral("endYear")).toInt()))));
     }
     if (m_catalog.sources().createEvent) {
         auto* add = new QToolButton(sec);
@@ -1997,8 +1997,9 @@ void CriadorWindow::rebuildCalendar()
         connect(b, &QToolButton::clicked, this, [nav, dir]() { nav(dir); });
         if (dir < 0) hl->addWidget(b);
         else {
-            auto* t = new QLabel(QStringLiteral("%1 de %2 <span style='font-size:12px;font-family:sans-serif;color:%3'>%4</span>")
-                                     .arg(m_catalog.monthName(m_calMonth).toHtmlEscaped()).arg(m_year).arg(th().accentDefault, m_catalog.eraAbbr(m_year).toHtmlEscaped()), head);
+            auto* t = new QLabel(QStringLiteral("%1 <span style='font-size:12px;font-family:sans-serif;color:%2'>%3</span>")
+                                     .arg(tr("%1 de %2", "calendário: mês e ano").arg(m_catalog.monthName(m_calMonth).toHtmlEscaped()).arg(m_year),
+                                          th().accentDefault, m_catalog.eraAbbr(m_year).toHtmlEscaped()), head);
             t->setObjectName(QStringLiteral("crViewTitle"));
             t->setFont(serif(24));
             hl->addWidget(t);
@@ -2128,8 +2129,9 @@ void CriadorWindow::rebuildCalendar()
         if (yearEvents.isEmpty()) { auto* l = new QLabel(tr("Nenhum evento com data em %1.").arg(m_year), side); l->setObjectName(QStringLiteral("crMuted")); sl->addWidget(l); }
         const QString css = QStringLiteral("<style>a{color:%1;font-weight:600;}</style>").arg(th().textPrimary);
         for (const auto& ye : yearEvents) {
-            auto* l = new QLabel(css + QStringLiteral("<span style='color:%1;font-size:12px'>%2 de %3</span> &nbsp; <a href=\"go:%4\">%5</a>")
-                                           .arg(th().textMuted).arg(ye.first.second).arg(m_catalog.monthName(ye.first.first).toHtmlEscaped(), ye.second.key(), ye.second.name.toHtmlEscaped()), side);
+            auto* l = new QLabel(css + QStringLiteral("<span style='color:%1;font-size:12px'>%2</span> &nbsp; <a href=\"go:%3\">%4</a>")
+                                           .arg(th().textMuted, tr("%1 de %2", "calendário: dia e mês").arg(ye.first.second).arg(m_catalog.monthName(ye.first.first).toHtmlEscaped()),
+                                                ye.second.key(), ye.second.name.toHtmlEscaped()), side);
             l->setObjectName(QStringLiteral("crChronText"));
             l->setTextFormat(Qt::RichText);
             connect(l, &QLabel::linkActivated, this, [this](const QString& href) { if (href.startsWith(QStringLiteral("go:"))) navigate(href.mid(3)); });

@@ -1,4 +1,5 @@
 #include "WorldCatalog.h"
+#include "BondTypes.h"
 
 #include "ConstrutorStore.h"
 #include "ElementsStore.h"
@@ -76,7 +77,9 @@ QString link(const QString& key, const QString& name)
 
 QString years(int n)
 {
-    return n == 1 ? tr("1 ano") : tr("%1 anos").arg(n);
+    // literal no translate(): o lupdate não acha o tr() solto deste namespace
+    return n == 1 ? QCoreApplication::translate("WorldCatalog", "1 ano")
+                  : QCoreApplication::translate("WorldCatalog", "%1 anos").arg(n);
 }
 
 } // namespace
@@ -570,12 +573,12 @@ QList<WorldCatalog::Bond> WorldCatalog::familyBonds(const QString& itemId) const
     for (const auto& k : parentLinks()) kin.insert(k.bondId, k);
     for (const auto& b : m.project->characterBondsForItem(itemId)) {
         if (!familyTypes().contains(b.type)) continue;
-        Bond out1{b.fromItemId == itemId ? b.toItemId : b.fromItemId, b.type, b.type};
+        Bond out1{b.fromItemId == itemId ? b.toItemId : b.fromItemId, b.type, BondTypes::displayName(b.type)};
         if (kin.contains(b.id)) {
             const Kin& k = kin.value(b.id);
             const bool otherIsParent = k.parent == out1.otherId;
-            if (parentTypes().contains(b.type)) out1.role = otherIsParent ? b.type : tr("Filho(a)");
-            else out1.role = otherIsParent ? tr("Pai/Mãe") : b.type;
+            if (parentTypes().contains(b.type)) out1.role = otherIsParent ? BondTypes::displayName(b.type) : tr("Filho(a)");
+            else out1.role = otherIsParent ? tr("Pai/Mãe") : BondTypes::displayName(b.type);
         }
         out.append(out1);
     }
