@@ -1,4 +1,4 @@
-// A mesa do Qenna's 100 Typist como cena do AnimBackground ("typist"): assim
+// A mesa do Penina Typist como cena do AnimBackground ("typist"): assim
 // ela ganha de graça o relógio, a pausa fora de foco, a qualidade e o recorte
 // da folha que os temas Animados já têm. E a máquina nas prévias do painel.
 #include "Typist.h"

@@ -21557,14 +21557,14 @@ void Manager::loadBundled()
         m_themes.append(t);
     }
     {
-        // Qenna's 100 Typist (05/12/2026), o Theme Especial nº 1: homenagem aos primeiros 100 downloads (a 2.8
-        // foi a primeira versão a passar de 100). Uma máquina de escrever de verdade na frente da folha, numa mesa
+        // Penina Typist (05/12/2026; até 09/12 se chamava Qenna's 100 Typist), o Theme Especial nº 1: celebra o
+        // recorde de downloads e agradece à Penina Baltrusch, a booktuber que trouxe a maior parte deles. Uma máquina de escrever de verdade na frente da folha, numa mesa
         // de madeira com café, datilografando o que se escreve. A interface é a da mesa (nogueira escura com o
         // dourado do decalque); a folha, a máquina, a mesa e a janela vêm do Personalizar dele (Typist.h).
         // A mesa é a cena "typist" do AnimBackground; a máquina mora no TypistOverlay.
         MiraTheme t;
         t.id = Typist::kThemeId;
-        t.name = QStringLiteral("Qenna's 100 Typist");
+        t.name = QStringLiteral("Penina Typist");
         t.bundled = true;
         t.panelRadius = 6;
         t.appBackground = QStringLiteral("#17100c");

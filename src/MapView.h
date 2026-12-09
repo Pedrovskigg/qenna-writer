@@ -15,7 +15,9 @@ class QVariantAnimation;
 // Mapa-múndi do Pensário (Fase 1): desenha países, fronteiras e cidades/capitais
 // do Natural Earth com QPainter, projeção equiretangular, adotando o tema.
 // Zoom com a roda (no cursor) e arrastar pra mover.
-class MapView : public QWidget {
+#include "A11y.h"
+
+class MapView : public QWidget, public A11yItemSource {
     Q_OBJECT
 public:
     explicit MapView(QWidget* parent = nullptr);
@@ -40,6 +42,15 @@ public:
     void setGlobeMode(bool on);
     bool globeMode() const { return m_globe; }
 
+    // Leitor de tela e teclado (issue #4): os pins viram uma lista. Tab / Shift+Tab passa de pin em pin
+    // (o mapa voa até ele), Enter abre o pin.
+    int a11yCount() const override;
+    QString a11yName(int i) const override;
+    QString a11yDescription(int i) const override;
+    QRect a11yRect(int i) const override;
+    int a11yFocus() const override;
+    void a11yActivate(int i) override;
+
 signals:
     // Clique numa feição: título, subtítulo, linhas "Rótulo: valor" e o ISO do
     // país (pra bandeira; vazio = sem bandeira).
@@ -56,6 +67,8 @@ protected:
     void resizeEvent(QResizeEvent* event) override;
     void showEvent(QShowEvent* event) override;
     void leaveEvent(QEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
+    bool focusNextPrevChild(bool next) override;
 
 private:
     QPointF project(double lon, double lat) const; // graus -> pixels
@@ -96,6 +109,8 @@ private:
     QPointF m_rulerB;
 
     MapPinsStore* m_pins = nullptr;
+    QString m_kbPinId;   // pin em foco do teclado
+    void paintKbRing(QPainter& p, const QString& pinId, const QPointF& s) const;
     bool m_addPin = false;
     bool m_textured = true;
 

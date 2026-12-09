@@ -2208,6 +2208,7 @@ QWidget* LibraryViews::vitrineView(const QVector<LibraryEntry>& entries,
     }
     auto* sort = new QComboBox(root);
     sort->setObjectName(QStringLiteral("libSort"));
+    sort->setAccessibleName(tr("Ordenar"));
     sort->setCursor(Qt::PointingHandCursor);
     sort->addItem(tr("Recentes"));
     sort->addItem(tr("A–Z"));

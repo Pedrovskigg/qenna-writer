@@ -39,6 +39,16 @@
 #include "TypistOverlay.h"
 #include "SpellEditor.h"
 #include "ThemesPanel.h"
+#include "A11y.h"
+#include "StatsPanel.h"
+#include "LousaScene.h"
+#include "LousaView.h"
+#include "LousaTypes.h"
+#include "MapPinsStore.h"
+#include "MapView.h"
+#include <QAccessible>
+#include <QFile>
+#include <QTextStream>
 #include <QKeyEvent>
 
 namespace {
@@ -458,7 +468,7 @@ void grabTopLevels(const QString &dir, const QString &tag)
     }
 }
 
-// QENNA_SMOKE_TYPIST=1: aplica o Qenna's 100 Typist, datilografa um texto e
+// QENNA_SMOKE_TYPIST=1: aplica o Penina Typist, datilografa um texto e
 // fotografa a máquina batendo, parada, abaixada, sem as letras tortinhas e
 // com outro Personalizar.
 SpellEditor *smokeEditor()
@@ -570,6 +580,128 @@ void runTypistSmoke(const QString &dir)
     });
 }
 
+// QENNA_SMOKE_A11Y=1 (issue #4): anda de teclado pela escolha de tema inicial e pela grade do painel de
+// Temas, como faria quem usa leitor de tela, e escreve no a11y.txt o que o leitor anunciaria.
+static void a11yLog(const QString &dir, const QString &line)
+{
+    QFile f(dir + QStringLiteral("/a11y.txt"));
+    if (f.open(QIODevice::Append | QIODevice::Text)) QTextStream(&f) << line << Qt::endl;
+}
+static void a11yDescribe(const QString &dir, const QString &tag, QWidget *w)
+{
+    QAccessibleInterface *ai = w ? QAccessible::queryAccessibleInterface(w) : nullptr;
+    if (!ai) { a11yLog(dir, tag + QStringLiteral(": sem interface")); return; }
+    a11yLog(dir, QStringLiteral("%1: \"%2\" (%3 itens)").arg(tag, ai->text(QAccessible::Name)).arg(ai->childCount()));
+    for (int i = 0; i < qMin(ai->childCount(), 12); ++i) {
+        QAccessibleInterface *c = ai->child(i);
+        if (!c) continue;
+        const auto st = c->state();
+        a11yLog(dir, QStringLiteral("   [%1] role=%2 \"%3\" — %4%5%6").arg(i).arg(int(c->role()))
+                         .arg(c->text(QAccessible::Name), c->text(QAccessible::Description),
+                              st.focused ? QStringLiteral(" [FOCO]") : QString(),
+                              st.selected ? QStringLiteral(" [ESCOLHIDO]") : QString()));
+    }
+    if (QAccessibleInterface *f = ai->focusChild())
+        a11yLog(dir, QStringLiteral("   foco anunciado: \"%1\"").arg(f->text(QAccessible::Name)));
+}
+static void a11yKey(QWidget *w, int key)
+{
+    QKeyEvent press(QEvent::KeyPress, key, Qt::NoModifier);
+    QCoreApplication::sendEvent(w, &press);
+}
+static void runA11ySmoke(const QString &dir)
+{
+    QWidget *welcome = nullptr;
+    for (QWidget *top : QApplication::topLevelWidgets())
+        for (QWidget *w : top->findChildren<QWidget *>())
+            if (w->inherits("ThemeWelcome") && w->isVisible()) welcome = w;
+    if (welcome) {
+        welcome->setFocus();
+        a11yDescribe(dir, QStringLiteral("Escolha inicial, aberta"), welcome);
+        a11yKey(welcome, Qt::Key_Right); a11yKey(welcome, Qt::Key_Right); a11yKey(welcome, Qt::Key_Right);
+        QApplication::processEvents();
+        a11yDescribe(dir, QStringLiteral("Escolha inicial, 3 setas"), welcome);
+        grabTopLevels(dir, QStringLiteral("a11y-1-escolha"));
+        a11yKey(welcome, Qt::Key_Return);
+    } else {
+        a11yLog(dir, QStringLiteral("Escolha inicial: NAO apareceu"));
+    }
+    QTimer::singleShot(2500, qApp, [dir]() {
+        QWidget *mw = nullptr;
+        for (QWidget *w : QApplication::topLevelWidgets())
+            if (w->isVisible() && w->inherits("MainWindow")) mw = w;
+        auto *tp = new ThemesPanel(mw);
+        tp->resize(1500, 960);
+        tp->show();
+        QTimer::singleShot(2000, qApp, [dir, tp]() {
+            QWidget *grid = nullptr;
+            for (QWidget *w : tp->findChildren<QWidget *>()) if (dynamic_cast<A11yItemSource *>(w)) grid = w;
+            if (!grid) { a11yLog(dir, QStringLiteral("Grade: NAO achada")); qApp->quit(); return; }
+            grid->setFocus();
+            QApplication::processEvents();
+            a11yDescribe(dir, QStringLiteral("Grade, com foco"), grid);
+            a11yKey(grid, Qt::Key_Right); a11yKey(grid, Qt::Key_Down);
+            QApplication::processEvents();
+            a11yDescribe(dir, QStringLiteral("Grade, direita + baixo"), grid);
+            tp->grab().save(dir + QStringLiteral("/a11y-2-grade.png"));
+            tp->close();
+            // Lousa: três cartões, Tab duas vezes
+            auto *scene = new LousaScene(qApp);
+            auto *lv = new LousaView(scene);
+            lv->resize(900, 600);
+            CanvasCard n1; n1.id = QStringLiteral("a"); n1.type = QStringLiteral("note"); n1.x = 40; n1.y = 40; n1.content = QStringLiteral("Klara descobre o envelope");
+            CanvasCard n2; n2.id = QStringLiteral("b"); n2.type = QStringLiteral("chapter"); n2.x = 300; n2.y = 50; n2.title = QStringLiteral("Capítulo 3");
+            CanvasCard n3; n3.id = QStringLiteral("c"); n3.type = QStringLiteral("image"); n3.x = 60; n3.y = 320; n3.description = QStringLiteral("A rua do Alto Leste");
+            scene->addCard(n1); scene->addCard(n2); scene->addCard(n3);
+            lv->show(); lv->setFocus();
+            QApplication::processEvents();
+            a11yKey(lv, Qt::Key_Tab); a11yKey(lv, Qt::Key_Tab);
+            QApplication::processEvents();
+            a11yDescribe(dir, QStringLiteral("Lousa, Tab duas vezes"), lv);
+            lv->grab().save(dir + QStringLiteral("/a11y-3-lousa.png"));
+            lv->close();
+            // Mapa: dois pins, Tab uma vez
+            auto *store = new MapPinsStore(qApp);
+            MapPinsStore::Pin p1; p1.label = QStringLiteral("São Paulo"); p1.lon = -46.63; p1.lat = -23.55; p1.note = QStringLiteral("Onde tudo começa");
+            MapPinsStore::Pin p2; p2.label = QStringLiteral("Lisboa"); p2.lon = -9.14; p2.lat = 38.72;
+            store->addPin(p1); store->addPin(p2);
+            auto *mv = new MapView;
+            mv->setPinsStore(store);
+            mv->resize(900, 500);
+            mv->show(); mv->setFocus();
+            QApplication::processEvents();
+            a11yKey(mv, Qt::Key_Tab);
+            QApplication::processEvents();
+            a11yDescribe(dir, QStringLiteral("Mapa, Tab uma vez"), mv);
+            QTimer::singleShot(1500, qApp, [dir, mv]() {
+                mv->grab().save(dir + QStringLiteral("/a11y-4-mapa.png"));
+                mv->close();
+                qInfo("smoke: fim");
+                QTimer::singleShot(500, qApp, []() { qApp->quit(); });
+            });
+        });
+    });
+}
+
+// QENNA_SMOKE_STATS=<pasta>: com um projeto que abre sozinho (autoOpenProject no perfil de teste),
+// abre o painel de Estatísticas e fotografa.
+void runStatsSmoke(const QString &dir)
+{
+    QTimer::singleShot(9000, qApp, [dir]() {
+        StatsPanel *sp = nullptr;
+        for (QWidget *w : QApplication::topLevelWidgets())
+            if (!sp) sp = w->findChild<StatsPanel *>();
+        qInfo("smoke: stats %s", sp ? "achado" : "NAO achado");
+        if (sp) sp->openPanel();
+        QTimer::singleShot(3000, qApp, [dir, sp]() {
+            QDir().mkpath(dir);
+            if (sp) sp->grab().save(dir + QStringLiteral("/stats.png"));
+            grabTopLevels(dir, QStringLiteral("stats-win"));
+            qInfo("smoke: fim");
+        });
+    });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -585,6 +717,7 @@ void runSmokeTest(const QString &dir)
         QTimer::singleShot(10000, qApp, [dir]() {
             grabTopLevels(dir, QStringLiteral("2-editor"));
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_TYPIST")) { runTypistSmoke(dir); return; }
+            if (qEnvironmentVariableIsSet("QENNA_SMOKE_A11Y")) { runA11ySmoke(dir); return; }
             // tema escuro, pra conferir a barra de título nos prints da tela
             Theme::Manager::instance()->setCurrent(QStringLiteral("grace-dark"));
             QTimer::singleShot(3000, qApp, [dir]() {
@@ -663,8 +796,12 @@ int main(int argc, char *argv[])
     // usa o Qenna e nunca escolheu tema continua no Grafite, que segue sendo
     // o padrão de quem não tem tema salvo. Gravado antes do Theme::Manager
     // nascer, pra o Grafite não entrar nos "recentes" de quem nunca usou.
-    if (freshInstall)
+    if (freshInstall) {
         QSettings().setValue(QStringLiteral("theme/currentId"), QStringLiteral("code-dark-dimmed"));
+        // O tema salvo acima fazia a MainWindow achar que era usuário antigo (tem theme/currentId)
+        // e pular a escolha de tema do primeiro projeto. Marca explícita de "ainda não escolheu".
+        QSettings().setValue(QStringLiteral("onboarding/themeChosen"), false);
+    }
     QApplication::setWindowIcon(QIcon(":/app/mira.png"));
 #ifdef Q_OS_LINUX
     // No Wayland a janela não carrega ícone próprio: o sistema acha o ícone e o
@@ -712,6 +849,15 @@ int main(int argc, char *argv[])
     app.setStyleSheet(Theme::globalStyleSheet());
     Theme::applyToolTipPalette();
     app.installEventFilter(new TooltipThemeFilter(&app));
+    // Leitor de tela: todo controle sem nome ganha o da dica / placeholder (issue #4).
+    // QENNA_A11Y_NONAMER desliga (pra medir o antes); QENNA_A11Y_DUMP=<arquivo> lista quem segue sem nome.
+    if (!qEnvironmentVariableIsSet("QENNA_A11Y_NONAMER")) A11yNamer::install();
+    if (qEnvironmentVariableIsSet("QENNA_A11Y_DUMP")) {
+        const QString dumpFile = qEnvironmentVariable("QENNA_A11Y_DUMP");
+        auto* dumpTimer = new QTimer(&app);
+        QObject::connect(dumpTimer, &QTimer::timeout, &app, [dumpFile]() { A11yNamer::dumpUnnamed(dumpFile); });
+        dumpTimer->start(700);
+    }
 
     QTranslator translator;
     {
@@ -799,6 +945,7 @@ int main(int argc, char *argv[])
 
     const QString smokeDir = qEnvironmentVariable("QENNA_SMOKE");
     if (!smokeDir.isEmpty()) runSmokeTest(smokeDir);
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_STATS")) runStatsSmoke(qEnvironmentVariable("QENNA_SMOKE_STATS"));
 #ifdef Q_OS_LINUX
     // Teste da atualização pelo .deb (linux-build.yml): QENNA_TEST_DEB_UPDATE=
     // <arquivo.deb> instala esse .deb como se fosse a versão nova baixada.

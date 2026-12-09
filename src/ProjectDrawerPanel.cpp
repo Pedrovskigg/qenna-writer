@@ -267,6 +267,7 @@ void ProjectDrawerPanel::buildUi() {
     v->addSpacing(6);
     m_synopsis = new QTextEdit(body);
     m_synopsis->setObjectName(QStringLiteral("pdSynopsis"));
+    m_synopsis->setAccessibleName(tr("Sinopse"));
     m_synopsis->setAcceptRichText(false);
     m_synopsis->setFrameShape(QFrame::NoFrame);
     m_synopsis->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

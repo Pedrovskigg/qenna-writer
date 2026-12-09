@@ -14,7 +14,7 @@ class QPainter;
 class QPainterPath;
 namespace AnimBg { class Layer; }
 
-// Qenna's 100 Typist (05/12/2026): o Theme Especial nº 1, homenagem aos
+// Penina Typist (05/12/2026): o Theme Especial nº 1, homenagem aos
 // primeiros 100 downloads (a 2.8 foi a primeira a passar de 100). Uma máquina
 // de escrever de verdade na frente da folha, datilografando o que se escreve:
 // a folha anda pro lado a cada letra e sobe a cada linha, as hastes batem, os

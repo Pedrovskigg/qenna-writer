@@ -195,6 +195,7 @@ void GroupPicker::rebuild()
     auto addRow = [&](const QString& id, const QString& label, const QString& color, int depth, bool social) {
         auto* r = new Row(host);
         r->label = label; r->color = color; r->depth = depth; r->social = social; r->none = id.isEmpty();
+        r->setAccessibleName(label);   // leitor de tela (issue #4)
         if (m_model && !id.isEmpty() && depth > 0) r->setToolTip(m_model->groupPathText(id));
         if (counts.value(id) > 0) r->count = QCoreApplication::translate("GroupPicker", "%n documento(s)", nullptr, counts.value(id));   // vazio não mostra número
         r->setProperty("groupId", id);
@@ -259,6 +260,7 @@ void GroupPicker::sync()
     const Group* g = m_model && !m_id.isEmpty() ? m_model->findGroup(m_id) : nullptr;
     tag->set = g != nullptr;
     tag->label = g ? g->title : QCoreApplication::translate("GroupPicker", "Sem grupo");
+    tag->setAccessibleName(tag->label);
     tag->color = g ? g->color : QString();
     // o caminho inteiro quando o grupo mora dentro de outro
     tag->setToolTip(g && !g->parentId.isEmpty() ? m_model->groupPathText(g->id)

@@ -55,6 +55,7 @@ Now let's talk about what it offers — and why you need it.
 - [Installing on Mac](#installing-on-mac)
 - [Installing on Linux](#installing-on-linux)
 - [Languages](#languages)
+- [Accessibility](#accessibility)
 - [Source code](#source-code)
 - [Building from source](#building-from-source-windows)
 
@@ -488,6 +489,27 @@ version.
 Qenna Writer is currently available in **PT-BR**, **EN-US**, **ES**,
 **IT**, and **FR**.
 Other languages will come in the future.
+
+## Accessibility
+
+Qenna Writer works with screen readers (NVDA and Narrator on Windows,
+Orca on Linux, VoiceOver on Mac). Since version 3.0:
+
+- Buttons, fields and lists across the app have names that the screen reader
+  announces. Icon-only buttons use the name of their tooltip.
+- Buttons that don't take focus when clicked can still be reached with Tab.
+- The theme grid and the theme picker of your first project can be browsed with
+  the arrow keys, and Enter applies the theme.
+- On the Board, Tab moves from card to card and the screen reader reads each
+  card's type and text. Enter opens or edits the card.
+- On the reference map, Tab moves between your pins. Enter opens the pin.
+- The chapter and scene lists in the Manuscript panel announce each title.
+- Read aloud reads your text out loud, with adjustable voice and speed.
+
+Still visual-only for now: the World Builder map, the Galaxy Map, the Timeline
+and the Outline. If you use a screen reader and something gets in your way,
+please [open an issue](https://github.com/Pedrovskigg/qenna-writer/issues).
+It helps a lot.
 
 ## Source code
 

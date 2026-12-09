@@ -1067,48 +1067,65 @@ void MainWindow::setupEditor()
         for (const QString& n : names)
             (*out)[n.toLower()] = CharPresenceResult{};
 
-        // Tokeniza nomes: partes >= 3 chars usadas na busca por palavra-limite
-        QHash<QString, QStringList> nameTokens;
+        // Presença com a MESMA regra do editor (09/12/2026). Antes era uma busca à parte (o nome
+        // duas vezes na mesma cena, sem apelido, sem narrador, sem as marcas do cabeçalho): num livro
+        // de muito diálogo, em que o nome quase não é escrito, todo mundo dava 0% enquanto o editor
+        // mostrava a personagem no capítulo. Agora o capítulo conta se:
+        //   - a ficha está marcada nele (automática ou à mão, o que o cabeçalho mostra), ou
+        //   - um gatilho (nome, pedaço do nome, apelido) aparece escrito como nome kThreshold vezes, ou
+        //   - é o narrador e o capítulo tem texto;
+        // e não conta se o usuário tirou a ficha dali ou mandou "nunca".
+        // A cena conta pela marca dela ou pelo nome escrito nela, igual à derivação por cena do editor.
+        const QList<Element> allElements = elementsStore ? elementsStore->elements() : QList<Element>();
+        const QSet<QString> shared = CharacterDetector::sharedNameParts(allElements);
+        struct Probe {
+            QString key;      // nome em minúsculas (chave do resultado)
+            QString id;       // ficha (vazio = nome solto, sem ficha)
+            bool narrator = false;
+            QVector<QRegularExpression> regexes;
+        };
+        QVector<Probe> probes;
         for (const QString& n : names) {
-            const QString nl = n.toLower();
-            QStringList toks;
-            const QRegularExpression wsRe(QStringLiteral("\\s+"));
-            for (const QString& t : nl.split(wsRe, Qt::SkipEmptyParts))
-                if (t.size() >= 3) toks.append(t);
-            if (!toks.isEmpty()) nameTokens[nl] = toks;
+            Probe pr;
+            pr.key = n.toLower();
+            const Element* el = nullptr;
+            for (const Element& e : allElements)
+                if (e.type == QStringLiteral("character") && e.name.compare(n, Qt::CaseInsensitive) == 0) { el = &e; break; }
+            QStringList tokens;
+            if (el) {
+                pr.id = el->id;
+                pr.narrator = el->narrator;
+                tokens = CharacterDetector::buildTokens(*el, shared);
+            } else {
+                Element tmp;
+                tmp.name = n;
+                tokens = CharacterDetector::buildTokens(tmp, shared);
+            }
+            for (const QString& t : tokens) pr.regexes.append(CharacterDetector::tokenRegex(t));
+            if (pr.regexes.isEmpty() && !pr.narrator && pr.id.isEmpty()) continue;
+            probes.append(pr);
         }
 
-        // Strip HTML simples para obter texto plano
         const QRegularExpression tagRe(QStringLiteral("<[^>]+>"));
         auto stripHtml = [&](const QString& html) -> QString {
             QString t = html;
+            t.replace(QRegularExpression(QStringLiteral("</p>|<br\\s*/?>"), QRegularExpression::CaseInsensitiveOption),
+                      QStringLiteral("\n"));
             t.remove(tagRe);
             t.replace(QStringLiteral("&nbsp;"), QStringLiteral(" "));
             t.replace(QStringLiteral("&amp;"),  QStringLiteral("&"));
             t.replace(QStringLiteral("&lt;"),   QStringLiteral("<"));
             t.replace(QStringLiteral("&gt;"),   QStringLiteral(">"));
-            return t.toLower();
+            t.replace(QStringLiteral("&quot;"), QStringLiteral("\""));
+            t.replace(QStringLiteral("&#39;"),  QStringLiteral("'"));
+            return t;   // com maiúsculas: o nome conta só escrito como nome
         };
-
-        // Conta quantas vezes o token aparece como palavra inteira no texto
-        // (não só "aparece ou não" — ver kMinMentions abaixo).
-        auto countTokenInText = [](const QString& tok, const QString& text) -> int {
-            int count = 0;
-            int pos = 0;
-            while ((pos = text.indexOf(tok, pos)) != -1) {
-                const bool prevOk = (pos == 0 || !text[pos - 1].isLetterOrNumber());
-                const bool nextOk = (pos + tok.size() >= text.size()
-                                     || !text[pos + tok.size()].isLetterOrNumber());
-                if (prevOk && nextOk) ++count;
-                ++pos;
-            }
-            return count;
+        auto named = [](const Probe& pr, const QString& text, int need) {
+            for (const QRegularExpression& re : pr.regexes)
+                if (CharacterDetector::countNamed(re, text, need) >= need) return true;
+            return false;
         };
-        // Uma menção isolada (citação de passagem, "fulano me contou que...")
-        // não basta pra confirmar presença — só conta se o nome aparecer pelo
-        // menos essa quantidade de vezes no trecho (cena, ou capítulo inteiro
-        // quando não há cenas). Heurística v1, não calibrada.
-        constexpr int kMinMentions = 2;
+        const QRegularExpression wsRe(QStringLiteral("\\s+"));
 
         for (const Chapter& ch : chapters) {
             const QString chKey = DocCache::chapterKey(ch.manuscriptId, ch.id);
@@ -1127,49 +1144,58 @@ void MainWindow::setupEditor()
 
             const QString chTitle = ch.title.isEmpty()
                 ? tr("Capítulo %1").arg(ch.order + 1) : ch.title;
+            const QString plain = stripHtml(html);
+            const int words = plain.split(wsRe, Qt::SkipEmptyParts).size();
+            const QString elemKey = ElementsStore::elementDocKeyForChapter(ch.manuscriptId, ch.id);
+            const QStringList markedList = elementsStore ? elementsStore->docElementIds(elemKey) : QStringList();
+            const QSet<QString> marked(markedList.cbegin(), markedList.cend());
+            QStringList scenePlain;
+            if (multiScene) for (const QString& sh : sceneHtmls) scenePlain.append(stripHtml(sh));
 
-            for (const QString& n : names) {
-                const QString nl = n.toLower();
-                const QStringList& toks = nameTokens.value(nl);
-                if (toks.isEmpty()) continue;
-
-                auto charPresent = [&](const QString& plainText) -> bool {
-                    int total = 0;
-                    for (const QString& tok : toks)
-                        total += countTokenInText(tok, plainText);
-                    return total >= kMinMentions;
-                };
+            for (const Probe& pr : probes) {
+                bool present = false;
+                if (!pr.id.isEmpty() && marked.contains(pr.id)) {
+                    present = true;   // marcado (automático ou à mão): o cabeçalho mostra, a estatística conta
+                } else {
+                    const bool blocked = !pr.id.isEmpty()
+                        && (detectionNeverIds.contains(pr.id)
+                            || detectionRejectedKeys.contains(elemKey + QLatin1Char(':') + pr.id));
+                    if (!blocked) {
+                        if (pr.narrator) present = words >= CharacterDetector::kNarratorMinWords;
+                        else present = named(pr, plain, CharacterDetector::kThreshold);
+                    }
+                }
+                if (!present) continue;
 
                 PresenceChapterEntry chEntry;
                 chEntry.id    = ch.id;
                 chEntry.title = chTitle;
-
+                CharPresenceResult& res = (*out)[pr.key];
                 if (!multiScene) {
-                    const QString plain = stripHtml(html);
-                    if (charPresent(plain)) {
-                        (*out)[nl].chapters.append(chEntry);
-                        (*out)[nl].chapterCount++;
-                        (*out)[nl].sceneCount++;
-                    }
+                    res.sceneCount++;
                 } else {
-                    bool anyInChapter = false;
-                    for (int si = 0; si < sceneHtmls.size(); ++si) {
-                        const QString plain = stripHtml(sceneHtmls[si]);
-                        if (!charPresent(plain)) continue;
-
+                    for (int si = 0; si < scenePlain.size(); ++si) {
+                        bool inScene = pr.narrator;   // o narrador conta em toda cena do capítulo dele
+                        if (!inScene && si < ch.scenes.size() && !pr.id.isEmpty()) {
+                            const QString sceneKey = ElementsStore::elementDocKeyForScene(
+                                ch.manuscriptId, ch.id, ch.scenes[si].id);
+                            if (elementsStore && elementsStore->docElementIds(sceneKey).contains(pr.id))
+                                inScene = true;
+                            else if (!detectionRejectedKeys.contains(sceneKey + QLatin1Char(':') + pr.id))
+                                inScene = named(pr, scenePlain[si], CharacterDetector::kSceneMinMentions);
+                        } else if (!inScene && pr.id.isEmpty()) {
+                            inScene = named(pr, scenePlain[si], CharacterDetector::kSceneMinMentions);
+                        }
+                        if (!inScene) continue;
                         PresenceSceneEntry scEntry;
                         scEntry.index = si;
-                        scEntry.title = (si < ch.scenes.size())
-                            ? ch.scenes[si].title : QString();
+                        scEntry.title = (si < ch.scenes.size()) ? ch.scenes[si].title : QString();
                         chEntry.scenes.append(scEntry);
-                        (*out)[nl].sceneCount++;
-                        anyInChapter = true;
-                    }
-                    if (anyInChapter) {
-                        (*out)[nl].chapters.append(chEntry);
-                        (*out)[nl].chapterCount++;
+                        res.sceneCount++;
                     }
                 }
+                res.chapters.append(chEntry);
+                res.chapterCount++;
             }
         }
     };
@@ -3383,7 +3409,7 @@ void MainWindow::setupEditor()
     editorScroll->setStyleSheet(QStringLiteral("QScrollArea, QScrollArea > QWidget, QScrollArea > QWidget > QWidget { background: transparent; }"));
     layout->addWidget(editorScroll, /*stretch=*/1);
 
-    // Qenna's 100 Typist: a máquina mora por cima da viewport e acompanha a
+    // Penina Typist: a máquina mora por cima da viewport e acompanha a
     // folha. Quando o carro anda, a folha anda junto: halo, vidro e barra de
     // rolagem vão atrás.
     m_typist = new TypistOverlay(editorScroll, editorColumnWidget, editor);
@@ -6965,7 +6991,10 @@ void MainWindow::syncScenePresenceForChapter(const QString& chapterId)
             bool found = false;
             for (const QString& tok : tokens) {
                 if (tok.size() < 3) continue;
-                if (CharacterDetector::countNamed(CharacterDetector::tokenRegex(tok), sceneLower[si], 1) > 0) { found = true; break; }
+                // Duas vezes na cena (09/12/2026, pedido do Pe): uma citação de passagem num
+                // diálogo ("a Klara me contou") não põe ninguém na cena.
+                if (CharacterDetector::countNamed(CharacterDetector::tokenRegex(tok), sceneLower[si],
+                                                  CharacterDetector::kSceneMinMentions) >= CharacterDetector::kSceneMinMentions) { found = true; break; }
             }
             if (found) {
                 const QString sceneKey = ElementsStore::elementDocKeyForScene(
@@ -7987,6 +8016,25 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
     }
 
     if (elementsStore) elementsStore->load();
+    // Trava das fichas e das falas (09/12/2026): se o arquivo não abriu, o store fica só leitura e o
+    // usuário fica sabendo; se veio da cópia .anterior, entra no aviso de recuperação.
+    QString lockedNote;
+    if (elementsStore) {
+        if (!elementsStore->recoveryNote().isEmpty()) {
+            if (!recoveredNote.isEmpty()) recoveredNote += QStringLiteral("\n\n");
+            recoveredNote += elementsStore->recoveryNote();
+            elementsStore->save();
+        } else if (elementsStore->loadFailed()) {
+            lockedNote = tr("O arquivo das fichas (elements.json) não abriu. Para não apagar nada, o Qenna não vai "
+                            "gravar mudanças nas fichas até você reabrir o projeto. Se ele estiver numa pasta de "
+                            "nuvem ou o antivírus estiver segurando o arquivo, feche o Qenna, espere um pouco e abra de novo.");
+        }
+    }
+    if (dialogueStore && dialogueStore->loadFailed()) {
+        if (!lockedNote.isEmpty()) lockedNote += QStringLiteral("\n\n");
+        lockedNote += tr("O arquivo das falas detectadas (dialogs.json) não abriu. As correções de falas não serão "
+                         "gravadas até você reabrir o projeto, para não apagar as que já existem.");
+    }
 
     // Restaura estado de detecção (nunca/ignorados) salvo por projeto —
     // decisão do usuário nunca deve precisar ser repetida (ver saveDetectionState).
@@ -8018,6 +8066,11 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
         if (projectSaver) projectSaver->saveProject();
         QTimer::singleShot(0, this, [this, recoveredNote]() {
             QMessageBox::information(this, tr("Projeto recuperado"), recoveredNote);
+        });
+    }
+    if (!lockedNote.isEmpty()) {
+        QTimer::singleShot(0, this, [this, lockedNote]() {
+            QMessageBox::warning(this, tr("Arquivo do projeto não abriu"), lockedNote);
         });
     }
     return true;
@@ -9774,7 +9827,7 @@ void MainWindow::positionExternalScrollBar()
         sbH
     );
     externalScrollBar->raise();
-    // Qenna's 100 Typist: a máquina passa na frente da barra.
+    // Penina Typist: a máquina passa na frente da barra.
     if (m_typist && m_typist->isVisible()) externalScrollBar->stackUnder(m_typist);
     // externalScrollBar é filho de container, mesmo pai dos painéis flutuantes
     // (Pensário, RefMenu, Estatísticas...) — o raise() acima venceria o z-order

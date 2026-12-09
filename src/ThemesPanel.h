@@ -98,7 +98,7 @@ private:
     QWidget* buildAnimSection(QWidget* side);
     void refreshAnim();
     void editAnim(const std::function<void(AnimBg::Config&)>& change);
-    // Themes Especiais: o Personalizar do Qenna's 100 Typist (máquina, folha,
+    // Themes Especiais: o Personalizar do Penina Typist (máquina, folha,
     // mesa, janela, letras tortinhas, som, quem anda, abaixar na pausa).
     QWidget* buildTypistSection(QWidget* side);
     void refreshTypist();
@@ -164,7 +164,7 @@ private:
     QCheckBox* m_realCheck = nullptr;
     QPushButton* m_animReset = nullptr;
     QTimer* m_animTimer = nullptr;
-    // Qenna's 100 Typist
+    // Penina Typist
     QWidget* m_typistWrap = nullptr;
     QLabel* m_typMachineKey = nullptr;
     QLabel* m_typPaperKey = nullptr;

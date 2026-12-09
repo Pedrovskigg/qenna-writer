@@ -1381,7 +1381,7 @@ void paintThumb(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, const Q
         ly += lineH + gap;
     }
     p.setOpacity(1);
-    // Qenna's 100 Typist: a máquina na frente da folha (e o destaque fica de fora: ela cobre o pé)
+    // Penina Typist: a máquina na frente da folha (e o destaque fica de fora: ela cobre o pé)
     if (t.animScene == Typist::kScene) {
         Typist::paintPreviewMachine(p, r, pg);
         p.restore();

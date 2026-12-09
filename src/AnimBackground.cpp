@@ -1997,7 +1997,7 @@ public:
 
 std::unique_ptr<Layer> makeScene(const QString& id)
 {
-    // Qenna's 100 Typist: a mesa de madeira com café (TypistDesk.cpp)
+    // Penina Typist: a mesa de madeira com café (TypistDesk.cpp)
     if (id == Typist::kScene) return Typist::makeDeskLayer();
     // natureza com volume (AnimNature.cpp): farol, charneca, campina e céu estrelado
     if (auto l = makeNature(id)) return l;

@@ -1,4 +1,5 @@
 #include "StatsPanel.h"
+#include <QTimer>
 #include "ScreenplayBreakdown.h"
 #include "StatsPartitura.h"
 #include "FlowLayout.h"
@@ -147,9 +148,43 @@ StatsPanel::StatsPanel(ProjectModel* model, ElementsStore* elements, QWidget* pa
     applyTheme();
     connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
             this, &StatsPanel::applyTheme);
+    m_autoRefresh = new QTimer(this);
+    m_autoRefresh->setSingleShot(true);
+    m_autoRefresh->setInterval(1200);
+    connect(m_autoRefresh, &QTimer::timeout, this, [this]() { if (isVisible()) refresh(); });
     if (m_elements)
-        connect(m_elements, &ElementsStore::changed, this, &StatsPanel::refresh);
+        connect(m_elements, &ElementsStore::changed, this, &StatsPanel::scheduleRefresh);
     hide();
+}
+
+// Fechado não faz conta nenhuma: ao abrir, openPanel() já refaz tudo.
+void StatsPanel::scheduleRefresh()
+{
+    if (isVisible()) m_autoRefresh->start();
+}
+
+void StatsPanel::setDocCache(DocCache* cache)
+{
+    if (m_cache == cache) return;
+    if (m_cache) disconnect(m_cache, nullptr, this, nullptr);
+    m_cache = cache;
+    if (m_cache) connect(m_cache, &DocCache::contentChanged, this, &StatsPanel::scheduleRefresh);
+}
+
+void StatsPanel::setDialogueStore(DialogueStore* s)
+{
+    if (m_dialogues == s) return;
+    if (m_dialogues) disconnect(m_dialogues, nullptr, this, nullptr);
+    m_dialogues = s;
+    if (m_dialogues) connect(m_dialogues, &DialogueStore::changed, this, &StatsPanel::scheduleRefresh);
+}
+
+void StatsPanel::setWordCounter(WordCounter* wc)
+{
+    if (m_wordCounter == wc) return;
+    if (m_wordCounter) disconnect(m_wordCounter, nullptr, this, nullptr);
+    m_wordCounter = wc;
+    if (m_wordCounter) connect(m_wordCounter, &WordCounter::countsChanged, this, &StatsPanel::scheduleRefresh);
 }
 
 void StatsPanel::buildUi()
@@ -278,7 +313,7 @@ QWidget* StatsPanel::buildOverviewPage()
     lay->addSpacing(12);
 
     // ---- a lombada ----
-    lay->addLayout(sectionRow(inner, tr("A lombada"), tr("largura = palavras do capítulo · laranja = diálogo")));
+    lay->addLayout(sectionRow(inner, tr("A lombada"), tr("largura = palavras do capítulo · parte colorida = diálogo")));
     m_lombada = new StatsPartitura(StatsPartitura::Mode::Lombada, inner);
     m_lombada->setReserveColumns(true);
     connect(m_lombada, &StatsPartitura::chapterClicked, this, &StatsPanel::openChapterStats);
@@ -573,12 +608,18 @@ QList<Element> StatsPanel::projectCharacters() const
     QList<Element> out;
     if (!m_model || !m_elements) return out;
 
+    // Toda ficha de personagem que mora numa gaveta, de qualquer tipo de gaveta (09/12/2026):
+    // antes só valia a gaveta "Personagens", e quem guardava o elenco numa gaveta própria
+    // sumia das estatísticas. Ficha sem item de gaveta é fantasma antigo e fica fora.
     QSet<QString> seen;
+    for (int pass = 0; pass < 2; ++pass)
     for (const Drawer& d : m_model->drawers()) {
-        if (d.drawerElementType != QStringLiteral("character")) continue;
+        const bool charDrawer = d.drawerElementType == QStringLiteral("character");
+        if ((pass == 0) != charDrawer) continue;   // a gaveta de personagens primeiro, pra manter a ordem
         for (const DrawerItem& it : d.items) {
             if (it.elementId.isEmpty() || seen.contains(it.elementId)) continue;
-            if (const Element* e = m_elements->findElement(it.elementId)) {
+            if (const Element* e = m_elements->findElement(it.elementId);
+                e && e->type == QStringLiteral("character")) {
                 seen.insert(it.elementId);
                 out.append(*e);
             }
@@ -922,8 +963,18 @@ void StatsPanel::applyTerritorioFilterDimming()
 void StatsPanel::openChapterStats(const QString& manuscriptId, const QString& chapterId)
 {
     if (!m_wordCounter || !m_model) return;
+    QHash<QString, QList<int>> extra;
+    for (const Element& e : projectCharacters()) {
+        const auto it = m_presenceResults.constFind(e.name.toLower());
+        if (it == m_presenceResults.constEnd()) continue;
+        for (const PresenceChapterEntry& ce : it->chapters) {
+            if (ce.id != chapterId) continue;
+            QList<int>& scenes = extra[e.id];
+            for (const PresenceSceneEntry& se : ce.scenes) scenes.append(se.index);
+        }
+    }
     auto* dlg = new ChapterStatsDialog(m_wordCounter, m_dialogues, m_elements, m_model,
-                                        manuscriptId, chapterId, this);
+                                        manuscriptId, chapterId, this, extra);
     dlg->show();
 }
 

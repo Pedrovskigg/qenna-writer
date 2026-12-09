@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QSet>
+#include <QThread>
 #include <QUuid>
 #include <algorithm>
 
@@ -60,6 +61,7 @@ void DialogueStore::setProjectRoot(const QString& root)
 {
     if (m_root == root) return;
     m_root = root;
+    m_readOnly = false;
     m_dialogues.clear();
     m_ignored.clear();
     m_genderVotes.clear();
@@ -81,19 +83,52 @@ bool DialogueStore::load()
     m_dialogues.clear();
     m_ignored.clear();
     m_genderVotes.clear();
+    m_readOnly = false;
     const QString path = sidecarPath();
     if (path.isEmpty()) return false;
     QFile f(path);
-    if (!f.exists()) {
+    const QString prev = path + QStringLiteral(".anterior");
+    if (!f.exists() && !QFile::exists(prev)) {
         emit changed();
         return true;
     }
-    if (!f.open(QIODevice::ReadOnly)) return false;
-    const QByteArray data = f.readAll();
-    f.close();
+    bool opened = f.exists() && f.open(QIODevice::ReadOnly);
+    for (int attempt = 0; f.exists() && !opened && attempt < 4; ++attempt) {
+        QThread::msleep(150);
+        opened = f.open(QIODevice::ReadOnly);
+    }
+    QByteArray data;
+    if (opened) {
+        data = f.readAll();
+        f.close();
+    }
 
     QJsonParseError err;
-    const QJsonDocument doc = QJsonDocument::fromJson(data, &err);
+    QJsonDocument doc = QJsonDocument::fromJson(data, &err);
+    if (!opened || err.error != QJsonParseError::NoError || (!doc.isArray() && !doc.isObject())) {
+        // Tenta a cópia da gravação anterior antes de desistir.
+        QFile pf(prev);
+        if (pf.open(QIODevice::ReadOnly)) {
+            QJsonParseError perr;
+            const QJsonDocument pdoc = QJsonDocument::fromJson(pf.readAll(), &perr);
+            if (perr.error == QJsonParseError::NoError && (pdoc.isArray() || pdoc.isObject())) {
+                qWarning() << "[dialogs] dialogs.json ilegível; usando a cópia .anterior";
+                if (opened && f.exists())
+                    QFile::copy(path, path + QStringLiteral(".defeito-")
+                                          + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")));
+                doc = pdoc;
+                err.error = QJsonParseError::NoError;
+                opened = true;
+            }
+        }
+    }
+    if (!opened) {
+        // Existe e não abriu: não dá pra saber o que tem nele, então não grava por cima.
+        m_readOnly = true;
+        qWarning() << "[dialogs] dialogs.json não abriu; falas em modo só leitura até reabrir o projeto";
+        emit changed();
+        return false;
+    }
     if (err.error != QJsonParseError::NoError || (!doc.isArray() && !doc.isObject())) {
         // Arquivo com defeito: guarda uma cópia antes que o próximo save grave
         // por cima. Antes, o app começava vazio e apagava as correções
@@ -170,6 +205,21 @@ bool DialogueStore::save() const
 {
     const QString path = sidecarPath();
     if (path.isEmpty()) return false;
+    if (m_readOnly) return false;   // o arquivo não abriu na abertura: gravar apagaria o que não veio
+    {
+        // Cópia da gravação anterior, só se ela está legível.
+        QFile cur(path);
+        if (cur.open(QIODevice::ReadOnly)) {
+            QJsonParseError perr;
+            const QJsonDocument d = QJsonDocument::fromJson(cur.readAll(), &perr);
+            cur.close();
+            if (perr.error == QJsonParseError::NoError && (d.isArray() || d.isObject())) {
+                const QString prev = path + QStringLiteral(".anterior");
+                QFile::remove(prev);
+                QFile::copy(path, prev);
+            }
+        }
+    }
 
     QJsonArray arr;
     for (const Dialogue& d : m_dialogues) {

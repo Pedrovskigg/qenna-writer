@@ -38,7 +38,7 @@ public:
     // Em roteiro, a margem cresce dos dois lados até sobrar a coluna de 60
     // caracteres da página-padrão (senão o diálogo esparrama na tela larga).
     void setPageMargins(int left, int top, int right, int bottom);
-    // Qenna's 100 Typist: a linha que se escreve fica na altura da máquina.
+    // Penina Typist: a linha que se escreve fica na altura da máquina.
     // extraTop = respiro a mais em cima (documento curto: o papel ainda está
     // entrando); bottom >= 0 troca o de baixo (a área de texto acaba no rolo).
     void setTypistInset(int extraTop, int bottom);

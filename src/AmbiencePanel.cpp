@@ -354,6 +354,7 @@ public:
         setAttribute(Qt::WA_Hover, true);
         setFixedHeight(kTileH);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        setAccessibleName(Mgr::categoryName(m_cat));  // leitor de tela: o nome é desenhado (issue #4)
     }
     bool isActive() const { return !activeIn(m_panel->manager(), m_cat).isEmpty(); }
 
@@ -433,6 +434,7 @@ class MineTile : public QAbstractButton {
 public:
     MineTile(AmbiencePanel* panel, QWidget* parent) : QAbstractButton(parent), m_panel(panel)
     {
+        setAccessibleName(Mgr::categoryName(Mgr::Mine));   // leitor de tela (issue #4)
         setCursor(Qt::PointingHandCursor);
         setFocusPolicy(Qt::NoFocus);
         setAttribute(Qt::WA_Hover, true);
@@ -765,7 +767,7 @@ QWidget* AmbiencePanel::buildGridPage()
     tw->setContentsMargins(0, 2, 0, 0);
     tw->setSpacing(8);
     auto* keys = new Btn(Btn::Pill, Icon::None, tr("Máquina de escrever"), page);
-    keys->setToolTip(tr("O som das teclas enquanto você escreve. No tema Qenna's 100 Typist vale o som do próprio tema."));
+    keys->setToolTip(tr("O som das teclas enquanto você escreve. No tema Penina Typist vale o som do próprio tema."));
     tw->addWidget(keys);
     auto* vol = new QSlider(Qt::Horizontal, page);
     vol->setObjectName(QStringLiteral("ambVolume"));
@@ -926,6 +928,7 @@ QWidget* AmbiencePanel::buildMesaPage()
     mh->addWidget(ml);
     m_master = new QSlider(Qt::Horizontal, page);
     m_master->setObjectName(QStringLiteral("ambVolume"));
+    m_master->setAccessibleName(tr("Volume geral"));
     m_master->setRange(0, 100);
     m_master->setPageStep(10);
     m_master->setFocusPolicy(Qt::NoFocus);

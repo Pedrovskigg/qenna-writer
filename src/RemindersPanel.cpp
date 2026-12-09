@@ -99,6 +99,7 @@ void RemindersPanel::buildUi()
     notifyRow->addWidget(m_notifyCheck);
     m_timeEdit = new QTimeEdit(QTime::currentTime(), this);
     m_timeEdit->setObjectName(QStringLiteral("remTimeEdit"));
+    m_timeEdit->setAccessibleName(tr("Horário da notificação"));
     m_timeEdit->setDisplayFormat(QStringLiteral("HH:mm"));
     m_timeEdit->setFixedWidth(68);
     m_timeEdit->setVisible(false);

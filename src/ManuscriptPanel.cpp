@@ -2453,6 +2453,7 @@ QWidget* ManuscriptPanel::makeAddRow(const QString& text, const QString& kind) {
 
 QWidget* ManuscriptPanel::makePartHeader(const ManuscriptPart& part, int chapterCount, int words) {
     auto* row = new MsRow(this);
+    row->setAccessibleName(part.title);  // leitor de tela: a linha é desenhada (issue #4)
     const bool onSpine = (m_style == Style::Spine);
     row->setRowHeight(onSpine ? 34 : 30);
     const bool collapsed = m_collapsedParts.contains(part.id);
@@ -2600,6 +2601,7 @@ QWidget* ManuscriptPanel::makeListChapterRow(const Chapter& c, const QColor& par
     const bool centered = (m_style == Style::Classic);
     const QString text = chapterRowText(c);
     auto* btn = new MsRow(this);
+    btn->setAccessibleName(text);  // leitor de tela: a linha é desenhada (issue #4)
     btn->setRowHeight(34);
     btn->setPainter([cur, centered, text](QPainter& p, const QRect& r, const MsRow* self) {
         const bool hov = self->isHovered();
@@ -2702,6 +2704,7 @@ QWidget* ManuscriptPanel::makeListSceneRow(const Chapter& c, int i, const QColor
     const bool centered = (m_style == Style::Classic);
     const QString text = QStringLiteral("· %1").arg(sceneTitle(c, i));
     auto* sbtn = new MsRow(this);
+    sbtn->setAccessibleName(sceneTitle(c, i));  // leitor de tela: a linha é desenhada (issue #4)
     sbtn->setRowHeight(26);
     sbtn->setToolTip(sceneTitle(c, i));
     sbtn->setPainter([cur, centered, text](QPainter& p, const QRect& r, const MsRow* self) {
@@ -2829,6 +2832,7 @@ void ManuscriptPanel::buildTocView(const QList<Chapter>& chs) {
         const bool here = (c.id == resumeCh && m_resume.first().sceneIndex < 0);
         const QColor partC = pi >= 0 ? QColor(parts.at(pi).color) : QColor();
         auto* row = new MsRow(this);
+        row->setAccessibleName(chapterRowText(c));  // leitor de tela: a linha é desenhada (issue #4)
         row->setRowHeight(30);
         row->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
             if (dim) p.setOpacity(0.4);
@@ -2892,6 +2896,7 @@ void ManuscriptPanel::buildTocView(const QList<Chapter>& chs) {
                 const int nvar = tool(ToolVariations) ? c.scenes.at(j).variations.size() : 0;
                 const QString vtxt = nvar >= 2 ? tr("%n versões", "", nvar) : QString();
                 auto* srow = new MsRow(this);
+                srow->setAccessibleName(sceneTitle(c, j));  // leitor de tela: a linha é desenhada (issue #4)
                 srow->setRowHeight(24);
                 srow->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
                     if (scur || self->isHovered()) {
@@ -2976,6 +2981,7 @@ void ManuscriptPanel::buildSpineView(const QList<Chapter>& chs) {
         const QPixmap face = pv.isEmpty() ? QPixmap() : elementAvatar(pv, povColor(pv, order), 16);
         const bool here = (c.id == resumeCh && (resumeSc < 0 || c.scenes.size() <= 1));
         auto* row = new MsRow(this);
+        row->setAccessibleName(chapterRowText(c));  // leitor de tela: a linha é desenhada (issue #4)
         row->setRowHeight(46);
         row->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
             if (dim) p.setOpacity(0.4);
@@ -3042,6 +3048,7 @@ void ManuscriptPanel::buildSpineView(const QList<Chapter>& chs) {
                 const bool slast = (ci == chs.size() - 1) && (j == c.scenes.size() - 1);
                 const bool shere = (c.id == resumeCh && resumeSc == j);
                 auto* srow = new MsRow(this);
+                srow->setAccessibleName(sceneTitle(c, j));  // leitor de tela: a linha é desenhada (issue #4)
                 srow->setRowHeight(28);
                 srow->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
                     if (dim) p.setOpacity(0.4);
@@ -3147,6 +3154,7 @@ void ManuscriptPanel::buildGridView(const QList<Chapter>& chs) {
             return out;
         };
         auto* row = new MsRow(this);
+        row->setAccessibleName(chapterRowText(c));  // leitor de tela: a linha é desenhada (issue #4)
         row->setRowHeight(24 + kCellH + 8);
         row->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
             if (dim) p.setOpacity(0.4);

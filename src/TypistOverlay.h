@@ -14,7 +14,7 @@
 class QScrollArea;
 class SpellEditor;
 
-// A máquina do Qenna's 100 Typist, na frente da folha. Mora por cima da
+// A máquina do Penina Typist, na frente da folha. Mora por cima da
 // viewport da rolagem do editor e não pega o mouse: quem decide o que um
 // clique faz é o filtro de eventos (tecla da máquina escreve, alavanca dá
 // Enter, o resto da máquina não deixa o clique cair no texto).

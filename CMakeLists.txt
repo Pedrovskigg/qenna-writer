@@ -47,6 +47,8 @@ include(cmake/LibMyPaint.cmake)
 
 qt_add_executable(qenna-writer
     src/main.cpp
+    src/A11y.cpp
+    src/A11y.h
     src/PerfProbe.cpp
     src/CrashLogger.cpp
     src/CrashLogger.h
@@ -696,7 +698,7 @@ set_source_files_properties(src/galaxy/GalaxyBlackHole.cpp src/galaxy/GalaxyCanv
 set_source_files_properties(src/AnimGenresB.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 set_source_files_properties(src/AnimOceanDrive.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 set_source_files_properties(src/AnimLeva9.cpp PROPERTIES COMPILE_OPTIONS "-O2")
-# Qenna's 100 Typist: a máquina e a mesa são montadas em 3D a cada troca de tamanho, e o som é sintetizado
+# Penina Typist: a máquina e a mesa são montadas em 3D a cada troca de tamanho, e o som é sintetizado
 set_source_files_properties(src/Typist.cpp src/TypistDesk.cpp src/TypistSound.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 # O Mapa pinta milhões de pixels por quadro (gerador, pintor, pincéis): otimizado mesmo no Debug
 set_source_files_properties(src/carto/CartoCore.cpp src/carto/CartoPaint.cpp src/carto/CartoEdit.cpp src/carto/CartoInfo.cpp src/carto/CartoNames.cpp src/carto/CartoSprites.cpp src/carto/CartoSpritesArts.cpp src/carto/CartoSpritesArts4.cpp src/carto/CartoScene.cpp

@@ -132,4 +132,9 @@ private:
     QVector<Dialogue> m_dialogues;
     QSet<QString> m_ignored; // ignoreKey()
     QHash<QString, DialogueDetector::GenderVotes> m_genderVotes; // por capítulo
+    // Trava (09/12/2026): o dialogs.json existe mas não abriu (antivírus, nuvem). O store começa vazio e
+    // NÃO grava, senão a próxima fala detectada regravava o arquivo só com o capítulo aberto.
+    bool m_readOnly = false;
+public:
+    bool loadFailed() const { return m_readOnly; }
 };

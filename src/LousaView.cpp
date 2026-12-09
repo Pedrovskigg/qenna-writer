@@ -3,6 +3,8 @@
 #include "CardItem.h"
 
 #include <QDragEnterEvent>
+#include <QTextDocumentFragment>
+#include <algorithm>
 #include <QDropEvent>
 #include <QGraphicsLineItem>
 #include <QGraphicsRectItem>
@@ -29,6 +31,8 @@ LousaView::LousaView(LousaScene* scene, QWidget* parent)
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     setFrameShape(QFrame::NoFrame);
+    setAccessibleName(tr("Lousa"));
+    setAccessibleDescription(tr("Tab passa de cartão em cartão; Enter abre o cartão em foco."));
     setCacheMode(QGraphicsView::CacheBackground);
     setViewportUpdateMode(QGraphicsView::SmartViewportUpdate);
     setInteractive(true);
@@ -346,7 +350,124 @@ void LousaView::keyPressEvent(QKeyEvent* event)
         event->accept();
         return;
     }
+    // Enter no cartão em foco do teclado (sem nada sendo editado): abre/edita.
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && event->modifiers() == Qt::NoModifier
+        && !m_kbCardId.isEmpty()) {
+        const auto cards = a11yCards();
+        bool editing = false;
+        for (CardItem* c : cards) editing = editing || c->isEditingText();
+        if (!editing) {
+            const int f = a11yFocus();
+            if (f >= 0) { a11yActivate(f); event->accept(); return; }
+        }
+    }
     QGraphicsView::keyPressEvent(event);
+}
+
+// ---------------------------------------------------------------- leitor de tela
+
+QList<CardItem*> LousaView::a11yCards() const
+{
+    QList<CardItem*> out;
+    if (!scene()) return out;
+    for (QGraphicsItem* it : scene()->items())
+        if (auto* c = dynamic_cast<CardItem*>(it); c && c->isVisible()) out << c;
+    std::sort(out.begin(), out.end(), [](CardItem* a, CardItem* b) {
+        const QRectF ra = a->sceneBoundingRect(), rb = b->sceneBoundingRect();
+        // mesma "linha" se os topos estão a menos de meia altura um do outro
+        if (std::abs(ra.top() - rb.top()) > std::min(ra.height(), rb.height()) / 2) return ra.top() < rb.top();
+        return ra.left() < rb.left();
+    });
+    return out;
+}
+
+int LousaView::a11yCount() const { return int(a11yCards().size()); }
+
+static QString plainOf(const QString& s)
+{
+    QString t = Qt::mightBeRichText(s) ? QTextDocumentFragment::fromHtml(s).toPlainText() : s;
+    t = t.simplified();
+    return t.size() > 220 ? t.left(220) + QStringLiteral("…") : t;
+}
+
+QString LousaView::a11yName(int i) const
+{
+    const auto cards = a11yCards();
+    if (i < 0 || i >= cards.size()) return {};
+    const CanvasCard d = cards.at(i)->cardData();
+    static const QHash<QString, const char*> kinds = {
+        { QStringLiteral("note"), QT_TR_NOOP("Nota") }, { QStringLiteral("comment"), QT_TR_NOOP("Comentário") },
+        { QStringLiteral("image"), QT_TR_NOOP("Imagem") }, { QStringLiteral("doc"), QT_TR_NOOP("Documento") },
+        { QStringLiteral("character"), QT_TR_NOOP("Personagem") }, { QStringLiteral("chapter"), QT_TR_NOOP("Capítulo") },
+        { QStringLiteral("text"), QT_TR_NOOP("Texto") }, { QStringLiteral("symbol"), QT_TR_NOOP("Símbolo") },
+        { QStringLiteral("sticker"), QT_TR_NOOP("Adesivo") }, { QStringLiteral("sketch"), QT_TR_NOOP("Esboço") },
+    };
+    const QString kind = kinds.contains(d.type) ? tr(kinds.value(d.type)) : tr("Cartão");
+    QString what = plainOf(d.title);
+    if (what.isEmpty()) what = plainOf(d.type == QStringLiteral("image") ? d.description : d.content);
+    if (d.type == QStringLiteral("sticker") || d.type == QStringLiteral("sketch")) what.clear();   // content é a imagem
+    return what.isEmpty() ? kind : kind + QStringLiteral(": ") + what;
+}
+
+QString LousaView::a11yDescription(int i) const
+{
+    const auto cards = a11yCards();
+    if (i < 0 || i >= cards.size()) return {};
+    const CanvasCard d = cards.at(i)->cardData();
+    if (d.title.isEmpty() || d.type == QStringLiteral("sticker") || d.type == QStringLiteral("sketch")) return {};
+    return plainOf(d.type == QStringLiteral("image") ? d.description : d.content);
+}
+
+QRect LousaView::a11yRect(int i) const
+{
+    const auto cards = a11yCards();
+    if (i < 0 || i >= cards.size()) return {};
+    return mapFromScene(cards.at(i)->sceneBoundingRect()).boundingRect().translated(viewport()->pos());
+}
+
+bool LousaView::a11ySelected(int i) const
+{
+    const auto cards = a11yCards();
+    return i >= 0 && i < cards.size() && cards.at(i)->isCardSelected();
+}
+
+int LousaView::a11yFocus() const
+{
+    if (m_kbCardId.isEmpty()) return -1;
+    const auto cards = a11yCards();
+    for (int i = 0; i < cards.size(); ++i)
+        if (cards.at(i)->cardData().id == m_kbCardId) return i;
+    return -1;
+}
+
+void LousaView::a11yActivate(int i)
+{
+    const auto cards = a11yCards();
+    if (i < 0 || i >= cards.size()) return;
+    CardItem* c = cards.at(i);
+    const CanvasCard d = c->cardData();
+    if (d.type == QStringLiteral("doc") || d.type == QStringLiteral("chapter")) emit c->openRequested(d.id);
+    else if (d.type == QStringLiteral("note") || d.type == QStringLiteral("comment") || d.type == QStringLiteral("text"))
+        c->beginTextEdit();
+    else if (d.type == QStringLiteral("image")) c->beginCaptionEdit();
+}
+
+bool LousaView::focusNextPrevChild(bool next)
+{
+    // Tab dentro da Lousa: anda pelos cartões. Com um texto sendo editado, o Tab é do texto.
+    const auto cards = a11yCards();
+    for (CardItem* c : cards) if (c->isEditingText()) return QGraphicsView::focusNextPrevChild(next);
+    if (cards.isEmpty() || !hasFocus()) return QGraphicsView::focusNextPrevChild(next);
+    int f = a11yFocus();
+    const int n = int(cards.size());
+    f = f < 0 ? (next ? 0 : n - 1) : (f + (next ? 1 : n - 1)) % n;
+    CardItem* c = cards.at(f);
+    m_kbCardId = c->cardData().id;
+    if (auto* ls = qobject_cast<LousaScene*>(scene())) { ls->selectOnlyCard(c); emit ls->selectionChanged(); }   // o anel e a barra de ações da Lousa
+    const QRect vr = viewport()->rect();
+    if (!vr.contains(mapFromScene(c->sceneBoundingRect()).boundingRect())) centerOnAnimated(c->sceneBoundingRect().center());
+    A11y::itemFocused(this, f);
+    return true;
 }
 
 QPointF LousaView::scrollPos() const

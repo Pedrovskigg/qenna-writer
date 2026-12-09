@@ -74,6 +74,8 @@ ThemeWelcome::ThemeWelcome(QWidget* parent)
 {
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
+    setAccessibleName(tr("Escolha o visual do seu Qenna"));
+    setAccessibleDescription(tr("É com ele que você vai escrever. Use as setas para escolher um tema e Enter para começar."));
     for (const QString& id : themeIds()) {
         if (const auto* t = findTheme(id)) { m_ids << id; m_names << t->name; }
     }
@@ -97,6 +99,7 @@ void ThemeWelcome::open()
     raise();
     setFocus();
     kick();
+    A11y::itemsChanged(this);
 }
 
 ThemeWelcome::Pal ThemeWelcome::palFor(const QString& themeId)
@@ -496,6 +499,13 @@ void ThemeWelcome::paintEvent(QPaintEvent*)
         p.setFont(btn);
         p.setPen(can ? c.onAccent : c.muted);
         p.drawText(m_go, Qt::AlignCenter, can ? tr("Começar com %1").arg(m_names.at(m_picked)) : tr("Escolha um tema"));
+        if (m_kbShown && hasFocus() && m_kb >= 0) {
+            // foco do teclado: anel tracejado em volta do cartão ou do botão
+            const QRectF r = a11yRect(m_kb).toRectF().adjusted(-3, -3, 3, 3);
+            p.setBrush(Qt::NoBrush);
+            p.setPen(QPen(c.accent, 2, Qt::DashLine));
+            p.drawRoundedRect(r, 10, 10);
+        }
         p.restore();
     }
 
@@ -581,12 +591,84 @@ void ThemeWelcome::mouseDoubleClickEvent(QMouseEvent* e)
 
 void ThemeWelcome::keyPressEvent(QKeyEvent* e)
 {
-    // Sem Esc: não tem "pular". Enter começa com o escolhido.
-    if ((e->key() == Qt::Key_Return || e->key() == Qt::Key_Enter) && m_picked >= 0 && !m_done && !m_spinning) {
-        finish(m_ids.at(m_picked), false);
+    // Sem Esc: não tem "pular". Setas e Tab andam pelos cartões, pelo Ignorar e pelo Começar;
+    // Enter começa com o escolhido (ou aperta o botão em foco); Espaço escolhe o cartão em foco.
+    if (m_done || m_spinning) { e->accept(); return; }
+    const int n = a11yCount();
+    switch (e->key()) {
+    case Qt::Key_Right:
+    case Qt::Key_Down:
+        moveKb(m_kb < 0 ? 0 : (m_kb + 1) % n);
         return;
+    case Qt::Key_Left:
+    case Qt::Key_Up:
+        moveKb(m_kb <= 0 ? n - 1 : m_kb - 1);
+        return;
+    case Qt::Key_Home: moveKb(0); return;
+    case Qt::Key_End: moveKb(n - 1); return;
+    case Qt::Key_Space:
+        if (m_kb >= 0) a11yActivate(m_kb);
+        return;
+    case Qt::Key_Return:
+    case Qt::Key_Enter:
+        if (m_kb == int(m_ids.size())) { startSpin(); return; }
+        if (m_picked >= 0) finish(m_ids.at(m_picked), false);
+        return;
+    default:
+        break;
     }
     e->accept();
+}
+
+bool ThemeWelcome::focusNextPrevChild(bool next)
+{
+    // A camada é modal: o Tab roda dentro dela em vez de fugir pro app atrás.
+    if (!isVisible()) return QWidget::focusNextPrevChild(next);
+    const int n = a11yCount();
+    moveKb(m_kb < 0 ? 0 : (m_kb + (next ? 1 : n - 1)) % n);
+    return true;
+}
+
+void ThemeWelcome::moveKb(int k)
+{
+    m_kb = k;
+    m_kbShown = true;
+    if (k >= 0 && k < m_ids.size()) pick(k);   // mostra o tema atrás, como o mouse
+    update();
+    A11y::itemFocused(this, k);
+}
+
+QString ThemeWelcome::a11yName(int i) const
+{
+    if (i >= 0 && i < m_names.size()) return m_names.at(i);
+    if (i == m_ids.size()) return tr("Ignorar");
+    if (i == m_ids.size() + 1)
+        return m_picked >= 0 ? tr("Começar com %1").arg(m_names.at(m_picked)) : tr("Escolha um tema");
+    return {};
+}
+
+QString ThemeWelcome::a11yDescription(int i) const
+{
+    const QStringList groups = { tr("Escuros"), tr("Claros"), tr("Amarelados"), tr("Estampados") };
+    if (i >= 0 && i < m_ids.size()) return groups.value(i / 2);
+    if (i == m_ids.size()) return tr("Pula a escolha, um tema será escolhido aleatoriamente");
+    return {};
+}
+
+QRect ThemeWelcome::a11yRect(int i) const
+{
+    if (i >= 0 && i < m_cards.size()) return m_cards.at(i).toAlignedRect();
+    if (i == m_ids.size()) return m_skip.toAlignedRect();
+    if (i == m_ids.size() + 1) return m_go.toAlignedRect();
+    return {};
+}
+
+void ThemeWelcome::a11yActivate(int i)
+{
+    if (m_done || m_spinning) return;
+    if (i >= 0 && i < m_ids.size()) { m_kb = i; pick(i); update(); return; }
+    if (i == m_ids.size()) { startSpin(); return; }
+    if (i == m_ids.size() + 1 && m_picked >= 0) finish(m_ids.at(m_picked), false);
 }
 
 bool ThemeWelcome::event(QEvent* e)

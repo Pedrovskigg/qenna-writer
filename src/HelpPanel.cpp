@@ -348,6 +348,7 @@ void HelpPanel::buildUi()
         b->setCheckable(true);
         b->setCursor(Qt::PointingHandCursor);
         b->setToolTip(m_groups.at(g).label);
+        b->setAccessibleName(m_groups.at(g).label);
         b->setFixedSize(38, 38);
         b->setIconSize(QSize(18, 18));
         connect(b, &QToolButton::clicked, this, [this, g]() { selectGroup(g); });
@@ -3231,7 +3232,7 @@ QString HelpPanel::statsContent() const
             "(dias seguidos e o recorde). Se o projeto tiver mais de um manuscrito, o botão no cabeçalho escolhe qual ver."));
 
     step(2, tr("A lombada."),
-         tr("Cada bloco é um capítulo, na ordem do livro. A largura acompanha as palavras e a parte laranja, subindo do pé, "
+         tr("Cada bloco é um capítulo, na ordem do livro. A largura acompanha as palavras e a parte colorida, subindo do pé, "
             "é o diálogo. Passe o mouse num bloco pra ver os números dele (palavras, % de diálogo, cenas). Clique pra abrir "
             "as estatísticas completas daquele capítulo."));
 

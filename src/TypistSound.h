@@ -9,7 +9,7 @@
 class QSoundEffect;
 class QTextEdit;
 
-// Os sons do Qenna's 100 Typist: tecla, espaço, apagar, campainha e o carro
+// Os sons do Penina Typist: tecla, espaço, apagar, campainha e o carro
 // voltando. Sintetizados como no Lab (ruído filtrado + um baque grave, sem
 // gravação de ninguém), gravados uma vez em WAV no cache e tocados com
 // QSoundEffect, que é o caminho de menor atraso do Qt.
@@ -25,8 +25,8 @@ public:
     void carriageReturn(bool shortRun);
 
     // Fora do tema (05/12/2026, pedido do Pe: "libera ele geral"): ligado no
-    // Som Imersivo, o editor faz o som da máquina em qualquer tema. No Qenna's
-    // 100 Typist quem manda é o som do próprio tema (a máquina toca sozinha).
+    // Som Imersivo, o editor faz o som da máquina em qualquer tema. No Penina
+    // Typist quem manda é o som do próprio tema (a máquina toca sozinha).
     static bool everywhere();
     static void setEverywhere(bool on);
     static int everywhereVolume();

@@ -1,4 +1,5 @@
 #include "MapView.h"
+#include <QKeyEvent>
 
 #include "GeoData.h"
 #include "MapPinsStore.h"
@@ -180,6 +181,9 @@ MapView::MapView(QWidget* parent)
     setMinimumHeight(220);
     setMouseTracking(true); // hover ao vivo
     setCursor(Qt::OpenHandCursor);
+    setFocusPolicy(Qt::StrongFocus);
+    setAccessibleName(tr("Mapa"));
+    setAccessibleDescription(tr("Tab passa de pin em pin; Enter abre o pin em foco."));
     m_textured = QSettings().value(QStringLiteral("map/textured"), true).toBool();
     m_globe = QSettings().value(QStringLiteral("map/globe"), false).toBool();
     connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
@@ -924,6 +928,8 @@ void MapView::paintEvent(QPaintEvent*)
             if (!view.contains(s.toPoint())) continue;
             // Gota: círculo com um vértice apontando pra baixo.
             p.setPen(QPen(water, 1.0));
+            paintKbRing(p, pin.id, s);
+            p.setPen(QPen(water, 1.0));
             p.setBrush(pinColor);
             p.drawEllipse(s + QPointF(0, -6), 6.0, 6.0);
             QPolygonF tip;
@@ -1471,6 +1477,8 @@ void MapView::paintGlobe(QPainter& p)
             const QPointF s = projectGlobe(pin.lon, pin.lat, &vis);
             if (!vis) continue;
             p.setPen(QPen(haloColor, 1.0));
+            paintKbRing(p, pin.id, s);
+            p.setPen(QPen(haloColor, 1.0));
             p.setBrush(pinColor);
             p.drawEllipse(s + QPointF(0, -6), 6, 6);
             QPolygonF tip;
@@ -1669,4 +1677,83 @@ void MapView::mouseReleaseEvent(QMouseEvent* event)
             update();
         }
     }
+}
+
+// ---------------------------------------------------------------- leitor de tela e teclado
+
+void MapView::paintKbRing(QPainter& p, const QString& pinId, const QPointF& s) const
+{
+    if (!hasFocus() || pinId != m_kbPinId) return;
+    p.save();
+    p.setBrush(Qt::NoBrush);
+    p.setPen(QPen(QColor(Theme::accentDefault()), 2, Qt::DashLine));
+    p.drawEllipse(s + QPointF(0, -6), 12.0, 12.0);
+    p.restore();
+}
+
+int MapView::a11yCount() const { return m_pins ? int(m_pins->pins().size()) : 0; }
+
+QString MapView::a11yName(int i) const
+{
+    if (!m_pins || i < 0 || i >= m_pins->pins().size()) return {};
+    const auto& pin = m_pins->pins().at(i);
+    return pin.label.isEmpty() ? tr("Pin sem nome") : pin.label;
+}
+
+QString MapView::a11yDescription(int i) const
+{
+    if (!m_pins || i < 0 || i >= m_pins->pins().size()) return {};
+    const auto& pin = m_pins->pins().at(i);
+    QStringList bits;
+    if (!pin.linkLabel.isEmpty()) bits << tr("Vinculado a %1").arg(pin.linkLabel);
+    if (!pin.note.isEmpty()) bits << pin.note.simplified();
+    return bits.join(QStringLiteral(". "));
+}
+
+QRect MapView::a11yRect(int i) const
+{
+    if (!m_pins || i < 0 || i >= m_pins->pins().size()) return {};
+    const auto& pin = m_pins->pins().at(i);
+    bool vis = true;
+    const QPointF s = m_globe ? projectGlobe(pin.lon, pin.lat, &vis) : project(pin.lon, pin.lat);
+    if (!vis) return {};
+    return QRectF(s.x() - 9, s.y() - 15, 18, 18).toAlignedRect();
+}
+
+int MapView::a11yFocus() const
+{
+    if (!m_pins || m_kbPinId.isEmpty()) return -1;
+    for (int i = 0; i < m_pins->pins().size(); ++i)
+        if (m_pins->pins().at(i).id == m_kbPinId) return i;
+    return -1;
+}
+
+void MapView::a11yActivate(int i)
+{
+    if (!m_pins || i < 0 || i >= m_pins->pins().size()) return;
+    emit pinClicked(m_pins->pins().at(i).id);
+}
+
+void MapView::keyPressEvent(QKeyEvent* event)
+{
+    if ((event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) && a11yFocus() >= 0) {
+        a11yActivate(a11yFocus());
+        event->accept();
+        return;
+    }
+    QWidget::keyPressEvent(event);
+}
+
+bool MapView::focusNextPrevChild(bool next)
+{
+    const int n = a11yCount();
+    if (n == 0 || !hasFocus()) return QWidget::focusNextPrevChild(next);
+    int f = a11yFocus();
+    f = f < 0 ? (next ? 0 : n - 1) : (f + (next ? 1 : n - 1)) % n;
+    const auto& pin = m_pins->pins().at(f);
+    m_kbPinId = pin.id;
+    flyToPoint(pin.lon, pin.lat);   // o mapa vai até o pin
+    update();
+    A11y::itemFocused(this, f);
+    return true;
 }

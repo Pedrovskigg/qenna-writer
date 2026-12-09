@@ -740,6 +740,7 @@ QWidget* PensarioPanel::buildNamesPage()
     ctrlRow->setSpacing(6);
     m_styleCombo = new QComboBox(page);
     m_styleCombo->setObjectName(QStringLiteral("pnStyleCombo"));
+    m_styleCombo->setAccessibleName(tr("Estilo"));
     m_styleCombo->setCursor(Qt::PointingHandCursor);
     ctrlRow->addWidget(m_styleCombo, 1);
     m_genBtn = new QToolButton(page);

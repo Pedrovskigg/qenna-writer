@@ -697,6 +697,7 @@ void DrawerListPanel::buildDossier(const QList<DrawerItem>& items) {
         const QString sub = role.isEmpty() ? QString() : RoleTiers::roleDisplayName(role).toUpper();
         const QPixmap face = element ? DwPaint::face(itemPhoto(it), title, accent, 30, dpr) : QPixmap();
         auto* row = new MsRow(lh);
+        row->setAccessibleName(title);  // leitor de tela (issue #4)
         row->setRowHeight(element ? 42 : 30);
         row->setPainter([=](QPainter& p, const QRect& r, const MsRow* self) {
             if (on || self->isHovered()) {

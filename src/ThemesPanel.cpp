@@ -1,4 +1,5 @@
 #include "ThemesPanel.h"
+#include "A11y.h"
 
 #include "Theme.h"
 #include "ThemeEditorDialog.h"
@@ -263,7 +264,7 @@ private:
 
 // Uma widget só pinta a grade inteira (só as linhas visíveis). Com 300+ temas,
 // um widget por miniatura custava segundos pra abrir o painel.
-class ThemeGridView : public QWidget {
+class ThemeGridView : public QWidget, public A11yItemSource {
 public:
     std::function<void(const QString&)> onHover, onClick, onDoubleClick, onFavorite;
     std::function<void()> onNew;
@@ -271,6 +272,9 @@ public:
     explicit ThemeGridView(QWidget* parent) : QWidget(parent)
     {
         setMouseTracking(true);
+        // Teclado (issue #4): setas andam pela grade e já mostram o tema ao lado, Enter aplica, F favorita.
+        setFocusPolicy(Qt::StrongFocus);
+        setAccessibleName(QCoreApplication::translate("ThemesPanel", "Temas"));
         connect(ImageCache::instance(), &ImageCache::ready, this, [this](const QString&, int cap) {
             if (cap == ImageCache::kThumbCap) update();
         });
@@ -282,10 +286,42 @@ public:
         m_newTile = newTile;
         m_empty = emptyText;
         m_hover = -1;
+        m_kb = -1;
         relayout();
         update();
+        A11y::itemsChanged(this);
     }
-    void setSelected(const QString& id) { m_selected = id; update(); }
+    void setSelected(const QString& id)
+    {
+        m_selected = id;
+        // o foco do teclado acompanha a escolha feita com o mouse
+        for (int i = 0; i < count(); ++i) if (!id.isEmpty() && idAt(i) == id) m_kb = i;
+        update();
+    }
+
+    // ---- leitor de tela
+    int a11yCount() const override { return count(); }
+    QString a11yName(int i) const override
+    {
+        if (m_newTile && i == 0) return QCoreApplication::translate("ThemesPanel", "Novo tema");
+        const Theme::MiraTheme* t = themeAt(i);
+        return t ? t->name : QString();
+    }
+    QString a11yDescription(int i) const override
+    {
+        const Theme::MiraTheme* t = themeAt(i);
+        if (!t) return {};
+        QStringList bits;
+        const auto* mgr = Theme::Manager::instance();
+        if (t->id == mgr->current().id) bits << QCoreApplication::translate("ThemesPanel", "Em uso");
+        if (isSpecial(*t)) bits << QCoreApplication::translate("ThemesPanel", "Especial");
+        if (mgr->isFavorite(t->id)) bits << QCoreApplication::translate("ThemesPanel", "Favorito");
+        return bits.join(QStringLiteral(", "));
+    }
+    QRect a11yRect(int i) const override { return cell(i).toAlignedRect(); }
+    bool a11ySelected(int i) const override { const auto* t = themeAt(i); return t && t->id == m_selected; }
+    int a11yFocus() const override { return m_kb; }
+    void a11yActivate(int i) override { activate(i, true); }
     bool contains(const QString& id) const
     {
         for (const auto& t : m_themes) if (t.id == id) return true;
@@ -392,6 +428,11 @@ protected:
                 p.drawText(pr, Qt::AlignCenter, plate);
                 p.restore();
             }
+            if (hasFocus() && i == m_kb) {
+                // foco do teclado: anel tracejado por fora, visível pra quem enxerga pouco
+                p.setPen(QPen(accent, 2, Qt::DashLine));
+                p.drawRoundedRect(th.adjusted(-4, -4, 4, 4), 9, 9);
+            }
             if (sel) {
                 p.setPen(QPen(accent, 2));
                 p.drawRoundedRect(th.adjusted(-1, -1, 1, 1), 7, 7);
@@ -482,6 +523,53 @@ protected:
         if (onClick) onClick(id);
     }
 
+    void keyPressEvent(QKeyEvent* e) override
+    {
+        const int n = count();
+        if (n == 0) { QWidget::keyPressEvent(e); return; }
+        const int c0 = cols();
+        int k = m_kb < 0 ? 0 : m_kb;
+        switch (e->key()) {
+        case Qt::Key_Right: k = m_kb < 0 ? 0 : qMin(n - 1, k + 1); break;
+        case Qt::Key_Left: k = qMax(0, k - 1); break;
+        case Qt::Key_Down: k = m_kb < 0 ? 0 : qMin(n - 1, k + c0); break;
+        case Qt::Key_Up: k = qMax(0, k - c0); break;
+        case Qt::Key_Home: k = 0; break;
+        case Qt::Key_End: k = n - 1; break;
+        case Qt::Key_PageDown: k = qMin(n - 1, k + c0 * 3); break;
+        case Qt::Key_PageUp: k = qMax(0, k - c0 * 3); break;
+        case Qt::Key_Return:
+        case Qt::Key_Enter:
+            if (m_kb >= 0) activate(m_kb, true);
+            return;
+        case Qt::Key_Space:
+            if (m_kb >= 0) activate(m_kb, false);
+            return;
+        case Qt::Key_F:
+            if (m_kb >= 0 && !(m_newTile && m_kb == 0) && onFavorite) { onFavorite(idAt(m_kb)); update(); }
+            return;
+        default:
+            QWidget::keyPressEvent(e);
+            return;
+        }
+        moveKb(k);
+    }
+    void focusInEvent(QFocusEvent* e) override
+    {
+        QWidget::focusInEvent(e);
+        if (m_kb < 0 && count() > 0) {
+            int k = 0;
+            for (int i = 0; i < count(); ++i) if (!m_selected.isEmpty() && idAt(i) == m_selected) k = i;
+            m_kb = k;
+        }
+        if (m_kb >= 0) { update(cell(m_kb).adjusted(-8, -8, 8, 8).toAlignedRect()); A11y::itemFocused(this, m_kb); }
+    }
+    void focusOutEvent(QFocusEvent* e) override
+    {
+        QWidget::focusOutEvent(e);
+        if (m_kb >= 0) update(cell(m_kb).adjusted(-8, -8, 8, 8).toAlignedRect());
+    }
+
     void mouseDoubleClickEvent(QMouseEvent* e) override
     {
         if (e->button() != Qt::LeftButton) return;
@@ -496,6 +584,37 @@ private:
     static constexpr qreal kPad = 14, kGapX = 12, kGapY = 16, kNameGap = 6, kNameH = 16;
 
     int count() const { return m_themes.size() + (m_newTile ? 1 : 0); }
+    const Theme::MiraTheme* themeAt(int i) const
+    {
+        if (m_newTile) { if (i == 0) return nullptr; --i; }
+        return (i >= 0 && i < m_themes.size()) ? &m_themes.at(i) : nullptr;
+    }
+    // apply = Enter / ativar (aplica o tema); senão só escolhe e mostra ao lado
+    void activate(int i, bool apply)
+    {
+        if (m_newTile && i == 0) { if (onNew) onNew(); return; }
+        const QString id = idAt(i);
+        if (id.isEmpty()) return;
+        if (apply) { if (onDoubleClick) onDoubleClick(id); }
+        else if (onClick) onClick(id);
+    }
+    void moveKb(int k)
+    {
+        if (k == m_kb) return;
+        const int old = m_kb;
+        m_kb = k;
+        if (old >= 0) update(cell(old).adjusted(-8, -8, 8, 8).toAlignedRect());
+        update(cell(k).adjusted(-8, -8, 8, 8).toAlignedRect());
+        // a grade mora numa QScrollArea: traz o cartão pra vista
+        for (QWidget* p = parentWidget(); p; p = p->parentWidget())
+            if (auto* sa = qobject_cast<QScrollArea*>(p)) {
+                const QRectF r = cell(k);
+                sa->ensureVisible(int(r.center().x()), int(r.center().y()), int(r.width() / 2) + 8, int(r.height() / 2) + 12);
+                break;
+            }
+        if (!(m_newTile && k == 0) && onClick) onClick(idAt(k));   // mostra o tema ao lado
+        A11y::itemFocused(this, k);
+    }
     int cols() const { return qMax(3, int((width() - kPad * 2 + kGapX) / (150 + kGapX))); }
     qreal cardW() const { const int n = cols(); return (width() - kPad * 2 - (n - 1) * kGapX) / n; }
     qreal thumbH() const { return cardW() * 86.0 / 140.0; }
@@ -538,6 +657,7 @@ private:
     QString m_empty;
     QString m_selected;
     int m_hover = -1;
+    int m_kb = -1;   // foco do teclado
 };
 
 // ------------------------------------------------------------------ prévia
@@ -795,13 +915,29 @@ public:
         setAttribute(Qt::WA_Hover);
     }
     std::function<void()> onClick;
+    // Com links (o cartão do Penina Typist leva o YouTube e o Instagram dela), o clique vai pro link
+    // e o cartão não abre foto.
+    void setLinks(bool on)
+    {
+        m_links = on;
+        setOpenExternalLinks(on);
+        setTextInteractionFlags(on ? Qt::LinksAccessibleByMouse : Qt::NoTextInteraction);
+    }
 
 protected:
-    void mousePressEvent(QMouseEvent* e) override { e->accept(); }
+    void mousePressEvent(QMouseEvent* e) override
+    {
+        if (m_links) { QLabel::mousePressEvent(e); return; }
+        e->accept();
+    }
     void mouseReleaseEvent(QMouseEvent* e) override
     {
+        if (m_links) { QLabel::mouseReleaseEvent(e); return; }
         if (e->button() == Qt::LeftButton && rect().contains(e->position().toPoint()) && onClick) onClick();
     }
+
+private:
+    bool m_links = false;
 };
 
 // A foto do gato por cima do painel: fundo escurecido, cartão com a foto e o
@@ -1739,11 +1875,23 @@ void ThemesPanel::refreshSide()
         m_loreCard->setText(tr("Esse theme tem apenas fins estéticos e não busca incentivar o fumo. "
                                "Cigarro causa câncer e outros problemas de saúde. No Brasil, você não "
                                "está sozinho. Para obter ajuda, ligue: 136"));
-    // Qenna's 100 Typist: o que se está comemorando (texto do Pe, 05/12/2026). Não abre foto.
+    // Penina Typist (era Penina Typist; renomeado em 09/12/2026): o recorde de downloads e o
+    // agradecimento à Penina Baltrusch, que fez o reel que trouxe a maior parte deles. Texto do Pe; ela
+    // autorizou o nome e os links. Não abre foto: o clique vai pros links.
     const bool typist = shown->id == Typist::kThemeId;
-    if (typist)
-        m_loreCard->setText(tr("O Qenna's 100 Typist é um theme único e especial! Criado para celebrar o "
-                               "recorde de downloads do Qenna Writer!<br>Obrigado a todos que fizeram parte disso."));
+    m_loreCard->setLinks(typist);
+    if (typist) {
+        const QString a = QStringLiteral("<a href=\"%1\" style=\"color:%2; text-decoration:none;\">%3</a>");
+        const QString yt = a.arg(QStringLiteral("https://www.youtube.com/@peninabaltrusch"), Theme::accentDefault(),
+                                 QStringLiteral("youtube.com/@peninabaltrusch"));
+        const QString ig = a.arg(QStringLiteral("https://www.instagram.com/peninabaltrusch/"), Theme::accentDefault(),
+                                 QStringLiteral("@peninabaltrusch"));
+        m_loreCard->setText(tr("Theme celebrativo! Feito para comemorar o maior número de downloads da história do Qenna.<br>"
+                               "Mas também um Theme de agradecimento à Penina! Ela foi praticamente a responsável por isso acontecer.<br><br>"
+                               "A Penina é dona do canal Ficção Em Foco, que tem um conteúdo ABSURDO DE BOM. Dicas de escrita, "
+                               "narrativa e até de publicação. ASSISTAM! Ela é incrível.<br>YouTube: %1<br>Instagram: %2<br><br>"
+                               "Obrigado, Penina! Obrigado a todos!<br>VIDA LONGA AO QENNA!").arg(yt, ig));
+    }
     m_loreCard->setCursor(redemption || johnMary || typist ? Qt::ArrowCursor : Qt::PointingHandCursor);
     m_loreCard->setVisible(shown->id == QLatin1String("tifu") || shown->id == QLatin1String("tommy") || redemption || johnMary || typist);
     const bool fav = mgr->isFavorite(shown->id);
@@ -2489,7 +2637,7 @@ QWidget* ThemesPanel::buildAnimSection(QWidget* side)
     return m_animWrap;
 }
 
-// ---------------------------------------------------------------- Themes Especiais: Qenna's 100 Typist
+// ---------------------------------------------------------------- Themes Especiais: Penina Typist
 
 namespace {
 

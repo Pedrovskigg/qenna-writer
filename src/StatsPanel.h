@@ -38,16 +38,19 @@ struct Chapter;
 class ScreenplayBreakdown;
 class StatsPartitura;
 class FlowLayout;
+class QTimer;
 
 class StatsPanel : public QWidget {
     Q_OBJECT
 public:
     explicit StatsPanel(ProjectModel* model, ElementsStore* elements, QWidget* parent = nullptr);
 
-    void setDocCache(DocCache* cache) { m_cache = cache; }
-    void setDialogueStore(DialogueStore* s) { m_dialogues = s; }
+    // Os três ligam o refresh automático (09/12/2026): com o painel aberto, escrever atualiza
+    // palavras, falas e presença sozinho, sem precisar fechar e abrir.
+    void setDocCache(DocCache* cache);
+    void setDialogueStore(DialogueStore* s);
     void setTerritorioStore(TerritorioStore* s) { m_territorioStore = s; }
-    void setWordCounter(WordCounter* wc) { m_wordCounter = wc; }
+    void setWordCounter(WordCounter* wc);
     void setProjectRoot(const QString& root) { m_projectRoot = root; }
 
     void togglePanel();
@@ -144,6 +147,8 @@ private:
     WordCounter* m_wordCounter = nullptr;
     QString m_projectRoot;
 
+    QTimer* m_autoRefresh = nullptr;   // junta várias mudanças seguidas num refresh só
+    void scheduleRefresh();
     PresenceProvider m_presenceProvider;
     QHash<QString, CharPresenceResult> m_presenceResults; // chave: nome em minúsculo
     int m_totalScenes = 0;

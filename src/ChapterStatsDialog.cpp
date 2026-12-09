@@ -35,7 +35,8 @@ QLocale statsLocale()
 ChapterStatsDialog::ChapterStatsDialog(WordCounter* wordCounter, DialogueStore* dialogueStore,
                                        ElementsStore* elementsStore, ProjectModel* model,
                                        const QString& manuscriptId, const QString& chapterId,
-                                       QWidget* parent)
+                                       QWidget* parent,
+                                       const QHash<QString, QList<int>>& extraPresence)
     : QDialog(parent, Qt::Dialog | Qt::FramelessWindowHint | Qt::NoDropShadowWindowHint)
     , m_wordCounter(wordCounter)
     , m_dialogueStore(dialogueStore)
@@ -43,6 +44,7 @@ ChapterStatsDialog::ChapterStatsDialog(WordCounter* wordCounter, DialogueStore* 
     , m_model(model)
     , m_manuscriptId(manuscriptId)
     , m_chapterId(chapterId)
+    , m_extraPresence(extraPresence)
 {
     setAttribute(Qt::WA_StyledBackground, true);
     setAttribute(Qt::WA_DeleteOnClose, true);
@@ -97,6 +99,33 @@ void ChapterStatsDialog::buildUi()
                 }
             }
             chars.append(row);
+        }
+        // O que o painel achou no texto e o capítulo ainda não tem marcado (capítulo que não foi
+        // aberto desde que a ficha existe, por exemplo).
+        auto sceneLabel = [&](int i) {
+            const Scene& sc = chapter->scenes.at(i);
+            return sc.title.isEmpty() ? tr("Cena %1").arg(i + 1) : sc.title;
+        };
+        for (auto it = m_extraPresence.cbegin(); it != m_extraPresence.cend(); ++it) {
+            const Element* el = m_elementsStore->findElement(it.key());
+            if (!el || el->type != QStringLiteral("character")) continue;
+            CharRow* row = nullptr;
+            for (CharRow& r : chars) if (r.id == it.key()) { row = &r; break; }
+            if (!row) {
+                CharRow nr;
+                nr.id = el->id;
+                nr.name = el->name.isEmpty() ? tr("(sem nome)") : el->name;
+                nr.isNarrator = el->narrator;
+                chars.append(nr);
+                row = &chars.last();
+            }
+            if (hasMultiScenes && !row->isNarrator) {
+                for (int i : it.value()) {
+                    if (i < 0 || i >= chapter->scenes.size()) continue;
+                    const QString lab = sceneLabel(i);
+                    if (!row->sceneLabels.contains(lab)) row->sceneLabels.append(lab);
+                }
+            }
         }
         std::sort(chars.begin(), chars.end(), [](const CharRow& a, const CharRow& b) {
             return a.name.compare(b.name, Qt::CaseInsensitive) < 0;

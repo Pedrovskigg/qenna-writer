@@ -89,21 +89,54 @@ void ElementsStore::clear() {
     emit changed();
 }
 
-bool ElementsStore::load() {
-    clear();
-    if (m_root.isEmpty()) return false;
-    const QString path = ProjectStorage::joinPath(m_root, QStringLiteral("elements.json"));
-    if (!QFile::exists(path)) return true; // vazio é ok
+// Lê e interpreta um elements.json. Falha de leitura ou JSON estragado = false.
+static bool readElementsFile(const QString& path, QJsonObject* out, bool* unreadable)
+{
     bool ok = false;
     const QString text = ProjectStorage::readText(path, &ok);
+    if (unreadable) *unreadable = !ok;
     if (!ok) return false;
     QJsonParseError err;
     const QJsonDocument doc = QJsonDocument::fromJson(text.toUtf8(), &err);
     if (err.error != QJsonParseError::NoError || !doc.isObject()) return false;
-    loadFromJson(doc.object());
-    m_dirty = false;
-    emit changed();
+    *out = doc.object();
     return true;
+}
+
+bool ElementsStore::load() {
+    clear();
+    m_readOnly = false;
+    m_recoveryNote.clear();
+    if (m_root.isEmpty()) return false;
+    const QString path = ProjectStorage::joinPath(m_root, QStringLiteral("elements.json"));
+    const QString prev = path + QStringLiteral(".anterior");
+    if (!QFile::exists(path) && !QFile::exists(prev)) return true; // projeto sem fichas: vazio é ok
+    QJsonObject root;
+    bool unreadable = false;
+    if (QFile::exists(path) && readElementsFile(path, &root, &unreadable)) {
+        loadFromJson(root);
+        m_dirty = false;
+        emit changed();
+        return true;
+    }
+    // Estragado (não só preso): guarda como estava antes de qualquer coisa gravar por cima.
+    if (QFile::exists(path) && !unreadable)
+        QFile::copy(path, path + QStringLiteral(".ilegivel-")
+                              + QDateTime::currentDateTime().toString(QStringLiteral("yyyyMMdd-HHmmss")));
+    // A cópia da gravação anterior.
+    if (QFile::exists(prev) && readElementsFile(prev, &root, nullptr)) {
+        loadFromJson(root);
+        m_dirty = true;   // a próxima gravação refaz o elements.json com o que foi recuperado
+        m_recoveryNote = tr("As fichas dos personagens, cenários e objetos não abriram direito e foram recuperadas "
+                            "da cópia da última gravação.");
+        qWarning("[elements] elements.json ilegível; recuperado da cópia .anterior");
+        emit changed();
+        return true;
+    }
+    m_readOnly = true;
+    qWarning("[elements] elements.json ilegível e sem cópia; fichas em modo só leitura até reabrir o projeto");
+    emit changed();
+    return false;
 }
 
 void ElementsStore::loadFromJson(const QJsonObject& root) {
@@ -148,8 +181,18 @@ QJsonObject ElementsStore::toJson() const {
 
 bool ElementsStore::save() {
     if (m_root.isEmpty()) return false;
+    if (m_readOnly) return false;   // o arquivo não abriu: gravar agora apagaria as fichas que não vieram
     if (!m_dirty) return true;
     const QString path = ProjectStorage::joinPath(m_root, QStringLiteral("elements.json"));
+    {
+        // Cópia da gravação anterior, só se ela está boa (não copia arquivo estragado por cima da cópia boa).
+        QJsonObject probe;
+        if (QFile::exists(path) && readElementsFile(path, &probe, nullptr)) {
+            const QString prev = path + QStringLiteral(".anterior");
+            QFile::remove(prev);
+            QFile::copy(path, prev);
+        }
+    }
     const QJsonDocument doc(toJson());
     const QString text = QString::fromUtf8(doc.toJson(QJsonDocument::Indented));
     QString err;

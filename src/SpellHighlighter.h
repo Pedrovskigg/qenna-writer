@@ -26,7 +26,7 @@ public:
     // cursor). Sem portão, marca tudo.
     void setBlockGate(std::function<bool(const QTextBlock&)> gate) { m_gate = std::move(gate); }
 
-    // Qenna's 100 Typist: as letras saem um pouco mais altas ou mais baixas e
+    // Penina Typist: as letras saem um pouco mais altas ou mais baixas e
     // com a tinta variando, como na máquina (o toggle "Letras tortinhas" do
     // Personalizar). Só no editor principal.
     void setTypistAware(bool on);

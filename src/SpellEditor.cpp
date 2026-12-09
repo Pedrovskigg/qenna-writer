@@ -125,6 +125,8 @@ qreal liveMargin(const QTextDocument* d) { return d->rootFrame()->frameFormat().
 SpellEditor::SpellEditor(QWidget* parent)
     : QTextEdit(parent)
 {
+    // Leitor de tela: o campo onde se escreve anuncia o que é (issue #4). Quem cria pode trocar.
+    setAccessibleName(tr("Texto"));
     // Registra nosso handler que substitui o padrão do Qt para imagens.
     // O padrão não seta SmoothPixmapTransform, causando escala com baixa qualidade.
     document()->documentLayout()->registerHandler(

@@ -132,6 +132,7 @@ void ReadAloudPanel::buildUi()
 
     m_rate = new QSlider(Qt::Horizontal, this);
     m_rate->setObjectName(QStringLiteral("raRate"));
+    m_rate->setAccessibleName(tr("Velocidade"));
     m_rate->setRange(kRateMin, kRateMax);
     m_rate->setSingleStep(kRateStep);
     m_rate->setPageStep(2);
@@ -158,6 +159,7 @@ void ReadAloudPanel::buildUi()
     // Voz
     m_voice = new QComboBox(this);
     m_voice->setObjectName(QStringLiteral("raVoice"));
+    m_voice->setAccessibleName(tr("Voz"));
     m_voice->setFocusPolicy(Qt::NoFocus);
     root->addWidget(m_voice);
     connect(m_voice, &QComboBox::currentIndexChanged, this, [this](int idx) {

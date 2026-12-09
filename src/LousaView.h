@@ -1,6 +1,7 @@
 #pragma once
 
 #include "LousaInk.h"
+#include "A11y.h"
 
 #include <QElapsedTimer>
 #include <QGraphicsView>
@@ -9,10 +10,11 @@
 #include <QPointF>
 
 class LousaScene;
+class CardItem;
 class QGraphicsRectItem;
 class QTimer;
 
-class LousaView : public QGraphicsView
+class LousaView : public QGraphicsView, public A11yItemSource
 {
     Q_OBJECT
 public:
@@ -44,6 +46,17 @@ public:
     bool isInkMode() const { return m_inkMode; }
     void setInkTool(const QString& tool, const QColor& color, qreal size);
 
+    // Leitor de tela e teclado (issue #4): os cartões viram uma lista. Tab / Shift+Tab passa de cartão
+    // em cartão (seleciona e traz pra vista), Enter abre ou edita o cartão em foco.
+    int a11yCount() const override;
+    QString a11yName(int i) const override;
+    QString a11yDescription(int i) const override;
+    QRect a11yRect(int i) const override;
+    bool a11ySelected(int i) const override;
+    int a11yFocus() const override;
+    void a11yActivate(int i) override;
+    QAccessible::Role a11yItemRole(int) const override { return QAccessible::ListItem; }
+
 signals:
     void zoomChanged(qreal zoom);
     void zoneDrawn(const QRectF& sceneRect); // emitido ao soltar o mouse no plan mode
@@ -66,12 +79,15 @@ protected:
     void dragMoveEvent(QDragMoveEvent* event) override;
     void dropEvent(QDropEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
+    bool focusNextPrevChild(bool next) override;
     void mousePressEvent(QMouseEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
     bool viewportEvent(QEvent* event) override;   // caneta da mesa (pressão)
 
 private:
+    QList<CardItem*> a11yCards() const;   // em ordem de leitura: de cima pra baixo, da esquerda pra direita
+    QString m_kbCardId;                   // cartão em foco do teclado
     qreal  m_zoom    = 1.0;
     bool   m_panning = false;
     QPoint m_panLast;

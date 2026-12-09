@@ -25,6 +25,9 @@ public:
     // Mínimo de ocorrências para considerar presença.
     static constexpr int kThreshold = 3;
 
+    // Mínimo dentro de UMA cena de um capítulo com várias: citação de passagem não conta.
+    static constexpr int kSceneMinMentions = 2;
+
     // Mínimo de palavras no documento para auto-marcar narrador.
     static constexpr int kNarratorMinWords = 30;
 

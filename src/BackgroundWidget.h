@@ -50,7 +50,7 @@ public:
     // A mesa pinta a sombra da folha também fora dos Animados (no Mac, ver
     // MainWindow::applyPageShadow).
     void setPaintsSheetShadow(bool on);
-    // Qenna's 100 Typist: a folha entra na máquina nessa altura e a sombra
+    // Penina Typist: a folha entra na máquina nessa altura e a sombra
     // dela para ali também. -1 = a folha inteira.
     void setSheetShadowBottom(int y);
     // Modo de página: a folha não é um retângulo só. As folhas visíveis (nas

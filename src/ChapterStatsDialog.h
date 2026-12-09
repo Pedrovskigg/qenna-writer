@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QDialog>
+#include <QHash>
 #include <QString>
 
 class WordCounter;
@@ -21,7 +22,10 @@ public:
     ChapterStatsDialog(WordCounter* wordCounter, DialogueStore* dialogueStore,
                         ElementsStore* elementsStore, ProjectModel* model,
                         const QString& manuscriptId, const QString& chapterId,
-                        QWidget* parent = nullptr);
+                        QWidget* parent = nullptr,
+                        // Presença que o painel de Estatísticas achou no texto (ficha -> índices das
+                        // cenas), somada às marcas do capítulo: a janela mostra o mesmo que o painel.
+                        const QHash<QString, QList<int>>& extraPresence = {});
 
 private:
     void buildUi();
@@ -32,4 +36,5 @@ private:
     ProjectModel* m_model;
     QString m_manuscriptId;
     QString m_chapterId;
+    QHash<QString, QList<int>> m_extraPresence;
 };

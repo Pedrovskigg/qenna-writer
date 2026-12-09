@@ -97,4 +97,12 @@ private:
     QList<ElementType> m_elementTypes;
     QJsonObject m_docElements;
     bool m_dirty = false;
+    // Trava (09/12/2026, mesma ideia do índice na queda de luz): se o elements.json não abriu ou veio
+    // estragado e não deu pra recuperar a cópia .anterior, o store fica vazio mas NÃO grava por cima,
+    // senão a primeira ficha editada apagava todas as outras.
+    bool m_readOnly = false;
+    QString m_recoveryNote;
+public:
+    bool loadFailed() const { return m_readOnly; }
+    QString recoveryNote() const { return m_recoveryNote; }   // não vazio = veio da cópia .anterior
 };

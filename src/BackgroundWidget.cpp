@@ -31,7 +31,7 @@ BackgroundWidget::BackgroundWidget(QWidget* parent)
     connect(AnimBg::Notifier::instance(), &AnimBg::Notifier::changed, this, &BackgroundWidget::refreshAnimation);
     connect(AnimBg::Notifier::instance(), &AnimBg::Notifier::sceneEvent, this, [this](const QString& name) { if (m_anim) m_anim->event(name); });
     // Voltou pro Qenna: o relógio recomeça daqui, sem pular o tempo parado.
-    // Qenna's 100 Typist: a mesa muda com o Personalizar dele e com a câmera da máquina.
+    // Penina Typist: a mesa muda com o Personalizar dele e com a câmera da máquina.
     connect(Typist::Notifier::instance(), &Typist::Notifier::lookChanged, this, [this]() { if (m_anim) update(); });
     connect(Typist::Notifier::instance(), &Typist::Notifier::rigChanged, this, [this]() { if (m_anim) update(); });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState) { m_clock.restart(); });

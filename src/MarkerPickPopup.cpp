@@ -135,6 +135,7 @@ void MarkerPickPopup::buildUi()
 
     for (const QString& c : kPalette) {
         auto* sw = new QToolButton(this);
+        sw->setAccessibleName(tr("Cor %1").arg(m_swatches.size() + 1));   // leitor de tela (issue #4)
         sw->setFocusPolicy(Qt::NoFocus);
         sw->setCursor(Qt::PointingHandCursor);
         sw->setStyleSheet(swatchStyle(c, false));
