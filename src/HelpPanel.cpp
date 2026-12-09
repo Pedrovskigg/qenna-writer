@@ -231,10 +231,6 @@ constexpr int kMapPinThumbWidth       = 480; // nativo 511
 constexpr int kGlossaryTabThumbWidth    = 320; // nativo 380, recorte alto (380x560)
 constexpr int kGlossaryAddThumbWidth    = 360; // nativo 372
 constexpr int kGlossaryInTextThumbWidth = 620; // nativo 720 (ficha montada por cima)
-constexpr int kStatsTopbarButtonThumbWidth = 460; // nativo 507
-constexpr int kStatsPanelThumbWidth = 480; // nativo 555, recorte alto (555x937)
-constexpr int kStatsCharPanelThumbWidth = 470; // nativo 546, recorte alto (546x918)
-constexpr int kStatsChemistryDialogThumbWidth = 680; // nativo 980
 constexpr int kAmbiencePanelThumbWidth = 318; // nativo 318 (rework de 14/11/2026)
 constexpr int kReminderPanelThumbWidth = 420; // nativo 389
 constexpr int kReminderNotificationThumbWidth = 380; // nativo 295
@@ -287,6 +283,8 @@ void HelpPanel::buildTopics()
         { QStringLiteral("meta-diaria-contador"), tr("Meta Diária e Contador") },
         { QStringLiteral("menu-referencia"), tr("Menu de Referência") },
         { QStringLiteral("funcao-timeline"), tr("Função Timeline") },
+        { QStringLiteral("outline"), tr("Outline") },
+        { QStringLiteral("lousa"), tr("Lousa") },
         { QStringLiteral("criar-capas"), tr("Criar capas") },
         { QStringLiteral("atalhos-teclado"), tr("Atalhos de teclado") },
         { QStringLiteral("marcadores"), tr("Marcadores e Comentários") },
@@ -294,6 +292,10 @@ void HelpPanel::buildTopics()
         { QStringLiteral("criar-documentos"), tr("Criar Documentos a partir do texto ou comentários") },
         { QStringLiteral("funcao-temas"), tr("Função de Temas") },
         { QStringLiteral("construtor"), tr("Criador de Mundos") },
+        { QStringLiteral("criador-artigos"), tr("Criador: artigos") },
+        { QStringLiteral("criador-vistas"), tr("Criador: família, facções e mais") },
+        { QStringLiteral("criador-sistemas"), tr("Criador: sistemas") },
+        { QStringLiteral("criador-mapa"), tr("Criador: mapa e galáxia") },
         { QStringLiteral("pensario"), tr("Pensário") },
         { QStringLiteral("ganchos"), tr("Ganchos") },
         { QStringLiteral("estatisticas"), tr("Estatísticas") },
@@ -315,9 +317,12 @@ void HelpPanel::buildTopics()
             QStringLiteral("lembretes") } },
         { tr("Organizar"), QStringLiteral(":/icons/pensario.svg"),
           { QStringLiteral("pensario"), QStringLiteral("ganchos"), QStringLiteral("memorias"), QStringLiteral("glossario"),
-            QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("criar-documentos") } },
+            QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("outline"), QStringLiteral("lousa"),
+            QStringLiteral("criar-documentos") } },
         { tr("Mundo"),     QStringLiteral(":/icons/worldmap.svg"),
-          { QStringLiteral("gavetas"), QStringLiteral("construtor"), QStringLiteral("vinculos"),
+          { QStringLiteral("gavetas"), QStringLiteral("construtor"), QStringLiteral("criador-artigos"),
+            QStringLiteral("criador-vistas"), QStringLiteral("criador-sistemas"), QStringLiteral("criador-mapa"),
+            QStringLiteral("vinculos"),
             QStringLiteral("mapa"), QStringLiteral("galaxy-maps"), QStringLiteral("mapa-mundi"), QStringLiteral("menu-referencia") } },
         { tr("Publicar"),  QStringLiteral(":/icons/ereader.svg"),
           { QStringLiteral("exportacao"), QStringLiteral("criar-capas"), QStringLiteral("funcao-temas") } },
@@ -483,12 +488,21 @@ static QString helpChangedIn(const QString& id)
         { QStringLiteral("comece-aqui"),  QStringLiteral("2.5.0") },
         { QStringLiteral("barras"),       QStringLiteral("2.5.0") },
         { QStringLiteral("manuscritos"),  QStringLiteral("2.5.0") },
-        { QStringLiteral("editor"),       QStringLiteral("2.5.0") },
-        { QStringLiteral("exportacao"),   QStringLiteral("2.5.0") },
+        { QStringLiteral("editor"),       QStringLiteral("2.9.0") },
+        { QStringLiteral("exportacao"),   QStringLiteral("2.9.0") },
+        { QStringLiteral("criar-capas"),  QStringLiteral("2.9.0") },
         { QStringLiteral("funcao-temas"), QStringLiteral("2.5.0") },
         { QStringLiteral("funcao-timeline"), QStringLiteral("2.5.0") },
         { QStringLiteral("glossario"),    QStringLiteral("0.18.1") },
-        { QStringLiteral("construtor"),   QStringLiteral("0.18.1") },
+        { QStringLiteral("construtor"),   QStringLiteral("2.9.0") },
+        { QStringLiteral("ganchos"),      QStringLiteral("2.9.0") },
+        { QStringLiteral("estatisticas"), QStringLiteral("2.9.0") },
+        { QStringLiteral("outline"),      QStringLiteral("2.9.0") },
+        { QStringLiteral("lousa"),        QStringLiteral("2.9.0") },
+        { QStringLiteral("criador-artigos"), QStringLiteral("2.9.0") },
+        { QStringLiteral("criador-vistas"), QStringLiteral("2.9.0") },
+        { QStringLiteral("criador-sistemas"), QStringLiteral("2.9.0") },
+        { QStringLiteral("criador-mapa"), QStringLiteral("2.9.0") },
     };
     return changed.value(id);
 }
@@ -649,6 +663,12 @@ QString HelpPanel::contentFor(const QString& id) const
     if (id == QStringLiteral("construtor")) return builderContent();
     if (id == QStringLiteral("pensario")) return pensarioContent();
     if (id == QStringLiteral("ganchos")) return ganchosContent();
+    if (id == QStringLiteral("outline")) return outlineContent();
+    if (id == QStringLiteral("criador-artigos")) return criadorArticlesContent();
+    if (id == QStringLiteral("criador-vistas")) return criadorViewsContent();
+    if (id == QStringLiteral("criador-sistemas")) return criadorSystemsContent();
+    if (id == QStringLiteral("criador-mapa")) return criadorMapContent();
+    if (id == QStringLiteral("lousa")) return lousaContent();
     if (id == QStringLiteral("estatisticas")) return statsContent();
     if (id == QStringLiteral("vinculos")) return bondsContent();
     if (id == QStringLiteral("mapa-mundi")) return worldMapContent();
@@ -723,7 +743,7 @@ QString HelpPanel::startHereContent() const
           QT_TR_NOOP("Aqui você visualiza o seu contador de palavras e acessa o gerenciamento das suas metas de escrita.") },
         { QT_TR_NOOP("A barra da direita."),
           QT_TR_NOOP("As ferramentas do projeto, do outro lado da folha: Criador de Mundos, Menu de "
-                     "Referência, Pensário, Lembretes, Estatísticas e a assistente.") },
+                     "Referência, Pensário, Ganchos, Lembretes e Estatísticas.") },
         { QT_TR_NOOP("A folha."),
           QT_TR_NOOP("Onde você escreve. Os documentos que você abriu ficam em abinhas no canto de baixo à "
                      "direita: elas sobem quando o mouse chega lá.") },
@@ -784,7 +804,7 @@ QString HelpPanel::barsContent() const
     html += helpImage(QStringLiteral("/help/barras/rightbar.png"), 160);
     html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
         "Uma plaquinha do outro lado da folha com as ferramentas do projeto: Criador de Mundos, Menu de "
-        "Referência, Pensário, Lembretes, Estatísticas e a assistente. Vem ligada. Desligada (Configurações → "
+        "Referência, Pensário, Ganchos, Lembretes e Estatísticas. Vem ligada. Desligada (Configurações → "
         "Aparência → Barra da direita), esses botões voltam pra barra de cima."));
 
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>4- %1</b><br>%2</p>")
@@ -1045,8 +1065,10 @@ QString HelpPanel::exportContent() const
 
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
         .arg(tr("Formato."),
-             tr("PDF, DOCX, EPUB ou ODT, nas abas do topo. Num roteiro, aparece também o Fountain. O formato "
-                "escolhido fica lembrado pra próxima vez."));
+             tr("PDF, DOCX, EPUB e ODT, nos botões do topo (num roteiro, o Fountain fica no \"Mais\"). Eles ligam e "
+                "desligam: marque mais de um pra exportar vários formatos de uma vez, sempre com pelo menos um "
+                "ligado. A prévia mostra o último que você ligou, e a dica embaixo dos botões diz qual é. Os formatos "
+                "marcados ficam lembrados pra próxima vez."));
 
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>3- %1</b><br>%2</p>")
         .arg(tr("O que vai."),
@@ -1063,10 +1085,18 @@ QString HelpPanel::exportContent() const
              tr("Courier, espaço duplo e uma página de rosto com o seu contato, do jeito que muitas editoras "
                 "e agentes pedem. Num roteiro, essa chave vira \"Numerar as cenas\"."));
 
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("As fontes vão junto."),
+             tr("O DOCX leva embutidas as fontes que vêm com o Qenna (a do livro e a dos trechos com fonte própria): "
+                "quem abrir no Word sem ter a fonte instalada vê a letra certa. No EPUB, essas fontes também vão "
+                "dentro do livro. Fonte que já vem no computador vai só pelo nome."));
+
     html += QStringLiteral("<p>%1</p>").arg(tr(
-        "No pé do painel, o nome do que vai sair (\"Sai A Travessia.pdf\", ou \"Saem 12 arquivos PDF num "
-        ".zip\"), com a contagem de capítulos e palavras. Clique em Exportar e escolha onde salvar. Mais de um "
-        "arquivo sai empacotado num .zip."));
+        "No pé do painel, o nome do que vai sair (\"Sai A Travessia.pdf\", \"Saem A Travessia.pdf + "
+        "A Travessia.docx\"), com a contagem de capítulos e palavras. Clique em Exportar e escolha onde salvar, uma "
+        "vez só: com vários formatos, o Qenna exporta um por vez sozinho (\"Exportando PDF (1 de 2)\") e os arquivos "
+        "saem lado a lado, com o mesmo nome. Um formato que rende vários arquivos (um por capítulo) vai num .zip "
+        "dele. Se algum nome já existir na pasta, o Qenna pergunta uma vez se pode substituir."));
     html += QStringLiteral("<p>%1</p>").arg(tr(
         "Se uma cena tiver variações, a exportação usa a variação marcada como primária. E o link \"Exportar "
         "a bíblia do universo…\", no pé, junta o que você criou no Glossário, no Criador de Mundos e no Mapa-múndi num documento só."));
@@ -1088,8 +1118,9 @@ QString HelpPanel::editorContent() const
     html += helpImage(QStringLiteral("/help/editor/toolbar-options.png"), 720);
     html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
         "Fonte, tamanho, negrito, itálico, sublinhado, tachado, alinhamento, entrelinha e recuo (\"¶\"). "
-        "Fonte, tamanho, entrelinha e recuo não pedem seleção: valem pro documento inteiro que você está "
-        "editando. A entrelinha também guarda o espaço antes e depois do parágrafo."));
+        "Tamanho, entrelinha e recuo não pedem seleção: valem pro documento inteiro que você está editando. A "
+        "entrelinha também guarda o espaço antes e depois do parágrafo. A fonte vale pro projeto inteiro, a não ser "
+        "que você escolha \"Só a seleção\" (passo 7)."));
     html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
         "O alinhamento tem um extra: a setinha do lado escolhe onde aplicar (só esse documento, todos, só o "
         "manuscrito ou só as gavetas)."));
@@ -1141,6 +1172,29 @@ QString HelpPanel::editorContent() const
                 "Alt+→ (ou os botões laterais do mouse) voltam e avançam entre os documentos, como num "
                 "navegador. Os documentos abertos ficam em abinhas no canto de baixo à direita, que sobem "
                 "quando o mouse chega lá."));
+
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>7- %1</b><br>%2</p>")
+        .arg(tr("Uma fonte só pra um trecho."),
+             tr("A carta escrita à mão, a mensagem no celular, a página do diário: um trecho pode ter fonte própria. Abra "
+                "a fonte na barra de cima e, no alto da lista, escolha entre \"Projeto inteiro\" e \"Só a seleção\". Com "
+                "texto selecionado, a fonte nova vale só pra ele. Sem seleção, a opção vira \"Só o que eu digitar\": o que "
+                "você escrever dali em diante sai na fonte nova, e o resto não muda."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
+        "O botão da fonte mostra a fonte do trecho onde o cursor está, e a dica dele lembra qual é a do projeto. \"Voltar à "
+        "fonte do projeto\" desfaz; com o cursor dentro de um trecho, sem seleção, ele devolve o trecho inteiro, mesmo "
+        "com vários parágrafos. Trocar a fonte do projeto não mexe nos trechos que têm fonte própria, e eles saem com a "
+        "fonte deles no PDF, no DOCX, no ODT e no EPUB. Texto colado do Word ou de um site entra direto na fonte do livro."));
+
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>8- %1</b><br>%2</p>")
+        .arg(tr("Letra capitular."),
+             tr("A primeira letra de cada capítulo pode sair grande, como nos livros. O botão de capitular, na barra de "
+                "cima, liga e desliga, escolhe a fonte dela e o tamanho (2 ou 3 linhas). As mesmas opções ficam em Configurações → Escrita. Se o capítulo começar com travessão de fala, ele fica sem capitular. A "
+                "capitular é só aparência: o texto salvo não muda."));
+
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>9- %1</b><br>%2</p>")
+        .arg(tr("Contar as palavras de um trecho."),
+             tr("Selecione um trecho e o contador mostra \"Seleção\" com o número de palavras dele, em qualquer estilo "
+                "de contador. Soltou a seleção, ele volta ao normal."));
 
     return html;
 }
@@ -1569,33 +1623,209 @@ QString HelpPanel::markersContent() const
 // Conteúdo escrito pelo usuário em help-panel/memories/, montado aqui em HTML.
 QString HelpPanel::ganchosContent() const
 {
+    // Reescrito em 08/12/2026 ("a Ajuda tem que valer a abrida"): manual completo.
     QString html;
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "Um gancho é um trecho que abre uma ponta na história: a carta que ninguém abriu, "
-        "a pergunta que ficou sem resposta, a arma na parede. Os Ganchos guardam essas pontas "
-        "e mostram quais você já fechou e quais ainda estão em aberto, pra nada ficar "
-        "esquecido no caminho."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>1- %1</b><br>%2</p>")
-        .arg(tr("Marcar."),
-             tr("Selecione o trecho no editor e escolha \"Marcar como gancho\" no menu de seleção. "
-                "Dê um nome curto (o Qenna já sugere um) e pronto."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
-        .arg(tr("Cumprir."),
-             tr("Quando escrever o trecho que paga, selecione e escolha \"Cumprimento de gancho\". "
-                "Escolha na lista qual gancho ele cumpre, e o gancho é encerrado. Se o trecho só volta "
-                "a um gancho já cumprido, marque como eco."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>3- %1</b><br>%2</p>")
-        .arg(tr("Acompanhar."),
-             tr("O botão Ganchos, na barra da direita, abre os fios: cada gancho é uma linha que nasce no "
-                "capítulo onde foi plantado. Cumprido, termina num anel. Em aberto, segue tracejado até o "
-                "fim do livro e fica solto. Clique num fio pra ver os dois trechos e ir até eles."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>4- %1</b><br>%2</p>")
-        .arg(tr("Pista falsa."),
-             tr("Plantou de propósito pra enganar o leitor? Marque o gancho como pista falsa. Ele sai das "
-                "pontas soltas e não conta como esquecido."));
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "Nada é cobrado: os Ganchos não travam nem avisam sozinhos. Ponta solta no fim do livro "
-        "também pode ser escolha sua."));
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("Um gancho é um trecho que abre uma ponta na história: a carta que ninguém abriu, a pergunta que "
+            "ficou sem resposta, a arma pendurada na parede. Mais cedo ou mais tarde, o leitor espera que essa "
+            "ponta seja amarrada. Os Ganchos guardam essas pontas, mostram em que capítulo cada uma nasceu e onde "
+            "foi fechada, e deixam à vista as que ainda estão soltas."));
+    para(tr("Funciona em duas pontas: você marca o trecho que planta o gancho e, quando escrever o trecho que paga, "
+            "marca o cumprimento. Entre uma coisa e outra, o painel dos Ganchos desenha um fio."));
+
+    step(1, tr("Marcar um gancho."),
+         tr("Num capítulo ou numa cena do manuscrito, selecione o trecho que abre a ponta e escolha \"Marcar como "
+            "gancho\" no menu que aparece em cima da seleção. Se você estiver lendo o livro inteiro de uma vez, o "
+            "gancho fica no capítulo onde o trecho está. Fora do manuscrito (numa gaveta, numa ficha) a opção avisa "
+            "que os Ganchos moram nos capítulos."));
+    html += helpImage(QStringLiteral("/help/ganchos/mark.png"), 376);
+    para(tr("A janelinha mostra o capítulo (e a cena, se for o caso) e o trecho escolhido. O nome já vem sugerido "
+            "com as primeiras palavras do trecho, sem o travessão de fala do começo e sem a pontuação do fim. O "
+            "nome vem selecionado: é só digitar por cima pra trocar. Enter marca, Esc ou um clique fora da "
+            "janelinha cancela. Marcado, o Qenna confirma num aviso no canto e o botão dos Ganchos pisca."));
+
+    step(2, tr("Dar um prazo (opcional)."),
+         tr("Em \"Fechar em até\", diga em quantos capítulos depois deste o gancho deveria ser fechado. Use o − e o "
+            "+ (segurar o botão vai contando sozinho) ou gire a roda do mouse em cima do número. Vai de \"Sem "
+            "prazo\", que é o padrão, até 99 capítulos."));
+    para(tr("Com prazo, quando você chegar ao capítulo combinado (ou passar dele) e o gancho continuar aberto, o "
+            "Qenna avisa no canto da tela: \"Gancho em aberto\". Ele confere isso quando você troca de capítulo "
+            "(inclusive descendo pelo livro inteiro), quando cria ou reordena capítulos e quando muda um prazo. Se "
+            "vários vencerem juntos, vem um aviso só com todos os nomes."));
+    para(tr("O aviso sai uma vez por gancho, não a cada troca de capítulo. Mudar o prazo ou reabrir o gancho arma "
+            "o aviso de novo. Um gancho que você acabou de marcar não é avisado na mesma hora, mesmo que o prazo "
+            "já tenha passado: o aviso espera a próxima troca de capítulo. E o prazo nunca trava nada: é só um "
+            "lembrete."));
+
+    step(3, tr("Cumprir um gancho."),
+         tr("Quando escrever o trecho que paga a ponta, selecione e escolha \"Cumprimento de gancho\". A lista "
+            "mostra os ganchos em aberto, cada um com o capítulo onde nasceu, há quantos capítulos está esperando e "
+            "o prazo, se tiver. Clique no que o trecho cumpre e o gancho é encerrado: o aviso diz \"Gancho "
+            "cumprido\"."));
+    html += helpImage(QStringLiteral("/help/ganchos/payoff.png"), 376);
+
+    step(4, tr("Ecos."),
+         tr("Embaixo dos abertos vêm os ganchos já cumpridos. Escolher um deles marca um eco: um trecho que volta "
+            "a um gancho que já foi pago, como a frase que o leitor reconhece no último capítulo. O eco não reabre "
+            "nada. Ele aparece no fio como um tracinho depois do anel e, no detalhe do gancho, na linha \"Ecos\". "
+            "Se ainda não houver gancho nenhum, a janelinha explica que é preciso marcar o primeiro antes."));
+
+    step(5, tr("O painel dos fios."),
+         tr("O botão Ganchos (o anzol) fica na barra da direita. Se você desligou a barra da direita nas "
+            "Configurações, ele aparece na barra de cima, junto das outras ferramentas do projeto."));
+    html += helpImage(QStringLiteral("/help/ganchos/panel.png"), 520);
+    para(tr("No topo, a conta: quantos estão em aberto, quantos foram cumpridos e quantas são pistas falsas. "
+            "Embaixo, uma régua com os capítulos do livro (passe o mouse num número pra ver o título do capítulo) e "
+            "a coluna \"fim\". Cada gancho é uma linha, com o nome e uma frase curta embaixo."));
+    sub(tr("Cumprido."), tr("Uma linha cheia que sai do ponto onde o gancho nasceu e termina num anel, no capítulo do "
+                            "cumprimento. Ecos aparecem como tracinhos depois do anel."));
+    sub(tr("Em aberto."), tr("Uma linha tracejada que segue até o fim do livro e se enrola numa ponta solta. A frase "
+                             "embaixo do nome diz há quantos capítulos ele espera. Com prazo, uma bandeirinha marca a "
+                             "coluna do capítulo combinado. Se o prazo passou, a bandeirinha e a frase ficam vermelhas."));
+    sub(tr("Pista falsa."), tr("Uma linha pontilhada e apagada, em cinza."));
+    para(tr("A ordem é sempre a mesma: primeiro os abertos, depois os cumpridos, depois as pistas falsas, e dentro de "
+            "cada grupo na ordem dos capítulos. Uma legenda embaixo dos fios lembra o que é cada traço."));
+
+    step(6, tr("O detalhe de um gancho."),
+         tr("Clique num fio pra ver o gancho embaixo. O nome fica em cima: clique nele pra renomear e aperte Enter. "
+            "Logo abaixo, dois cartões lado a lado: à esquerda o trecho do gancho, com o capítulo e a cena; à "
+            "direita o trecho do cumprimento. Se ele ainda não foi cumprido, o cartão da direita diz há quantos "
+            "capítulos ele espera. Dá pra selecionar e copiar o texto dos cartões."));
+    html += helpImage(QStringLiteral("/help/ganchos/deadline.png"), 520);
+    sub(tr("Prazo."), tr("Num gancho aberto, o \"Fechar em até\" aparece de novo e dá pra mudar o prazo ali mesmo, com "
+                         "a frase do lado dizendo até que capítulo vai (ou que ele já passou). Num gancho cumprido, a "
+                         "frase diz se ele fechou dentro do prazo ou quantos capítulos depois."));
+    sub(tr("Ir ao gancho e Ir ao cumprimento."),
+        tr("Abrem o capítulo (ou a cena, se ela ainda existir) e põem o cursor no trecho. Com o livro inteiro aberto, "
+           "só rola até lá. O trecho é procurado pelo texto: se você reescreveu essa parte depois de marcar, o Qenna "
+           "abre o capítulo e avisa que o trecho mudou. Se o capítulo foi apagado, ele também avisa."));
+    sub(tr("É pista falsa, Não é pista falsa e Reabrir."),
+        tr("O terceiro link muda com o estado. Num gancho aberto, transforma em pista falsa. Numa pista falsa, volta a "
+           "ser gancho aberto. Num cumprido, \"Reabrir\" tira o cumprimento e os ecos e devolve o gancho pras pontas "
+           "soltas."));
+    sub(tr("Excluir."), tr("Pede dois cliques: o primeiro troca o texto pra \"Clique de novo pra excluir\", e o segundo "
+                           "(em até alguns segundos) apaga o gancho. O texto do capítulo não muda: só some a marcação."));
+
+    step(7, tr("Pistas falsas."),
+         tr("Plantou de propósito pra enganar o leitor? Marque o gancho como pista falsa. Ela sai das pontas soltas, "
+            "não recebe aviso de prazo e fica em cinza no fim da lista, pra você lembrar que aquilo foi uma escolha e "
+            "não um esquecimento."));
+
+    step(8, tr("Projetos com mais de um livro."),
+         tr("Se o projeto tiver mais de um manuscrito, aparece um botão no topo do painel. \"Este livro (o aberto)\" "
+            "mostra só os capítulos do livro em que você está; \"Obra inteira\" põe todos os livros na mesma régua; e "
+            "dá pra escolher um livro específico. Um gancho plantado no primeiro livro e cumprido no segundo aparece "
+            "com a linha indo até a borda, quando você olha só o primeiro. Nas listas, o capítulo de outro livro vem "
+            "com o nome do livro na frente."));
+
+    step(9, tr("Mover e redimensionar."),
+         tr("Arraste o painel pela barra do título pra levar ele pra onde quiser. Puxe as bordas (dos lados e de "
+            "baixo) pra mudar o tamanho, que fica lembrado. Um clique duplo no título devolve o painel pro lugar de "
+            "sempre, encostado na direita."));
+
+    para(tr("Os Ganchos ficam no arquivo ganchos.json, dentro da pasta do projeto, e vão junto em qualquer cópia ou "
+            "backup dele. O trecho é guardado como texto: renomear um personagem pela ferramenta de renomear também "
+            "atualiza os trechos dos Ganchos."));
+    para(tr("Nada é cobrado: um gancho aberto não trava nada, e uma ponta solta no fim do livro também pode ser "
+            "escolha sua."));
+    return html;
+}
+
+// Outline (tópico novo em 08/12/2026, com a Régua do livro).
+QString HelpPanel::outlineContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("O Outline mostra o livro inteiro de uma vez, do tamanho de cada capítulo ao andamento de cada cena. "
+            "É o lugar pra enxergar a estrutura: onde o livro engorda, onde tem diálogo demais ou de menos, o que já "
+            "está pronto e o que ainda é rascunho. E dá pra reorganizar tudo arrastando, sem abrir capítulo nenhum."));
+    para(tr("Pra abrir, clique em Outline na barra da esquerda. Ele abre numa janela própria, que você pode mover e "
+            "redimensionar como quiser, já no capítulo que está no editor."));
+    html += helpImage(QStringLiteral("/help/outline/panel.png"), 720);
+
+    step(1, tr("O topo."),
+         tr("O nome do livro fica à esquerda. Se o projeto tiver mais de um manuscrito, clique nele pra escolher "
+            "qual livro ver. À direita, a conta do livro: capítulos, cenas e palavras."));
+
+    step(2, tr("A régua do livro."),
+         tr("Cada bloco é um capítulo, na ordem do livro, com o número e o título. A largura do bloco acompanha o "
+            "número de palavras: capítulo comprido, bloco largo. Só tem uma exceção: todo bloco é largo o bastante "
+            "pro título inteiro caber, e se a soma passar da janela, a régua rola pro lado."));
+    sub(tr("As faixas dentro do bloco."), tr("São as cenas do capítulo, cada uma do tamanho das suas palavras. A cor "
+                                            "é o status (a legenda fica no canto direito, em cima da régua): "
+                                            "rascunho, revisado, final. Sem status, a faixa fica neutra."));
+    sub(tr("A parte clara."), tr("A parte mais clara, subindo do pé de cada faixa, é o diálogo: quanto mais alta, mais "
+                                 "fala tem a cena. Dá pra ver de longe um capítulo que é só conversa ou só narração."));
+    sub(tr("O lápis."), tr("O ✎ do lado do número marca o capítulo que está aberto no editor agora."));
+    para(tr("Clique num bloco pra escolher o capítulo, ou use as setas ← e → do teclado pra andar entre eles. O "
+            "capítulo escolhido ganha a borda na cor do tema."));
+
+    step(3, tr("O cartão do capítulo."),
+         tr("Pare o mouse em cima de um bloco e, num instante, aparece o cartão dele: o título, a descrição, a data "
+            "da Linha do Tempo, as palavras, a porcentagem de diálogo, o status e quem está no capítulo (os "
+            "personagens marcados nele ou em qualquer cena dele). Dá pra levar o mouse até o cartão sem ele sumir."));
+    html += helpImage(QStringLiteral("/help/outline/hover-card.png"), 720);
+    para(tr("Embaixo do cartão: \"Ler o capítulo\" abre a leitura dentro do Outline, \"Abrir no editor\" abre o capítulo no editor, "
+            "atrás da janela do Outline (que continua aberta pra você voltar), e o \"⋯\" abre o mesmo menu do botão direito. Esc fecha o cartão."));
+
+    step(4, tr("As cenas do capítulo."),
+         tr("Embaixo da régua fica o capítulo escolhido: \"Capítulo 3 de 5\", o título, o aviso \"✎ no editor\" se for o "
+            "que está aberto, e quantas cenas ele tem. As setinhas dos lados levam ao capítulo anterior e ao próximo, e "
+            "clicar no título abre a leitura do capítulo inteiro."));
+    para(tr("As cenas aparecem em cartões, em até quatro colunas (menos, se a janela for estreita). Cada cartão mostra o "
+            "número e o título da cena, a descrição, a data, as palavras, o status, quem está na cena e, no pé, uma "
+            "barrinha com a porcentagem de diálogo. Capítulo sem cenas vira um cartão só, com o capítulo inteiro."));
+    sub(tr("Sem descrição?"), tr("Se você não escreveu uma descrição, o cartão mostra o começo do próprio texto, em "
+                                 "itálico e mais apagado, pra não passar por resumo. O Outline serve mesmo pra quem "
+                                 "nunca preenche nada. Se a cena estiver vazia, aparece \"Sem descrição\"."));
+
+    step(5, tr("Ler sem sair do Outline."),
+         tr("Clique num cartão de cena pra abrir a leitura do lado direito: o capítulo e a cena, o título, data, "
+            "palavras, diálogo e status, e o texto inteiro pra ler. Clique de novo no mesmo cartão, num espaço vazio, "
+            "no × ou aperte Esc pra fechar. Trocar de capítulo também fecha."));
+    html += helpImage(QStringLiteral("/help/outline/reading.png"), 720);
+    para(tr("Pra ler com mais ou menos espaço, arraste a borda esquerda da leitura. A largura fica lembrada. "
+            "\"Abrir no editor\" leva direto pra cena, e o \"⋯\" abre o menu dela."));
+
+    step(6, tr("Reorganizar arrastando."),
+         tr("Tudo no Outline se move com o mouse:"));
+    sub(tr("Mudar a ordem dos capítulos."), tr("Arraste um bloco da régua pro lugar novo. Uma marquinha mostra onde ele "
+                                               "vai cair. Perto da borda da régua, ela rola sozinha."));
+    sub(tr("Mudar a ordem das cenas."), tr("Arraste um cartão de cena pra outra posição na grade."));
+    sub(tr("Levar uma cena pra outro capítulo."), tr("Arraste o cartão da cena até o bloco do outro capítulo, lá na "
+                                                     "régua. Ela entra no fim daquele capítulo."));
+
+    step(7, tr("O menu do botão direito."),
+         tr("Clique com o botão direito num bloco da régua, num cartão de cena ou no \"⋯\" pra ver as opções:"));
+    sub(tr("Ler aqui e Abrir no editor."), tr("Ler abre a leitura dentro do Outline. Abrir no editor leva o editor até o "
+                                              "capítulo ou a cena, com o Outline ainda aberto."));
+    sub(tr("Abrir no menu de referência."), tr("Abre o capítulo ou a cena no Menu de Referência, pra consultar enquanto "
+                                               "escreve outra coisa."));
+    sub(tr("Ver diálogos deste capítulo."), tr("Abre a aba Diálogos do Pensário já no capítulo, com todas as falas dele."));
+    sub(tr("Status."), tr("Marca o capítulo ou a cena como rascunho, revisado, final (ou sem estágio). A cor da régua "
+                          "muda na hora."));
+    sub(tr("Ponto de vista de outro personagem."), tr("Marca que aquele trecho é contado por outra pessoa. É a mesma "
+                                                      "marca da Linha do Tempo, que usa isso pra desenhar as "
+                                                      "ramificações."));
+    sub(tr("Renomear e Alterar descrição."), tr("Trocam o título e a descrição. A descrição é a mesma que aparece na "
+                                                "Linha do Tempo: mudar num lugar muda no outro."));
+
+    para(tr("Num projeto de roteiro, o Outline fala em sequências em vez de capítulos, com tudo funcionando do mesmo "
+            "jeito. O × no canto de cima, ou o botão Outline de novo, fecha a janela."));
     return html;
 }
 
@@ -1841,42 +2071,73 @@ QString HelpPanel::timelineContent() const
 // descontinuado na 2.0).
 QString HelpPanel::coverContent() const
 {
+    // Reescrito em 08/12/2026: a capa rápida ganhou o Estúdio.
     QString html;
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "A capa do seu livro é feita dentro do próprio Qenna, na capa rápida. Ela aparece em "
-        "três lugares: na folha de Novo projeto, no Editar projeto e no \"Criar capa\" (clique "
-        "com o botão direito no card do livro, no Menu Principal)."));
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "Passe o mouse na capa da folha: ela se divide na diagonal. Em cima fica a CAPA RÁPIDA, "
-        "pra montar a capa ali mesmo; embaixo, CARREGAR CAPA, pra usar uma capa pronta do seu "
-        "computador do jeito que ela está."));
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
 
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Na capa rápida, os campos da folha dão lugar a quatro abas:"));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "<b>Foto:</b> qualquer uma das fotos dos temas do Qenna, uma imagem do seu computador "
-        "(a pastinha) ou nenhuma foto, só uma cor."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "<b>Degradê:</b> embaixo, em cima, os dois ou vinheta, escuro ou claro, com força e "
-        "tamanho. É o mesmo degradê do fundo dos temas."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "<b>Grão:</b> fino como película de cinema ou grande, virando mancha de pedra ou feltro."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "<b>Texto:</b> clique num texto da capa pra escolher e arraste pra mover (no meio, ele "
-        "trava no centro). Tem as fontes que vêm com o Qenna, com busca, negrito, itálico, "
-        "sublinhado, tamanho e cor. \"+ texto\" põe uma linha a mais, como o nome da série ou "
-        "uma frase de efeito."));
+    para(tr("A capa do seu livro é feita dentro do próprio Qenna. Ela aparece em três lugares: na folha de Novo projeto, no "
+            "Editar projeto e no \"Criar capa\" (clique com o botão direito no card do livro, no Menu Principal)."));
+    para(tr("Passe o mouse na capa da folha: ela se divide na diagonal. Em cima fica a CAPA RÁPIDA, que abre o Estúdio; "
+            "embaixo, CARREGAR CAPA, pra usar uma capa pronta do seu computador do jeito que ela está."));
 
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "O título e o autor da capa são os mesmos da folha: mudou num, muda no outro. Quer o "
-        "nome em duas linhas na capa? Aperte Enter na caixa de texto da aba Texto. A quebra "
-        "fica só na capa; o projeto continua com o nome inteiro numa linha."));
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "\"Pronto\" volta pros campos da folha, e a capa é gravada quando você salva o projeto. "
-        "Na próxima vez, a capa rápida abre de onde você parou. \"Salvar como imagem\" baixa a "
-        "capa em PNG (1600×2400) pra usar fora do Qenna: as fotos e as fontes são livres de "
-        "direitos."));
+    step(1, tr("O Estúdio."),
+         tr("A capa fica no meio da janela, grande. À esquerda, o trilho com as gavetas: Modelos, Títulos, Fotos, Texto, "
+            "Símbolo, Forma, Imagem, Ajustes e Camadas. Em cima, desfazer e refazer, \"Salvar como imagem\", Cancelar e "
+            "Pronto."));
+    html += helpImage(QStringLiteral("/help/capa/studio.png"), 720);
 
+    step(2, tr("Modelos."),
+         tr("Cada modelo troca a fonte, a posição e os efeitos do título e do autor, em cima da sua foto: Thriller, "
+            "Romance, Fantasia, Literário, Ficção científica, Terror e outros. O texto e o que você já adicionou ficam. "
+            "Ctrl + Z desfaz se não gostar."));
+
+    step(3, tr("Estilos de título."),
+         tr("A gaveta Títulos mostra estilos prontos, desenhados com o título do seu livro: dourado em arco, entalhado, "
+            "neon, letras finas... Um clique troca a fonte, a cor e os efeitos do título (ou do texto escolhido na capa). O "
+            "texto e o lugar ficam."));
+    html += helpImage(QStringLiteral("/help/capa/title-styles.png"), 720);
+
+    step(4, tr("Mexer em qualquer coisa da capa."),
+         tr("Clique num texto, símbolo, forma ou imagem da capa pra escolher. Arraste pra mover (no meio, ele gruda no "
+            "centro), puxe as alças pra mudar o tamanho e use a alça de cima pra girar (com Shift, de 15 em 15 graus). As "
+            "setas do teclado movem aos pouquinhos, Ctrl + D duplica e Delete apaga."));
+    para(tr("Quando um item está escolhido, aparece uma barra em cima dele: fonte, tamanho, cor, negrito, itálico, tudo "
+            "maiúsculo, alinhamento e quatro painéis:"));
+    sub(tr("Texto."), tr("Entrelinha, espaço entre letras, largura, opacidade e a curva (reto, arco ou tigela)."));
+    sub(tr("Acabamento."), tr("Nenhum, Relevo, Entalhe, Laser, Ouro, Prata, Cobre ou Metal na cor do texto, com a força."));
+    sub(tr("Forma."), tr("Cor sólida ou degradê, com a segunda cor e a direção."));
+    sub(tr("Efeitos."), tr("Contorno, sombra e brilho, cada um com cor, tamanho e distância."));
+    html += helpImage(QStringLiteral("/help/capa/finish.png"), 720);
+    para(tr("Clicar várias vezes no mesmo ponto passa pro próximo item que está embaixo dele, e dois cliques procuram o "
+            "texto. Se o texto ficar com pouco contraste com a foto naquele ponto, o Estúdio avisa e sugere um contorno, uma "
+            "sombra ou o degradê."));
+
+    step(5, tr("Fotos e ajustes do fundo."),
+         tr("Fotos mostra as fotos dos temas do Qenna, livres de direitos, e \"Do computador\" pra usar uma sua. Também dá "
+            "pra fazer uma capa só com uma cor. Em Ajustes ficam o zoom e o foco da foto, os filtros, brilho, contraste, "
+            "saturação, temperatura, desfoque, o degradê (embaixo, em cima, os dois ou vinheta), o grão e a moldura."));
+
+    step(6, tr("Adicionar texto, símbolo, forma e imagem."),
+         tr("Texto põe uma linha nova (texto, subtítulo, frase de capa, série ou volume). Símbolo tem dezenas de ícones que "
+            "ganham cor e acabamento como um texto. Forma põe faixas, molduras, selos e fios. Imagem põe um PNG com fundo "
+            "transparente por cima da foto: um brasão, uma assinatura, o selo de uma editora, e pode ser espelhada."));
+
+    step(7, tr("Camadas."),
+         tr("A lista de tudo que está na capa, de cima pra baixo, como na capa. Arraste pra mudar a ordem, dois cliques "
+            "renomeiam, e dá pra esconder ou travar cada camada. Título e autor não saem da capa, mas podem ser escondidos "
+            "aqui."));
+
+    para(tr("O título e o autor da capa são os mesmos do projeto: mudou num, muda no outro. Quer o nome em duas linhas na "
+            "capa? Aperte Enter na caixa do texto. A quebra fica só na capa."));
+    para(tr("\"Pronto\" guarda a capa (ela é gravada quando você salva o projeto) e, na próxima vez, o Estúdio abre de onde "
+            "você parou. \"Salvar como imagem\" baixa a capa em PNG (1600×2400) pra usar fora do Qenna: as fotos e as fontes "
+            "são livres de direitos."));
     return html;
 }
 
@@ -2012,95 +2273,518 @@ QString HelpPanel::themesContent() const
 // Criador de Mundos (a Enciclopédia): espelho em help-panel/builder/.
 QString HelpPanel::builderContent() const
 {
+    // Reescrito em 08/12/2026 pro Criador de Mundos 3.0 (o de antes era o da 0.18).
     QString html;
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "As gavetas documentam o seu mundo: personagens, cenários, lore solta. O Criador de "
-        "Mundos é onde esse mundo vira uma enciclopédia: os lugares da história e os sistemas "
-        "que mandam neles (a magia, a política, a religião), cada um como um verbete que você "
-        "lê e escreve como texto corrido."));
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "Pra abrir, clique no botão Construtor na barra superior do editor. A janela abre no "
-        "modo que você usou por último."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>1- %1</b><br>%2</p>")
-        .arg(tr("Lugares e Sistemas."),
-             tr("No alto da janela, a chave Lugares | Sistemas troca o que aparece na lista da "
-                "esquerda. Ao lado, a busca encontra lugares, sistemas, regras e documentos de uma "
-                "vez só: clicar num resultado abre o verbete ali mesmo."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/construtor/sistema.png' style='text-decoration:none;'>"
-        "<img src=':/help/construtor/sistema.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kBuilderSystemThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
-        .arg(tr("Criando um sistema."),
-             tr("Clique em \"+ Novo sistema\" no pé da lista, dê um nome e escolha a categoria "
-                "(Magia, Política, Religião, Social, Econômico, Militar, Tecnologia, Cosmologia, "
-                "Organização/Facção, Linhagem, Mitologia ou Outro). Cada sistema pertence a uma "
-                "categoria só."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>3- %1</b><br>%2</p>")
-        .arg(tr("O verbete."),
-             tr("No centro, o sistema se lê como um texto: o título, um resumo e, embaixo, as regras "
-                "e as seções. Regras são as leis do sistema e ganham número (Art. 1, e as regras de "
-                "dentro dela viram 1.1, 1.2); seções (§) guardam informação solta, mais perto de "
-                "texto corrido. Use \"+ Regra\" e \"+ Seção\" no fim da página, e o ⋯ ao lado de cada "
-                "título pra criar uma regra ou seção dentro dela, ou pra excluir. Cada trecho salva "
-                "sozinho enquanto você escreve, e a barra no topo formata o trecho em que o cursor "
-                "está (e liga o Modo foco)."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>4- %1</b><br>%2</p>")
-        .arg(tr("O espectro."),
-             tr("Na margem direita, a barra do Espectro mostra onde o sistema fica na régua da "
-                "categoria: em Magia, de Soft a Hard; em Política, de Anarquia a Totalitarismo. "
-                "Clique num ponto da barra pra mudar. Embaixo aparecem o que aquele ponto FAVORECE e "
-                "o que ele EXIGE da sua história, pra você escolher sabendo das consequências e não "
-                "só pelo nome bonito. \"Ver todos\" abre a lista inteira."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>5- %1</b><br>%2</p>")
-        .arg(tr("Onde o sistema vale."),
-             tr("Um sistema novo é global: vale no mundo inteiro. \"Escolher territórios\", em Vale "
-                "em, prende ele aos lugares que você marcar."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>6- %1</b><br>%2</p>")
-        .arg(tr("No livro."),
-             tr("Selecione um trecho no editor e use \"Salvar como menção ao sistema...\" no menu de "
-                "seleção; dá pra prender a menção a uma regra ou seção específica. Ela aparece na "
-                "margem, em No livro, com o capítulo e a cena de onde veio. Clicar nela leva de volta "
-                "ao trecho."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/construtor/territorio.png' style='text-decoration:none;'>"
-        "<img src=':/help/construtor/territorio.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kBuilderTerritoryThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>7- %1</b><br>%2</p>")
-        .arg(tr("Lugares."),
-             tr("Em Lugares, cada território é um verbete com a lore dele e, embaixo, pastas e "
-                "documentos (\"+ Pasta\", \"+ Documento\") pra ruas, prédios, história, o que "
-                "precisar. A margem direita vira uma ficha: a imagem do lugar (clique nela pra "
-                "trocar), os Vizinhos, a Gente daqui (personagens cuja ficha diz que nasceram ou "
-                "moram ali), os sistemas que valem naquele lugar e os eventos da Timeline marcados "
-                "nele. Menções funcionam igual aos sistemas, com \"Salvar como menção ao "
-                "Território...\"."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>8- %1</b><br>%2</p>")
-        .arg(tr("Vizinhos."),
-             tr("\"Vincular a…\" liga um território a outro. Cada vínculo tem uma página própria: "
-                "\"Escrever o vínculo\" abre ela pra você contar como os dois lugares se relacionam "
-                "(a estrada, a guerra, o rio no meio). Depois de escrito, o botão vira \"Ler o "
-                "vínculo\". O botão direito num território da lista também tem Trocar imagem…, "
-                "Vincular a… e Excluir território."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'><b>9- %1</b><br>%2</p>")
-        .arg(tr("Referenciando de qualquer lugar."),
-             tr("Digitando @ no meio do texto, você pode navegar até \"Construtor\", escolher um "
-                "sistema e uma regra dele pra mencionar; Ctrl+clique na menção abre o Criador de "
-                "Mundos direto ali. O Menu de Referência também mostra territórios e sistemas "
-                "enquanto você escreve."));
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
 
+    para(tr("O Criador de Mundos é onde o seu mundo vira um lugar de verdade: os reinos e cidades, as pessoas, as "
+            "facções, os povos, as religiões, os idiomas, os objetos, os sistemas (de magia, de leis, de moeda...) e "
+            "os acontecimentos. Cada coisa tem uma ficha, as fichas se ligam umas às outras e tudo anda junto com o ano "
+            "do mundo."));
+    para(tr("Ele abre pelo botão do Criador de Mundos, na barra da direita (ou na barra de cima, se a da direita "
+            "estiver desligada). Este tópico explica a janela e as fichas. Os artigos, as vistas (Família, Facções, "
+            "Calendário, Coerência), o mapa e os sistemas têm tópicos próprios, logo abaixo deste na lista."));
+    html += helpImage(QStringLiteral("/help/construtor/overview.png"), 720);
+
+    step(1, tr("Os tipos e a lista."),
+         tr("A coluna fina da esquerda tem um ícone por tipo: Lugares, Personagens, Facções, Espécies, Religiões, Itens, "
+            "Idiomas, Sistemas e Eventos. Clique num tipo e a lista ao lado mostra as fichas dele, com retrato e uma "
+            "linha curta embaixo do nome (o ano da morte, a gaveta de onde veio, o subtítulo). A busca no topo da lista "
+            "filtra pelo nome."));
+    sub(tr("Fichas que nascem no Criador."), tr("Lugares, Facções, Espécies, Religiões, Idiomas e Sistemas se criam ali "
+                                               "mesmo, no \"+ Novo\" do lado da busca. A ficha nova já abre com o nome "
+                                               "selecionado, pronto pra trocar."));
+    sub(tr("Fichas que vêm de outro lugar."), tr("Personagens e Itens são os mesmos das suas gavetas: não é cópia, é a "
+                                                 "mesma ficha. Se você tem mais de uma gaveta de personagens, todas "
+                                                 "aparecem juntas, com o nome da gaveta embaixo. \"abrir na gaveta\" leva "
+                                                 "até lá. Eventos são os da Linha do Tempo: crie lá, ou pelo Calendário, "
+                                                 "e eles aparecem aqui."));
+    sub(tr("Lixeira."), tr("Clique com o botão direito numa ficha criada no Criador e escolha \"Mandar pra lixeira\". "
+                           "Nada some de vez: o botão \"Lixeira\", embaixo da lista, mostra o que foi pra lá e traz de "
+                           "volta com um clique."));
+
+    step(2, tr("O cabeçalho da ficha."),
+         tr("Em cima, uma faixa com a imagem da ficha, o retrato, o nome, o tipo e uma frase que resume a situação no "
+            "ano escolhido: \"Em 316: governado por Ilyra Valdren\", \"Em 316: vive, 15 anos\", \"Acontece neste ano\". "
+            "Os nomes nessa frase são links pras fichas deles."));
+    para(tr("\"trocar imagem\" abre o recorte: a mesma imagem serve de faixa larga e de retrato redondo (o centro dela). "
+            "\"tirar imagem\" tira. Personagem sem foto ganha uma silhueta pintada na cor da facção dele."));
+
+    step(3, tr("Os campos e as ligações."),
+         tr("Embaixo do cabeçalho ficam os campos, em seções que mudam com o tipo. Um lugar tem Geografia (fica em, "
+            "clima, população), Poder (governantes, controle, religião oficial) e Povos. Um personagem tem Vida "
+            "(nascimento, morte, espécie, origem), Família e Lealdades (facções, fé, mentor). Uma facção tem sede, "
+            "liderança e religião, e um evento tem ano, data, lugar, participantes e lados."));
+    para(tr("A maioria dos campos é uma ligação com outra ficha: aparece como um nome com um pontinho da cor dela. "
+            "Clique no nome pra abrir a ficha. \"+ ligar\" escolhe uma ficha do tipo certo, e o × que aparece com o "
+            "mouse em cima tira a ligação."));
+    sub(tr("Ligações nos dois sentidos."), tr("Quando você diz que Ilyra governa Valdren, a ficha da Ilyra ganha "
+                                              "\"Governa: Reino de Valdren\" sozinha. Isso aparece na seção \"Ligações "
+                                              "que o mundo fez sozinho\": ninguém digitou, vem dos campos das outras "
+                                              "fichas. Ali também fica \"Mencionado em\", com os artigos que citam o "
+                                              "nome dela."));
+    sub(tr("O que mora em outro lugar."), tr("Alguns campos são da ficha original e só aparecem aqui: a população e o "
+                                             "clima vêm da ficha do território, a família vem dos vínculos da gaveta, a "
+                                             "origem vem da ficha da gaveta e o lugar do evento vem da Linha do Tempo. "
+                                             "Mudar num lugar muda no outro."));
+
+    step(4, tr("Reinados, lideranças e posses."),
+         tr("Governantes, controle de um lugar, liderança de uma facção e quem tem um objeto são períodos: cada um com "
+            "um ano de começo e, se já acabou, de fim. A ficha desenha uma barra com todos, na ordem, e um risco no ano "
+            "escolhido. Embaixo, a lista com os anos e um \"agora\" em quem está no comando naquele ano. \"+ novo a "
+            "partir de 316\" começa um período novo no ano em que você está."));
+    html += helpImage(QStringLiteral("/help/construtor/power.png"), 480);
+
+    step(5, tr("A régua do ano."),
+         tr("A barra do alto mostra o nome do mundo, o ano escolhido (com a sigla da era, se o calendário tiver eras) e "
+            "a régua. Arraste a bolinha, clique num ponto da régua, gire a roda do mouse em cima dela ou use as setas ← "
+            "e → (com Shift, de dez em dez). Os risquinhos embaixo da régua são os eventos, e as faixas são os que "
+            "duram mais de um ano, como uma guerra."));
+    html += helpImage(QStringLiteral("/help/construtor/year.png"), 720);
+    para(tr("Tudo segue o ano: quem governa, quem está vivo e com quantos anos, quem controla cada lugar, a população, a "
+            "árvore da família, a teia das facções e a legenda embaixo do minimapa. Volte pro ano 310 e as Marcas de Cinza aparecem nas mãos "
+            "do Clã Korr; volte pra 316 e elas são de Valdren de novo."));
+
+    step(6, tr("O painel do mundo."),
+         tr("Clique no nome do mundo, no canto de cima, pra abrir o painel dele: o nome, o ano de referência e a "
+            "população total naquele ano."));
+    html += helpImage(QStringLiteral("/help/construtor/world-panel.png"), 440);
+    sub(tr("Ano de referência."), tr("É o ano em que os números que você digita valem. A régua abre nele."));
+    sub(tr("População."), tr("A barra divide a população do mundo entre os territórios que não ficam dentro de outro, e o "
+                             "que sobra é \"Fora desses lugares\". Nos outros anos, os números variam um pouco sozinhos, "
+                             "pra cima e pra baixo, e uma guerra pesa onde acontece. Na ficha de cada lugar, a população "
+                             "vem com uma linha do tempo pequena, a parte que ela é do lugar de cima e a divisão entre os "
+                             "lugares de dentro. Se os de dentro somarem mais gente que o lugar, a Coerência avisa."));
+
+    step(7, tr("Ficha e artigo lado a lado."),
+         tr("À direita da ficha fica o artigo, onde você escreve a história e a lore daquela coisa (o tópico \"Criador: "
+            "artigos\" explica tudo dele). A divisória entre os dois se arrasta, e dois cliques nela voltam ao meio a "
+            "meio."));
+
+    step(8, tr("Avisos na ficha."),
+         tr("Se alguma coisa na ficha não bate (alguém governando depois de morrer, um personagem num capítulo que se "
+            "passa antes de ele nascer), um aviso aparece no alto dela, com \"abrir Coerência\" e \"É de propósito, "
+            "ignorar\". O número do lado da aba Coerência conta quantos avisos estão abertos no mundo todo."));
+
+    para(tr("O Criador grava sozinho, logo depois que você para de digitar. Os dados do mundo ficam no arquivo world.json, "
+            "e as imagens na pasta world-images, dentro da pasta do projeto."));
     return html;
 }
 
-// Conteúdo escrito pelo usuário em help-panel/pensarium/, montado aqui em HTML.
+// Os outros tópicos do Criador de Mundos (08/12/2026): artigos, vistas, mapa e sistemas.
+// Lousa (tópico novo em 08/12/2026).
+QString HelpPanel::lousaContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("A Lousa é um quadro sem fim pra pensar a história do jeito que a cabeça pensa: post-its, fichas, fotos, "
+            "personagens e documentos espalhados, ligados por linhas, agrupados em áreas e rabiscados à mão. Abra pelo "
+            "botão Lousa, na barra da esquerda. Tudo grava sozinho: não precisa salvar."));
+    html += helpImage(QStringLiteral("/help/lousa/board.png"), 720);
+
+    step(1, tr("Várias lousas."),
+         tr("Clique no nome da lousa, no canto de cima à esquerda, pra trocar de lousa, criar uma nova, renomear ou excluir. "
+            "Do lado ficam desfazer e refazer (até 50 passos). Uma lousa vazia oferece três modelos pra começar: Arco da "
+            "História (os três atos, com os pontos de virada), Mapa de Personagens (protagonista, antagonista, mentor, "
+            "aliado...) e Construção de Mundo (geografia, poder, cultura, história)."));
+
+    step(2, tr("Pôr coisas no quadro."),
+         tr("A barra de baixo tem tudo o que vai pro quadro:"));
+    sub(tr("Post-it, Comentário e Texto."), tr("O post-it é o cartão de ideia, com título e texto (Ctrl+N). O comentário "
+                                               "é uma nota menor (Alt+C). Texto é texto solto no quadro, sem cartão "
+                                               "(Ctrl+T, ou dois cliques no fundo)."));
+    sub(tr("Imagem, Símbolo e Adesivo."), tr("Imagem põe uma foto (Ctrl+G); dá pra arrastar ou colar um arquivo direto no "
+                                             "quadro, e um PNG de fundo transparente vira adesivo. Símbolos e adesivos vêm "
+                                             "prontos, e os PNGs que você usar ficam guardados pra qualquer projeto."));
+    sub(tr("Personagem e Documento."), tr("Põem no quadro um personagem ou um documento do seu projeto (Ctrl+H pra "
+                                          "documento de gaveta, Ctrl+Shift+C pra personagem), inclusive capítulos. Dois "
+                                          "cliques abrem no editor."));
+    sub(tr("Caneta e Esboço."), tr("Desenham à mão livre por cima do quadro, com cor e espessura. O estabilizador deixa o "
+                                   "traço mais liso: quanto maior, mais o traço vem atrás da caneta. Esc sai da caneta."));
+    para(tr("Cada cartão tem a sua barra quando é escolhido: cor, formato (post-it, ficha pautada, folha arrancada, foto...), "
+            "com o que ele fica preso (alfinete, fita, clipe, grampo, cantoneiras) e a borda. Arraste a bolinha de cima pra "
+            "girar, o canto pra mudar o tamanho da letra e a lateral pra mudar a largura do texto."));
+
+    step(3, tr("Ligar."),
+         tr("Arraste o alfinete de um cartão até outro pra ligar os dois, ou use Ligar na barra de baixo e clique num cartão "
+            "e depois no outro. Dois cliques na linha dão um nome a ela (\"traiu\", \"é filho de\"). Segurar um post-it em "
+            "cima de uma linha por um segundo transforma ele numa parada da linha. A linha pode ser reta ou em curva, e "
+            "ganha a cor que você quiser."));
+
+    step(4, tr("Áreas."),
+         tr("Área marca um pedaço do quadro com tudo o que está dentro: arrastar a barra de cima dela leva o conteúdo junto. "
+            "Dê um nome e uma cor. O botão Áreas, no canto de baixo (ou a tecla F), lista todas e leva até elas."));
+    sub(tr("Uma área vira gaveta."), tr("Escolha uma área e use \"Exportar a área para uma gaveta\" (Ctrl+D): os post-its "
+                                        "e comentários dela viram documentos numa gaveta nova, com o nome da área. Post-it "
+                                        "sem título ganha o nome das primeiras palavras dele."));
+
+    step(5, tr("Andar pelo quadro."),
+         tr("Arraste o fundo pra mover e use a roda do mouse pra aproximar e afastar. Ctrl+0 mostra tudo. O minimapa, no canto "
+            "de baixo, leva até qualquer ponto com um clique. Ctrl+F busca um cartão pelo texto: Enter vai pro próximo, "
+            "Shift+Enter volta."));
+
+    step(6, tr("Escolher, arrumar e guardar."),
+         tr("Shift+clique marca mais de um cartão, e segurar Shift+S vira um pincel que marca tudo o que o mouse tocar. Com "
+            "vários marcados, dá pra alinhar e espaçar igual. Ctrl+X e Ctrl+V recortam e colam onde o mouse está."));
+    sub(tr("Nada se perde."), tr("Delete não apaga: guarda o cartão em Guardados, no canto de baixo, de onde ele volta pro "
+                                 "quadro com um clique. Shift+Delete apaga de vez, e Ctrl+Z desfaz enquanto a lousa "
+                                 "estiver aberta."));
+
+    step(7, tr("Exportar como imagem."),
+         tr("O botão de exportar, no canto de cima, salva a lousa como imagem: a lousa toda ou só o que está na tela, com o "
+            "fundo e os cartões ou com fundo transparente, no tamanho que você escolher."));
+
+    para(tr("O ponto de interrogação, no canto de cima, abre a lista de atalhos da Lousa a qualquer hora."));
+    return html;
+}
+
+QString HelpPanel::criadorMapContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("O mapa do seu mundo mora dentro do Criador de Mundos, mas sem roubar a cena: no dia a dia ele é um minimapa no "
+            "canto, e cresce quando você pede. São três degraus: o minimapa, a Mesa do cartógrafo e a Edição. Se o mundo "
+            "for uma galáxia, o Criador muda de cara (passo 6)."));
+
+    step(1, tr("Criar ou trocar o mapa."),
+         tr("O botão com o nome do mapa fica no canto de cima, à direita das abas. Clique pra trocar de mapa ou criar outro. "
+            "Num mundo sem mapa, ele diz \"Criar mapa\": uma galáxia se cria ali mesmo, e um mapa de terra abre a janela Novo mapa do Mapa. Sem "
+            "mapa, a ficha de um lugar mostra \"ver no mapa\" em vez do minimapa."));
+
+    step(2, tr("O minimapa."),
+         tr("Fica embaixo da lista, na coluna da esquerda, e acompanha a ficha aberta: mostra onde fica o lugar, de onde vem o "
+            "personagem ou onde o evento aconteceu (o título muda com isso). Embaixo dele, o nome do lugar e a frase dele no "
+            "ano escolhido, como \"governado por Ilyra Valdren\". Clique num território pra o mapa voar até ele."));
+    html += helpImage(QStringLiteral("/help/construtor/minimap.png"), 345);
+    sub(tr("Os botões do cabeçalho."), tr("O olho escolhe a vista do mapa (Completo, Atlas, Tinta e as outras de arte) só pro "
+                                          "Criador, sem mudar a do Mapa grande. A seta leva o minimapa pro canto de cima ou "
+                                          "de volta pra baixo da lista. Expandir e Edição são os próximos degraus."));
+    sub(tr("O tamanho."), tr("Arraste o canto do minimapa pra mudar a largura e a altura juntas. Dois cliques voltam ao "
+                             "tamanho padrão."));
+    sub(tr("A bússola."), tr("A rosa dos ventos gira junto com o mapa, pra você saber de relance o que fica ao norte. "
+                             "Arraste em volta dela pra girar o mapa, e um clique devolve o norte pra cima."));
+
+    step(3, tr("A Mesa do cartógrafo."),
+         tr("Expandir (ou a aba Mapa) transforma o Criador numa mesa de cartógrafo: o mapa grande ocupa a janela, a lista "
+            "flutua por cima dele (a setinha recolhe e mostra) e a ficha fica encaixada à direita, com a faixa, o artigo em cima "
+            "e os campos embaixo. A divisória entre artigo e campos se arrasta, e dois cliques voltam ao tamanho padrão."));
+    html += helpImage(QStringLiteral("/help/construtor/cartographer.png"), 720);
+    para(tr("A barra em cima do mapa tem Explorar, Terreno, Territórios, Construções e Nomes. Com Explorar, clicar num "
+            "território abre a ficha dele ao lado. As outras abrem o Mapa grande já com aquela ferramenta na mão. Embaixo, "
+            "\"Voltar ao minimapa\", Edição e Vista."));
+
+    step(4, tr("Edição."),
+         tr("O lápis de Edição, no minimapa ou na Mesa, abre o Mapa na janela dele, com todas as ferramentas de pintar terreno, "
+            "desenhar territórios, construir e exportar. É lá que o mapa se edita. Ao voltar pro Criador, ele já mostra o que "
+            "mudou. O tópico Mapa, nesta mesma lista, explica cada ferramenta."));
+
+    step(5, tr("Territórios e lugares."),
+         tr("Cada território do mapa pode ser ligado a um Lugar do Criador. Ligado, clicar nele abre a ficha, e a ficha mostra "
+            "ele no minimapa."));
+
+    step(6, tr("Quando o mundo é uma galáxia."),
+         tr("Com um mapa galáctico ativo, os Lugares viram uma árvore: territórios, e dentro deles os mundos que fazem parte da "
+            "história. Lugares do projeto que não estão em nenhum astro ficam em \"Fora da galáxia\". No alto da ficha, a faixa "
+            "mostra a galáxia, o sistema (a estrela e os mundos em fila) ou o mundo girando."));
+    html += helpImage(QStringLiteral("/help/construtor/galaxy-strip.png"), 720);
+    sub(tr("Ver de perto."), tr("Num mundo, \"Ver de perto\" (ou a roda do mouse na faixa, ou puxar a borda dela) abre a "
+                                "faixa até a janela inteira, com o planeta no centro. Arraste pra girar e inclinar, a roda "
+                                "aproxima, Shift + arrastar anda, e Esc ou Afastar volta. A fileira embaixo leva aos "
+                                "vizinhos, e a Página do lado mostra o artigo e a ficha. \"Abrir mundos sempre de perto\" "
+                                "faz isso virar o padrão."));
+    sub(tr("As ferramentas de perto."), tr("A barra da esquerda tem Aparência (tipo, anéis e \"Outra cara\", que redesenha "
+                                           "continentes e nuvens), Luas (\"+ Lua\"; arraste a lua pra mudar a órbita), "
+                                           "Construções (escolha e clique na órbita), Lugares (\"+ Lugar no mundo\"; arraste o "
+                                           "alfinete) e Ficha técnica (os números do mundo em volta dele). Num sistema, "
+                                           "Estrela e Planetas: arraste um planeta pra trocar a ordem das órbitas. Ctrl + Z "
+                                           "desfaz."));
+    sub(tr("A aba Galáxia."), tr("Mostra o Mapa Galáctico inteiro, embutido no Criador: girar, aproximar, entrar nos "
+                                 "sistemas e ligar o tráfego, sem sair da janela."));
+    html += helpImage(QStringLiteral("/help/construtor/galaxy-tab.png"), 720);
+
+    step(7, tr("Pintar territórios e proclamar mundos."),
+         tr("\"Novo território\" cria o território e já entrega o pincel: pinte na galáxia, e os sistemas que ficam dentro "
+            "da mancha entram nele. Pintar por cima de outro território tira dele. O pincel também aparece na faixa, na ficha "
+            "do território, na linha dele na árvore e no clique com o botão direito."));
+    para(tr("A galáxia vem cheia, mas nem todo mundo dela precisa fazer parte da sua história. Quando um território abraça "
+            "sistemas novos, abre a janela de escolher mundos: clique nos que fazem parte da história e confirme. Isso é "
+            "proclamar. Só os proclamados viram ficha e aparecem na árvore. Os outros continuam lá, dentro do território, "
+            "e aparecem desfocados na faixa: \"Está no mapa, mas não na sua história.\" A ficha deles tem \"Proclamar\" pra "
+            "trazer depois."));
+    sub(tr("Escolher mundos e Perguntar a cada pincelada."), tr("\"Escolher mundos\" abre a janela de novo a qualquer hora. "
+                                                                 "Com \"Perguntar a cada pincelada\" desligado, o Criador "
+                                                                 "não interrompe: só junta os sistemas novos num aviso "
+                                                                 "pra você escolher depois."));
+    sub(tr("Tirar da história."), tr("Tira um mundo da história sem perder nada: o que você escreveu na ficha continua no "
+                                     "projeto."));
+    return html;
+}
+
+QString HelpPanel::criadorSystemsContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("Sistemas são as regras do seu mundo: como a magia funciona e quanto custa, quem herda o trono, o que vale "
+            "como moeda, até onde vai a tecnologia, o que a fé exige. Eles moram no Criador de Mundos, no tipo Sistemas da "
+            "coluna da esquerda, e cada um tem uma ficha e uma coluna de regras."));
+    html += helpImage(QStringLiteral("/help/construtor/system.png"), 720);
+
+    step(1, tr("Criar um sistema."),
+         tr("Em Sistemas, clique em \"+ Novo\". Dê um nome e escolha a área. São doze: Magia, Política, Religião, "
+            "Sociedade, Economia, Militar, Tecnologia, Cosmologia, Organização/Facção, Linhagem, Mitologia e Outro. A área "
+            "decide o espectro e o modelo de regras."));
+    html += helpImage(QStringLiteral("/help/construtor/system-new.png"), 720);
+    para(tr("Com \"Começar com o modelo\" marcado, o sistema já nasce com seções e regras prontas, cada uma com perguntas "
+            "pra guiar (de onde vem o poder? quem pode usar? o que custa?). As perguntas aparecem dentro de cada regra vazia "
+            "e somem quando você escreve. O modelo aparece do lado antes de você criar. Tudo dá pra renomear, mover ou "
+            "apagar depois."));
+    para(tr("Religiões continuam no tipo Religiões. Um sistema da área Religião descreve as regras da fé: o clero, o "
+            "dogma, as punições."));
+
+    step(2, tr("Área e espectro."),
+         tr("No alto da ficha, a área do sistema. Clique nela pra trocar: trocar a área não mexe nas regras que você já "
+            "escreveu."));
+    html += helpImage(QStringLiteral("/help/construtor/system-areas.png"), 420);
+    para(tr("Embaixo, o espectro da área, com pontos de um extremo ao outro (na Magia, de Soft a Hard; na Política, de "
+            "Anarquia a Totalitarismo). Escolha onde o seu sistema fica. A ficha explica o ponto escolhido e mostra o que ele "
+            "favorece e o que ele exige na história, três de cada. \"Ver os 10 de cada\" mostra a lista inteira."));
+
+    step(3, tr("No mundo e nas pessoas."),
+         tr("Os campos ligam o sistema ao resto do mundo:"));
+    sub(tr("Surge em e Deixa de valer."), tr("Os anos em que o sistema começa e termina. Fora desse período, ele aparece "
+                                             "tracejado no Perfil do mundo."));
+    sub(tr("Vale em."), tr("Os lugares onde ele vale. Vazio quer dizer o mundo todo."));
+    sub(tr("Quem pode."), tr("As espécies que podem usar. Se alguém de outra espécie usar, a Coerência avisa."));
+    sub(tr("Depende de."), tr("Outros sistemas em que ele se apoia."));
+    sub(tr("Quem usa, Quem controla e Fé ligada."), tr("Os personagens que usam o sistema (o nome do campo muda com a área: "
+                                                       "Praticantes, Herdeiros, Clero...), as facções que controlam e a "
+                                                       "religião ligada a ele."));
+    para(tr("O cabeçalho resume tudo no ano escolhido: onde vale, há quanto tempo e quantas pessoas usam."));
+
+    step(4, tr("As regras."),
+         tr("A coluna da direita, em Regras, é o código do sistema, organizado como uma lei: seções numeradas em romano (I, "
+            "II, III), regras em artigos (Art. 1, Art. 2) e sub-regras (1.1, 1.2). A numeração segue sozinha."));
+    sub(tr("Escrever."), tr("Clique no título ou no texto de uma regra e escreva ali mesmo."));
+    sub(tr("Criar."), tr("\"+ Regra\" e \"+ Seção\", no fim da coluna. Com o mouse em cima de uma regra aparecem os "
+                         "atalhos dela: \"+ abaixo\" cria uma regra logo depois, e \"+ dentro\" cria uma sub-regra."));
+    sub(tr("Mover e apagar."), tr("Subir e Descer mudam a ordem. Apagar manda a regra (ou a seção, com as regras dela) pra "
+                                  "lixeira, com um \"Desfazer\" na hora."));
+    sub(tr("Segredo."), tr("Uma regra pode ser segredo: a exceção que só a Ordem conhece, por exemplo. Ela aparece hachurada "
+                           "e some no modo \"Como o leitor vê\" e na bíblia exportada."));
+    para(tr("A chave no topo da coluna troca entre Regras e Artigos: o sistema também tem artigos livres, como qualquer "
+            "ficha."));
+
+    step(5, tr("No manuscrito."),
+         tr("Uma regra pode mostrar onde ela aparece no livro. No editor, selecione um trecho e escolha \"Salvar como menção "
+            "ao sistema\": dá pra ligar ao sistema todo ou a uma regra. Embaixo da regra aparece \"1 trecho no "
+            "manuscrito\", e a ficha junta todos na seção No manuscrito."));
+
+    step(6, tr("O Perfil do mundo."),
+         tr("A aba Perfil do mundo mostra as doze áreas, uma por linha, cada uma com o seu espectro. Cada sistema seu é um "
+            "ponto no lugar dele. Assim dá pra ver de longe o tipo de mundo que você está criando: magia suave, economia "
+            "liberal, tecnologia medieval. Áreas sem sistema têm um \"+ criar\" pra começar."));
+    html += helpImage(QStringLiteral("/help/construtor/world-profile.png"), 720);
+    para(tr("O ponto fica tracejado quando o sistema ainda não existe ou já deixou de valer no ano escolhido na régua."));
+
+    para(tr("Os sistemas ficam no arquivo construtor.json, o mesmo do Construtor antigo. Quem tinha sistemas criados nas "
+            "versões anteriores encontra tudo aqui."));
+    return html;
+}
+
+QString HelpPanel::criadorViewsContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("As abas no alto do Criador de Mundos mostram o mesmo mundo de outros jeitos. Ninguém preenche essas vistas: "
+            "elas se montam sozinhas com o que já está nas fichas, e todas seguem o ano escolhido na régua."));
+
+    step(1, tr("Família."),
+         tr("A árvore genealógica, montada com os vínculos de família que você criou nas fichas da gaveta (pai, mãe, "
+            "filho, cônjuge). Ela começa pelo personagem que está aberto. Clique em qualquer pessoa pra abrir a ficha "
+            "dela."));
+    html += helpImage(QStringLiteral("/help/construtor/family.png"), 720);
+    sub(tr("O ano muda a árvore."), tr("Quem já tinha morrido no ano escolhido aparece apagado, e quem ainda não tinha "
+                                       "nascido aparece com a borda tracejada."));
+    sub(tr("O ponto de interrogação."), tr("O vínculo da gaveta diz que duas pessoas são pai e filho, mas não diz quem é "
+                                           "quem. O Criador descobre pelas datas de nascimento. Quando falta uma data, ele "
+                                           "chuta e põe um \"?\" na linha: um clique inverte, e a escolha fica guardada."));
+    para(tr("Se ninguém tiver família ainda, a aba explica onde criar os vínculos: na ficha do personagem, na gaveta."));
+
+    step(2, tr("Facções."),
+         tr("Uma teia com as facções e as relações entre elas no ano escolhido: guerra, aliança, vassalagem, comércio, "
+            "hostilidade e trégua, cada uma com sua cor. Arraste o ano e a teia muda: uma guerra que acabou some, uma "
+            "aliança que ainda não começou não aparece. Clique numa facção pra abrir a ficha."));
+    html += helpImage(QStringLiteral("/help/construtor/factions.png"), 720);
+    para(tr("À direita, a lista com todas as relações do mundo, com os anos de cada uma e se ela está em vigor, já acabou "
+            "ou ainda não começou."));
+    sub(tr("Criar uma relação."), tr("Abra a ficha de uma facção e desça até a seção Diplomacia. \"+ nova relação\" "
+                                     "escolhe a outra facção, o tipo, um nome se quiser (\"Guerra das Cinzas\") e os anos "
+                                     "de começo e fim. A relação aparece nas duas facções. Na vassalagem, uma vira "
+                                     "\"Vassala de\" e a outra \"Suserana de\". \"Desfazer a relação\" apaga."));
+    html += helpImage(QStringLiteral("/help/construtor/diplomacy.png"), 560);
+
+    step(3, tr("Calendário."),
+         tr("O calendário do seu mundo, com meses, semana, luas e eras próprias. Se o mundo ainda não tem calendário, a "
+            "aba oferece dois modelos pra começar: um igual ao nosso e um simples."));
+    html += helpImage(QStringLiteral("/help/construtor/calendar.png"), 720);
+    para(tr("A grade mostra um mês do ano escolhido. As setinhas trocam de mês. Os eventos com data aparecem dentro dos "
+            "dias, e as bolinhas no canto marcam a lua cheia (cheia) e a lua nova (vazada) de cada lua. No alto, a era e os "
+            "eventos longos que estão acontecendo."));
+    sub(tr("A página do dia."), tr("Clique num dia pra abrir a página dele: a data completa, o dia da semana, a fase de cada "
+                                   "lua, os eventos daquele dia com lugar e participantes e os eventos em curso. \"+ novo "
+                                   "evento neste dia\" abre a janela de evento novo da Linha do Tempo, já com a data."));
+    sub(tr("Ao lado da grade."), tr("Os meses do ano (clique pra ir até um), os eventos daquele ano e um resumo do "
+                                    "calendário do mundo."));
+
+    step(4, tr("Editar o calendário."),
+         tr("\"Editar calendário\" abre o editor do lado, e a grade vira uma prévia que muda enquanto você mexe:"));
+    html += helpImage(QStringLiteral("/help/construtor/calendar-editor.png"), 720);
+    sub(tr("Meses."), tr("Nome e número de dias de cada um. Com o mouse em cima, as setinhas mudam a ordem e o × tira. \"+ "
+                         "mês\" acrescenta."));
+    sub(tr("Dias fora dos meses."), tr("Dias de festa que não pertencem a mês nenhum, no fim do ano, com o nome que você "
+                                       "der. Eles ganham uma página própria na grade."));
+    sub(tr("Semana."), tr("Os nomes dos dias. \"+ dia\" acrescenta, o × tira."));
+    sub(tr("Luas."), tr("Quantas quiser, cada uma com cor, nome, ciclo em dias e o dia da primeira lua cheia. Um mundo "
+                        "sem lua também vale."));
+    sub(tr("Eras."), tr("Nome, sigla e ano de começo. A contagem dos anos segue reta: a era só muda a sigla que aparece ao "
+                        "lado do ano."));
+    para(tr("Começar de um modelo troca o calendário inteiro, mas as datas dos eventos ficam como estão. \"Pronto\" fecha "
+            "o editor."));
+
+    step(5, tr("Coerência."),
+         tr("O Criador cruza as fichas, a família, os eventos e o manuscrito e avisa o que não bate. Ele só avisa: nada é "
+            "travado. A aba mostra quantas coisas não batem e um cartão pra cada uma, com botões pra abrir as fichas "
+            "envolvidas."));
+    html += helpImage(QStringLiteral("/help/construtor/consistency.png"), 720);
+    para(tr("O que é conferido:"));
+    html += QStringLiteral("<ul><li>%1</li><li>%2</li><li>%3</li><li>%4</li><li>%5</li><li>%6</li></ul>").arg(
+        tr("Reinado, liderança ou posse fora da vida da pessoa."),
+        tr("Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe."),
+        tr("Participante de evento que ainda não tinha nascido ou já tinha morrido."),
+        tr("Lugares de dentro somando mais gente que o lugar (ou que o mundo)."),
+        tr("Personagem que aparece num capítulo que se passa antes de ele nascer ou depois de morrer (pelo \"quando se "
+           "passa\" do capítulo)."),
+        tr("Quem usa um sistema sem ser de um povo que pode usar, ou que morreu antes de o sistema existir."));
+    sub(tr("É de propósito, ignorar."), tr("Às vezes não é erro: é uma lembrança, um flashback, um fantasma. Esse botão tira "
+                                           "o aviso da lista. Os ignorados ficam contados embaixo, com \"mostrar de novo\"."));
+    para(tr("O mesmo aviso aparece no alto da ficha de quem está envolvido, e o número na aba conta os avisos abertos."));
+
+    step(6, tr("A cronologia de cada ficha."),
+         tr("Na ficha de um personagem, de um lugar ou de uma facção, a seção Cronologia lista sozinha o que aconteceu com "
+            "ela: nascimento, morte, reinados, casamentos, filhos e eventos, na ordem dos anos. Um marcador mostra onde está "
+            "o ano escolhido."));
+    return html;
+}
+
+QString HelpPanel::criadorArticlesContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("Toda ficha do Criador de Mundos tem, do lado direito, um artigo: o lugar de escrever a história, a lore e os "
+            "detalhes que não cabem num campo. Uma ficha pode ter vários artigos, em pastas, e qualquer trecho pode virar "
+            "marcador, comentário, memória ou segredo."));
+
+    step(1, tr("Escrever."),
+         tr("Clique no texto e escreva. A barrinha no alto do artigo tem Negrito, Itálico, Sublinhado, Título e Lista. O "
+            "nome do artigo fica logo abaixo: clique nele pra renomear. Tudo grava sozinho, um instante depois que você "
+            "para de digitar."));
+    sub(tr("O artigo de quem vem das gavetas."), tr("Num personagem ou num item, o artigo principal é o próprio documento "
+                                                     "da gaveta: o que você escreve aqui aparece lá, e o contrário também. "
+                                                     "Num lugar, é o texto do território."));
+
+    step(2, tr("Vários artigos e pastas."),
+         tr("A tira fina na borda direita tem os botões da coluna. O primeiro abre a árvore com os artigos e as pastas da "
+            "ficha. Clique num artigo pra abrir. \"+ Artigo\" e \"+ Pasta\" criam dentro da pasta escolhida (ou na raiz, "
+            "se nenhuma estiver escolhida). Dois cliques renomeiam, e o botão direito manda pra lixeira."));
+    html += helpImage(QStringLiteral("/help/construtor/article-tree.png"), 560);
+    para(tr("O número em cima do botão conta quantos artigos a ficha tem. Os dois botões logo abaixo criam um artigo ou uma "
+            "pasta direto, sem abrir a árvore."));
+
+    step(3, tr("O menu da seleção."),
+         tr("Selecione um trecho do artigo e aparece um menu em cima dele, com quatro opções:"));
+    html += helpImage(QStringLiteral("/help/construtor/article-selection.png"), 560);
+    sub(tr("Marcador."), tr("Grifa o trecho, pra achar depois."));
+    sub(tr("Comentário."), tr("Abre uma caixinha pra escrever uma nota sobre o trecho. Clique no trecho comentado pra ler "
+                              "ou mudar a nota, ou pra excluir o comentário."));
+    sub(tr("Memória."), tr("Manda o trecho pro Pensário do projeto, como uma Memória. O aviso diz \"Guardado no "
+                           "Pensário\"."));
+    sub(tr("Segredo."), tr("Esconde o trecho do leitor (veja o passo 6)."));
+    html += helpImage(QStringLiteral("/help/construtor/article-comment.png"), 560);
+
+    step(4, tr("As listas da tira."),
+         tr("Na mesma tira ficam os botões de Marcadores, Comentários e Memórias, cada um com o número do que tem naquela "
+            "ficha. Clique pra ver a lista: clicar num item leva até o trecho e faz ele piscar, e o × tira a marca. Tirar "
+            "uma memória daqui só tira a marca: a memória continua no Pensário."));
+
+    step(5, tr("Menções automáticas."),
+         tr("Você não precisa ligar nada à mão: quando o nome de outra ficha aparece num artigo, ele vira um link "
+            "sozinho, sublinhado. Personagens também são achados pelo primeiro nome, quando só um tem aquele nome."));
+    html += helpImage(QStringLiteral("/help/construtor/mention-card.png"), 290);
+    para(tr("Pare o mouse em cima de um nome pra ver o cartão da ficha, com a situação dela no ano escolhido e \"Abrir "
+            "ficha\". Ctrl + clique no nome abre direto. E a ficha citada ganha, na seção \"Mencionado em\", o link de "
+            "volta pra cada artigo que fala dela."));
+
+    step(6, tr("Segredos."),
+         tr("Segredo é o que você sabe e o leitor ainda não pode saber: a reviravolta, a identidade verdadeira, o que "
+            "aconteceu de verdade naquela noite. O Criador guarda segredo de três jeitos:"));
+    sub(tr("Um trecho."), tr("Selecione e escolha \"Segredo\" no menu. O trecho fica marcado no texto. Selecionar de novo "
+                             "e escolher \"Tirar segredo\" desfaz."));
+    sub(tr("Um artigo inteiro."), tr("Clique em \"Segredo\", no canto do título do artigo. Na árvore, ele aparece com um "
+                                     "cadeado."));
+    html += helpImage(QStringLiteral("/help/construtor/article-secret.png"), 560);
+    sub(tr("Um campo da ficha."), tr("Passe o mouse no nome de um campo (o mentor de alguém, por exemplo) e clique no "
+                                     "cadeado que aparece. O campo fica marcado como segredo."));
+
+    step(7, tr("Ver como o leitor vê."),
+         tr("O botão \"Segredos à vista\", no canto de cima da janela, troca pra \"Como o leitor vê\": o mundo inteiro sem "
+            "os segredos. Os artigos secretos somem, os trechos secretos saem do texto e os campos secretos ficam "
+            "escondidos. Enquanto isso, o artigo fica só pra leitura. Clique de novo pra voltar."));
+    html += helpImage(QStringLiteral("/help/construtor/reader-mode.png"), 720);
+    para(tr("É assim que o mundo sai na bíblia do universo, a exportação do Criador: os segredos ficam de fora dela."));
+    return html;
+}
+
 QString HelpPanel::pensarioContent() const
 {
     QString html;
@@ -2304,6 +2988,9 @@ QString HelpPanel::worldMapContent() const
 QString HelpPanel::fantasyMapContent() const
 {
     QString html;
+    html += QStringLiteral("<p style='color:%1;'>%2</p>").arg(Theme::textMuted(), tr(
+        "O mapa também aparece no Criador de Mundos, como minimapa e na Mesa do cartógrafo, ligado às fichas dos lugares "
+        "(o tópico \"Criador: mapa e galáxia\" explica). Este tópico é sobre o Mapa em si e as ferramentas dele."));
     const auto shot = [&](const QString& name) {
         html += QStringLiteral(
             "<p align='center'>"
@@ -2374,6 +3061,9 @@ QString HelpPanel::fantasyMapContent() const
 QString HelpPanel::galaxyMapsContent() const
 {
     QString html;
+    html += QStringLiteral("<p style='color:%1;'>%2</p>").arg(Theme::textMuted(), tr(
+        "A galáxia também mora no Criador de Mundos: lá você vê cada mundo de perto, pinta territórios e escolhe quais "
+        "mundos fazem parte da história (o tópico \"Criador: mapa e galáxia\" explica)."));
     const auto shot = [&](const QString& name) {
         html += QStringLiteral(
             "<p align='center'>"
@@ -2521,109 +3211,62 @@ QString HelpPanel::glossaryContent() const
 // Conteúdo escrito pelo usuário em help-panel/estatisticas/, montado aqui em HTML.
 QString HelpPanel::statsContent() const
 {
+    // Reescrito em 08/12/2026: o painel virou a Partitura.
     QString html;
-    html += QStringLiteral("<p>%1</p>").arg(tr(
-        "O botão de Estatísticas fica na barra superior do editor, junto dos botões de "
-        "Construtor, Pensário e Menu de Referência. Clique nele pra abrir o painel."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/estatisticas/topbar-button.png' style='text-decoration:none;'>"
-        "<img src=':/help/estatisticas/topbar-button.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kStatsTopbarButtonThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
 
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "O painel tem duas partes: uma visão geral do projeto, e um mergulho fundo em cada "
-        "personagem."));
+    para(tr("As Estatísticas mostram o livro como uma partitura: o tamanho de cada capítulo, quanto dele é diálogo e quem "
+            "aparece em cada um. Abra pelo botão de Estatísticas, na barra da direita (ou na barra de cima, se a da direita "
+            "estiver desligada)."));
+    html += helpImage(QStringLiteral("/help/estatisticas/partitura.png"), 560);
 
-    html += QStringLiteral("<p style='margin-bottom:4px;'><b>1- %1</b></p>")
-        .arg(tr("Visão geral."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Logo no topo, uma fileira com a foto de todos os personagens do projeto. Clicar em "
-        "qualquer um deles abre a página individual dele (item 2 abaixo)."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Embaixo da fileira, um gráfico de barrinhas mostra a \"Participação\" de cada "
-        "personagem — a porcentagem de cenas do projeto em que ele aparece (mesma detecção "
-        "automática por nome que já existia)."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Mais embaixo, \"Manuscrito, por capítulo\" — um gráfico de barras com um capítulo por "
-        "coluna, numerados na ordem da obra. Um menu no canto (\"Palavras ▾\") deixa escolher a "
-        "métrica: palavras por capítulo, ou % de diálogo em relação à narração. Clicar numa "
-        "barra abre as estatísticas daquele capítulo específico (a mesma janela que já existe "
-        "no Manuscrito)."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "Por fim, \"Resumo do projeto\": total de palavras, quantos capítulos e cenas tem o "
-        "manuscrito atual, qual foi o maior e o menor capítulo (em palavras), quantos Vínculos "
-        "existem por tipo, e um resumo da sua sequência de escrita (streak atual, recorde, "
-        "páginas estimadas)."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/estatisticas/panel.png' style='text-decoration:none;'>"
-        "<img src=':/help/estatisticas/panel.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kStatsPanelThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
+    step(1, tr("O topo."),
+         tr("O total de palavras do manuscrito, com capítulos, cenas e páginas estimadas, e a sua sequência de escrita "
+            "(dias seguidos e o recorde). Se o projeto tiver mais de um manuscrito, o botão no cabeçalho escolhe qual ver."));
 
-    html += QStringLiteral("<p style='margin-bottom:4px;margin-top:12px;'><b>2- %1</b></p>")
-        .arg(tr("Por personagem."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Clicando numa foto na fileira, você entra na página daquele personagem. Um botão de "
-        "voltar (←) no cabeçalho do painel te traz de volta pra visão geral."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Aqui você encontra: a foto e o nome, um resumo de presença (em quantas cenas/capítulos "
-        "ele aparece), quantas falas e palavras faladas o Detector de Diálogos já achou pra ele, "
-        "e dois botões — Status e Local — que fazem exatamente o que faziam no antigo Modo "
-        "Consistência (que não existe mais — tudo que ele fazia foi pra cá). Se o personagem "
-        "estiver marcado como Morto ou Desaparecido mas ainda aparecer em alguma cena depois "
-        "disso, um aviso chama atenção pra essa inconsistência."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "Logo abaixo, a lista de Vínculos daquele personagem (mesmos vínculos que você já cria "
-        "arrastando um personagem em cima do outro na gaveta) — aqui é só consulta, criar/editar "
-        "vínculo continua sendo na gaveta mesmo."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/estatisticas/char-panel.png' style='text-decoration:none;'>"
-        "<img src=':/help/estatisticas/char-panel.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kStatsCharPanelThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
+    step(2, tr("A lombada."),
+         tr("Cada bloco é um capítulo, na ordem do livro. A largura acompanha as palavras e a parte laranja, subindo do pé, "
+            "é o diálogo. Passe o mouse num bloco pra ver os números dele (palavras, % de diálogo, cenas). Clique pra abrir "
+            "as estatísticas completas daquele capítulo."));
 
-    html += QStringLiteral("<p style='margin-bottom:4px;margin-top:12px;'><b>3- %1</b></p>")
-        .arg(tr("Química."));
-    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Essa é nova: uma lista mostrando com quem aquele personagem mais \"contracenou\" — "
-        "quantas cenas, capítulos e falas cruzadas ele tem com cada outro personagem do elenco. "
-        "Um menu deixa escolher qual dessas três métricas ordena a lista."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "Clicando num nome da lista, abre um popup só com os diálogos entre aquele par de "
-        "personagens, com um menu no topo pra pular direto pra um capítulo específico. O popup "
-        "pode ser arrastado pelo título, pra tirar ele do meio do caminho."));
-    html += QStringLiteral(
-        "<p align='center'>"
-        "<a href='zoom:/help/estatisticas/chemistry-dialog.png' style='text-decoration:none;'>"
-        "<img src=':/help/estatisticas/chemistry-dialog.png' width='%1'>"
-        "<br><span style='font-size:11px;color:%2;'>%3</span>"
-        "</a>"
-        "</p>"
-    ).arg(QString::number(kStatsChemistryDialogThumbWidth), Theme::textMuted(), tr("Clique para expandir"));
+    step(3, tr("Quem aparece onde."),
+         tr("Uma linha por personagem, alinhada com a lombada: cada bolinha é um capítulo em que ele aparece, e quanto maior "
+            "a bolinha, mais cenas daquele capítulo ele ocupa. A porcentagem no fim é a parte das cenas do livro em que ele "
+            "está. Personagem sem foto ganha uma cor própria."));
+    para(tr("A presença vem da detecção automática pelo nome (e dos personagens marcados nas cenas). O filtro \"Território\" "
+            "mostra só quem é de um lugar. Clique num nome pra abrir a página dele."));
 
-    html += QStringLiteral("<p style='margin-bottom:4px;margin-top:12px;'><b>4- %1</b></p>")
-        .arg(tr("Ficha / documento."));
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
-        "Por último, o conteúdo real da ficha (ou do documento livre, se o personagem não usa "
-        "ficha estruturada) daquele personagem, exibido ali mesmo — sem precisar abrir a gaveta. "
-        "Só o texto: fotos que estejam dentro da ficha/doc não aparecem aqui (a foto do "
-        "personagem já está lá em cima). A área tem altura limitada e rola por dentro se o "
-        "conteúdo for grande."));
+    step(4, tr("Resumo e vínculos."),
+         tr("Embaixo, o maior capítulo, o menor e o que tem mais diálogo, e a lista de vínculos do projeto. Num roteiro, o resumo usa os números do roteiro."));
 
+    step(5, tr("A página do personagem."),
+         tr("O nome, a foto, em quantas cenas e capítulos ele aparece e quantas falas o detector de diálogos achou pra ele. "
+            "A seta no cabeçalho volta pra visão geral."));
+    html += helpImage(QStringLiteral("/help/estatisticas/character.png"), 560);
+    sub(tr("Na lombada."), tr("A lombada do livro de novo, agora só com ele: a altura de cada bloco é a parte das cenas do "
+                              "capítulo em que ele aparece."));
+    sub(tr("Situação."), tr("Quatro botões: Status (Feliz, Ferido, Morto, Desaparecido, Preso... ou um seu), Local, Origem e "
+                            "Está em. Clique pra escolher, ou em \"Limpar\". Se ele estiver como Morto ou Desaparecido e "
+                            "ainda aparecer em cenas, um aviso chama a atenção."));
+    sub(tr("Química."), tr("Com quem ele mais contracenou, ordenado por cenas em comum, capítulos em comum ou diálogos "
+                           "cruzados (o menu do lado escolhe). Clique num nome pra abrir só os diálogos entre os dois, com "
+                           "um menu pra pular pra um capítulo. Essa janela se arrasta pelo título."));
+    html += helpImage(QStringLiteral("/help/estatisticas/chemistry-dialog.png"), 480);
+    sub(tr("Vínculos e ficha."), tr("Os vínculos dele (que se criam na gaveta) e o texto da ficha ou do documento, ali "
+                                    "mesmo, sem abrir a gaveta."));
+
+    step(6, tr("Mover e redimensionar."),
+         tr("Arraste o painel pelo cabeçalho e puxe as bordas pra mudar o tamanho, que fica lembrado. Um clique duplo no "
+            "cabeçalho devolve o painel pro lugar."));
     return html;
 }
 
-// Conteúdo escrito pelo usuário em help-panel/additional-resources/immersive-sound/, montado aqui em HTML.
 QString HelpPanel::ambienceContent() const
 {
     QString html;
