@@ -883,7 +883,9 @@ QString HelpPanel::manuscriptsContent() const
              QStringLiteral("----"),
              tr("Ao fazer isso, o app cria uma nova cena automaticamente. Com isso, você pode gerar "
                 "novas cenas a qualquer momento no seu capítulo, sem atrapalhar o seu fluxo de "
-                "escrita."));
+                "escrita. Pelo mouse, o botão \"Nova cena\", logo depois do de novo capítulo na gaveta, faz "
+                "o mesmo: a cena nova começa onde o cursor está no texto (no meio de um parágrafo, ele é "
+                "dividido em dois). Se a linha da cena ficou no lugar errado, Ctrl+Z desfaz."));
 
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>5- %1</b><br>%2</p>")
         .arg(tr("Criar Manuscrito"),
@@ -1500,6 +1502,8 @@ QString HelpPanel::keyboardShortcutsContent() const
     html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
     html += row(QStringLiteral("Ctrl+S"), tr("Salvar o projeto."));
     html += row(QStringLiteral("Ctrl+Shift+N"), tr("Criar um novo capítulo no manuscrito ativo."));
+    html += row(QStringLiteral("----&nbsp;+&nbsp;Enter"), tr(
+        "Dividir o capítulo em cenas: quatro tracinhos (ou mais) sozinhos numa linha e Enter começam uma cena nova ali."));
     html += row(QStringLiteral("Ctrl+N"), tr("Criar um novo item na gaveta aberta no momento."));
     html += row(QStringLiteral("Shift+Page&nbsp;Down"), tr(
         "Ir para o próximo capítulo (ou próximo item da gaveta aberta)."));
@@ -1532,6 +1536,69 @@ QString HelpPanel::keyboardShortcutsContent() const
     html += row(QStringLiteral("Ctrl+-"), tr("Inserir um travessão (—) na posição do cursor."));
     html += QStringLiteral("</table>");
 
+    html += group(tr("Com um trecho selecionado no editor"));
+    html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("Ctrl+M"), tr("Marcar o trecho selecionado (abre a escolha da cor)."));
+    html += row(QStringLiteral("Ctrl+Shift+M"), tr("Marcar o trecho selecionado com um comentário."));
+    html += row(QStringLiteral("Ctrl+G"), tr("Marcar o trecho selecionado como gancho."));
+    html += row(QStringLiteral("Ctrl+Shift+G"), tr("Marcar o trecho selecionado como cumprimento de um gancho."));
+    html += row(QStringLiteral("Ctrl+Shift+L"), tr("Adicionar o trecho selecionado à memória."));
+    html += QStringLiteral("</table>");
+
+    html += group(tr("Roteiro"));
+    html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("Tab"), tr(
+        "Trocar o elemento da linha (Cena, Ação, Personagem, Diálogo...) para o próximo."));
+    html += row(QStringLiteral("Shift+Tab"), tr("Trocar o elemento da linha para o anterior."));
+    html += row(QStringLiteral("Enter"), tr(
+        "Abrir a linha seguinte já no elemento que costuma vir depois. Numa linha vazia, volta para Ação."));
+    html += QStringLiteral("</table>");
+
+    html += group(tr("Lousa"));
+    html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("?"), tr("Abrir a cola com todos os atalhos da Lousa."));
+    html += row(QStringLiteral("Ctrl+N"), tr("Post-it"));
+    html += row(QStringLiteral("Ctrl+T"), tr("Texto livre"));
+    html += row(QStringLiteral("Alt+C"), tr("Comentário"));
+    html += row(QStringLiteral("Ctrl+G"), tr("Imagem"));
+    html += row(QStringLiteral("Ctrl+H"), tr("Documento de uma gaveta"));
+    html += row(QStringLiteral("Ctrl+Shift+C"), tr("Personagem"));
+    html += row(QStringLiteral("Ctrl+F"), tr("Buscar um card"));
+    html += row(QStringLiteral("Ctrl+0"), tr("Ver tudo"));
+    html += row(QStringLiteral("F"), tr("Lista das áreas"));
+    html += row(tr("Shift+S (segurar)"), tr("Pincel: marca o que o mouse tocar"));
+    html += row(QStringLiteral("Ctrl+X · Ctrl+V"), tr("Recorta e cola onde está o mouse"));
+    html += row(QStringLiteral("Ctrl+] · Ctrl+["), tr("Adesivo pra frente / pra trás"));
+    html += row(QStringLiteral("Delete"), tr("Guarda na gaveta da lousa"));
+    html += row(QStringLiteral("Shift+Delete"), tr("Apaga de vez"));
+    html += row(QStringLiteral("Ctrl+Z · Ctrl+Y"), tr("Desfazer e refazer (até 50 vezes)."));
+    html += row(QStringLiteral("Ctrl+D"), tr("A área marcada vira uma gaveta"));
+    html += row(QStringLiteral("Ctrl+Shift+D"), tr("Todas as áreas viram gavetas"));
+    html += row(QStringLiteral("Esc"), tr("Cancela"));
+    html += QStringLiteral("</table>");
+
+    html += group(tr("Outline, Linha do tempo e Criador de Mundos"));
+    html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("← · →"), tr("No Outline: ir para o capítulo anterior ou o próximo."));
+    html += row(QStringLiteral("Esc"), tr("No Outline: fechar o cartão ou a leitura do capítulo."));
+    html += row(QStringLiteral("Ctrl+Enter"), tr(
+        "Ao preencher a Linha do tempo: salvar o evento e passar para o próximo."));
+    html += row(QStringLiteral("Esc"), tr(
+        "No Criador de Mundos: voltar um passo (ou largar o texto que você está escrevendo na página)."));
+    html += QStringLiteral("</table>");
+
+    html += group(tr("Só pelo teclado"));
+    html += QStringLiteral("<table cellspacing='0' cellpadding='0'>");
+    html += row(QStringLiteral("Tab · Shift+Tab"), tr(
+        "Passar pelos botões e campos. Na Lousa e no Mapa, também passa de card em card e de alfinete em alfinete."));
+    html += row(QStringLiteral("Enter"), tr("Abrir o card ou o alfinete escolhido."));
+    html += row(tr("Setas · Home · End"), tr("Andar pela grade de temas."));
+    html += row(QStringLiteral("Page&nbsp;Up · Page&nbsp;Down"), tr("Pular três fileiras de temas de uma vez."));
+    html += row(QStringLiteral("Enter"), tr("Aplicar o tema escolhido."));
+    html += row(tr("Espaço"), tr("Escolher o tema sem aplicar, como um clique."));
+    html += row(QStringLiteral("F"), tr("Favoritar ou desfavoritar o tema escolhido."));
+    html += QStringLiteral("</table>");
+
     return html;
 }
 
@@ -1548,12 +1615,15 @@ QString HelpPanel::markersContent() const
     html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
         "Pra criar um, selecione o trecho — o menu flutuante de seleção tem duas opções:"));
     html += QStringLiteral("<p style='margin-bottom:4px;'><b>%1</b><br>%2</p>")
-        .arg(tr("Marcador"),
+        .arg(tr("Marcador (Ctrl+M)"),
              tr("Só pinta o trecho com a cor escolhida, sem comentário."));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
-        .arg(tr("Marcador com comentário"),
+        .arg(tr("Marcador com comentário (Ctrl+Shift+M)"),
              tr("Pinta o trecho e abre um campo de texto pra você escrever uma nota sobre "
                 "ele."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
+        "Pelo teclado é mais rápido: selecione o trecho e aperte Ctrl+M (marcador) ou "
+        "Ctrl+Shift+M (com comentário). A mesma janela abre em cima da seleção."));
     html += QStringLiteral(
         "<p align='center'>"
         "<a href='zoom:/help/markers/select-menu.png' style='text-decoration:none;'>"
@@ -1645,7 +1715,7 @@ QString HelpPanel::ganchosContent() const
 
     step(1, tr("Marcar um gancho."),
          tr("Num capítulo ou numa cena do manuscrito, selecione o trecho que abre a ponta e escolha \"Marcar como "
-            "gancho\" no menu que aparece em cima da seleção. Se você estiver lendo o livro inteiro de uma vez, o "
+            "gancho\" no menu que aparece em cima da seleção (ou aperte Ctrl+G). Se você estiver lendo o livro inteiro de uma vez, o "
             "gancho fica no capítulo onde o trecho está. Fora do manuscrito (numa gaveta, numa ficha) a opção avisa "
             "que os Ganchos moram nos capítulos."));
     html += helpImage(QStringLiteral("/help/ganchos/mark.png"), 376);
@@ -1668,7 +1738,8 @@ QString HelpPanel::ganchosContent() const
             "lembrete."));
 
     step(3, tr("Cumprir um gancho."),
-         tr("Quando escrever o trecho que paga a ponta, selecione e escolha \"Cumprimento de gancho\". A lista "
+         tr("Quando escrever o trecho que paga a ponta, selecione e escolha \"Cumprimento de gancho\" (ou aperte "
+            "Ctrl+Shift+G). A lista "
             "mostra os ganchos em aberto, cada um com o capítulo onde nasceu, há quantos capítulos está esperando e "
             "o prazo, se tiver. Clique no que o trecho cumpre e o gancho é encerrado: o aviso diz \"Gancho "
             "cumprido\"."));
@@ -1842,8 +1913,8 @@ QString HelpPanel::memoriesContent() const
         "grudado no texto original), a Memória vira um cartão avulso, guardado à parte."));
 
     html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
-        "Pra criar uma, selecione o trecho no editor e escolha \"Adicionar à memória...\" no "
-        "menu flutuante de seleção."));
+        "Pra criar uma, selecione o trecho no editor e escolha \"Adicionar à memória\" no "
+        "menu flutuante de seleção, ou aperte Ctrl+Shift+L."));
     html += QStringLiteral(
         "<p align='center'>"
         "<a href='zoom:/help/memories/creation-menu.png' style='text-decoration:none;'>"

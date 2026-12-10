@@ -522,6 +522,10 @@ private:
     void changeSelectedImageWidth(int delta);
     void changeSelectedImageAlignment(int alignment);
     void detectScenesForPending();
+    // insertedAt >= 0: uma quebra nova abriu a cena desse índice — a cena nova
+    // entra ali e as seguintes levam título, resumo e marcador junto (sem isso,
+    // uma quebra no meio do capítulo deslocava os dados das cenas de baixo).
+    void detectScenesForPendingAt(int insertedAt);
     // Deriva a presença por CENA (docKey "...::scene:<id>") a partir de quem já
     // está confirmado/auto-marcado no capítulo inteiro + match de token na cena.
     // Sem popup de confirmação própria — a confirmação já aconteceu no capítulo.

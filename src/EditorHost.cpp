@@ -57,6 +57,16 @@ EditorHost::EditorHost(QTextEdit* editor, DocCache* cache, ProjectModel* model, 
     connect(m_flushTimer, &QTimer::timeout, this, &EditorHost::flushPendingEditorContent);
 
     if (m_editor) {
+        connect(m_editor->document(), &QTextDocument::contentsChange, this, [this](int pos, int removed, int added) {
+            if (m_loadingContent || (removed == 0 && added <= 1)) return;   // digitar uma letra não mexe em quebra
+            const int n = countBreaks();
+            if (n == m_breakCount - 1) {
+                const QTextBlock at = m_editor->document()->findBlock(pos);
+                m_removedBreakChapter = isBook() ? chapterAt(pos) : m_viewMode.chapterId;
+                m_removedBreakScene = sceneIndexAfterBreak(at);
+            }
+            m_breakCount = n;
+        });
         connect(m_editor, &QTextEdit::textChanged, this, &EditorHost::onEditorTextChanged);
         m_editor->installEventFilter(this);
         // rolar com a mão (roda, barra, teclas) cancela a rolagem guardada que ainda ia ser aplicada
@@ -140,12 +150,64 @@ bool EditorHost::tryConvertHrShortcut() {
     edit.insertHtml(QStringLiteral("<hr/><p></p>"));
     edit.endEditBlock();
     m_editor->setTextCursor(edit);
+    const int newScene = sceneIndexAfterBreak(edit.block().previous());
 
     // Sincroniza imediatamente (sem esperar o debounce de 200ms) e avisa MainWindow
     // para detectar cenas sem o delay adicional de 1,5s. Isso evita que o usuário
     // tente criar a mesma cena múltiplas vezes por falta de feedback.
     syncEditorToCache();
-    emit hrInserted(isBook() ? m_focusChapterId : m_viewMode.chapterId);
+    emit hrInserted(isBook() ? m_focusChapterId : m_viewMode.chapterId, newScene);
+    return true;
+}
+
+int EditorHost::sceneIndexAfterBreak(const QTextBlock& hrBlock) const {
+    if (!m_editor || !hrBlock.isValid()) return -1;
+    // Na cena aberta sozinha, a cena dela vem antes das quebras de dentro.
+    int index = (m_viewMode.type == SceneDoc && m_viewMode.sceneIndex >= 0) ? m_viewMode.sceneIndex : 0;
+    QTextBlock b = isBook() ? m_editor->document()->findBlock(scopeStart()) : m_editor->document()->begin();
+    for (; b.isValid() && b.blockNumber() < hrBlock.blockNumber(); b = b.next())
+        if (b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)) ++index;
+    return index + 1;
+}
+
+bool EditorHost::insertSceneBreakAtCursor() {
+    if (!m_editor || m_editor->isReadOnly()) return false;
+    const ViewModeType t = m_viewMode.type;
+    if (t != ChapterDoc && t != SceneDoc && t != BookDoc) return false;
+
+    QTextCursor c = m_editor->textCursor();
+    c.clearSelection();
+    // No livro, a abertura do capítulo é protegida: a quebra vai pro começo do texto dele.
+    if (isBook() && isSeamPosition(c.position())) {
+        c.setPosition(partStart(seamIndexAt(c.position())));
+        m_editor->setTextCursor(c);   // o escopo acompanha o cursor
+        c = m_editor->textCursor();
+    }
+
+    c.beginEditBlock();
+    // Leva o cursor ao começo do bloco que vai ficar logo DEPOIS da quebra:
+    // no meio do parágrafo ele é dividido; no fim de um parágrafo com texto
+    // nasce uma linha vazia pra continuar escrevendo (como no "----").
+    const QTextBlock blk = c.block();
+    const int inBlock = c.positionInBlock();
+    const int len = blk.length() - 1;
+    if (len > 0 && inBlock > 0) c.insertBlock();
+    // Mesma receita do roteiro (ScreenplayFormat::ensureSceneBreaks): o bloco
+    // de cima fica vazio e vira a quebra. Largura "variável" — com largura
+    // explícita o Qt grava <hr width="100%" /> e o separador de cenas só
+    // reconhece <hr> puro. O espaço em volta vem do SceneBreaks::applySpacing.
+    c.insertBlock();
+    QTextCursor hr(c.block().previous());
+    QTextBlockFormat f;
+    f.setProperty(QTextFormat::BlockTrailingHorizontalRulerWidth, QTextLength());
+    hr.setBlockFormat(f);
+    hr.setBlockCharFormat(QTextCharFormat());
+    c.endEditBlock();
+    m_editor->setTextCursor(c);
+    const int newScene = sceneIndexAfterBreak(c.block().previous());
+
+    syncEditorToCache();
+    emit hrInserted(isBook() ? m_focusChapterId : m_viewMode.chapterId, newScene);
     return true;
 }
 
@@ -670,6 +732,23 @@ void EditorHost::replaceContent(const QString& html) {
     m_editor->setUpdatesEnabled(true);
     emit contentLoaded();
     m_loadingContent = false;
+    m_breakCount = countBreaks();
+    m_removedBreakScene = -1;
+}
+
+int EditorHost::countBreaks() const {
+    if (!m_editor) return 0;
+    int n = 0;
+    for (QTextBlock b = m_editor->document()->begin(); b.isValid(); b = b.next())
+        if (b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)) ++n;
+    return n;
+}
+
+int EditorHost::takeRemovedBreakScene(const QString& chapterId) {
+    if (m_removedBreakScene < 0 || chapterId != m_removedBreakChapter) return -1;
+    const int i = m_removedBreakScene;
+    m_removedBreakScene = -1;
+    return i;
 }
 
 void EditorHost::normalizeRefAnchors() {

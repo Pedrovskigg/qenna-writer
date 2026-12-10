@@ -133,6 +133,33 @@ QPixmap circlePlusPixmap(const QColor& color, int size = 18) {
     return pm;
 }
 
+// "Nova cena": o nó da quebra de cena (um fio, a bolinha, outro fio).
+QPixmap sceneBreakPixmap(const QColor& color, int size = 18) {
+    const qreal dpr = 2.0;
+    QPixmap pm(QSize(size, size) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    QPen pen(color);
+    pen.setWidthF(1.6);
+    pen.setCapStyle(Qt::RoundCap);
+    p.setPen(pen);
+    const double cy = size / 2.0, cx = size / 2.0, r = size * 0.17;
+    p.drawLine(QPointF(1.5, cy), QPointF(cx - r - 2.0, cy));
+    p.drawLine(QPointF(cx + r + 2.0, cy), QPointF(size - 1.5, cy));
+    p.drawEllipse(QPointF(cx, cy), r, r);
+    return pm;
+}
+
+QString sceneButtonQss() {
+    return Theme::qss(QStringLiteral(
+        "QPushButton { background: transparent; color: %1; border: 1px solid %2; border-radius: @radius-control;"
+        " padding: 6px 12px; font-family: 'Lora','Crimson Text',serif; font-size: 13px; text-align: left; }"
+        "QPushButton:hover { background: %3; color: %4; }"))
+        .arg(Theme::textPrimary(), Theme::subtleBorder(), Theme::hoverOverlay(), Theme::textBright());
+}
+
 QString createButtonQss(const QString& accent) {
     const QColor c(accent);
     const QString bgStr = QStringLiteral("rgba(%1,%2,%3,%4)")
@@ -623,6 +650,18 @@ ManuscriptPanel::ManuscriptPanel(ProjectModel* model, QWidget* parent)
         emit newChapterRequested(activeManuscriptId());
     });
     actionLayout->addWidget(createChapterBtn);
+    // Nova cena: mais discreto, embaixo do capítulo (corta onde o cursor está).
+    auto* createSceneBtn = new QPushButton(actionBar);
+    m_createSceneBtn = createSceneBtn;
+    createSceneBtn->setCursor(Qt::PointingHandCursor);
+    createSceneBtn->setIconSize(QSize(18, 18));
+    createSceneBtn->setMinimumHeight(32);
+    createSceneBtn->setText(QStringLiteral("  ") + tr("Nova cena"));
+    createSceneBtn->setToolTip(newSceneTip());
+    createSceneBtn->setIcon(QIcon(sceneBreakPixmap(QColor(Theme::textMuted()), 18)));
+    createSceneBtn->setStyleSheet(sceneButtonQss());
+    connect(createSceneBtn, &QPushButton::clicked, this, &ManuscriptPanel::newSceneRequested);
+    actionLayout->addWidget(createSceneBtn);
     colLay->addWidget(actionBar);
 
     // Lista de capítulos --------------------------------------------------
@@ -1028,6 +1067,10 @@ void ManuscriptPanel::applyHeaderStyles() {
     if (m_createChapterBtn) {
         m_createChapterBtn->setStyleSheet(createButtonQss(Theme::accentDefault()));
         m_createChapterBtn->setIcon(QIcon(circlePlusPixmap(QColor(Theme::accentDefault()), 18)));
+    }
+    if (m_createSceneBtn) {
+        m_createSceneBtn->setStyleSheet(sceneButtonQss());
+        m_createSceneBtn->setIcon(QIcon(sceneBreakPixmap(QColor(Theme::textMuted()), 18)));
     }
     if (m_rail) {
         // Mesma cor da gaveta; só a linha separa o trilho da lista.
@@ -1721,6 +1764,8 @@ void ManuscriptPanel::rebuildHeader() {
     const bool bigButton = (m_style == Style::Classic || m_style == Style::Spine
                             || m_style == Style::Illustrated);
     m_actionBar->setVisible(bigButton && m_model && !activeManuscriptId().isEmpty());
+    // No roteiro cada INT./EXT. já vira cena sozinho.
+    if (m_createSceneBtn) m_createSceneBtn->setVisible(!isScript());
 }
 
 namespace {
@@ -1866,6 +1911,12 @@ void ManuscriptPanel::rebuildRail() {
     add->setIcon(QIcon(circlePlusPixmap(QColor(Theme::accentDefault()), 20)));
     add->setIconSize(QSize(20, 20));
     connect(add, &QToolButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
+    if (!isScript()) {
+        auto* scene = railBtn(QString(), newSceneTip());
+        scene->setIcon(QIcon(sceneBreakPixmap(QColor(Theme::textMuted()), 20)));
+        scene->setIconSize(QSize(20, 20));
+        connect(scene, &QToolButton::clicked, this, &ManuscriptPanel::newSceneRequested);
+    }
     auto* reader = railBtn(QString(), tr("Visualizar como e-reader (F8)"));
     reader->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/ereader.svg"),
         QColor(Theme::textMuted()), QColor(Theme::textBright()), QColor(Theme::textBright()), QSize(18, 18)));
@@ -2424,7 +2475,21 @@ void ManuscriptPanel::rebuildBody() {
     }
     if (partsActive() && m_style != Style::Mosaic && m_style != Style::Journey && !newStyle && reading.size() > 1)
         add(makeAddRow(tr("Nova parte"), QStringLiteral("addPart")));
-    if (compactAdd) add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
+    if (compactAdd) {
+        add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
+        if (QWidget* r = makeNewSceneRow()) add(r);
+    }
+}
+
+QString ManuscriptPanel::newSceneTip() const {
+    return tr("Nova cena onde está o cursor (---- + Enter)");
+}
+
+QWidget* ManuscriptPanel::makeNewSceneRow() {
+    if (isScript()) return nullptr;
+    QWidget* r = makeAddRow(tr("Nova cena"), QStringLiteral("addScene"));
+    r->setToolTip(newSceneTip());
+    return r;
 }
 
 QWidget* ManuscriptPanel::makeAddRow(const QString& text, const QString& kind) {
@@ -2445,6 +2510,7 @@ QWidget* ManuscriptPanel::makeAddRow(const QString& text, const QString& kind) {
     row->installEventFilter(this);
     connect(row, &QToolButton::clicked, this, [this, kind, row]() {
         if (kind == QStringLiteral("addChapter")) emit newChapterRequested(activeManuscriptId());
+        else if (kind == QStringLiteral("addScene")) emit newSceneRequested();
         else if (kind == QStringLiteral("addBook")) emit newManuscriptRequested();
         else askNewPart(row->mapToGlobal(QPoint(0, row->height())));
     });

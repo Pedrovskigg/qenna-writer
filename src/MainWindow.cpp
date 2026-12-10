@@ -1382,28 +1382,28 @@ void MainWindow::setupEditor()
     // seleção — um fade de saída ia parecer lerdeza).
     PanelMotion::installPopover(selectionPopup, Qt::BottomEdge);
     selectionPopup->beginGroup(tr("Formato"));
-    selBoldBtn = selectionPopup->addAction(QStringLiteral("bold.svg"), tr("Negrito"),
+    selBoldBtn = selectionPopup->addAction(QStringLiteral("bold.svg"), tr("Negrito (Ctrl+B)"),
         [this]() {
             const bool now = editor && editor->currentCharFormat().fontWeight() > QFont::Normal;
             setBold(!now);
             syncInlineFormatButtons();
         });
     selBoldBtn->setCheckable(true);
-    selItalicBtn = selectionPopup->addAction(QStringLiteral("italic.svg"), tr("Itálico"),
+    selItalicBtn = selectionPopup->addAction(QStringLiteral("italic.svg"), tr("Itálico (Ctrl+I)"),
         [this]() {
             const bool now = editor && editor->currentCharFormat().fontItalic();
             setItalic(!now);
             syncInlineFormatButtons();
         });
     selItalicBtn->setCheckable(true);
-    selUnderlineBtn = selectionPopup->addAction(QStringLiteral("underline.svg"), tr("Sublinhado"),
+    selUnderlineBtn = selectionPopup->addAction(QStringLiteral("underline.svg"), tr("Sublinhado (Ctrl+U)"),
         [this]() {
             const bool now = editor && editor->currentCharFormat().fontUnderline();
             setUnderline(!now);
             syncInlineFormatButtons();
         });
     selUnderlineBtn->setCheckable(true);
-    selStrikeBtn = selectionPopup->addAction(QStringLiteral("strikethrough.svg"), tr("Tachado"),
+    selStrikeBtn = selectionPopup->addAction(QStringLiteral("strikethrough.svg"), tr("Tachado (Ctrl+Shift+S)"),
         [this]() {
             const bool now = editor && editor->currentCharFormat().fontStrikeOut();
             setStrikethrough(!now);
@@ -1412,13 +1412,13 @@ void MainWindow::setupEditor()
     selStrikeBtn->setCheckable(true);
 
     selectionPopup->beginGroup(tr("Anotar"));
-    selectionPopup->addAction(QStringLiteral("marker.svg"), tr("Marcador"),
+    selectionPopup->addAction(QStringLiteral("marker.svg"), tr("Marcador (Ctrl+M)"),
         [this]() { openMarkerPickerForSelection(/*withComment=*/false); });
-    selectionPopup->addAction(QStringLiteral("marker-comment.svg"), tr("Marcador com comentário"),
+    selectionPopup->addAction(QStringLiteral("marker-comment.svg"), tr("Marcador com comentário (Ctrl+Shift+M)"),
         [this]() { openMarkerPickerForSelection(/*withComment=*/true); });
-    selectionPopup->addAction(QStringLiteral("gancho.svg"), tr("Marcar como gancho"),
+    selectionPopup->addAction(QStringLiteral("gancho.svg"), tr("Marcar como gancho (Ctrl+G)"),
         [this]() { markSelectionAsGancho(); });
-    selectionPopup->addAction(QStringLiteral("gancho-cumprir.svg"), tr("Cumprimento de gancho"),
+    selectionPopup->addAction(QStringLiteral("gancho-cumprir.svg"), tr("Cumprimento de gancho (Ctrl+Shift+G)"),
         [this]() { fulfillGanchoFromSelection(); });
     selectionPopup->addAction(QStringLiteral("glossary.svg"), tr("Adicionar ao Glossário"),
         [this]() {
@@ -1440,7 +1440,7 @@ void MainWindow::setupEditor()
         [this]() { createDocFromSelection(); });
     selectionPopup->addAction(QStringLiteral("leftbar/timeline.svg"), tr("Criar evento da linha do tempo..."),
         [this]() { createTimelineEventFromSelection(); });
-    selectionPopup->addAction(QStringLiteral("elements/heart.svg"), tr("Adicionar à memória..."),
+    selectionPopup->addAction(QStringLiteral("elements/heart.svg"), tr("Adicionar à memória (Ctrl+Shift+L)"),
         [this]() { addSelectionToMemory(); });
     selectionPopup->addAction(QStringLiteral("construtor.svg"), tr("Salvar como menção ao sistema..."),
         [this]() { addSelectionToConstrutorMention(); });
@@ -1748,11 +1748,11 @@ void MainWindow::setupEditor()
     // hrInserted: atalho ---- disparado — sincroniza cenas imediatamente (sem o delay
     // de 1,5s do sceneDetectTimer) e exibe toast visual para que o usuário saiba que
     // a nova cena foi criada.
-    connect(editorHost, &EditorHost::hrInserted, this, [this](const QString& chId) {
+    connect(editorHost, &EditorHost::hrInserted, this, [this](const QString& chId, int newSceneIndex) {
         sceneDetectTimer->stop();
         const Chapter* chBefore = projectModel->findChapter(chId);
         const int sizeBefore = chBefore ? chBefore->scenes.size() : 0;
-        detectScenesForPending();
+        detectScenesForPendingAt(newSceneIndex);
 
         // Toast "Nova cena" flutuante sobre o editor
         if (editorContainer) {
@@ -1788,7 +1788,8 @@ void MainWindow::setupEditor()
             const Chapter* chAfter = projectModel->findChapter(chId);
             const int sizeAfter = chAfter ? chAfter->scenes.size() : 0;
             if (chAfter && sizeAfter > sizeBefore && sizeAfter > 0) {
-                const int newIndex = sizeAfter - 1;
+                // a cena que começa na quebra nova (no meio do capítulo não é a última)
+                const int newIndex = (newSceneIndex > 0 && newSceneIndex < sizeAfter) ? newSceneIndex : sizeAfter - 1;
                 QString title = tr("Cena %1").arg(newIndex + 1);
                 QString marker, summary;
                 bool optOut = false;
@@ -4288,6 +4289,16 @@ void MainWindow::setupEditor()
         for (auto it = map.cbegin(); it != map.cend(); ++it) h.insert(it.key(), it.value().toDouble());
         manuscriptPanel->setVisitedProgress(h);
     });
+    // "Nova cena" da gaveta: o mesmo "----", no ponto do cursor do editor.
+    connect(manuscriptPanel, &ManuscriptPanel::newSceneRequested, this, [this]() {
+        if (!editorHost || !editor || projectModel->isScreenplay()) return;
+        if (!editorHost->insertSceneBreakAtCursor()) {
+            showEditorToast(tr("Abra um capítulo e ponha o cursor onde a cena nova começa."), 2600);
+            return;
+        }
+        editor->setFocus();
+        editor->ensureCursorVisible();
+    });
     connect(manuscriptPanel, &ManuscriptPanel::newChapterRequested, this, [this](const QString& manuscriptId) {
         QString msId = manuscriptId;
         if (msId.isEmpty()) {
@@ -5112,6 +5123,28 @@ void MainWindow::setupToolbar()
         setStrikethrough(editor && !editor->currentCharFormat().fontStrikeOut());
         syncInlineFormatButtons();
     });
+    // Marcador pelo teclado (ideia do Pe, 09/12/2026): seleciona, Ctrl+M, e a janela do
+    // marcador abre em cima do trecho, a mesma da barrinha da seleção. Só com o foco no texto,
+    // pra não marcar o editor enquanto a pessoa digita em outro painel.
+    // Gancho e memória pelo mesmo caminho (também pedido do Pe): Ctrl+G, Ctrl+Shift+G, Ctrl+Shift+L.
+    auto selectionKey = [this](const QString& keys, std::function<void()> action) {
+        auto* sc = new QShortcut(QKeySequence(keys), this);
+        connect(sc, &QShortcut::activated, this, [this, action]() {
+            if (!editor || QApplication::focusWidget() != editor) return;
+            if (!editor->textCursor().hasSelection()) {
+                showEditorToast(tr("Selecione um trecho do texto primeiro."), 2200);
+                return;
+            }
+            if (selectionPopup) selectionPopup->hide();
+            action();
+        });
+    };
+    selectionKey(QStringLiteral("Ctrl+M"),       [this]() { openMarkerPickerForSelection(false); });
+    selectionKey(QStringLiteral("Ctrl+Shift+M"), [this]() { openMarkerPickerForSelection(true); });
+    selectionKey(QStringLiteral("Ctrl+G"),       [this]() { markSelectionAsGancho(); });
+    selectionKey(QStringLiteral("Ctrl+Shift+G"), [this]() { fulfillGanchoFromSelection(); });
+    selectionKey(QStringLiteral("Ctrl+Shift+L"), [this]() { addSelectionToMemory(); });
+
     auto* emDashShortcut = new QShortcut(QKeySequence(QStringLiteral("Ctrl+-")), this);
     connect(emDashShortcut, &QShortcut::activated, this, [this]() {
         if (editor) editor->textCursor().insertText(QStringLiteral("—"));
@@ -6812,6 +6845,11 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 
 void MainWindow::detectScenesForPending()
 {
+    detectScenesForPendingAt(-1);
+}
+
+void MainWindow::detectScenesForPendingAt(int insertedAt)
+{
     if (sceneDetectKey.isEmpty()) return;
     const QStringList parts = sceneDetectKey.split(QLatin1Char(':'));
     if (parts.size() < 3) return;
@@ -6819,7 +6857,40 @@ void MainWindow::detectScenesForPending()
     const Chapter* ch = projectModel->findChapter(chId);
     if (!ch) return;
     const QString html = docCache->get(sceneDetectKey);
-    QList<Scene> scenes = ProjectModel::buildScenesFromHtml(html, ch->scenes);
+    QList<Scene> scenes;
+    const int segments = SceneUtils::countSceneDelimiters(html) + 1;
+    if (insertedAt > 0 && ch->scenes.size() >= 2 && segments == ch->scenes.size() + 1
+        && insertedAt < segments) {
+        // A quebra nova entrou no meio: a cena nova nasce ali, as de baixo descem uma casa.
+        scenes = ch->scenes;
+        Scene fresh;
+        fresh.id = ProjectModel::uid();
+        scenes.insert(insertedAt, fresh);
+        for (int i = 0; i < scenes.size(); ++i) {
+            Scene& s = scenes[i];
+            // título automático ("Cena 3") acompanha a posição nova
+            const int before = (i < insertedAt) ? i : i - 1;
+            if (i == insertedAt || (i > insertedAt && s.title == tr("Cena %1").arg(before + 1)))
+                s.title = tr("Cena %1").arg(i + 1);
+            s.order = i;
+        }
+    } else if (insertedAt < 0 && ch->scenes.size() >= 3 && segments == ch->scenes.size() - 1) {
+        // Uma quebra sumiu (apagada ou Ctrl+Z): sai a cena de depois dela, não a última.
+        const int gone = editorHost ? editorHost->takeRemovedBreakScene(chId) : -1;
+        if (gone >= 1 && gone < ch->scenes.size()) {
+            scenes = ch->scenes;
+            scenes.removeAt(gone);
+            for (int i = 0; i < scenes.size(); ++i) {
+                Scene& s = scenes[i];
+                if (i >= gone && s.title == tr("Cena %1").arg(i + 2)) s.title = tr("Cena %1").arg(i + 1);
+                s.order = i;
+            }
+        } else {
+            scenes = ProjectModel::buildScenesFromHtml(html, ch->scenes);
+        }
+    } else {
+        scenes = ProjectModel::buildScenesFromHtml(html, ch->scenes);
+    }
     // Roteiro: o nome da cena é o cabeçalho dela ("INT. LANCHONETE - NOITE").
     if (projectModel->isScreenplay()) {
         const QStringList segs = SceneUtils::splitHtmlIntoScenes(html);

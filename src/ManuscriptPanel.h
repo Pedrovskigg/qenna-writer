@@ -60,6 +60,8 @@ public:
     };
 
     explicit ManuscriptPanel(ProjectModel* model, QWidget* parent = nullptr);
+    // Troca de estilo pelo índice do enum (o teste QENNA_SMOKE_SCENEBTN fotografa todos).
+    void setStyleIndex(int index) { if (index >= 0 && index <= int(Style::Frames)) setStyle(Style(index)); }
 
     void open();
     void closePanel();
@@ -103,6 +105,8 @@ signals:
     void chapterActivated(QString manuscriptId, QString chapterId);
     void sceneActivated(QString manuscriptId, QString chapterId, int sceneIndex);
     void newChapterRequested(QString manuscriptId);
+    // "Nova cena" (09/12/2026): a quebra de cena onde o cursor está no editor.
+    void newSceneRequested();
     void newManuscriptRequested();
     void renameManuscriptRequested(QString manuscriptId);
     void deleteManuscriptRequested(QString manuscriptId);
@@ -205,6 +209,9 @@ private:
     QWidget* makeListSceneRow(const Chapter& c, int sceneIdx, const QColor& partColor);
     QWidget* makePartHeader(const ManuscriptPart& part, int chapterCount, int words);
     QWidget* makeAddRow(const QString& text, const QString& kind);
+    // Linha "+ Nova cena" ao lado do "+ Novo capítulo" (nullptr no roteiro).
+    QWidget* makeNewSceneRow();
+    QString newSceneTip() const;
     QWidget* wrapInPart(QWidget* row, const QColor& partColor);
     QWidget* makeStatusDot(const Chapter& c);
     QWidget* makeVariationBadge(const Chapter& c, int sceneIdx);
@@ -363,6 +370,7 @@ private:
     QToolButton* m_addMsBtn = nullptr;
     QWidget* m_actionBar = nullptr;
     QPushButton* m_createChapterBtn = nullptr;
+    QPushButton* m_createSceneBtn = nullptr;
     QList<QToolButton*> m_headerIconBtns;
     QWidget* m_rail = nullptr;
     QVBoxLayout* m_railLayout = nullptr;

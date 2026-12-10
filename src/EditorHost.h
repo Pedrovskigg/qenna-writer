@@ -103,6 +103,14 @@ public:
     // No livro: a quebra de cena k (contada no livro todo) é a quebra local de qual capítulo.
     int bookBreakLocal(int breakIndex, QString* chapterId) const;
 
+    // Botão "Nova cena" da gaveta (09/12/2026, pedido do Pe): a mesma quebra do
+    // "----", posta onde o cursor está (no meio de um parágrafo, ele é dividido).
+    // false = o editor não está num capítulo (gaveta, nada aberto, só leitura).
+    bool insertSceneBreakAtCursor();
+    // Uma quebra de cena foi apagada (ou desfeita) nesse capítulo: devolve o
+    // índice da cena que sumiu (a de depois da quebra) e esquece; -1 = nenhuma.
+    int takeRemovedBreakScene(const QString& chapterId);
+
     // Variação da cena ativa. Operam quando viewMode é SceneDoc.
     QString createVariationForCurrentScene(const QString& label = QString());
     bool switchVariationForCurrentScene(const QString& variationId);
@@ -116,7 +124,9 @@ signals:
     void historyChanged();    // Voltar/Avançar ficaram (in)disponíveis
     void contentFlushed(QString key);
     void contentLoaded();
-    void hrInserted(QString chapterId); // atalho ---- confirmado; dispara sync imediato
+    // atalho ---- (ou o botão Nova cena) confirmado; dispara sync imediato.
+    // newSceneIndex = índice, no capítulo, da cena que começa depois da quebra nova.
+    void hrInserted(QString chapterId, int newSceneIndex);
     // No livro: o cursor passou pra outro capítulo (o escopo das ferramentas mudou).
     void scopeChanged(QString previousChapterId);
     // No livro: um capítulo foi gravado; doc é ele sozinho (pros marcadores).
@@ -134,6 +144,8 @@ private:
     void normalizeRefAnchors();
     QString hydrateFromModel(const ViewMode& vm) const;
     bool tryConvertHrShortcut();
+    // Índice da cena que começa logo depois da quebra hrBlock (no capítulo).
+    int sceneIndexAfterBreak(const QTextBlock& hrBlock) const;
     bool tryPasteClean();
     struct Spot { int cursor = 0; int anchor = 0; int scroll = 0; };
     static QString spotKey(const ViewMode& vm);
@@ -188,6 +200,12 @@ private:
     QTimer* m_flushTimer;
     QString m_projectRoot;
     bool m_loadingContent = false;
+    // Quebras de cena no documento, pra saber QUAL foi apagada (a detecção de
+    // cenas só vê a contagem e, sem isso, jogava fora os dados da última cena).
+    int m_breakCount = 0;
+    QString m_removedBreakChapter;
+    int m_removedBreakScene = -1;
+    int countBreaks() const;
     QHash<QString, Spot> m_spots;
     QVector<ViewMode> m_back, m_forward;
     QVector<ViewMode> m_open;      // as abas

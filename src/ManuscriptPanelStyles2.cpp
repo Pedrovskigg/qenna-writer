@@ -386,15 +386,30 @@ QWidget* ManuscriptPanel::makeCoverBlock(bool large, const RowInk& ink) {
 }
 
 QWidget* ManuscriptPanel::makeDashedNewChapter(const QColor& color) {
-    auto* b = new QPushButton(QStringLiteral("＋  ") + (isScript() ? tr("Nova sequência") : tr("Novo capítulo")), m_bottom);
-    b->setCursor(Qt::PointingHandCursor);
-    b->setStyleSheet(Theme::qss(QStringLiteral(
+    const QString qss = Theme::qss(QStringLiteral(
         "QPushButton { color: %1; background: transparent; border: 1px dashed %2; border-radius: @radius-control;"
         " padding: 7px 10px; font-size: 12.5px; }"
         "QPushButton:hover { background: %3; }"))
-        .arg(css(color), css(alpha(color, 0.55)), css(alpha(color, 0.14))));
+        .arg(css(color), css(alpha(color, 0.55)), css(alpha(color, 0.14)));
+    auto* b = new QPushButton(QStringLiteral("＋  ") + (isScript() ? tr("Nova sequência") : tr("Novo capítulo")), m_bottom);
+    b->setCursor(Qt::PointingHandCursor);
+    b->setStyleSheet(qss);
     connect(b, &QPushButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
-    return b;
+    if (isScript()) return b;
+    // Nova cena, do mesmo jeito, embaixo (lado a lado não cabe no Encadernado)
+    auto* w = new QWidget(m_bottom);
+    auto* l = new QVBoxLayout(w);
+    l->setContentsMargins(0, 0, 0, 0);
+    l->setSpacing(6);
+    b->setParent(w);
+    auto* sc = new QPushButton(QStringLiteral("＋  ") + tr("Nova cena"), w);
+    sc->setCursor(Qt::PointingHandCursor);
+    sc->setToolTip(newSceneTip());
+    sc->setStyleSheet(qss);
+    connect(sc, &QPushButton::clicked, this, &ManuscriptPanel::newSceneRequested);
+    l->addWidget(b);
+    l->addWidget(sc);
+    return w;
 }
 
 // ============================================================ Seleção de capítulo
@@ -1485,6 +1500,7 @@ void ManuscriptPanel::buildLayersView() {
         wireRow(r, QStringLiteral("chapter"), chId);
     }
     add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
+    if (QWidget* sr = makeNewSceneRow()) add(sr);
 }
 
 // ============================================================ Comando
@@ -1790,6 +1806,7 @@ void ManuscriptPanel::buildCommandView() {
         add(w);
     } else if (q.isEmpty()) {
         add(makeAddRow((isScript() ? tr("Nova sequência") : tr("Novo capítulo")), QStringLiteral("addChapter")));
+        if (QWidget* sr = makeNewSceneRow()) add(sr);
     }
     if (m_cmdKb >= m_cmdVis.size()) m_cmdKb = m_cmdVis.isEmpty() ? -1 : 0;
 }
@@ -2042,6 +2059,13 @@ void ManuscriptPanel::buildBottomNew() {
         }
         l->addWidget(count);
         l->addStretch(1);
+        if (!isScript()) {
+            auto* sc = textButton(QStringLiteral("＋ ") + tr("Nova cena"), w, tcol(Theme::textMuted()), tcol(Theme::textBright()), 12);
+            sc->setToolTip(newSceneTip());
+            connect(sc, &QToolButton::clicked, this, &ManuscriptPanel::newSceneRequested);
+            l->addWidget(sc);
+            l->addSpacing(6);
+        }
         auto* add = textButton(QStringLiteral("＋ ") + (isScript() ? tr("Nova sequência") : tr("Novo capítulo")), w, accent, tcol(Theme::textBright()), 12);
         connect(add, &QToolButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
         l->addWidget(add);
@@ -2120,13 +2144,24 @@ void ManuscriptPanel::buildBottomNew() {
         l->addWidget(dots);
         l->addWidget(arrow(QStringLiteral("›"), 1));
         l->addStretch(1);
+        const QString pillQss = QStringLiteral(
+            "QToolButton { color: rgba(255,255,255,0.9); background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"
+            " border-radius: 11px; padding: 3px 8px; font-size: 11.5px; }"
+            "QToolButton:hover { background: rgba(255,255,255,0.14); }");
+        if (!isScript()) {
+            l->setSpacing(6);
+            auto* sc = new QToolButton(w);
+            sc->setText(QStringLiteral("＋ ") + tr("cena"));
+            sc->setToolTip(newSceneTip());
+            sc->setCursor(Qt::PointingHandCursor);
+            sc->setStyleSheet(pillQss);
+            connect(sc, &QToolButton::clicked, this, &ManuscriptPanel::newSceneRequested);
+            l->addWidget(sc);
+        }
         auto* nw = new QToolButton(w);
         nw->setText(QStringLiteral("＋ ") + tr("capítulo"));
         nw->setCursor(Qt::PointingHandCursor);
-        nw->setStyleSheet(QStringLiteral(
-            "QToolButton { color: rgba(255,255,255,0.9); background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.3);"
-            " border-radius: 11px; padding: 3px 10px; font-size: 11.5px; }"
-            "QToolButton:hover { background: rgba(255,255,255,0.14); }"));
+        nw->setStyleSheet(pillQss);
         connect(nw, &QToolButton::clicked, this, [this]() { emit newChapterRequested(activeManuscriptId()); });
         l->addWidget(nw);
         m_bottomLayout->addWidget(w);

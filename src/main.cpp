@@ -59,6 +59,10 @@
 #include <QFile>
 #include <QTextStream>
 #include <QKeyEvent>
+#include "ManuscriptPanel.h"
+#include "EditorHost.h"
+#include "ProjectModel.h"
+#include <QTextBlock>
 
 namespace {
 
@@ -805,6 +809,121 @@ void runStatsSmoke(const QString &dir)
     });
 }
 
+// QENNA_SMOKE_SCENEBTN=<pasta>: com um projeto que abre sozinho, abre um capítulo com
+// cenas, corta cenas pelo botão "Nova cena" em quatro pontos (meio, fim e começo de
+// parágrafo, linha vazia), confere se os dados das cenas seguem o texto e fotografa
+// a gaveta de manuscrito em todos os estilos.
+void runSceneBtnSmoke(const QString &dir)
+{
+    QTimer::singleShot(9000, qApp, [dir]() {
+        QDir().mkpath(dir);
+        auto log = std::make_shared<QStringList>();
+        auto flush = [dir, log]() {
+            QFile f(dir + QStringLiteral("/scene.txt"));
+            if (f.open(QIODevice::WriteOnly | QIODevice::Text)) { QTextStream ts(&f); ts << log->join(QLatin1Char('\n')); }
+        };
+        ManuscriptPanel *panel = nullptr; EditorHost *host = nullptr; ProjectModel *model = nullptr;
+        for (QWidget *w : QApplication::topLevelWidgets()) {
+            if (!panel) panel = w->findChild<ManuscriptPanel *>();
+            if (!host) host = w->findChild<EditorHost *>();
+            if (!model) model = w->findChild<ProjectModel *>();
+        }
+        if (!panel || !host || !model) { *log << QStringLiteral("faltou peça"); flush(); qInfo("smoke: fim"); return; }
+        model->setShowScenePopupOnHr(false);
+        QString chId, msId;
+        for (const Chapter &c : model->chapters())
+            if (c.scenes.size() >= 2) { chId = c.id; msId = c.manuscriptId; break; }
+        if (chId.isEmpty()) { *log << QStringLiteral("nenhum capítulo com cenas"); flush(); qInfo("smoke: fim"); return; }
+        for (int i = 0; i < model->findChapter(chId)->scenes.size(); ++i)
+            model->updateSceneTitle(chId, i, QStringLiteral("S%1").arg(i));
+        QMetaObject::invokeMethod(panel, "chapterActivated", Q_ARG(QString, msId), Q_ARG(QString, chId));
+
+        auto dump = [log, model, host, chId](const QString &tag) {
+            const Chapter *c = model->findChapter(chId);
+            QStringList t;
+            if (c) for (const Scene &sc : c->scenes) t << sc.title;
+            int hrs = 0, empties = 0;
+            QTextDocument *d = host->editor()->document();
+            for (QTextBlock b = d->begin(); b.isValid(); b = b.next()) {
+                if (b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)) ++hrs;
+                else if (b.text().trimmed().isEmpty()) ++empties;
+            }
+            const QTextBlock cb = host->editor()->textCursor().block();
+            *log << QStringLiteral("[%1] cenas=%2 (%3) | quebras=%4 vazios=%5 | cursor no bloco %6: \"%7\" | antes: %8")
+                .arg(tag).arg(t.size()).arg(t.join(QStringLiteral(", "))).arg(hrs).arg(empties)
+                .arg(cb.blockNumber()).arg(cb.text().left(30))
+                .arg(cb.previous().blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)
+                     ? QStringLiteral("QUEBRA") : QStringLiteral("\"") + cb.previous().text().left(30) + QStringLiteral("\""));
+        };
+        // põe o cursor no n-ésimo parágrafo com texto (contado do começo), na posição pedida
+        auto place = [host](int nth, int where /*0 começo, 1 meio, 2 fim, 3 linha vazia nova*/) {
+            QTextEdit *ed = host->editor();
+            int seen = 0;
+            for (QTextBlock b = ed->document()->begin(); b.isValid(); b = b.next()) {
+                if (b.text().trimmed().size() < 20) continue;
+                if (seen++ < nth) continue;
+                QTextCursor c(b);
+                if (where == 1) c.setPosition(b.position() + b.length() / 2);
+                else if (where >= 2) c.movePosition(QTextCursor::EndOfBlock);
+                if (where == 3) c.insertBlock();
+                ed->setTextCursor(c);
+                return true;
+            }
+            return false;
+        };
+        QTimer::singleShot(2500, qApp, [=]() {
+            dump(QStringLiteral("antes"));
+            const char *names[] = { "meio", "fim", "comeco", "vazio" };
+            const int where[] = { 1, 2, 0, 3 };
+            for (int k = 0; k < 4; ++k) {
+                place(1 + k * 2, where[k]);
+                QMetaObject::invokeMethod(panel, "newSceneRequested");
+                QCoreApplication::processEvents();
+                dump(QString::fromLatin1(names[k]));
+            }
+            host->editor()->undo();
+            QTimer::singleShot(4000, qApp, [=]() {
+                dump(QStringLiteral("depois de 1 Ctrl+Z"));
+                // Backspace logo depois da quebra que abre a cena "S2": a S2 some, a S3 fica
+                const Chapter *c = model->findChapter(chId);
+                int target = -1;
+                if (c) for (int i = 1; i < c->scenes.size(); ++i) if (c->scenes.at(i).title == QStringLiteral("S2")) target = i;
+                int j = 0;
+                for (QTextBlock b = host->editor()->document()->begin(); b.isValid() && target > 0; b = b.next()) {
+                    if (!b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)) continue;
+                    if (++j == target) {
+                        host->editor()->setTextCursor(QTextCursor(b.next()));
+                        host->editor()->setFocus();
+                        QKeyEvent kp(QEvent::KeyPress, Qt::Key_Backspace, Qt::NoModifier);
+                        QApplication::sendEvent(host->editor(), &kp);
+                        break;
+                    }
+                }
+            });
+            QTimer::singleShot(8500, qApp, [=]() {
+                dump(QStringLiteral("depois do Backspace na quebra da S2"));
+                // fora de capítulo: o botão só avisa
+                host->disable();
+                QMetaObject::invokeMethod(panel, "newSceneRequested");
+                *log << QStringLiteral("sem capítulo aberto: ok (aviso)");
+                flush();
+                QMetaObject::invokeMethod(panel, "chapterActivated", Q_ARG(QString, msId), Q_ARG(QString, chId));
+                panel->open();
+                auto idx = std::make_shared<int>(0);
+                auto *timer = new QTimer(qApp);
+                timer->setInterval(900);
+                QObject::connect(timer, &QTimer::timeout, qApp, [=]() {
+                    if (*idx > 0) panel->grab().save(dir + QStringLiteral("/style-%1.png").arg(*idx - 1, 2, 10, QLatin1Char('0')));
+                    if (*idx > 31) { timer->stop(); qInfo("smoke: fim"); return; }
+                    panel->setStyleIndex(*idx);
+                    ++*idx;
+                });
+                timer->start();
+            });
+        });
+    });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -1052,6 +1171,7 @@ int main(int argc, char *argv[])
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELLUI")) runSpellUiSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELLUI"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELL")) runSpellSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELL"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_STATS")) runStatsSmoke(qEnvironmentVariable("QENNA_SMOKE_STATS"));
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_SCENEBTN")) runSceneBtnSmoke(qEnvironmentVariable("QENNA_SMOKE_SCENEBTN"));
 #ifdef Q_OS_LINUX
     // Teste da atualização pelo .deb (linux-build.yml): QENNA_TEST_DEB_UPDATE=
     // <arquivo.deb> instala esse .deb como se fosse a versão nova baixada.
