@@ -69,6 +69,8 @@ public:
     bool tipsRunning() const;
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void closeRequested();
     // sceneIndex < 0 = o capítulo inteiro.
     void openRequested(QString manuscriptId, QString chapterId, int sceneIndex);

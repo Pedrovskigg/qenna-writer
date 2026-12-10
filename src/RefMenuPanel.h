@@ -116,6 +116,8 @@ public:
     void openMemoryInRef(const MemoriesStore::Memory& mem);
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void geometryChanged();
     void selectedKeyChanged(QString cacheKey);
 

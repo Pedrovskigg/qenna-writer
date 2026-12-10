@@ -31,6 +31,11 @@ public:
     void openNear(const QRect& anchorGlobal, Qt::Edge barSide = Qt::TopEdge);
     void openTopic(const QString& id);   // abre direto num tópico (o "?" de outra janela)
 
+protected:
+    void hideEvent(QHideEvent* e) override;
+
+public:
+
 signals:
     // "Fazer o passeio guiado" no Comece aqui (OnboardingTour, 07/12/2026).
     void tourRequested();
@@ -100,6 +105,7 @@ private:
     QString criadorSystemsContent() const;
     QString criadorMapContent() const;
     QString lousaContent() const;
+    QString screenplayContent() const;
     QString bondsContent() const;
     QString worldMapContent() const;
     QString fantasyMapContent() const;

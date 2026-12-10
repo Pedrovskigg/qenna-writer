@@ -73,6 +73,7 @@ public:
         hide();
     }
     QRect hole;        // vazio = escurece tudo
+    QRect area;        // vazio = o host inteiro escurece; senão só esta parte (cantos redondos)
     QList<QRect> clear;   // painéis abertos durante o passeio: sem sombra, sem anel
     QRect cardRect;    // pra sombra
     qreal pulse = 0.0;
@@ -83,7 +84,8 @@ protected:
         QPainter p(this);
         p.setRenderHint(QPainter::Antialiasing);
         QPainterPath dim;
-        dim.addRect(QRectF(rect()));
+        if (area.isNull()) dim.addRect(QRectF(rect()));
+        else dim.addRoundedRect(QRectF(area), panelRadius(), panelRadius());
         if (!hole.isNull()) {
             QPainterPath h;
             h.addRoundedRect(QRectF(hole), 9, 9);
@@ -249,6 +251,11 @@ OnboardingTour::OnboardingTour(QWidget* host, const QStringList& sections, const
     m_text->setObjectName(QStringLiteral("tourText"));
     m_text->setWordWrap(true);
     m_text->setTextFormat(Qt::RichText);
+    m_text->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
+    m_text->setOpenExternalLinks(false);
+    connect(m_text, &QLabel::linkActivated, this, [this](const QString& href) {
+        if (href == QLatin1String("qenna-help")) openHelp();
+    });
     lay->addWidget(m_text);
 
     m_actionRow = new QWidget(m_card);
@@ -378,6 +385,40 @@ void OnboardingTour::startTour()
     const int first = nextShown(0, +1);
     if (first < 0) { close(true); return; }
     go(Tour, first);
+}
+
+namespace {
+std::function<void(const QString&)>& helpOpener()
+{
+    static std::function<void(const QString&)> f;
+    return f;
+}
+} // namespace
+
+void OnboardingTour::setHelpOpener(std::function<void(const QString&)> open)
+{
+    helpOpener() = std::move(open);
+}
+
+QString OnboardingTour::helpNote() const
+{
+    if (m_helpTopic.isEmpty() || !helpOpener()) return QString();
+    const QString link = QStringLiteral("<a href='qenna-help' style='color:%1;text-decoration:none;font-weight:600;'>%2</a>")
+                             .arg(Theme::accentDefault(), tr("Painel de Ajuda"));
+    return QStringLiteral("<br><br>") + tr("Caso ainda tenha dúvidas, você pode consultar a documentação de ajuda completa no %1.").arg(link);
+}
+
+void OnboardingTour::openHelp()
+{
+    const QString topic = m_helpTopic;
+    const auto open = helpOpener();
+    close(true);   // apaga o passeio (deleteLater): nada de this daqui pra baixo
+    if (open) open(topic);
+}
+
+void OnboardingTour::stop()
+{
+    if (m_state != Idle) close(false);
 }
 
 void OnboardingTour::setSkipTip(const QString& tip)
@@ -514,7 +555,7 @@ void OnboardingTour::refresh(bool force)
         m_where->setText(tr("%1 · %2 de %3").arg(m_sections.value(s.section)).arg(k).arg(inSec));
         m_where->show();
         m_title->setText(s.title);
-        m_text->setText(text);
+        m_text->setText(lastOn ? text + helpNote() : text);
         m_text->show();
         if (s.todo.isEmpty()) {
             m_actionRow->hide();
@@ -553,7 +594,7 @@ void OnboardingTour::refresh(bool force)
         m_pips->hide();
         m_where->hide();
         m_title->setText(tr("Pronto, é isso"));
-        m_text->setText(m_endText);
+        m_text->setText(m_endText + helpNote());
         m_text->show();
         m_actionRow->hide();
         m_noAsk->hide();
@@ -585,7 +626,10 @@ void OnboardingTour::place()
         if (t.top() < host.height() * 0.15 && t.width() >= t.height()) edge = Qt::TopEdge;
         else if (t.center().x() < host.width() / 2) edge = Qt::LeftEdge;
         else edge = Qt::RightEdge;
+        if (m_state == Tour && m_step >= 0 && m_step < m_steps.size() && m_steps.at(m_step).side != Qt::Edge(0))
+            edge = m_steps.at(m_step).side;
     }
+    m_shade->area = m_dimArea ? m_dimArea() : QRect();
     m_card->setArrow(arrow, edge);
     const int w = qMin(kCardWidth + ((arrow && edge != Qt::TopEdge) ? kArrow : 0), host.width() - 2 * kMargin);
     m_card->setFixedWidth(w);

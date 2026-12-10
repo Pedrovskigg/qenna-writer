@@ -44,6 +44,9 @@ public:
         QString key;                         // ação marcada de fora (markDone)
         std::function<void()> enter;         // ao entrar no passo
         std::function<bool()> skip;          // true = pula este passo (não tem o que mostrar agora)
+        // Lado do alvo onde o balão fica (0 = o passeio decide). LeftEdge = o
+        // balão à direita do alvo (a seta sai da borda esquerda dele).
+        Qt::Edge side = Qt::Edge(0);
     };
 
     OnboardingTour(QWidget* host, const QStringList& sections, const QList<Step>& steps,
@@ -63,6 +66,16 @@ public:
     // caneta, desmarcar um card).
     void setSkipTip(const QString& tip);
     void setEscBusy(std::function<bool()> busy) { m_escBusy = std::move(busy); }
+    // Só esta parte do host escurece (a folha de Novo projeto, 10/12/2026: o
+    // host é a janela da folha, alargada com uma faixa transparente pro balão).
+    void setDimArea(std::function<QRect()> area) { m_dimArea = std::move(area); }
+    // Fecha o passeio de fora (o Esc da folha fecha o tutorial, não a folha).
+    void stop();
+    // O último balão lembra da Ajuda (10/12/2026, pedido do Pe): "Caso ainda tenha
+    // dúvidas... no Painel de Ajuda", e o nome abre a Ajuda neste tópico. Quem abre
+    // a Ajuda é a MainWindow (setHelpOpener, uma vez só).
+    void setHelpTopic(const QString& id) { m_helpTopic = id; }
+    static void setHelpOpener(std::function<void(const QString&)> open);
 
 signals:
     // Respondeu a janelinha: aceitou ou não, e se marcou "não perguntar".
@@ -88,6 +101,8 @@ private:
     bool skipped(int i) const;
     int nextShown(int from, int dir) const;   // próximo passo que aparece (-1 = nenhum)
     void applyStyle();
+    QString helpNote() const;
+    void openHelp();
 
     QPointer<QWidget> m_host;
     TourShade* m_shade = nullptr;
@@ -106,6 +121,8 @@ private:
     bool m_snapshot = false;
     QList<QPointer<QWidget>> m_bright; // aberto durante o passeio: fica claro
     std::function<bool()> m_escBusy;
+    std::function<QRect()> m_dimArea;
+    QString m_helpTopic;
     QTimer m_clock;
     QVariantAnimation m_pulse;
 

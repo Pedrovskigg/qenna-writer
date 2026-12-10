@@ -28,6 +28,8 @@
 #include <QPainter>
 #include <QPointer>
 #include <QTimer>
+#include <QElapsedTimer>
+#include <QKeyEvent>
 
 #include "Theme.h"
 
@@ -85,6 +87,10 @@ private:
 };
 
 bool g_keyboardFocus = false;
+// Hora do último Tab apertado de verdade. O Qt também diz "foco pelo Tab" quando uma janela de
+// diálogo abre (o QDialog manda esse FocusIn sozinho), e o contorno acendia no Main Menu sem
+// ninguém ter tocado no teclado. Agora só conta o Tab que veio de uma tecla.
+QElapsedTimer g_lastTabKey;
 
 bool wantsRing(QWidget* w)
 {
@@ -294,13 +300,22 @@ bool A11yNamer::eventFilter(QObject* o, QEvent* e)
     case QEvent::FocusIn:
         if (o->isWidgetType()) {
             const Qt::FocusReason why = static_cast<QFocusEvent*>(e)->reason();
-            if (why == Qt::TabFocusReason || why == Qt::BacktabFocusReason) g_keyboardFocus = true;
+            if ((why == Qt::TabFocusReason || why == Qt::BacktabFocusReason)
+                && g_lastTabKey.isValid() && g_lastTabKey.elapsed() < 1000)
+                g_keyboardFocus = true;
             else if (why == Qt::MouseFocusReason) g_keyboardFocus = false;
             QPointer<QWidget> w = static_cast<QWidget*>(o);
             // depois do evento: o controle pode estar acabando de se posicionar
             QTimer::singleShot(0, qApp, [w]() { if (w && w->hasFocus()) updateRing(w); });
         }
         break;
+    case QEvent::KeyPress: {
+        const auto* k = static_cast<QKeyEvent*>(e);
+        if ((k->key() == Qt::Key_Tab || k->key() == Qt::Key_Backtab)
+            && !(k->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)))
+            g_lastTabKey.start();
+        break;
+    }
     case QEvent::MouseButtonPress:
         if (g_keyboardFocus) { g_keyboardFocus = false; updateRing(nullptr); }
         break;

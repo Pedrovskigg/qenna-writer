@@ -1,3 +1,4 @@
+#include <QApplication>
 #include "HelpPanel.h"
 #include "AnchorUtils.h"
 #include "IconUtils.h"
@@ -280,6 +281,7 @@ void HelpPanel::buildTopics()
         { QStringLiteral("gavetas"), tr("Gavetas") },
         { QStringLiteral("exportacao"), tr("Exportação") },
         { QStringLiteral("editor"), tr("Editor") },
+        { QStringLiteral("roteiro"), tr("Roteiro") },
         { QStringLiteral("meta-diaria-contador"), tr("Meta Diária e Contador") },
         { QStringLiteral("menu-referencia"), tr("Menu de Referência") },
         { QStringLiteral("funcao-timeline"), tr("Função Timeline") },
@@ -312,7 +314,7 @@ void HelpPanel::buildTopics()
         { tr("Começo"),    QStringLiteral(":/icons/home.svg"),
           { QStringLiteral("comece-aqui"), QStringLiteral("barras"), QStringLiteral("atalhos-teclado") } },
         { tr("Escrever"),  QStringLiteral(":/icons/edit.svg"),
-          { QStringLiteral("editor"), QStringLiteral("manuscritos"), QStringLiteral("variacao-cenas"),
+          { QStringLiteral("editor"), QStringLiteral("roteiro"), QStringLiteral("manuscritos"), QStringLiteral("variacao-cenas"),
             QStringLiteral("meta-diaria-contador"), QStringLiteral("marcadores"), QStringLiteral("som-imersivo"),
             QStringLiteral("lembretes") } },
         { tr("Organizar"), QStringLiteral(":/icons/pensario.svg"),
@@ -500,6 +502,7 @@ static QString helpChangedIn(const QString& id)
         { QStringLiteral("estatisticas"), QStringLiteral("2.9.0") },
         { QStringLiteral("outline"),      QStringLiteral("2.9.0") },
         { QStringLiteral("lousa"),        QStringLiteral("2.9.0") },
+        { QStringLiteral("roteiro"),      QStringLiteral("2.9.0") },
         { QStringLiteral("criador-artigos"), QStringLiteral("2.9.0") },
         { QStringLiteral("criador-vistas"), QStringLiteral("2.9.0") },
         { QStringLiteral("criador-sistemas"), QStringLiteral("2.9.0") },
@@ -670,6 +673,7 @@ QString HelpPanel::contentFor(const QString& id) const
     if (id == QStringLiteral("criador-sistemas")) return criadorSystemsContent();
     if (id == QStringLiteral("criador-mapa")) return criadorMapContent();
     if (id == QStringLiteral("lousa")) return lousaContent();
+    if (id == QStringLiteral("roteiro")) return screenplayContent();
     if (id == QStringLiteral("estatisticas")) return statsContent();
     if (id == QStringLiteral("vinculos")) return bondsContent();
     if (id == QStringLiteral("mapa-mundi")) return worldMapContent();
@@ -1068,7 +1072,7 @@ QString HelpPanel::exportContent() const
 
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
         .arg(tr("Formato."),
-             tr("PDF, DOCX, EPUB e ODT, nos botões do topo (num roteiro, o Fountain fica no \"Mais\"). Eles ligam e "
+             tr("PDF, DOCX, EPUB e ODT, nos botões do topo (num roteiro, os botões são PDF, DOCX e Fountain, e ODT e EPUB ficam no \"Mais\"). Eles ligam e "
                 "desligam: marque mais de um pra exportar vários formatos de uma vez, sempre com pelo menos um "
                 "ligado. A prévia mostra o último que você ligou, e a dica embaixo dos botões diz qual é. Os formatos "
                 "marcados ficam lembrados pra próxima vez."));
@@ -2525,6 +2529,107 @@ QString HelpPanel::lousaContent() const
     return html;
 }
 
+QString HelpPanel::screenplayContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("O Qenna escreve roteiro no formato da indústria: Courier, uma coluna de 60 caracteres e cada linha no lugar "
+            "do seu elemento (cena, ação, personagem, diálogo...). Você digita e ele arruma. O resto do app continua "
+            "igual: gavetas, Criador, Lousa, Linha do Tempo e Outline funcionam do mesmo jeito."));
+
+    step(1, tr("Criar um roteiro."),
+         tr("No Novo projeto, em \"É um\", escolha Roteiro. O tipo é escolhido ali, na criação do projeto."));
+    sub(tr("Trazer um roteiro que já existe."),
+        tr("Escrevia em outro programa? Logo embaixo de Roteiro, \"escolher arquivo\" traz um arquivo Fountain (.fountain). "
+           "Antes de criar, o Qenna mostra quantas cenas e personagens achou. Cada seção do arquivo vira uma sequência, "
+           "cada cabeçalho vira uma cena, e quem tem duas falas ou mais vira personagem na gaveta."));
+
+    step(2, tr("Os seis elementos."),
+         tr("Cada linha do roteiro é um destes, e o Qenna põe cada um no seu lugar da página:"));
+    sub(tr("Cena."), tr("O cabeçalho que abre a cena, como \"INT. LANCHONETE - NOITE\". Começa com INT., EXT., INT./EXT., "
+                        "I/E, EST., INTERNA ou EXTERNA."));
+    sub(tr("Ação."), tr("O que se vê e se ouve: a descrição, de margem a margem."));
+    sub(tr("Personagem, Parênteses e Diálogo."), tr("O nome de quem fala, mais pro meio da página; embaixo, entre "
+                                                     "parênteses, como a fala é dita, e depois a fala, numa coluna mais "
+                                                     "estreita."));
+    sub(tr("Transição."), tr("\"CORTA PARA:\", \"FUSÃO:\" e afins, encostada na margem da direita."));
+    para(tr("Cena, Personagem e Transição ficam em caixa alta sozinhos: pode digitar em minúsculas. No roteiro, o "
+            "espaçamento e o alinhamento do projeto não valem, porque cada linha segue o seu elemento."));
+
+    step(3, tr("Trocar de elemento pelo teclado."),
+         tr("Tab troca o elemento da linha pelo próximo da lista (Cena, Ação, Personagem, Diálogo, Parênteses, "
+            "Transição), e Shift+Tab volta pro anterior."));
+    sub(tr("Enter já sabe o que vem depois."),
+        tr("Depois de uma Cena vem Ação; depois de um Personagem, o Diálogo; depois do Diálogo, Ação; depois dos "
+           "Parênteses, o Diálogo; depois de uma Transição, uma Cena nova. Se o Enter abriu um elemento que você não "
+           "queria, outro Enter na linha vazia troca ela pra Ação."));
+    sub(tr("Parênteses."), tr("Digitar \"(\" no começo de uma fala vazia troca a linha pra Parênteses."));
+    sub(tr("Em que elemento estou?"),
+        tr("O canto direito da faixa do título, em cima da folha, mostra o elemento da linha do cursor e, embaixo, pra "
+           "onde o Enter, o Tab e o Shift+Tab levam. Com a janela estreita, fica só o nome do elemento."));
+
+    step(4, tr("O Qenna reconhece o que você digitou."),
+         tr("Dá pra escrever tudo como Ação e deixar o Qenna arrumar ao sair da linha (com Enter, clique ou setas):"));
+    sub(tr("Cena."), tr("Uma linha que começa com INT., EXT. ou os outros prefixos vira cabeçalho de cena."));
+    sub(tr("Personagem."), tr("Uma linha curta toda em maiúsculas, como \"CIDA\" ou \"MOTOBOY\", vira o nome de quem "
+                              "fala. O nome de quem já falou é reconhecido mesmo se for comprido. Uma linha que termina "
+                              "em pontuação, como \"BUM!\", continua sendo ação."));
+    sub(tr("Transição."), tr("\"CORTA PARA:\" e as outras transições conhecidas, ou uma linha curta em maiúsculas que "
+                             "termina em dois-pontos."));
+
+    step(5, tr("Autocompletar."),
+         tr("Com o cursor no fim da linha, o Qenna oferece o resto enquanto você digita. Setas escolhem, Enter ou Tab "
+            "aceitam, e Esc fecha a lista."));
+    sub(tr("Personagem."), tr("As primeiras letras já mostram os personagens do projeto, com o nome completo do lado, "
+                              "e quem já falou no documento."));
+    sub(tr("Cena."), tr("Primeiro INT. e EXT.; depois do prefixo, os locais que você já usou no roteiro inteiro, com "
+                        "quantas cenas cada um tem; depois do \" - \", a hora do dia (DIA, NOITE...)."));
+
+    step(6, tr("Sequências e cenas."),
+         tr("Num projeto de roteiro, a gaveta de Manuscritos fala em sequências em vez de capítulos: \"Nova sequência\" "
+            "(Ctrl+Shift+N) cria uma, e \"Roteiro inteiro\" abre todas em ordem no editor. Cada cabeçalho de cena começa "
+            "uma cena nova sozinho, e o nome da cena na gaveta é o próprio cabeçalho. Por isso o roteiro não usa o "
+            "---- nem o botão Nova cena: escrever um INT. ou EXT. já basta."));
+
+    step(7, tr("Páginas e minutos."),
+         tr("Num roteiro, o Contador já começa com as páginas na frente e as palavras do lado, e as páginas vêm com o "
+            "tempo de tela (\"Páginas · ~12 min\"): uma página no formato padrão dá mais ou menos um minuto de filme. "
+            "As páginas são contadas do mesmo jeito que o PDF exportado, e a conta se refaz logo depois que você para de "
+            "digitar. Dá pra trocar o que aparece nos espaços do Contador como em qualquer projeto."));
+
+    step(8, tr("O breakdown, nas Estatísticas."),
+         tr("Num roteiro, o painel de Estatísticas ganha a seção Roteiro, no topo, com um resumo (cenas, páginas e falas) "
+            "e três vistas:"));
+    sub(tr("Elenco."), tr("Cada personagem com o número de falas e as cenas em que fala. Clicar num nome leva pra tira "
+                          "de cenas com as cenas dele acesas."));
+    sub(tr("Cenas."), tr("A tira de produção: cada cena com o número, o cabeçalho, o tamanho em oitavos de página e quem "
+                         "fala nela, nas cores de praxe pra interna ou externa, de dia ou à noite. Clicar numa cena abre "
+                         "ela no editor."));
+    sub(tr("Locais."), tr("Cada local com o número de cenas, quantas de dia e quantas à noite."));
+
+    step(9, tr("Exportar."),
+         tr("Num roteiro, os formatos na frente são PDF, DOCX e Fountain; ODT e EPUB ficam no \"Mais\"."));
+    sub(tr("PDF e DOCX no formato da indústria."),
+        tr("Courier 12, página Carta, margem larga à esquerda, página de rosto com \"Escrito por\" e número de página no "
+           "canto. O nome de quem fala e o cabeçalho de cena nunca ficam sozinhos no pé da página. O contato da página "
+           "de rosto vem dos dados do autor."));
+    sub(tr("Numerar as cenas."), tr("No lugar do formato de editora, a chave \"Numerar as cenas\" põe o número de cada "
+                                    "cena nas margens, como no roteiro de filmagem, seguindo a ordem do roteiro "
+                                    "inteiro."));
+    sub(tr("Fountain."), tr("O roteiro em texto puro, que abre em outros programas de roteiro. Leva só o manuscrito: "
+                            "as gavetas ficam de fora."));
+
+    para(tr("Os atalhos do roteiro também estão no tópico Atalhos de teclado."));
+    return html;
+}
+
 QString HelpPanel::criadorMapContent() const
 {
     QString html;
@@ -3079,7 +3184,7 @@ QString HelpPanel::fantasyMapContent() const
     html += QStringLiteral("<p>%1</p>").arg(tr("Parece muito na primeira vez, mas dá pra começar só arrastando pra mover e usando a rodinha pra chegar perto. O resto você pega quando precisar. Tudo se salva sozinho no projeto, e Ctrl+Z desfaz o que você desenha, constrói e nomeia no mapa."));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>1- %1</b><br>%2</p>")
         .arg(tr("Criando um mapa."),
-             tr("Clique no botão Mapa na barra lateral. No primeiro mapa do projeto, a janela Novo mapa já abre sozinha: dê um nome e escolha o tamanho, o estilo (Continente, Arquipélago, Oceânico ou Vazio, que é só mar pra desenhar à mão), o bioma dominante e quanto é oceano. A prévia acompanha, e a mesma semente sempre dá o mesmo mundo. \"Gerar territórios e locais\" já traz reinos, cidades, estradas e nomes; desmarcado, vem só o relevo e o resto é com você. A setinha ao lado do título troca de mapa, cria outro, regenera, renomeia ou exclui. Um projeto pode ter vários mapas. Se a sua história se passa no espaço, a chave Galáxia, no alto da janela, cria outro tipo de mapa (veja o tópico Galaxy Maps)."));
+             tr("O Mapa mora no Criador de Mundos. Pra criar um, use o botão do mapa à direita das abas do Criador (\"Criar mapa\", ou \"Novo mapa…\" na lista) e escolha um mapa de terra. Na janela Novo mapa, dê um nome e escolha o tamanho, o estilo (Continente, Arquipélago, Oceânico ou Vazio, que é só mar pra desenhar à mão), o bioma dominante e quanto é oceano. A prévia acompanha, e a mesma semente sempre dá o mesmo mundo. \"Gerar territórios e locais\" já traz reinos, cidades, estradas e nomes; desmarcado, vem só o relevo e o resto é com você. A setinha ao lado do título troca de mapa, cria outro, regenera, renomeia ou exclui. Um projeto pode ter vários mapas. Depois, o lápis de Edição, no minimapa do Criador, abre o Mapa com todas as ferramentas (veja o tópico Criador: mapa e galáxia). Se a sua história se passa no espaço, a mesma janela cria uma galáxia (veja o tópico Galaxy Maps)."));
     shot(QStringLiteral("new-map"));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
         .arg(tr("Já tem um mapa desenhado?"),
@@ -3153,7 +3258,7 @@ QString HelpPanel::galaxyMapsContent() const
     html += QStringLiteral("<p>%1</p>").arg(tr("O Galaxy Maps tem dois modos, e você escolhe um ao criar a galáxia: o Astrônomo, pra quem quer escrever, e o Navegador, pra quem quer explorar."));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>1- %1</b><br>%2</p>")
         .arg(tr("Criando uma galáxia."),
-             tr("Abra o Mapa na barra lateral, clique na setinha ao lado do título e em \"Novo mapa…\". Na janela, escolha Galáxia na chave de cima (no primeiro mapa do projeto, essa janela já abre sozinha) e depois o modo, nos dois cartões: passe o mouse em cima de um deles pra ver os prós e os contras. Em Galáxia pronta há a Via Láctea, com o Sistema Solar no lugar dele, e outras galáxias reais; ou invente a sua com estilo, braços e tamanho. No Navegador, você também define a quantidade de sistemas e a mistura de mundos, e pode marcar \"Definir o espaço de cada classe\" pra dizer quanto a galáxia vai ter de cada classe de planeta: arraste as divisórias da barra ou digite a porcentagem. A prévia acompanha o que você escolhe. A mesma semente sempre dá a mesma galáxia."));
+             tr("No Criador de Mundos, clique no botão do mapa à direita das abas (\"Criar mapa\", ou \"Novo mapa…\" na lista). Na janela que abre, escolha o modo da galáxia nos dois cartões: passe o mouse em cima de um deles pra ver os prós e os contras. Em Galáxia pronta há a Via Láctea, com o Sistema Solar no lugar dele, e outras galáxias reais; ou invente a sua com estilo, braços e tamanho. No Navegador, você também define a quantidade de sistemas e a mistura de mundos, e pode marcar \"Definir o espaço de cada classe\" pra dizer quanto a galáxia vai ter de cada classe de planeta: arraste as divisórias da barra ou digite a porcentagem. A prévia acompanha o que você escolhe. A mesma semente sempre dá a mesma galáxia."));
     shot(QStringLiteral("new-galaxy"));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
         .arg(tr("Os dois modos."),
@@ -3643,6 +3748,15 @@ void HelpPanel::openImageZoom(const QString& resourcePath)
 
 void HelpPanel::openTopic(const QString& id)
 {
+    // Pedida de dentro de uma janela que trava o app (o passo a passo do Novo
+    // projeto): a Ajuda abre modal por cima dela, senão ficaria travada atrás.
+    // Ao fechar, volta a ser janela comum (hideEvent).
+    QWidget* modal = QApplication::activeModalWidget();
+    const bool overModal = modal && modal != this;
+    if (overModal != (windowModality() == Qt::ApplicationModal)) {
+        if (isVisible()) hide();
+        setWindowModality(overModal ? Qt::ApplicationModal : Qt::NonModal);
+    }
     selectTopic(id);
     m_positioned = true;
     show();
@@ -3673,4 +3787,11 @@ void HelpPanel::openNear(const QRect& anchorGlobal, Qt::Edge barSide)
     show();
     raise();
     activateWindow();
+}
+
+void HelpPanel::hideEvent(QHideEvent* e)
+{
+    QFrame::hideEvent(e);
+    if (windowModality() != Qt::NonModal)
+        QTimer::singleShot(0, this, [this]() { if (!isVisible()) setWindowModality(Qt::NonModal); });
 }

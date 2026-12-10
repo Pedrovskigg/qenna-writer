@@ -194,6 +194,11 @@ void OutlinePanel::buildUi()
     top->addWidget(m_stats);
     top->addSpacing(6);
 
+    auto* tipsBtn = iconButton(m_top, tr("Passo a passo do Outline"));
+    tipsBtn->setText(QStringLiteral("?"));
+    top->addWidget(tipsBtn);
+    connect(tipsBtn, &QToolButton::clicked, this, &OutlinePanel::tipsRequested);
+
     m_closeBtn = iconButton(m_top, tr("Fechar"));
     top->addWidget(m_closeBtn);
     connect(m_closeBtn, &QToolButton::clicked, this, [this]() { close(); });
@@ -1381,8 +1386,9 @@ void OutlinePanel::applyTheme()
         QToolButton#olMs:hover { background: %5; }
         QToolButton#olMs::menu-indicator { image: none; width: 0; }
         QLabel#olStats { color: %6; font-size: 12px; }
-        QToolButton#olIcon { background: transparent; border: none; border-radius: @radius-control; }
-        QToolButton#olIcon:hover { background: %5; }
+        QToolButton#olIcon { background: transparent; border: none; border-radius: @radius-control;
+                             color: %6; font-size: 13px; font-weight: 600; }
+        QToolButton#olIcon:hover { background: %5; color: %3; }
     )")).arg(c.panel.name(), c.edge.name(), c.bright.name(), Tracks::serifFont(15).family(),
              css(Tracks::alpha(c.ink, 0.08)), c.mute.name()));
     m_msBtn->setIcon(QIcon(olIcon(QStringLiteral("down"), c.mute)));

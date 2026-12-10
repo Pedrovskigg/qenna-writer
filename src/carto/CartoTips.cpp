@@ -231,6 +231,7 @@ void Panel::startTips()
     }
 
     m_tips = new OnboardingTour(this, { tr("Mapa") }, steps, QString());
+    m_tips->setHelpTopic(QStringLiteral("mapa"));
     m_tips->setSkipTip(tr("Fecha as dicas do Mapa."));
     m_tips->setEscBusy([this]() { return tipsEscHasJob(); });
     connect(m_tips, &OnboardingTour::finished, this, [this](bool completed) {

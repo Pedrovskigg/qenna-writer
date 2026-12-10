@@ -10,12 +10,14 @@
 #include "OnboardingTour.h"
 #include "LousaPanel.h"
 #include "carto/CartoPanel.h"
+#include "CriadorWindow.h"
 #include "TimelinePanel.h"
 #include "OutlinePanel.h"
 #include "RightBar.h"
 #include "ThemeWelcome.h"
 #include "TopToolbar.h"
 
+#include <QApplication>
 #include <QSettings>
 #include <QTimer>
 #include <QToolButton>
@@ -39,6 +41,60 @@ QString boldList(const QStringList& names)
     const QString last = b.takeLast();
     return QObject::tr("%1 e %2").arg(b.join(QStringLiteral(", ")), last);
 }
+}
+
+void MainWindow::maybeShowMapMoved()
+{
+    if (QSettings().value(QStringLiteral("onboarding/mapMoved"), false).toBool() || m_mapMoved) return;
+    // Um respiro pro projeto terminar de abrir (e pros avisos de abertura passarem).
+    QTimer::singleShot(1500, this, &MainWindow::startMapMoved);
+}
+
+void MainWindow::startMapMoved()
+{
+    if (m_mapMoved || !isVisible() || !rightBar) return;
+    if (QSettings().value(QStringLiteral("onboarding/mapMoved"), false).toBool()) return;
+    // Outra coisa na frente (o passeio, a escolha de tema, um aviso): tenta de novo daqui a pouco.
+    if ((m_tour && m_tour->inTour()) || m_toolTip || QApplication::activeModalWidget()
+        || QApplication::activePopupWidget() || findChild<ThemeWelcome*>()) {
+        QTimer::singleShot(2500, this, &MainWindow::startMapMoved);
+        return;
+    }
+    RightBar* rb = rightBar;
+    QList<OnboardingTour::Step> steps;
+    {
+        OnboardingTour::Step s;
+        s.title = tr("O mapa se mudou de casa!");
+        s.text = []() {
+            return tr("Ei! O <b>Mapa</b> saiu da barra da esquerda: agora ele mora direto dentro do <b>Criador de Mundos</b>!");
+        };
+        steps << s;
+    }
+    {
+        OnboardingTour::Step s;
+        s.title = tr("O endereço novo");
+        s.text = []() {
+            return tr("É aqui. No Criador de Mundos, o mapa fica num minimapa embaixo da lista, que acompanha a ficha "
+                      "aberta. <b>Expandir</b> abre a Mesa do cartógrafo, e <b>Edição</b> abre o Mapa com todas as "
+                      "ferramentas de antes. Num mundo sem mapa, o botão <b>Criar mapa</b>, ao lado das abas, cria um.");
+        };
+        s.target = [this, rb]() -> QRect {
+            QToolButton* b = rb ? rb->toolButton(RightBar::Construtor) : nullptr;
+            if (!b || !b->isVisible() || b->width() < 2) return QRect();
+            return QRect(b->mapTo(this, QPoint(0, 0)), b->size()).adjusted(-3, -3, 3, 3);
+        };
+        s.todo = tr("Clique no Criador de Mundos.");
+        s.did = [this]() { return tr("Isso. O mapa mora aí agora."); };
+        s.poll = [this]() { return criadorWindow && criadorWindow->isVisible(); };
+        steps << s;
+    }
+    m_mapMoved = new OnboardingTour(this, { tr("Novidade") }, steps, QString());
+    m_mapMoved->setSkipTip(tr("Fecha o aviso."));
+    m_mapMoved->setHelpTopic(QStringLiteral("criador-mapa"));
+    connect(m_mapMoved, &OnboardingTour::finished, this, [](bool) {
+        QSettings().setValue(QStringLiteral("onboarding/mapMoved"), true);
+    });
+    m_mapMoved->startTour();
 }
 
 void MainWindow::maybeOfferTour()
@@ -216,6 +272,15 @@ void MainWindow::startTour(bool invite)
     const bool script = projectModel && projectModel->isScreenplay();
     ms.title = script ? tr("Seu roteiro mora aqui") : tr("Seu livro mora aqui");
     ms.text = [this, script]() {
+        // Projeto novo já nasce com o primeiro capítulo aberto (10/12/2026).
+        const bool hasChapter = projectModel && !projectModel->activeManuscriptId().isEmpty()
+            && !projectModel->orderedChaptersForManuscript(projectModel->activeManuscriptId()).isEmpty();
+        if (hasChapter && script)
+            return tr("<b>Manuscritos</b> guarda o roteiro, dividido em sequências e cenas. A primeira sequência já "
+                      "está aberta na folha; as próximas você cria ali. Logo abaixo ficam o <b>Outline</b> e os <b>Grupos</b>.");
+        if (hasChapter)
+            return tr("<b>Manuscritos</b> guarda os capítulos e as cenas. O primeiro capítulo já está aberto na folha; "
+                      "os próximos você cria ali. Logo abaixo ficam o <b>Outline</b> e os <b>Grupos</b>.");
         if (script)
             return tr("<b>Manuscritos</b> guarda o roteiro, dividido em sequências e cenas. É ali que você cria a primeira "
                       "sequência. Logo abaixo ficam o <b>Outline</b> e os <b>Grupos</b>.");
@@ -301,6 +366,7 @@ void MainWindow::startTour(bool invite)
                                       : tr("Tudo bem. O passeio fica na Ajuda.");
 
     m_tour = new OnboardingTour(this, sections, steps, endText);
+    m_tour->setHelpTopic(QStringLiteral("comece-aqui"));
     m_tour->addPanelHost(editorContainer);   // os painéis (Manuscritos, gavetas) moram aqui
     connect(m_tour, &OnboardingTour::inviteAnswered, this, [this, laterToast](bool accepted, bool noAsk) {
         QSettings s;
@@ -332,6 +398,7 @@ void MainWindow::startTour(bool invite)
 
 bool MainWindow::toolTipsDue(const QString& id) const
 {
+    if (m_forceTips) return true;
     QSettings s;
     if (!s.value(kToolTips, false).toBool() || s.value(toolTipSeenKey(id), false).toBool()) return false;
     // O passeio das barras rodando: as dicas esperam a próxima vez que a ferramenta abrir.
@@ -341,6 +408,29 @@ bool MainWindow::toolTipsDue(const QString& id) const
 void MainWindow::markToolTipsSeen(const QString& id)
 {
     QSettings().setValue(toolTipSeenKey(id), true);
+}
+
+void MainWindow::showPanelTips(const QString& id)
+{
+    if (m_tour && m_tour->inTour()) return;   // o passeio das barras na frente: um de cada vez
+    m_forceTips = true;
+    if (id == QLatin1String("lousa")) {
+        if (lousaPanel && !lousaPanel->tipsRunning()) lousaPanel->startTips();
+    } else if (id == QLatin1String("outline")) {
+        if (outlinePanel && !outlinePanel->tipsRunning()) outlinePanel->startTips();
+    } else if (id == QLatin1String("timeline")) {
+        if (timelinePanel && !timelinePanel->tipsRunning()) timelinePanel->startTips();
+    } else if (id == QLatin1String("mapa")) {
+        if (cartoPanel && !cartoPanel->tipsRunning()) cartoPanel->startTips();
+    } else {
+        // As ferramentas das barras e o Criador: troca o passo a passo que estiver aberto pelo pedido.
+        if (m_toolTip) {
+            if (m_toolTipId == id) { m_forceTips = false; return; }
+            delete m_toolTip.data();
+        }
+        startToolTipsFor(id);
+    }
+    m_forceTips = false;
 }
 
 void MainWindow::replayToolTips()

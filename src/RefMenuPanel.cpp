@@ -602,6 +602,14 @@ void RefMenuPanel::buildUi()
     connect(m_pinBtn, &QToolButton::clicked, this, &RefMenuPanel::onTogglePin);
     hLay->addWidget(m_pinBtn);
 
+    auto* tipsBtn = new QToolButton(m_header);
+    tipsBtn->setObjectName(QStringLiteral("refTinyBtn"));
+    tipsBtn->setText(QStringLiteral("?"));
+    tipsBtn->setToolTip(tr("Passo a passo da Referência"));
+    tipsBtn->setCursor(Qt::PointingHandCursor);
+    connect(tipsBtn, &QToolButton::clicked, this, &RefMenuPanel::tipsRequested);
+    hLay->addWidget(tipsBtn);
+
     m_closeBtn = new QToolButton(m_header);
     m_closeBtn->setObjectName(QStringLiteral("refTinyBtn"));
     m_closeBtn->setText(QStringLiteral("✕"));

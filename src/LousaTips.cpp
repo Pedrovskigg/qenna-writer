@@ -209,6 +209,7 @@ void LousaPanel::startTips()
     }
 
     m_tips = new OnboardingTour(this, { tr("Lousa") }, steps, QString());
+    m_tips->setHelpTopic(QStringLiteral("lousa"));
     m_tips->setSkipTip(tr("Fecha as dicas da Lousa."));
     m_tips->setEscBusy([this]() { return tipEscHasJob(); });
     connect(m_tips, &OnboardingTour::finished, this, &LousaPanel::tipsFinished);

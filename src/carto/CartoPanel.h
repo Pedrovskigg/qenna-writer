@@ -64,6 +64,8 @@ public:
     bool tipsRunning() const;
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void closeRequested();
     void tipsFinished(bool completed);
 

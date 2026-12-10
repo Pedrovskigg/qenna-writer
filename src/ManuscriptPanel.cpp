@@ -597,6 +597,10 @@ ManuscriptPanel::ManuscriptPanel(ProjectModel* model, QWidget* parent)
     connect(m_addMsBtn, &QToolButton::clicked, this, &ManuscriptPanel::newManuscriptRequested);
     headerLayout->addWidget(m_addMsBtn);
 
+    auto* btnTips = makeIconBtn(QStringLiteral("?"), tr("Passo a passo dos Manuscritos"));
+    connect(btnTips, &QToolButton::clicked, this, &ManuscriptPanel::tipsRequested);
+    headerLayout->addWidget(btnTips);
+
     auto* btnClose = makeIconBtn(QStringLiteral("×"), tr("Fechar"));
     connect(btnClose, &QToolButton::clicked, this, &ManuscriptPanel::closePanel);
     headerLayout->addWidget(btnClose);

@@ -63,6 +63,8 @@ public:
     void flash(const QString& msg, const QString& action = QString(), std::function<void()> onAction = {});   // aviso rápido no canto de cima
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void openCharacterSheetRequested(const QString& drawerKey, const QString& itemId);
     void openOnMapRequested(const QString& placeId);
     // Mesa do cartógrafo: a ferramenta de pintar abre o Mapa em tela inteira já com ela
@@ -84,6 +86,7 @@ private:
     void rebuildList();
     void rebuildPage();
     void rebuildTabs();
+    void addTipsButton();
     void rebuildView();
     void setView(const QString& view);
     void setYear(int year);

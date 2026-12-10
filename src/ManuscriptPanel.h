@@ -100,6 +100,8 @@ public:
     QColor povColorFor(const QString& manuscriptId, const QString& elementId) const;
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     // Uma ferramenta foi ligada ou desligada no menu da gaveta.
     void toolsChanged();
     void chapterActivated(QString manuscriptId, QString chapterId);

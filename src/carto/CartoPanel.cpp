@@ -360,7 +360,13 @@ void Panel::buildUi()
     m_exportBtn->setCheckable(true);
     connect(m_exportBtn, &QToolButton::clicked, this, [this]() { m_export->setVisible(!m_export->isVisible()); positionOverlays(); syncUi(); });
     m_helpBtn = makeBtn(this, QStringLiteral("galHelp"), tr("Como usar o Mapa"));
-    connect(m_helpBtn, &QToolButton::clicked, this, [this]() { if (m_openHelp) m_openHelp(QStringLiteral("mapa")); });
+    connect(m_helpBtn, &QToolButton::clicked, this, [this]() {
+        QMenu menu(m_helpBtn);
+        QAction* tips = menu.addAction(tr("Passo a passo do Mapa"), this, &Panel::tipsRequested);
+        tips->setEnabled(m_hasWorld && !m_galaxyOpen);   // as dicas são do mapa aberto
+        menu.addAction(tr("Abrir na Ajuda"), this, [this]() { if (m_openHelp) m_openHelp(QStringLiteral("mapa")); });
+        menu.exec(m_helpBtn->mapToGlobal(QPoint(m_helpBtn->width(), 0)));
+    });
 
     // Astrolábio + pílulas da hora e da ferramenta
     m_astro = new Astrolabe(this);

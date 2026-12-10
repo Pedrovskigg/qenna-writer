@@ -2348,6 +2348,15 @@ void TimelinePanel::buildNewUi(QWidget* body)
     connect(m_moreBtn->menu(), &QMenu::aboutToShow, this, &TimelinePanel::rebuildNewMenus);
     top->addWidget(m_moreBtn);
 
+    auto* tipsBtn = new QToolButton(m_newTop);
+    tipsBtn->setObjectName(QStringLiteral("tlIconBtn"));
+    tipsBtn->setText(QStringLiteral("?"));
+    tipsBtn->setFixedSize(28, 28);
+    tipsBtn->setCursor(Qt::PointingHandCursor);
+    tipsBtn->setToolTip(tr("Passo a passo da Linha do Tempo"));
+    top->addWidget(tipsBtn);
+    connect(tipsBtn, &QToolButton::clicked, this, &TimelinePanel::tipsRequested);
+
     auto* close = new QToolButton(m_newTop);
     close->setObjectName(QStringLiteral("tlIconBtn"));
     close->setProperty("iconKind", QStringLiteral("close"));
@@ -2630,9 +2639,13 @@ void TimelinePanel::applyNewTheme()
     m_searchBtn->setIcon(QIcon(tlIcon(QStringLiteral("search"), pal.dim)));
     m_moreBtn->setIcon(QIcon(tlIcon(QStringLiteral("dots"), pal.dim)));
     m_msBtn->setIcon(QIcon(tlIcon(QStringLiteral("chevron"), pal.ink)));
-    for (auto* b : m_newTop->findChildren<QToolButton*>(QStringLiteral("tlIconBtn")))
+    for (auto* b : m_newTop->findChildren<QToolButton*>(QStringLiteral("tlIconBtn"))) {
         if (b->property("iconKind").toString() == QLatin1String("close"))
             b->setIcon(QIcon(tlIcon(QStringLiteral("close"), pal.dim)));
+        if (b->text() == QLatin1String("?"))   // o passo a passo: texto, na cor dos ícones
+            b->setStyleSheet(QStringLiteral("QToolButton { color: %1; font-size: 13px; font-weight: 600; }"
+                                            "QToolButton:hover { color: %2; }").arg(pal.dim.name(), pal.bright.name()));
+    }
     if (auto* add = m_newTop->findChild<QPushButton*>(QStringLiteral("tlAddBtn")))
         add->setIcon(QIcon(tlIcon(QStringLiteral("plus"), pal.app)));
     refreshNewChips();

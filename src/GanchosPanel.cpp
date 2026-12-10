@@ -93,6 +93,14 @@ void GanchosPanel::buildUi()
     m_scopeBtn->setMenu(m_scopeMenu);
     m_scopeBtn->setVisible(false);
     hl->addWidget(m_scopeBtn);
+    auto* tipsBtn = new QToolButton(m_header);
+    tipsBtn->setObjectName(QStringLiteral("gnClose"));
+    tipsBtn->setText(QStringLiteral("?"));
+    tipsBtn->setCursor(Qt::PointingHandCursor);
+    tipsBtn->setToolTip(tr("Passo a passo dos Ganchos"));
+    tipsBtn->setFixedSize(28, 28);
+    connect(tipsBtn, &QToolButton::clicked, this, &GanchosPanel::tipsRequested);
+    hl->addWidget(tipsBtn);
     m_closeBtn = new QToolButton(m_header);
     m_closeBtn->setObjectName(QStringLiteral("gnClose"));
     m_closeBtn->setText(QStringLiteral("×"));

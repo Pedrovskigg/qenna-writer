@@ -707,6 +707,9 @@ static void runA11ySmoke(const QString &dir)
                         && b->focusPolicy() != Qt::NoFocus && !b->toolTip().isEmpty() && b->mapTo(mw, QPoint(0, 0)).y() < 60) btn = b;
                 if (btn) {
                     mw->activateWindow();
+                    // o contorno só acende depois de um Tab de tecla de verdade
+                    QKeyEvent tab(QEvent::KeyPress, Qt::Key_Tab, Qt::NoModifier);
+                    QCoreApplication::sendEvent(btn, &tab);
                     btn->setFocus(Qt::TabFocusReason);
                     QApplication::processEvents(); QApplication::processEvents();
                     QWidget *ring = mw->findChild<QWidget *>(QStringLiteral("qennaFocusRing"));
@@ -1139,6 +1142,8 @@ int main(int argc, char *argv[])
         // O tema salvo acima fazia a MainWindow achar que era usuário antigo (tem theme/currentId)
         // e pular a escolha de tema do primeiro projeto. Marca explícita de "ainda não escolheu".
         QSettings().setValue(QStringLiteral("onboarding/themeChosen"), false);
+        // Quem chega agora nunca viu o Mapa na LeftBar: o aviso de mudança não é pra ele.
+        QSettings().setValue(QStringLiteral("onboarding/mapMoved"), true);
     }
     QApplication::setWindowIcon(QIcon(":/app/mira.png"));
 #ifdef Q_OS_LINUX

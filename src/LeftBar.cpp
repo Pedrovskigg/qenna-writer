@@ -286,8 +286,9 @@ LeftBar::LeftBar(ProjectModel* model, QWidget* parent)
                     tr("Lousa de planejamento (F2)"), Whiteboard);
     makeFixedButton(QStringLiteral("timeline.svg"), QStringLiteral("T"),
                     tr("Linha do tempo (F3)"), Timeline);
-    makeFixedButton(QStringLiteral("worldmap.svg"), QStringLiteral("M"),
-                    tr("Mapa do mundo"), WorldMap);
+    // O Mapa saiu da barra (10/12/2026, Pe: "Tira o botão do mapa da leftbar"): ele
+    // mora no Criador de Mundos. fixedButton(WorldMap) agora é nulo, e quem
+    // pergunta por ele já sabe lidar; o layout salvo com "worldmap" é filtrado.
     makeFixedButton(QStringLiteral("manuscriptpanel.svg"), QStringLiteral("T"),
                     tr("Manuscritos"), Manuscripts);
     makeFixedButton(QStringLiteral("outline.svg"), QStringLiteral("O"),
@@ -1175,7 +1176,6 @@ void LeftBar::buildGroups() {
         { QStringLiteral("info"),        m_fixedButtons.value(Info) },
         { QStringLiteral("whiteboard"),  m_fixedButtons.value(Whiteboard) },
         { QStringLiteral("timeline"),    m_fixedButtons.value(Timeline) },
-        { QStringLiteral("worldmap"),    m_fixedButtons.value(WorldMap) },
         { QStringLiteral("manuscripts"), m_fixedButtons.value(Manuscripts) },
         { QStringLiteral("outline"),     m_fixedButtons.value(Outline) },
         { QStringLiteral("groups"),      m_fixedButtons.value(Groups) },
@@ -1185,7 +1185,7 @@ void LeftBar::buildGroups() {
 QHash<QString, QStringList> LeftBar::defaultButtonLayout() const {
     return {
         { QStringLiteral("project"),  { QStringLiteral("info") } },
-        { QStringLiteral("planning"), { QStringLiteral("whiteboard"), QStringLiteral("timeline"), QStringLiteral("worldmap") } },
+        { QStringLiteral("planning"), { QStringLiteral("whiteboard"), QStringLiteral("timeline") } },
         { QStringLiteral("writing"),  { QStringLiteral("manuscripts"), QStringLiteral("outline"),
                                         QStringLiteral("groups") } },
     };

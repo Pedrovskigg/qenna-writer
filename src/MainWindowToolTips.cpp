@@ -20,6 +20,7 @@
 #include "GanchosPanel.h"
 #include "ManuscriptPanel.h"
 #include "OnboardingTour.h"
+#include <QHash>
 #include "PensarioPanel.h"
 #include "ProjectModel.h"
 #include "RefMenuPanel.h"
@@ -180,8 +181,16 @@ void MainWindow::startToolTipsFor(const QString& id)
                               script ? tr("Cada <b>manuscrito</b> é um roteiro. Uma série pode ter um por episódio, cada um dividido em sequências.")
                                      : tr("Cada <b>manuscrito</b> é um livro. Uma série pode ter vários, cada um com os seus capítulos."),
                               newMs, false);
+            // Projeto novo já nasce com o livro (10/12/2026): aí o balão só apresenta o botão.
+            if (!noBook()) {
+                steps[i].title = script ? tr("Seu roteiro") : tr("Seu livro");
+                steps[i].text = [script]() {
+                    return script ? tr("Cada <b>manuscrito</b> é um roteiro, e o seu primeiro já está criado. Este botão cria outro: uma série pode ter um por episódio.")
+                                  : tr("Cada <b>manuscrito</b> é um livro, e o seu primeiro já está criado. Este botão cria outro: uma série pode ter vários, cada um com os seus capítulos.");
+                };
+            }
             auto base = std::make_shared<int>(0);
-            steps[i].todo = script ? tr("Crie o seu roteiro.") : tr("Crie o seu livro.");
+            if (noBook()) steps[i].todo = script ? tr("Crie o seu roteiro.") : tr("Crie o seu livro.");
             steps[i].did = [this]() { return tr("Isso. Lá está ele."); };
             steps[i].enter = [this, base]() { *base = projectModel ? int(projectModel->manuscripts().size()) : 0; };
             steps[i].poll = [this, base]() { return projectModel && int(projectModel->manuscripts().size()) > *base; };
@@ -333,6 +342,19 @@ void MainWindow::startToolTipsFor(const QString& id)
 
     m_toolTipId = id;
     m_toolTip = new OnboardingTour(host, { name }, steps, QString());
+    {
+        // O tópico da Ajuda de cada ferramenta, pro lembrete do último balão.
+        static const QHash<QString, QString> topics = {
+            { QStringLiteral("manuscritos"), QStringLiteral("manuscritos") },
+            { QStringLiteral("personagens"), QStringLiteral("gavetas") },
+            { QStringLiteral("referencia"), QStringLiteral("menu-referencia") },
+            { QStringLiteral("pensario"), QStringLiteral("pensario") },
+            { QStringLiteral("ganchos"), QStringLiteral("ganchos") },
+            { QStringLiteral("contador"), QStringLiteral("meta-diaria-contador") },
+            { QStringLiteral("criador"), QStringLiteral("construtor") },
+        };
+        m_toolTip->setHelpTopic(topics.value(id));
+    }
     m_toolTip->setSkipTip(skipTip);
     connect(m_toolTip, &OnboardingTour::finished, this, [this, id](bool) {
         markToolTipsSeen(id);

@@ -213,7 +213,27 @@ void WordCountPanel::buildUi()
         QSettings().setValue(QStringLiteral("wordCounter/fullTab"), i);
         showPage(i);
     };
-    fullLayout->addWidget(m_tabs);
+    // As abas e, no canto, o "?" do passo a passo do Contador (10/12/2026).
+    {
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(0, 0, 6, 0);
+        row->setSpacing(0);
+        row->addWidget(m_tabs, 1);
+        auto* tipsBtn = new QToolButton(m_fullBody);
+        tipsBtn->setObjectName(QStringLiteral("wcpTipsBtn"));
+        tipsBtn->setText(QStringLiteral("?"));
+        tipsBtn->setFixedSize(24, 24);
+        tipsBtn->setCursor(Qt::PointingHandCursor);
+        tipsBtn->setToolTip(tr("Passo a passo do Contador"));
+        tipsBtn->setStyleSheet(Theme::qss(QStringLiteral(
+            "QToolButton#wcpTipsBtn { background: transparent; border: none; border-radius: @radius-control;"
+            " color: %1; font-weight: 600; }"
+            "QToolButton#wcpTipsBtn:hover { background: %2; color: %3; }"))
+            .arg(Theme::textMuted(), Theme::hoverOverlay(), Theme::textBright()));
+        connect(tipsBtn, &QToolButton::clicked, this, &WordCountPanel::tipsRequested);
+        row->addWidget(tipsBtn, 0, Qt::AlignVCenter);
+        fullLayout->addLayout(row);
+    }
 
     // A pilha tem a altura da página mais alta: trocar de aba não mexe no painel.
     m_stack = new QStackedWidget(m_fullBody);

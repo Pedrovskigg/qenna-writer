@@ -272,6 +272,7 @@ void OutlinePanel::startTips()
     }
 
     m_tips = new OnboardingTour(this, { tr("O Outline") }, steps, QString());
+    m_tips->setHelpTopic(QStringLiteral("outline"));
     m_tips->setSkipTip(tr("Fecha as dicas do Outline."));
     m_tips->setEscBusy([this]() {
         // O Esc é do Outline enquanto ele tiver o que fechar: o cartão do

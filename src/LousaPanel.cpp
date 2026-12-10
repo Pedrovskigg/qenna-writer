@@ -437,11 +437,17 @@ void LousaPanel::buildChrome()
     addSep(m_rightBar);
     m_lookBtn = makeTopBtn(tr("Fundo e cards"), m_rightBar);
     m_exportBtn = makeTopBtn(tr("Exportar como imagem"), m_rightBar);
-    m_helpBtn = makeTopBtn(tr("Atalhos (?)"), m_rightBar);
+    m_helpBtn = makeTopBtn(tr("Passo a passo e atalhos"), m_rightBar);
     m_closeBtn = makeTopBtn(tr("Fechar a lousa"), m_rightBar);
     connect(m_lookBtn, &QToolButton::clicked, this, &LousaPanel::showBoardLook);
     connect(m_exportBtn, &QToolButton::clicked, this, &LousaPanel::exportBoardAsImage);
-    connect(m_helpBtn, &QToolButton::clicked, this, [this]() { if (m_cheat) { m_cheat->showOver(); m_cheat->raise(); } });
+    // O "?": o passo a passo da Lousa ou a cola de atalhos (a tecla ? continua abrindo a cola direto).
+    connect(m_helpBtn, &QToolButton::clicked, this, [this]() {
+        QMenu menu(m_helpBtn);
+        menu.addAction(tr("Passo a passo da Lousa"), this, &LousaPanel::tipsRequested);
+        menu.addAction(tr("Atalhos (?)"), this, [this]() { if (m_cheat) { m_cheat->showOver(); m_cheat->raise(); } });
+        menu.exec(m_helpBtn->mapToGlobal(QPoint(0, m_helpBtn->height())));
+    });
     connect(m_closeBtn, &QToolButton::clicked, this, &LousaPanel::close);
     m_iconBindings.append({m_lookBtn, QStringLiteral(":/icons/lousa/background.svg")});
     m_iconBindings.append({m_exportBtn, QStringLiteral(":/icons/lousa/export.svg")});

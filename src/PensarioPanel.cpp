@@ -304,6 +304,15 @@ void PensarioPanel::buildUi()
     });
     headLay->addWidget(m_glossaryBtn);
 
+    auto* tipsBtn = new QToolButton(m_header);
+    tipsBtn->setObjectName(QStringLiteral("pnClose"));
+    tipsBtn->setText(QStringLiteral("?"));
+    tipsBtn->setCursor(Qt::PointingHandCursor);
+    tipsBtn->setToolTip(tr("Passo a passo do Pensário"));
+    tipsBtn->setFixedSize(28, 28);
+    connect(tipsBtn, &QToolButton::clicked, this, &PensarioPanel::tipsRequested);
+    headLay->addWidget(tipsBtn);
+
     m_closeBtn = new QToolButton(m_header);
     m_closeBtn->setObjectName(QStringLiteral("pnClose"));
     m_closeBtn->setText(QStringLiteral("×")); // ×

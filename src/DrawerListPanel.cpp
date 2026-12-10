@@ -366,6 +366,12 @@ DrawerListPanel::DrawerListPanel(ProjectModel* model, QWidget* parent)
     });
     headerLayout->addWidget(m_pinBtn);
 
+    m_tipsBtn = makeMiniBtn(QStringLiteral("?"), tr("Passo a passo da gaveta de personagens"));
+    m_tipsBtn->setFixedWidth(28);
+    m_tipsBtn->hide();   // só a gaveta de personagens tem passo a passo (openDrawer mostra)
+    connect(m_tipsBtn, &QToolButton::clicked, this, &DrawerListPanel::tipsRequested);
+    headerLayout->addWidget(m_tipsBtn);
+
     auto* btnClose = makeMiniBtn(QStringLiteral("×"), tr("Fechar"));
     btnClose->setFixedWidth(28);
     btnClose->setStyleSheet(miniIconBtnQss());
@@ -637,6 +643,7 @@ void DrawerListPanel::openDrawer(const QString& drawerKey, const QString& folder
         m_compareB.clear();
         applyStyleWidth();
     }
+    if (m_tipsBtn) m_tipsBtn->setVisible(currentDrawerIsCharacter());
     if (!folderId.isEmpty()) {
         m_currentFolderId = folderId;
     }

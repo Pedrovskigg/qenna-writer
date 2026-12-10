@@ -56,6 +56,8 @@ public:
     QString openStatusText(const GanchoStore::Gancho& g) const;  // espera + prazo, numa linha
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void openPassageRequested(GanchoStore::Passage passage);
 
 public slots:

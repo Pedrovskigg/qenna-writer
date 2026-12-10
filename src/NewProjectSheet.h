@@ -9,10 +9,15 @@
 #include "SheetDialog.h"
 
 #include <QJsonObject>
+#include <QMargins>
+#include <QPoint>
+#include <QPointer>
 #include <QStringList>
 
+class OnboardingTour;
 class QLabel;
 class QLineEdit;
+class QToolButton;
 class QStackedWidget;
 class QTextEdit;
 class QuickCoverCanvas;
@@ -55,6 +60,7 @@ public:
 
 public slots:
     void accept() override;
+    void reject() override;   // com o tutorial aberto, o Esc fecha só o tutorial
 
 protected:
     void showEvent(QShowEvent* e) override;
@@ -64,6 +70,15 @@ private:
     void loadCover();
     void refreshPath();
     void refreshCanvasTexts();
+    // O "?" do cabeçalho (10/12/2026, pedido do Pe): passo a passo de como
+    // criar o projeto, com os balões do passeio. A folha ganha uma faixa
+    // transparente à direita enquanto ele está aberto, pro balão caber.
+    void startGuide();
+    void endGuide();
+    QPointer<OnboardingTour> m_guide;
+    QToolButton* m_helpBtn = nullptr;
+    QMargins m_guideSavedMargins;
+    QPoint m_guideSavedPos;
 
     QuickCover::Spec m_spec;
     bool m_openedOnce = false;

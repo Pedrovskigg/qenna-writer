@@ -69,6 +69,8 @@ protected:
     void resizeEvent(QResizeEvent* event) override;
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     void itemActivated(QString drawerKey, QString itemId);
     void newItemRequested(QString drawerKey, QString folderId);
     void newFolderRequested(QString drawerKey, QString parentFolderId);
@@ -295,4 +297,5 @@ private:
     void showItemDropIndicatorAt(QWidget* targetCard, bool before);
     void installDropTargetOnCard(QWidget* card, const QString& itemId);
     void installDropTargetOnFolderChip(QWidget* chip, const QString& folderId);
+    class QToolButton* m_tipsBtn = nullptr;
 };

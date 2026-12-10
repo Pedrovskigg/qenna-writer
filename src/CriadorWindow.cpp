@@ -1094,7 +1094,7 @@ void CriadorWindow::rebuildTabs()
     if (!root.isEmpty()) st.setProjectRoot(root);
     const int at = st.indexOf(st.activeId());
     m_noMap->setVisible(!root.isEmpty() && st.maps().isEmpty() && !m_collapsed);
-    if (root.isEmpty()) return;
+    if (root.isEmpty()) { addTipsButton(); return; }
     auto* mb = new QToolButton(m_tabs);
     mb->setObjectName(QStringLiteral("crMapBtn"));
     mb->setCursor(Qt::PointingHandCursor);
@@ -1107,6 +1107,19 @@ void CriadorWindow::rebuildTabs()
         menu.exec(mb->mapToGlobal(QPoint(0, mb->height())));
     });
     l->addWidget(mb);
+    addTipsButton();
+}
+
+void CriadorWindow::addTipsButton()
+{
+    // O "?" no fim da fileira das abas: o passo a passo do Criador (10/12/2026).
+    auto* b = new QToolButton(m_tabs);
+    b->setObjectName(QStringLiteral("crTab"));
+    b->setText(QStringLiteral("?"));
+    b->setCursor(Qt::PointingHandCursor);
+    b->setToolTip(tr("Passo a passo do Criador de Mundos"));
+    connect(b, &QToolButton::clicked, this, &CriadorWindow::tipsRequested);
+    m_tabs->layout()->addWidget(b);
 }
 
 void CriadorWindow::setView(const QString& view)

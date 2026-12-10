@@ -100,6 +100,8 @@ public:
     void resetDialogueFilterState();
 
 signals:
+    // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
+    void tipsRequested();
     // Pedido pra abrir um documento no editor e saltar até o trecho comentado.
     void openMarkerRequested(QString docKey, int start, int end, QString text);
     // Pedido pra abrir a fonte de uma memória no editor (com o trecho marcado).

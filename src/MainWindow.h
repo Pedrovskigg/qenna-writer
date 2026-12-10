@@ -195,6 +195,14 @@ private:
     QMap<QString, int> screenplayLocations() const;
     void updateScreenplayGuide();
     void importFountainIntoProject(const QString& path);
+    // Livro com o nome do projeto (vira o ativo). Devolve o id.
+    QString createDefaultManuscript();
+    // Projeto novo: livro + Capítulo 1 aberto no editor.
+    bool seedFirstChapter();
+    // O "?" de cada painel (10/12/2026): o passo a passo daquele painel, na hora,
+    // mesmo pra quem já viu ou recusou a ajuda do projeto novo.
+    void showPanelTips(const QString& id);
+    bool m_forceTips = false;   // toolTipsDue diz sim enquanto o "?" pede
     void onAlignmentRequested(Qt::Alignment alignment, TopToolbar::AlignScope scope);
     void setFirstLineIndent(bool enabled);
     void setParagraphSpacingBefore(int px);
@@ -360,6 +368,11 @@ private:
     // uma de cada vez, e fecha ao trocar de projeto.
     QPointer<QDialog> m_elementSheet;
     QPointer<OnboardingTour> m_tour;
+    // "O mapa se mudou de casa" (10/12/2026): uma vez, pra quem já usava o Qenna
+    // quando o Mapa saiu da LeftBar e foi morar no Criador de Mundos.
+    QPointer<OnboardingTour> m_mapMoved;
+    void maybeShowMapMoved();
+    void startMapMoved();
     QPointer<QPropertyAnimation> m_toolbarFade;
     QPointer<QPropertyAnimation> m_leftBarFade;
     // Reage a LeftBar trocar de lado (ordem no layout, hotzone do modo focado,

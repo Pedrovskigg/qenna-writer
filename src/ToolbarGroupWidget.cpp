@@ -529,13 +529,17 @@ QHash<QString, QStringList> loadButtonLayout(const QString& key,
         QStringList ids;
         const QString rhs = entry.mid(eq + 1);
         if (!rhs.isEmpty()) ids = rhs.split(QLatin1Char(','), Qt::SkipEmptyParts);
+        QStringList kept;
         for (const QString& id : std::as_const(ids)) {
-            // Id desconhecido (versao antiga/futura) ou repetido em dois grupos
-            // deixaria um botao orfao ou duplicado na barra — melhor recomecar.
-            if (!buttonIds.contains(id) || seen.contains(id)) return def;
+            // Id que nao existe mais (o Mapa saiu da LeftBar em 10/12/2026) so
+            // sai da lista: recomecar jogaria fora a barra que o usuario arrumou.
+            if (!buttonIds.contains(id)) continue;
+            // Repetido em dois grupos deixaria um botao duplicado — melhor recomecar.
+            if (seen.contains(id)) return def;
             seen.insert(id);
+            kept << id;
         }
-        parsed.insert(gid, ids);
+        parsed.insert(gid, kept);
     }
     // Todo botao conhecido precisa estar em exatamente um grupo. Quando uma
     // versao nova do app ganha um botao, o layout salvo nao o conhece —

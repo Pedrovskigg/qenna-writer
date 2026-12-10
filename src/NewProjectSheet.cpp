@@ -6,6 +6,7 @@
 
 #include "CoverStudio.h"
 #include "CoverUtils.h"
+#include "OnboardingTour.h"
 #include "QuickCoverWidgets.h"
 #include "Theme.h"
 #include "TimelineTracksTypes.h"
@@ -141,6 +142,22 @@ NewProjectSheet::NewProjectSheet(const QStringList& fontFamilies, QWidget* paren
 {
     setEyebrow(tr("Novo projeto"));
     const Palette pal = Palette::onPage();
+
+    // "?" no cabeçalho: o passo a passo de como criar o projeto.
+    m_helpBtn = new QToolButton(card());
+    m_helpBtn->setObjectName(QStringLiteral("sheetHelp"));
+    m_helpBtn->setText(QStringLiteral("?"));
+    m_helpBtn->setFixedSize(28, 28);
+    m_helpBtn->setCursor(Qt::PointingHandCursor);
+    m_helpBtn->setFocusPolicy(Qt::NoFocus);
+    m_helpBtn->setToolTip(tr("Como criar um projeto, passo a passo"));
+    m_helpBtn->setStyleSheet(Theme::qss(QStringLiteral(
+        "QToolButton#sheetHelp { background: transparent; border: 1px solid %1; border-radius: 14px; color: %2;"
+        " font-size: 13px; font-weight: 600; padding: 0; }"
+        "QToolButton#sheetHelp:hover { background: %3; color: %4; border-color: %4; }"))
+        .arg(pal.border.name(), pal.dim.name(), alpha(pal.accent, 0.14).name(QColor::HexArgb), pal.accent.name()));
+    connect(m_helpBtn, &QToolButton::clicked, this, &NewProjectSheet::startGuide);
+    addHeaderWidget(m_helpBtn);
     QSettings st;
     m_rememberedAuthor = st.value(QLatin1String(kLastAuthorKey)).toString();
     m_parentDir = st.value(QLatin1String(kLastParentKey)).toString();
@@ -469,6 +486,7 @@ void NewProjectSheet::setExisting(const Existing& e)
 {
     m_editMode = true;
     m_existing = e;
+    if (m_helpBtn) m_helpBtn->hide();   // o passo a passo é de criar, não de editar
     setEyebrow(tr("Editar projeto"));
     if (m_okBtn) m_okBtn->setText(tr("Salvar"));
     m_typeBox->hide();
@@ -495,8 +513,118 @@ void NewProjectSheet::setExisting(const Existing& e)
     refreshCanvasTexts();
 }
 
+void NewProjectSheet::reject()
+{
+    if (m_guide) { m_guide->stop(); return; }
+    SheetDialog::reject();
+}
+
+void NewProjectSheet::startGuide()
+{
+    if (m_guide || m_editMode) return;
+    constexpr int kRoom = 380;   // faixa transparente à direita da folha, onde o balão fica
+
+    // Rect de um ou mais widgets, nas coordenadas da folha (o host do passeio).
+    auto rectOf = [this](std::initializer_list<QWidget*> ws, int pad) {
+        QRect r;
+        for (QWidget* w : ws)
+            if (w && w->isVisible()) r = r.united(QRect(w->mapTo(this, QPoint(0, 0)), w->size()));
+        return r.isNull() ? r : r.adjusted(-pad, -pad, pad, pad);
+    };
+    const bool script = m_type && m_type->currentIndex() == 1;
+
+    QList<OnboardingTour::Step> steps;
+    auto add = [&steps](const QString& title, const QString& text, std::function<QRect()> target) -> OnboardingTour::Step& {
+        OnboardingTour::Step s;
+        s.title = title;
+        s.text = [text]() { return text; };
+        s.target = std::move(target);
+        s.side = Qt::LeftEdge;   // o balão sempre à direita, na faixa nova
+        steps << s;
+        return steps.last();
+    };
+
+    add(tr("A capa"),
+        tr("É opcional. Passe o mouse na capa: <b>Capa rápida</b> abre o Estúdio, onde você monta uma capa com fundo, "
+           "fonte e cores, e <b>Carregar capa</b> usa uma imagem do seu computador. Dá pra fazer ou trocar depois."),
+        [this, rectOf]() { return rectOf({ m_canvas }, 4); });
+
+    {
+        OnboardingTour::Step& s = add(tr("O título"),
+            tr("O nome do projeto. É o único campo obrigatório: sem ele, o botão <b>Criar projeto</b> fica apagado. "
+               "O título vai pra capa e dá nome à pasta do projeto."),
+            [this, rectOf]() { return rectOf({ m_title }, 4); });
+        s.todo = tr("Escreva o título do projeto.");
+        s.did = [this]() { return tr("Isso. \"%1\" já está na capa.").arg(m_title->text().trimmed().toHtmlEscaped()); };
+        s.poll = [this]() { return !m_title->text().trimmed().isEmpty(); };
+    }
+
+    add(tr("Autor"),
+        tr("O nome que vai na capa. O Qenna lembra o do último projeto, então na próxima vez ele já vem preenchido."),
+        [this, rectOf]() { return rectOf({ m_author }, 4); });
+
+    add(tr("Gêneros"),
+        tr("Opcional. Escreva um gênero e aperte Enter (ou vírgula) pra ele virar uma etiqueta: fantasia, romance, "
+           "suspense... O ✕ de cada etiqueta tira ela."),
+        [this, rectOf]() { return rectOf({ m_genres }, 4); });
+
+    add(tr("Sinopse"),
+        tr("Opcional. Um resumo curto da história, pra você lembrar do que se trata. Dá pra escrever depois."),
+        [this, rectOf]() { return rectOf({ m_synopsis }, 4); });
+
+    add(tr("Livro ou roteiro"),
+        tr("Escolha agora: o tipo não muda depois de criado. <b>Livro</b> é dividido em capítulos e cenas. <b>Roteiro</b> "
+           "escreve no formato de cinema, em sequências e cenas, e deixa trazer um roteiro que você já tem em outro "
+           "programa (arquivo Fountain)."),
+        [this, rectOf]() { return rectOf({ m_typeBox }, 4); });
+
+    add(tr("Com o que começa"),
+        tr("Gavetas são as pastas da barra da esquerda, pra personagens, cenários, objetos e notas. <b>Em branco</b> "
+           "começa sem nenhuma, <b>Com gavetas básicas</b> traz as mais comuns e <b>Completo</b> traz um kit maior. "
+           "Na dúvida, fique com as básicas: dá pra criar e apagar gavetas depois."),
+        [this, rectOf]() { return rectOf({ m_templateBox }, 4); });
+
+    add(tr("Onde fica salvo"),
+        tr("O projeto é uma pasta no seu computador, com o nome do título. <b>trocar</b> escolhe outro lugar, e o "
+           "Qenna lembra o último que você usou."),
+        [this, rectOf]() { return rectOf({ m_pathRow }, 4); });
+
+    add(tr("Criar projeto"),
+        script
+            ? tr("Pronto. O projeto abre direto na Sequência 1, com o cursor piscando: é só começar a escrever. Tudo "
+                 "grava sozinho, não precisa salvar.")
+            : tr("Pronto. O projeto abre direto no Capítulo 1, com o cursor piscando: é só começar a escrever. Tudo "
+                 "grava sozinho, não precisa salvar."),
+        [this, rectOf]() { return rectOf({ m_okBtn }, 4); });
+
+    // Abre a faixa do balão à direita, mantendo a folha + balão centrados onde a folha estava.
+    m_guideSavedMargins = layout()->contentsMargins();
+    m_guideSavedPos = pos();
+    QMargins m = m_guideSavedMargins;
+    m.setRight(m.right() + kRoom);
+    layout()->setContentsMargins(m);
+    layout()->activate();
+    move(m_guideSavedPos - QPoint(kRoom / 2, 0));
+
+    m_guide = new OnboardingTour(this, { tr("Novo projeto") }, steps, QString());
+    m_guide->setHelpTopic(QStringLiteral("comece-aqui"));
+    m_guide->setSkipTip(tr("Fecha o passo a passo."));
+    m_guide->setDimArea([this]() { return QRect(card()->mapTo(this, QPoint(0, 0)), card()->size()); });
+    connect(m_guide, &OnboardingTour::finished, this, [this](bool) { endGuide(); });
+    m_guide->startTour();
+}
+
+void NewProjectSheet::endGuide()
+{
+    layout()->setContentsMargins(m_guideSavedMargins);
+    layout()->activate();
+    move(m_guideSavedPos);
+    if (m_title) m_title->setFocus();
+}
+
 void NewProjectSheet::accept()
 {
+    if (m_guide) m_guide->stop();
     if (m_title->text().trimmed().isEmpty()) { m_title->setFocus(); return; }
     if (m_asIs) {
         // capa intocada: a de antes, igualzinha

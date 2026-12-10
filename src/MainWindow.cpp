@@ -68,6 +68,7 @@
 #include <QTextImageFormat>
 #include <QTextLength>
 #include <QHash>
+#include "OnboardingTour.h"
 #include <QUrl>
 #include <QDesktopServices>
 #include <QWidget>
@@ -1047,6 +1048,7 @@ void MainWindow::setupEditor()
         new RelevoController(toolbar);
     }
     drawerListPanel = new DrawerListPanel(projectModel, this);
+    connect(drawerListPanel, &DrawerListPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("personagens")); });
     // Busca dentro da gaveta: precisa do cache (documento aberto tem a versão
     // mais nova, ainda não salva) e da raiz do projeto (pra ler o resto).
     drawerListPanel->setDocCache(docCache);
@@ -1201,6 +1203,7 @@ void MainWindow::setupEditor()
         }
     };
     manuscriptPanel = new ManuscriptPanel(projectModel, this);
+    connect(manuscriptPanel, &ManuscriptPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("manuscritos")); });
     editorHost = new EditorHost(editor, docCache, projectModel, this);
     editor->setEnabled(false);
 
@@ -2446,6 +2449,8 @@ void MainWindow::setupEditor()
     // Painel de Ajuda: janela própria (não modal, sem auto-fechar) — fica
     // aberta lado a lado com o app. Clicar em "?" de novo só traz pra frente.
     helpPanel = new HelpPanel(this);
+    // O lembrete "Caso ainda tenha dúvidas..." no fim de cada passo a passo abre a Ajuda aqui.
+    OnboardingTour::setHelpOpener([this](const QString& id) { if (helpPanel) helpPanel->openTopic(id); });
     connect(toolbar, &TopToolbar::helpRequested, this, [this]() {
         if (!helpPanel || !toolbar) return;
         helpPanel->openNear(toolbar->helpButtonGlobalRect(), toolbar->barSide());
@@ -2973,7 +2978,12 @@ void MainWindow::setupEditor()
     connect(newChapterShortcut, &QShortcut::activated, this, [this]() {
         if (!projectModel) return;
         QString msId = projectModel->activeManuscriptId();
-        if (msId.isEmpty()) {
+        if (msId.isEmpty() && projectModel->manuscripts().isEmpty()) {
+            // Projeto sem livro nenhum: o livro nasce sozinho, com o nome do projeto
+            // (dá pra renomear depois), e a pessoa vai direto pro capítulo.
+            msId = createDefaultManuscript();
+            if (msId.isEmpty()) return;
+        } else if (msId.isEmpty()) {
             QMessageBox::information(this, tr("Nenhum manuscrito"),
                 tr("Você precisa criar um manuscrito antes de adicionar capítulos. Vamos criar um agora."));
             msId = promptCreateManuscript(this, projectModel);
@@ -3468,6 +3478,7 @@ void MainWindow::setupEditor()
 
     // Painel flutuante de word count — bottom-left, ao lado da LeftBar.
     wordCountPanel = new WordCountPanel(wordCounter, editorHost, projectModel, container);
+    connect(wordCountPanel, &WordCountPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("contador")); });
     wordCountPanel->raise();
     connect(wordCountPanel, &WordCountPanel::geometryChanged, this, &MainWindow::positionWordCountPanel);
 
@@ -3514,6 +3525,7 @@ void MainWindow::setupEditor()
 
     // Painel flutuante de Referência — drag/resize livres, geometria persistida em QSettings.
     refMenuPanel = new RefMenuPanel(projectModel, editorHost, docCache, elementsStore, container);
+    connect(refMenuPanel, &RefMenuPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("referencia")); });
     refMenuPanel->setConstrutorStore(construtorStore);
     refMenuPanel->setTerritorioStore(territorioStore);
     refMenuPanel->setProjectRoot(projectRoot);
@@ -3531,6 +3543,7 @@ void MainWindow::setupEditor()
 
     // Pensário — painel auxiliar criativo. Fatia 1: agregador de comentários.
     pensarioPanel = new PensarioPanel(markerStore, projectModel, notesStore, container);
+    connect(pensarioPanel, &PensarioPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("pensario")); });
     // Vidro: cada painel ganha a placa desfocada atrás da forma VISÍVEL dele —
     // na Referência e no contador a raiz é transparente (alças, aba), então a
     // placa vai na moldura/corpo, senão o vidro vazaria pelas margens.
@@ -3624,6 +3637,7 @@ void MainWindow::setupEditor()
     });
 
     ganchosPanel = new GanchosPanel(projectModel, ganchoStore, container);
+    connect(ganchosPanel, &GanchosPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("ganchos")); });
     ganchosPanel->setTopInset(chromeInset(Qt::TopEdge));
     ganchosPanel->setRightInset(chromeInset(Qt::RightEdge));
     ganchosPanel->raise();
@@ -4055,6 +4069,7 @@ void MainWindow::setupEditor()
         } else if (action == LeftBar::Whiteboard) {
             if (!lousaPanel) {
                 lousaPanel = new LousaPanel(this);
+                connect(lousaPanel, &LousaPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("lousa")); });
                 connect(lousaPanel, &LousaPanel::closeRequested, this, [this]() {
                     leftBar->clearSelection();
                 });
@@ -4307,7 +4322,12 @@ void MainWindow::setupEditor()
     });
     connect(manuscriptPanel, &ManuscriptPanel::newChapterRequested, this, [this](const QString& manuscriptId) {
         QString msId = manuscriptId;
-        if (msId.isEmpty()) {
+        if (msId.isEmpty() && projectModel->manuscripts().isEmpty()) {
+            // Projeto sem livro nenhum: o livro nasce sozinho, com o nome do projeto
+            // (dá pra renomear depois), e a pessoa vai direto pro capítulo.
+            msId = createDefaultManuscript();
+            if (msId.isEmpty()) return;
+        } else if (msId.isEmpty()) {
             QMessageBox::information(this, tr("Nenhum manuscrito"),
                 tr("Você precisa criar um manuscrito antes de adicionar capítulos. Vamos criar um agora."));
             msId = promptCreateManuscript(this, projectModel);
@@ -8157,6 +8177,7 @@ bool MainWindow::loadProjectFrom(const QString& root, QString* errorOut)
             QMessageBox::warning(this, tr("Arquivo do projeto não abriu"), lockedNote);
         });
     }
+    maybeShowMapMoved();
     return true;
 }
 
@@ -9539,6 +9560,9 @@ void MainWindow::onNewProjectRequested()
     applyProjectRoot(fullPath);
     if (detailsDlg.projectType() == QLatin1String("screenplay") && !detailsDlg.importPath().isEmpty())
         importFountainIntoProject(detailsDlg.importPath());
+    // Projeto novo já nasce com o livro e o Capítulo 1 (ou a Sequência 1) aberto:
+    // antes abria só com as gavetas, e muita gente não achava onde escrever (10/12/2026).
+    const bool seededChapter = projectModel->manuscripts().isEmpty() && seedFirstChapter();
     applyProjectTypeDefaults();
     // Projeto novo não passa pelo loaded(): sem isto, o corretor ficaria no
     // idioma do projeto que estava aberto antes.
@@ -9554,8 +9578,40 @@ void MainWindow::onNewProjectRequested()
     // Fecha o Main Menu se estiver aberto e mostra a janela principal.
     if (mainMenuDialog && mainMenuDialog->isVisible()) mainMenuDialog->accept();
     if (!isVisible()) show();
+    if (seededChapter && editor) editor->setFocus();
     maybeOfferThemeWelcome();
     maybeOfferTour();
+}
+
+QString MainWindow::createDefaultManuscript()
+{
+    if (!projectModel) return QString();
+    Manuscript ms;
+    ms.id = ProjectModel::uid();
+    ms.title = projectModel->projectName();
+    ms.html = QStringLiteral("<p></p>");
+    projectModel->addManuscript(ms);
+    projectModel->setActiveManuscriptId(ms.id);
+    if (!projectRoot.isEmpty()) ProjectStorage::ensureManuscriptDirs(projectRoot, ms.id);
+    return ms.id;
+}
+
+bool MainWindow::seedFirstChapter()
+{
+    if (!projectModel || !editorHost) return false;
+    const QString msId = createDefaultManuscript();
+    if (msId.isEmpty()) return false;
+    Chapter c;
+    c.id = ProjectModel::uid();
+    c.manuscriptId = msId;   // título vazio: a gaveta mostra "Capítulo 1" (ou "Sequência 1"), no idioma do app
+    projectModel->addChapter(c);
+    projectModel->setActiveChapterId(c.id);
+    EditorHost::ViewMode vm;
+    vm.type = EditorHost::ChapterDoc;
+    vm.manuscriptId = msId;
+    vm.chapterId = c.id;
+    editorHost->setViewMode(vm);
+    return true;
 }
 
 void MainWindow::onNewIdeaRequested()
@@ -11876,6 +11932,7 @@ OutlinePanel* MainWindow::ensureOutlinePanel()
 {
     if (!outlinePanel) {
         outlinePanel = new OutlinePanel(projectModel, this);
+        connect(outlinePanel, &OutlinePanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("outline")); });
         PanelGlass::attach(outlinePanel);
         outlinePanel->setWordCounter(wordCounter);
         outlinePanel->setDialogueStore(dialogueStore);
@@ -11964,6 +12021,7 @@ TimelinePanel* MainWindow::ensureTimelinePanel()
 {
     if (!timelinePanel) {
         timelinePanel = new TimelinePanel(this);
+        connect(timelinePanel, &TimelinePanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("timeline")); });
         connect(timelinePanel, &TimelinePanel::closeRequested, this, [this]() {
             leftBar->clearSelection();
         });
@@ -12072,6 +12130,7 @@ CriadorWindow* MainWindow::ensureCriadorWindow()
 {
     if (!criadorWindow) {
         criadorWindow = new CriadorWindow(WorldCatalog::Sources{}, this);
+        connect(criadorWindow, &CriadorWindow::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("criador")); });
         connect(criadorWindow, &CriadorWindow::openCharacterSheetRequested, this,
                 [this](const QString& drawerKey, const QString& itemId) {
                     if (refMenuPanel) refMenuPanel->openForDrawer(drawerKey, itemId);
@@ -12205,6 +12264,7 @@ void MainWindow::showCartoPanel()
 {
     if (!cartoPanel) {
         cartoPanel = new carto::Panel(this);
+        connect(cartoPanel, &carto::Panel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("mapa")); });
         connect(cartoPanel, &carto::Panel::closeRequested, this, [this]() { leftBar->clearSelection(); });
         // Dicas do Mapa (Tutorial Lab 4): na primeira vez que o editor abre com um mundo.
         cartoPanel->tipsDue = [this]() { return toolTipsDue(QStringLiteral("mapa")); };

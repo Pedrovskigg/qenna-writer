@@ -344,6 +344,7 @@ void TimelinePanel::startTips()
     }
 
     m_tips = new OnboardingTour(this, sections, steps, QString());
+    m_tips->setHelpTopic(QStringLiteral("funcao-timeline"));
     m_tips->setSkipTip(tr("Fecha as dicas da Linha do Tempo."));
     m_tips->setEscBusy([this]() {
         // O Esc é da Timeline enquanto ela tiver o que fechar: o painel do lado,
