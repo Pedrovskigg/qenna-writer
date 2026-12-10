@@ -1162,8 +1162,13 @@ QString HelpPanel::editorContent() const
         "Modo Foco (Ctrl+F10) esmaece o texto todo menos o parágrafo atual (segurar Ctrl "
         "mostra tudo por um instante)."));
     html += helpImage(QStringLiteral("/help/editor/focus-mode-on.png"), kEditorFocusOnThumbWidth);
-    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
+    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
         "Dá pra usar os dois juntos para um modo foco extremo."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
+        "Ao lado deles mora o <b>Modo máquina de escrever</b> (Máquina de escrever): a linha que você está "
+        "escrevendo fica sempre no meio da tela, como no tema Penina Typist, com ou sem página, até na "
+        "primeira e na última linha do capítulo. Só o teclado puxa a linha pro meio: a roda e o clique do "
+        "mouse rolam livres, e a próxima letra traz a linha de volta. Combina com os outros dois."));
 
     html += QStringLiteral("<p style='margin-bottom:4px;'><b>5- %1</b></p>")
         .arg(tr("Página e margens."));

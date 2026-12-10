@@ -1038,6 +1038,7 @@ void TopToolbar::rebuildRibbonPages()
             QBoxLayout* g = group(tr("Modos"));
             put(g, readModeButton, r, tr("Editor focado"), tab);
             put(g, focusButton, r, tr("Modo foco"), tab);
+            put(g, m_typewriterButton, r, tr("Máquina de escrever"), tab);
             g = group(tr("Sons e avisos"));
             put(g, immersiveSoundButton, r, tr("Som imersivo"), tab);
             put(g, reminderButton, r, tr("Lembretes"), tab);

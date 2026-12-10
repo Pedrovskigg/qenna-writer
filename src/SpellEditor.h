@@ -145,6 +145,8 @@ protected:
     void mouseMoveEvent(QMouseEvent* event) override;
     void keyPressEvent(QKeyEvent* event) override;
     void keyReleaseEvent(QKeyEvent* event) override;
+    void inputMethodEvent(QInputMethodEvent* event) override;
+    void wheelEvent(QWheelEvent* event) override;
     void focusOutEvent(QFocusEvent* event) override;
     void insertFromMimeData(const QMimeData* source) override;
     void resizeEvent(QResizeEvent* event) override;
@@ -186,6 +188,13 @@ private:
     QColor m_paperColor = Qt::white;
     void paintPaper(QPainter& p, const QRect& area);
     void extendScrollToLastPage();
+    // Modo máquina de escrever (TypewriterMode): a rolagem vai meia tela além de
+    // cada ponta e a linha do cursor é puxada pro meio depois de cada tecla.
+    bool typewriterOn() const;
+    int typewriterReach() const { return viewport()->height() / 2; }
+    void typewriterCenter(bool animate = true);
+    void typewriterToggled();
+    class QVariantAnimation* m_twAnim = nullptr;
     // O Qt às vezes perde o aviso da altura final de um documento grande (fica
     // pendente e uma mudança pequena logo depois o cancela): a rolagem parava
     // antes do fim, com texto embaixo, até a próxima edição. Confere e reenvia.

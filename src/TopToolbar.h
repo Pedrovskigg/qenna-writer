@@ -374,6 +374,7 @@ private:
     QLabel *focusModeBadge = nullptr;
     QLabel *indentBadge = nullptr;
     QLabel *dropCapBadge = nullptr;
+    QLabel *typewriterBadge = nullptr;
     void positionPensarioBadge();
 
     Qt::Edge m_barSide = Qt::TopEdge;
@@ -418,6 +419,8 @@ private:
     QToolButton* m_pageButton = nullptr;
     // Letra capitular: liga/desliga, fonte, cor e tamanho (os mesmos das Configurações).
     QToolButton* m_dropCapButton = nullptr;
+    // Modo máquina de escrever (TypewriterMode): a linha que você escreve no meio da tela.
+    QToolButton* m_typewriterButton = nullptr;
     class FontPickerPopup* m_dropCapPicker = nullptr;
     void rebuildDropCapMenu();
     bool m_ribbonPeek = false;              // só abas: a faixa desceu por cima do texto

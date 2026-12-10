@@ -643,11 +643,13 @@ qt_add_executable(qenna-writer
     src/ColorVision.cpp
     src/BookSeams.cpp
     src/DropCap.cpp
+    src/TypewriterMode.cpp
     src/EditorHostBook.cpp
     src/SceneBreaks.h
     src/ColorVision.h
     src/BookSeams.h
     src/DropCap.h
+    src/TypewriterMode.h
     src/SheetDialog.cpp
     src/SheetDialog.h
     src/SheetDialogs.cpp

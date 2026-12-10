@@ -102,26 +102,46 @@
         <file alias="construtor/overview.png">../src/assets/help/construtor/overview.png</file>
         <file alias="construtor/power.png">../src/assets/help/construtor/power.png</file>
         <file alias="construtor/year.png">../src/assets/help/construtor/year.png</file>
-        <file alias="construtor/article-tree.png">../src/assets/help/construtor/article-tree.png</file>
-        <file alias="construtor/article-selection.png">../src/assets/help/construtor/article-selection.png</file>
-        <file alias="construtor/article-comment.png">../src/assets/help/construtor/article-comment.png</file>
-        <file alias="construtor/article-secret.png">../src/assets/help/construtor/article-secret.png</file>
-        <file alias="construtor/mention-card.png">../src/assets/help/construtor/mention-card.png</file>
-        <file alias="construtor/reader-mode.png">../src/assets/help/construtor/reader-mode.png</file>
-        <file alias="construtor/family.png">../src/assets/help/construtor/family.png</file>
-        <file alias="construtor/factions.png">../src/assets/help/construtor/factions.png</file>
-        <file alias="construtor/diplomacy.png">../src/assets/help/construtor/diplomacy.png</file>
-        <file alias="construtor/calendar.png">../src/assets/help/construtor/calendar.png</file>
-        <file alias="construtor/calendar-editor.png">../src/assets/help/construtor/calendar-editor.png</file>
-        <file alias="construtor/consistency.png">../src/assets/help/construtor/consistency.png</file>
-        <file alias="construtor/system.png">../src/assets/help/construtor/system.png</file>
-        <file alias="construtor/system-areas.png">../src/assets/help/construtor/system-areas.png</file>
-        <file alias="construtor/system-new.png">../src/assets/help/construtor/system-new.png</file>
-        <file alias="construtor/world-profile.png">../src/assets/help/construtor/world-profile.png</file>
-        <file alias="construtor/minimap.png">../src/assets/help/construtor/minimap.png</file>
-        <file alias="construtor/cartographer.png">../src/assets/help/construtor/cartographer.png</file>
-        <file alias="construtor/galaxy-strip.png">../src/assets/help/construtor/galaxy-strip.png</file>
-        <file alias="construtor/galaxy-tab.png">../src/assets/help/construtor/galaxy-tab.png</file>
+        <file alias="construtor/article-tree.png">../src/assets/help/construtor/article-tree.png</file>
+
+        <file alias="construtor/article-selection.png">../src/assets/help/construtor/article-selection.png</file>
+
+        <file alias="construtor/article-comment.png">../src/assets/help/construtor/article-comment.png</file>
+
+        <file alias="construtor/article-secret.png">../src/assets/help/construtor/article-secret.png</file>
+
+        <file alias="construtor/mention-card.png">../src/assets/help/construtor/mention-card.png</file>
+
+        <file alias="construtor/reader-mode.png">../src/assets/help/construtor/reader-mode.png</file>
+
+        <file alias="construtor/family.png">../src/assets/help/construtor/family.png</file>
+
+        <file alias="construtor/factions.png">../src/assets/help/construtor/factions.png</file>
+
+        <file alias="construtor/diplomacy.png">../src/assets/help/construtor/diplomacy.png</file>
+
+        <file alias="construtor/calendar.png">../src/assets/help/construtor/calendar.png</file>
+
+        <file alias="construtor/calendar-editor.png">../src/assets/help/construtor/calendar-editor.png</file>
+
+        <file alias="construtor/consistency.png">../src/assets/help/construtor/consistency.png</file>
+
+        <file alias="construtor/system.png">../src/assets/help/construtor/system.png</file>
+
+        <file alias="construtor/system-areas.png">../src/assets/help/construtor/system-areas.png</file>
+
+        <file alias="construtor/system-new.png">../src/assets/help/construtor/system-new.png</file>
+
+        <file alias="construtor/world-profile.png">../src/assets/help/construtor/world-profile.png</file>
+
+        <file alias="construtor/minimap.png">../src/assets/help/construtor/minimap.png</file>
+
+        <file alias="construtor/cartographer.png">../src/assets/help/construtor/cartographer.png</file>
+
+        <file alias="construtor/galaxy-strip.png">../src/assets/help/construtor/galaxy-strip.png</file>
+
+        <file alias="construtor/galaxy-tab.png">../src/assets/help/construtor/galaxy-tab.png</file>
+
         <file alias="construtor/world-panel.png">../src/assets/help/construtor/world-panel.png</file>
         <file alias="outline/panel.png">../src/assets/help/outline/panel.png</file>
         <file alias="outline/hover-card.png">../src/assets/help/outline/hover-card.png</file>
@@ -236,6 +256,7 @@
         <file alias="ribbon-mode.svg">../src/assets/icons/ribbon-mode.svg</file>
         <file alias="page-setup.svg">../src/assets/icons/page-setup.svg</file>
         <file alias="drop-cap.svg">../src/assets/icons/drop-cap.svg</file>
+        <file alias="typewriter-mode.svg">../src/assets/icons/typewriter-mode.svg</file>
         <file alias="newmanuscript.svg">../src/assets/icons/newmanuscript.svg</file>
         <file alias="manuscriptbook.svg">../src/assets/icons/manuscriptbook.svg</file>
         <file alias="align-left.svg">../src/assets/icons/align-left.svg</file>

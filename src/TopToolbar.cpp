@@ -38,6 +38,7 @@
 
 #include "CarouselViewport.h"
 #include "DropCap.h"
+#include "TypewriterMode.h"
 #include "FontPickerPopup.h"
 #include "IconUtils.h"
 #include "Theme.h"
@@ -203,6 +204,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     focusModeBadge  = makeBadge(QStringLiteral("modeBadge"));
     indentBadge     = makeBadge(QStringLiteral("modeBadge"));
     dropCapBadge    = makeBadge(QStringLiteral("modeBadge"));
+    typewriterBadge = makeBadge(QStringLiteral("modeBadge"));
 
     focusOffIcon = loadModeIcon(QStringLiteral("focusmode-off.svg"));
     focusOnIcon  = loadModeIcon(QStringLiteral("focusmode-on.svg"));
@@ -404,6 +406,25 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     }
     connect(DropCap::notifier(), &DropCap::Notifier::changed, this, [this]() { positionModeBadges(); });
 
+    // Modo máquina de escrever (10/12/2026, Pe: "Toggle de on e off na topbar"):
+    // a linha que você escreve fica no meio da tela, como no Penina Typist.
+    m_typewriterButton = makeIconButton(this);
+    m_typewriterButton->setObjectName(QStringLiteral("ttbMode"));
+    bindIcon(m_typewriterButton, QStringLiteral("typewriter-mode.svg"));
+    m_typewriterButton->setProperty("ribbonIcon", QStringLiteral("typewriter-mode.svg"));
+    m_typewriterButton->setText(tr("Modo máquina de escrever"));
+    m_typewriterButton->setToolTip(tr("Modo máquina de escrever\n"
+                                      "A linha que você está escrevendo fica sempre no meio da tela, "
+                                      "como no Penina Typist."));
+    m_typewriterButton->setCheckable(true);
+    m_typewriterButton->setChecked(TypewriterMode::enabled());
+    connect(m_typewriterButton, &QToolButton::toggled, this, [](bool on) { TypewriterMode::setEnabled(on); });
+    connect(TypewriterMode::notifier(), &TypewriterMode::Notifier::changed, this, [this]() {
+        QSignalBlocker block(m_typewriterButton);
+        m_typewriterButton->setChecked(TypewriterMode::enabled());
+        positionModeBadges();
+    });
+
     alignButton->setObjectName(QStringLiteral("ttbAlign"));
     alignButton->setPopupMode(QToolButton::InstantPopup);
     alignButton->setToolTip(tr("Alinhamento"));
@@ -544,7 +565,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
         searchButton, alignButton, imageButton, m_pageButton, reminderButton,
         immersiveSoundButton, themePanelButton, settingsButton, fullscreenButton,
         refMenuButton, pensarioButton, ganchosButton, construtorButton, miraButton,
-        indentButton, m_dropCapButton,
+        indentButton, m_dropCapButton, m_typewriterButton,
     };
 
     connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
@@ -604,6 +625,7 @@ void TopToolbar::buildGroups()
         { QStringLiteral("pageSetup"),      m_pageButton },
         { QStringLiteral("readMode"),       readModeButton },
         { QStringLiteral("focus"),          focusButton },
+        { QStringLiteral("typewriter"),     m_typewriterButton },
         { QStringLiteral("search"),         searchButton },
         { QStringLiteral("reminder"),       reminderButton },
         { QStringLiteral("immersiveSound"), immersiveSoundButton },
@@ -635,6 +657,7 @@ QHash<QString, QStringList> TopToolbar::defaultButtonLayout() const
                                        QStringLiteral("strikethrough"), QStringLiteral("image"),
                                        QStringLiteral("pageSetup") } },
         { QStringLiteral("tools"),   { QStringLiteral("readMode"), QStringLiteral("focus"),
+                                       QStringLiteral("typewriter"),
                                        QStringLiteral("search"), QStringLiteral("readAloud"),
                                        QStringLiteral("repetitions") } },
         { QStringLiteral("media"),   { QStringLiteral("reminder"), QStringLiteral("immersiveSound") } },
@@ -1101,7 +1124,7 @@ void TopToolbar::applyRootStyle()
             "}").arg(Theme::accentDanger())));
     }
 
-    for (QLabel *badge : { readModeBadge, focusModeBadge, indentBadge, dropCapBadge }) {
+    for (QLabel *badge : { readModeBadge, focusModeBadge, indentBadge, dropCapBadge, typewriterBadge }) {
         if (!badge) continue;
         // Keep the theme's square corners, but cap the radius for this tiny badge.
         const int radius = qMin(Theme::controlRadius(), badge->width() / 2);
@@ -1560,6 +1583,10 @@ void TopToolbar::positionModeBadges()
     if (dropCapBadge) {
         dropCapBadge->setVisible(m_dropCapButton && DropCap::enabled());
         positionBadge(dropCapBadge, m_dropCapButton);
+    }
+    if (typewriterBadge) {
+        typewriterBadge->setVisible(m_typewriterButton && TypewriterMode::enabled());
+        positionBadge(typewriterBadge, m_typewriterButton);
     }
 }
 
