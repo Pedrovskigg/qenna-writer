@@ -125,7 +125,7 @@ signals:
     void backupRunNowRequested();
 
 private:
-    enum Category { Appearance, Writing, Spelling, Characters, Timeline, Assistant, Backup, Advanced, Bugs, CategoryCount };
+    enum Category { Appearance, Accessibility, Writing, Spelling, Characters, Timeline, Assistant, Backup, Advanced, Bugs, CategoryCount };
 
     struct Row {
         QWidget* widget = nullptr;

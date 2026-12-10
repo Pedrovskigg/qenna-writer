@@ -1,4 +1,5 @@
 #include "MarkerPickPopup.h"
+#include "ColorVision.h"
 
 #include <QCheckBox>
 #include "ColorPopover.h"
@@ -138,7 +139,7 @@ void MarkerPickPopup::buildUi()
         sw->setAccessibleName(tr("Cor %1").arg(m_swatches.size() + 1));   // leitor de tela (issue #4)
         sw->setFocusPolicy(Qt::NoFocus);
         sw->setCursor(Qt::PointingHandCursor);
-        sw->setStyleSheet(swatchStyle(c, false));
+        sw->setStyleSheet(swatchStyle(ColorVision::markerDisplay(QColor(c)).name(), false));
         sw->setProperty("paletteColor", c);
         connect(sw, &QToolButton::clicked, this, [this, c]() {
             setColor(QColor(c));
@@ -197,6 +198,7 @@ void MarkerPickPopup::buildUi()
     cLayout->setSpacing(0);
     m_commentEdit = new QTextEdit(m_commentArea);
     m_commentEdit->setPlaceholderText(tr("Escreva seu comentário..."));
+    m_commentEdit->setAccessibleName(tr("Comentário"));   // leitor de tela (issue #4)
     m_commentEdit->setFixedHeight(kCommentHeight);
     cLayout->addWidget(m_commentEdit);
     m_taskCheck = new QCheckBox(tr("Tarefa (entra na Revisão do Pensário)"), m_commentArea);
@@ -270,7 +272,7 @@ void MarkerPickPopup::applySwatchSelection()
     for (QToolButton* sw : m_swatches) {
         const QString c = sw->property("paletteColor").toString();
         const bool selected = QColor(c) == m_color;
-        sw->setStyleSheet(swatchStyle(c, selected));
+        sw->setStyleSheet(swatchStyle(ColorVision::markerDisplay(QColor(c)).name(), selected));
     }
 }
 

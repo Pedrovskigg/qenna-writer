@@ -2,6 +2,7 @@
 
 #include "LousaInk.h"
 #include "A11y.h"
+#include "LousaTypes.h"
 
 #include <QElapsedTimer>
 #include <QGraphicsView>
@@ -86,6 +87,7 @@ protected:
     bool viewportEvent(QEvent* event) override;   // caneta da mesa (pressão)
 
 private:
+    QString cardA11yName(const CanvasCard& d) const;
     QList<CardItem*> a11yCards() const;   // em ordem de leitura: de cima pra baixo, da esquerda pra direita
     QString m_kbCardId;                   // cartão em foco do teclado
     qreal  m_zoom    = 1.0;

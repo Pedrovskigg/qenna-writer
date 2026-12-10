@@ -9,6 +9,7 @@
 #include "GlossaryStore.h"
 #include "IconUtils.h"
 #include "MarkerStore.h"
+#include "ColorVision.h"
 #include "NotesStore.h"
 #include "ProjectModel.h"
 #include "Theme.h"
@@ -684,7 +685,8 @@ QVector<PensarioPanel::PnItem> PensarioPanel::collectComments(bool applyToolFilt
             p.docKey = it.key();
             p.start = e.start;
             p.end = e.end;
-            p.color = e.color.isEmpty() ? QStringLiteral("#FFD54F") : e.color;
+            // a cor da tela (Visão de cores); o Pensário não grava a cor de volta
+            p.color = ColorVision::markerDisplay(QColor(e.color.isEmpty() ? QStringLiteral("#FFD54F") : e.color)).name();
             p.title = e.comment;
             p.quote = e.text;
             p.origin = originLabel(it.key(), e.sceneIndex);

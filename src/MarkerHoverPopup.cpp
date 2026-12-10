@@ -1,4 +1,5 @@
 #include "MarkerHoverPopup.h"
+#include "ColorVision.h"
 
 #include "IconUtils.h"
 #include "Theme.h"
@@ -132,7 +133,7 @@ void MarkerHoverPopup::applyTheme()
         "QToolButton:hover { background: %6; }"
     ).arg(Theme::panelBackground(),
           Theme::panelBorder(),
-          m_color.isValid() ? m_color.name() : Theme::accentDefault(),
+          m_color.isValid() ? ColorVision::markerDisplay(m_color).name() : Theme::accentDefault(),
           Theme::textPrimary(),
           Theme::subtleBorder(),
           Theme::hoverOverlay())));

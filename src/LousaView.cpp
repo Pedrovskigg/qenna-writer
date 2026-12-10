@@ -394,7 +394,11 @@ QString LousaView::a11yName(int i) const
 {
     const auto cards = a11yCards();
     if (i < 0 || i >= cards.size()) return {};
-    const CanvasCard d = cards.at(i)->cardData();
+    return cardA11yName(cards.at(i)->cardData());
+}
+
+QString LousaView::cardA11yName(const CanvasCard& d) const
+{
     static const QHash<QString, const char*> kinds = {
         { QStringLiteral("note"), QT_TR_NOOP("Nota") }, { QStringLiteral("comment"), QT_TR_NOOP("Comentário") },
         { QStringLiteral("image"), QT_TR_NOOP("Imagem") }, { QStringLiteral("doc"), QT_TR_NOOP("Documento") },
@@ -414,8 +418,28 @@ QString LousaView::a11yDescription(int i) const
     const auto cards = a11yCards();
     if (i < 0 || i >= cards.size()) return {};
     const CanvasCard d = cards.at(i)->cardData();
-    if (d.title.isEmpty() || d.type == QStringLiteral("sticker") || d.type == QStringLiteral("sketch")) return {};
-    return plainOf(d.type == QStringLiteral("image") ? d.description : d.content);
+    QString body = plainOf(d.type == QStringLiteral("image") ? d.description : d.content);
+    if (d.title.isEmpty() || d.type == QStringLiteral("sticker") || d.type == QStringLiteral("sketch")) body.clear();
+    // As linhas entre os cartões (issue #4: quem não vê a Lousa precisa saber quem está ligado a quem).
+    QStringList links;
+    if (auto* ls = dynamic_cast<LousaScene*>(scene())) {
+        for (const CanvasConnection& c : ls->allConnectionData()) {
+            const bool out = c.fromId == d.id;
+            if (!out && c.toId != d.id) continue;
+            CardItem* other = ls->findCard(out ? c.toId : c.fromId);
+            if (!other) continue;
+            QString who = cardA11yName(other->cardData());
+            if (who.size() > 70) who = who.left(70) + QStringLiteral("…");
+            QString s = !c.arrow ? tr("ligado a %1").arg(who) : out ? tr("aponta para %1").arg(who) : tr("vem de %1").arg(who);
+            if (!c.label.trimmed().isEmpty()) s += QStringLiteral(" (") + c.label.trimmed() + QStringLiteral(")");
+            links << s;
+        }
+    }
+    if (!links.isEmpty()) {
+        const QString l = tr("Ligações: %1").arg(links.join(QStringLiteral("; ")));
+        body = body.isEmpty() ? l : body + QStringLiteral(". ") + l;
+    }
+    return body;
 }
 
 QRect LousaView::a11yRect(int i) const

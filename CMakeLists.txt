@@ -640,10 +640,12 @@ qt_add_executable(qenna-writer
     src/TimelineTracksView.cpp
     src/TimelineTracksView.h
     src/SceneBreaks.cpp
+    src/ColorVision.cpp
     src/BookSeams.cpp
     src/DropCap.cpp
     src/EditorHostBook.cpp
     src/SceneBreaks.h
+    src/ColorVision.h
     src/BookSeams.h
     src/DropCap.h
     src/SheetDialog.cpp

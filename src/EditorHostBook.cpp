@@ -15,6 +15,7 @@
 #include "EditorHost.h"
 
 #include "BookSeams.h"
+#include "ColorVision.h"
 #include "CrashLogger.h"
 #include "DocCache.h"
 #include "ProjectModel.h"
@@ -507,7 +508,8 @@ QString EditorHost::extractChapterHtml(int i, QTextDocument* out) const
     bf.clearProperty(BookSeams::kSeamProperty);
     fc.setBlockFormat(bf);
     fc.setBlockCharFormat(src.charFormat());
-    return out->toHtml();
+    // marcadores: o arquivo guarda a cor original (ColorVision troca só na tela)
+    return ColorVision::markerHtmlForStorage(out->toHtml());
 }
 
 void EditorHost::flushBook()

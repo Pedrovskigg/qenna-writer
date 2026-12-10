@@ -1,5 +1,6 @@
 #include "Theme.h"
 #include "AppPaths.h"
+#include "ColorVision.h"
 
 #include "CrashLogger.h"
 #include "MetalTexture.h"
@@ -54,6 +55,8 @@ Manager::Manager()
 {
     loadBundled();
     m_bundledCount = m_themes.size();
+    // Visão de cores trocada: todo mundo que pinta com as cores de sentido se refaz.
+    QObject::connect(ColorVision::notifier(), &ColorVision::Notifier::changed, this, [this]() { emit themeChanged(); });
     loadCustomThemes();
     loadFromSettings();
     loadAutoSwitchSettings();
@@ -23526,16 +23529,18 @@ QString inputBackground()          { return Manager::instance()->current().input
 QString disabledText()             { return Manager::instance()->current().disabledText; }
 QString selectionRing()            { return Manager::instance()->current().selectionRing; }
 
-QString accentSuccess()            { return Manager::instance()->current().accentSuccess; }
-QString accentSuccessSoft()        { return Manager::instance()->current().accentSuccessSoft; }
-QString accentSuccessBorderSoft()  { return Manager::instance()->current().accentSuccessBorderSoft; }
-QString accentDanger()             { return Manager::instance()->current().accentDanger; }
-QString accentDangerSoft()         { return Manager::instance()->current().accentDangerSoft; }
-QString accentDangerBorderSoft()   { return Manager::instance()->current().accentDangerBorderSoft; }
-QString accentWarning()            { return Manager::instance()->current().accentWarning; }
-QString accentInfo()               { return Manager::instance()->current().accentInfo; }
-QString accentInfoSoft()           { return Manager::instance()->current().accentInfoSoft; }
-QString accentInfoBorderSoft()     { return Manager::instance()->current().accentInfoBorderSoft; }
+// Visão de cores (ColorVision): as cores de sentido trocam de matiz pro olho
+// daltônico escolhido; o tema guarda as dele, intactas.
+QString accentSuccess()            { return ColorVision::semantic(Manager::instance()->current().accentSuccess, ColorVision::Success); }
+QString accentSuccessSoft()        { return ColorVision::semantic(Manager::instance()->current().accentSuccessSoft, ColorVision::Success); }
+QString accentSuccessBorderSoft()  { return ColorVision::semantic(Manager::instance()->current().accentSuccessBorderSoft, ColorVision::Success); }
+QString accentDanger()             { return ColorVision::semantic(Manager::instance()->current().accentDanger, ColorVision::Danger); }
+QString accentDangerSoft()         { return ColorVision::semantic(Manager::instance()->current().accentDangerSoft, ColorVision::Danger); }
+QString accentDangerBorderSoft()   { return ColorVision::semantic(Manager::instance()->current().accentDangerBorderSoft, ColorVision::Danger); }
+QString accentWarning()            { return ColorVision::semantic(Manager::instance()->current().accentWarning, ColorVision::Warning); }
+QString accentInfo()               { return ColorVision::semantic(Manager::instance()->current().accentInfo, ColorVision::Info); }
+QString accentInfoSoft()           { return ColorVision::semantic(Manager::instance()->current().accentInfoSoft, ColorVision::Info); }
+QString accentInfoBorderSoft()     { return ColorVision::semantic(Manager::instance()->current().accentInfoBorderSoft, ColorVision::Info); }
 
 int panelOpacity() { return qBound(0, Manager::instance()->current().panelOpacity, 100); }
 

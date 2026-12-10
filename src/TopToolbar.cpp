@@ -443,6 +443,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     connect(themePanelButton, &QToolButton::clicked, this, &TopToolbar::themePanelRequested);
     readEbookButton = new QToolButton(this);
     readEbookButton->hide();
+    readEbookButton->setToolTip(tr("Ler como e-book"));
     connect(readEbookButton, &QToolButton::clicked, this, &TopToolbar::readEbookRequested);
 
     settingsButton->setObjectName(QStringLiteral("ttbSystem"));

@@ -1,4 +1,5 @@
 #include "SettingsPanel.h"
+#include "ColorVision.h"
 
 #include "AiGate.h"
 #include "carto/CartoGl.h"
@@ -256,12 +257,13 @@ SettingsPanel::SettingsPanel(QWidget* parent)
     paneLay->setContentsMargins(22, 6, 22, 20);
     paneLay->setSpacing(0);
     const QString catTitles[CategoryCount] = {
-        tr("Aparência"), tr("Escrita"), tr("Corretor"), tr("Personagens"),
+        tr("Aparência"), tr("Acessibilidade"), tr("Escrita"), tr("Corretor"), tr("Personagens"),
         tr("Timeline"), tr("Assistente de IA"), tr("Backup"), tr("Avançado"),
         BugFeed::instance()->isAuthor() ? tr("Central de bugs") : tr("Reportar um bug")
     };
     const QString catSubtitles[CategoryCount] = {
         tr("Tamanho, barras, tema e idioma."),
+        tr("Cores pra quem tem daltonismo."),
         tr("A folha, o cursor e os capítulos."),
         tr("Sublinhados no texto e dicionário."),
         tr("Como nascem, presença nas cenas e menções com @."),
@@ -623,6 +625,24 @@ SettingsPanel::SettingsPanel(QWidget* parent)
     refreshThemeName();
     addRow(Appearance, tr("Tema"), tr("Abre os Temas."), m_themeButton);
     connect(m_themeButton, &QPushButton::clicked, this, [this]() { emit themesRequested(); });
+
+    // Visão de cores (09/12/2026): só as cores que significam alguma coisa
+    // mudam; os temas continuam como são. Ver ColorVision.
+    auto* cvdCombo = new QComboBox(this);
+    cvdCombo->setFixedWidth(kControlWidth);
+    cvdCombo->addItem(tr("Normal"), int(ColorVision::Normal));
+    cvdCombo->addItem(tr("Protanopia (vermelho)"), int(ColorVision::Protan));
+    cvdCombo->addItem(tr("Deuteranopia (verde)"), int(ColorVision::Deutan));
+    cvdCombo->addItem(tr("Tritanopia (azul)"), int(ColorVision::Tritan));
+    cvdCombo->setCurrentIndex(qMax(0, cvdCombo->findData(int(ColorVision::mode()))));
+    addRow(Accessibility, tr("Visão de cores"), tr("Pra daltonismo: as cores que significam alguma coisa ficam fáceis de distinguir."), cvdCombo,
+           tr("Troca as cores que carregam informação (marcadores, avisos, ramos da Linha do tempo, "
+              "Outline, Lousa) por cores que esse tipo de visão distingue bem. Os temas continuam "
+              "iguais, com a arte e as fotos de sempre. Os marcadores mudam só na tela: o texto "
+              "guarda a cor original, e voltar pra Normal devolve tudo como era."));
+    connect(cvdCombo, qOverload<int>(&QComboBox::currentIndexChanged), this, [cvdCombo](int idx) {
+        ColorVision::setMode(ColorVision::Mode(cvdCombo->itemData(idx).toInt()));
+    });
 
     // Idioma do app: antes só dava pra trocar no menu principal. Aqui não
     // reinicia sozinho (pode ter texto sem salvar): vale na próxima abertura.
@@ -1361,7 +1381,7 @@ QWidget* SettingsPanel::addRow(int category, const QString& title, const QString
 void SettingsPanel::buildNav(QWidget* nav)
 {
     static const char* icons[CategoryCount] = {
-        ":/icons/theme-panel.svg", ":/icons/edit.svg", ":/icons/check.svg", ":/icons/elements/user.svg",
+        ":/icons/theme-panel.svg", ":/icons/accessibility.svg", ":/icons/edit.svg", ":/icons/check.svg", ":/icons/elements/user.svg",
         ":/icons/leftbar/timeline.svg", ":/icons/elements/star.svg", ":/icons/save-project.svg", ":/icons/settings.svg",
         ":/icons/bug.svg"
     };

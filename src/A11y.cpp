@@ -24,9 +24,93 @@
 #include <QTextEdit>
 #include <QTextStream>
 #include <QWidget>
+#include <QFocusEvent>
+#include <QPainter>
+#include <QPointer>
+#include <QTimer>
+
+#include "Theme.h"
 
 namespace {
 const char* kAuto = "qennaA11yAuto";
+
+// ---------------------------------------------------------------- contorno do foco
+// Quem anda pelo app no Tab precisa ver onde está. Os botões do Qenna têm estilo próprio e quase nenhum
+// desenha o foco, então um contorno só, por cima, segue o controle focado. Aparece quando o foco chegou
+// pelo teclado e some no primeiro clique do mouse: quem usa mouse nunca vê.
+class FocusRing : public QWidget {
+public:
+    explicit FocusRing(QWidget* win) : QWidget(win)
+    {
+        setObjectName(QStringLiteral("qennaFocusRing"));
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_NoSystemBackground);
+        setFocusPolicy(Qt::NoFocus);
+        m_poll.setInterval(120);   // rolagem e animação mudam o lugar sem avisar o controle
+        QObject::connect(&m_poll, &QTimer::timeout, this, [this]() { sync(); });
+    }
+    void track(QWidget* t) { m_target = t; raise(); sync(); }
+    void sync()
+    {
+        QWidget* t = m_target;
+        if (!t || !t->isVisible() || !t->hasFocus() || t->window() != window()) { hide(); m_poll.stop(); return; }
+        const QRect vis = t->visibleRegion().boundingRect();
+        if (vis.isEmpty()) { hide(); return; }
+        QRect r(t->mapTo(window(), vis.topLeft()), vis.size());
+        r = r.adjusted(-3, -3, 3, 3).intersected(window()->rect());
+        if (r != geometry()) setGeometry(r);
+        if (isHidden()) { raise(); show(); }
+        if (!m_poll.isActive()) m_poll.start();
+    }
+
+protected:
+    void paintEvent(QPaintEvent*) override
+    {
+        QPainter p(this);
+        p.setRenderHint(QPainter::Antialiasing);
+        QColor accent(Theme::accentDefault());
+        if (!accent.isValid()) accent = palette().color(QPalette::Highlight);
+        // Uma linha fina de contraste por fora: o contorno aparece até em tema da cor do destaque.
+        const QColor edge = accent.lightnessF() > 0.55 ? QColor(0, 0, 0, 150) : QColor(255, 255, 255, 190);
+        p.setBrush(Qt::NoBrush);
+        p.setPen(QPen(edge, 1));
+        p.drawRoundedRect(QRectF(rect()).adjusted(0.5, 0.5, -0.5, -0.5), 6, 6);
+        p.setPen(QPen(accent, 2));
+        p.drawRoundedRect(QRectF(rect()).adjusted(2, 2, -2, -2), 5, 5);
+    }
+
+private:
+    QPointer<QWidget> m_target;
+    QTimer m_poll;
+};
+
+bool g_keyboardFocus = false;
+
+bool wantsRing(QWidget* w)
+{
+    if (!w || w->objectName() == QLatin1String("qennaFocusRing")) return false;
+    // Campos de texto já mostram o cursor piscando; as grades desenhadas (A11yItemSource) têm anel próprio.
+    if (qobject_cast<QLineEdit*>(w) || qobject_cast<QTextEdit*>(w) || qobject_cast<QPlainTextEdit*>(w)
+        || qobject_cast<QAbstractSpinBox*>(w) || dynamic_cast<A11yItemSource*>(w))
+        return false;
+    if (auto* box = qobject_cast<QComboBox*>(w); box && box->isEditable()) return false;
+    // Telas inteiras (mapa, quadros, visualizações) com contorno na borda só fariam barulho.
+    const QWidget* win = w->window();
+    if (qint64(w->width()) * w->height() > qint64(win->width()) * win->height() * 2 / 5) return false;
+    return true;
+}
+
+void updateRing(QWidget* focused)
+{
+    static QPointer<FocusRing> ring;
+    if (!g_keyboardFocus || !wantsRing(focused)) { if (ring) ring->hide(); return; }
+    QWidget* win = focused->window();
+    if (!ring || ring->window() != win) {
+        if (ring) ring->deleteLater();
+        ring = new FocusRing(win);
+    }
+    ring->track(focused);
+}
 
 // "Salvar (Ctrl+S)" -> "Salvar"; "<b>Negrito</b><br>Ctrl+B" -> "Negrito". Só a primeira linha da dica:
 // o resto costuma ser explicação longa, que continua indo como descrição.
@@ -178,6 +262,11 @@ QString A11yNamer::derivedName(QWidget* w)
     QString n;
     // o "x" de limpar que o Qt põe dentro do campo (setClearButtonEnabled)
     if (w->inherits("QLineEditIconButton")) return QCoreApplication::translate("A11y", "Limpar");
+    // o campo de digitar de uma caixa editável: vale o nome da caixa
+    if (auto* box = qobject_cast<QComboBox*>(w->parentWidget()); box && box->lineEdit() == w) {
+        const QString own = box->accessibleName();
+        return own.isEmpty() ? derivedName(box) : own;
+    }
     if (auto* le = qobject_cast<QLineEdit*>(w)) n = le->placeholderText();
     else if (auto* te = qobject_cast<QTextEdit*>(w)) n = te->placeholderText();
     else if (auto* pe = qobject_cast<QPlainTextEdit*>(w)) n = pe->placeholderText();
@@ -201,6 +290,19 @@ bool A11yNamer::eventFilter(QObject* o, QEvent* e)
     case QEvent::LanguageChange:
     case QEvent::EnabledChange:
         if (o->isWidgetType()) applyName(static_cast<QWidget*>(o));
+        break;
+    case QEvent::FocusIn:
+        if (o->isWidgetType()) {
+            const Qt::FocusReason why = static_cast<QFocusEvent*>(e)->reason();
+            if (why == Qt::TabFocusReason || why == Qt::BacktabFocusReason) g_keyboardFocus = true;
+            else if (why == Qt::MouseFocusReason) g_keyboardFocus = false;
+            QPointer<QWidget> w = static_cast<QWidget*>(o);
+            // depois do evento: o controle pode estar acabando de se posicionar
+            QTimer::singleShot(0, qApp, [w]() { if (w && w->hasFocus()) updateRing(w); });
+        }
+        break;
+    case QEvent::MouseButtonPress:
+        if (g_keyboardFocus) { g_keyboardFocus = false; updateRing(nullptr); }
         break;
     default:
         break;
@@ -242,7 +344,9 @@ void A11yNamer::dumpUnnamed(const QString& file)
             const QString key = QString::fromLatin1(top->metaObject()->className()) + chain;
             if (seen.contains(key)) continue;
             seen.insert(key);
-            out << int(r) << '\t' << top->metaObject()->className() << chain << '\n';
+            out << int(r) << '\t' << top->metaObject()->className() << chain
+                << '\t' << (w->isVisible() ? "visivel" : "escondido") << ' ' << w->width() << 'x' << w->height()
+                << '@' << w->mapTo(top, QPoint(0, 0)).x() << ',' << w->mapTo(top, QPoint(0, 0)).y() << '\n';
         }
     }
 }

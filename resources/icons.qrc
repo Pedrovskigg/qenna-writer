@@ -292,6 +292,7 @@
         <file alias="text-spacing.svg">../src/assets/icons/text-spacing.svg</file>
         <file alias="underline.svg">../src/assets/icons/underline.svg</file>
         <file alias="theme-panel.svg">../src/assets/icons/theme-panel.svg</file>
+        <file alias="accessibility.svg">../src/assets/icons/accessibility.svg</file>
         <file alias="edit.svg">../src/assets/icons/edit.svg</file>
         <file alias="trash.svg">../src/assets/icons/trash.svg</file>
         <file alias="doc-plus.svg">../src/assets/icons/doc-plus.svg</file>

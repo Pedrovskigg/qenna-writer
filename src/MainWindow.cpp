@@ -151,6 +151,7 @@
 #include "NotesStore.h"
 #include "MapPinsStore.h"
 #include "SceneUtils.h"
+#include "ColorVision.h"
 #include "ScreenplayFormat.h"
 #include "AmbienceManager.h"
 #include "AmbiencePanel.h"
@@ -4288,6 +4289,11 @@ void MainWindow::setupEditor()
         QHash<QString, double> h;
         for (auto it = map.cbegin(); it != map.cend(); ++it) h.insert(it.key(), it.value().toDouble());
         manuscriptPanel->setVisitedProgress(h);
+    });
+    // Visão de cores trocada: os grifos do texto aberto vão pra cor da tela nova
+    // (o arquivo guarda sempre a cor original — ver ColorVision).
+    connect(ColorVision::notifier(), &ColorVision::Notifier::changed, this, [this]() {
+        if (editor) ColorVision::recolorMarkers(editor->document());
     });
     // "Nova cena" da gaveta: o mesmo "----", no ponto do cursor do editor.
     connect(manuscriptPanel, &ManuscriptPanel::newSceneRequested, this, [this]() {

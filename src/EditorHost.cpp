@@ -1,5 +1,6 @@
 #include "EditorHost.h"
 
+#include "ColorVision.h"
 #include "CrashLogger.h"
 #include "DocCache.h"
 #include "ProjectModel.h"
@@ -684,7 +685,8 @@ void EditorHost::syncEditorToCache() {
     const QString key = activeKey();
     if (key.isEmpty()) return;
 
-    const QString editorHtml = m_editor->toHtml();
+    // marcadores: o arquivo guarda a cor original (ColorVision troca só na tela)
+    const QString editorHtml = ColorVision::markerHtmlForStorage(m_editor->toHtml());
     QString toStore = editorHtml;
     if (m_viewMode.type == SceneDoc && m_viewMode.sceneIndex >= 0) {
         const QString currentChapterHtml = m_cache->has(key)
@@ -720,7 +722,7 @@ void EditorHost::replaceContent(const QString& html) {
     if (html.isEmpty()) {
         m_editor->clear();
     } else {
-        m_editor->setHtml(html);
+        m_editor->setHtml(ColorVision::markerHtmlForDisplay(html));
         normalizeRefAnchors();
         if (m_viewMode.type == BookDoc) stampBookSeams();
     }

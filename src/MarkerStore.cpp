@@ -1,4 +1,5 @@
 #include "MarkerStore.h"
+#include "ColorVision.h"
 #include "SceneUtils.h"
 
 #include <QDateTime>
@@ -161,7 +162,7 @@ void MarkerStore::applyToDocument(const QString& docKey, QTextDocument* doc, int
         c.setPosition(from);
         c.setPosition(to, QTextCursor::KeepAnchor);
         QTextCharFormat fmt;
-        const QColor bg = parseColor(e.color);
+        const QColor bg = ColorVision::markerDisplay(parseColor(e.color));
         fmt.setBackground(bg);
         fmt.setForeground(pickContrastingFg(bg));
         fmt.setProperty(MarkerIdProperty, e.id);
@@ -208,7 +209,7 @@ void MarkerStore::captureFromDocument(const QString& docKey, QTextDocument* doc)
             e.end = fEnd;
             const Entry& prev = oldById.value(id);
             e.color = prev.color.isEmpty()
-                ? fmt.background().color().name()
+                ? ColorVision::markerOriginal(fmt.background().color()).name()
                 : prev.color;
             e.comment = prev.comment;
             e.text = prev.text;
@@ -238,7 +239,7 @@ QString MarkerStore::applyMarkerToSelection(const QString& docKey,
 {
     if (!cursor.hasSelection()) return QString();
     QTextCharFormat fmt;
-    fmt.setBackground(color);
+    fmt.setBackground(ColorVision::markerDisplay(color));
     fmt.setForeground(pickContrastingFg(color));
 
     // Trecho destacado (normaliza separador de parágrafo do Qt) — guardado pro
@@ -441,7 +442,7 @@ void MarkerStore::updateMarker(const QString& docKey, QTextDocument* doc, const 
             c.setPosition(frag.position());
             c.setPosition(frag.position() + frag.length(), QTextCursor::KeepAnchor);
             QTextCharFormat next;
-            next.setBackground(color);
+            next.setBackground(ColorVision::markerDisplay(color));
             next.setForeground(pickContrastingFg(color));
             next.setProperty(MarkerIdProperty, id);
             c.mergeCharFormat(next);
