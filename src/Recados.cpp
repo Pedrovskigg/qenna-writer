@@ -130,7 +130,10 @@ void RecadosFeed::parse(const QByteArray& json)
         const QJsonObject link = o.value(QStringLiteral("link")).toObject();
         r.linkUrl = link.value(QStringLiteral("url")).toString();
         r.linkLabel = pick(link.value(QStringLiteral("label")), lang);
-        r.imageUrl = o.value(QStringLiteral("image")).toString();
+        // "images" traz uma imagem por idioma (o meme com a legenda traduzida);
+        // "image" continua sendo a de todos e a única que as versões antigas leem.
+        r.imageUrl = pick(o.value(QStringLiteral("images")), lang);
+        if (r.imageUrl.isEmpty()) r.imageUrl = o.value(QStringLiteral("image")).toString();
         if (r.id.isEmpty() || r.title.isEmpty()) continue;
         m_recados.append(r);
     }
