@@ -1,189 +1,348 @@
-**Qenna Writer - Update 2.8**
+**QENNA WRITER - 3.0 - Aggiornamento**
 
-![Il Pippo di Qenna che sfonda la porta: "IT'S QENNA UPDATE TIME!"](qrc:/whatsnew/update-time.png)
+Ed eccola qui! Promesso, mantenuto e consegnato. Con quello standard e in quello stile!
 
-Ciao, miei cari, come vanno gli obiettivi?
+Signore e signori, la versione 3.0 di Qenna Writer è arrivata ed è tra noi. E ci sono *TANTISSIME* cose che devo raccontarvi.
+Accidenti, credo di non aver mai scritto un patch note così grande da... sempre? Ma credetemi, sarà uno spettacolo! Andiamo.
 
-Prima di cominciare questo patch note, vorrei ringraziarvi!
-L'ultima versione di Qenna Writer (2.5) ha battuto il RECORD di download nella storia del progetto ed è stata la versione di Qenna più scaricata di tutti i tempi. Perfino contando l'epoca buia di Mira Writing.
-E quel record è arrivato proprio nel giorno del mio compleanno (24/11), quindi grazie mille per questo regalo incredibile! Sono stato davvero felice di vedere Qenna crescere, e ho ancora un sorriso stampato in faccia.
+Prima di continuare, vorrei ringraziare tutti voi. Sì, questa settimana è stata... surreale. Davvero. Così tante persone in così tanti posti che mi sono perfino intimidito. Il mio sogno per Qenna era che arrivasse a questi numeri un giorno... nei prossimi anni. E non DA UNA SETTIMANA ALL'ALTRA E SENZA NESSUN PREAVVISO. AIUTO.
+Sono stato così felice di vedere tutto questo, tante persone che scoprono Qenna, che mi mandano messaggi, commenti, suggerimenti, critiche. Fantastico.
 
-E già che ci siamo, se avete un minuto, prendereste in considerazione di lasciare una recensione positiva a Qenna su AlternativeTo? Ho in mente di farlo salire di qualche posizione sul sito per sfidare i giganti e beh... crescere lì è un po' difficile.
-Quindi, se avete l'occasione di fare anche questo regalo di compleanno al vostro stanco e oppresso pseudo-dev, vi ringrazio di cuore!
-https://alternativeto.net/software/qenna-writer/about/
+Sappiate che ho letto tutti i commenti, le richieste, le critiche, le segnalazioni di bug e TUTTO quello che ognuno di voi ha mandato. Proprio tutto. E molto di quello che avete chiesto, di cui avete bisogno o che pensavate di avere, l'ho portato adesso. Ed è per questo che la versione 3.0 è cresciuta ed è fiorita splendidamente.
 
-E un'altra cosa... *fa un respiro profondo*
-**SEGUITE L'INSTAGRAM DI QENNAAAAAAA**
-Ora sono più attivo lì e ci tengo molto a creare questo legame con voi: https://www.instagram.com/qennawriter/  (@qennawriter)
-P.S.: Se mi mandate un DM dicendo che arrivate dall'app, vi seguo anch'io, eh?
+E grazie a tutti voi.
+Grazie di cuore ❤️
 
-Ma passiamo a ciò che conta davvero, andiamo!
+E adesso, prima che mi metta a piangere, andiamo avanti!
 
-La versione 2.8 di Qenna Writer è arrivata sfondando la porta e, stavolta, si è portata dietro un pinguino.
-Questo aggiornamento è grosso: un sistema operativo nuovo, la mappa a un altro livello, un modo nuovo di parlare con me direttamente dall'app e tanto lavoro sulle prestazioni per chi scrive su computer più modesti.
-Senza perderci in chiacchiere, andiamo:
+## Nuove funzioni e rework
+
+Parliamo delle novità di casa e guardate... ci sono tante cose speciali! Davvero tante. Vi piaceranno un sacco!
+
+*cominciando da lui, il re del ballo...*
+
+**--Creatore di Mondi 3.0--**
+
+Il Creatore di Mondi è stato ricostruito in modo COMPLETO E ABISSALE. Davvero.
+
+Prima, lo strumento era... un quaderno. Per così dire. Creavi le cose, ci scrivevi sopra e andavi avanti su quella strada mentre il tuo mondo prendeva forma.
+Funzionava. Non era un *"WOOOOOW"*, ma funzionava. Il problema era che sentivo che mancava qualcosa.
+
+Il nuovo Creatore di Mondi è uno strumento completo di World Building, sotto ogni aspetto.
+Ve lo racconto meglio adesso:
+
+• La Casa Nuova
+
+1. La navigazione.
+Una barra laterale per una navigazione completa. Consulta i tuoi luoghi, personaggi, fazioni, religioni, oggetti, eventi storici del tuo mondo, sistemi. Tutto. Attraverso un esploratore che è il cugino di città della nostra barra dei documenti *(la barra sinistra dell'editor, per gli amici)*. Ogni tipo ha una lista, miniature, schede.
+
+2. Niente è una copia. È tutto collegato.
+I tuoi personaggi del Creatore di Mondi sono gli stessi del tuo cassetto dei personaggi, i tuoi luoghi sono i territori della tua mappa. Gli eventi del calendario del tuo mondo sono eventi della tua linea temporale.
+
+• Il Righello del Tempo
+Questa è interessante!
+1. Trascinare il righello dell'anno cambia il mondo. Chi governa, quali personaggi della tua lore sono vivi, chi è in guerra, popolazioni. Tutto cambia.
+
+2. La scheda ti dice, in una frase, com'è quella cosa nell'anno scelto. Tipo: "Nel 316: governato da Tizio di Caio IV". Viaggi nel tempo del tuo mondo e lo vedi cambiare davanti ai tuoi occhi.
+
+• Le Schede
+Ogni cosa del tuo mondo ha una scheda vera, fatta per il suo tipo:
+1. Una fascia con l'immagine in alto (si può cambiare e ritagliare come vuoi) e un medaglione con la foto del personaggio o una silhouette del colore della sua fazione.
+2. Campi pensati per ogni tipo: governanti con il periodo, sede, comando, religione e così via.
+3. Diplomazia: alleanze, guerre, tregue, vassalli e signori. Tutto con gli anni in cui è successo.
+4. Una cronologia che si costruisce da sola e un blocco chiamato "Collegamenti che il mondo ha fatto da solo". Perché, di nuovo: è tutto collegato.
+
+• Articoli di lore
+Accanto a ogni scheda vivono gli articoli. Quanti ne vuoi, per ogni cosa, organizzati in cartelle e sottocartelle.
+Hai selezionato un passaggio? Diventa marcatore, commento, memoria (che va dritta nel Pensarium) o... segreto. E i nomi del tuo mondo citati nel testo diventano menzioni, con tanto di schedina.
+
+• Segreti
+Sai quella cosa che il lettore NON PUÒ ancora sapere? Segnala come segreto. Può essere un campo, un passaggio o un articolo intero.
+E il pulsante "Come lo vede il lettore" nasconde tutto in un colpo solo, così vedi il tuo mondo come lo conoscerà il lettore.
+
+• Le nuove schede
+1. Famiglia: l'albero genealogico, costruito dai legami del tuo cassetto dei personaggi. Quando non si riesce a capire chi è genitore di chi, compare un "?" e un clic risolve.
+2. Fazioni: la rete di relazioni tra le fazioni, che cambia anche lei con il righello dell'anno.
+3. Calendario: il calendario del TUO mondo. Mesi, settimana, lune con le fasi, ere, perfino giorni fuori dai mesi. Clicchi su un giorno, vedi i suoi eventi, e puoi creare un evento nuovo lì stesso (che va dritto nella tua Timeline). E ci sono modelli pronti per cominciare, se vuoi.
+4. Profilo del mondo: le aree dei tuoi sistemi (magia, politica, religione, economia, tecnologia...) in fasce di spettro, per vedere a colpo d'occhio che faccia ha il tuo mondo.
+5. Coerenza: la mia preferita. Ma questa merita un argomento tutto suo...
+
+• Coerenza
+Il Creatore ora tiene d'occhio la logica del tuo mondo e avvisa quando qualcosa non torna:
+- Un re che ha regnato prima di nascere o dopo essere morto.
+- Un padre o una madre troppo giovani.
+- Un figlio nato dopo la morte del padre o della madre.
+- Un personaggio che ha partecipato a un evento senza essere ancora nato (o essendo già morto).
+- Una popolazione dei luoghi che non corrisponde al totale.
+- Un personaggio che compare in un capitolo ambientato prima della sua nascita o dopo la sua morte (in base al "quando si svolge" del capitolo).
+- Qualcuno che usa un sistema (la magia, per esempio) senza appartenere a un popolo che può usarlo.
+
+E tranquilli! Ogni avviso ha un "È voluto, ignora". Qenna avvisa e basta, non blocca niente. A volte il morto che compare nel capitolo 12 è esattamente il plot AHAHAHAHAHAH
+
+• Popolazione
+Il totale del mondo e di ogni luogo, diviso tra i luoghi interni e che varia un po' con l'anno. E la guerra pesa dove avviene. Se il conto non torna, avvisa.
+
+• Sistemi
+Lo strumento per creare sistemi è tornato a casa, ora dentro il Creatore:
+1. 12 aree, ognuna con colore e icona: magia, politica, religione, economia, tecnologia, lignaggio e le altre.
+2. Una scheda completa: spettro, quando nasce, quando smette di valere, dove vale, chi può usarlo, da quale altro sistema dipende, chi lo usa, chi lo controlla e la fede legata a esso.
+3. Regole in formato enciclopedia: sezioni I, II, III, articoli Art. 1, Art. 2, sottoregole 2.1... tutto modificabile lì stesso. Ed esistono anche le regole segrete: spariscono in "Come lo vede il lettore".
+4. Un sistema nuovo può partire dal modello della sua area, con domande che aiutano a pensare e spariscono quando scrivi.
+5. I sistemi che avevi già compaiono da soli. E cancellare una regola, una sezione o un sistema ora lo manda nel cestino, con "Annulla" all'istante (prima, il vecchio Costruttore lo cancellava per sempre. Scusate.)
+
+*E adesso... la mappa.*
+
+• La Mappa abita nel Creatore
+La mappa del tuo mondo ora vive dentro il Creatore di Mondi. Ed è per questo che il pulsante della Mappa è uscito dalla barra sinistra. Chi aggiorna vedrà un piccolo avviso che spiega il nuovo indirizzo, quindi niente panico!
+1. Minimappa: sotto la lista c'è una minimappa in stile... GTA? *DAMMI GTA VI PER PC, ROCKSTAR*
+Senza cornice, con il nome del luogo in caratteri da mappa e la sua situazione nell'anno. Apri un luogo, la mappa ci va con il contorno evidenziato. Apri un personaggio, mostra da dove viene. Apri un evento, mostra dove è successo.
+2. Una bussola vera: gira con la mappa, si inclina quando la mappa si inclina, e trascinare intorno a lei fa girare la mappa. Un clic e il nord torna in alto. La bussola è utilissima per scrivere: quando devi dire la direzione di un luogo, basta guardarla. Sulla tua mappa.
+3. Tre gradini: la minimappa; "Espandi", che diventa il Tavolo del cartografo (la mappa grande, con la lista e la scheda sopra); e "Modifica", che apre la Mappa con tutti gli strumenti per dipingere.
+4. Puoi scegliere la vista della mappa dentro il Creatore (Atlante, Inchiostro, Pergamena, Carta nautica, Acquerello, Piano di guerra...) senza toccare la vista della Mappa.
+5. Creare e cambiare mappa direttamente dal Creatore.
+
+*E se il tuo mondo fosse... un'intera galassia?*
+
+• La Casa della Galassia
+Con una mappa galattica, il Creatore cambia faccia. Letteralmente.
+1. Al posto dell'immagine della scheda compare il sistema aperto: la stella da un lato e i mondi allineati, con lune, anelli e costruzioni.
+2. La lista diventa un albero: territorio > sistema > pianeta > luna.
+3. Vedi da vicino: la fascia cresce fino a riempire la finestra e il pianeta viene al centro. Gira, si avvicina, mostra le lune e le costruzioni in orbita. E da lì puoi cambiare l'aspetto del mondo, aggiungere lune e costruzioni, trascinare le orbite e compilare la scheda tecnica (atmosfera, distanza, durata del giorno...).
+4. La scheda Galassia è l'intera mappa viva dentro il Creatore, dallo zoom sulla galassia fino al pianeta.
+5. Proclamazione: la galassia nasce piena, ma solo sulla mappa. Quando dipingi un territorio, si apre un cassetto con i sistemi, i pianeti e le lune che ha abbracciato, e scegli quali fanno parte della tua storia. Solo quelli diventano schede. Il resto resta lì, sfocato, ad aspettare il suo turno (e puoi proclamarlo dopo).
+
+Uff. Ve l'avevo detto, è un sacco di roba.
+
+Solo un avviso: un progetto salvato nella 3.0 e aperto in una versione vecchia di Qenna non mostra le immagini dei territori. Dalla 3.0, hanno cambiato posto dentro la cartella del progetto, e una versione vecchia di Qenna, se apre il progetto, non saprà trovarle.
+L'ho fatto per rendere il salvataggio più leggero (in un progetto di prova, il file è sceso da 643 KB a 7 KB!).
+I progetti vecchi si sistemano da soli quando si aprono nella nuova versione (3.0). Cioè: aggiornato, resti sulla 3.0, d'accordo? Niente downgrade qui. È un crimine.
+
+*Adesso, per chi è appena arrivato...*
+
+**--Tutorial: Qenna ti insegna a usare Qenna--**
+
+Lo so che Qenna è un po' impegnativo per chi arriva la prima volta. Come vi ho già raccontato, Qenna è nato da una mia visione personale di come dovrebbe essere un software di scrittura completo. E FORSE... lo ammetto. La mia visione è un pochino più difficile da usare di quanto pensassi.
+Ho ricevuto vostri messaggi con dubbi, difficoltà a trovare alcune cose o a far partire davvero i vostri progetti. Quindi, pensando a questo, eccolo qui:
+
+1. Il progetto nuovo si apre già pronto per scrivere. Con il libro creato e il Capitolo 1 aperto, cursore che lampeggia. Prima dovevi trovare i Manoscritti, creare il libro e solo dopo il capitolo. Adesso basta aprire e scrivere. (Nella sceneggiatura, si apre già sulla Sequenza 1.)
+2. Tour delle barre: quando crei un progetto nuovo, Qenna ti chiede se vuoi un aiuto per cominciare. Se accetti, ti porta in un tour veloce su ogni barra e, lungo la strada, ti chiede di fare alcune cose (aprire il menu, un cassetto...). E il tour si costruisce in base a come sono messe le TUE barre, quindi nessun fumetto che indica il nulla.
+3. Consigli per ogni strumento: la prima volta che apri ognuno, ti mostra cosa fa, lì dentro.
+4. Il "?": ogni pannello con consigli ha ricevuto un "?" nell'intestazione, che apre la guida passo passo di quel pannello quando vuoi. Perfino la finestra di Nuovo progetto ha il suo.
+
+E non preoccupatevi: si può saltare in qualsiasi momento, l'app resta utilizzabile durante i tour e chi usava già Qenna non sarà bombardato di fumetti. In un progetto di sceneggiatura, i fumetti parlano di sceneggiatura e sequenze, non di libro e capitoli.
+
+*E a proposito di insegnare...*
+
+**• La Guida è diventata un manuale**
+I tutorial insegnano le basi. La Guida ora spiega TUTTO.
+Argomenti nuovi (Outline, Board, Sceneggiatura e quattro solo per il Creatore di Mondi), altri riscritti da zero (Creatore di Mondi, Ganci, Statistiche, Creare copertine) e l'elenco completo delle scorciatoie. E adesso F1 apre la Guida. Alla fine di ogni guida passo passo, un link porta dritto all'argomento di quel pannello, nel caso qualcosa non fosse chiaro.
+
+*E adesso, una vecchia conoscenza con una faccia nuova...*
+
+**--Outline nuovo: il Righello del libro--**
+
+L'Outline è stato rifatto da zero.
+1. In alto, il libro intero su un righello. Ogni capitolo è un blocco grande quanto le sue parole, diviso nelle scene e colorato con il colore dello stato. E la parte chiara di ogni scena mostra quanto di essa è dialogo. Utilissimo.
+2. Fermi il mouse su un blocco e il capitolo compare in una scheda: riassunto, quando si svolge, parole, % di dialogo, stato e chi c'è dentro.
+3. Sotto, le scene del capitolo scelto, in schede. Le frecce della tastiera scorrono i capitoli.
+4. Clicchi su una scena e la lettura si apre in un cassetto di lato, senza uscire dall'Outline.
+5. Trascinare cambia l'ordine dei capitoli, e le scene possono scambiarsi di posto o cambiare capitolo.
+
+**--Statistiche rifatte--**
+
+1. In alto, il totale delle parole in grande, con capitoli, scene, pagine e la serie di giorni.
+2. Il dorso: il tuo manoscritto disegnato come un nastro, ogni capitolo largo quanto le sue parole e la parte di dialogo colorata.
+3. Chi compare dove: ogni personaggio diventa una linea allineata con il dorso, con un pallino in ogni capitolo in cui compare. Con un'occhiata, vedi chi è sparito dalla storia per dieci capitoli.
+4. Un avviso quando qualcuno segnato come morto o scomparso compare in scena. (Visto? Di nuovo la coerenza.)
+5. La pagina del personaggio, con il dorso colorato solo dove compare, chimica, legami e scheda.
+6. Il pannello ora si trascina e si ridimensiona.
+
+*E questa la sto già usando nel mio progetto...*
+
+**--Ganci--**
+
+Sai quel filo che apri nel capitolo 3 e giuri che chiuderai dopo? Poi arrivi al capitolo 30 e... te ne sei dimenticato. Eh già.
+1. Selezioni il passaggio, "Segna come gancio" (o Ctrl+G). Più avanti, nel passaggio che lo risolve, "Risoluzione del gancio" (Ctrl+Shift+G), e scegli quale gancio chiude.
+2. Un pulsante nuovo nella barra destra: Ganci. Ogni gancio è un filo che nasce nel capitolo in cui è stato piantato. Risolto, finisce in un anello. Aperto, prosegue tratteggiato fino alla fine del libro. Così vedi a colpo d'occhio cosa è ancora aperto nella tua storia.
+3. Falsa pista: l'hai piantato per ingannare il lettore, apposta? Segnalo come falsa pista, ed esce dai fili in sospeso.
+4. Scadenza: puoi dire "chiudere entro X capitoli". Scadenza passata e il gancio è ancora aperto? Qenna avvisa e il pulsante lampeggia.
+5. Echi: quel passaggio che richiama un gancio già risolto.
+
+E come sempre: niente pretende, niente blocca. È una lista da tenere d'occhio, e la decisione è sempre tua. Ma io la sto già usando e la adoro.
+
+*Ogni promessa è debito (di nuovo)...*
+
+**--Studio della copertina--**
+
+L'avevo promesso già nella 1.5. È arrivato!
+La Copertina rapida è diventata lo Studio: gli strumenti del Cover Creator (che riposi in pace), dentro Qenna.
+1. Una finestra grande solo per la copertina: modelli, titoli, foto, testo, simboli, forme, immagine, regolazioni e livelli.
+2. Tutto sulla copertina si prende con il mouse: trascinare, ruotare, ridimensionare, con la calamita al centro.
+3. Finiture: Rilievo, Incisione, Laser, Oro, Argento, Rame e Metallo. In più sfumatura, contorno, ombra e bagliore.
+4. Testo ruotato, verticale o curvo.
+5. 8 modelli per genere (Thriller, Romance, Fantasy, Horror...) e 12 stili di titolo pronti, mostrati già con il titolo del TUO libro.
+6. Circa 130 simboli, filtri, grana, cornice, livelli, Ctrl+Z...
+7. Si salva come immagine (PNG 1600x2400). E le vecchie copertine rapide si aprono nello Studio esattamente com'erano.
+
+E adesso, una cosa importante, davvero.
+
+**--Accessibilità e Visione dei colori--**
+
+Brenno ha aperto una issue su GitHub chiedendo accessibilità per chi usa uno screen reader. E beh... aveva ragione. Lo screen reader diceva "pulsante" per quasi tutto in Qenna.
+1. Pulsanti, campi e liste ora hanno un nome per lo screen reader.
+2. Il Tab raggiunge tutti i pulsanti, e un contorno mostra dove si trova il focus (appare solo a chi usa la tastiera; chi usa il mouse non lo vede mai).
+3. La griglia dei temi si scorre con le frecce: Invio applica, F aggiunge ai preferiti.
+4. Nel Board, il Tab passa da una scheda all'altra e lo screen reader legge il testo e i collegamenti. Nella Mappa di riferimento, da un pin all'altro.
+
+Manca ancora: la mappa e la galassia del Creatore, la Timeline e l'Outline restano solo visivi. Ma sono nella lista e prometto che arriveranno presto. E lo sapete, io mantengo le promesse.
+
+E la Visione dei colori: Impostazioni > Accessibilità > Visione dei colori, con Protanopia, Deuteranopia e Tritanopia.
+Non è un filtro sopra lo schermo, che sbiadirebbe l'arte e le foto dei temi. Cambiano solo i colori che significano qualcosa (successo, pericolo, avviso, i colori dei marcatori...), e il tema mantiene la sua faccia. Perché voglio che tutti possano godersi i Themes. Proprio tutti.
+
+*E anche, adesso...*
+
+**--Nuovo installer (Windows)--**
+
+E credo che, se state leggendo questo dentro l'app, l'avete già visto.
+
+HO SEMPRE TROVATO BRUTTO L'INSTALLER DI QENNA. Brutto e con la faccia da gioco piratato. Ecco, l'ho detto.
+Quindi è stato rifatto: un foglio color crema con il logo e i passaggi da un lato, foto dell'app che scorrono dall'altro. La barretta di avanzamento... è tutto bellissimo. In 5 lingue, secondo la lingua del tuo Windows. E nell'aggiornamento salta la licenza e va dritto al punto. Ma vi consiglio comunque di leggerla. Le licenze sono importanti. Potrei scriverci che avete diritto a un prelievo di 2.000 reais dal mio conto in banca e non lo sapreste mai.
 
 ## Novità
 
-*Ogni promessa è debito...*
-
-**• Qenna Writer su Linux!**
-
-Sì! Qenna ora funziona su Linux.
-La versione è un AppImage: un solo file. Lo scarichi, gli dai il permesso di esecuzione e lo apri. Niente da installare, niente mal di testa.
-Funziona su Ubuntu 22.04 o successivo, Mint 21 o successivo, Debian 12, Fedora, Arch e derivate, con qualsiasi desktop (GNOME, KDE, XFCE, Cinnamon).
-E l'aggiornamento automatico è arrivato insieme: come su Windows, Qenna scarica la versione nuova, sostituisce il file vecchio e si riapre da solo.
-
-Ai miei amici che compilavano l'app per Linux a mano perché non c'era un port ufficiale... scusate il ritardo, ma eccomi!
-
-Ora sono tre: Windows, Mac e Linux. Come deve essere.
-
-*E ora, una cosa che volevo tanto...*
-
-**• Messaggero**
-
-Il menu principale ha guadagnato il Messaggero: una striscia sottile proprio sopra la Biblioteca, con l'ultimo messaggio che vi ho scritto. Clicchi su "Leggi" e si apre il messaggio intero.
-È da lì che vi avviserò delle novità, vi racconterò cosa sta arrivando, vi chiederò un parere o semplicemente farò due chiacchiere. E i messaggi arrivano senza bisogno di una versione nuova: io li scrivo sul sito, compaiono nell'app.
-Vuoi la striscia fuori dai piedi? Il pulsantino nell'angolo destro la ritira, e lo stesso pulsante la riporta (con un puntino quando c'è un messaggio che non hai ancora letto). E c'è una campanella in cima alla colonna del menu che apre il Messaggero quando vuoi.
-
-*Ricordate: lasciare i post del dev in visualizzato porta sette anni di sfortuna, eh?*
-
-E la parte migliore: **si può rispondere!**
-Sotto ogni messaggio ci sono commenti, reazioni, e potete rispondere ad altri commenti e interagire tra di voi. Niente account, niente e-mail, nessun dato personale: solo il nome che vuoi usare. E rispondo anch'io lì, direttamente dalla mia app, con il badge AUTORE e la firma che già conoscete (P.H. Lobato).
-Gli stessi commenti compaiono nel Blog del sito, quindi anche chi è lì entra nella conversazione!
-
-Certo, ci sono le regole della casa, che compaiono la prima volta che vai a commentare. "Rules. Without them, we'd live with the animals." — Winston (dai film di John Wick). Ma so che non ho bisogno di dirvelo, siete educati e belli.
-
-*E a proposito di parlare con me...*
-
-**• Segnala un bug**
-
-Prima, i bug si mandavano solo per e-mail. Voi me li mandavate, io li vedevo, rispondevo e ci tenevamo per mano fino a risolverli.
-Ora c'è una sezione nuova nelle Impostazioni solo per questo!
-Racconti cosa è successo, come ripeterlo (se lo sai) e invii. La versione dell'app e il sistema vanno insieme, in automatico. Il tema va solo se segni che è un bug visivo.
-Ogni segnalazione riceve un protocollo, tipo QW-7K2MP. Hai uno screenshot o un video del problema? Mandalo a qennawriter@gmail.com con il protocollo nell'oggetto, e lo trovo subito.
-
-E si può seguire tutto. Ogni segnalazione passa per tre fasi: Inviato (rosso), In corso (giallo, quando rispondo) e Risolto nella versione X (verde).
-
-E non è finita: le segnalazioni sono pubbliche. Tutti vedono le segnalazioni di tutti, con la fase e la mia risposta. Così, prima di segnalare, vedi già se qualcuno ha raccontato lo stesso problema (l'app mostra perfino quelle simili mentre scrivi il titolo). E, in più, tutti vedono il lavoro che viene fatto.
-
-È davvero utile! E ora potete aiutare a migliorare Qenna in modo più diretto! Anche se è uno strumento che spero davvero non vi serva mai. Ma se serve, è lì.
-
-*E visto che siamo nel menu principale...*
-
-**• Nuova vista nella Biblioteca: In evidenza**
-
-La Biblioteca ha guadagnato la settima vista, accanto a Continua, Vetrina, Cinema, La tua giornata, Scaffale e Pila.
-Il progetto in evidenza compare con la copertina grande e, accanto, il titolo, il genere, le parole, la sinossi, dove ti eri fermato e il pulsante Continua. A destra c'è La tua giornata: l'anello dell'obiettivo, la serie, le parole della settimana e il promemoria di oggi.
-Sotto, il prossimo della fila e la fila degli altri progetti.
-E i libri sono libri veri, in 3D, con copertina, dorso e il blocco delle pagine: quello in evidenza e il prossimo fluttuano leggermente, e tutti si inclinano dove li spinge il mouse. Girare la rotellina cambia quello in evidenza, cliccare su un libro lo porta davanti, e cliccare su quello in evidenza apre il progetto.
-Con le animazioni dell'interfaccia disattivate nelle Impostazioni, i libri smettono di fluttuare.
-
-*Ora, passiamo alla mappa...*
-
-**• La Mappa a un altro livello**
-
-La Mappa ha ricevuto il più grande aggiornamento visivo da quando è nata. Sì.
-Abbiamo cucinato un sacco di novità visive e la cosa è scalata parecchio, guardate qui:
-
-1. Terreno nitido da vicino. Avvicinandoti, il terreno viene ridipinto con fino a 4 volte più risoluzione. Basta coste a scalini.
-2. Ruotare e inclinare ora è 3D sul serio. Il rilievo ruota insieme, con alberi, case, strade e nomi al loro posto.
-3. Acqua nuova: turchese sulla riva, blu petrolio al largo, schiuma sulla sabbia e linee d'onda. E quell'alone al neon intorno alle isole è sparito.
-4. Biomi con transizione naturale: la linea della neve ondeggia invece di essere una retta, e tra la neve e il resto compare una fascia di taiga o di tundra.
-5. Montagne con texture di pietra: crepe, granulosità e roccia che spunta in mezzo alla neve.
-6. Nomi con un alone morbido dietro, leggibili sopra qualsiasi rilievo.
-7. Montagne disegnate nell'Atlante: le catene, che erano quasi lisce, ora sono in rilievo nello stile dell'Inchiostro, con il tratteggio sui versanti e la linea delle creste, sopra i colori dell'Atlante.
-
-E per i computer più deboli, c'è l'opzione Rotazione leggera nelle Impostazioni della mappa, con la rotazione di prima.
-
-*E sempre sulla mappa...*
-
-**• Qualità della Mappa**
-
-Questa è nata da un test che ho fatto (ve lo racconto tra poco).
-Nelle Impostazioni della mappa ora ci sono due selettori: qualità del terreno e qualità degli sprite, ognuno con Bassa, Media, Alta e Ultra. Sono separati, quindi puoi tenere il terreno bello e risparmiare sugli alberi, o il contrario.
-Il guadagno di prestazioni è assurdo. Su Bassa, il terreno è pronto da due a tre volte più in fretta. Perfino sul mio PC, che ha sempre fatto girare bene la mappa, si è sentita la differenza.
-E non diventa brutta, eh? Nell'aspetto normale, si nota solo con molto zoom. Nelle viste Inchiostro e compagnia, le foreste diventano pixelate e la mappa prende un'aria da gioco del Super Nintendo che io, sinceramente, ho trovato adorabile.
-Dettaglio importante: il numero di alberi e costruzioni non cambia mai, solo la nitidezza. E il PNG esportato esce sempre alla qualità piena, quindi la mappa del tuo libro resta bellissima.
-
-E, per chi ama provare cose nuove: in Impostazioni > Avanzate c'è "OpenGL della Mappa (sperimentale)", disattivato di default. Attivandolo, la scheda video disegna il terreno mentre la mappa ruota o si inclina, e la rotazione diventa molto più fluida. Quando lasci andare, torna la solita pittura nitida. È sperimentale sul serio, quindi ha delle sicure: se qualcosa va storto, chiudere l'app tenendo premuto Shift lo disattiva, e se l'app si chiude all'improvviso, alla volta successiva si apre con l'OpenGL disattivato.
-
-Ah, e l'aspetto "Mira" del terreno è stato tolto. Era una vista ereditata da Mira Writing. Non valeva più la pena tenerla e, a dirla tutta, l'opzione non funzionava nemmeno più e l'app crashava quando la cliccavi AHAHAHAHAHAH.
-
-*E ora, la storia che vi avevo promesso...*
-
-**• Editor più leggero sui computer deboli**
-
-Per testare la versione Linux, ho dissotterrato un portatile del 2008. Pentium, 4 GB di RAM DDR2, senza il coperchio posteriore e con lo schermo distrutto perché il mio gatto l'ha fatto cadere anni fa. Gli ho collegato un monitor, ho installato Linux Mint e ho aperto Qenna per fare i test di Linux lì sopra.
-Si è aperto e l'interfaccia funzionava abbastanza bene, ma scrivere era duro, quella sensazione di scrivere nuotando nel lag.
-Sono andato a cercare il perché con un cronometro dentro l'app e l'ho trovato: mentre scrivevi, il timer dell'obiettivo giornaliero salvava i progressi una volta al secondo, e ogni salvataggio faceva ricostruire da capo l'intera lista dei capitoli. Su un PC veloce non te ne accorgi. Su quel portatile, che ha visto nascere e morire Windows 7, la cosa si faceva brutta.
-Abbiamo lottato ed è stato sistemato. E, già che c'eravamo, se ne sono andate anche altre cosette che pesavano. Sul portatile del 2008, l'editor è diventato un'altra app.
-Vale per tutti i sistemi: se il tuo computer è più modesto, sentirai la differenza.
-
-E, perché nessuno resti deluso, ho messo sul sito i requisiti della Mappa. L'editor gira praticamente su qualsiasi computer, ma la mappa è la parte più pesante di Qenna, ed è giusto che lo sappiate prima di scaricare l'app.
-
-*E andando avanti con le novità...*
-
-Ah, adoro questa parte...
+*Ah, adoro questa parte...*
 
 **• NUOVI THEMES**
 
-Stavolta, quelli animati sono arrivati alla grande:
-1. Relay Normandy e Relay Citadel (ispirati a Mass Effect): il Mass Relay che ruota nello spazio e, ogni tanto, una nave salta via in una scia di luce.
-2. Echelon (ispirato a Splinter Cell): un piazzale industriale nel cuore della notte, fari, una guardia che fa la ronda... e tre puntini verdi in un angolo buio. Quando cambi capitolo, lo schermo accende la visione notturna per due secondi. È IL FUCKING SAM FISHER, BABY! DAMMI! DAMMI UN NUOVO SPLINTER CELL, UBISOFT!
-3. Optimus Write (ispirato a Transformers, e sì, il gioco di parole del nome è bellissimo AHAHAHAHAHAH): la scrivania d'acciaio si smonta in pezzi, mostra il meccanismo sotto e poi rimette tutto a incastro.
-4. Sunset in Vice: una baia in stile Miami anni '80 al tramonto. Ispirato all'uscita del gioco più atteso, GTA VI! Che non ho ancora giocato, perché Rockstar è nemica del PC. Che rabbia.
-
+1. Ah, la nuova serie. Internamente l'ho soprannominata *Collection d'art privée de Qenna*. Bisogna leggerlo con l'accento francese perché faccia ridere, eh?
+Sono 23 temi nuovi in Con foto, ognuno con un dipinto o un'incisione da museo come sfondo, e la tecnica dell'opera che diventa regola dell'interfaccia. Guardate che lista DI PESO:
+- Saint-Rémy (Notte stellata, di Van Gogh)
+- Wilderness (Frederic Church)
+- Cloud Study (John Constable)
 E c'è di più:
-- Metallo nel Creatore di Temi: pannelli e scrivania in acciaio spazzolato, piastra corazzata, lamiera verniciata consumata, cromo e titanio bruciato. Con cinque temi nuovi, uno per ciascuno.
-- Violet Hour e Fog Hour, con la foto di un cielo al crepuscolo scattata da Tony Silva (che li ha scelti entrambi).
-- I bordi del tema ora possono avere sfumature!
+Melee, Nave, Plein Air, Mezzotint. Di tutto!
+13 scuri e 10 chiari, con il credito di ogni opera nel pannello dei Temi, ovviamente.
 
-Ultimamente sono in fissa con la Cina, non ho resistito.
-Quindi abbiamo una serie in stile cinese, fatta a partire da opere di museo:
-- Hundred Birds: un ricamo cinese di cento uccelli diventa carta da parati, ripetendosi su tutta la finestra come un broccato. È il primo tema di Qenna con lo sfondo a motivo.
-- 山水 (Shan Shui): montagna e acqua, carta di riso e inchiostro.
-- Red Leaves: una montagna d'autunno dipinta su seta, al buio, con solo le foglie rosse accese.
-- 松下高士 (Scholar's Pine): il letterato sotto il pino, che guarda il mare di nebbia.
-- Fell Road: l'intrusa della serie, un acquerello inglese di lago e strada.
+2. Nuova categoria: Speciali.
 
-*E ora, i ritocchi di tutti i giorni:*
+Con così tante persone che arrivano su Qenna, ho sentito che ci voleva una celebrazione. E adesso debutta una nuova categoria, di temi speciali. Sono temi che compariranno di tanto in tanto, quando succede qualcosa di molto bello nel progetto, come adesso.
 
-**• Le viste della Biblioteca in un'unica icona**
-I sette pulsanti delle viste sono diventati un'icona discreta accanto a "Biblioteca", che apre l'elenco. La vista ha guadagnato lo spazio che occupava la fila di pulsanti.
+*E il primo non poteva essere un altro... o meglio, avere un altro nome.*
 
-**• Parole della selezione**
-Selezioni un passaggio nell'editor e il contatore mostra quante parole contiene.
+Per celebrare l'enorme passo avanti del progetto e in omaggio a Penina Baltrusch, del canale Ficção Em Foco, che ha fatto succedere tutto questo. Sul serio. Se Qenna dipendesse dalle mie capacità sui social per arrivare da qualche parte... amici miei, saremmo spacciati. Che fortuna abbiamo avuto a incrociare la sua strada!
 
-**• Ricerca nella barra stessa**
-Cliccando su Cerca, il campo si apre proprio lì, nella barra in alto, invece che in una finestra. La casella "Libro intero" cerca in tutto il progetto.
+E il Tema speciale n. 1 è: *Penina Typist!*
 
-**• Scelta del tema al primo progetto**
-Chi ha appena installato Qenna sceglie l'aspetto tra 8 temi appena crea il primo progetto. Non c'è "salta": "Ignora" ne estrae uno a caso su una piccola ruota.
+Una macchina da scrivere vera davanti al foglio. Che funziona, letteralmente. I tasti, la fine delle righe, il rullo del foglio nei paragrafi e, ovviamente, il suono!
+E si può personalizzare quasi tutto: il colore della macchina, del foglio, la scrivania, la parete, la finestra dietro (notte, pioggia, giorno), le lettere storte da macchina e cosa si muove a ogni lettera.
 
-**• L'anteprima dell'EPUB è diventata un lettore**
-Scegli il dispositivo (e-reader, telefono o tablet), il colore della carta e il carattere, e guarda il tuo libro come apparirà sul Kindle. C'è anche la sala di lettura a schermo intero (F8, oppure "Leggi come e-book" nel menu della Q), che ricorda dove ti eri fermato.
-E l'EPUB esportato ha guadagnato il capolettera (facoltativo), l'apertura di capitolo del libro e il testo giustificato.
+Bonus: il suono della macchina da scrivere è diventato un chip del Suono immersivo, quindi puoi scrivere con lui in qualsiasi tema.
 
-E ora, le pulizie della settimana:
+L'ho già ringraziata tantissimo, quindi credo che non ne possa più! Ma ecco un altro grazie: grazie davvero, Penina! ❤️
+
+*E a proposito di macchine da scrivere...*
+
+**• Modalità macchina da scrivere**
+Un pulsante nuovo nella barra in alto, accanto alla Modalità focus. Quando è attiva, la riga che stai scrivendo resta sempre al centro dello schermo. Funziona con o senza pagina, anche sulla prima e sull'ultima riga del capitolo. La rotellina del mouse scorre libera, e la lettera successiva riporta la riga al centro.
+Ho ricevuto la richiesta di questa funzione più di una volta. Quindi eccola qui, miei cari! Godetevela.
+
+**• Font per passaggio**
+QENNA È STATO CITATO SU X!
+In un solo post.
+
+In quel post, un ragazzo ha criticato Qenna perché ha tutto... tranne font diversi nello stesso testo.
+*Ha fatto male, eh?*
+
+Adesso basta selezionare il passaggio, cambiare il font in alto ed è fatta!
+
+Esce così nel PDF, nel DOCX e nell'ODT. E il DOCX ora porta i font di Qenna incorporati: chi lo apre in Word senza avere il font installato vede il font giusto.
+
+Sinceramente? Non ho idea del perché non l'abbia mai messo prima. Credo sia perché Word mi ha sempre stressato tanto con quella storia di cliccare su un paragrafo e trovarlo con un font diverso dal resto. Lo odio.
+
+*Ma comunque...*
+
+**• Capolettera nell'editor**
+La prima lettera di ogni capitolo esce grande, come all'inizio di un libro. Impostazioni > Scrittura: attiva e disattiva, dimensione (2 o 3 righe) e qualsiasi font. C'è anche un pulsante nella barra in alto. È solo visivo: il file e l'esportazione non cambiano.
+
+**• Esportare in più formati insieme**
+DOCX e PDF in un colpo solo. I pulsanti dei formati in Esporta ora si attivano e disattivano: spunti PDF + DOCX + EPUB insieme, scegli la cartella UNA volta e Qenna fa il resto. Molto più veloce e più facile.
+
+**• Pulsante "Nuova scena"**
+Nel cassetto dei Manoscritti, in tutti i 32 stili. È lo stesso "----" + Invio, ma con il mouse: la scena nuova comincia dove si trova il cursore.
+
+**• Nuove scorciatoie da tastiera**
+Selezioni il passaggio, premi la scorciatoia, si apre la finestra:
+- Ctrl+M: marcatore
+- Ctrl+Shift+M: marcatore con commento
+- Ctrl+G: segna come gancio
+- Ctrl+Shift+G: risoluzione del gancio
+- Ctrl+Shift+L: aggiungi alla memoria
+E i pulsanti che avevano una scorciatoia ma non la mostravano ora la mostrano nel suggerimento.
+
+**• Correttore in 69 lingue**
+Impostazioni > Correttore: in fondo alla lista, "Scarica un'altra lingua", con 69 dizionari (tedesco, portoghese europeo, russo, polacco, greco, olandese, le varianti dello spagnolo e dell'inglese...). La scegli, si scarica, si attiva.
+
+**• Schede per ambientazioni e oggetti**
+Quando crei un'ambientazione o un oggetto, scegli tra Scheda o Documento libero, proprio come per i personaggi. Una richiesta del misterioso "Escritor Solitário" in uno dei commenti del blog.
+Anche a me era mancato di recente e, con due persone a cui mancava la stessa cosa, era una coincidenza troppo grande.
+
+**• La sceneggiatura parla di sceneggiatura**
+In un progetto di sceneggiatura, il cassetto dei Manoscritti non parla più di libro: è sceneggiatura, sequenze, "Nuova sequenza"... Così nessuno pensa di aver sbagliato quando ha creato il progetto.
+
+**• Linux: pacchetto .deb**
+Adesso c'è il qenna-writer-linux.deb, per Ubuntu, Mint e Debian: si installa con l'icona nel menu e il comando qenna-writer nel terminale. E si aggiorna da solo, proprio come l'AppImage.
+Una richiesta arrivata da GitHub.
+
+**• Messaggero**
+I messaggi ora escono in paragrafi (prima era tutto appiccicato) e l'immagine si apre intera al clic.
+Meglio per leggere e anche per vedere gli screenshot di quello che stiamo portando. O i meme. Più probabilmente i meme.
+
+E adesso, le pulizie della settimana:
 
 ## Correzioni e piccoli ritocchi
 
-1. Le città generate dalla Mappa avevano nomi in portoghese anche con l'app in un'altra lingua. Ora escono nella lingua dell'app.
-2. Chi aveva Qenna da prima della 0.17.0 vedeva suoni doppi nel Suono Immersivo. Corretto, e l'aggiornamento cancella i file vecchi: libera circa 500 MB di disco.
-3. Il testo dell'editor poteva tremare leggermente mentre scrivevi (colpa dell'ombra del foglio). Corretto.
-4. Il pulsante "Informazioni" del menu principale è diventato un'icona disegnata (quello vecchio diventava un quadratino con alcuni font).
-5. La barra di destra e la barra con i nomi ora ricevono anche loro l'effetto vetro nei temi con vetro.
-6. Il menu della Q ha guadagnato la scorciatoia "Temi".
+1. Il backup poteva saltare un file bloccato (antivirus, OneDrive, Dropbox) e dire lo stesso "Backup completato". Ora riprova e, se non ci riesce, avvisa "Backup incompleto" dicendo quale file è rimasto fuori.
+2. I campi delle schede del Creatore di Mondi (Nascita, Popolazione, Governanti...) e le date del calendario comparivano in portoghese con l'app in un'altra lingua. Corretto.
+3. Nei temi con pannello scuro e foglio chiaro, i campi di Memoria e delle menzioni uscivano con il testo chiaro su sfondo crema, quasi illeggibili. Corretto.
+4. Il testo incollato da Word o da un sito ora entra direttamente nel font del libro, e i capitoli vecchi non escono più con il font vecchio in PDF, DOCX e ODT.
+5. Un suggerimento lungo (tooltip) attraversava tutto lo schermo su una sola riga. Ora va a capo.
+6. La didascalia "Orbite in schema" di Galaxy Maps usciva tagliata. Corretto.
+7. La Mappa aperta poteva cancellare dalla lista una mappa creata in un'altra finestra. Corretto.
+8. Nella Biblioteca, le schede in Altri progetti sono rimaste senza contorno, più leggere.
+9. Quando crei un capitolo, compare discretamente l'indicazione di inizio della storia del manoscritto, per aiutare a collocare il nuovo capitolo.
+10. Nel Creatore di temi, i pulsanti potevano finire uno sopra l'altro (e il titolo del pannello usciva tagliato). Ora la fascia dei controlli va a capo quando non ci sta.
+11. Le statistiche contavano la presenza in modo diverso dall'editor e, nei libri con molto dialogo (dove il nome si scrive poco), nessuno "compariva". Ora la presenza segue la stessa regola dell'editor e si aggiorna da sola mentre scrivi.
+12. Chi installa Qenna ora parte con Code Dark Dimmed. E nei temi rapidi della Biblioteca, Nord ha lasciato il posto a Blackboard (verde lavagna con gesso giallo).
+13. Creare una scena a metà capitolo scombinava il titolo e il riassunto delle scene sotto, e cancellare una riga di scena si portava via i metadati dell'ultima scena (nome, quando si svolge e così via). Corretto.
+14. La gomma nelle opzioni di costruzione della mappa ora cancella anche gli alberi. Bug segnalato da Felipe Wodewotsky. *che nome, lo ruberò per personaggi futuri.*
+15. Aggiunta una protezione extra al salvataggio dell'indice del progetto, delle schede e dei dialoghi rilevati. Meno probabilità di perdere qualcosa. Non che ce ne fossero molte, ma meglio prevenire che curare.
 
-**• Qenna ha cambiato casa (su GitHub)**
-Una noticina di casa: finora il codice di Qenna abitava in un repository e gli installer in un altro. Questo divideva tutto in due, perfino le stelline. Da questa versione, è tutto in un posto solo: github.com/Pedrovskigg/qenna-writer
-Se usi l'app, non devi fare niente: Qenna si aggiorna da solo e conosce già la strada nuova. Se scarichi da GitHub o avevi il vecchio repository tra i preferiti, basta sostituirlo con il nuovo. Quello vecchio resta online, archiviato, perché nessuno si perda.
-E se puoi, lascia una stellina su quello nuovo. Le stelle del vecchio non arrivano col trasloco e a me piacciono le stelline :c davvero, aiutano tanto la visibilità dell'app su GitHub. Quindi, se potete, ne sarei felicissimo!
+## Fuori dall'app
 
-Credo di non aver dimenticato niente.
+E abbiamo anche alcune modifiche fuori dall'app, ma che la riguardano.
 
-Ancora una volta, grazie per tutti i feedback. E ora, oltre all'e-mail, avete il Messaggero e le segnalazioni dei bug per parlare con me. Usateli e abusatene... in senso figurato.
+**• Aggiornamento della licenza**
+Qenna ha avuto i suoi primi fork. E l'ho trovato bellissimo, davvero. Ma mi ha anche fatto pensare a proteggere quello che abbiamo costruito. Quindi la licenza ha ricevuto cinque nuove condizioni:
+1. Il nome Qenna / Qenna Writer e il logo sono riservati. Una versione modificata usa un altro nome e un altro logo.
+2. Una versione modificata deve dire che è modificata, da chi, quando e che non è quella ufficiale.
+3. Il mio nome non può essere usato per promuovere copie, a meno che io non sia d'accordo.
+4. Queste condizioni non possono essere rimosse.
+5. Vale la legge brasiliana.
+Per chi usa Qenna per scrivere, non cambia niente. L'app resta gratuita, con il codice sorgente pubblico. L'idea è solo proteggere quello che abbiamo dalle persone in malafede, che purtroppo sappiamo essere tantissime là fuori.
 
-*Stanco, ma troppo giovane per andare in pensione,*
+UN AVVISO SERIO:
+**• Attenzione alle truffe**
+È comparsa una playlist su YouTube chiamata "qenna-writer free installer for PC", con una descrizione che parla di CRACK DI QENNA AHAHAHAHAHAH Gente... Qenna è GRATIS.
+Non esiste il crack di una cosa gratis. Viene distribuito solo sul sito ufficiale e su GitHub. Qualsiasi installer da un'altra parte è una truffa. Non scaricatelo! State attenti!
+
+Credo di non aver dimenticato niente. Se ho dimenticato qualcosa, probabilmente non era importante. O forse sì. È difficile dirlo.
+
+Ancora una volta, grazie. Per ogni download, ogni messaggio, ogni commento nel Messaggero e su Instagram, ogni bug segnalato. La 3.0 esiste grazie a voi. Qenna esiste grazie a voi.
+
+Adesso andate a scrivere. *E questo vale anche per me.*
+
+È fine anno, quindi, a meno che non salti fuori qualcosa di urgente che richieda un hotfix, il prossimo aggiornamento di Qenna probabilmente arriverà solo l'anno prossimo, verso gennaio. Cioè, avete tempo! Se avete dubbi, problemi o trovate qualcosa fuori posto, basta avvisarmi!
+Per i bug in particolare, Qenna ha una centrale apposta! Se ne trovate uno, registratelo lì. Così posso provare davvero se funziona, perché non c'è mai stata nessuna segnalazione 😂
+
+*Estremamente caffeinato,*
 **— P.H. Lobato, Guardiano delle Terre di Qenna**
