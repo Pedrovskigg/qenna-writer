@@ -56,6 +56,7 @@ public:
     QRect tipLaneRow(int lane) const;          // nome + bolinhas de uma linha
     QRect tipEventRect(const QString& id) const; // bolinha + título
     QRect tipCastGutter() const;               // os nomes do Elenco
+    QRect tipCastHeader() const;               // o alto do Elenco (vazio ou não)
 
 signals:
     void eventClicked(const QString& id);

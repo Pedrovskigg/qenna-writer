@@ -3013,12 +3013,15 @@ void TimelinePanel::setFillOpen(bool open)
         m_fill->commitPending();
         m_tracks->setFillHighlight(-1, 1);
     }
+    const bool was = fillOpen();
     const int target = open ? TimelineFillPanel::kWidth : 0;
     m_fillAnim->stop();
     m_fillAnim->setStartValue(m_fillHolder->width());
     m_fillAnim->setEndValue(target);
     m_fillAnim->start();
     refreshNoDateButton();
+    if (open && !was) tipsFillOpened();
+    else if (!open && was) tipsFillClosed();
 }
 
 void TimelinePanel::applyFill(const QString& colKey, bool chapterLevel, bool summary, const QString& text)

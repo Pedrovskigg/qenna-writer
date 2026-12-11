@@ -137,6 +137,18 @@ private:
     QPointer<class OnboardingTour> m_tips;
     bool m_tipBraided = false;     // as dicas puseram na Trança (voltam pros Trilhos)
     QString m_tipEvent, m_tipDrag;
+    // Reforço de 11/12/2026: as dicas do Preencher e as emendas entre as partes.
+    void startFillTips();           // as dicas de dentro do Preencher
+    void chainTipsToFill();         // clicou no Preencher pelo balão: as dicas seguem lá dentro
+    void tipsFillOpened();          // o Preencher abriu (setFillOpen)
+    void tipsFillClosed();          // fechou: some com as dicas dele; o quadro pode começar
+    QWidget* tipFillPart(const char* name) const;   // peça visível do Preencher pelo objectName
+    QRect tipFillRect(const char* name, int dx = 4, int top = 4, int bottom = 4) const;
+    bool m_tipsInFill = false;      // as dicas abertas são as do Preencher
+    bool m_tipsChain = false;       // veio do balão "Comece por aqui": não espera o "já viu"
+    bool m_tipsAndou = false;       // o quadro começa porque o Preencher acabou de fechar com datas
+    QString m_tipsStepTag;          // em que balão as dicas estão ("comece" = o do Preencher)
+    QStringList m_tipsShownParts;   // as partes do passeio aberto (intro, barra, quadro)
     // Dialog compartilhado de nome+cor+importância. Edita `def` in-place.
     // isNew muda só os textos (título/botão). Retorna true se confirmado.
     bool editTimelineDef(TimelineDef& def, bool isNew);

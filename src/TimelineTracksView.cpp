@@ -1041,6 +1041,15 @@ protected:
         p.setFont(fh); p.setPen(pal.dim);
         p.drawText(QPointF(16, 10 + QFontMetricsF(fh).ascent()), QCoreApplication::translate("TimelineTracks", "ELENCO"));
         m_rows.clear();
+        // Vazio, ele parecia quebrado (11/12/2026): uma frase diz de onde ele vem.
+        if (d.chars.isEmpty() && !d.cols.isEmpty()) {
+            p.setFont(uiFont(11.5));
+            p.setPen(pal.dim);
+            const QRect tr(G + 20, 8, qMin(560, width() - G - 40), int(kCastTop) + 40);
+            p.drawText(tr, Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap,
+                       QCoreApplication::translate("TimelineTracks",
+                           "Ninguém por aqui ainda. As fichas da gaveta de Personagens aparecem aqui quando o nome delas está no texto."));
+        }
         const QFont fn = uiFont(12);
         const QFontMetricsF mn(fn);
         for (int ci = 0; ci < d.chars.size(); ++ci) {
@@ -1206,7 +1215,12 @@ qreal TimelineTracksView::lanesContentH() const
 {
     return 12.0 + m_data.lanes.size() * laneH() + 8.0 + (hasLoose() ? 64.0 : 0.0);
 }
-qreal TimelineTracksView::castContentH() const { return kCastTop + m_data.chars.size() * kCastRow + 12.0; }
+qreal TimelineTracksView::castContentH() const
+{
+    // Elenco vazio (com capítulos): espaço pra frase que explica de onde ele vem.
+    if (m_data.chars.isEmpty() && !m_data.cols.isEmpty()) return kCastTop + 58.0;
+    return kCastTop + m_data.chars.size() * kCastRow + 12.0;
+}
 int TimelineTracksView::sx() const { return m_hbar ? m_hbar->value() : 0; }
 
 namespace {
@@ -1254,6 +1268,14 @@ QRect TimelineTracksView::tipEventRect(const QString& id) const
     const int h = m_density == Dots ? 30 : (m_density == Titles ? 62 : 120);
     const int w = int(colW()) - 12;
     return QRect(c.x() - w / 2, c.y() - 15, w, h).intersected(vis);
+}
+
+QRect TimelineTracksView::tipCastHeader() const
+{
+    if (!m_cast) return QRect();
+    const QRect vis = areaRect(m_castArea, this);
+    if (vis.isNull()) return QRect();
+    return QRect(vis.left() + 2, vis.top() + 2, vis.width() - 4, qMin(vis.height() - 4, int(castContentH())));
 }
 
 QRect TimelineTracksView::tipCastGutter() const

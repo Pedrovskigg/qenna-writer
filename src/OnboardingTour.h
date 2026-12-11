@@ -75,6 +75,8 @@ public:
     // dúvidas... no Painel de Ajuda", e o nome abre a Ajuda neste tópico. Quem abre
     // a Ajuda é a MainWindow (setHelpOpener, uma vez só).
     void setHelpTopic(const QString& id) { m_helpTopic = id; }
+    // Balão mais largo pra texto que explica (a Timeline, 11/12/2026: 380).
+    void setCardWidth(int w) { m_cardWidth = w; }
     static void setHelpOpener(std::function<void(const QString&)> open);
 
 signals:
@@ -123,6 +125,7 @@ private:
     std::function<bool()> m_escBusy;
     std::function<QRect()> m_dimArea;
     QString m_helpTopic;
+    int m_cardWidth = 0;
     QTimer m_clock;
     QVariantAnimation m_pulse;
 

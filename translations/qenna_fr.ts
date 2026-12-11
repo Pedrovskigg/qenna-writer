@@ -43847,7 +43847,7 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Choisir…</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1397"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1544"/>
         <source>Remover</source>
         <translation>Retirer</translation>
     </message>
@@ -43872,7 +43872,7 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Fond de la page</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="830"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="965"/>
         <source>Texto da UI</source>
         <translation>Texte de l&apos;interface</translation>
     </message>
@@ -43889,7 +43889,7 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Fond de la fenêtre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="826"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="961"/>
         <source>Cor do app</source>
         <translation>Couleur de l&apos;application</translation>
     </message>
@@ -43910,33 +43910,33 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Mode&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1252"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1398"/>
         <source>Centralizar</source>
         <translation>Centrer</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1253"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1414"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1399"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1561"/>
         <source>Repetir</source>
         <translation>Répéter</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1254"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1400"/>
         <source>Esticar</source>
         <translation>Étirer</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1255"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1401"/>
         <source>Ajustar</source>
         <translation>Ajuster</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1256"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1402"/>
         <source>Preencher</source>
         <translation>Remplir</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="622"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="752"/>
         <source>Painéis e barras</source>
         <translation>Panneaux et barres</translation>
     </message>
@@ -43977,449 +43977,449 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Aperçu</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="541"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="671"/>
         <source>Salvar</source>
         <translation>Enregistrer</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="536"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="666"/>
         <source>Cancelar</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="340"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="442"/>
         <source>ANTES</source>
         <translation>AVANT</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="341"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="443"/>
         <source>DEPOIS</source>
         <translation>APRÈS</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="452"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="554"/>
         <source>Criador de Temas</source>
         <translation>Créateur de thèmes</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="504"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="634"/>
         <source>Nome do tema</source>
         <translation>Nom du thème</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="514"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="644"/>
         <source>Escrita</source>
         <translation>Écriture</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="514"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="638"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="644"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="768"/>
         <source>Gavetas</source>
         <translation>Tiroirs</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="514"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="644"/>
         <source>Editor</source>
         <translation>Éditeur</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="526"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="656"/>
         <source>Antes e depois</source>
         <translation>Avant et après</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="527"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="657"/>
         <source>Compara com o tema de partida. Arraste a linha pra mover.</source>
         <translation>Compare avec le thème de départ. Faites glisser la ligne pour la déplacer.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="530"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="660"/>
         <source>↶ Desfazer</source>
         <translation>↶ Annuler</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="547"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="677"/>
         <source>Tema sem nome</source>
         <translation>Thème sans nom</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="564"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="694"/>
         <source>Editando</source>
         <translation>Modification</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="585"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="621"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="715"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="751"/>
         <source>Fundo</source>
         <translation>Arrière-plan</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="585"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="827"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="715"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="962"/>
         <source>Painéis</source>
         <translation>Panneaux</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="585"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="623"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="836"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="715"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="753"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="971"/>
         <source>Ícones</source>
         <translation>Icônes</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="585"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="624"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="833"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="715"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="754"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="968"/>
         <source>Folha</source>
         <translation>Page</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="586"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="716"/>
         <source>Título</source>
         <translation>Titre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="586"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="626"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="834"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1078"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="716"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="756"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="969"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1224"/>
         <source>Texto</source>
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="586"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="627"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="832"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="716"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="757"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="967"/>
         <source>Destaque</source>
         <translation>Accent</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="625"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="755"/>
         <source>Título do capítulo</source>
         <translation>Titre du chapitre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="634"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="764"/>
         <source>Barra de cima</source>
         <translation>Barre du haut</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="635"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="765"/>
         <source>Barra lateral</source>
         <translation>Barre latérale</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="636"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="766"/>
         <source>Referência</source>
         <translation>Référence</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="637"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="767"/>
         <source>Contador</source>
         <translation>Compteur</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="639"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="769"/>
         <source>Barra da direita</source>
         <translation>Barre de droite</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="645"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="775"/>
         <source>Só a barra de cima</source>
         <translation>Seulement la barre du haut</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="646"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="776"/>
         <source>Só a barra lateral</source>
         <translation>Seulement la barre latérale</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="647"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="777"/>
         <source>Só a Referência</source>
         <translation>Seulement la Référence</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="648"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="778"/>
         <source>Só o contador</source>
         <translation>Seulement le compteur</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="649"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="779"/>
         <source>Só as gavetas</source>
         <translation>Seulement les tiroirs</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="650"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="780"/>
         <source>Só a barra da direita</source>
         <translation>Seulement la barre de droite</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="828"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="840"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1334"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="963"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="975"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1481"/>
         <source>Borda</source>
         <translation>Bordure</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="828"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="963"/>
         <source>Borda (começo)</source>
         <translation>Bordure (début)</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="829"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="964"/>
         <source>Borda (fim)</source>
         <translation>Bordure (fin)</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="831"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1079"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="966"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1225"/>
         <source>Texto apagado</source>
         <translation>Texte atténué</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="835"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1442"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="970"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1589"/>
         <source>Sombra</source>
         <translation>Ombre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="837"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="972"/>
         <source>Cor do título</source>
         <translation>Couleur du titre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="838"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="973"/>
         <source>Cor do degradê</source>
         <translation>Couleur du dégradé</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="839"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="986"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1460"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="974"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1133"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1607"/>
         <source>Cor</source>
         <translation>Couleur</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="874"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1009"/>
         <source>Da foto</source>
         <translation>De la photo</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="952"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1099"/>
         <source>Degradê</source>
         <translation>Dégradé</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="960"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1107"/>
         <source>Nenhum</source>
         <translation>Aucun</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="960"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1107"/>
         <source>Embaixo</source>
         <translation>En bas</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="960"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1107"/>
         <source>Em cima</source>
         <translation>En haut</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="961"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1108"/>
         <source>Os dois</source>
         <translation>Les deux</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="961"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1108"/>
         <source>Vinheta</source>
         <translation>Vignette</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="993"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1140"/>
         <source>Tamanho</source>
         <translation>Taille</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1001"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1148"/>
         <source>Grão</source>
         <translation>Grain</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1002"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1149"/>
         <source>Tamanho do grão</source>
         <translation>Taille du grain</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1075"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1221"/>
         <source>Contraste com a folha</source>
         <translation>Contraste avec la page</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1095"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1241"/>
         <source>Cores da foto → &lt;b&gt;%1&lt;/b&gt;</source>
         <translation>Couleurs de la photo → &lt;b&gt;%1&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1123"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1269"/>
         <source>Imagem…</source>
         <translation>Image…</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1123"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1269"/>
         <source>Trocar foto</source>
         <translation>Changer de photo</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1157"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1303"/>
         <source>Imagem na folha…</source>
         <translation>Image sur la page…</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1160"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1306"/>
         <source>Trocar imagem</source>
         <translation>Changer l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1218"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1364"/>
         <source>Cor e foto</source>
         <translation>Couleur et photo</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1218"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1364"/>
         <source>Degradê e grão</source>
         <translation>Dégradé et grain</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1224"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1370"/>
         <source>Material da mesa</source>
         <translation>Matériau du bureau</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1329"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1476"/>
         <source>Arredondamento, opacidade e vidro continuam valendo pra todos. &quot;Todos os painéis&quot; faz a barra da direita voltar a acompanhar a barra lateral.</source>
         <translation>L&apos;arrondi, l&apos;opacité et le verre restent valables pour tous. « Tous les panneaux » fait de nouveau suivre la barre latérale à la barre de droite.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1334"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1481"/>
         <source>Cores e vidro</source>
         <translation>Couleurs et verre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1338"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1485"/>
         <source>Material</source>
         <translation>Matériau</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1346"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1493"/>
         <source>Intensidade do material</source>
         <translation>Intensité du matériau</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1354"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1501"/>
         <source>Espessura da borda</source>
         <translation>Épaisseur de la bordure</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1356"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1503"/>
         <source>Borda em degradê</source>
         <translation>Bordure en dégradé</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1365"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1512"/>
         <source>Direção do degradê</source>
         <translation>Direction du dégradé</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1366"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1513"/>
         <source>Voltar pra borda lisa</source>
         <translation>Revenir à une bordure unie</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1427"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1574"/>
         <source>Parada</source>
         <translation>Fixe</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1428"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1575"/>
         <source>Fica parada ao rolar o texto (senão rola junto)</source>
         <translation>Reste fixe pendant le défilement du texte (sinon elle défile avec)</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1158"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1394"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1304"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1541"/>
         <source>Uma imagem por cima da cor da folha, em todo documento. Capítulo, cena ou livro com fundo próprio passam na frente.</source>
         <translation>Une image par-dessus la couleur de la page, dans tous les documents. Un chapitre, une scène ou un livre avec son propre fond passe devant.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1235"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1381"/>
         <source>Remover foto</source>
         <translation>Retirer la photo</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1249"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1395"/>
         <source>Modo da foto</source>
         <translation>Mode de la photo</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1281"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1427"/>
         <source>Vale pra</source>
         <translation>S’applique à</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1286"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1432"/>
         <source>Todos os painéis</source>
         <translation>Tous les panneaux</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1330"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1477"/>
         <source>Arredondamento, opacidade e vidro continuam valendo pra todos. &quot;Todos os painéis&quot; devolve este painel pra cor global.</source>
         <translation>L’arrondi, l’opacité et le verre restent valables pour tous. « Tous les panneaux » remet ce panneau sur la couleur globale.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1342"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1489"/>
         <source>Arredondamento</source>
         <translation>Arrondi</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1342"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1348"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1354"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1404"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1454"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1455"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1489"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1495"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1501"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1551"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1601"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1602"/>
         <source>px</source>
         <translation>px</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="991"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1343"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1403"/>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1440"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1138"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1490"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1550"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1587"/>
         <source>Opacidade</source>
         <translation>Opacité</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1348"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1495"/>
         <source>Vidro</source>
         <translation>Verre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1379"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1526"/>
         <source>Voltar pra cor do texto apagado</source>
         <translation>Revenir à la couleur du texte atténué</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1385"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1532"/>
         <source>Barra de cima (inclusive os botões de fonte, tamanho e entrelinha), barra lateral e os botões dos painéis. As gavetas mantêm a cor que você deu a cada uma.</source>
         <translation>Barre du haut (y compris les boutons de police, taille et interligne), barre latérale et boutons des panneaux. Les tiroirs gardent la couleur que vous leur avez donnée.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1389"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1536"/>
         <source>Cor e sombra</source>
         <translation>Couleur et ombre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1389"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1536"/>
         <source>Imagem</source>
         <translation>Image</translation>
     </message>
@@ -44428,22 +44428,22 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Retirer l&apos;image</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1404"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1551"/>
         <source>Desfoque</source>
         <translation>Flou</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1410"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1557"/>
         <source>Ocupa</source>
         <translation>Couvre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1413"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1560"/>
         <source>Folha toda</source>
         <translation>Toute la page</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1415"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1562"/>
         <source>Só no topo</source>
         <translation>En haut seulement</translation>
     </message>
@@ -44452,52 +44452,52 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Fixe au défilement</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1454"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1601"/>
         <source>Raio</source>
         <translation>Rayon</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1455"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1602"/>
         <source>Desloc. Y</source>
         <translation>Décal. Y</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1465"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1612"/>
         <source>Fonte</source>
         <translation>Police</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1487"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1634"/>
         <source>Voltar pro padrão</source>
         <translation>Revenir au défaut</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1494"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1641"/>
         <source>O título no alto da folha. Padrão: a cor do texto, em Lora.</source>
         <translation>Le titre en haut de la page. Par défaut : la couleur du texte, en Lora.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1510"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1657"/>
         <source>Cores das gavetas</source>
         <translation>Couleurs des tiroirs</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1515"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1662"/>
         <source>Usar a cor da própria gaveta</source>
         <translation>Utiliser la couleur de chaque tiroir</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1516"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1663"/>
         <source>Usar a cor do tema</source>
         <translation>Utiliser la couleur du thème</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1543"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1691"/>
         <source>Aparece no anel do contador, no item aberto da barra e, dentro das gavetas, no botão de criar, nas etiquetas e nas barrinhas.</source>
         <translation>Apparaît dans l’anneau du compteur, l’élément ouvert de la barre et, dans les tiroirs, le bouton de création, les étiquettes et les petites barres.</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1544"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1692"/>
         <source>Aparece no anel do contador e no item aberto da barra. Dentro das gavetas vale a cor que você deu a cada uma (veja em Gavetas).</source>
         <translation>Apparaît dans l’anneau du compteur et l’élément ouvert de la barre. Dans les tiroirs, c’est la couleur donnée à chacun qui compte (voir Tiroirs).</translation>
     </message>
@@ -44514,12 +44514,12 @@ Cette action est irréversible.</translation>
         <translation type="vanished">Couleur de l&apos;ombre</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1135"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1281"/>
         <source>Imagens (*.png *.jpg *.jpeg *.bmp *.webp *.tiff)</source>
         <translation>Images (*.png *.jpg *.jpeg *.bmp *.webp *.tiff)</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="1136"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="1282"/>
         <source>Escolher imagem de fundo</source>
         <translation>Choisir une image de fond</translation>
     </message>
@@ -45085,25 +45085,25 @@ Utilisez «&#xa0;Dupliquer&#xa0;» sur un thème par défaut pour commencer.</tr
         <translation>Nouveau thème</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="67"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="79"/>
         <location filename="../src/ThemesPanel.cpp" line="86"/>
         <source>alto</source>
         <translation>élevé</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="68"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="80"/>
         <location filename="../src/ThemesPanel.cpp" line="87"/>
         <source>médio</source>
         <translation>moyen</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="69"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="81"/>
         <location filename="../src/ThemesPanel.cpp" line="88"/>
         <source>suave</source>
         <translation>doux</translation>
     </message>
     <message>
-        <location filename="../src/ThemeEditorDialog.cpp" line="70"/>
+        <location filename="../src/ThemeEditorDialog.cpp" line="82"/>
         <location filename="../src/ThemesPanel.cpp" line="89"/>
         <source>bem suave</source>
         <translation>très doux</translation>
@@ -46703,13 +46703,13 @@ Vous pouvez envoyer ce fichier à toute personne qui utilise Qenna.</translation
     </message>
     <message>
         <location filename="../src/TimelinePanel.cpp" line="303"/>
-        <location filename="../src/TimelinePanel.cpp" line="3148"/>
+        <location filename="../src/TimelinePanel.cpp" line="3151"/>
         <source>Ramificações</source>
         <translation>Branches</translation>
     </message>
     <message>
         <location filename="../src/TimelinePanel.cpp" line="304"/>
-        <location filename="../src/TimelinePanel.cpp" line="3156"/>
+        <location filename="../src/TimelinePanel.cpp" line="3159"/>
         <source>Espiral</source>
         <translation>Spirale</translation>
     </message>
@@ -46735,7 +46735,7 @@ Vous pouvez envoyer ce fichier à toute personne qui utilise Qenna.</translation
         <location filename="../src/TimelinePanel.cpp" line="326"/>
         <location filename="../src/TimelinePanel.cpp" line="364"/>
         <location filename="../src/TimelinePanel.cpp" line="2846"/>
-        <location filename="../src/TimelinePanel.cpp" line="3515"/>
+        <location filename="../src/TimelinePanel.cpp" line="3518"/>
         <source>Linha</source>
         <translation>Ligne</translation>
     </message>
@@ -46752,8 +46752,8 @@ Vous pouvez envoyer ce fichier à toute personne qui utilise Qenna.</translation
     <message>
         <location filename="../src/TimelinePanel.cpp" line="393"/>
         <location filename="../src/TimelinePanel.cpp" line="468"/>
-        <location filename="../src/TimelinePanel.cpp" line="3100"/>
-        <location filename="../src/TimelinePanel.cpp" line="3119"/>
+        <location filename="../src/TimelinePanel.cpp" line="3103"/>
+        <location filename="../src/TimelinePanel.cpp" line="3122"/>
         <source>Todos</source>
         <translation>Tous</translation>
     </message>
@@ -46887,7 +46887,7 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
     <message>
         <location filename="../src/TimelinePanel.cpp" line="1034"/>
         <location filename="../src/TimelinePanel.cpp" line="1042"/>
-        <location filename="../src/TimelinePanel.cpp" line="3073"/>
+        <location filename="../src/TimelinePanel.cpp" line="3076"/>
         <source>Personagem</source>
         <translation>Personnage</translation>
     </message>
@@ -46979,7 +46979,7 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
         <location filename="../src/TimelinePanel.cpp" line="2323"/>
         <location filename="../src/TimelinePanel.cpp" line="2799"/>
         <location filename="../src/TimelinePanel.cpp" line="2815"/>
-        <location filename="../src/TimelineTips.cpp" line="275"/>
+        <location filename="../src/TimelineTips.cpp" line="755"/>
         <source>Evento</source>
         <translation>Événement</translation>
     </message>
@@ -47029,7 +47029,7 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
     </message>
     <message>
         <location filename="../src/TimelinePanel.cpp" line="2680"/>
-        <location filename="../src/TimelinePanel.cpp" line="3085"/>
+        <location filename="../src/TimelinePanel.cpp" line="3088"/>
         <source>Sem título</source>
         <translation>Sans titre</translation>
     </message>
@@ -47191,17 +47191,17 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
         <translation>Remplir</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3074"/>
+        <location filename="../src/TimelinePanel.cpp" line="3077"/>
         <source>Lugar</source>
         <translation>Lieu</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3131"/>
+        <location filename="../src/TimelinePanel.cpp" line="3134"/>
         <source>Nenhum evento tem lugar ainda</source>
         <translation>Aucun événement n’a encore de lieu</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3145"/>
+        <location filename="../src/TimelinePanel.cpp" line="3148"/>
         <source>Outros modos (motor atual)</source>
         <translation>Autres modes (moteur actuel)</translation>
     </message>
@@ -47210,28 +47210,28 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
         <translation type="vanished">Générateur de Chronologie</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3172"/>
+        <location filename="../src/TimelinePanel.cpp" line="3175"/>
         <source>Nova linha manual</source>
         <translation>Nouvelle ligne manuelle</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3174"/>
+        <location filename="../src/TimelinePanel.cpp" line="3177"/>
         <source>UI Legado</source>
         <translation>Ancienne interface</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3434"/>
+        <location filename="../src/TimelinePanel.cpp" line="3437"/>
         <source>Remover evento</source>
         <translation>Retirer l’événement</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3435"/>
+        <location filename="../src/TimelinePanel.cpp" line="3438"/>
         <source>Remover &quot;%1&quot; da linha do tempo?</source>
         <translation>Retirer «&#xa0;%1&#xa0;» de la chronologie&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3480"/>
-        <location filename="../src/TimelinePanel.cpp" line="3537"/>
+        <location filename="../src/TimelinePanel.cpp" line="3483"/>
+        <location filename="../src/TimelinePanel.cpp" line="3540"/>
         <source>Cap %1, parágrafo %2</source>
         <translation>Chap. %1, paragraphe %2</translation>
     </message>
@@ -47256,217 +47256,635 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
         <translation>Remplir un chapitre à la fois, en commençant par le premier sans date</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3165"/>
+        <location filename="../src/TimelinePanel.cpp" line="3168"/>
         <source>Preencher datas e resumos</source>
         <translation>Remplir dates et résumés</translation>
     </message>
     <message>
-        <location filename="../src/TimelinePanel.cpp" line="3575"/>
+        <location filename="../src/TimelinePanel.cpp" line="3578"/>
         <source>Cor da linha · %1</source>
         <translation>Couleur de la ligne · %1</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="95"/>
+        <location filename="../src/TimelineTips.cpp" line="377"/>
         <source>O quadro</source>
         <translation>Le tableau</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="96"/>
+        <location filename="../src/TimelineTips.cpp" line="378"/>
         <source>A barra</source>
         <translation>La barre</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="133"/>
         <source>Diga quando se passa</source>
-        <translation>Dites quand ça se passe</translation>
+        <translation type="vanished">Dites quand ça se passe</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="136"/>
         <source>&lt;b&gt;Preencher&lt;/b&gt; vai de uma sequência por vez: quando se passa (&quot;Dia 5&quot;, &quot;20 anos antes&quot;, &quot;Verão de 1999&quot;) e um resumo de uma ou duas frases. Com as datas, a Timeline põe tudo na ordem da história.</source>
-        <translation>&lt;b&gt;Remplir&lt;/b&gt; avance une séquence à la fois : quand ça se passe (&quot;Jour 5&quot;, &quot;20 ans plus tôt&quot;, &quot;Été 1999&quot;) et un résumé d&apos;une ou deux phrases. Avec les dates, la Timeline met tout dans l&apos;ordre de l&apos;histoire.</translation>
+        <translation type="vanished">&lt;b&gt;Remplir&lt;/b&gt; avance une séquence à la fois : quand ça se passe (&quot;Jour 5&quot;, &quot;20 ans plus tôt&quot;, &quot;Été 1999&quot;) et un résumé d&apos;une ou deux phrases. Avec les dates, la Timeline met tout dans l&apos;ordre de l&apos;histoire.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="139"/>
         <source>&lt;b&gt;Preencher&lt;/b&gt; vai de um capítulo por vez: quando se passa (&quot;Dia 5&quot;, &quot;20 anos antes&quot;, &quot;Verão de 1999&quot;) e um resumo de uma ou duas frases. Com as datas, a Timeline põe tudo na ordem da história.</source>
-        <translation>&lt;b&gt;Remplir&lt;/b&gt; avance un chapitre à la fois : quand ça se passe (&quot;Jour 5&quot;, &quot;20 ans plus tôt&quot;, &quot;Été 1999&quot;) et un résumé d&apos;une ou deux phrases. Avec les dates, la Timeline met tout dans l&apos;ordre de l&apos;histoire.</translation>
+        <translation type="vanished">&lt;b&gt;Remplir&lt;/b&gt; avance un chapitre à la fois : quand ça se passe (&quot;Jour 5&quot;, &quot;20 ans plus tôt&quot;, &quot;Été 1999&quot;) et un résumé d&apos;une ou deux phrases. Avec les dates, la Timeline met tout dans l&apos;ordre de l&apos;histoire.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="144"/>
         <source>Clique aqui embaixo pra preencher.</source>
-        <translation>Cliquez ici en bas pour remplir.</translation>
+        <translation type="vanished">Cliquez ici en bas pour remplir.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="145"/>
         <source>Isso. Ctrl+Enter salva e vai pro próximo.</source>
-        <translation>C&apos;est ça. Ctrl+Entrée enregistre et passe au suivant.</translation>
+        <translation type="vanished">C&apos;est ça. Ctrl+Entrée enregistre et passe au suivant.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="155"/>
         <source>Linhas</source>
-        <translation>Lignes</translation>
+        <translation type="vanished">Lignes</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="158"/>
         <source>&lt;b&gt;Narrativa&lt;/b&gt; é a história andando. Quando ela se divide (sequências de outro ponto de vista, um &quot;enquanto isso&quot;), a Timeline abre uma linha nova sozinha e marca onde as duas voltam a se encontrar. O que se passa antes da data em que o roteiro começa vai pra &lt;b&gt;Flashback&lt;/b&gt;. Clique no nome pra focar uma linha; no traço colorido, pra trocar a cor.</source>
-        <translation>&lt;b&gt;Narration&lt;/b&gt;, c&apos;est l&apos;histoire qui avance. Quand elle se divise (séquences d&apos;un autre point de vue, un « pendant ce temps »), la Timeline ouvre toute seule une nouvelle ligne et marque où les deux se retrouvent. Ce qui se passe avant la date où commence le scénario va dans &lt;b&gt;Flashback&lt;/b&gt;. Cliquez sur le nom pour mettre une ligne en avant ; sur le trait coloré, pour changer sa couleur.</translation>
+        <translation type="vanished">&lt;b&gt;Narration&lt;/b&gt;, c&apos;est l&apos;histoire qui avance. Quand elle se divise (séquences d&apos;un autre point de vue, un « pendant ce temps »), la Timeline ouvre toute seule une nouvelle ligne et marque où les deux se retrouvent. Ce qui se passe avant la date où commence le scénario va dans &lt;b&gt;Flashback&lt;/b&gt;. Cliquez sur le nom pour mettre une ligne en avant ; sur le trait coloré, pour changer sa couleur.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="162"/>
         <source>&lt;b&gt;Narrativa&lt;/b&gt; é a história andando. Quando ela se divide (capítulos de outro ponto de vista, um &quot;enquanto isso&quot;), a Timeline abre uma linha nova sozinha e marca onde as duas voltam a se encontrar. O que se passa antes da data em que o livro começa vai pra &lt;b&gt;Flashback&lt;/b&gt;. Clique no nome pra focar uma linha; no traço colorido, pra trocar a cor.</source>
-        <translation>&lt;b&gt;Narration&lt;/b&gt;, c&apos;est l&apos;histoire qui avance. Quand elle se divise (chapitres d&apos;un autre point de vue, un « pendant ce temps »), la Timeline ouvre toute seule une nouvelle ligne et marque où les deux se retrouvent. Ce qui se passe avant la date où commence le livre va dans &lt;b&gt;Flashback&lt;/b&gt;. Cliquez sur le nom pour mettre une ligne en avant ; sur le trait coloré, pour changer sa couleur.</translation>
+        <translation type="vanished">&lt;b&gt;Narration&lt;/b&gt;, c&apos;est l&apos;histoire qui avance. Quand elle se divise (chapitres d&apos;un autre point de vue, un « pendant ce temps »), la Timeline ouvre toute seule une nouvelle ligne et marque où les deux se retrouvent. Ce qui se passe avant la date où commence le livre va dans &lt;b&gt;Flashback&lt;/b&gt;. Cliquez sur le nom pour mettre une ligne en avant ; sur le trait coloré, pour changer sa couleur.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="174"/>
         <source>Uma bolinha</source>
-        <translation>Un point</translation>
+        <translation type="vanished">Un point</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="177"/>
         <source>Clique numa bolinha e o painel do lado mostra a sequência: o resumo, quem está nela, o que vem antes e depois, e &lt;b&gt;Abrir no editor&lt;/b&gt;. Clique no vazio ou Esc fecha.</source>
-        <translation>Cliquez sur un point et le panneau latéral montre la séquence : le résumé, qui s&apos;y trouve, ce qui vient avant et après, et &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt;. Un clic dans le vide ou Échap le ferme.</translation>
+        <translation type="vanished">Cliquez sur un point et le panneau latéral montre la séquence : le résumé, qui s&apos;y trouve, ce qui vient avant et après, et &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt;. Un clic dans le vide ou Échap le ferme.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="179"/>
         <source>Clique numa bolinha e o painel do lado mostra o capítulo: o resumo, quem está nele, o que vem antes e depois, e &lt;b&gt;Abrir no editor&lt;/b&gt;. Clique no vazio ou Esc fecha.</source>
-        <translation>Cliquez sur un point et le panneau latéral montre le chapitre : le résumé, qui s&apos;y trouve, ce qui vient avant et après, et &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt;. Un clic dans le vide ou Échap le ferme.</translation>
+        <translation type="vanished">Cliquez sur un point et le panneau latéral montre le chapitre : le résumé, qui s&apos;y trouve, ce qui vient avant et après, et &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt;. Un clic dans le vide ou Échap le ferme.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="183"/>
+        <location filename="../src/TimelineTips.cpp" line="573"/>
         <source>Clique numa bolinha.</source>
         <translation>Cliquez sur un point.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="184"/>
+        <location filename="../src/TimelineTips.cpp" line="574"/>
         <source>Isso. Esc fecha o painel.</source>
         <translation>C&apos;est ça. Échap ferme le panneau.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="192"/>
         <source>Arrastar</source>
-        <translation>Glisser</translation>
+        <translation type="vanished">Glisser</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="194"/>
         <source>Não concorda com a linha que a Timeline escolheu? Arraste a bolinha pra outra. A escolha é sua: a detecção não desfaz, e o painel ganha um &lt;b&gt;Desfazer&lt;/b&gt;. Duplo clique num lugar vazio de uma linha cria um evento ali.</source>
-        <translation>Pas d&apos;accord avec la ligne choisie par la Timeline ? Glissez le point vers une autre. Le choix est le vôtre : la détection ne l&apos;annule pas, et le panneau gagne un &lt;b&gt;Annuler&lt;/b&gt;. Un double-clic sur un endroit vide d&apos;une ligne y crée un événement.</translation>
+        <translation type="vanished">Pas d&apos;accord avec la ligne choisie par la Timeline ? Glissez le point vers une autre. Le choix est le vôtre : la détection ne l&apos;annule pas, et le panneau gagne un &lt;b&gt;Annuler&lt;/b&gt;. Un double-clic sur un endroit vide d&apos;une ligne y crée un événement.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="205"/>
+        <location filename="../src/TimelineTips.cpp" line="621"/>
         <source>Elenco</source>
         <translation>Distribution</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="208"/>
         <source>Uma faixa por personagem, a partir das fichas da gaveta de Personagens: o ponto é sequência em que ele aparece, e o mouse num buraco longo diz por quantas sequências ele sumiu. Clique num nome pra acender só as cenas dele. A divisória entre as linhas e o elenco se arrasta.</source>
-        <translation>Une bande par personnage, à partir des fiches du tiroir Personnages : un point est une séquence où il apparaît, et la souris sur un long creux indique pendant combien de séquences il a disparu. Cliquez sur un nom pour n&apos;éclairer que ses scènes. Le séparateur entre les lignes et la distribution se fait glisser.</translation>
+        <translation type="vanished">Une bande par personnage, à partir des fiches du tiroir Personnages : un point est une séquence où il apparaît, et la souris sur un long creux indique pendant combien de séquences il a disparu. Cliquez sur un nom pour n&apos;éclairer que ses scènes. Le séparateur entre les lignes et la distribution se fait glisser.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="211"/>
         <source>Uma faixa por personagem, a partir das fichas da gaveta de Personagens: o ponto é capítulo em que ele aparece, e o mouse num buraco longo diz por quantos capítulos ele sumiu. Clique num nome pra acender só as cenas dele. A divisória entre as linhas e o elenco se arrasta.</source>
-        <translation>Une bande par personnage, à partir des fiches du tiroir Personnages : un point est un chapitre où il apparaît, et la souris sur un long creux indique pendant combien de chapitres il a disparu. Cliquez sur un nom pour n&apos;éclairer que ses scènes. Le séparateur entre les lignes et la distribution se fait glisser.</translation>
+        <translation type="vanished">Une bande par personnage, à partir des fiches du tiroir Personnages : un point est un chapitre où il apparaît, et la souris sur un long creux indique pendant combien de chapitres il a disparu. Cliquez sur un nom pour n&apos;éclairer que ses scènes. Le séparateur entre les lignes et la distribution se fait glisser.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="223"/>
         <source>De perto ou de longe</source>
-        <translation>De près ou de loin</translation>
+        <translation type="vanished">De près ou de loin</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="226"/>
         <source>&lt;b&gt;Ctrl + roda&lt;/b&gt; do mouse, ou aqui embaixo: &lt;b&gt;Pontos&lt;/b&gt; pra ver o roteiro inteiro de longe, &lt;b&gt;Títulos&lt;/b&gt;, e &lt;b&gt;Resumos&lt;/b&gt; pra ler a história pela própria Timeline.</source>
-        <translation>&lt;b&gt;Ctrl + molette&lt;/b&gt; de la souris, ou ici en bas : &lt;b&gt;Points&lt;/b&gt; pour voir tout le scénario de loin, &lt;b&gt;Titres&lt;/b&gt;, et &lt;b&gt;Résumés&lt;/b&gt; pour lire l&apos;histoire dans la Timeline elle-même.</translation>
+        <translation type="vanished">&lt;b&gt;Ctrl + molette&lt;/b&gt; de la souris, ou ici en bas : &lt;b&gt;Points&lt;/b&gt; pour voir tout le scénario de loin, &lt;b&gt;Titres&lt;/b&gt;, et &lt;b&gt;Résumés&lt;/b&gt; pour lire l&apos;histoire dans la Timeline elle-même.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="228"/>
         <source>&lt;b&gt;Ctrl + roda&lt;/b&gt; do mouse, ou aqui embaixo: &lt;b&gt;Pontos&lt;/b&gt; pra ver o livro inteiro de longe, &lt;b&gt;Títulos&lt;/b&gt;, e &lt;b&gt;Resumos&lt;/b&gt; pra ler a história pela própria Timeline.</source>
-        <translation>&lt;b&gt;Ctrl + molette&lt;/b&gt; de la souris, ou ici en bas : &lt;b&gt;Points&lt;/b&gt; pour voir tout le livre de loin, &lt;b&gt;Titres&lt;/b&gt;, et &lt;b&gt;Résumés&lt;/b&gt; pour lire l&apos;histoire dans la Timeline elle-même.</translation>
+        <translation type="vanished">&lt;b&gt;Ctrl + molette&lt;/b&gt; de la souris, ou ici en bas : &lt;b&gt;Points&lt;/b&gt; pour voir tout le livre de loin, &lt;b&gt;Titres&lt;/b&gt;, et &lt;b&gt;Résumés&lt;/b&gt; pour lire l&apos;histoire dans la Timeline elle-même.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="241"/>
+        <location filename="../src/TimelineTips.cpp" line="176"/>
+        <location filename="../src/TimelineTips.cpp" line="343"/>
+        <source>O Preencher</source>
+        <translation>Le panneau Remplir</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="179"/>
+        <source>Aqui você vai de sequência em sequência, dizendo quando cada uma acontece. Lá em cima está a sequência da vez, e embaixo, as perguntas. Nada é obrigatório: o que você não souber, deixa em branco e volta depois. A fila começa pelas sequências &lt;b&gt;Sem data&lt;/b&gt;.</source>
+        <translation>Ici, vous passez de séquence en séquence en disant quand chacune se passe. En haut, la séquence en cours ; en dessous, les questions. Rien n&apos;est obligatoire : ce que vous ne savez pas, laissez-le vide et revenez plus tard. La file commence par les séquences &lt;b&gt;Sans date&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="182"/>
+        <source>Aqui você vai de capítulo em capítulo, dizendo quando cada um acontece. Lá em cima está o capítulo da vez, e embaixo, as perguntas. Nada é obrigatório: o que você não souber, deixa em branco e volta depois. A fila começa pelos capítulos &lt;b&gt;Sem data&lt;/b&gt;.</source>
+        <translation>Ici, vous passez de chapitre en chapitre en disant quand chacun se passe. En haut, le chapitre en cours ; en dessous, les questions. Rien n&apos;est obligatoire : ce que vous ne savez pas, laissez-le vide et revenez plus tard. La file commence par les chapitres &lt;b&gt;Sans date&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="193"/>
+        <source>Como a sequência começa</source>
+        <translation>Comment la séquence commence</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="193"/>
+        <source>Como o capítulo começa</source>
+        <translation type="unfinished">Comment le chapitre commence</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="196"/>
+        <source>Pra você lembrar da sequência sem precisar abrir, aparece o começo dela. Quando a primeira frase diz quando ela acontece, como &quot;Na manhã seguinte&quot; ou &quot;Naquela mesma noite&quot;, a Timeline faz a conta com a sequência anterior e sugere a data. Se estiver certa, clique em &lt;b&gt;Usar&lt;/b&gt;; se não, é só ignorar e escrever você mesmo.</source>
+        <translation>Pour vous rappeler la séquence sans l&apos;ouvrir, son début s&apos;affiche ici. Quand la première phrase dit quand elle se passe, comme « Le lendemain matin » ou « Le soir même », la Chronologie fait le calcul avec la séquence précédente et propose la date. Si elle est juste, cliquez sur &lt;b&gt;Utiliser&lt;/b&gt; ; sinon, ignorez-la et écrivez la vôtre.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="200"/>
+        <source>Pra você lembrar do capítulo sem precisar abrir, aparece o começo dele. Quando a primeira frase diz quando ele acontece, como &quot;Na manhã seguinte&quot; ou &quot;Naquela mesma noite&quot;, a Timeline faz a conta com o capítulo anterior e sugere a data. Se estiver certa, clique em &lt;b&gt;Usar&lt;/b&gt;; se não, é só ignorar e escrever você mesmo.</source>
+        <translation>Pour vous rappeler le chapitre sans l&apos;ouvrir, son début s&apos;affiche ici. Quand la première phrase dit quand il se passe, comme « Le lendemain matin » ou « Le soir même », la Chronologie fait le calcul avec le chapitre précédent et propose la date. Si elle est juste, cliquez sur &lt;b&gt;Utiliser&lt;/b&gt; ; sinon, ignorez-la et écrivez la vôtre.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="205"/>
+        <source>Aqui, ela sugere &lt;b&gt;%1&lt;/b&gt;.</source>
+        <translation>Ici, elle propose &lt;b&gt;%1&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="214"/>
+        <source>Clique em Usar.</source>
+        <translation>Cliquez sur Utiliser.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="217"/>
+        <source>Isso: %1.</source>
+        <translation>C&apos;est ça : %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="218"/>
+        <source>Isso.</source>
+        <translation>C&apos;est ça.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="236"/>
+        <source>Quando se passa</source>
+        <translation>Quand ça se passe</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="239"/>
+        <source>Aqui vai o momento da história em que a sequência acontece. Escreva do jeito que você pensa a sua história: &lt;b&gt;Dia 5&lt;/b&gt;, &lt;b&gt;15/03/1999&lt;/b&gt;, &lt;b&gt;Verão de 1999&lt;/b&gt;, &lt;b&gt;Ano 3&lt;/b&gt; ou &lt;b&gt;20 anos antes&lt;/b&gt;. Dá pra pôr a hora junto: &lt;b&gt;Dia 5, noite&lt;/b&gt;. Logo embaixo, em verde, aparece o que a Timeline entendeu. Se aparecer um &lt;b&gt;?&lt;/b&gt;, ela não entendeu, e a sequência fica na ordem do roteiro.</source>
+        <translation>Ici, on indique le moment de l&apos;histoire où la séquence se passe. Écrivez-le comme vous pensez votre histoire : &lt;b&gt;Jour 5&lt;/b&gt;, &lt;b&gt;15/03/1999&lt;/b&gt;, &lt;b&gt;Été 1999&lt;/b&gt;, &lt;b&gt;An 3&lt;/b&gt; ou &lt;b&gt;20 ans avant&lt;/b&gt;. Vous pouvez ajouter le moment de la journée : &lt;b&gt;Jour 5, nuit&lt;/b&gt;. Juste en dessous, en vert, apparaît ce que la Chronologie a compris. Si un &lt;b&gt;?&lt;/b&gt; apparaît, elle n&apos;a pas compris, et la séquence reste dans l&apos;ordre du scénario.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="243"/>
+        <source>Aqui vai o momento da história em que o capítulo acontece. Escreva do jeito que você pensa a sua história: &lt;b&gt;Dia 5&lt;/b&gt;, &lt;b&gt;15/03/1999&lt;/b&gt;, &lt;b&gt;Verão de 1999&lt;/b&gt;, &lt;b&gt;Ano 3&lt;/b&gt; ou &lt;b&gt;20 anos antes&lt;/b&gt;. Dá pra pôr a hora junto: &lt;b&gt;Dia 5, noite&lt;/b&gt;. Logo embaixo, em verde, aparece o que a Timeline entendeu. Se aparecer um &lt;b&gt;?&lt;/b&gt;, ela não entendeu, e o capítulo fica na ordem do livro.</source>
+        <translation>Ici, on indique le moment de l&apos;histoire où le chapitre se passe. Écrivez-le comme vous pensez votre histoire : &lt;b&gt;Jour 5&lt;/b&gt;, &lt;b&gt;15/03/1999&lt;/b&gt;, &lt;b&gt;Été 1999&lt;/b&gt;, &lt;b&gt;An 3&lt;/b&gt; ou &lt;b&gt;20 ans avant&lt;/b&gt;. Vous pouvez ajouter le moment de la journée : &lt;b&gt;Jour 5, nuit&lt;/b&gt;. Juste en dessous, en vert, apparaît ce que la Chronologie a compris. Si un &lt;b&gt;?&lt;/b&gt; apparaît, elle n&apos;a pas compris, et le chapitre reste dans l&apos;ordre du livre.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="254"/>
+        <source>Sempre do mesmo jeito</source>
+        <translation>Toujours de la même façon</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="257"/>
+        <source>Escolha um jeito de escrever o tempo e use no roteiro todo. Se a sequência 1 é &quot;Dia 1&quot;, a 2 é &quot;Dia 2&quot;, e não &quot;15/03&quot;. É que a Timeline descobre a ordem comparando uma data com a outra, e &quot;Dia 2&quot; com &quot;15/03&quot; não dá pra comparar. Os do tipo &quot;20 anos antes&quot; combinam com qualquer jeito: a Timeline entende que é antes de a história começar.</source>
+        <translation>Choisissez une façon d&apos;écrire le temps et gardez-la dans tout le scénario. Si la séquence 1 est « Jour 1 », la 2 est « Jour 2 », et pas « 15/03 ». C&apos;est que la Chronologie trouve l&apos;ordre en comparant une date à l&apos;autre, et « Jour 2 » ne se compare pas à « 15/03 ». Celles du type « 20 ans avant » vont avec n&apos;importe quelle façon : la Chronologie comprend que c&apos;est avant le début de l&apos;histoire.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="261"/>
+        <source>Escolha um jeito de escrever o tempo e use no livro todo. Se o capítulo 1 é &quot;Dia 1&quot;, o 2 é &quot;Dia 2&quot;, e não &quot;15/03&quot;. É que a Timeline descobre a ordem comparando uma data com a outra, e &quot;Dia 2&quot; com &quot;15/03&quot; não dá pra comparar. Os do tipo &quot;20 anos antes&quot; combinam com qualquer jeito: a Timeline entende que é antes de a história começar.</source>
+        <translation>Choisissez une façon d&apos;écrire le temps et gardez-la dans tout le livre. Si le chapitre 1 est « Jour 1 », le 2 est « Jour 2 », et pas « 15/03 ». C&apos;est que la Chronologie trouve l&apos;ordre en comparant une date à l&apos;autre, et « Jour 2 » ne se compare pas à « 15/03 ». Celles du type « 20 ans avant » vont avec n&apos;importe quelle façon : la Chronologie comprend que c&apos;est avant le début de l&apos;histoire.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="272"/>
+        <source>igual e +1 dia</source>
+        <translation>idem et +1 jour</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="275"/>
+        <source>Dois atalhos pra não digitar. &lt;b&gt;igual&lt;/b&gt; copia a data da sequência anterior, pra quando as duas acontecem no mesmo momento. &lt;b&gt;+1 dia&lt;/b&gt; escreve o dia seguinte ao da sequência anterior: se ela é Dia 4, esta vira Dia 5. No teclado: Ctrl+D e Alt+↓.</source>
+        <translation>Deux raccourcis pour ne pas taper. &lt;b&gt;idem&lt;/b&gt; copie la date de la séquence précédente, quand les deux se passent au même moment. &lt;b&gt;+1 jour&lt;/b&gt; écrit le lendemain de la séquence précédente : si elle est au Jour 4, celle-ci passe au Jour 5. Au clavier : Ctrl+D et Alt+↓.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="278"/>
+        <source>Dois atalhos pra não digitar. &lt;b&gt;igual&lt;/b&gt; copia a data do capítulo anterior, pra quando os dois acontecem no mesmo momento. &lt;b&gt;+1 dia&lt;/b&gt; escreve o dia seguinte ao do capítulo anterior: se ele é Dia 4, este vira Dia 5. No teclado: Ctrl+D e Alt+↓.</source>
+        <translation>Deux raccourcis pour ne pas taper. &lt;b&gt;idem&lt;/b&gt; copie la date du chapitre précédent, quand les deux se passent au même moment. &lt;b&gt;+1 jour&lt;/b&gt; écrit le lendemain du chapitre précédent : s&apos;il est au Jour 4, celui-ci passe au Jour 5. Au clavier : Ctrl+D et Alt+↓.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="296"/>
+        <source>Resumo</source>
+        <translation type="unfinished">Résumé</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="299"/>
+        <source>Opcional. Uma ou duas frases sobre o que acontece na sequência, como &quot;Ana pega a estrada sem olhar pra trás&quot;. O resumo aparece quando você clica na bolinha e, no modo &lt;b&gt;Resumos&lt;/b&gt;, deixa você ler a história inteira pela Timeline, sem abrir sequência nenhuma. Se quiser deixar pra depois, a aba &lt;b&gt;Sem resumo&lt;/b&gt;, lá em cima, mostra só as que faltam.</source>
+        <translation>Facultatif. Une ou deux phrases sur ce qui se passe dans la séquence, comme « Ana prend la route sans se retourner ». Le résumé apparaît quand vous cliquez sur le point et, en mode &lt;b&gt;Résumés&lt;/b&gt;, il vous permet de lire toute l&apos;histoire depuis la Chronologie, sans ouvrir aucune séquence. Pour le laisser à plus tard, l&apos;onglet &lt;b&gt;Sans résumé&lt;/b&gt;, en haut, n&apos;affiche que celles qui manquent.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="303"/>
+        <source>Opcional. Uma ou duas frases sobre o que acontece no capítulo, como &quot;Ana pega a estrada sem olhar pra trás&quot;. O resumo aparece quando você clica na bolinha e, no modo &lt;b&gt;Resumos&lt;/b&gt;, deixa você ler a história inteira pela Timeline, sem abrir capítulo nenhum. Se quiser deixar pra depois, a aba &lt;b&gt;Sem resumo&lt;/b&gt;, lá em cima, mostra só os que faltam.</source>
+        <translation>Facultatif. Une ou deux phrases sur ce qui se passe dans le chapitre, comme « Ana prend la route sans se retourner ». Le résumé apparaît quand vous cliquez sur le point et, en mode &lt;b&gt;Résumés&lt;/b&gt;, il vous permet de lire toute l&apos;histoire depuis la Chronologie, sans ouvrir aucun chapitre. Pour le laisser à plus tard, l&apos;onglet &lt;b&gt;Sans résumé&lt;/b&gt;, en haut, n&apos;affiche que ceux qui manquent.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="309"/>
+        <source>E o botão &lt;b&gt;%1 resume&lt;/b&gt; lê a sequência e escreve um rascunho pra você mudar à vontade.</source>
+        <translation>Et le bouton &lt;b&gt;%1 résume&lt;/b&gt; lit la séquence et écrit un brouillon que vous modifiez à votre guise.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="310"/>
+        <source>E o botão &lt;b&gt;%1 resume&lt;/b&gt; lê o capítulo e escreve um rascunho pra você mudar à vontade.</source>
+        <translation>Et le bouton &lt;b&gt;%1 résume&lt;/b&gt; lit le chapitre et écrit un brouillon que vous modifiez à votre guise.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="320"/>
+        <source>Salvar e próximo</source>
+        <translation type="unfinished">Enregistrer et suivant</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="323"/>
+        <source>Terminou a sequência? Clique aqui, ou aperte Ctrl+Enter. A Timeline guarda e passa pra próxima. Olhe pra esquerda enquanto isso: a bolinha desta sequência se enche e vai pra linha dela. Pode fechar o Preencher quando quiser, porque o que você já escreveu fica salvo.</source>
+        <translation>Fini avec la séquence ? Cliquez ici ou appuyez sur Ctrl+Entrée. La Chronologie enregistre et passe à la suivante. Regardez à gauche pendant ce temps : le point de cette séquence se remplit et rejoint sa ligne. Vous pouvez fermer Remplir quand vous voulez, ce que vous avez déjà écrit reste enregistré.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="326"/>
+        <source>Terminou o capítulo? Clique aqui, ou aperte Ctrl+Enter. A Timeline guarda e passa pro próximo. Olhe pra esquerda enquanto isso: a bolinha deste capítulo se enche e vai pra linha dela. Pode fechar o Preencher quando quiser, porque o que você já escreveu fica salvo.</source>
+        <translation>Fini avec le chapitre ? Cliquez ici ou appuyez sur Ctrl+Entrée. La Chronologie enregistre et passe au suivant. Regardez à gauche pendant ce temps : le point de ce chapitre se remplit et rejoint sa ligne. Vous pouvez fermer Remplir quand vous voulez, ce que vous avez déjà écrit reste enregistré.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="424"/>
+        <source>Comece por aqui</source>
+        <translation>Commencez ici</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="425"/>
+        <source>Ainda tem sequência sem data</source>
+        <translation>Il reste des séquences sans date</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="425"/>
+        <source>Ainda tem capítulo sem data</source>
+        <translation>Il reste des chapitres sans date</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="429"/>
+        <source>Este botão abre o &lt;b&gt;Preencher&lt;/b&gt;: um painel do lado que passa por cada sequência e pergunta quando ela acontece. Você responde, clica em &lt;b&gt;Salvar e próximo&lt;/b&gt; e vai pra seguinte. É o jeito mais rápido de pôr a Timeline pra funcionar, e as dicas continuam lá dentro.</source>
+        <translation>Ce bouton ouvre &lt;b&gt;Remplir&lt;/b&gt; : un panneau latéral qui passe par chaque séquence et demande quand elle se passe. Vous répondez, cliquez sur &lt;b&gt;Enregistrer et suivant&lt;/b&gt; et passez à la suivante. C&apos;est le moyen le plus rapide de faire fonctionner la Chronologie, et les conseils continuent là-dedans.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="432"/>
+        <source>Este botão abre o &lt;b&gt;Preencher&lt;/b&gt;: um painel do lado que passa por cada capítulo e pergunta quando ele acontece. Você responde, clica em &lt;b&gt;Salvar e próximo&lt;/b&gt; e vai pro seguinte. É o jeito mais rápido de pôr a Timeline pra funcionar, e as dicas continuam lá dentro.</source>
+        <translation>Ce bouton ouvre &lt;b&gt;Remplir&lt;/b&gt; : un panneau latéral qui passe par chaque chapitre et demande quand il se passe. Vous répondez, cliquez sur &lt;b&gt;Enregistrer et suivant&lt;/b&gt; et passez au suivant. C&apos;est le moyen le plus rapide de faire fonctionner la Chronologie, et les conseils continuent là-dedans.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="436"/>
+        <source>As bolinhas laranja vazadas são sequências que ainda não têm data, e por isso ficam na ordem do roteiro. Este botão abre o &lt;b&gt;Preencher&lt;/b&gt;, que passa por elas uma de cada vez.</source>
+        <translation>Les points orange creux sont des séquences qui n&apos;ont pas encore de date, et qui restent donc dans l&apos;ordre du scénario. Ce bouton ouvre &lt;b&gt;Remplir&lt;/b&gt;, qui les passe une par une.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="438"/>
+        <source>As bolinhas laranja vazadas são capítulos que ainda não têm data, e por isso ficam na ordem do livro. Este botão abre o &lt;b&gt;Preencher&lt;/b&gt;, que passa por eles um de cada vez.</source>
+        <translation>Les points orange creux sont des chapitres qui n&apos;ont pas encore de date, et qui restent donc dans l&apos;ordre du livre. Ce bouton ouvre &lt;b&gt;Remplir&lt;/b&gt;, qui les passe un par un.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="442"/>
+        <source>Clique aqui embaixo pra abrir o Preencher.</source>
+        <translation>Cliquez ici en bas pour ouvrir Remplir.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="443"/>
+        <source>Isso. As dicas seguem no Preencher.</source>
+        <translation>C&apos;est ça. Les conseils continuent dans Remplir.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="454"/>
+        <source>Agora ela anda</source>
+        <translation>Maintenant, elle bouge</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="457"/>
+        <source>Agora a Timeline sabe quando cada sequência acontece. Bolinha cheia é sequência com data. Da esquerda pra direita continua a ordem do roteiro, mas cada sequência foi pra linha do tempo a que pertence.</source>
+        <translation>Maintenant, la Chronologie sait quand chaque séquence se passe. Point plein, séquence datée. De gauche à droite, c&apos;est toujours l&apos;ordre du scénario, mais chaque séquence a rejoint la ligne temporelle à laquelle elle appartient.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="460"/>
+        <source>Agora a Timeline sabe quando cada capítulo acontece. Bolinha cheia é capítulo com data. Da esquerda pra direita continua a ordem do livro, mas cada capítulo foi pra linha do tempo a que pertence.</source>
+        <translation>Maintenant, la Chronologie sait quand chaque chapitre se passe. Point plein, chapitre daté. De gauche à droite, c&apos;est toujours l&apos;ordre du livre, mais chaque chapitre a rejoint la ligne temporelle à laquelle il appartient.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="474"/>
+        <source>Aqui, %1, &quot;%2&quot;, se passa em &quot;%3&quot;, antes de o roteiro começar, então desceu pra linha &lt;b&gt;Flashback&lt;/b&gt;.</source>
+        <translation>Ici, %1, « %2 », se passe à « %3 », avant le début du scénario, donc elle est descendue sur la ligne &lt;b&gt;Flashback&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="476"/>
+        <source>Aqui, %1, &quot;%2&quot;, se passa em &quot;%3&quot;, antes de o livro começar, então desceu pra linha &lt;b&gt;Flashback&lt;/b&gt;.</source>
+        <translation>Ici, %1, « %2 », se passe à « %3 », avant le début du livre, donc il est descendu sur la ligne &lt;b&gt;Flashback&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="481"/>
+        <source>Aqui, %1, &quot;%2&quot;, foi pra linha &lt;b&gt;%3&lt;/b&gt;, porque a história se divide ali.</source>
+        <translation>Ici, %1, « %2 », est allé sur la ligne &lt;b&gt;%3&lt;/b&gt;, parce que l&apos;histoire se divise à cet endroit.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="485"/>
+        <source>Aqui tudo acontece em ordem, então ficou tudo na &lt;b&gt;Narrativa&lt;/b&gt;, e está certo.</source>
+        <translation>Ici, tout se passe dans l&apos;ordre, donc tout est resté sur &lt;b&gt;Narration&lt;/b&gt;, et c&apos;est normal.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="496"/>
+        <source>As linhas</source>
+        <translation>Les lignes</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="499"/>
+        <source>&lt;b&gt;Narrativa&lt;/b&gt; é o presente da história, o fio principal. &lt;b&gt;Flashback&lt;/b&gt; é tudo o que acontece antes de o roteiro começar. E quando duas coisas acontecem ao mesmo tempo em lugares diferentes (o famoso &quot;enquanto isso&quot;), ela abre uma linha só pra isso. Um roteiro contado em ordem, sem voltar no tempo, fica numa linha só, e está tudo certo. Clique no nome de uma linha pra destacar ela; no traço colorido, pra trocar a cor.</source>
+        <translation>&lt;b&gt;Narration&lt;/b&gt;, c&apos;est le présent de l&apos;histoire, le fil principal. &lt;b&gt;Flashback&lt;/b&gt;, c&apos;est tout ce qui se passe avant le début du scénario. Et quand deux choses se passent en même temps à des endroits différents (le fameux « pendant ce temps »), elle ouvre une ligne rien que pour ça. Un scénario raconté dans l&apos;ordre, sans retour en arrière, reste sur une seule ligne, et c&apos;est très bien. Cliquez sur le nom d&apos;une ligne pour la mettre en avant ; sur le trait de couleur, pour changer sa couleur.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="504"/>
+        <source>&lt;b&gt;Narrativa&lt;/b&gt; é o presente da história, o fio principal. &lt;b&gt;Flashback&lt;/b&gt; é tudo o que acontece antes de o livro começar. E quando duas coisas acontecem ao mesmo tempo em lugares diferentes (o famoso &quot;enquanto isso&quot;), ela abre uma linha só pra isso. Um livro contado em ordem, sem voltar no tempo, fica numa linha só, e está tudo certo. Clique no nome de uma linha pra destacar ela; no traço colorido, pra trocar a cor.</source>
+        <translation>&lt;b&gt;Narration&lt;/b&gt;, c&apos;est le présent de l&apos;histoire, le fil principal. &lt;b&gt;Flashback&lt;/b&gt;, c&apos;est tout ce qui se passe avant le début du livre. Et quand deux choses se passent en même temps à des endroits différents (le fameux « pendant ce temps »), elle ouvre une ligne rien que pour ça. Un livre raconté dans l&apos;ordre, sans retour en arrière, reste sur une seule ligne, et c&apos;est très bien. Cliquez sur le nom d&apos;une ligne pour la mettre en avant ; sur le trait de couleur, pour changer sa couleur.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="517"/>
+        <source>Quando o roteiro começa</source>
+        <translation>Quand le scénario commence</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="517"/>
+        <source>Quando o livro começa</source>
+        <translation>Quand le livre commence</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="522"/>
+        <source>A Timeline só sabe o que é passado porque este roteiro tem uma data de começo: &lt;b&gt;%1&lt;/b&gt;. Toda sequência com data antes dela vai pro Flashback. Essa data mora na folha do roteiro: na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no roteiro e escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt;. O campo é &lt;b&gt;Quando a história começa&lt;/b&gt;.</source>
+        <translation>La Chronologie ne sait ce qui est passé que parce que ce scénario a une date de début : &lt;b&gt;%1&lt;/b&gt;. Toute séquence datée d&apos;avant va en Flashback. Cette date se trouve dans la feuille du scénario : dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le scénario et choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt;. Le champ est &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="526"/>
+        <source>A Timeline só sabe o que é passado porque este livro tem uma data de começo: &lt;b&gt;%1&lt;/b&gt;. Todo capítulo com data antes dela vai pro Flashback. Essa data mora na folha do livro: na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no livro e escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt;. O campo é &lt;b&gt;Quando a história começa&lt;/b&gt;.</source>
+        <translation>La Chronologie ne sait ce qui est passé que parce que ce livre a une date de début : &lt;b&gt;%1&lt;/b&gt;. Tout chapitre daté d&apos;avant va en Flashback. Cette date se trouve dans la feuille du livre : dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le livre et choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt;. Le champ est &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="532"/>
+        <source>Este roteiro tem uma data de começo, &quot;%1&quot;, mas a Timeline não entendeu ela, então nada vai pro Flashback. Na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no roteiro, escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt; e escreva &lt;b&gt;Quando a história começa&lt;/b&gt; do mesmo jeito das sequências: se elas são &quot;Dia 2&quot;, &quot;Dia 3&quot;, o começo é &quot;Dia 1&quot;.</source>
+        <translation>Ce scénario a une date de début, « %1 », mais la Chronologie ne l&apos;a pas comprise, donc rien ne va en Flashback. Dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le scénario, choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt; et écrivez &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt; de la même façon que les séquences : si elles sont « Jour 2 », « Jour 3 », le début est « Jour 1 ».</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="536"/>
+        <source>Este livro tem uma data de começo, &quot;%1&quot;, mas a Timeline não entendeu ela, então nada vai pro Flashback. Na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no livro, escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt; e escreva &lt;b&gt;Quando a história começa&lt;/b&gt; do mesmo jeito dos capítulos: se eles são &quot;Dia 2&quot;, &quot;Dia 3&quot;, o começo é &quot;Dia 1&quot;.</source>
+        <translation>Ce livre a une date de début, « %1 », mais la Chronologie ne l&apos;a pas comprise, donc rien ne va en Flashback. Dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le livre, choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt; et écrivez &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt; de la même façon que les chapitres : s&apos;ils sont « Jour 2 », « Jour 3 », le début est « Jour 1 ».</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="541"/>
+        <source>Seu roteiro ainda não tem data de começo, e sem ela a Timeline não sabe o que é passado: uma sequência &quot;20 anos antes&quot; fica junto com o resto. Pra pôr, vá na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no roteiro, escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt; e preencha &lt;b&gt;Quando a história começa&lt;/b&gt; do mesmo jeito das sequências: se elas são &quot;Dia 2&quot;, &quot;Dia 3&quot;, o começo é &quot;Dia 1&quot;.</source>
+        <translation>Votre scénario n&apos;a pas encore de date de début, et sans elle la Chronologie ne sait pas ce qui est passé : une séquence « 20 ans avant » reste avec le reste. Pour l&apos;ajouter, allez dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le scénario, choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt; et remplissez &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt; de la même façon que les séquences : si elles sont « Jour 2 », « Jour 3 », le début est « Jour 1 ».</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="546"/>
+        <source>Seu livro ainda não tem data de começo, e sem ela a Timeline não sabe o que é passado: um capítulo &quot;20 anos antes&quot; fica junto com o resto. Pra pôr, vá na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, clique com o botão direito no livro, escolha &lt;b&gt;Renomear manuscrito&lt;/b&gt; e preencha &lt;b&gt;Quando a história começa&lt;/b&gt; do mesmo jeito dos capítulos: se eles são &quot;Dia 2&quot;, &quot;Dia 3&quot;, o começo é &quot;Dia 1&quot;.</source>
+        <translation>Votre livre n&apos;a pas encore de date de début, et sans elle la Chronologie ne sait pas ce qui est passé : un chapitre « 20 ans avant » reste avec le reste. Pour l&apos;ajouter, allez dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, faites un clic droit sur le livre, choisissez &lt;b&gt;Renommer le manuscrit&lt;/b&gt; et remplissez &lt;b&gt;Quand l&apos;histoire commence&lt;/b&gt; de la même façon que les chapitres : s&apos;ils sont « Jour 2 », « Jour 3 », le début est « Jour 1 ».</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="562"/>
+        <source>Clique numa bolinha</source>
+        <translation>Cliquez sur un point</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="565"/>
+        <source>Clique numa bolinha pra ver a sequência no painel do lado: quando acontece, o resumo, quem está nela, o que vem antes e depois. O botão &lt;b&gt;Abrir no editor&lt;/b&gt; leva direto pro texto. Pra fechar o painel, clique num espaço vazio ou aperte Esc.</source>
+        <translation>Cliquez sur un point pour voir la séquence dans le panneau latéral : quand elle se passe, le résumé, qui s&apos;y trouve, ce qui vient avant et après. Le bouton &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt; mène droit au texte. Pour fermer le panneau, cliquez dans un espace vide ou appuyez sur Échap.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="568"/>
+        <source>Clique numa bolinha pra ver o capítulo no painel do lado: quando acontece, o resumo, quem está nele, o que vem antes e depois. O botão &lt;b&gt;Abrir no editor&lt;/b&gt; leva direto pro texto. Pra fechar o painel, clique num espaço vazio ou aperte Esc.</source>
+        <translation>Cliquez sur un point pour voir le chapitre dans le panneau latéral : quand il se passe, le résumé, qui s&apos;y trouve, ce qui vient avant et après. Le bouton &lt;b&gt;Ouvrir dans l&apos;éditeur&lt;/b&gt; mène droit au texte. Pour fermer le panneau, cliquez dans un espace vide ou appuyez sur Échap.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="582"/>
+        <source>Discordou? Arraste</source>
+        <translation>Pas d&apos;accord ? Faites glisser</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="585"/>
+        <source>A Timeline adivinha a linha de cada sequência, e às vezes erra. Quando isso acontecer, arraste a bolinha pra linha certa. Ela respeita a sua escolha e não muda de volta; se você se arrepender, o painel do lado tem &lt;b&gt;Desfazer&lt;/b&gt;. E dois cliques num espaço vazio de uma linha criam um evento ali.</source>
+        <translation>La Chronologie devine la ligne de chaque séquence, et elle se trompe parfois. Quand ça arrive, faites glisser le point sur la bonne ligne. Elle respecte votre choix et ne revient pas en arrière ; si vous changez d&apos;avis, le panneau latéral a &lt;b&gt;Annuler&lt;/b&gt;. Et un double clic dans un espace vide d&apos;une ligne y crée un événement.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="589"/>
+        <source>A Timeline adivinha a linha de cada capítulo, e às vezes erra. Quando isso acontecer, arraste a bolinha pra linha certa. Ela respeita a sua escolha e não muda de volta; se você se arrepender, o painel do lado tem &lt;b&gt;Desfazer&lt;/b&gt;. E dois cliques num espaço vazio de uma linha criam um evento ali.</source>
+        <translation>La Chronologie devine la ligne de chaque chapitre, et elle se trompe parfois. Quand ça arrive, faites glisser le point sur la bonne ligne. Elle respecte votre choix et ne revient pas en arrière ; si vous changez d&apos;avis, le panneau latéral a &lt;b&gt;Annuler&lt;/b&gt;. Et un double clic dans un espace vide d&apos;une ligne y crée un événement.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="601"/>
+        <source>Outro ponto de vista</source>
+        <translation>Un autre point de vue</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="604"/>
+        <source>Seu roteiro tem narrador, então dá pra avisar a Timeline quando uma sequência é contada por outra pessoa. Clique com o botão direito na sequência, na gaveta de Manuscritos, escolha &lt;b&gt;Renomear sequência&lt;/b&gt; e clique em &lt;b&gt;+ outro POV&lt;/b&gt;, no fim da folha. As sequências marcadas ganham uma linha própria.</source>
+        <translation>Votre scénario a un narrateur, vous pouvez donc indiquer à la Chronologie quand une séquence est racontée par quelqu&apos;un d&apos;autre. Faites un clic droit sur la séquence, dans le tiroir Manuscrits, choisissez &lt;b&gt;Renommer la séquence&lt;/b&gt; et cliquez sur &lt;b&gt;+ autre point de vue&lt;/b&gt;, en bas de la feuille. Les séquences marquées ont leur propre ligne.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="608"/>
+        <source>Seu livro tem narrador, então dá pra avisar a Timeline quando um capítulo é contado por outra pessoa. Clique com o botão direito no capítulo, na gaveta de Manuscritos, escolha &lt;b&gt;Renomear capítulo&lt;/b&gt; e clique em &lt;b&gt;+ outro POV&lt;/b&gt;, no fim da folha. Os capítulos marcados ganham uma linha própria.</source>
+        <translation>Votre livre a un narrateur, vous pouvez donc indiquer à la Chronologie quand un chapitre est raconté par quelqu&apos;un d&apos;autre. Faites un clic droit sur le chapitre, dans le tiroir Manuscrits, choisissez &lt;b&gt;Renommer le chapitre&lt;/b&gt; et cliquez sur &lt;b&gt;+ autre point de vue&lt;/b&gt;, en bas de la feuille. Les chapitres marqués ont leur propre ligne.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="625"/>
+        <source>Aqui embaixo fica o &lt;b&gt;Elenco&lt;/b&gt;: uma faixa pra cada personagem, com um ponto em cada sequência em que ele aparece. Serve pra ver de relance quem some da história e por quanto tempo. Está vazio porque ainda não tem ficha de personagem com nome no texto. Pra encher, crie as fichas na gaveta de &lt;b&gt;Personagens&lt;/b&gt;, com o nome que o personagem tem no texto: a Timeline procura esse nome nas sequências sozinha.</source>
+        <translation>Ici en bas se trouve la &lt;b&gt;Distribution&lt;/b&gt; : une bande par personnage, avec un point dans chaque séquence où il apparaît. Elle montre d&apos;un coup d&apos;œil qui disparaît de l&apos;histoire et pendant combien de temps. Elle est vide parce qu&apos;il n&apos;y a pas encore de fiche personnage dont le nom figure dans le texte. Pour la remplir, créez les fiches dans le tiroir &lt;b&gt;Personnages&lt;/b&gt;, avec le nom que le personnage porte dans le texte : la Chronologie cherche ce nom dans les séquences toute seule.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="630"/>
+        <source>Aqui embaixo fica o &lt;b&gt;Elenco&lt;/b&gt;: uma faixa pra cada personagem, com um ponto em cada capítulo em que ele aparece. Serve pra ver de relance quem some da história e por quanto tempo. Está vazio porque ainda não tem ficha de personagem com nome no texto. Pra encher, crie as fichas na gaveta de &lt;b&gt;Personagens&lt;/b&gt;, com o nome que o personagem tem no texto: a Timeline procura esse nome nos capítulos sozinha.</source>
+        <translation>Ici en bas se trouve la &lt;b&gt;Distribution&lt;/b&gt; : une bande par personnage, avec un point dans chaque chapitre où il apparaît. Elle montre d&apos;un coup d&apos;œil qui disparaît de l&apos;histoire et pendant combien de temps. Elle est vide parce qu&apos;il n&apos;y a pas encore de fiche personnage dont le nom figure dans le texte. Pour la remplir, créez les fiches dans le tiroir &lt;b&gt;Personnages&lt;/b&gt;, avec le nom que le personnage porte dans le texte : la Chronologie cherche ce nom dans les chapitres toute seule.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="636"/>
+        <source>O &lt;b&gt;Elenco&lt;/b&gt;: uma faixa pra cada personagem que tem ficha na gaveta de Personagens, com um ponto em cada sequência em que ele aparece. A Timeline acha sozinha, procurando no texto o nome e os apelidos da ficha. Um buraco comprido na faixa é um personagem que sumiu; passe o mouse e ela diz por quantas sequências. Clique num nome pra destacar só as sequências dele.</source>
+        <translation>La &lt;b&gt;Distribution&lt;/b&gt; : une bande pour chaque personnage qui a une fiche dans le tiroir Personnages, avec un point dans chaque séquence où il apparaît. La Chronologie les trouve toute seule, en cherchant dans le texte le nom et les surnoms de la fiche. Un long trou dans une bande, c&apos;est un personnage qui a disparu ; passez la souris et elle vous dit pendant combien de séquences. Cliquez sur un nom pour ne mettre en avant que ses séquences.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="640"/>
+        <source>O &lt;b&gt;Elenco&lt;/b&gt;: uma faixa pra cada personagem que tem ficha na gaveta de Personagens, com um ponto em cada capítulo em que ele aparece. A Timeline acha sozinha, procurando no texto o nome e os apelidos da ficha. Um buraco comprido na faixa é um personagem que sumiu; passe o mouse e ela diz por quantos capítulos. Clique num nome pra destacar só os capítulos dele.</source>
+        <translation>La &lt;b&gt;Distribution&lt;/b&gt; : une bande pour chaque personnage qui a une fiche dans le tiroir Personnages, avec un point dans chaque chapitre où il apparaît. La Chronologie les trouve toute seule, en cherchant dans le texte le nom et les surnoms de la fiche. Un long trou dans une bande, c&apos;est un personnage qui a disparu ; passez la souris et elle vous dit pendant combien de chapitres. Cliquez sur un nom pour ne mettre en avant que ses chapitres.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="655"/>
+        <source>Pontos, Títulos e Resumos</source>
+        <translation>Points, Titres et Résumés</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="658"/>
+        <source>Muda quanto aparece em cada bolinha. &lt;b&gt;Pontos&lt;/b&gt;: só as bolinhas, pra ver o roteiro inteiro de uma vez. &lt;b&gt;Títulos&lt;/b&gt;: o nome das sequências. &lt;b&gt;Resumos&lt;/b&gt;: o resumo que você escreveu no Preencher, pra ler a história pela Timeline. Também dá pra trocar com Ctrl + a rodinha do mouse.</source>
+        <translation>Change ce qui s&apos;affiche sur chaque point. &lt;b&gt;Points&lt;/b&gt; : seulement les points, pour voir tout le scénario d&apos;un coup. &lt;b&gt;Titres&lt;/b&gt; : le nom des séquences. &lt;b&gt;Résumés&lt;/b&gt; : le résumé que vous avez écrit dans Remplir, pour lire l&apos;histoire depuis la Chronologie. Vous pouvez aussi changer avec Ctrl + la molette de la souris.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="661"/>
+        <source>Muda quanto aparece em cada bolinha. &lt;b&gt;Pontos&lt;/b&gt;: só as bolinhas, pra ver o livro inteiro de uma vez. &lt;b&gt;Títulos&lt;/b&gt;: o nome dos capítulos. &lt;b&gt;Resumos&lt;/b&gt;: o resumo que você escreveu no Preencher, pra ler a história pela Timeline. Também dá pra trocar com Ctrl + a rodinha do mouse.</source>
+        <translation>Change ce qui s&apos;affiche sur chaque point. &lt;b&gt;Points&lt;/b&gt; : seulement les points, pour voir tout le livre d&apos;un coup. &lt;b&gt;Titres&lt;/b&gt; : le nom des chapitres. &lt;b&gt;Résumés&lt;/b&gt; : le résumé que vous avez écrit dans Remplir, pour lire l&apos;histoire depuis la Chronologie. Vous pouvez aussi changer avec Ctrl + la molette de la souris.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="677"/>
         <source>Sua linha do tempo</source>
         <translation>Votre chronologie</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="242"/>
+        <location filename="../src/TimelineTips.cpp" line="680"/>
+        <source>A Linha do Tempo mostra &lt;b&gt;quando&lt;/b&gt; cada parte da sua história acontece. Ela lê as suas sequências e separa em linhas: o presente da história numa, o passado (os flashbacks) noutra, e as tramas que correm ao mesmo tempo, cada uma na sua. Você não desenha nada: ela se monta sozinha a partir do que você escreve.</source>
+        <translation>La Chronologie montre &lt;b&gt;quand&lt;/b&gt; chaque partie de votre histoire se passe. Elle lit vos séquences et les répartit en lignes : le présent de l&apos;histoire sur l&apos;une, le passé (les flashbacks) sur une autre, et les intrigues qui se déroulent en même temps, chacune sur la sienne. Vous ne dessinez rien : elle se construit toute seule à partir de ce que vous écrivez.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="684"/>
+        <source>A Linha do Tempo mostra &lt;b&gt;quando&lt;/b&gt; cada parte da sua história acontece. Ela lê os seus capítulos e separa em linhas: o presente da história numa, o passado (os flashbacks) noutra, e as tramas que correm ao mesmo tempo, cada uma na sua. Você não desenha nada: ela se monta sozinha a partir do que você escreve.</source>
+        <translation>La Chronologie montre &lt;b&gt;quand&lt;/b&gt; chaque partie de votre histoire se passe. Elle lit vos chapitres et les répartit en lignes : le présent de l&apos;histoire sur l&apos;une, le passé (les flashbacks) sur une autre, et les intrigues qui se déroulent en même temps, chacune sur la sienne. Vous ne dessinez rien : elle se construit toute seule à partir de ce que vous écrivez.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="690"/>
+        <source>Ela está vazia porque o projeto ainda não tem sequências. Crie um roteiro na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, na barra da esquerda, e as sequências dele aparecem aqui.</source>
+        <translation>Elle est vide parce que le projet n&apos;a pas encore de séquences. Créez un scénario dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, dans la barre de gauche, et ses séquences apparaissent ici.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="692"/>
+        <source>Ela está vazia porque o projeto ainda não tem capítulos. Crie um livro na gaveta de &lt;b&gt;Manuscritos&lt;/b&gt;, na barra da esquerda, e os capítulos dele aparecem aqui.</source>
+        <translation>Elle est vide parce que le projet n&apos;a pas encore de chapitres. Créez un livre dans le tiroir &lt;b&gt;Manuscrits&lt;/b&gt;, dans la barre de gauche, et ses chapitres apparaissent ici.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="708"/>
         <source>Cada sequência é uma bolinha</source>
         <translation>Chaque séquence est un point</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="242"/>
+        <location filename="../src/TimelineTips.cpp" line="708"/>
         <source>Cada capítulo é uma bolinha</source>
         <translation>Chaque chapitre est un point</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="246"/>
+        <location filename="../src/TimelineTips.cpp" line="711"/>
+        <source>Cada sequência do seu roteiro virou uma bolinha, com o nome dela embaixo, na ordem do roteiro: o número lá em cima é a sequência. As bolinhas laranja e vazadas (só o contorno) são sequências de que a Timeline ainda não sabe &lt;b&gt;quando&lt;/b&gt; acontecem na história. Sem saber, ela põe todas na mesma linha, uma atrás da outra.</source>
+        <translation>Chaque séquence de votre scénario est devenue un point, avec son nom en dessous, dans l&apos;ordre du scénario : le numéro en haut, c&apos;est la séquence. Les points orange et creux (juste le contour) sont des séquences dont la Chronologie ne sait pas encore &lt;b&gt;quand&lt;/b&gt; elles se passent dans l&apos;histoire. Sans le savoir, elle les met toutes sur la même ligne, l&apos;une après l&apos;autre.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="715"/>
+        <source>Cada capítulo do seu livro virou uma bolinha, com o nome dele embaixo, na ordem do livro: o número lá em cima é o capítulo. As bolinhas laranja e vazadas (só o contorno) são capítulos de que a Timeline ainda não sabe &lt;b&gt;quando&lt;/b&gt; acontecem na história. Sem saber, ela põe todos na mesma linha, um atrás do outro.</source>
+        <translation>Chaque chapitre de votre livre est devenu un point, avec son nom en dessous, dans l&apos;ordre du livre : le numéro en haut, c&apos;est le chapitre. Les points orange et creux (juste le contour) sont des chapitres dont la Chronologie ne sait pas encore &lt;b&gt;quand&lt;/b&gt; ils se passent dans l&apos;histoire. Sans le savoir, elle les met tous sur la même ligne, l&apos;un après l&apos;autre.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="728"/>
+        <source>O que ela precisa saber</source>
+        <translation>Ce qu&apos;elle doit savoir</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="731"/>
+        <source>Ela precisa de uma informação por sequência: &lt;b&gt;quando ela acontece dentro da história&lt;/b&gt;. Não é o dia em que você escreveu: é o tempo da história, como &quot;Dia 1&quot;, &quot;Dia 2&quot;, &quot;Verão de 1999&quot; ou &quot;20 anos antes&quot;. Com isso, cada bolinha se enche e vai pra linha certa, e uma sequência que volta no passado se separa sozinha das outras.</source>
+        <translation>Elle a besoin d&apos;une information par séquence : &lt;b&gt;quand elle se passe dans l&apos;histoire&lt;/b&gt;. Pas le jour où vous l&apos;avez écrite : le temps de l&apos;histoire, comme « Jour 1 », « Jour 2 », « Été 1999 » ou « 20 ans avant ». Avec ça, chaque point se remplit et rejoint la bonne ligne, et une séquence qui revient dans le passé se sépare toute seule des autres.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="735"/>
+        <source>Ela precisa de uma informação por capítulo: &lt;b&gt;quando ele acontece dentro da história&lt;/b&gt;. Não é o dia em que você escreveu: é o tempo da história, como &quot;Dia 1&quot;, &quot;Dia 2&quot;, &quot;Verão de 1999&quot; ou &quot;20 anos antes&quot;. Com isso, cada bolinha se enche e vai pra linha certa, e um capítulo que volta no passado se separa sozinho dos outros.</source>
+        <translation>Elle a besoin d&apos;une information par chapitre : &lt;b&gt;quand il se passe dans l&apos;histoire&lt;/b&gt;. Pas le jour où vous l&apos;avez écrit : le temps de l&apos;histoire, comme « Jour 1 », « Jour 2 », « Été 1999 » ou « 20 ans avant ». Avec ça, chaque point se remplit et rejoint la bonne ligne, et un chapitre qui revient dans le passé se sépare tout seul des autres.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="758"/>
+        <source>As sequências viram bolinhas sozinhas. Mas às vezes você quer marcar uma coisa que não é sequência: uma guerra que aconteceu cem anos antes, o nascimento de alguém, uma reunião que o público nunca vê. Isso é um &lt;b&gt;evento&lt;/b&gt;. Clique aqui pra criar um: ele aparece numa linha chamada &lt;b&gt;Soltos&lt;/b&gt;, e você arrasta pra linha certa. Também dá pra criar pelo editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt; no menu que aparece) e por um card da Lousa.</source>
+        <translation>Les séquences deviennent des points toutes seules. Mais parfois vous voulez marquer quelque chose qui n&apos;est pas une séquence : une guerre survenue cent ans plus tôt, la naissance de quelqu&apos;un, une réunion que le public ne voit jamais. C&apos;est un &lt;b&gt;événement&lt;/b&gt;. Cliquez ici pour en créer un : il apparaît sur une ligne appelée &lt;b&gt;En vrac&lt;/b&gt;, et vous le faites glisser sur la bonne ligne. Vous pouvez aussi en créer un depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt; dans le menu qui apparaît) et depuis une carte du Board.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="764"/>
+        <source>Os capítulos viram bolinhas sozinhos. Mas às vezes você quer marcar uma coisa que não é capítulo: uma guerra que aconteceu cem anos antes, o nascimento de alguém, uma reunião que o leitor nunca vê. Isso é um &lt;b&gt;evento&lt;/b&gt;. Clique aqui pra criar um: ele aparece numa linha chamada &lt;b&gt;Soltos&lt;/b&gt;, e você arrasta pra linha certa. Também dá pra criar pelo editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt; no menu que aparece) e por um card da Lousa.</source>
+        <translation>Les chapitres deviennent des points tout seuls. Mais parfois vous voulez marquer quelque chose qui n&apos;est pas un chapitre : une guerre survenue cent ans plus tôt, la naissance de quelqu&apos;un, une réunion que le lecteur ne voit jamais. C&apos;est un &lt;b&gt;événement&lt;/b&gt;. Cliquez ici pour en créer un : il apparaît sur une ligne appelée &lt;b&gt;En vrac&lt;/b&gt;, et vous le faites glisser sur la bonne ligne. Vous pouvez aussi en créer un depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt; dans le menu qui apparaît) et depuis une carte du Board.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="782"/>
+        <source>Dois jeitos de ver a mesma história. &lt;b&gt;Trilhos&lt;/b&gt;: as linhas uma embaixo da outra, com as sequências na ordem do roteiro. &lt;b&gt;Trança&lt;/b&gt;: em cima, a ordem em que o público assiste; embaixo, a ordem em que as coisas acontecem; e um fio ligando cada sequência aos dois lugares. Fio que cruza pra trás é um flashback, e fios que caem no mesmo ponto acontecem no mesmo dia.</source>
+        <translation>Deux façons de voir la même histoire. &lt;b&gt;Pistes&lt;/b&gt; : les lignes l&apos;une sous l&apos;autre, avec les séquences dans l&apos;ordre du scénario. &lt;b&gt;Tresse&lt;/b&gt; : en haut, l&apos;ordre dans lequel le public regarde ; en bas, l&apos;ordre dans lequel les choses se passent ; et un fil qui relie chaque séquence aux deux endroits. Un fil qui repart en arrière, c&apos;est un flashback, et des fils qui tombent au même point se passent le même jour.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="786"/>
+        <source>Dois jeitos de ver a mesma história. &lt;b&gt;Trilhos&lt;/b&gt;: as linhas uma embaixo da outra, com os capítulos na ordem do livro. &lt;b&gt;Trança&lt;/b&gt;: em cima, a ordem em que o leitor lê; embaixo, a ordem em que as coisas acontecem; e um fio ligando cada capítulo aos dois lugares. Fio que cruza pra trás é um flashback, e fios que caem no mesmo ponto acontecem no mesmo dia.</source>
+        <translation>Deux façons de voir la même histoire. &lt;b&gt;Pistes&lt;/b&gt; : les lignes l&apos;une sous l&apos;autre, avec les chapitres dans l&apos;ordre du livre. &lt;b&gt;Tresse&lt;/b&gt; : en haut, l&apos;ordre dans lequel le lecteur lit ; en bas, l&apos;ordre dans lequel les choses se passent ; et un fil qui relie chaque chapitre aux deux endroits. Un fil qui repart en arrière, c&apos;est un flashback, et des fils qui tombent au même point se passent le même jour.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="808"/>
+        <source>A &lt;b&gt;lupa&lt;/b&gt; procura uma sequência ou evento pelo nome. &lt;b&gt;Personagem&lt;/b&gt; mostra só as sequências em que aquele personagem aparece, e &lt;b&gt;Lugar&lt;/b&gt;, o que aconteceu num território do seu mapa. O resto fica apagadinho, sem sumir, pra você não perder a noção do todo. Pra desligar um filtro, clique no × dele.</source>
+        <translation>La &lt;b&gt;loupe&lt;/b&gt; cherche une séquence ou un événement par son nom. &lt;b&gt;Personnage&lt;/b&gt; n&apos;affiche que les séquences où ce personnage apparaît, et &lt;b&gt;Lieu&lt;/b&gt;, ce qui s&apos;est passé dans un territoire de votre carte. Le reste s&apos;estompe sans disparaître, pour ne pas perdre la vue d&apos;ensemble. Pour retirer un filtre, cliquez sur son ×.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="812"/>
+        <source>A &lt;b&gt;lupa&lt;/b&gt; procura um capítulo ou evento pelo nome. &lt;b&gt;Personagem&lt;/b&gt; mostra só os capítulos em que aquele personagem aparece, e &lt;b&gt;Lugar&lt;/b&gt;, o que aconteceu num território do seu mapa. O resto fica apagadinho, sem sumir, pra você não perder a noção do todo. Pra desligar um filtro, clique no × dele.</source>
+        <translation>La &lt;b&gt;loupe&lt;/b&gt; cherche un chapitre ou un événement par son nom. &lt;b&gt;Personnage&lt;/b&gt; n&apos;affiche que les chapitres où ce personnage apparaît, et &lt;b&gt;Lieu&lt;/b&gt;, ce qui s&apos;est passé dans un territoire de votre carte. Le reste s&apos;estompe sans disparaître, pour ne pas perdre la vue d&apos;ensemble. Pour retirer un filtre, cliquez sur son ×.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="827"/>
+        <source>Mais opções. &lt;b&gt;Preencher datas e resumos&lt;/b&gt; abre o mesmo Preencher do botão lá de baixo. &lt;b&gt;Nova linha manual&lt;/b&gt; cria uma linha que você mesmo controla, pra separar uma subtrama do seu jeito. &lt;b&gt;Ramificações&lt;/b&gt; e &lt;b&gt;Espiral&lt;/b&gt; são outros dois jeitos de desenhar a mesma história, e &lt;b&gt;UI Legado&lt;/b&gt; traz de volta a Timeline antiga. E não precisa salvar nada: tudo aqui se salva sozinho.</source>
+        <translation>Plus d&apos;options. &lt;b&gt;Remplir dates et résumés&lt;/b&gt; ouvre le même Remplir que le bouton du bas. &lt;b&gt;Nouvelle ligne manuelle&lt;/b&gt; crée une ligne que vous contrôlez vous-même, pour isoler une intrigue secondaire à votre façon. &lt;b&gt;Branches&lt;/b&gt; et &lt;b&gt;Spirale&lt;/b&gt; sont deux autres façons de dessiner la même histoire, et &lt;b&gt;Ancienne interface&lt;/b&gt; ramène l&apos;ancienne Chronologie. Et pas besoin d&apos;enregistrer : tout ici s&apos;enregistre tout seul.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="834"/>
+        <source>Quando o roteiro tiver sequências com data, a Timeline volta com as dicas do quadro.</source>
+        <translation>Quand le scénario aura des séquences datées, la Chronologie reviendra avec les conseils du tableau.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTips.cpp" line="835"/>
+        <source>Quando o livro tiver capítulos com data, a Timeline volta com as dicas do quadro.</source>
+        <translation>Quand le livre aura des chapitres datés, la Chronologie reviendra avec les conseils du tableau.</translation>
+    </message>
+    <message>
         <source>Ela se monta sozinha a partir do seu roteiro: cada sequência vira uma bolinha, na ordem em que a história acontece. Você não desenha nada. Está vazia porque o projeto ainda não tem roteiro.</source>
-        <translation>Elle se construit toute seule à partir de votre scénario : chaque séquence devient un point, dans l&apos;ordre où l&apos;histoire se passe. Vous ne dessinez rien. Elle est vide parce que le projet n&apos;a pas encore de scénario.</translation>
+        <translation type="vanished">Elle se construit toute seule à partir de votre scénario : chaque séquence devient un point, dans l&apos;ordre où l&apos;histoire se passe. Vous ne dessinez rien. Elle est vide parce que le projet n&apos;a pas encore de scénario.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="248"/>
         <source>Ela se monta sozinha a partir do seu livro: cada capítulo vira uma bolinha, na ordem em que a história acontece. Você não desenha nada. Está vazia porque o projeto ainda não tem livro.</source>
-        <translation>Elle se construit toute seule à partir de votre livre : chaque chapitre devient un point, dans l&apos;ordre où l&apos;histoire se passe. Vous ne dessinez rien. Elle est vide parce que le projet n&apos;a pas encore de livre.</translation>
+        <translation type="vanished">Elle se construit toute seule à partir de votre livre : chaque chapitre devient un point, dans l&apos;ordre où l&apos;histoire se passe. Vous ne dessinez rien. Elle est vide parce que le projet n&apos;a pas encore de livre.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="251"/>
         <source>As sequências do seu roteiro já estão aqui, na linha &lt;b&gt;Narrativa&lt;/b&gt;. Bolinha &lt;b&gt;vazada&lt;/b&gt;, em laranja, é sequência sem data: a Timeline ainda não sabe quando ela se passa, então segue a ordem de leitura.</source>
-        <translation>Les séquences de votre scénario sont déjà là, sur la ligne &lt;b&gt;Narration&lt;/b&gt;. Un point &lt;b&gt;creux&lt;/b&gt;, en orange, est une séquence sans date : la Timeline ne sait pas encore quand elle se passe, alors elle suit l&apos;ordre de lecture.</translation>
+        <translation type="vanished">Les séquences de votre scénario sont déjà là, sur la ligne &lt;b&gt;Narration&lt;/b&gt;. Un point &lt;b&gt;creux&lt;/b&gt;, en orange, est une séquence sans date : la Timeline ne sait pas encore quand elle se passe, alors elle suit l&apos;ordre de lecture.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="254"/>
         <source>Os capítulos do seu livro já estão aqui, na linha &lt;b&gt;Narrativa&lt;/b&gt;. Bolinha &lt;b&gt;vazada&lt;/b&gt;, em laranja, é capítulo sem data: a Timeline ainda não sabe quando ele se passa, então segue a ordem de leitura.</source>
-        <translation>Les chapitres de votre livre sont déjà là, sur la ligne &lt;b&gt;Narration&lt;/b&gt;. Un point &lt;b&gt;creux&lt;/b&gt;, en orange, est un chapitre sans date : la Timeline ne sait pas encore quand il se passe, alors elle suit l&apos;ordre de lecture.</translation>
+        <translation type="vanished">Les chapitres de votre livre sont déjà là, sur la ligne &lt;b&gt;Narration&lt;/b&gt;. Un point &lt;b&gt;creux&lt;/b&gt;, en orange, est un chapitre sans date : la Timeline ne sait pas encore quand il se passe, alors elle suit l&apos;ordre de lecture.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="278"/>
         <source>Pro que não é sequência: uma guerra de cem anos atrás, um nascimento, uma reunião que ninguém viu. O evento criado aqui nasce em &lt;b&gt;Soltos&lt;/b&gt; até você arrastar ele pra uma linha. Também dá pra criar do editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt;) e de um card da Lousa.</source>
-        <translation>Pour ce qui n&apos;est pas une séquence : une guerre d&apos;il y a cent ans, une naissance, une réunion que personne n&apos;a vue. L&apos;événement créé ici naît dans &lt;b&gt;En vrac&lt;/b&gt; jusqu&apos;à ce que vous le glissiez sur une ligne. On peut aussi le créer depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt;) et depuis une carte du Board.</translation>
+        <translation type="vanished">Pour ce qui n&apos;est pas une séquence : une guerre d&apos;il y a cent ans, une naissance, une réunion que personne n&apos;a vue. L&apos;événement créé ici naît dans &lt;b&gt;En vrac&lt;/b&gt; jusqu&apos;à ce que vous le glissiez sur une ligne. On peut aussi le créer depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt;) et depuis une carte du Board.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="282"/>
         <source>Pro que não é capítulo: uma guerra de cem anos atrás, um nascimento, uma reunião que ninguém viu. O evento criado aqui nasce em &lt;b&gt;Soltos&lt;/b&gt; até você arrastar ele pra uma linha. Também dá pra criar do editor (selecione um trecho e escolha &lt;b&gt;Criar evento da linha do tempo&lt;/b&gt;) e de um card da Lousa.</source>
-        <translation>Pour ce qui n&apos;est pas un chapitre : une guerre d&apos;il y a cent ans, une naissance, une réunion que personne n&apos;a vue. L&apos;événement créé ici naît dans &lt;b&gt;En vrac&lt;/b&gt; jusqu&apos;à ce que vous le glissiez sur une ligne. On peut aussi le créer depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt;) et depuis une carte du Board.</translation>
+        <translation type="vanished">Pour ce qui n&apos;est pas un chapitre : une guerre d&apos;il y a cent ans, une naissance, une réunion que personne n&apos;a vue. L&apos;événement créé ici naît dans &lt;b&gt;En vrac&lt;/b&gt; jusqu&apos;à ce que vous le glissiez sur une ligne. On peut aussi le créer depuis l&apos;éditeur (sélectionnez un passage et choisissez &lt;b&gt;Créer un événement dans la chronologie&lt;/b&gt;) et depuis une carte du Board.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="295"/>
+        <location filename="../src/TimelineTips.cpp" line="779"/>
         <source>Trilhos e Trança</source>
         <translation>Pistes et Tresse</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="297"/>
         <source>&lt;b&gt;Trilhos&lt;/b&gt; põe as linhas da história lado a lado. &lt;b&gt;Trança&lt;/b&gt; liga a ordem em que o leitor lê à ordem em que as coisas acontecem: fio que cruza pra trás é flashback, e fios que caem no mesmo ponto são o mesmo dia.</source>
-        <translation>&lt;b&gt;Pistes&lt;/b&gt; met les lignes de l&apos;histoire côte à côte. &lt;b&gt;Tresse&lt;/b&gt; relie l&apos;ordre où le lecteur lit à l&apos;ordre où les choses arrivent : un fil qui repart en arrière est un flashback, et des fils qui tombent au même point sont le même jour.</translation>
+        <translation type="vanished">&lt;b&gt;Pistes&lt;/b&gt; met les lignes de l&apos;histoire côte à côte. &lt;b&gt;Tresse&lt;/b&gt; relie l&apos;ordre où le lecteur lit à l&apos;ordre où les choses arrivent : un fil qui repart en arrière est un flashback, et des fils qui tombent au même point sont le même jour.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="315"/>
+        <location filename="../src/TimelineTips.cpp" line="805"/>
         <source>Buscar e filtrar</source>
         <translation>Chercher et filtrer</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="317"/>
         <source>A &lt;b&gt;lupa&lt;/b&gt; acha um evento pelo nome. &lt;b&gt;Personagem&lt;/b&gt; acende só os eventos em que ele está, e &lt;b&gt;Lugar&lt;/b&gt;, os que aconteceram num território do mapa. O resto esmaece, nada some, e o × no filtro desliga.</source>
-        <translation>La &lt;b&gt;loupe&lt;/b&gt; trouve un événement par son nom. &lt;b&gt;Personnage&lt;/b&gt; n&apos;éclaire que les événements où il se trouve, et &lt;b&gt;Lieu&lt;/b&gt;, ceux qui ont eu lieu dans un territoire de la carte. Le reste s&apos;estompe, rien ne disparaît, et le × du filtre le désactive.</translation>
+        <translation type="vanished">La &lt;b&gt;loupe&lt;/b&gt; trouve un événement par son nom. &lt;b&gt;Personnage&lt;/b&gt; n&apos;éclaire que les événements où il se trouve, et &lt;b&gt;Lieu&lt;/b&gt;, ceux qui ont eu lieu dans un territoire de la carte. Le reste s&apos;estompe, rien ne disparaît, et le × du filtre le désactive.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="329"/>
+        <location filename="../src/TimelineTips.cpp" line="825"/>
         <source>No ⋯</source>
         <translation>Dans le ⋯</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="331"/>
         <source>&lt;b&gt;Preencher datas e resumos&lt;/b&gt;, &lt;b&gt;Nova linha manual&lt;/b&gt; (uma subtrama que você mesmo separa), os modos &lt;b&gt;Ramificações&lt;/b&gt; e &lt;b&gt;Espiral&lt;/b&gt;, e a &lt;b&gt;UI Legado&lt;/b&gt;, a Timeline antiga. E não precisa salvar: tudo se salva sozinho.</source>
-        <translation>&lt;b&gt;Remplir dates et résumés&lt;/b&gt;, &lt;b&gt;Nouvelle ligne manuelle&lt;/b&gt; (une intrigue secondaire que vous séparez vous-même), les modes &lt;b&gt;Branches&lt;/b&gt; et &lt;b&gt;Spirale&lt;/b&gt;, et l&apos;&lt;b&gt;Ancienne interface&lt;/b&gt;, l&apos;ancienne Timeline. Et pas besoin d&apos;enregistrer : tout s&apos;enregistre tout seul.</translation>
+        <translation type="vanished">&lt;b&gt;Remplir dates et résumés&lt;/b&gt;, &lt;b&gt;Nouvelle ligne manuelle&lt;/b&gt; (une intrigue secondaire que vous séparez vous-même), les modes &lt;b&gt;Branches&lt;/b&gt; et &lt;b&gt;Spirale&lt;/b&gt;, et l&apos;&lt;b&gt;Ancienne interface&lt;/b&gt;, l&apos;ancienne Timeline. Et pas besoin d&apos;enregistrer : tout s&apos;enregistre tout seul.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="336"/>
         <source>Quando o roteiro tiver sequências com data, a Timeline mostra as dicas do quadro.</source>
-        <translation>Quand le scénario aura des séquences datées, la Timeline montrera les conseils du tableau.</translation>
+        <translation type="vanished">Quand le scénario aura des séquences datées, la Timeline montrera les conseils du tableau.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="337"/>
         <source>Quando o livro tiver capítulos com data, a Timeline mostra as dicas do quadro.</source>
-        <translation>Quand le livre aura des chapitres datés, la Timeline montrera les conseils du tableau.</translation>
+        <translation type="vanished">Quand le livre aura des chapitres datés, la Timeline montrera les conseils du tableau.</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTips.cpp" line="348"/>
+        <location filename="../src/TimelineTips.cpp" line="346"/>
+        <location filename="../src/TimelineTips.cpp" line="860"/>
         <source>Fecha as dicas da Linha do Tempo.</source>
         <translation>Ferme les conseils de la Chronologie.</translation>
     </message>
@@ -47559,7 +47977,12 @@ Voulez-vous le suivre avec une piste dans la chronologie&#xa0;?</translation>
         <translation>DISTRIBUTION</translation>
     </message>
     <message>
-        <location filename="../src/TimelineTracksView.cpp" line="1087"/>
+        <location filename="../src/TimelineTracksView.cpp" line="1050"/>
+        <source>Ninguém por aqui ainda. As fichas da gaveta de Personagens aparecem aqui quando o nome delas está no texto.</source>
+        <translation>Personne ici pour l&apos;instant. Les fiches du tiroir Personnages apparaissent ici quand leur nom figure dans le texte.</translation>
+    </message>
+    <message>
+        <location filename="../src/TimelineTracksView.cpp" line="1096"/>
         <source>%1 capítulos</source>
         <translation>%1 chapitres</translation>
     </message>

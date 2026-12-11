@@ -21,7 +21,7 @@
 #include <QWidget>
 
 namespace {
-constexpr int kCardWidth = 330;   // corpo do balão, sem a seta
+constexpr int kCardWidth = 330;   // corpo do balão, sem a seta (padrão; setCardWidth muda)
 constexpr int kArrow = 7;         // quanto a seta sai do corpo
 constexpr int kGap = 10;          // entre o anel e a ponta da seta
 constexpr int kHolePad = 4;       // o anel fica um pouco fora do alvo
@@ -630,8 +630,14 @@ void OnboardingTour::place()
             edge = m_steps.at(m_step).side;
     }
     m_shade->area = m_dimArea ? m_dimArea() : QRect();
+    // Alvo largo demais pra ter balão do lado (o Elenco inteiro da Timeline,
+    // 11/12/2026): o balão desce pra baixo dele, senão saía da janela.
+    if (arrow && edge != Qt::TopEdge) {
+        const int sideW = (m_cardWidth > 0 ? m_cardWidth : kCardWidth) + kArrow;
+        if (t.left() - sideW - kGap < kMargin && t.right() + kGap + sideW > host.width() - kMargin) edge = Qt::TopEdge;
+    }
     m_card->setArrow(arrow, edge);
-    const int w = qMin(kCardWidth + ((arrow && edge != Qt::TopEdge) ? kArrow : 0), host.width() - 2 * kMargin);
+    const int w = qMin((m_cardWidth > 0 ? m_cardWidth : kCardWidth) + ((arrow && edge != Qt::TopEdge) ? kArrow : 0), host.width() - 2 * kMargin);
     m_card->setFixedWidth(w);
     m_card->layout()->invalidate();
     const int h = m_card->layout()->totalHeightForWidth(w);
@@ -643,7 +649,7 @@ void OnboardingTour::place()
         y = (host.height() - h) / 2;
     } else if (edge == Qt::TopEdge) {
         x = qBound(kMargin, t.center().x() - w / 2, qMax(kMargin, host.width() - w - kMargin));
-        y = t.bottom() + kGap - kHolePad / 2;
+        y = qMin(t.bottom() + kGap - kHolePad / 2, qMax(kMargin, host.height() - h - kMargin));
         m_card->arrowPos = qBound(18, t.center().x() - x, w - 18);
     } else {
         // A faixa de nomes da barra aberta ao lado do alvo: o balão sai depois
