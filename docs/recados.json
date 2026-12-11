@@ -1,6 +1,50 @@
 {
   "recados": [
     {
+      "id": "2026-12-tres-ponto-zero-chegou",
+      "date": "2026-12-11",
+      "version": "3.0",
+      "tag": {
+        "pt": "Atualização",
+        "en": "Update",
+        "es": "Actualización",
+        "it": "Aggiornamento",
+        "fr": "Mise à jour"
+      },
+      "image": "https://qennawriter.com/img/blog-3-0-chegou-en.webp",
+      "images": {
+        "pt": "https://qennawriter.com/img/blog-3-0-chegou-pt.webp",
+        "en": "https://qennawriter.com/img/blog-3-0-chegou-en.webp",
+        "es": "https://qennawriter.com/img/blog-3-0-chegou-es.webp",
+        "it": "https://qennawriter.com/img/blog-3-0-chegou-it.webp",
+        "fr": "https://qennawriter.com/img/blog-3-0-chegou-fr.webp"
+      },
+      "title": {
+        "pt": "Qenna Writer 3.0 chegou!",
+        "en": "Qenna Writer 3.0 is here!",
+        "es": "¡Llegó Qenna Writer 3.0!",
+        "it": "Qenna Writer 3.0 è arrivato!",
+        "fr": "Qenna Writer 3.0 est arrivé !"
+      },
+      "body": {
+        "pt": "A atualização 3.0 está aqui! Com muita coisa nova, tanto para simplificar, quanto para dificultar a vida de vocês — no bom sentido, eu espero. Mas não prometo 🫣\nSério, é bastante coisa! Recomendo que vocês leiam as notas de atualização. Ou, se quiserem descobrir cavucando, também pode!\nEspero que aproveitem bastante! Mal posso esperar para ver as histórias de vocês! Divirtam-se, crianças! E fiquem longe dos perigos noturnos, sim?\nCom carinho, mas não muito para não mimar ninguém,",
+        "en": "Update 3.0 is here! With lots of new stuff, both to make your life easier and to make it harder — in a good way, I hope. But no promises 🫣\nSeriously, it's a lot! I recommend reading the patch notes. Or, if you'd rather find things out by digging around, that works too!\nI hope you enjoy it a lot! I can't wait to see your stories! Have fun, kids! And stay away from the dangers of the night, okay?\nWith love, but not too much so I don't spoil anyone,",
+        "es": "¡La actualización 3.0 está aquí! Con muchas cosas nuevas, tanto para simplificarles la vida como para complicársela — en el buen sentido, espero. Pero no lo prometo 🫣\nEn serio, ¡es un montón! Les recomiendo leer las notas de la actualización. O, si prefieren descubrirlo hurgando, ¡también vale!\n¡Espero que lo disfruten mucho! ¡Me muero por ver sus historias! ¡Diviértanse, niños! Y aléjense de los peligros nocturnos, ¿sí?\nCon cariño, pero no mucho para no malcriar a nadie,",
+        "it": "L'aggiornamento 3.0 è qui! Con tantissime novità, sia per semplificarvi la vita sia per complicarvela — in senso buono, spero. Ma non prometto niente 🫣\nSul serio, è davvero tanta roba! Vi consiglio di leggere le note di aggiornamento. Oppure, se preferite scoprire tutto frugando, va bene anche così!\nSpero che ve lo godiate! Non vedo l'ora di vedere le vostre storie! Divertitevi, ragazzi! E state lontani dai pericoli della notte, d'accordo?\nCon affetto, ma non troppo per non viziare nessuno,",
+        "fr": "La mise à jour 3.0 est là ! Avec plein de nouveautés, autant pour vous simplifier la vie que pour vous la compliquer — dans le bon sens, j'espère. Mais je ne promets rien 🫣\nSérieusement, il y en a beaucoup ! Je vous conseille de lire les notes de mise à jour. Ou, si vous préférez tout découvrir en fouillant, ça marche aussi !\nJ'espère que vous allez en profiter ! J'ai hâte de voir vos histoires ! Amusez-vous bien, les enfants ! Et restez loin des dangers de la nuit, d'accord ?\nAvec tendresse, mais pas trop pour ne gâter personne,"
+      },
+      "link": {
+        "url": "https://github.com/Pedrovskigg/qenna-writer/releases/tag/v3.0.0",
+        "label": {
+          "pt": "Ler as notas da 3.0",
+          "en": "Read the 3.0 patch notes",
+          "es": "Leer las notas de la 3.0",
+          "it": "Leggi le note della 3.0",
+          "fr": "Lire les notes de la 3.0"
+        }
+      }
+    },
+    {
       "id": "2026-12-tres-ponto-zero-data",
       "date": "2026-12-09",
       "tag": {

@@ -9,6 +9,14 @@ namespace Theme {
 const QList<QPair<QString, QStringList>>& releaseHistory()
 {
     static const QList<QPair<QString, QStringList>> h = {
+        { QStringLiteral("3.0.0"), {
+            QStringLiteral("wilderness"), QStringLiteral("saint-remy"), QStringLiteral("melee"), QStringLiteral("nave"),
+            QStringLiteral("fireship"), QStringLiteral("moonwater"), QStringLiteral("thicket"), QStringLiteral("lamplighter"),
+            QStringLiteral("golden-age"), QStringLiteral("sienna"), QStringLiteral("millrace"), QStringLiteral("lookout"),
+            QStringLiteral("mezzotint"), QStringLiteral("plein-air"), QStringLiteral("picturesque"), QStringLiteral("pastoral"),
+            QStringLiteral("cloud-study"), QStringLiteral("larch-valley"), QStringLiteral("liber-studiorum"), QStringLiteral("willow-bend"),
+            QStringLiteral("eden"), QStringLiteral("shore-path"), QStringLiteral("turrets"),
+        } },
         { QStringLiteral("2.8.0"), {
             QStringLiteral("brushed-steel"), QStringLiteral("armor-plate"), QStringLiteral("chipped-paint"), QStringLiteral("chrome"),
             QStringLiteral("heat-tint"), QStringLiteral("violet-hour"), QStringLiteral("fog-hour"), QStringLiteral("hundred-birds"),
