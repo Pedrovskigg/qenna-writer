@@ -181,7 +181,7 @@
       <h1>Qenna's Blog!</h1>
       <p>Here I share what's coming, what we're working on, and talk with you. Keep an eye on it: every piece of news comes through here first!</p>
     </div>
-    <div class="ver"><b>Current version: <span id="curver">2.8.0</span></b>Windows · macOS · Linux</div>
+    <div class="ver"><b>Current version: <span id="curver">3.0.0</span></b>Windows · macOS · Linux</div>
   </header>
   <div class="grid">
     <div class="feed" id="posts"><p class="empty">Loading messages…</p></div>
@@ -458,7 +458,7 @@
       art.appendChild(dt);
       art.appendChild(el('span', 'dot'));
       var post = el('div', 'post' + (i === 0 ? ' lead' : ''));
-      if (x.image) { var fig = el('figure', 'fig'); var img = el('img'); img.src = x.image; img.alt = ''; img.loading = 'lazy'; fig.appendChild(img); post.appendChild(fig); }
+      var im = pick(x.images) || x.image; if (im) { var fig = el('figure', 'fig'); var img = el('img'); img.src = im; img.alt = ''; img.loading = 'lazy'; fig.appendChild(img); post.appendChild(fig); }
       post.appendChild(el('span', 'tag', pick(x.tag) || T.note));
       post.appendChild(el('h2', null, pick(x.title)));
       var body = el('div', 'body');
