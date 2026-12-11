@@ -14,10 +14,14 @@ distinct license governing this Software, and it is not represented as
 
   To draft it, this license incorporates by reference the full text
 and legal mechanisms of the GNU General Public License, version 3
-("GPLv3"), reproduced verbatim below, and adds two further conditions
-of its own: a Commons Clause restricting commercial sale of the
-Software, and an author-attribution requirement, the latter relying on
-the attribution mechanism described in GPLv3 Section 7(b).
+("GPLv3"), reproduced verbatim below, and adds conditions of its own:
+a Commons Clause restricting commercial sale of the Software, an
+author-attribution requirement (GPLv3 Section 7(b)), a reservation of
+the Qenna names and marks (Section 7(e)), a duty to mark modified
+versions (Section 7(c)), a limit on the use of the author's name
+(Section 7(d)), and a choice of governing law. These conditions are
+integral to the license and cannot be removed (see "Integrity of
+these conditions" below).
 
   Read together, the conditions above and the GPLv3 text below form
 one single document: the Qenna Writer License. Nothing here should be
@@ -66,6 +70,83 @@ attribution:
 
   This condition may not be removed, obscured, or diminished in any
 modified or redistributed version of the Software.
+
+------------------------------------------------------------------
+Additional Term under License Section 7(e) — Names and Trademarks
+------------------------------------------------------------------
+
+  This License does not grant any right to use the names "Qenna" and
+"Qenna Writer", the Qenna logo and icons, or any name, logo or icon
+confusingly similar to them (together, "the Marks"). The Marks are
+reserved by the Licensor.
+
+  Unmodified copies of the Software may be redistributed under their
+original name, free of charge and complete. Any modified version that
+is conveyed must use a different name and a different logo and icon,
+and must not be presented in any way that suggests it is the official
+Qenna Writer or that it is made, approved or endorsed by the Licensor.
+Factual references remain allowed, such as "based on Qenna Writer",
+together with the attribution required above.
+
+------------------------------------------------------------------
+Additional Term under License Section 7(c) — Marking of Modified
+Versions
+------------------------------------------------------------------
+
+  Any modified version that is conveyed must state, prominently and in
+plain words, in its Appropriate Legal Notices (e.g. an "About" screen),
+in its README or repository description, and at the place where it is
+offered for download: that it is a modified version of Qenna Writer,
+who modified it, the date of the modification, and that it is not the
+official Qenna Writer.
+
+------------------------------------------------------------------
+Additional Term under License Section 7(d) — Use of the Author's Name
+------------------------------------------------------------------
+
+  Apart from the attribution required above, the name "P.H. Lobato",
+the author's civil name, and the names of the Software's contributors
+may not be used to promote, advertise or endorse any modified version
+or any product or service derived from the Software, without the
+Licensor's prior written permission.
+
+------------------------------------------------------------------
+Integrity of these conditions
+------------------------------------------------------------------
+
+  The conditions stated in this header (the Commons Clause, the Author
+Attribution, Names and Trademarks, Marking of Modified Versions, Use
+of the Author's Name and Governing Law) are integral terms of the
+Qenna Writer License. They are not "further restrictions" that a
+recipient may remove.
+
+  Accordingly, the sentence of Section 7 of the GPLv3 text below that
+reads "If the Program as you received it, or any part of it, contains
+a notice stating that it is governed by this License along with a term
+that is a further restriction, you may remove that term." does not
+apply to them, and nothing in Section 10 or Section 12 of that text
+authorizes anyone to convey the Software without them. Every conveyed
+copy, modified or not, must carry them in full.
+
+  In case of conflict between this header and the GPLv3 text below,
+this header prevails. Removing, altering or failing to pass on any of
+these conditions is a violation of this License, and Section 8
+(Termination) applies.
+
+------------------------------------------------------------------
+Governing Law
+------------------------------------------------------------------
+
+  This License is governed by the laws of the Federative Republic of
+Brazil, including Law No. 9.609/1998 (protection of computer
+programs) and Law No. 9.610/1998 (copyright). The courts of the
+Licensor's domicile in Brazil have jurisdiction over any dispute
+arising from it, without prejudice to the Licensor's right to enforce
+it before any other competent court.
+
+  These conditions apply to versions of the Software released on or
+after 9 December 2026. Earlier versions remain under the terms they
+were released with.
 
 ------------------------------------------------------------------
 
@@ -705,11 +786,13 @@ the "copyright" line and a pointer to where the full notice is found.
     Qenna Writer, a text editor and multi-document manager for creative writing.
     Copyright (C) 2026  P.H. Lobato
 
-    This program is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License, version 3, as
-    published by the Free Software Foundation, supplemented by the
-    Commons Clause and Author Attribution conditions stated at the top
-    of this file (LICENSE).
+    This program is distributed under the Qenna Writer License (see
+    LICENSE), which incorporates the text of the GNU General Public
+    License, version 3, together with the conditions stated at the top
+    of that file: Commons Clause, Author Attribution, Names and
+    Trademarks, Marking of Modified Versions, Use of the Author's Name
+    and Governing Law. Those conditions are integral to the license and
+    may not be removed.
 
     This program is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -718,8 +801,8 @@ the "copyright" line and a pointer to where the full notice is found.
 
     You should have received a copy of the GNU General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    The additional Commons Clause and Attribution conditions are part
-    of this license and are reproduced at the top of this file.
+    The additional conditions are part of this license and are
+    reproduced at the top of this file.
 
 Contact: qennawriter@gmail.com
 

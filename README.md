@@ -498,13 +498,19 @@ Orca on Linux, VoiceOver on Mac). Since version 3.0:
 - Buttons, fields and lists across the app have names that the screen reader
   announces. Icon-only buttons use the name of their tooltip.
 - Buttons that don't take focus when clicked can still be reached with Tab.
+- When you move with Tab, an outline shows which control has the focus. It
+  disappears as soon as you click with the mouse.
 - The theme grid and the theme picker of your first project can be browsed with
   the arrow keys, and Enter applies the theme.
 - On the Board, Tab moves from card to card and the screen reader reads each
-  card's type and text. Enter opens or edits the card.
+  card's type and text, plus the lines that connect it to other cards (and
+  their names). Enter opens or edits the card.
 - On the reference map, Tab moves between your pins. Enter opens the pin.
 - The chapter and scene lists in the Manuscript panel announce each title.
 - Read aloud reads your text out loud, with adjustable voice and speed.
+- Settings > Accessibility has a color vision mode for protanopia,
+  deuteranopia and tritanopia. It changes the success, warning and error
+  colors of every theme, and the marker colors.
 
 Still visual-only for now: the World Builder map, the Galaxy Map, the Timeline
 and the Outline. If you use a screen reader and something gets in your way,
@@ -590,8 +596,12 @@ Qenna Writer is open for reading, modification, and redistribution.
 However, any and all redistribution of the code must remain free of
 charge and open. See the full license here: [LICENSE](LICENSE).
 
-(GPL-3.0, supplemented by a Commons Clause condition and a mandatory
-author-attribution term.)
+(The Qenna Writer License: the GPL-3.0 text plus its own conditions,
+which cannot be removed. In short: no selling it; keep the credit
+"Originally created by P.H. Lobato"; a modified version must say it is
+modified and use another name and logo, because "Qenna" and its logo
+are reserved; and the author's name can't be used to promote a
+modified version. Brazilian law applies.)
 
 Third-party components (Qt, Hunspell, FFmpeg, bundled fonts, etc.)
 keep their own licenses — see

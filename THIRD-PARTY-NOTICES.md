@@ -1,8 +1,8 @@
 # Third-Party Notices
 
 Qenna Writer (this repository) is licensed under the **Qenna Writer License**
-— GPLv3 as a base, with a Commons Clause condition and an attribution
-requirement under GPL §7(b). See [LICENSE](LICENSE) for the binding text. It also uses the third-party
+— GPLv3 as a base, with a Commons Clause condition, an attribution
+requirement and the other conditions stated at the top of the license. See [LICENSE](LICENSE) for the binding text. It also uses the third-party
 components listed below, each under its own license. Full license texts are
 in the [`licenses/`](licenses/) folder except where noted.
 
