@@ -26,6 +26,7 @@
 #include <QPainterPath>
 #include <QPointer>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QScreen>
 #include <QSlider>
 #include <QTimer>
@@ -45,6 +46,17 @@ QFont px(int size, int weight = QFont::Normal)
     f.setPixelSize(size);
     f.setWeight(QFont::Weight(weight));
     return f;
+}
+
+// Botão de aba colada: a largura vem do próprio botão já com o QSS (fonte,
+// padding e borda de verdade), não de uma conta à parte que podia ficar
+// curta em outro idioma. Devolve a largura travada.
+int fitSegButton(QPushButton* b)
+{
+    b->ensurePolished();
+    const int w = qMax(b->sizeHint().width(), QFontMetrics(b->font()).horizontalAdvance(b->text()) + 24);
+    b->setMinimumWidth(w);
+    return w;
 }
 
 QString colorToString(const QColor& col)
@@ -119,6 +131,96 @@ QList<QColor> photoColors(const QString& path)
 } // namespace
 
 namespace CreatorDetail {
+
+// A faixa dos controles (10/12, terceiro recall de botão encavalado: "Já
+// passa um pente fino"). Era uma QHBoxLayout de altura fixa: quando os
+// controles de uma aba somavam mais que a janela, o Qt espremia cada um
+// abaixo do mínimo e um desenhava por cima do outro (a aba "Imagem" sumia
+// atrás da cor da Folha, o valor do Desloc. Y saía cortado). Consertar aba
+// por aba não segurava: a próxima opção nova estourava de novo. Agora a
+// faixa quebra linha quando não cabe (e cresce pra baixo, ver fitStrip), e
+// nenhum controle recebe menos que a própria medida. Cada fileira centraliza
+// os controles na altura dela, e o bloco todo fica no meio da faixa, como era.
+class StripLayout : public QLayout {
+public:
+    StripLayout(QWidget* parent, int hSpacing, int vSpacing) : QLayout(parent), m_h(hSpacing), m_v(vSpacing) {}
+    ~StripLayout() override { while (QLayoutItem* it = takeAt(0)) delete it; }
+    void addItem(QLayoutItem* it) override { m_items.append(it); }
+    int count() const override { return int(m_items.size()); }
+    QLayoutItem* itemAt(int i) const override { return m_items.value(i); }
+    QLayoutItem* takeAt(int i) override { return (i >= 0 && i < m_items.size()) ? m_items.takeAt(i) : nullptr; }
+    Qt::Orientations expandingDirections() const override { return {}; }
+    bool hasHeightForWidth() const override { return true; }
+    int heightForWidth(int w) const override { return place(QRect(0, 0, w, 0), false); }
+    void setGeometry(const QRect& r) override { QLayout::setGeometry(r); place(r, true); }
+    QSize sizeHint() const override
+    {
+        int w = 0;
+        for (QLayoutItem* it : m_items) if (!skip(it)) w += sizeOf(it, QWIDGETSIZE_MAX).width() + m_h;
+        const QMargins m = contentsMargins();
+        w = qMax(0, w - m_h) + m.left() + m.right();
+        return QSize(w, heightForWidth(w));
+    }
+    QSize minimumSize() const override
+    {
+        int w = 0;
+        for (QLayoutItem* it : m_items) if (!skip(it)) w = qMax(w, sizeOf(it, QWIDGETSIZE_MAX).width());
+        const QMargins m = contentsMargins();
+        w += m.left() + m.right();
+        return QSize(w, heightForWidth(w));
+    }
+    // Largura que a fileira inteira pediria, sem quebrar (pro harness e pro fitStrip).
+    int singleRowWidth() const { return sizeHint().width(); }
+
+private:
+    // Controle nunca fica de fora da conta: o que acabou de entrar ainda está
+    // "por aparecer" (o Qt mostra na volta do laço), e contar ele como vazio
+    // fazia a faixa medir menos do que ia ter. O que sai da faixa já é
+    // retirado dela no rebuildControls, então não sobra escondido aqui.
+    static bool skip(QLayoutItem* it) { return !it->widget() && it->isEmpty(); }
+    // A medida de verdade: nunca menos que o mínimo do controle (o QHBoxLayout
+    // dava menos quando faltava espaço, e era aí que encavalava).
+    static QSize sizeOf(QLayoutItem* it, int rowW)
+    {
+        QSize s = it->sizeHint().expandedTo(it->minimumSize()).boundedTo(it->maximumSize());
+        s.setWidth(qMin(s.width(), qMax(1, rowW)));
+        if (it->hasHeightForWidth()) s.setHeight(qMax(it->minimumSize().height(), it->heightForWidth(s.width())));
+        return s;
+    }
+    int place(const QRect& rect, bool apply) const
+    {
+        const QMargins m = contentsMargins();
+        const QRect r = rect.adjusted(m.left(), m.top(), -m.right(), -m.bottom());
+        struct Row { QList<QPair<QLayoutItem*, QSize>> items; int h = 0; };
+        QList<Row> rows;
+        int x = 0;
+        for (QLayoutItem* it : m_items) {
+            if (skip(it)) continue;
+            const QSize s = sizeOf(it, r.width());
+            if (rows.isEmpty() || (x > 0 && x + s.width() > r.width())) { rows.append(Row()); x = 0; }
+            rows.last().items.append({ it, s });
+            rows.last().h = qMax(rows.last().h, s.height());
+            x += s.width() + m_h;
+        }
+        int content = 0;
+        for (const Row& row : rows) content += row.h;
+        if (rows.size() > 1) content += m_v * (int(rows.size()) - 1);
+        if (apply) {
+            int y = r.y() + qMax(0, (r.height() - content) / 2);
+            for (const Row& row : rows) {
+                int xx = r.x();
+                for (const auto& [it, s] : row.items) {
+                    it->setGeometry(QRect(QPoint(xx, y + (row.h - s.height()) / 2), s));
+                    xx += s.width() + m_h;
+                }
+                y += row.h + m_v;
+            }
+        }
+        return content + m.top() + m.bottom();
+    }
+    QList<QLayoutItem*> m_items;
+    int m_h, m_v;
+};
 
 // Interruptor pequeno (Antes e depois, Sombra).
 class Toggle : public QAbstractButton {
@@ -470,7 +572,35 @@ ThemeEditorDialog::ThemeEditorDialog(const Theme::MiraTheme& base, QWidget* pare
             m_pills.at(i)->ensurePolished();
             col[i % 4] = qMax(col[i % 4], m_pills.at(i)->sizeHint().width());
         }
-        who->setFixedWidth(qMax(250, col[0] + col[1] + col[2] + col[3] + 3 * 4 + 18));
+        // O título do grupo também tem que caber inteiro: "Painéis e barras ·
+        // Barra da direita" saía cortado (em francês, ainda mais). Mede o
+        // mais comprido de todos, num rótulo igual ao de verdade.
+        int titleW = 0;
+        {
+            QLabel probe(who);
+            probe.setTextFormat(Qt::RichText);
+            probe.setFont(m_groupTitle->font());
+            probe.setObjectName(m_groupTitle->objectName());
+            probe.ensurePolished();
+            const QStringList keys = { Theme::PanelKey::TopToolbar, Theme::PanelKey::LeftBar, Theme::PanelKey::RefMenu,
+                                       Theme::PanelKey::Counter, Theme::PanelKey::Drawers, Theme::PanelKey::RightBar };
+            for (int g = Background; g <= Accent; ++g) {
+                probe.setText(titleHtml(Group(g), QString()));
+                titleW = qMax(titleW, probe.sizeHint().width());
+            }
+            for (const QString& k : keys) {
+                probe.setText(titleHtml(Panels, k));
+                titleW = qMax(titleW, probe.sizeHint().width());
+            }
+        }
+        who->setFixedWidth(std::max({ 250, col[0] + col[1] + col[2] + col[3] + 3 * 4 + 18, titleW + 2 + 18 }));
+    }
+    // A linha de cima (nome, Escrita/Gavetas/Editor, Antes e depois, Desfazer,
+    // Cancelar, Salvar) não quebra: a janela nunca fica mais estreita que ela,
+    // em idioma nenhum.
+    if (QLayoutItem* r1 = layout()->itemAt(1); r1 && r1->layout()) {
+        const QMargins rm = layout()->contentsMargins();
+        setMinimumWidth(qMax(minimumWidth(), r1->layout()->minimumSize().width() + rm.left() + rm.right()));
     }
     setScene(ThemeScene::Writing);
     setGroup(Sheet);
@@ -602,15 +732,15 @@ void ThemeEditorDialog::buildUi()
 
     m_controls = new QWidget(this);
     m_controls->setObjectName(QStringLiteral("creatorControls"));
-    m_controlsLay = new QHBoxLayout(m_controls);
+    m_controlsLay = new StripLayout(m_controls, 18, 10);
     m_controlsLay->setContentsMargins(0, 4, 0, 0);
-    m_controlsLay->setSpacing(18);
     r2->addWidget(m_controls, 1);
-    auto* strip = new QWidget(this);
-    strip->setFixedHeight(118);
-    strip->setLayout(r2);
+    m_who = who;
+    m_strip = new QWidget(this);
+    m_strip->setFixedHeight(kStripHeight);
+    m_strip->setLayout(r2);
     r2->setContentsMargins(0, 0, 0, 0);
-    root->addWidget(strip);
+    root->addWidget(m_strip);
 }
 
 // ------------------------------------------------------------------ estado
@@ -669,13 +799,18 @@ void ThemeEditorDialog::setGroup(Group g, const QString& panel)
     rebuildControls();
 }
 
+QString ThemeEditorDialog::titleHtml(Group g, const QString& panel)
+{
+    QString t = groupName(g).toHtmlEscaped();
+    if (g == Panels && !panel.isEmpty())
+        t += QStringLiteral(" <span style='font-family:\"Segoe UI\";font-size:13px;font-weight:400;color:%1'>· %2</span>")
+                 .arg(Theme::textMuted(), panelName(panel).toHtmlEscaped());
+    return t;
+}
+
 void ThemeEditorDialog::refreshHeader()
 {
-    QString t = groupName(m_group).toHtmlEscaped();
-    if (m_group == Panels && !m_panel.isEmpty())
-        t += QStringLiteral(" <span style='font-family:\"Segoe UI\";font-size:13px;font-weight:400;color:%1'>· %2</span>")
-                 .arg(Theme::textMuted(), panelName(m_panel).toHtmlEscaped());
-    m_groupTitle->setText(t);
+    m_groupTitle->setText(titleHtml(m_group, m_panel));
     for (auto* b : std::as_const(m_pills)) b->setChecked(b->property("group").toInt() == int(m_group));
 }
 
@@ -910,7 +1045,6 @@ QWidget* ThemeEditorDialog::slider(const QString& label, int min, int max, int v
                                    const std::function<void(int)>& apply)
 {
     auto* w = new QWidget(m_controls);
-    w->setMinimumWidth(118);
     auto* l = new QVBoxLayout(w);
     l->setContentsMargins(0, 0, 0, 0);
     l->setSpacing(4);
@@ -919,12 +1053,25 @@ QWidget* ThemeEditorDialog::slider(const QString& label, int min, int max, int v
     name->setObjectName(QStringLiteral("ctlLabel"));
     auto* val = new QLabel(QStringLiteral("%1%2").arg(value).arg(unit), w);
     val->setObjectName(QStringLiteral("ctlValue"));
+    top->setSpacing(8);
     top->addWidget(name);
     top->addStretch(1);
     top->addWidget(val);
     l->addLayout(top);
+    // O valor muda de largura ao arrastar ("8px" → "100px"), e a faixa não
+    // refaz a conta a cada passo: reserva já a largura do maior valor.
+    val->ensurePolished();
+    {
+        const QFontMetrics fm(val->font());
+        const int widest = qMax(fm.horizontalAdvance(QStringLiteral("%1%2").arg(min).arg(unit)),
+                                fm.horizontalAdvance(QStringLiteral("%1%2").arg(max).arg(unit)));
+        val->setMinimumWidth(widest + 2);
+        val->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    }
+    name->ensurePolished();
     auto* s = new QSlider(Qt::Horizontal, w);
     s->setObjectName(QStringLiteral("creatorSlider"));
+    s->setMinimumWidth(120);
     s->setRange(min, max);
     s->setValue(value);
     s->setCursor(Qt::PointingHandCursor);
@@ -979,11 +1126,11 @@ void ThemeEditorDialog::addOverlayControls()
     bl->addLayout(grid);
     bl->addStretch(1);
     box->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-    m_controlsLay->addWidget(box, 0, Qt::AlignVCenter);
+    m_controlsLay->addWidget(box);
 
     if (t.bgOverlayType != Theme::OverlayNone) {
         // "Cor" curto: do lado das pílulas do degradê já se entende de quê
-        m_controlsLay->addWidget(swatch(QStringLiteral("bgOverlayColor"), tr("Cor")), 0, Qt::AlignVCenter);
+        m_controlsLay->addWidget(swatch(QStringLiteral("bgOverlayColor"), tr("Cor")));
         auto* knobs = new QWidget(m_controls);
         auto* kl = new QVBoxLayout(knobs);
         kl->setContentsMargins(0, 0, 0, 0);
@@ -992,7 +1139,7 @@ void ThemeEditorDialog::addOverlayControls()
                              [this](int v) { m_theme.bgOverlayOpacity = v; }));
         kl->addWidget(slider(tr("Tamanho"), 5, 100, t.bgOverlaySize, QStringLiteral("%"),
                              [this](int v) { m_theme.bgOverlaySize = v; }));
-        m_controlsLay->addWidget(knobs, 0, Qt::AlignVCenter);
+        m_controlsLay->addWidget(knobs);
     }
     auto* grain = new QWidget(m_controls);
     auto* gl = new QVBoxLayout(grain);
@@ -1001,7 +1148,7 @@ void ThemeEditorDialog::addOverlayControls()
     gl->addWidget(slider(tr("Grão"), 0, 100, t.bgGrain, QString(), [this](int v) { m_theme.bgGrain = v; }));
     gl->addWidget(slider(tr("Tamanho do grão"), 1, 12, t.bgGrainSize, QStringLiteral("×"),
                          [this](int v) { m_theme.bgGrainSize = v; }));
-    m_controlsLay->addWidget(grain, 0, Qt::AlignVCenter);
+    m_controlsLay->addWidget(grain);
 }
 
 // Duas abas coladas (esquerda | direita) que trocam o conteúdo da faixa.
@@ -1014,17 +1161,16 @@ QWidget* ThemeEditorDialog::segTabs(const QString& left, const QString& right, b
     seg->setSpacing(0);
     auto* a = new QPushButton(left, box);
     auto* b = new QPushButton(right, box);
+    a->setProperty("pos", QStringLiteral("left"));
+    b->setProperty("pos", QStringLiteral("right"));
     int w = 0;
     for (auto* btn : { a, b }) {
         btn->setObjectName(QStringLiteral("segBtn"));
         btn->setCheckable(true);
         btn->setCursor(Qt::PointingHandCursor);
-        btn->setMinimumWidth(QFontMetrics(px(11)).horizontalAdvance(btn->text()) + 26);
-        w += btn->minimumWidth();
+        w += fitSegButton(btn);
         seg->addWidget(btn);
     }
-    a->setProperty("pos", QStringLiteral("left"));
-    b->setProperty("pos", QStringLiteral("right"));
     a->setChecked(!rightOn);
     b->setChecked(rightOn);
     box->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
@@ -1187,7 +1333,7 @@ void ThemeEditorDialog::rebuildControls()
         if (QWidget* w = it->widget()) { w->hide(); w->deleteLater(); }
         delete it;
     }
-    auto add = [this](QWidget* w) { if (w) m_controlsLay->addWidget(w, 0, Qt::AlignVCenter); };
+    auto add = [this](QWidget* w) { if (w) m_controlsLay->addWidget(w); };
     auto& t = m_theme;
 
     // Material de metal (Metal Lab, 22/11): rótulo em cima, lista embaixo (6 opções > 4 pílulas).
@@ -1285,17 +1431,18 @@ void ThemeEditorDialog::rebuildControls()
             seg->setSpacing(0);
             auto* all = new QPushButton(tr("Todos os painéis"), box);
             auto* one = new QPushButton(onlyPanelText(m_panel), box);
+            all->setProperty("pos", QStringLiteral("left"));
+            one->setProperty("pos", QStringLiteral("right"));
+            int segW = 0;
             for (auto* b : { all, one }) {
                 b->setObjectName(QStringLiteral("segBtn"));
                 b->setCheckable(true);
                 b->setCursor(Qt::PointingHandCursor);
-                b->setMinimumWidth(QFontMetrics(px(11)).horizontalAdvance(b->text()) + 26);
+                segW += fitSegButton(b);
                 seg->addWidget(b);
             }
             box->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-            box->setMinimumWidth(all->minimumWidth() + one->minimumWidth());
-            all->setProperty("pos", QStringLiteral("left"));
-            one->setProperty("pos", QStringLiteral("right"));
+            box->setMinimumWidth(segW);
             all->setChecked(!only);
             one->setChecked(only);
             connect(all, &QPushButton::clicked, this, [this]() {
@@ -1514,15 +1661,16 @@ void ThemeEditorDialog::rebuildControls()
         seg->setSpacing(0);
         auto* own = new QPushButton(tr("Usar a cor da própria gaveta"), box);
         auto* theme = new QPushButton(tr("Usar a cor do tema"), box);
+        own->setProperty("pos", QStringLiteral("left"));
+        theme->setProperty("pos", QStringLiteral("right"));
+        int segW = 0;
         for (auto* b : { own, theme }) {
             b->setObjectName(QStringLiteral("segBtn"));
             b->setCheckable(true);
             b->setCursor(Qt::PointingHandCursor);
-            b->setMinimumWidth(QFontMetrics(px(11)).horizontalAdvance(b->text()) + 26);
+            segW += fitSegButton(b);
             seg->addWidget(b);
         }
-        own->setProperty("pos", QStringLiteral("left"));
-        theme->setProperty("pos", QStringLiteral("right"));
         own->setChecked(!t.drawerAccentFromTheme);
         theme->setChecked(t.drawerAccentFromTheme);
         auto set = [this](bool fromTheme) {
@@ -1537,7 +1685,7 @@ void ThemeEditorDialog::rebuildControls()
         connect(theme, &QPushButton::clicked, this, [set]() { set(true); });
         bl->addLayout(seg);
         box->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-        box->setMinimumWidth(own->minimumWidth() + theme->minimumWidth());
+        box->setMinimumWidth(segW);
         add(box);
         add(hint(t.drawerAccentFromTheme
                      ? tr("Aparece no anel do contador, no item aberto da barra e, dentro das gavetas, no botão de criar, nas etiquetas e nas barrinhas.")
@@ -1545,11 +1693,42 @@ void ThemeEditorDialog::rebuildControls()
         break;
     }
     }
-    m_controlsLay->addStretch(1);
-    // a medida de cada controle fica em cache no layout; as abas de largura
-    // fixa (Cor e sombra | Imagem) só valem depois de refazer a conta
+    // a medida de cada controle fica em cache no layout; refaz a conta e
+    // ajusta a altura da faixa ao que essa aba pede
     m_controlsLay->invalidate();
-    m_controlsLay->activate();
+    fitStrip();
+    // e confere de novo quando os controles já estão na tela (miniatura da
+    // foto, combos), que é a medida final
+    QTimer::singleShot(0, this, [this]() { fitStrip(); });
+}
+
+// A faixa tem a altura de sempre (118) quando tudo cabe numa fileira; quando
+// a janela é estreita ou a aba tem muita coisa, cresce o que as fileiras
+// pedem, e a prévia lá em cima encolhe o mesmo tanto.
+int ThemeEditorDialog::controlsWidth() const
+{
+    const QMargins rm = layout() ? layout()->contentsMargins() : QMargins();
+    const int r2Spacing = (m_strip && m_strip->layout()) ? m_strip->layout()->spacing() : 0;
+    return qMax(1, width() - rm.left() - rm.right() - (m_who ? m_who->minimumWidth() : 0) - r2Spacing);
+}
+
+void ThemeEditorDialog::fitStrip()
+{
+    if (!m_strip) return;
+    // Os controles novos ainda não receberam o QSS (fonte, padding): medidos
+    // assim, saíam menores e a faixa não crescia. Dá o estilo antes de medir.
+    m_controls->ensurePolished();
+    for (QWidget* w : m_controls->findChildren<QWidget*>()) w->ensurePolished();
+    m_controlsLay->invalidate();
+    const int need = m_controlsLay->heightForWidth(controlsWidth());
+    m_strip->setFixedHeight(qMax(kStripHeight, need));
+    if (layout()) layout()->activate();
+}
+
+void ThemeEditorDialog::resizeEvent(QResizeEvent* event)
+{
+    QDialog::resizeEvent(event);
+    fitStrip();
 }
 
 void ThemeEditorDialog::applyStyle()

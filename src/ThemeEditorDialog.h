@@ -10,6 +10,7 @@
 class QComboBox;
 class QGridLayout;
 class QHBoxLayout;
+class QLayout;
 class QLabel;
 class QLineEdit;
 class QPushButton;
@@ -18,6 +19,7 @@ class QWidget;
 namespace CreatorDetail {
 class Canvas;
 class Toggle;
+class StripLayout;
 }
 
 // Criador de Temas ("Faixa que muda", aprovado em 2026-09-27). A janela do
@@ -36,6 +38,7 @@ public:
 
 protected:
     void keyPressEvent(QKeyEvent* event) override;
+    void resizeEvent(QResizeEvent* event) override;
 
 private:
     enum Group { Background, Panels, Icons, Sheet, Title, Text, Accent };
@@ -49,6 +52,9 @@ private:
     void pushUndo();
     void undo();
     void setScene(int scene);
+    void fitStrip();
+    int controlsWidth() const;
+    static constexpr int kStripHeight = 118;
 
     // Campos de cor por chave ("appBackground", "iconColor", "panel:<key>:bg"...).
     QString colorOf(const QString& key) const;
@@ -71,6 +77,7 @@ private:
     QWidget* pageImageButton();
 
     static QString groupName(Group g);
+    static QString titleHtml(Group g, const QString& panel);
     static QString panelName(const QString& key);
     static QString onlyPanelText(const QString& key);
 
@@ -100,5 +107,7 @@ private:
     QLabel* m_groupTitle = nullptr;
     QList<QPushButton*> m_pills;
     QWidget* m_controls = nullptr;
-    QHBoxLayout* m_controlsLay = nullptr;
+    CreatorDetail::StripLayout* m_controlsLay = nullptr;
+    QWidget* m_who = nullptr;
+    QWidget* m_strip = nullptr;
 };
