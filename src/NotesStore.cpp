@@ -51,6 +51,7 @@ bool NotesStore::load()
         n.title = o.value(QStringLiteral("title")).toString();
         n.text = o.value(QStringLiteral("text")).toString();
         n.createdAt = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
+        n.updatedAt = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
         if (n.id.isEmpty()) continue;
         m_notes.append(n);
     }
@@ -70,6 +71,7 @@ bool NotesStore::save() const
         if (!n.title.isEmpty()) o.insert(QStringLiteral("title"), n.title);
         o.insert(QStringLiteral("text"), n.text);
         if (n.createdAt > 0) o.insert(QStringLiteral("createdAt"), n.createdAt);
+        if (n.updatedAt > 0) o.insert(QStringLiteral("updatedAt"), n.updatedAt);
         arr.append(o);
     }
     QJsonObject root;
@@ -100,6 +102,7 @@ bool NotesStore::updateNote(const QString& id, const QString& color,
 {
     for (Note& n : m_notes) {
         if (n.id == id) {
+            if (n.title != title || n.text != text) n.updatedAt = QDateTime::currentMSecsSinceEpoch();
             n.color = color;
             n.title = title;
             n.text = text;

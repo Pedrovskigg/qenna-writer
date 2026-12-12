@@ -184,11 +184,20 @@ protected:
     // reorganizacao (mesma logica de "tocar fora" do celular). A entrada e o
     // clique-e-segurar num icone, em ToolbarGroupWidget.
     void mousePressEvent(QMouseEvent *event) override;
+    // Duplo clique num vazio da barra: abre e fecha a Mesa.
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    void enterEvent(QEnterEvent *event) override;
+    void leaveEvent(QEvent *event) override;
     // Clique fora da barra inteira: mesmo efeito, capturado no nivel do app
     // enquanto o modo de edicao esta ligado.
     bool eventFilter(QObject *watched, QEvent *event) override;
 
 signals:
+    // A Mesa (MesaPanel): botão do mouse desceu num vazio da barra (nenhum
+    // botão, rolo ou aba pegou o clique), dois cliques nele, e o mouse em cima.
+    void emptyPressed(const QPoint& globalPos);
+    void emptyDoubleClicked();
+    void hoverChanged(bool on);
     void barSideChanged(Qt::Edge side);
     void barStyleChanged(TopToolbar::BarStyle style);
     void ribbonPlacementChanged(bool floating);

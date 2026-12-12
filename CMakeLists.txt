@@ -514,6 +514,20 @@ qt_add_executable(qenna-writer
     src/LousaActionBar.h
     src/LousaExtras.cpp
     src/LousaExtras.h
+    src/LousaCardIO.cpp
+    src/LousaCardIO.h
+    src/LousaNoteStyle.h
+    src/MesaStore.cpp
+    src/MesaStore.h
+    src/RecentesFeed.cpp
+    src/RecentesFeed.h
+    src/MesaDesk.cpp
+    src/MesaDesk.h
+    src/MesaRecentes.cpp
+    src/MesaRecentes.h
+    src/MesaPanel.cpp
+    src/MesaPanel.h
+    src/MainWindowMesa.cpp
     src/carto/CartoCore.cpp
     src/carto/CartoCore.h
     src/carto/CartoPaint.cpp
@@ -697,6 +711,9 @@ qt_add_executable(qenna-writer
 
 # O Galaxy Maps gera a galáxia e pinta esferas e modelos pixel a pixel: otimizado mesmo no Debug
 set_source_files_properties(src/galaxy/GalaxyBlackHole.cpp src/galaxy/GalaxyCanvasSpace.cpp src/galaxy/GalaxyCore.cpp src/galaxy/GalaxyTexture.cpp src/galaxy/GalaxyNames.cpp src/galaxy/GalaxyModels.cpp src/galaxy/GalaxyStructures.cpp src/galaxy/GalaxyViews.cpp src/galaxy/GalaxyPresets.cpp src/galaxy/GalaxyDoc.cpp src/galaxy/GalaxyCanvas.cpp src/galaxy/GalaxyCanvasArt.cpp src/galaxy/GalaxyCanvasRegions.cpp src/galaxy/GalaxyCanvasTraffic.cpp src/galaxy/GalaxyCanvasTools.cpp src/galaxy/GalaxyWidgets.cpp src/galaxy/GalaxyGlobe.cpp PROPERTIES COMPILE_OPTIONS "-O2")
+
+# A Mesa pinta o veio da madeira pixel a pixel na primeira vez que abre
+set_source_files_properties(src/MesaDesk.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 
 # O planeta do Citadel é pintado pixel a pixel na montagem do tema: otimizado mesmo no Debug, senão trava ~1 s ao trocar de tema
 set_source_files_properties(src/AnimGenresB.cpp PROPERTIES COMPILE_OPTIONS "-O2")

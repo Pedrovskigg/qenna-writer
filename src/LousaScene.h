@@ -31,6 +31,9 @@ public:
     QColor canvasColorForLabels() const { return effectiveCanvasColor(); }
     void setBoardStyle(const QString& style);
     QString boardStyle() const { return m_style; }
+    // A Mesa é uma cena à parte: sem linhas saindo do pin, e o fundo dela não muda
+    // a tinta dos textos soltos da Lousa (que é uma só pra todos os cards).
+    void setDeskMode(bool on) { m_deskMode = on; }
     void refreshBoardLook();           // tema mudou: recalcula a cor e repinta
     void setTiltEnabled(bool on);      // cards meio tortos
     void setSkipBackground(bool skip) { m_skipBackground = skip; }   // exportar sem fundo
@@ -142,6 +145,7 @@ private:
     QString m_selectedConnId;
     bool    m_selectionSignalPending = false;
     bool    m_skipBackground = false;
+    bool    m_deskMode = false;
     QString m_zoneWithContents;      // área marcada com tudo dentro
     QString m_groupZoneId;           // ...que vai junto no arrasto do grupo
     QPointF m_groupZoneOrigin;

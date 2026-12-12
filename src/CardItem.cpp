@@ -437,7 +437,7 @@ CardItem::CardItem(const CanvasCard& data, QGraphicsItem* parent)
         }
         m_textItem->setFont(uiFont(t == QStringLiteral("image") ? 12.5 : 13));
         QTextOption opt;
-        opt.setAlignment(Qt::AlignLeft);
+        opt.setAlignment(isPrint() ? Qt::AlignHCenter : Qt::AlignLeft);
         opt.setWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
         m_textItem->document()->setDefaultTextOption(opt);
         m_textItem->document()->setDocumentMargin(0);
@@ -543,6 +543,7 @@ CardItem::NoteGeo CardItem::noteGeo() const
 QPointF CardItem::anchorPoint() const
 {
     const qreal cx = m_data.width / 2.0;
+    if (isPrint()) return QPointF(cx, m_data.fastener == QStringLiteral("clip") ? -16.0 : 0.0);
     if (!isNoteLike()) return QPointF(cx, 0.0);
     const QString s = noteShape();
     const QString f = m_data.fastener;
@@ -943,6 +944,42 @@ void CardItem::setCardSelected(bool on)
 
 // ── Ações da barra ───────────────────────────────────────────────────────────
 
+void CardItem::setPrintFastener(const QString& fastener)
+{
+    if (!isPrint() || fastener == m_data.fastener) return;
+    emit gestureStarted();
+    prepareGeometryChange();
+    m_data.fastener = fastener;
+    update();
+    emit dataChanged(m_data);
+}
+
+bool CardItem::isTyping() const
+{
+    return m_editingTitle || m_editingText || (m_textItem && m_textItem->hasFocus());
+}
+
+QRectF CardItem::bodyRect() const
+{
+    if (!isNoteLike()) return QRectF();
+    const NoteGeo g = noteGeo();
+    return g.hasBody ? QRectF(0, g.body.top(), m_data.width, m_data.height - g.body.top()) : QRectF();
+}
+
+void CardItem::focusBody(const QPointF* at)
+{
+    if (!isNoteLike() || !m_textItem) return;
+    if (!noteGeo().hasBody) { beginTitleEdit(); return; }
+    m_textItem->setFocus(Qt::MouseFocusReason);
+    QTextCursor cur = m_textItem->textCursor();
+    cur.movePosition(QTextCursor::End);
+    if (at) {
+        const int pos = m_textItem->document()->documentLayout()->hitTest(m_textItem->mapFromParent(*at), Qt::FuzzyHit);
+        if (pos >= 0) cur.setPosition(pos);
+    }
+    m_textItem->setTextCursor(cur);
+}
+
 void CardItem::setCardColor(const QColor& c)
 {
     if (!c.isValid() || c == m_data.color) return;
@@ -1157,7 +1194,7 @@ QPainterPath CardItem::outlinePath() const
     if (m_data.type == QStringLiteral("note")) {
         return foldedPath(w, h, 3.0, kFoldSize);
     }
-    const qreal r = (m_data.type == QStringLiteral("comment")) ? 10.0
+    const qreal r = isPrint() ? 1.5 : (m_data.type == QStringLiteral("comment")) ? 10.0
                   : (m_data.type == QStringLiteral("character")) ? 2.0
                   : 9.0;
     p.addRoundedRect(QRectF(0, 0, w, h), r, r);
@@ -1244,7 +1281,8 @@ void CardItem::applyTextColor()
 {
     if (isTextSymbol()) { applyContentFont(); return; }
     if (!m_textItem) return;
-    const QColor tc = (m_data.type == QStringLiteral("image")) ? QColor(0xc9, 0xc5, 0xbd) : inkColor();
+    const QColor tc = isPrint() ? QColor(0x2f, 0x2a, 0x22)
+                    : (m_data.type == QStringLiteral("image")) ? QColor(0xc9, 0xc5, 0xbd) : inkColor();
     m_textItem->setDefaultTextColor(tc);
 }
 
@@ -1538,6 +1576,29 @@ void CardItem::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*)
         p->drawRoundedRect(r.adjusted(0.5, 0.5, -0.5, -0.5), 3, 3);
         paintPin(p, m_data.color.isValid() ? m_data.color : QColor(0xd9, 0x77, 0x57));
         if (m_selected) paintSelectionRing(p, outlinePath());
+        return;
+    }
+
+    // ── Foto revelada (Mesa): papel branco, foto e a legenda no rodapé ──────
+    if (isPrint()) {
+        QPainterPath paper;
+        paper.addRoundedRect(QRectF(0, 0, w, h), 1.5, 1.5);
+        paintPathShadow(p, paper, 5.0);
+        p->setPen(Qt::NoPen);
+        p->setBrush(QColor(0xfb, 0xf9, 0xf3));
+        p->drawPath(paper);
+        const QRectF ph(kPrintEdge, kPrintEdge, w - kPrintEdge * 2, h - kPrintEdge - kCaptionH);
+        paintCover(p, ph, 1.0);
+        p->setPen(QPen(QColor(0, 0, 0, 50), 1));
+        p->setBrush(Qt::NoBrush);
+        p->drawRect(ph.adjusted(0.5, 0.5, -0.5, -0.5));
+        if (m_textItem && m_textItem->document()->isEmpty() && !m_editingText && (m_hovered || m_selected)) {
+            p->setPen(QColor(0x2f, 0x2a, 0x22, 120));
+            p->setFont(uiFont(12.5, QFont::Normal, true));
+            p->drawText(QRectF(8, h - kCaptionH + 4, w - 16, kCaptionH - 8), Qt::AlignCenter, tr("Legenda"));
+        }
+        paintFastener(p, QColor(0x34, 0xd3, 0x99));
+        if (m_selected) paintSelectionRing(p, paper);
         return;
     }
 
@@ -2006,7 +2067,7 @@ QVariant CardItem::itemChange(GraphicsItemChange change, const QVariant& value)
 
 bool CardItem::isOnPin(const QPointF& p) const
 {
-    if (isSticker()) return false;   // adesivo não tem pin: não liga linha
+    if (isSticker() || !m_linkable) return false;   // adesivo não tem pin; na Mesa nada se liga
     return QLineF(p, anchorPoint()).length() <= 10.0;
 }
 
@@ -2250,6 +2311,9 @@ void CardItem::mouseMoveEvent(QGraphicsSceneMouseEvent* e)
         m_data.width  = qMax(minW, m_pressSize.width()  + d.x());
         m_data.height = qMax(minH, m_pressSize.height() + d.y());
         if (isSketch()) m_data.height = m_data.width * 1.3;   // proporção da folha
+        if (isPrint() && !m_pixmap.isNull())                   // a foto não corta nem estica
+            m_data.height = (m_data.width - kPrintEdge * 2) * m_pixmap.height() / qMax(1, m_pixmap.width())
+                          + kPrintEdge + kCaptionH;
         if (noteShape() == QStringLiteral("strip")) {
             m_data.height = m_pressSize.height();            // a tira só alarga
         } else if (noteShape() == QStringLiteral("round")) {

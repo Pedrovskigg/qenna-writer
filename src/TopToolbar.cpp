@@ -1361,7 +1361,34 @@ void TopToolbar::mousePressEvent(QMouseEvent *event)
         event->accept();
         return;
     }
+    if (!m_editMode && event->button() == Qt::LeftButton && !isVertical()) {
+        emit emptyPressed(event->globalPosition().toPoint());
+        event->accept();
+        return;
+    }
     QWidget::mousePressEvent(event);
+}
+
+void TopToolbar::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    if (!m_editMode && event->button() == Qt::LeftButton && !isVertical()) {
+        emit emptyDoubleClicked();
+        event->accept();
+        return;
+    }
+    QWidget::mouseDoubleClickEvent(event);
+}
+
+void TopToolbar::enterEvent(QEnterEvent *event)
+{
+    QWidget::enterEvent(event);
+    emit hoverChanged(true);
+}
+
+void TopToolbar::leaveEvent(QEvent *event)
+{
+    QWidget::leaveEvent(event);
+    emit hoverChanged(false);
 }
 
 // Filtro no nível do QApplication, instalado SÓ enquanto o modo de edição está

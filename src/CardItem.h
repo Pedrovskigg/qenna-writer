@@ -70,6 +70,19 @@ public:
     void setLocked(bool locked);
     // Esboço: a imagem pronta da folha (PNG em base64) depois de desenhar.
     void setSketchImage(const QString& pngBase64);
+    // Mesa: a nota está deitada, não presa. O pin não puxa linha.
+    void setLinkable(bool on) { m_linkable = on; }
+    // Foto revelada (moldura de papel branco, com durex ou clipe). É a da Mesa; a
+    // foto da Lousa continua na moldura escura com pin.
+    bool isPrint() const { return m_data.type == QStringLiteral("image") && m_data.frame == QStringLiteral("print"); }
+    void setPrintFastener(const QString& fastener);
+    QSize photoPixels() const { return m_pixmap.size(); }
+    QPixmap photo() const { return m_pixmap; }
+    // O corpo de texto da nota está sendo escrito (cursor dentro dele).
+    bool isTyping() const;
+    QRectF bodyRect() const;   // área do texto, em coordenadas do card (vazia = formato sem corpo)
+    void focusBody(const QPointF* at = nullptr);
+    bool onResizeZone(const QPointF& p) const { return isOnResizeZone(p); }
     bool isSticker() const { return m_data.type == QStringLiteral("sticker"); }
     // Esboço: folha desenhada no editor da Lousa (o card mostra a imagem pronta).
     bool isSketch() const { return m_data.type == QStringLiteral("sketch"); }
@@ -101,6 +114,7 @@ public:
     static constexpr qreal kMinH      =  80.0;
     static constexpr qreal kCaptionH  =  30.0; // image: faixa da legenda
     static constexpr qreal kPolaroidFoot = 46.0; // character: nome + papel
+    static constexpr qreal kPrintEdge =  8.0;  // foto revelada: borda branca
     static constexpr qreal kDymoH     =  36.0; // note "dymo": altura da fita
     static qreal radius();
 
@@ -207,6 +221,7 @@ private:
     bool               m_snapping     = false;
     QColor             m_snapColor;
     bool               m_draggingPin  = false;
+    bool               m_linkable     = true;
 
     qreal   m_scrollOffset    = 0.0;
     bool    m_dragging        = false;

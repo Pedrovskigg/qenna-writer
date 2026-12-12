@@ -176,6 +176,8 @@
 #include "MemoryAddPopup.h"
 #include "QuickSavePopup.h"
 #include "LousaPanel.h"
+#include "MesaPanel.h"
+#include "RecentesFeed.h"
 #include "carto/CartoPanel.h"
 #include "carto/CartoExplore.h"
 #include "TimelinePanel.h"
@@ -3995,6 +3997,7 @@ void MainWindow::setupEditor()
     connect(miraShortcut, &QShortcut::activated, this, [this]() {
         if (aiChatPanel && AiGate::enabled()) aiChatPanel->togglePanel();
     });
+    setupMesa();   // F10 e o puxão da barra
     auto* readerPreviewShortcut = new QShortcut(QKeySequence(Qt::Key_F8), this);
     connect(readerPreviewShortcut, &QShortcut::activated, this, [this]() { openReaderPreview(QString()); });
 
@@ -4067,49 +4070,7 @@ void MainWindow::setupEditor()
             projectDrawerPanel->raise();
             leftBar->setActiveFixedAction(LeftBar::Info);
         } else if (action == LeftBar::Whiteboard) {
-            if (!lousaPanel) {
-                lousaPanel = new LousaPanel(this);
-                connect(lousaPanel, &LousaPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("lousa")); });
-                connect(lousaPanel, &LousaPanel::closeRequested, this, [this]() {
-                    leftBar->clearSelection();
-                });
-                connect(lousaPanel, &LousaPanel::createTimelineEventRequested, this,
-                        [this](const QString& title, const QString& description) {
-                    auto* panel = ensureTimelinePanel();
-                    panel->show();
-                    panel->raise();
-                    panel->activateWindow();
-                    if (leftBar) leftBar->setActiveFixedAction(LeftBar::Timeline);
-                    panel->promptNewEvent(description, QString(), title, QStringLiteral("lousa"));
-                });
-                connect(lousaPanel, &LousaPanel::openDocKeyRequested, this, [this](const QString& key) {
-                    // O card "abrir" leva o documento/capítulo pro editor e
-                    // traz a janela principal pra frente.
-                    openDocKeyInEditor(key);
-                    raise();
-                    activateWindow();
-                });
-                lousaPanel->setHtmlProvider([this](const QString& key) -> QString {
-                    if (docCache && docCache->has(key)) return docCache->get(key);
-                    if (!projectModel) return QString();
-                    if (key.startsWith(QStringLiteral("ch:"))) {
-                        const Chapter* ch = projectModel->findChapter(key.section(QLatin1Char(':'), -1));
-                        return ch ? chapterHtmlForEdit(ch) : QString();
-                    }
-                    if (key.startsWith(QStringLiteral("it:")))
-                        if (const DrawerItem* it = projectModel->findDrawerItem(key.mid(3)))
-                            return it->html;
-                    return QString();
-                });
-                lousaPanel->setProjectModel(projectModel);
-                lousaPanel->setElementsStore(elementsStore);
-                // Dicas da Lousa: viu até o fim ou pulou, não voltam (a Ajuda religa).
-                connect(lousaPanel, &LousaPanel::tipsFinished, this, [this](bool) {
-                    markToolTipsSeen(QStringLiteral("lousa"));
-                });
-                if (!projectRoot.isEmpty())
-                    lousaPanel->setProjectRoot(projectRoot);
-            }
+            ensureLousaPanel();
             if (lousaPanel->isVisible()) {
                 lousaPanel->hide();
                 leftBar->clearSelection();
@@ -6126,6 +6087,7 @@ void MainWindow::navigateAdjacentChapter(int dir)
 
 void MainWindow::setReadMode(bool enabled)
 {
+    if (mesaPanel) mesaPanel->snapClosed();   // a barra vai sumir ou voltar
     readModeEnabled = enabled;
     // Preferencia, nao estado de sessao: o modo focado fica ligado ate o usuario
     // desligar, inclusive entre aberturas do app.
@@ -6555,6 +6517,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     if (cartoPanel) cartoPanel->flushPending();
     if (criadorWindow) criadorWindow->flushGalaxy();
     if (worldStore) worldStore->flush();
+    flushMesa();
     if (!projectSaver) {
         QMainWindow::closeEvent(event);
         return;
@@ -6613,6 +6576,7 @@ constexpr int kChromeFadeMs = 160;
 // sozinho no meio da tela.
 bool MainWindow::chromeBusy() const
 {
+    if (mesaPanel && mesaPanel->isOut()) return true;   // a barra é quem segura a Mesa
     // Cobre menus de QToolButton, o seletor de fonte e qualquer popup nativo,
     // sem precisar enumerar um por um.
     if (QApplication::activePopupWidget()) return true;
@@ -7855,6 +7819,7 @@ void MainWindow::applyProjectRoot(const QString& root)
     if (m_elementSheet) m_elementSheet->reject();
     if (quickSavePopup) quickSavePopup->hide();
     if (drawerQuickPopup) drawerQuickPopup->hide();
+    unloadMesa();   // grava a do projeto que sai, antes de os stores trocarem
     projectRoot = root;
     QString err;
     ProjectStorage::ensureProjectDirs(root, &err);
@@ -7966,6 +7931,7 @@ void MainWindow::applyProjectRoot(const QString& root)
             });
         }
     }
+    loadMesa();   // por último: os Recentes leem os stores já carregados
     // Atualiza o título com o nome da pasta do projeto.
     const QString name = QDir(root).dirName();
     baseWindowTitle = name.isEmpty() ? tr("Qenna Writer") : tr("Qenna Writer — %1").arg(name);
@@ -8839,6 +8805,7 @@ void MainWindow::launchDownloadedInstaller(const QString& destPath)
     // autosave ainda não tinha gravado se perdia no update. Mesmo salvamento
     // do fechamento normal; se falhar, não fecha o app.
     if (worldStore) worldStore->flush();
+    flushMesa();
     if (projectSaver) {
         if (editorHost) editorHost->syncEditorToCache();
         if ((projectSaver->hasDirtyContent() || projectSaver->isSaving())
@@ -10154,6 +10121,7 @@ void MainWindow::relayoutChrome()
     positionReminderToast();
     if (m_updateToast && m_updateToast->isVisible()) positionUpdateToast();
     if (readModeEnabled) positionReadModeHotzones();
+    if (mesaPanel) mesaPanel->syncGeometry();   // barra escondida: o holder não avisou
     // RefMenuPanel: drag/resize livres. O showEvent dele já mantém dentro do pai
     // quando reaberto, e a geometria persiste em QSettings.
 }
@@ -10303,10 +10271,13 @@ void MainWindow::syncRibbonPageCenter()
 void MainWindow::layoutToolbarHolder()
 {
     if (!toolbarHolder) return;
+    // Com a Mesa puxada, a barra está lá embaixo com ela.
+    const int mesaY = mesaPanel ? mesaPanel->barOffset() : 0;
     if (toolbar && toolbar->isVertical()) {
         toolbar->setClassicSpan(0, -1);   // largura de barra deitada não vale de pé
         const int w = toolbarHolder->sizeHint().width();
         toolbarHolder->setGeometry(width() - w, 0, w, height());
+        if (mesaPanel) mesaPanel->syncGeometry();
     } else {
         // O holder acompanha a LARGURA DA BARRA, nao a da janela. Enquanto a
         // barra ocupava a tela toda os dois coincidiam; depois que ela virou uma
@@ -10341,7 +10312,8 @@ void MainWindow::layoutToolbarHolder()
                 cx = editor->mapTo(this, QPoint(editor->width() / 2, 0)).x();
             toolbar->setClassicSpan(width(), cx);
             toolbar->updateGeometry();
-            toolbarHolder->setGeometry(0, 0, width(), toolbarHolder->sizeHint().height());
+            toolbarHolder->setGeometry(0, mesaY, width(), toolbarHolder->sizeHint().height());
+            if (mesaPanel) mesaPanel->syncGeometry();
             return;
         }
         toolbar->setClassicSpan(toolbar->ribbonActive() ? 0 : floatingWidth(0), -1);
@@ -10362,7 +10334,8 @@ void MainWindow::layoutToolbarHolder()
             toolbar->setRibbonTargetWidth(width());
             syncRibbonPageCenter();
             toolbar->updateGeometry();
-            toolbarHolder->setGeometry(0, 0, width(), toolbarHolder->sizeHint().height());
+            toolbarHolder->setGeometry(0, mesaY, width(), toolbarHolder->sizeHint().height());
+            if (mesaPanel) mesaPanel->syncGeometry();
             return;
         }
         toolbar->updateGeometry();
@@ -10376,7 +10349,8 @@ void MainWindow::layoutToolbarHolder()
         if (editor && editor->isVisible() && editor->width() > 0)
             centerX = editor->mapTo(this, QPoint(editor->width() / 2, 0)).x();
         const int x = qBound(0, centerX - w / 2, qMax(0, width() - w));
-        toolbarHolder->setGeometry(x, 0, w, hint.height());
+        toolbarHolder->setGeometry(x, mesaY, w, hint.height());
+        if (mesaPanel) mesaPanel->syncGeometry();
     }
 }
 
@@ -12017,6 +11991,62 @@ OutlinePanel* MainWindow::ensureOutlinePanel()
     return outlinePanel;
 }
 
+LousaPanel* MainWindow::ensureLousaPanel()
+{
+    if (!lousaPanel) {
+        lousaPanel = new LousaPanel(this);
+        connect(lousaPanel, &LousaPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("lousa")); });
+        connect(lousaPanel, &LousaPanel::closeRequested, this, [this]() {
+            leftBar->clearSelection();
+        });
+        connect(lousaPanel, &LousaPanel::createTimelineEventRequested, this,
+                [this](const QString& title, const QString& description) {
+            auto* panel = ensureTimelinePanel();
+            panel->show();
+            panel->raise();
+            panel->activateWindow();
+            if (leftBar) leftBar->setActiveFixedAction(LeftBar::Timeline);
+            panel->promptNewEvent(description, QString(), title, QStringLiteral("lousa"));
+        });
+        connect(lousaPanel, &LousaPanel::openDocKeyRequested, this, [this](const QString& key) {
+            // O card "abrir" leva o documento/capítulo pro editor e
+            // traz a janela principal pra frente.
+            openDocKeyInEditor(key);
+            raise();
+            activateWindow();
+        });
+        lousaPanel->setHtmlProvider([this](const QString& key) -> QString {
+            if (docCache && docCache->has(key)) return docCache->get(key);
+            if (!projectModel) return QString();
+            if (key.startsWith(QStringLiteral("ch:"))) {
+                const Chapter* ch = projectModel->findChapter(key.section(QLatin1Char(':'), -1));
+                return ch ? chapterHtmlForEdit(ch) : QString();
+            }
+            if (key.startsWith(QStringLiteral("it:")))
+                if (const DrawerItem* it = projectModel->findDrawerItem(key.mid(3)))
+                    return it->html;
+            return QString();
+        });
+        lousaPanel->setProjectModel(projectModel);
+        lousaPanel->setElementsStore(elementsStore);
+        // Dicas da Lousa: viu até o fim ou pulou, não voltam (a Ajuda religa).
+        connect(lousaPanel, &LousaPanel::tipsFinished, this, [this](bool) {
+            markToolTipsSeen(QStringLiteral("lousa"));
+        });
+        if (!projectRoot.isEmpty())
+            lousaPanel->setProjectRoot(projectRoot);
+        // Recentes: post-it novo, e o texto dele quando muda.
+        connect(lousaPanel, &LousaPanel::cardCreated, this, [this](const QString& id) {
+            if (recentesFeed) recentesFeed->logLousa(id, lousaPanel->activeBoardId(), lousaPanel->cardText(id));
+        });
+        connect(lousaPanel, &LousaPanel::boardSaved, this, [this]() {
+            if (recentesFeed) recentesFeed->refreshLogged(QStringLiteral("lousa"), lousaPanel->activeBoardId(),
+                                                          [this](const QString& id) { return lousaPanel->cardText(id); });
+        });
+    }
+    return lousaPanel;
+}
+
 TimelinePanel* MainWindow::ensureTimelinePanel()
 {
     if (!timelinePanel) {
@@ -12063,6 +12093,14 @@ TimelinePanel* MainWindow::ensureTimelinePanel()
         }
         if (!projectRoot.isEmpty())
             timelinePanel->setProjectRoot(projectRoot);
+        // Recentes: evento novo, e o título dele quando muda (ligado só depois de carregar).
+        connect(timelinePanel, &TimelinePanel::eventCreated, this, [this](const QString& id, const QString& title) {
+            if (recentesFeed) recentesFeed->logEvent(id, title);
+        });
+        connect(timelinePanel, &TimelinePanel::saved, this, [this]() {
+            if (recentesFeed) recentesFeed->refreshLogged(QStringLiteral("event"), QString(),
+                                                          [this](const QString& id) { return timelinePanel->eventTitle(id); });
+        });
     }
     return timelinePanel;
 }

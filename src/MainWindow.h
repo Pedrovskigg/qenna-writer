@@ -100,6 +100,9 @@ class RemindersStore;
 class RemindersPanel;
 class GroupsPanel;
 class LousaPanel;
+class MesaPanel;
+class RecentesFeed;
+struct RecentItem;
 struct Chapter;
 class OutlinePanel;
 class TimelinePanel;
@@ -457,6 +460,12 @@ private:
     // Edição vinda do Pensário: altera o HTML autoritativo, nunca apenas a
     // cópia em DialogueStore, e então reanalisa o capítulo afetado. — Mira
     void editDialogueFromPensario(const DialogueStore::Dialogue& dialogue, const QString& replacement);
+    void setupMesa();
+    void loadMesa();
+    void unloadMesa();
+    void flushMesa();
+    void openRecentItem(const RecentItem& item);
+    LousaPanel* ensureLousaPanel();
     TimelinePanel* ensureTimelinePanel();  // cria o painel (lazy) e devolve
     OutlinePanel* ensureOutlinePanel();    // idem, pro Outline Mode
     // Cria (lazy) e devolve a janela do Criador de Mundos, já com as duas
@@ -760,6 +769,9 @@ private:
     bool m_backupFailWarnedThisSession = false;
     GroupsPanel *groupsPanel = nullptr;
     LousaPanel *lousaPanel = nullptr;
+    // A Mesa e a lista de Recentes (MainWindowMesa.cpp).
+    MesaPanel *mesaPanel = nullptr;
+    RecentesFeed *recentesFeed = nullptr;
     carto::Panel *cartoPanel = nullptr;   // o Mapa (gerador de mundos)
     TimelinePanel *timelinePanel = nullptr;
     OutlinePanel *outlinePanel = nullptr;

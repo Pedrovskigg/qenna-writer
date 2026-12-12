@@ -86,6 +86,8 @@ public:
     void setGlossaryPopup(GlossaryAddPopup* popup);
     // Abre o Pensário na aba Glossário, rolado até o termo (ficha do editor).
     void openGlossaryTerm(const QString& entryId);
+    // Abre a nota pra editar, com o Pensário na aba de notas. false = apagada.
+    bool openNote(const QString& id);
     // O texto do livro mudou: a contagem de cada termo pode ter mudado.
     void glossaryTextChanged();
     // Chamado pelo MainWindow toda vez que o capítulo/cena aberto no editor

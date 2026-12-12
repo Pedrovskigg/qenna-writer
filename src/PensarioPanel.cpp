@@ -698,6 +698,20 @@ void PensarioPanel::openMapPanel()
     m_mapPanel->togglePanel();
 }
 
+bool PensarioPanel::openNote(const QString& id)
+{
+    if (!m_notesStore) return false;
+    for (const NotesStore::Note& n : m_notesStore->notes()) {
+        if (n.id != id) continue;
+        selectTab(Tab::Notes);
+        openPanel();
+        raise();
+        openNoteEditById(id);
+        return true;
+    }
+    return false;
+}
+
 void PensarioPanel::openNoteEditById(const QString& id)
 {
     if (!m_notesStore) return;

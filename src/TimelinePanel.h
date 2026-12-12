@@ -82,6 +82,7 @@ public:
                                const QString& laneId);
     // Seleciona o evento (quem chama mostra o painel).
     void revealEvent(const QString& id);
+    QString eventTitle(const QString& id) const;   // nulo = apagado (Recentes)
 
     // Capítulo/cena aberto no editor — selo "✎" na régua e manuscrito padrão.
     void setEditorLocation(const QString& manuscriptId, const QString& chapterId, int sceneIndex);
@@ -103,6 +104,8 @@ signals:
     // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
     void tipsRequested();
     void closeRequested();
+    void eventCreated(const QString& id, const QString& title);   // Recentes
+    void saved() const;
     void exportEventAsDoc(TimelineEvent data);
     // "Abrir no editor" do painel lateral. textPos >= 0 = posiciona o cursor.
     void openInEditorRequested(const QString& manuscriptId, const QString& chapterId,

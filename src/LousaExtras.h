@@ -113,6 +113,10 @@ struct Choice {
 // Abre o balão junto do ponto; chama onChange a cada escolha (pré-visualiza no quadro).
 void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
            const std::function<void(const Choice&)>& onChange);
+// O mesmo balão pra Mesa: os três tampos dela vêm na frente dos fundos da Lousa,
+// e a inclinação e o minimapa (que são da Lousa) ficam de fora.
+void popupDesk(QWidget* parent, const QPoint& globalPos, const Choice& current,
+               const std::function<void(const Choice&)>& onChange);
 } // namespace LousaBoardLook
 
 // H · Exportar como imagem, escolhendo o pedaço e vendo antes.

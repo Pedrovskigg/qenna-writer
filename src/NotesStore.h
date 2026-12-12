@@ -16,6 +16,7 @@ public:
         QString title;
         QString text;
         qint64 createdAt = 0; // epoch ms
+        qint64 updatedAt = 0; // última edição (3.2; 0 = nunca editada depois dela)
     };
 
     explicit NotesStore(QObject* parent = nullptr);

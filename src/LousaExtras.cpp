@@ -5,6 +5,7 @@
 #include "IconUtils.h"
 #include "LousaScene.h"
 #include "LousaView.h"
+#include "MesaDesk.h"
 #include "Theme.h"
 
 #include <QApplication>
@@ -597,6 +598,21 @@ namespace LousaBoardLook {
 
 static QPixmap stylePreview(const QString& style, const QColor& custom)
 {
+    if (MesaSurface::isOwn(style)) {
+        QPixmap px(128, 84);
+        px.setDevicePixelRatio(2.0);
+        px.fill(Qt::transparent);
+        QPainter p(&px);
+        p.setRenderHint(QPainter::Antialiasing);
+        QPainterPath clip; clip.addRoundedRect(QRectF(0.5, 0.5, 63, 41), 5, 5);
+        p.setClipPath(clip);
+        p.drawPixmap(0, 0, MesaSurface::preview(style, QSize(64, 42), 2.0));
+        p.setClipping(false);
+        p.setPen(QPen(QColor(Theme::panelBorder()), 1));
+        p.setBrush(Qt::NoBrush);
+        p.drawRoundedRect(QRectF(0.5, 0.5, 63, 41), 5, 5);
+        return px;
+    }
     const QColor themeBg(Theme::appBackground());
     const QColor bg = styleColor(style, custom, themeBg);
     QPixmap px(128, 84);
@@ -635,8 +651,8 @@ static QPixmap stylePreview(const QString& style, const QColor& custom)
     return px;
 }
 
-void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
-           const std::function<void(const Choice&)>& onChange)
+static void popupImpl(QWidget* parent, const QPoint& globalPos, const Choice& current,
+                      const std::function<void(const Choice&)>& onChange, bool desk)
 {
     QWidget* panel = nullptr;
     QDialog* dlg = makePopup(parent, &panel, QStringLiteral("lousaLookPanel"));
@@ -652,8 +668,14 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
 
     auto state = std::make_shared<Choice>(current);
 
-    section(QCoreApplication::translate("LousaBoardLook", "FUNDO"));
+    section(desk ? QCoreApplication::translate("LousaBoardLook", "TAMPO")
+                 : QCoreApplication::translate("LousaBoardLook", "FUNDO"));
     struct S { const char* id; const char* label; };
+    static const S kDesk[] = {
+        { "wood", QT_TRANSLATE_NOOP("LousaBoardLook", "Madeira") },
+        { "theme", QT_TRANSLATE_NOOP("LousaBoardLook", "Cor do tema") },
+        { "leather", QT_TRANSLATE_NOOP("LousaBoardLook", "Couro") },
+    };
     static const S kStyles[] = {
         { "dots", QT_TRANSLATE_NOOP("LousaBoardLook", "Pontos") },
         { "grid", QT_TRANSLATE_NOOP("LousaBoardLook", "Grade") },
@@ -666,7 +688,10 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
     grid->setSpacing(6);
     QList<QToolButton*> tiles;
     int i = 0;
-    for (const S& s : kStyles) {
+    QVector<S> styles;
+    if (desk) for (const S& s : kDesk) styles << s;
+    for (const S& s : kStyles) styles << s;
+    for (const S& s : styles) {
         auto* b = new QToolButton(panel);
         b->setObjectName(QStringLiteral("lousaLookTile"));
         b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
@@ -715,10 +740,9 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
         customPill->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     };
     refreshCustomIcon();
-    auto refreshTiles = [&tiles, state]() {
-        static const char* ids[] = { "dots", "grid", "lines", "plain", "cork", "whiteboard" };
+    auto refreshTiles = [&tiles, &styles, state]() {
         for (int k = 0; k < tiles.size(); ++k)
-            tiles[k]->setIcon(QIcon(stylePreview(QString::fromLatin1(ids[k]), state->color)));
+            tiles[k]->setIcon(QIcon(stylePreview(QString::fromLatin1(styles[k].id), state->color)));
     };
     QObject::connect(themePill, &QToolButton::clicked, dlg, [=]() {
         themePill->setChecked(true);
@@ -743,6 +767,7 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
     colorRow->addStretch(1);
     v->addLayout(colorRow);
 
+    if (!desk) {
     section(QCoreApplication::translate("LousaBoardLook", "CARDS"));
     auto* tilt = new QCheckBox(QCoreApplication::translate("LousaBoardLook", "Meio tortos, como presos num quadro"), panel);
     tilt->setChecked(current.tilt);
@@ -752,8 +777,9 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
     mini->setChecked(current.minimap);
     QObject::connect(mini, &QCheckBox::toggled, dlg, [state, onChange](bool on) { state->minimap = on; onChange(*state); });
     v->addWidget(mini);
+    }
 
-    placePopup(dlg, globalPos, QSize(300, 380));
+    placePopup(dlg, globalPos, desk ? QSize(300, 372) : QSize(300, 380));
     dlg->exec();
     dlg->deleteLater();
 
@@ -763,9 +789,26 @@ void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
                                                  QCoreApplication::translate("LousaBoardLook", "Cor do fundo"));
         if (nc.isValid()) {
             state->color = nc;
+            // Madeira, couro, cortiça e lousa branca têm a cor delas: escolher
+            // outra é pedir o tampo liso naquela cor.
+            if (desk && (MesaSurface::isOwn(state->style) || state->style == QStringLiteral("cork")
+                         || state->style == QStringLiteral("whiteboard")))
+                state->style = QStringLiteral("plain");
             onChange(*state);
         }
     }
+}
+
+void popup(QWidget* parent, const QPoint& globalPos, const Choice& current,
+           const std::function<void(const Choice&)>& onChange)
+{
+    popupImpl(parent, globalPos, current, onChange, false);
+}
+
+void popupDesk(QWidget* parent, const QPoint& globalPos, const Choice& current,
+               const std::function<void(const Choice&)>& onChange)
+{
+    popupImpl(parent, globalPos, current, onChange, true);
 }
 
 } // namespace LousaBoardLook

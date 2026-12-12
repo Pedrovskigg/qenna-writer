@@ -64,6 +64,14 @@ public:
     // Seletor com miniatura de cada lousa. Devolve o id ("" = cancelou).
     QString pickBoard(QWidget* parent, const QPoint& globalPos) const;
 
+    // A Mesa: a nota chega no meio da vista (devolve o id) e pode voltar. E o
+    // texto de um card, pros Recentes (nulo = não está mais nesta lousa).
+    QString receiveCard(CanvasCard card);
+    void    takeBack(const QString& cardId);
+    QString cardText(const QString& cardId) const;
+    // Abre a lousa certa, seleciona o card e centraliza nele.
+    void    revealCard(const QString& boardId, const QString& cardId);
+
     // Dicas da Lousa (07/12/2026, Tutorial Lab 3): os balões que explicam a
     // Lousa na primeira vez que ela abre. Quem decide se é hora é a MainWindow.
     void startTips();
@@ -73,6 +81,8 @@ signals:
     // O "?" do cabeçalho: o passo a passo deste painel (10/12/2026).
     void tipsRequested();
     void closeRequested();
+    void cardCreated(const QString& cardId);   // nota nova (Recentes)
+    void boardSaved() const;
     // Pedido para criar um evento na Timeline a partir de um card de texto.
     void createTimelineEventRequested(const QString& title, const QString& description);
     // Abrir um documento/capítulo no editor (DocCache::itemKey / chapterKey).
@@ -262,6 +272,7 @@ private:
     QList<BoardState>      m_redo;
     QHash<QString, QString> m_contentStore;  // image content fora dos snapshots
     bool                   m_loading = false;
+    QString                m_arrived;        // nota que veio da Mesa com a Lousa fechada
 
     QList<CanvasCard> m_stash;
 

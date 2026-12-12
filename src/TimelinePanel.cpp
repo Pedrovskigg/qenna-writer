@@ -710,6 +710,7 @@ QString TimelinePanel::commitEvent(TimelineEvent e, const QPointF& scenePos)
     m_scene->relayout();
     save();
     refreshNewUi();
+    emit eventCreated(e.id, e.title);
     return e.id;
 }
 
@@ -3285,6 +3286,13 @@ void TimelinePanel::keyPressEvent(QKeyEvent* event)
         if (fillOpen()) { setFillOpen(false); return; }
     }
     QWidget::keyPressEvent(event);
+}
+
+QString TimelinePanel::eventTitle(const QString& id) const
+{
+    const TimelineEvent* e = liveEvent(id);
+    if (!e) return QString();
+    return e->title.isNull() ? QStringLiteral("") : e->title;
 }
 
 const TimelineEvent* TimelinePanel::liveEvent(const QString& id) const

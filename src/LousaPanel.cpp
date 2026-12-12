@@ -10,6 +10,8 @@
 #include "ElementsStore.h"
 #include "IconUtils.h"
 #include "LousaActionBar.h"
+#include "LousaCardIO.h"
+#include "LousaNoteStyle.h"
 #include "LousaExtras.h"
 #include "LousaScene.h"
 #include "LousaDock.h"
@@ -1015,7 +1017,72 @@ CardItem* LousaPanel::placeCard(const CanvasCard& c)
     m_scene->selectOnlyCard(item);
     refreshEmptyState();
     scheduleTrayRefresh();
+    if (c.type == QStringLiteral("note") || c.type == QStringLiteral("text") || c.type == QStringLiteral("comment"))
+        emit cardCreated(c.id);
     return item;
+}
+
+QString LousaPanel::receiveCard(CanvasCard c)
+{
+    if (!m_scene || m_projectRoot.isEmpty()) return QString();
+    pushUndo();
+    c.id = QUuid::createUuid().toString(QUuid::WithoutBraces);   // a original pode voltar pra Mesa
+    if (c.fastener == QStringLiteral("none")) c.fastener.clear();   // na parede precisa de pin
+    if (c.type == QStringLiteral("image") && c.frame == QStringLiteral("print")) {
+        c.frame.clear();                                             // a moldura das fotos da Lousa
+        c.fastener.clear();
+    }
+    const QPointF at = viewCenter();
+    // Várias seguidas não ficam uma em cima da outra.
+    qreal shift = 0;
+    auto taken = [&](const QPointF& p) {
+        for (CardItem* it : m_scene->cardItems())
+            if (QLineF(it->pos(), p).length() < 12) return true;
+        return false;
+    };
+    const QPointF base(at.x() - c.width / 2.0, at.y() - c.height / 2.0);
+    while (shift < 600 && taken(base + QPointF(shift, shift))) shift += 28;
+    c.x = base.x() + shift;
+    c.y = base.y() + shift;
+    placeCard(c);
+    save();
+    // Com a Lousa fechada não dá pra saber o meio da vista: quando ela abrir,
+    // abre mostrando a nota que chegou.
+    m_arrived = isVisible() ? QString() : c.id;
+    return c.id;
+}
+
+void LousaPanel::takeBack(const QString& id)
+{
+    if (!m_scene || !m_scene->findCard(id)) return;
+    pushUndo();
+    m_scene->removeCard(id);
+    refreshEmptyState();
+    scheduleTrayRefresh();
+    save();
+}
+
+QString LousaPanel::cardText(const QString& id) const
+{
+    auto textOf = [](const CanvasCard& c) {
+        const QString t = c.title.trimmed(), b = c.content.trimmed();
+        const QString s = t.isEmpty() ? b : b.isEmpty() ? t : t + QStringLiteral(": ") + b;
+        return s.isNull() ? QStringLiteral("") : s;
+    };
+    if (m_scene) if (CardItem* it = m_scene->findCard(id)) return textOf(it->cardData());
+    for (const CanvasCard& c : m_stash) if (c.id == id) return textOf(c);
+    return QString();
+}
+
+void LousaPanel::revealCard(const QString& boardId, const QString& cardId)
+{
+    if (!boardId.isEmpty() && boardId != m_activeBoardId) switchToBoard(boardId);
+    QTimer::singleShot(0, this, [this, cardId]() {
+        CardItem* it = m_scene ? m_scene->findCard(cardId) : nullptr;
+        if (!it) return;
+        m_scene->selectOnlyCard(it);
+        m_view->centerOn(it->sceneBoundingRect().center());
+    });
 }
 
 void LousaPanel::setInkMode(bool on)
@@ -1203,33 +1270,19 @@ void LousaPanel::createImage()
 void LousaPanel::createImageCard(const QImage& src, const QPointF* at)
 {
     if (!m_scene || src.isNull()) return;
-    QImage img = src;
-    if (img.width() > 900 || img.height() > 900)
-        img = img.scaled(900, 900, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-    if (img.hasAlphaChannel()) {
-        // JPEG não tem transparência: o que for transparente vira papel claro, não preto.
-        QImage flat(img.size(), QImage::Format_RGB32);
-        flat.fill(QColor(0xf3, 0xef, 0xe6));
-        QPainter fp(&flat);
-        fp.drawImage(0, 0, img);
-        fp.end();
-        img = flat;
-    }
-    QByteArray ba;
-    QBuffer buf(&ba);
-    buf.open(QIODevice::WriteOnly);
-    img.save(&buf, "JPEG", 82);
+    QSize px;
+    const QString data = LousaCardIO::encodePhoto(src, &px);
     pushUndo();
     CanvasCard c = nextCardData(QStringLiteral("image"));
     // A moldura acompanha a proporção da foto (a legenda fica embaixo).
     const qreal photoW = c.width - 14.0;
-    const qreal photoH = qBound(90.0, photoW * img.height() / qMax(1, img.width()), 340.0);
+    const qreal photoH = qBound(90.0, photoW * px.height() / qMax(1, px.width()), 340.0);
     c.height = photoH + 7.0 + CardItem::kCaptionH;
     if (at) {
         c.x = at->x() - c.width / 2.0;
         c.y = at->y() - c.height / 2.0;
     }
-    c.content = QString::fromLatin1(ba.toBase64());
+    c.content = data;
     placeCard(c);
     save();
 }
@@ -1590,28 +1643,40 @@ void LousaPanel::showStickerPicker()
 void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
 {
     if (!card || !m_scene) return;
+    LousaNoteStyle::popup(this, card, globalPos, QStringLiteral("lousa"), true);
+    m_scene->refreshZoneCounts();
+    save();
+    scheduleActionBar();
+}
+
+// A folha de estilo do post-it, usada pela Lousa e pela Mesa (LousaNoteStyle.h).
+void LousaNoteStyle::popup(QWidget* parent, CardItem* card, const QPoint& globalPos,
+                           const QString& settingsGroup, bool withPin)
+{
+    if (!card) return;
     QWidget* panel = nullptr;
-    std::unique_ptr<QDialog> dlg(makePopupDialog(this, &panel, QStringLiteral("lousaStylePanel")));
+    std::unique_ptr<QDialog> dlg(makePopupDialog(parent, &panel, QStringLiteral("lousaStylePanel")));
     QDialog* d = dlg.get();
     auto* pl = new QVBoxLayout(panel);
     pl->setContentsMargins(14, 12, 14, 12);
     pl->setSpacing(8);
-    const qreal dpr = devicePixelRatioF();
+    const qreal dpr = parent->devicePixelRatioF();
     const bool isNote = card->cardData().type == QStringLiteral("note");
 
     struct Opt { QString key; QString label; };
     const QList<Opt> shapes = {
-        { QString(), tr("Quadrado") }, { QStringLiteral("index"), tr("Ficha pautada") },
-        { QStringLiteral("strip"), tr("Tira") }, { QStringLiteral("round"), tr("Redondo") },
-        { QStringLiteral("tag"), tr("Etiqueta") }, { QStringLiteral("torn"), tr("Folha arrancada") },
-        { QStringLiteral("pinked"), tr("Picotado") }, { QStringLiteral("dymo"), tr("Fita rotuladora") } };
-    const QList<Opt> fasteners = {
-        { QString(), tr("Pin") }, { QStringLiteral("tape"), tr("Fita adesiva") },
-        { QStringLiteral("clip"), tr("Clipe") }, { QStringLiteral("staple"), tr("Grampo") },
-        { QStringLiteral("none"), tr("Nada") } };
+        { QString(), LousaPanel::tr("Quadrado") }, { QStringLiteral("index"), LousaPanel::tr("Ficha pautada") },
+        { QStringLiteral("strip"), LousaPanel::tr("Tira") }, { QStringLiteral("round"), LousaPanel::tr("Redondo") },
+        { QStringLiteral("tag"), LousaPanel::tr("Etiqueta") }, { QStringLiteral("torn"), LousaPanel::tr("Folha arrancada") },
+        { QStringLiteral("pinked"), LousaPanel::tr("Picotado") }, { QStringLiteral("dymo"), LousaPanel::tr("Fita rotuladora") } };
+    QList<Opt> fasteners = {
+        { QString(), LousaPanel::tr("Pin") }, { QStringLiteral("tape"), LousaPanel::tr("Fita adesiva") },
+        { QStringLiteral("clip"), LousaPanel::tr("Clipe") }, { QStringLiteral("staple"), LousaPanel::tr("Grampo") },
+        { QStringLiteral("none"), LousaPanel::tr("Nada") } };
+    if (!withPin) fasteners.removeFirst();   // na Mesa a nota está deitada: pin não faz sentido
     const QList<Opt> frames = {
-        { QString(), tr("Nenhuma") }, { QStringLiteral("pen"), tr("Caneta") },
-        { QStringLiteral("cut"), tr("Recorte") }, { QStringLiteral("corners"), tr("Cantoneiras") } };
+        { QString(), LousaPanel::tr("Nenhuma") }, { QStringLiteral("pen"), LousaPanel::tr("Caneta") },
+        { QStringLiteral("cut"), LousaPanel::tr("Recorte") }, { QStringLiteral("corners"), LousaPanel::tr("Cantoneiras") } };
     const QList<QColor> palette = {
         QColor(QStringLiteral("#f6d06a")), QColor(QStringLiteral("#f39a95")), QColor(QStringLiteral("#6dd3ac")),
         QColor(QStringLiteral("#b49cf5")), QColor(QStringLiteral("#8fc3f0")), QColor(QStringLiteral("#f4a96a")),
@@ -1636,11 +1701,11 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
         }
         pl->addWidget(gw);
     };
-    section(tr("FORMATO"), shapes, 4, QSize(68, 58), shapeBtns);
-    section(tr("PRESO COM"), fasteners, 5, QSize(53, 58), fastBtns);
-    section(tr("BORDA"), frames, 4, QSize(68, 58), frameBtns);
+    section(LousaPanel::tr("FORMATO"), shapes, 4, QSize(68, 58), shapeBtns);
+    section(LousaPanel::tr("PRESO COM"), fasteners, 5, QSize(53, 58), fastBtns);
+    section(LousaPanel::tr("BORDA"), frames, 4, QSize(68, 58), frameBtns);
 
-    auto* colorLbl = new QLabel(tr("COR"), panel);
+    auto* colorLbl = new QLabel(LousaPanel::tr("COR"), panel);
     colorLbl->setObjectName(QStringLiteral("lousaPopTitle"));
     pl->addWidget(colorLbl);
     auto* colors = new QHBoxLayout;
@@ -1663,7 +1728,7 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
     }
     auto* more = new QToolButton(panel);
     more->setObjectName(QStringLiteral("lousaPopTab"));
-    more->setText(tr("Outra…"));
+    more->setText(LousaPanel::tr("Outra…"));
     more->setCursor(Qt::PointingHandCursor);
     colors->addWidget(more);
     colors->addStretch(1);
@@ -1671,11 +1736,14 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
 
     QCheckBox* keep = nullptr;
     QSettings st;
-    auto savedStyle = [&st]() {
-        return QStringList{ st.value(QStringLiteral("lousa/noteShape")).toString(),
-                            st.value(QStringLiteral("lousa/noteFastener")).toString(),
-                            st.value(QStringLiteral("lousa/noteFrame")).toString(),
-                            st.value(QStringLiteral("lousa/noteColor")).toString() };
+    const auto key = [&settingsGroup](const char* what) {
+        return settingsGroup + QStringLiteral("/note") + QLatin1String(what);
+    };
+    auto savedStyle = [&st, &key]() {
+        return QStringList{ st.value(key("Shape")).toString(),
+                            st.value(key("Fastener")).toString(),
+                            st.value(key("Frame")).toString(),
+                            st.value(key("Color")).toString() };
     };
     auto currentStyle = [card]() {
         const CanvasCard cd = card->cardData();
@@ -1683,19 +1751,19 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
     };
     if (isNote) {
         pl->addWidget(popupSep(panel));
-        keep = new QCheckBox(tr("Usar nos próximos post-its"), panel);
+        keep = new QCheckBox(LousaPanel::tr("Usar nos próximos post-its"), panel);
         keep->setCursor(Qt::PointingHandCursor);
         const QStringList saved = savedStyle();
         keep->setChecked(!saved.at(3).isEmpty() && saved == currentStyle());
         pl->addWidget(keep);
     }
-    auto storeDefaults = [&st, keep, currentStyle]() {
+    auto storeDefaults = [&st, &key, keep, currentStyle]() {
         if (!keep) return;
         const QStringList s = keep->isChecked() ? currentStyle() : QStringList{ QString(), QString(), QString(), QString() };
-        st.setValue(QStringLiteral("lousa/noteShape"), s.at(0));
-        st.setValue(QStringLiteral("lousa/noteFastener"), s.at(1));
-        st.setValue(QStringLiteral("lousa/noteFrame"), s.at(2));
-        st.setValue(QStringLiteral("lousa/noteColor"), s.at(3));
+        st.setValue(key("Shape"), s.at(0));
+        st.setValue(key("Fastener"), s.at(1));
+        st.setValue(key("Frame"), s.at(2));
+        st.setValue(key("Color"), s.at(3));
     };
 
     // Miniaturas desenhadas com o card de verdade, na cor e no jeito atuais.
@@ -1704,7 +1772,7 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
         auto preview = [&](CanvasCard p, const QSize& box) {
             p.id = QStringLiteral("preview-") + p.shape + p.fastener + p.frame;
             p.x = p.y = 0;
-            p.title = (p.shape == QStringLiteral("dymo")) ? tr("Fita") : QString();
+            p.title = (p.shape == QStringLiteral("dymo")) ? LousaPanel::tr("Fita") : QString();
             p.content.clear();
             const QSizeF sz = CardItem::defaultNoteSize(p.shape, p.type);
             p.width = sz.width();
@@ -1745,39 +1813,36 @@ void LousaPanel::showNoteStyle(CardItem* card, const QPoint& globalPos)
         refresh();
     };
     for (int i = 0; i < shapes.size(); ++i)
-        connect(shapeBtns[i], &QToolButton::clicked, d, [&, i]() {
+        QObject::connect(shapeBtns[i], &QToolButton::clicked, d, [&, i]() {
             const CanvasCard cd = card->cardData();
             apply(shapes[i].key, cd.fastener, cd.frame);
         });
     for (int i = 0; i < fasteners.size(); ++i)
-        connect(fastBtns[i], &QToolButton::clicked, d, [&, i]() {
+        QObject::connect(fastBtns[i], &QToolButton::clicked, d, [&, i]() {
             const CanvasCard cd = card->cardData();
             apply(cd.shape, fasteners[i].key, cd.frame);
         });
     for (int i = 0; i < frames.size(); ++i)
-        connect(frameBtns[i], &QToolButton::clicked, d, [&, i]() {
+        QObject::connect(frameBtns[i], &QToolButton::clicked, d, [&, i]() {
             const CanvasCard cd = card->cardData();
             apply(cd.shape, cd.fastener, frames[i].key);
         });
     for (int i = 0; i < palette.size(); ++i)
-        connect(swatches[i], &QToolButton::clicked, d, [&, i]() {
+        QObject::connect(swatches[i], &QToolButton::clicked, d, [&, i]() {
             card->setCardColor(palette[i]);
             storeDefaults();
             refresh();
         });
-    connect(more, &QToolButton::clicked, d, [&]() {
-        const QColor nc = ColorPopover::getColor(card->cardData().color, this, tr("Cor"));
+    QObject::connect(more, &QToolButton::clicked, d, [&]() {
+        const QColor nc = ColorPopover::getColor(card->cardData().color, parent, LousaPanel::tr("Cor"));
         if (nc.isValid()) card->setCardColor(nc);
         storeDefaults();
         refresh();
     });
-    if (keep) connect(keep, &QCheckBox::toggled, d, [&]() { storeDefaults(); });
+    if (keep) QObject::connect(keep, &QCheckBox::toggled, d, [&]() { storeDefaults(); });
 
     placePopup(d, QRect(globalPos, QSize(1, 1)), false);
     d->exec();
-    m_scene->refreshZoneCounts();
-    save();
-    scheduleActionBar();
 }
 
 void LousaPanel::pickDocForBoard()
@@ -2196,15 +2261,16 @@ void LousaPanel::positionActionBar()
     }
     const QRect vr = m_view->mapFromScene(sr).boundingRect().translated(m_view->pos());
     const QRect area = m_view->geometry();
-    if (!area.intersects(vr)) { m_actionBar->hide(); return; }
+    // Lousa fechada recebendo nota da Mesa: a vista ainda não tem tamanho.
+    if (!area.intersects(vr) || !m_view->isVisible()) { m_actionBar->hide(); return; }
     m_actionBar->adjustSize();
     const int bw = m_actionBar->width(), bh = m_actionBar->height();
     int x = vr.center().x() - bw / 2;
     int y = vr.top() - bh - 12;
     const int topLimit = area.top() + 64;   // abaixo dos cantos de cima
     if (y < topLimit) y = vr.bottom() + 12;
-    x = qBound(area.left() + 8, x, area.right() - bw - 8);
-    y = qBound(area.top() + 8, y, area.bottom() - bh - 8);
+    x = qBound(area.left() + 8, x, qMax(area.left() + 8, area.right() - bw - 8));
+    y = qBound(area.top() + 8, y, qMax(area.top() + 8, area.bottom() - bh - 8));
     m_actionBar->move(x, y);
     m_actionBar->show();
     m_actionBar->raise();
@@ -3521,7 +3587,16 @@ void LousaPanel::showEvent(QShowEvent* event)
 {
     QWidget::showEvent(event);
     if (m_projectDirty) scheduleProjectRefresh();
-    QTimer::singleShot(0, this, [this]() { positionOverlays(); refreshEmptyState(); });
+    QTimer::singleShot(0, this, [this]() {
+        positionOverlays();
+        refreshEmptyState();
+        CardItem* it = m_arrived.isEmpty() || !m_scene ? nullptr : m_scene->findCard(m_arrived);
+        m_arrived.clear();
+        if (!it) return;
+        const QRectF seen = m_view->mapToScene(m_view->viewport()->rect().adjusted(60, 90, -60, -90)).boundingRect();
+        if (!seen.contains(it->sceneBoundingRect())) m_view->centerOn(it->sceneBoundingRect().center());
+        m_scene->selectOnlyCard(it);
+    });
 }
 
 void LousaPanel::refreshDocCards()
@@ -3578,80 +3653,6 @@ void LousaPanel::setProjectRoot(const QString& root)
     rebuildTabs();
 }
 
-static CanvasCard cardFromJson(const QJsonObject& o)
-{
-    CanvasCard c;
-    c.id      = o.value(QStringLiteral("id")).toString();
-    c.type    = o.value(QStringLiteral("type")).toString(QStringLiteral("note"));
-    c.x       = o.value(QStringLiteral("x")).toDouble();
-    c.y       = o.value(QStringLiteral("y")).toDouble();
-    c.width   = o.value(QStringLiteral("width")).toDouble(200);
-    c.height  = o.value(QStringLiteral("height")).toDouble(160);
-    c.title   = o.value(QStringLiteral("title")).toString();
-    c.content = o.value(QStringLiteral("content")).toString();
-    c.color   = QColor(o.value(QStringLiteral("color")).toString(QStringLiteral("#ffd060")));
-    if (!c.color.isValid()) c.color = QColor(QStringLiteral("#ffd060"));
-    c.description     = o.value(QStringLiteral("description")).toString();
-    c.photoDataUrl    = o.value(QStringLiteral("photoDataUrl")).toString();
-    c.linkedItemId    = o.value(QStringLiteral("linkedItemId")).toString();
-    c.linkedDrawerKey = o.value(QStringLiteral("linkedDrawerName")).toString();
-    c.fontSize        = o.value(QStringLiteral("fontSize")).toInt(0);
-    c.bold            = o.value(QStringLiteral("bold")).toBool(false);
-    c.italic          = o.value(QStringLiteral("italic")).toBool(false);
-    c.rotation        = o.value(QStringLiteral("rotation")).toDouble(0.0);
-    c.fontFamily      = o.value(QStringLiteral("fontFamily")).toString();
-    c.wrapWidth       = o.value(QStringLiteral("wrapWidth")).toDouble(0.0);
-    c.shape           = o.value(QStringLiteral("shape")).toString();
-    c.fastener        = o.value(QStringLiteral("fastener")).toString();
-    c.frame           = o.value(QStringLiteral("frame")).toString();
-    c.flipX           = o.value(QStringLiteral("flipX")).toBool(false);
-    c.flipY           = o.value(QStringLiteral("flipY")).toBool(false);
-    c.outline         = o.value(QStringLiteral("outline")).toString();
-    c.baseWidth       = o.value(QStringLiteral("baseWidth")).toDouble(0.0);
-    c.z               = o.value(QStringLiteral("z")).toDouble(1.0);
-    c.locked          = o.value(QStringLiteral("locked")).toBool(false);
-    return c;
-}
-
-static QJsonObject cardToJson(const CanvasCard& c)
-{
-    QJsonObject o;
-    o.insert(QStringLiteral("id"),              c.id);
-    o.insert(QStringLiteral("type"),            c.type);
-    o.insert(QStringLiteral("x"),               c.x);
-    o.insert(QStringLiteral("y"),               c.y);
-    o.insert(QStringLiteral("width"),           c.width);
-    o.insert(QStringLiteral("height"),          c.height);
-    o.insert(QStringLiteral("title"),           c.title);
-    // Documento, capítulo e personagem: o texto vem do projeto ao abrir.
-    const bool linked = c.type == QStringLiteral("doc") || c.type == QStringLiteral("chapter")
-                     || c.type == QStringLiteral("character");
-    o.insert(QStringLiteral("content"),         linked ? QString() : c.content);
-    o.insert(QStringLiteral("color"),           c.color.name());
-    o.insert(QStringLiteral("description"),   c.description);
-    o.insert(QStringLiteral("photoDataUrl"), c.photoDataUrl);
-    o.insert(QStringLiteral("linkedItemId"),    c.linkedItemId);
-    o.insert(QStringLiteral("linkedDrawerName"), c.linkedDrawerKey);
-    if (c.fontSize > 0) o.insert(QStringLiteral("fontSize"), c.fontSize);
-    if (c.bold)         o.insert(QStringLiteral("bold"),   true);
-    if (c.italic)       o.insert(QStringLiteral("italic"), true);
-    if (!qFuzzyIsNull(c.rotation)) o.insert(QStringLiteral("rotation"), c.rotation);
-    if (!c.fontFamily.isEmpty()) o.insert(QStringLiteral("fontFamily"), c.fontFamily);
-    if (c.wrapWidth > 0) o.insert(QStringLiteral("wrapWidth"), c.wrapWidth);
-    if (!c.shape.isEmpty())    o.insert(QStringLiteral("shape"), c.shape);
-    if (!c.fastener.isEmpty()) o.insert(QStringLiteral("fastener"), c.fastener);
-    if (!c.frame.isEmpty())    o.insert(QStringLiteral("frame"), c.frame);
-    if (c.type == QStringLiteral("sticker")) {
-        if (c.flipX) o.insert(QStringLiteral("flipX"), true);
-        if (c.flipY) o.insert(QStringLiteral("flipY"), true);
-        if (!c.outline.isEmpty()) o.insert(QStringLiteral("outline"), c.outline);
-        o.insert(QStringLiteral("baseWidth"), c.baseWidth);
-        o.insert(QStringLiteral("z"), c.z);
-    }
-    if (c.locked) o.insert(QStringLiteral("locked"), true);
-    return o;
-}
-
 void LousaPanel::load()
 {
     if (m_projectRoot.isEmpty() || !m_scene || !m_view) return;
@@ -3704,7 +3705,7 @@ void LousaPanel::load()
         if (!z.id.isEmpty()) m_scene->addZone(z);
     }
     for (const auto& v : root.value(QStringLiteral("cards")).toArray()) {
-        const CanvasCard c = cardFromJson(v.toObject());
+        const CanvasCard c = LousaCardIO::fromJson(v.toObject());
         if (!c.id.isEmpty()) m_scene->addCard(c);
     }
     for (const auto& v : root.value(QStringLiteral("connections")).toArray()) {
@@ -3725,7 +3726,7 @@ void LousaPanel::load()
     m_loading = false;
     m_stash.clear();
     for (const auto& v : root.value(QStringLiteral("stash")).toArray()) {
-        const CanvasCard c = cardFromJson(v.toObject());
+        const CanvasCard c = LousaCardIO::fromJson(v.toObject());
         if (!c.id.isEmpty()) m_stash.append(c);
     }
     m_scene->refreshZoneCounts();
@@ -3743,7 +3744,7 @@ void LousaPanel::save() const
 
     QJsonArray cards;
     for (const CanvasCard& c : m_scene->allCardData())
-        cards.append(cardToJson(c));
+        cards.append(LousaCardIO::toJson(c));
 
     QJsonObject root;
     if (m_scene->canvasColor().isValid()) {
@@ -3791,13 +3792,14 @@ void LousaPanel::save() const
     if (!inks.isEmpty()) root.insert(QStringLiteral("inks"), inks);
 
     QJsonArray stash;
-    for (const CanvasCard& c : m_stash) stash.append(cardToJson(c));
+    for (const CanvasCard& c : m_stash) stash.append(LousaCardIO::toJson(c));
     root.insert(QStringLiteral("stash"), stash);
 
     QSaveFile f(QDir::cleanPath(m_projectRoot + QStringLiteral("/") + activeBoardFile()));
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return;
     f.write(QJsonDocument(root).toJson(QJsonDocument::Indented));
     f.commit();
+    emit boardSaved();
 }
 
 void LousaPanel::refreshUndoButtons()

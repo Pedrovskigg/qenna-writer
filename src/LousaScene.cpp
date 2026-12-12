@@ -85,9 +85,11 @@ void LousaScene::setBoardStyle(const QString& style)
 void LousaScene::refreshBoardLook()
 {
     const QColor eff = effectiveCanvasColor();
-    CardItem::setBoardIsLight(eff.lightness() > 150);
-    CardItem::setBoardColor(eff);
-    ZoneItem::setBoardColor(eff);
+    if (!m_deskMode) {
+        CardItem::setBoardIsLight(eff.lightness() > 150);
+        CardItem::setBoardColor(eff);
+        ZoneItem::setBoardColor(eff);
+    }
     for (CardItem* c : m_cards) c->onBoardChanged();
     for (QGraphicsView* v : views()) v->resetCachedContent();
     for (ConnectionItem* c : m_connections) c->update();
@@ -207,6 +209,7 @@ void LousaScene::drawBackground(QPainter* painter, const QRectF& rect)
 CardItem* LousaScene::addCard(const CanvasCard& data)
 {
     auto* item = new CardItem(data);
+    if (m_deskMode) item->setLinkable(false);
     addItem(item);
     m_cards.append(item);
     connect(item, &CardItem::dataChanged,      this, &LousaScene::cardDataChanged);

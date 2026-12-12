@@ -105,6 +105,7 @@ private:
     QString criadorSystemsContent() const;
     QString criadorMapContent() const;
     QString lousaContent() const;
+    QString mesaContent() const;
     QString screenplayContent() const;
     QString bondsContent() const;
     QString worldMapContent() const;

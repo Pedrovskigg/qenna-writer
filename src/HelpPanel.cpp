@@ -286,6 +286,7 @@ void HelpPanel::buildTopics()
         { QStringLiteral("menu-referencia"), tr("Menu de Referência") },
         { QStringLiteral("funcao-timeline"), tr("Função Timeline") },
         { QStringLiteral("outline"), tr("Outline") },
+        { QStringLiteral("mesa"), tr("Mesa") },
         { QStringLiteral("lousa"), tr("Lousa") },
         { QStringLiteral("criar-capas"), tr("Criar capas") },
         { QStringLiteral("atalhos-teclado"), tr("Atalhos de teclado") },
@@ -319,8 +320,8 @@ void HelpPanel::buildTopics()
             QStringLiteral("lembretes") } },
         { tr("Organizar"), QStringLiteral(":/icons/pensario.svg"),
           { QStringLiteral("pensario"), QStringLiteral("ganchos"), QStringLiteral("memorias"), QStringLiteral("glossario"),
-            QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("outline"), QStringLiteral("lousa"),
-            QStringLiteral("criar-documentos") } },
+            QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("outline"), QStringLiteral("mesa"),
+            QStringLiteral("lousa"), QStringLiteral("criar-documentos") } },
         { tr("Mundo"),     QStringLiteral(":/icons/worldmap.svg"),
           { QStringLiteral("gavetas"), QStringLiteral("construtor"), QStringLiteral("criador-artigos"),
             QStringLiteral("criador-vistas"), QStringLiteral("criador-sistemas"), QStringLiteral("criador-mapa"),
@@ -502,6 +503,7 @@ static QString helpChangedIn(const QString& id)
         { QStringLiteral("estatisticas"), QStringLiteral("3.0.0") },
         { QStringLiteral("outline"),      QStringLiteral("3.0.0") },
         { QStringLiteral("lousa"),        QStringLiteral("3.0.0") },
+        { QStringLiteral("mesa"),         QStringLiteral("3.2.0") },
         { QStringLiteral("roteiro"),      QStringLiteral("3.0.0") },
         { QStringLiteral("criador-artigos"), QStringLiteral("3.0.0") },
         { QStringLiteral("criador-vistas"), QStringLiteral("3.0.0") },
@@ -673,6 +675,7 @@ QString HelpPanel::contentFor(const QString& id) const
     if (id == QStringLiteral("criador-sistemas")) return criadorSystemsContent();
     if (id == QStringLiteral("criador-mapa")) return criadorMapContent();
     if (id == QStringLiteral("lousa")) return lousaContent();
+    if (id == QStringLiteral("mesa")) return mesaContent();
     if (id == QStringLiteral("roteiro")) return screenplayContent();
     if (id == QStringLiteral("estatisticas")) return statsContent();
     if (id == QStringLiteral("vinculos")) return bondsContent();
@@ -1502,6 +1505,7 @@ QString HelpPanel::keyboardShortcutsContent() const
     html += row(QStringLiteral("F6"), tr("Abrir/fechar o Menu de Referência."));
     html += row(QStringLiteral("F7"), tr("Abrir/fechar os Lembretes."));
     html += row(QStringLiteral("F8"), tr("Ver o manuscrito como num e-reader."));
+    html += row(QStringLiteral("F10"), tr("Puxar ou guardar a Mesa."));
     html += row(QStringLiteral("F11"), tr("Ativar/sair da tela cheia."));
     html += row(QStringLiteral("F12"), tr("Voltar ao Menu Principal."));
     html += row(QStringLiteral("Ctrl+F10"), tr("Ativar/desativar o Modo Foco."));
@@ -2531,6 +2535,74 @@ QString HelpPanel::lousaContent() const
             "fundo e os cartões ou com fundo transparente, no tamanho que você escolher."));
 
     para(tr("O ponto de interrogação, no canto de cima, abre a lista de atalhos da Lousa a qualquer hora."));
+    return html;
+}
+
+QString HelpPanel::mesaContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("A Mesa fica guardada em cima da janela, atrás da barra de ferramentas. Puxe a barra pra baixo e ela vem junto: "
+            "um tampo com as suas notas e fotos, e a lista do que você mexeu por último. É o lugar do recado rápido, sem "
+            "sair da página. Cada projeto tem a sua mesa, e tudo grava sozinho."));
+    html += helpImage(QStringLiteral("/help/mesa/desk.png"), 720);
+
+    step(1, tr("Puxar e guardar."),
+         tr("Clique num vazio da barra de ferramentas (entre os botões) e arraste pra baixo. Passou da metade da janela, pode "
+            "soltar: ela fica. Antes disso, ela sobe de volta. Com o mouse na barra aparece um puxador embaixo dela, que "
+            "abre com um clique ou arrastando. Dois cliques no vazio da barra e a tecla F10 fazem o mesmo."));
+    sub(tr("Pra fechar."), tr("Com a Mesa aberta, dê um puxão pra baixo, como naquelas gavetas que fecham sozinhas: ela solta "
+                              "a trava e sobe. Também vale empurrar a barra pra cima, apertar F10 ou Esc."));
+    sub(tr("Barra de pé ou escondida."), tr("Com a barra de ferramentas na lateral, ou no modo focado, a Mesa desce sozinha do "
+                                            "topo com F10, e o puxador fica na beirada dela."));
+
+    step(2, tr("Notas."),
+         tr("Clique num dos bloquinhos do canto pra pôr uma nota nova, arraste uma folha dele até onde quiser, ou dê dois "
+            "cliques no tampo. Um clique na nota já escreve; arrastar por qualquer ponto muda ela de lugar; o canto de "
+            "baixo muda o tamanho. Ctrl+V cola um texto como nota."));
+    sub(tr("A barra da nota."), tr("Aparece quando a nota é escolhida. Muda a cor e o estilo (formato, presilha, borda e cor, os "
+                                   "mesmos da Lousa, com a opção de usar nos próximos), guarda a nota no Pensário ou leva pra "
+                                   "Lousa. As duas mudanças podem ser desfeitas no aviso que aparece embaixo."));
+    sub(tr("Cores suas."), tr("A paleta na barra da nota abre o seletor: qualquer cor serve, e ela aparece na nota enquanto você "
+                              "escolhe. Pra ter um bloquinho inteiro de outra cor, clique nele com o botão direito. As notas "
+                              "novas dele já nascem assim, e \"Restaurar padrão\" devolve a cor original."));
+    sub(tr("O alfinete."), tr("Faz a nota aparecer na mesa de todos os projetos, com um pino dourado. Serve pra lista de "
+                              "compras, pro telefone do revisor, pra frase que você não quer esquecer."));
+    sub(tr("Jogar fora."), tr("Delete manda a nota pra lixeira da Mesa, que aparece no canto de cima quando tem alguma coisa "
+                              "dentro. De lá ela volta com um clique. Só \"Esvaziar a lixeira\" apaga de vez. Ctrl+Z e Ctrl+Y "
+                              "desfazem e refazem."));
+
+    step(3, tr("Fotos."),
+         tr("O botão acima dos bloquinhos põe uma imagem na mesa como foto revelada. Também dá pra arrastar o arquivo pra cima "
+            "da barra fechada (a Mesa abre pra receber) ou colar com Ctrl+V. Dois cliques mostram a foto grande, um clique "
+            "embaixo escreve a legenda, e a presilha pode ser fita adesiva, clipe ou nenhuma."));
+
+    step(4, tr("Recentes."),
+         tr("A lista da direita junta, por dia, o que você fez por último no projeto: marcadores, comentários, notas do "
+            "Pensário, trechos guardados, falas guardadas à mão, ganchos, lembretes, termos do glossário, fichas, eventos da "
+            "Timeline e post-its da Lousa. Os filtros de cima mostram só marcadores, comentários ou notas."));
+    sub(tr("Clicar leva até lá."), tr("A Mesa sobe e o Qenna abre o lugar: o trecho no texto, a nota no Pensário, o evento na "
+                                      "Timeline."));
+    sub(tr("Arrastar vira nota."), tr("Solte um item da lista no tampo e ele vira uma nota com uma etiqueta embaixo, que diz "
+                                      "de onde veio. Clicar na etiqueta volta pra origem."));
+    sub(tr("Recolher a lista."), tr("O botão no canto dela fecha os Recentes e libera o espaço pra mais notas. O botão Recentes, no "
+                                    "mesmo canto da mesa, traz a lista de volta. Se houver notas embaixo dela, elas chegam pro "
+                                    "lado, e voltam pro lugar quando você recolher de novo."));
+    sub(tr("O que entra na lista."), tr("Quase tudo já tinha data, então a lista vem cheia até em projeto antigo. Fichas, eventos "
+                                        "da Timeline e post-its da Lousa não guardavam a data: só entram os criados a partir "
+                                        "desta versão. As falas que o Qenna acha sozinho ficam de fora."));
+
+    step(5, tr("O tampo."),
+         tr("O botão no canto de cima troca a mesa: madeira, a cor do tema, couro ou um dos fundos da Lousa (pontos, grade, "
+            "caderno, liso, cortiça e lousa branca). \"Outra cor\" pinta o tampo da cor que você quiser. A escolha vale pra "
+            "todos os projetos."));
     return html;
 }
 
