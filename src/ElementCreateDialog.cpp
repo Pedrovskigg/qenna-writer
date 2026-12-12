@@ -240,6 +240,23 @@ private:
     qreal m_hover = 0;
 };
 
+// Lapisinho no fim da linha do nome vazio: "é aqui que se escreve".
+QPixmap pencilPixmap(const QColor& c)
+{
+    QPixmap pm(32, 32);
+    pm.setDevicePixelRatio(2.0);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QPen(c, 1.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    QPainterPath body;
+    body.moveTo(2.8, 13.2); body.lineTo(3.6, 9.9); body.lineTo(10.6, 2.9);
+    body.lineTo(13.1, 5.4); body.lineTo(6.1, 12.4); body.closeSubpath();
+    p.drawPath(body);
+    p.drawLine(QPointF(8.8, 4.7), QPointF(11.3, 7.2));
+    return pm;
+}
+
 // Uma linha só; se não couber na largura, termina em "…" e mostra o texto
 // inteiro ao passar o mouse.
 class OneLineLabel : public QLabel {
@@ -297,6 +314,20 @@ public:
         m_shadow->setColor(QColor(0, 0, 0, 115));
         m_shadow->setEnabled(false);
         m_name->setGraphicsEffect(m_shadow);
+        // Nome vazio: linha embaixo + lápis (sem eles parecia legenda da foto, e o
+        // primeiro campo com cara de campo era o de apelidos). Escreveu, os dois somem.
+        m_pencil = new QLabel(this);
+        m_pencil->setFixedSize(16, 16);
+        m_pencil->setAttribute(Qt::WA_TransparentForMouseEvents);
+        m_name->setProperty("blank", m_name->text().isEmpty());
+        m_pencil->setVisible(m_name->text().isEmpty());
+        connect(m_name, &QLineEdit::textChanged, this, [this](const QString& t) {
+            if (m_name->property("blank").toBool() == t.isEmpty()) return;
+            m_name->setProperty("blank", t.isEmpty());
+            m_name->style()->unpolish(m_name);
+            m_name->style()->polish(m_name);
+            m_pencil->setVisible(t.isEmpty());
+        });
         m_anim = new QVariantAnimation(this);
         m_anim->setDuration(260);
         m_anim->setEasingCurve(QEasingCurve::OutCubic);
@@ -360,12 +391,19 @@ public:
         m_eyebrow->setStyleSheet(on ? QStringLiteral("color: rgba(255,255,255,0.85); background: transparent;") : QString());
         m_role->setStyleSheet(QStringLiteral("background: transparent; color: %1;")
                                   .arg(on ? QStringLiteral("rgba(255,255,255,0.82)") : pal.dim.name()));
-        m_name->setStyleSheet(on ? QStringLiteral("QLineEdit { background: transparent; border: none; color: #ffffff;"
-                                                  " selection-background-color: rgba(255,255,255,0.3); padding: 0; }")
-                                 : QString());
-        QPalette np = m_name->palette();
-        np.setColor(QPalette::PlaceholderText, on ? QColor(255, 255, 255, 178) : mix(pal.ink, pal.page, 0.42));
-        m_name->setPalette(np);
+        m_name->setStyleSheet(QStringLiteral(
+            "QLineEdit { background: transparent; border: none; border-bottom: 1px solid transparent; color: %1;"
+            " selection-background-color: %2; padding: 0 0 1px 0; placeholder-text-color: %3; }"
+            "QLineEdit[blank=\"true\"] { border-bottom: 1px solid %4; }"
+            "QLineEdit:focus { border-bottom: 1px solid %5; }"
+            "QLineEdit[missing=\"true\"] { border-bottom: 2px solid %6; padding: 0; }")
+            .arg(on ? QStringLiteral("#ffffff") : pal.bright.name(),
+                 on ? QStringLiteral("rgba(255,255,255,0.3)") : alpha(pal.accent, 0.35).name(QColor::HexArgb),
+                 on ? QStringLiteral("rgba(255,255,255,0.80)") : mix(pal.ink, pal.page, 0.58).name(),
+                 on ? QStringLiteral("rgba(255,255,255,0.60)") : mix(pal.ink, pal.page, 0.45).name(),
+                 on ? QStringLiteral("rgba(255,255,255,0.85)") : pal.accent.name(),
+                 on ? QStringLiteral("#ff8f86") : pal.danger.name()));
+        m_pencil->setPixmap(pencilPixmap(on ? QColor(255, 255, 255, 205) : mix(pal.ink, pal.page, 0.62)));
         m_shadow->setEnabled(on);
         if (m_picker) m_picker->setOnPhoto(on);
         // na faixa o nome divide a largura com o quadrado: um pouco menor
@@ -389,6 +427,8 @@ public:
         m_name->setGeometry(left, H - 9 - nameH, W - left - (on ? 16 : 12), nameH);
         m_role->adjustSize();
         m_role->move(left + 1, m_name->y() - m_role->height() + 3);
+        m_pencil->move(m_name->x() + m_name->width() - 18, m_name->y() + (nameH - 16) / 2);
+        m_pencil->raise();
         m_add->move(16, 31);
         if (m_picker) {
             QWidget* t = m_picker->tag();
@@ -464,6 +504,7 @@ private:
 
     QLineEdit* m_name;
     QLabel* m_role;
+    QLabel* m_pencil = nullptr;
     QLabel* m_eyebrow = nullptr;
     QToolButton* m_close = nullptr;
     SilhouetteButton* m_add = nullptr;
@@ -747,10 +788,8 @@ void ElementCreateDialog::buildUi()
     // tags livres: o filtro do Explorar do mapa
     m_tagField = addTagField();
 
-    QPushButton* ok = addFooter(tr("Criar"), tr("cria"));
-    auto sync = [this, ok]() { ok->setEnabled(!m_titleEdit->text().trimmed().isEmpty()); };
-    connect(m_titleEdit, &QLineEdit::textChanged, this, sync);
-    sync();
+    addFooter(tr("Criar"), tr("cria"));
+    requireText(m_titleEdit);
 
     if (character) {
         // A folha de personagem abre ao lado da gaveta, com o editor à vista:

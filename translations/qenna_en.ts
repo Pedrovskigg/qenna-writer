@@ -6332,7 +6332,7 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation>other…</translation>
     </message>
     <message>
-        <location filename="../src/DrawerCreateDialog.cpp" line="354"/>
+        <location filename="../src/DrawerCreateDialog.cpp" line="352"/>
         <source>salva</source>
         <translation>saves</translation>
     </message>
@@ -6382,17 +6382,17 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation>creates</translation>
     </message>
     <message>
-        <location filename="../src/DrawerCreateDialog.cpp" line="326"/>
+        <location filename="../src/DrawerCreateDialog.cpp" line="324"/>
         <source>Cor da gaveta</source>
         <translation>Drawer color</translation>
     </message>
     <message>
-        <location filename="../src/DrawerCreateDialog.cpp" line="352"/>
+        <location filename="../src/DrawerCreateDialog.cpp" line="350"/>
         <source>Editar gaveta</source>
         <translation>Edit drawer</translation>
     </message>
     <message>
-        <location filename="../src/DrawerCreateDialog.cpp" line="353"/>
+        <location filename="../src/DrawerCreateDialog.cpp" line="351"/>
         <source>Salvar</source>
         <translation>Save</translation>
     </message>
@@ -7449,75 +7449,75 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation>Extra</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="291"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="308"/>
         <source>trocar</source>
         <translation>change</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="495"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="518"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="535"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="558"/>
         <source>Novo personagem</source>
         <translation>New character</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="496"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="536"/>
         <source>Novo cenário</source>
         <translation>New setting</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="497"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="537"/>
         <source>Novo objeto</source>
         <translation>New object</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="497"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="537"/>
         <source>Novo documento</source>
         <translation>New document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="500"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="540"/>
         <source>Nome do personagem</source>
         <translation>Character name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="501"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="541"/>
         <source>Nome do cenário</source>
         <translation>Setting name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="502"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="542"/>
         <source>Nome do objeto</source>
         <translation>Object name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="502"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="542"/>
         <source>Nome do documento</source>
         <translation>Document name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="545"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="585"/>
         <source>Escolher foto (opcional)</source>
         <translation>Choose a photo (optional)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="293"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="550"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="310"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="590"/>
         <source>remover</source>
         <translation>remove</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="532"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="572"/>
         <source>O detector de presença também procura esses nomes no texto</source>
         <translation>The presence detector also looks for these names in the text</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="581"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="621"/>
         <source>Papel</source>
         <translation>Role</translation>
     </message>
     <message>
         <location filename="../src/ElementCreateDialog.cpp" line="69"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="951"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="989"/>
         <source>Outro…</source>
         <translation>Other…</translation>
     </message>
@@ -7577,138 +7577,138 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation>Set silhouette</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="290"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="307"/>
         <source>Adicionar foto (opcional)</source>
         <translation>Add a photo (optional)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="292"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="309"/>
         <source>silhueta</source>
         <translation>silhouette</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="509"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="549"/>
         <source>Nome</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="531"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="571"/>
         <source>Apelidos (Mari, a herdeira)</source>
         <translation>Nicknames (Mari, the heiress)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="646"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="686"/>
         <source>Qual papel?</source>
         <translation>Which role?</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="654"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="694"/>
         <source>Narrador (voz em 1ª pessoa)</source>
         <translation>Narrator (1st-person voice)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="663"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="703"/>
         <source>Forma de tratamento</source>
         <translation>Form of address</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="668"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="708"/>
         <source>Masculino</source>
         <translation>Masculine</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="668"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="708"/>
         <source>Feminino</source>
         <translation>Feminine</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="671"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="711"/>
         <source>O detector de diálogos usa isso pra saber de quem é o &quot;ele disse&quot; e o &quot;ela disse&quot;.</source>
         <translation>The dialogue detector uses this to know whose &quot;he said&quot; and &quot;she said&quot; it is.</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="686"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="726"/>
         <source>Trilha na Timeline</source>
         <translation>Timeline track</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="730"/>
         <source>Automático</source>
         <translation>Automatic</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="730"/>
         <source>Sempre</source>
         <translation>Always</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="690"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="730"/>
         <source>Nunca</source>
         <translation>Never</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="691"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="731"/>
         <source>A Timeline decide pelo papel do personagem</source>
         <translation>The Timeline decides from the character&apos;s role</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="692"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="732"/>
         <source>Sempre ganha uma trilha na Timeline</source>
         <translation>Always gets a track on the Timeline</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="693"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="733"/>
         <source>Nunca ganha trilha na Timeline</source>
         <translation>Never gets a track on the Timeline</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="714"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="754"/>
         <source>Página</source>
         <translation>Page</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="721"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="761"/>
         <source>Documento livre</source>
         <translation>Free document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="737"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="777"/>
         <source>Modelo de ficha</source>
         <translation>Sheet template</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="845"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="883"/>
         <source>salva</source>
         <translation>saves</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="847"/>
-        <location filename="../src/ElementCreateDialog.cpp" line="850"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="885"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="888"/>
         <source>Editar personagem</source>
         <translation>Edit character</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="848"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="886"/>
         <source>Editar cenário</source>
         <translation>Edit setting</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="849"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="887"/>
         <source>Editar objeto</source>
         <translation>Edit object</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="849"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="887"/>
         <source>Editar documento</source>
         <translation>Edit document</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="877"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="915"/>
         <source>+ foto</source>
         <translation>+ photo</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="947"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="985"/>
         <source>Escolher papel (opcional)</source>
         <translation>Choose a role (optional)</translation>
     </message>
@@ -7737,17 +7737,17 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Character sheet (ready-made fields)</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="718"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="758"/>
         <source>Ficha de personagem</source>
         <translation>Character sheet</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="719"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="759"/>
         <source>Ficha de cenário</source>
         <translation>Setting sheet</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="719"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="759"/>
         <source>Ficha de objeto</source>
         <translation>Object sheet</translation>
     </message>
@@ -7760,7 +7760,7 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Sheet template:</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="738"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="778"/>
         <source>Vazio (padrão)</source>
         <translation>Empty (default)</translation>
     </message>
@@ -7769,17 +7769,17 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">Cancel</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="750"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="790"/>
         <source>Criar</source>
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="750"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="790"/>
         <source>cria</source>
         <translation>creates</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="844"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="882"/>
         <source>Salvar</source>
         <translation>Save</translation>
     </message>
@@ -7792,7 +7792,7 @@ The project will go to the Trash (accessible via the trash icon down here), from
         <translation type="vanished">error</translation>
     </message>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="567"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="607"/>
         <source>Outros nomes (opcional)</source>
         <translation>Other names (optional)</translation>
     </message>
@@ -25726,7 +25726,7 @@ The unreadable file was kept in the project folder as %2.</translation>
     </message>
     <message>
         <location filename="../src/NewProjectSheet.cpp" line="143"/>
-        <location filename="../src/NewProjectSheet.cpp" line="609"/>
+        <location filename="../src/NewProjectSheet.cpp" line="608"/>
         <source>Novo projeto</source>
         <translation>New project</translation>
     </message>
@@ -25751,13 +25751,13 @@ The unreadable file was kept in the project folder as %2.</translation>
     </message>
     <message>
         <location filename="../src/NewProjectSheet.cpp" line="221"/>
-        <location filename="../src/NewProjectSheet.cpp" line="562"/>
+        <location filename="../src/NewProjectSheet.cpp" line="561"/>
         <source>Autor</source>
         <translation>Author</translation>
     </message>
     <message>
         <location filename="../src/NewProjectSheet.cpp" line="223"/>
-        <location filename="../src/NewProjectSheet.cpp" line="566"/>
+        <location filename="../src/NewProjectSheet.cpp" line="565"/>
         <source>Gêneros</source>
         <translation>Genres</translation>
     </message>
@@ -25858,7 +25858,7 @@ The unreadable file was kept in the project folder as %2.</translation>
     </message>
     <message>
         <location filename="../src/NewProjectSheet.cpp" line="318"/>
-        <location filename="../src/NewProjectSheet.cpp" line="592"/>
+        <location filename="../src/NewProjectSheet.cpp" line="591"/>
         <source>Criar projeto</source>
         <translation>Create project</translation>
     </message>
@@ -25873,103 +25873,108 @@ The unreadable file was kept in the project folder as %2.</translation>
         <translation>Where should the project be saved?</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="384"/>
-        <location filename="../src/NewProjectSheet.cpp" line="445"/>
+        <location filename="../src/NewProjectSheet.cpp" line="363"/>
+        <source>Falta o título</source>
+        <translation>Title is missing</translation>
+    </message>
+    <message>
+        <location filename="../src/NewProjectSheet.cpp" line="383"/>
+        <location filename="../src/NewProjectSheet.cpp" line="444"/>
         <source>Título</source>
         <translation>Title</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="547"/>
+        <location filename="../src/NewProjectSheet.cpp" line="546"/>
         <source>A capa</source>
         <translation>The cover</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="548"/>
+        <location filename="../src/NewProjectSheet.cpp" line="547"/>
         <source>É opcional. Passe o mouse na capa: &lt;b&gt;Capa rápida&lt;/b&gt; abre o Estúdio, onde você monta uma capa com fundo, fonte e cores, e &lt;b&gt;Carregar capa&lt;/b&gt; usa uma imagem do seu computador. Dá pra fazer ou trocar depois.</source>
         <translation>It&apos;s optional. Hover over the cover: &lt;b&gt;Quick cover&lt;/b&gt; opens the Studio, where you build a cover with background, font and colors, and &lt;b&gt;Load cover&lt;/b&gt; uses an image from your computer. You can make or change it later.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="553"/>
+        <location filename="../src/NewProjectSheet.cpp" line="552"/>
         <source>O título</source>
         <translation>The title</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="554"/>
+        <location filename="../src/NewProjectSheet.cpp" line="553"/>
         <source>O nome do projeto. É o único campo obrigatório: sem ele, o botão &lt;b&gt;Criar projeto&lt;/b&gt; fica apagado. O título vai pra capa e dá nome à pasta do projeto.</source>
         <translation>The project&apos;s name. It&apos;s the only required field: without it, the &lt;b&gt;Create project&lt;/b&gt; button stays grayed out. The title goes on the cover and names the project&apos;s folder.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="557"/>
+        <location filename="../src/NewProjectSheet.cpp" line="556"/>
         <source>Escreva o título do projeto.</source>
         <translation>Type the project&apos;s title.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="558"/>
+        <location filename="../src/NewProjectSheet.cpp" line="557"/>
         <source>Isso. &quot;%1&quot; já está na capa.</source>
         <translation>Nice. &quot;%1&quot; is already on the cover.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="563"/>
+        <location filename="../src/NewProjectSheet.cpp" line="562"/>
         <source>O nome que vai na capa. O Qenna lembra o do último projeto, então na próxima vez ele já vem preenchido.</source>
         <translation>The name that goes on the cover. Qenna remembers the one from your last project, so next time it&apos;s already filled in.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="567"/>
+        <location filename="../src/NewProjectSheet.cpp" line="566"/>
         <source>Opcional. Escreva um gênero e aperte Enter (ou vírgula) pra ele virar uma etiqueta: fantasia, romance, suspense... O ✕ de cada etiqueta tira ela.</source>
         <translation>Optional. Type a genre and press Enter (or a comma) to turn it into a tag: fantasy, romance, thriller... The ✕ on each tag removes it.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="571"/>
+        <location filename="../src/NewProjectSheet.cpp" line="570"/>
         <source>Sinopse</source>
         <translation>Synopsis</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="572"/>
+        <location filename="../src/NewProjectSheet.cpp" line="571"/>
         <source>Opcional. Um resumo curto da história, pra você lembrar do que se trata. Dá pra escrever depois.</source>
         <translation>Optional. A short summary of the story, to remind you what it&apos;s about. You can write it later.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="575"/>
+        <location filename="../src/NewProjectSheet.cpp" line="574"/>
         <source>Livro ou roteiro</source>
         <translation>Book or screenplay</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="576"/>
+        <location filename="../src/NewProjectSheet.cpp" line="575"/>
         <source>Escolha agora: o tipo não muda depois de criado. &lt;b&gt;Livro&lt;/b&gt; é dividido em capítulos e cenas. &lt;b&gt;Roteiro&lt;/b&gt; escreve no formato de cinema, em sequências e cenas, e deixa trazer um roteiro que você já tem em outro programa (arquivo Fountain).</source>
         <translation>Choose now: the type doesn&apos;t change after the project is created. &lt;b&gt;Book&lt;/b&gt; is divided into chapters and scenes. &lt;b&gt;Screenplay&lt;/b&gt; writes in film format, in sequences and scenes, and lets you bring in a screenplay you already have in another program (a Fountain file).</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="581"/>
+        <location filename="../src/NewProjectSheet.cpp" line="580"/>
         <source>Com o que começa</source>
         <translation>What it starts with</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="582"/>
+        <location filename="../src/NewProjectSheet.cpp" line="581"/>
         <source>Gavetas são as pastas da barra da esquerda, pra personagens, cenários, objetos e notas. &lt;b&gt;Em branco&lt;/b&gt; começa sem nenhuma, &lt;b&gt;Com gavetas básicas&lt;/b&gt; traz as mais comuns e &lt;b&gt;Completo&lt;/b&gt; traz um kit maior. Na dúvida, fique com as básicas: dá pra criar e apagar gavetas depois.</source>
         <translation>Drawers are the folders in the left bar, for characters, settings, objects and notes. &lt;b&gt;Blank&lt;/b&gt; starts with none, &lt;b&gt;With basic drawers&lt;/b&gt; brings the most common ones and &lt;b&gt;Full&lt;/b&gt; brings a bigger kit. When in doubt, go with the basic ones: you can create and delete drawers later.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="587"/>
+        <location filename="../src/NewProjectSheet.cpp" line="586"/>
         <source>Onde fica salvo</source>
         <translation>Where it&apos;s saved</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="588"/>
+        <location filename="../src/NewProjectSheet.cpp" line="587"/>
         <source>O projeto é uma pasta no seu computador, com o nome do título. &lt;b&gt;trocar&lt;/b&gt; escolhe outro lugar, e o Qenna lembra o último que você usou.</source>
         <translation>The project is a folder on your computer, named after the title. &lt;b&gt;change&lt;/b&gt; picks another place, and Qenna remembers the last one you used.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="594"/>
+        <location filename="../src/NewProjectSheet.cpp" line="593"/>
         <source>Pronto. O projeto abre direto na Sequência 1, com o cursor piscando: é só começar a escrever. Tudo grava sozinho, não precisa salvar.</source>
         <translation>Done. The project opens straight on Sequence 1, with the cursor blinking: just start writing. Everything saves on its own, no need to save.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="596"/>
+        <location filename="../src/NewProjectSheet.cpp" line="595"/>
         <source>Pronto. O projeto abre direto no Capítulo 1, com o cursor piscando: é só começar a escrever. Tudo grava sozinho, não precisa salvar.</source>
         <translation>Done. The project opens straight on Chapter 1, with the cursor blinking: just start writing. Everything saves on its own, no need to save.</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="611"/>
+        <location filename="../src/NewProjectSheet.cpp" line="610"/>
         <source>Fecha o passo a passo.</source>
         <translation>Closes the step by step.</translation>
     </message>
@@ -25978,7 +25983,7 @@ The unreadable file was kept in the project folder as %2.</translation>
         <translation type="vanished">Edit project · quick cover</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="490"/>
+        <location filename="../src/NewProjectSheet.cpp" line="489"/>
         <source>Editar projeto</source>
         <translation>Edit project</translation>
     </message>
@@ -25987,12 +25992,12 @@ The unreadable file was kept in the project folder as %2.</translation>
         <translation type="vanished">New project · quick cover</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="475"/>
+        <location filename="../src/NewProjectSheet.cpp" line="474"/>
         <source>Escolher imagem da capa</source>
         <translation>Choose cover image</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="476"/>
+        <location filename="../src/NewProjectSheet.cpp" line="475"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
@@ -26005,7 +26010,7 @@ The unreadable file was kept in the project folder as %2.</translation>
         <translation type="vanished">PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/NewProjectSheet.cpp" line="491"/>
+        <location filename="../src/NewProjectSheet.cpp" line="490"/>
         <source>Salvar</source>
         <translation>Save</translation>
     </message>
@@ -41442,7 +41447,7 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
 <context>
     <name>SheetDialog</name>
     <message>
-        <location filename="../src/ElementCreateDialog.cpp" line="287"/>
+        <location filename="../src/ElementCreateDialog.cpp" line="304"/>
         <location filename="../src/SheetDialog.cpp" line="129"/>
         <source>Cancelar (Esc)</source>
         <translation>Cancel (Esc)</translation>
@@ -41458,116 +41463,131 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
         <translation>Free words to find this later: war, monarchy, bloodline. Enter or a comma adds the tag.</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialog.cpp" line="269"/>
+        <location filename="../src/SheetDialog.cpp" line="270"/>
         <source>Cancelar</source>
         <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../src/SheetDialog.cpp" line="297"/>
+        <source>Falta o nome</source>
+        <translation>Name is missing</translation>
+    </message>
+    <message>
+        <location filename="../src/SheetDialogs.cpp" line="69"/>
+        <source>Falta preencher</source>
+        <translation>Fill this in</translation>
+    </message>
+    <message>
+        <location filename="../src/SheetDialogs.cpp" line="225"/>
+        <source>Falta o título</source>
+        <translation>Title is missing</translation>
     </message>
 </context>
 <context>
     <name>Sheets</name>
     <message>
         <location filename="../src/SheetDialogs.cpp" line="65"/>
-        <location filename="../src/SheetDialogs.cpp" line="221"/>
-        <location filename="../src/SheetDialogs.cpp" line="698"/>
-        <location filename="../src/SheetDialogs.cpp" line="771"/>
+        <location filename="../src/SheetDialogs.cpp" line="224"/>
+        <location filename="../src/SheetDialogs.cpp" line="695"/>
+        <location filename="../src/SheetDialogs.cpp" line="768"/>
         <source>Salvar</source>
         <translation>Save</translation>
     </message>
     <message>
         <location filename="../src/SheetDialogs.cpp" line="66"/>
-        <location filename="../src/SheetDialogs.cpp" line="671"/>
-        <location filename="../src/SheetDialogs.cpp" line="771"/>
+        <location filename="../src/SheetDialogs.cpp" line="668"/>
+        <location filename="../src/SheetDialogs.cpp" line="768"/>
         <source>confirma</source>
         <translation>confirms</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="113"/>
-        <location filename="../src/SheetDialogs.cpp" line="137"/>
-        <location filename="../src/SheetDialogs.cpp" line="561"/>
+        <location filename="../src/SheetDialogs.cpp" line="116"/>
+        <location filename="../src/SheetDialogs.cpp" line="140"/>
+        <location filename="../src/SheetDialogs.cpp" line="558"/>
         <source>Escolher</source>
         <translation>Choose</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="156"/>
+        <location filename="../src/SheetDialogs.cpp" line="159"/>
         <source>Editar manuscrito</source>
         <translation>Edit manuscript</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="156"/>
+        <location filename="../src/SheetDialogs.cpp" line="159"/>
         <source>Novo manuscrito</source>
         <translation>New manuscript</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="170"/>
+        <location filename="../src/SheetDialogs.cpp" line="173"/>
         <source>Escolher capa (opcional; em branco, usa a do projeto)</source>
         <translation>Choose a cover (optional; if empty, uses the project&apos;s)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="175"/>
+        <location filename="../src/SheetDialogs.cpp" line="178"/>
         <source>remover capa</source>
         <translation>remove cover</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="188"/>
+        <location filename="../src/SheetDialogs.cpp" line="191"/>
         <source>Título do manuscrito</source>
         <translation>Manuscript title</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="194"/>
+        <location filename="../src/SheetDialogs.cpp" line="197"/>
         <source>Quando a história começa (opcional)</source>
         <translation>When the story begins (optional)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="197"/>
+        <location filename="../src/SheetDialogs.cpp" line="200"/>
         <source>ex.: Dia 1, 15/05/2026, Verão de 1999</source>
         <translation>e.g. Day 1, 15/05/2026, Summer 1999</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="204"/>
+        <location filename="../src/SheetDialogs.cpp" line="207"/>
         <source>É a data-base da Timeline: capítulos antes dela caem no Flashback.</source>
         <translation>It&apos;s the Timeline&apos;s base date: chapters before it go to Flashback.</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="213"/>
+        <location filename="../src/SheetDialogs.cpp" line="216"/>
         <source>Sinopse (opcional)</source>
         <translation>Synopsis (optional)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="216"/>
+        <location filename="../src/SheetDialogs.cpp" line="219"/>
         <source>Em branco, usa a sinopse do projeto.</source>
         <translation>If empty, uses the project&apos;s synopsis.</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="221"/>
-        <location filename="../src/SheetDialogs.cpp" line="340"/>
-        <location filename="../src/SheetDialogs.cpp" line="420"/>
+        <location filename="../src/SheetDialogs.cpp" line="224"/>
+        <location filename="../src/SheetDialogs.cpp" line="341"/>
+        <location filename="../src/SheetDialogs.cpp" line="419"/>
         <source>Criar</source>
         <translation>Create</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="221"/>
+        <location filename="../src/SheetDialogs.cpp" line="224"/>
         <source>salva</source>
         <translation>saves</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="221"/>
-        <location filename="../src/SheetDialogs.cpp" line="341"/>
-        <location filename="../src/SheetDialogs.cpp" line="421"/>
+        <location filename="../src/SheetDialogs.cpp" line="224"/>
+        <location filename="../src/SheetDialogs.cpp" line="342"/>
+        <location filename="../src/SheetDialogs.cpp" line="420"/>
         <source>cria</source>
         <translation>creates</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="248"/>
+        <location filename="../src/SheetDialogs.cpp" line="249"/>
         <source>Escolher capa</source>
         <translation>Choose cover</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="249"/>
+        <location filename="../src/SheetDialogs.cpp" line="250"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="261"/>
+        <location filename="../src/SheetDialogs.cpp" line="262"/>
         <source>+ capa
 
 (opcional)</source>
@@ -41576,32 +41596,32 @@ If you don&apos;t have an API key, or simply don&apos;t want to use the assistan
 (optional)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="545"/>
+        <location filename="../src/SheetDialogs.cpp" line="542"/>
         <source>(sem título)</source>
         <translation>(untitled)</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="555"/>
+        <location filename="../src/SheetDialogs.cpp" line="552"/>
         <source>Nada por aqui ainda.</source>
         <translation>Nothing here yet.</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="563"/>
+        <location filename="../src/SheetDialogs.cpp" line="560"/>
         <source>escolhe</source>
         <translation>chooses</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="692"/>
+        <location filename="../src/SheetDialogs.cpp" line="689"/>
         <source>Alterações não salvas</source>
         <translation>Unsaved changes</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="701"/>
+        <location filename="../src/SheetDialogs.cpp" line="698"/>
         <source>Descartar</source>
         <translation>Discard</translation>
     </message>
     <message>
-        <location filename="../src/SheetDialogs.cpp" line="835"/>
+        <location filename="../src/SheetDialogs.cpp" line="832"/>
         <source>Cor</source>
         <translation>Color</translation>
     </message>

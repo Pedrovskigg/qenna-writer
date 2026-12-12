@@ -250,11 +250,9 @@ DrawerCreateDialog::DrawerCreateDialog(ElementsStore* store, QWidget* parent)
         body()->addLayout(g);
     }
 
-    QPushButton* ok = addFooter(tr("Criar"), tr("cria"));
-    auto sync = [this, ok]() { ok->setEnabled(!m_nameEdit->text().trimmed().isEmpty()); };
-    connect(m_nameEdit, &QLineEdit::textChanged, this, sync);
+    addFooter(tr("Criar"), tr("cria"));
+    requireText(m_nameEdit);
     connect(m_nameEdit, &QLineEdit::textChanged, this, &DrawerCreateDialog::onNameChanged);
-    sync();
 
     applySheetTheme(QStringLiteral(
         "QToolButton#sheetIcon { background: transparent; border: 1px solid transparent; border-radius: 6px; }"
@@ -359,7 +357,6 @@ void DrawerCreateDialog::configureForEdit(const QString& title,
         QSignalBlocker block(m_nameEdit);
         m_nameEdit->setText(title);
     }
-    if (m_okBtn) m_okBtn->setEnabled(!title.trimmed().isEmpty());
     if (!iconId.isEmpty()) setIcon(iconId);
     if (!color.isEmpty()) setColor(color);
     if (!elementTypeId.isNull()) {

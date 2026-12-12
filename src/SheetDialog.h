@@ -65,6 +65,11 @@ protected:
     // (já ligado a accept; troque a conexão se precisar validar antes).
     QPushButton* addFooter(const QString& okText, const QString& enterHint);
     void setEnterHint(const QString& text);   // troca o "cria" por "salva" no modo editar
+    // Campo obrigatório (depois de addFooter). O principal fica SEMPRE aceso: clicar
+    // (ou Enter) com o campo vazio acende o campo e diz o que falta no rodapé, em vez
+    // de um botão apagado que não explica nada (e-mail de uma usuária, 12/12: ela achou
+    // que o "Criar" tinha quebrado, ou que era pago).
+    void requireText(QLineEdit* field, const QString& missing = QString());
     // A fila do rodapé (depois de addFooter), pra quem quer um botão a mais à esquerda.
     QHBoxLayout* footer() const { return m_foot; }
     // Enter nos campos de linha única confirma (o principal precisa estar ativo).
@@ -80,6 +85,7 @@ protected:
 private:
     void fitToContent();
     void keepOnScreen();
+    void showMissing(QLineEdit* field, const QString& text);   // vazio = apaga o aviso
     QFrame*      m_card = nullptr;
     QVBoxLayout* m_root = nullptr;
     QVBoxLayout* m_body = nullptr;
@@ -87,6 +93,8 @@ private:
     QLabel*      m_eyebrow = nullptr;
     QToolButton* m_close = nullptr;
     QLabel*      m_hint = nullptr;
+    QLabel*      m_kbd = nullptr;       // a tecla "Enter" ao lado da dica
+    QLabel*      m_missing = nullptr;   // "Falta o nome", no lugar da dica
     QHBoxLayout* m_foot = nullptr;
 };
 

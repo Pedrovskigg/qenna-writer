@@ -65,10 +65,13 @@ public:
         QPushButton* ok = addFooter(okText.isEmpty() ? QCoreApplication::translate("Sheets", "Salvar") : okText,
                                     multiline ? QString() : QCoreApplication::translate("Sheets", "confirma"));
         if (!allowEmpty) {
-            auto sync = [this, ok]() { ok->setEnabled(!value().trimmed().isEmpty()); };
-            if (m_line) connect(m_line, &QLineEdit::textChanged, this, sync);
-            if (m_area) connect(m_area, &QTextEdit::textChanged, this, sync);
-            sync();
+            if (m_line) {
+                requireText(m_line, SheetDialog::tr("Falta preencher"));
+            } else {
+                auto sync = [this, ok]() { ok->setEnabled(!value().trimmed().isEmpty()); };
+                connect(m_area, &QTextEdit::textChanged, this, sync);
+                sync();
+            }
         }
         applySheetTheme();
     }
@@ -218,11 +221,9 @@ public:
         g2->addWidget(m_syn);
         right->addLayout(g2);
 
-        QPushButton* ok = addFooter(editMode ? QCoreApplication::translate("Sheets", "Salvar") : QCoreApplication::translate("Sheets", "Criar"), editMode ? QCoreApplication::translate("Sheets", "salva") : QCoreApplication::translate("Sheets", "cria"));
-        auto sync = [this, ok]() { ok->setEnabled(!m_title->text().trimmed().isEmpty()); };
-        connect(m_title, &QLineEdit::textChanged, this, sync);
+        addFooter(editMode ? QCoreApplication::translate("Sheets", "Salvar") : QCoreApplication::translate("Sheets", "Criar"), editMode ? QCoreApplication::translate("Sheets", "salva") : QCoreApplication::translate("Sheets", "cria"));
+        requireText(m_title, SheetDialog::tr("Falta o título"));
         connect(m_start, &QLineEdit::textChanged, this, [this]() { refreshReading(); });
-        sync();
         const Palette pal = Palette::onPage();
         applySheetTheme(QStringLiteral(
             "QToolButton#sheetCover { background: %1; border: 1px dashed %2; border-radius: 6px; color: %3;"
@@ -337,11 +338,9 @@ public:
         connect(m_choice, &SheetChoice::activated, this, [this](int) { refreshHint(); });
         refreshHint();
 
-        QPushButton* ok = addFooter(okText.isEmpty() ? QCoreApplication::translate("Sheets", "Criar") : okText,
-                                    QCoreApplication::translate("Sheets", "cria"));
-        auto sync = [this, ok]() { ok->setEnabled(!m_line->text().trimmed().isEmpty() && m_choice->currentIndex() >= 0); };
-        connect(m_line, &QLineEdit::textChanged, this, sync);
-        sync();
+        addFooter(okText.isEmpty() ? QCoreApplication::translate("Sheets", "Criar") : okText,
+                  QCoreApplication::translate("Sheets", "cria"));
+        requireText(m_line);
         applySheetTheme();
     }
     QString value() const { return m_line->text(); }
@@ -420,9 +419,7 @@ public:
         QPushButton* ok = addFooter(okText.isEmpty() ? QCoreApplication::translate("Sheets", "Criar") : okText,
                                     QCoreApplication::translate("Sheets", "cria"));
         if (m_line) {
-            auto sync = [this, ok]() { ok->setEnabled(!m_line->text().trimmed().isEmpty()); };
-            connect(m_line, &QLineEdit::textChanged, this, sync);
-            sync();
+            requireText(m_line);
         } else {
             // sem campo, o Enter vai pro próprio diálogo
             ok->setDefault(true);

@@ -315,7 +315,7 @@ NewProjectSheet::NewProjectSheet(const QStringList& fontFamilies, QWidget* paren
     connect(m_canvas, &QuickCoverCanvas::loadRequested, this, &NewProjectSheet::loadCover);
 
     // ── rodapé: a pasta numa linha + Cancelar / Criar projeto ──
-    QPushButton* ok = addFooter(tr("Criar projeto"), QString());
+    addFooter(tr("Criar projeto"), QString());
     auto* pathRow = new QWidget(card());
     auto* ph = new QHBoxLayout(pathRow);
     ph->setContentsMargins(0, 0, 0, 0);
@@ -360,13 +360,12 @@ NewProjectSheet::NewProjectSheet(const QStringList& fontFamilies, QWidget* paren
     footer()->insertWidget(0, pathRow, 1);
     m_pathRow = pathRow;
 
-    auto sync = [this, ok]() { ok->setEnabled(!m_title->text().trimmed().isEmpty()); };
-    connect(m_title, &QLineEdit::textChanged, this, [this, sync]() { sync(); refreshPath(); refreshCanvasTexts(); });
+    requireText(m_title, tr("Falta o título"));
+    connect(m_title, &QLineEdit::textChanged, this, [this]() { refreshPath(); refreshCanvasTexts(); });
     connect(m_author, &QLineEdit::textChanged, this, [this]() {
         m_authorHint->setVisible(!m_rememberedAuthor.isEmpty() && m_author->text() == m_rememberedAuthor);
         refreshCanvasTexts();
     });
-    sync();
 
     applySheetTheme(Theme::qss(QStringLiteral(
         "QFrame#sheetTags { background: %1; border: 1px solid %2; border-radius: @radius-control; }"

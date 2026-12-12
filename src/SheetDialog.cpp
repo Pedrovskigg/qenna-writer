@@ -264,6 +264,7 @@ QPushButton* SheetDialog::addFooter(const QString& okText, const QString& enterH
         m_hint->setFont(uiFont(11.5));
         foot->addWidget(kbd, 0, Qt::AlignVCenter);
         foot->addWidget(m_hint, 0, Qt::AlignVCenter);
+        m_kbd = kbd;
     }
     foot->addStretch(1);
     auto* cancel = new QPushButton(tr("Cancelar"), m_card);
@@ -288,6 +289,45 @@ QPushButton* SheetDialog::addFooter(const QString& okText, const QString& enterH
 void SheetDialog::setEnterHint(const QString& text)
 {
     if (m_hint) m_hint->setText(text);
+}
+
+void SheetDialog::requireText(QLineEdit* field, const QString& missing)
+{
+    if (!field || !m_okBtn) return;
+    const QString text = missing.isEmpty() ? tr("Falta o nome") : missing;
+    disconnect(m_okBtn, &QPushButton::clicked, this, &QDialog::accept);
+    connect(m_okBtn, &QPushButton::clicked, this, [this, field, text]() {
+        if (!field->text().trimmed().isEmpty()) { accept(); return; }
+        showMissing(field, text);
+        // aberta ao lado da gaveta, a folha não tem o teclado: pega pra pessoa já digitar
+        activateWindow();
+        field->setFocus(Qt::OtherFocusReason);
+    });
+    connect(field, &QLineEdit::textChanged, this, [this, field](const QString& t) {
+        if (!t.trimmed().isEmpty()) showMissing(field, QString());
+    });
+}
+
+void SheetDialog::showMissing(QLineEdit* field, const QString& text)
+{
+    const bool on = !text.isEmpty();
+    if (field->property("missing").toBool() == on) return;
+    field->setProperty("missing", on);
+    field->style()->unpolish(field);
+    field->style()->polish(field);
+    if (on && !m_missing && m_foot) {
+        m_missing = new QLabel(m_card);
+        m_missing->setObjectName(QStringLiteral("sheetMissing"));
+        m_missing->setFont(uiFont(11.5, QFont::DemiBold));
+        // no lugar da dica; sem dica (projeto novo), logo antes do Cancelar
+        m_foot->insertWidget(m_hint ? m_foot->indexOf(m_hint) + 1 : m_foot->count() - 2, m_missing, 0, Qt::AlignVCenter);
+    }
+    if (m_missing) {
+        m_missing->setText(text);
+        m_missing->setVisible(on);
+        if (m_hint) m_hint->setVisible(!on);
+        if (m_kbd) m_kbd->setVisible(!on);
+    }
 }
 
 void SheetDialog::confirmOnEnter(QWidget* w)
@@ -427,9 +467,12 @@ void SheetDialog::applySheetTheme(const QString& extraQss)
         QToolButton#sheetType { background: transparent; border: 1px solid %2; border-radius: 13px; color: %3; padding: 0 9px; }
         QToolButton#sheetType:hover { color: %6; border-color: %7; }
         QToolButton#sheetType:checked { color: %6; border-color: %8; background: %9; }
-        QLineEdit#sheetTitle { background: transparent; border: none; border-bottom: 1px solid transparent;
-                               color: %6; selection-background-color: %10; padding: 0; }
+        QLineEdit#sheetTitle { background: transparent; border: none; border-bottom: 1px solid %7;
+                               color: %6; selection-background-color: %10; padding: 0;
+                               placeholder-text-color: %21; }
         QLineEdit#sheetTitle:focus { border-bottom: 1px solid %8; }
+        QLineEdit#sheetTitle[missing="true"] { border-bottom: 2px solid %20; }
+        QLabel#sheetMissing { color: %20; background: transparent; }
         QLineEdit#sheetFld { background: %11; border: 1px solid %2; border-radius: @radius-control; color: %6;
                              padding: 0 10px; selection-background-color: %10; }
         QLineEdit#sheetFld:focus { border-color: %12; }
@@ -484,7 +527,9 @@ void SheetDialog::applySheetTheme(const QString& extraQss)
               css(alpha(pal.accent, 0.11)),                // 16
               css(alpha(pal.accent, 0.22)),                // 17
               pal.app.name(),                              // 18
-              mix(pal.accent, pal.bright, 0.85).name())    // 19
+              mix(pal.accent, pal.bright, 0.85).name(),    // 19
+              pal.danger.name(),                           // 20
+              mix(pal.ink, pal.page, 0.50).name())         // 21
         + extraQss);
     setPlaceholderColors();
 }
