@@ -236,6 +236,23 @@ void MainWindow::startTour(bool invite)
         }
     }
 
+    // A Mesa é escondida de propósito: se o passeio não contar, ninguém acha (12/12/2026).
+    {
+        OnboardingTour::Step desk;
+        desk.section = 0;
+        desk.title = tr("Tem uma mesa aqui atrás");
+        desk.text = [this, vertical]() {
+            if (vertical)
+                return tr("Aperte <b>F10</b> e desce uma mesa do alto da janela, com notas adesivas, fotos e a lista do que você "
+                          "fez por último. F10 de novo guarda ela. Experimente quando este passeio acabar.");
+            return tr("Esta barra também é um puxador. Clique num espaço vazio dela, entre os botões, segure e arraste pra "
+                      "baixo: vem junto uma <b>Mesa</b> com notas adesivas, fotos e a lista do que você fez por último. A tecla "
+                      "<b>F10</b> faz o mesmo. Experimente quando este passeio acabar.");
+        };
+        desk.target = [tb, rectOf]() { return rectOf(tb); };
+        steps << desk;
+    }
+
     // ---------------- LeftBar ----------------
     LeftBar* lb = leftBar;
     auto unite = [rectOf](const QList<QToolButton*>& list) {

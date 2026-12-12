@@ -87,6 +87,7 @@ QString sig(double n)
     if (n >= 0.01) return nf(n, 3);
     return QLocale().toString(n, 'e', 1);
 }
+QString auText(const QString& v) { return QCoreApplication::translate("galaxy::Caderno", "%1 UA").arg(v); }
 QString celsius(double k)
 {
     const double c = k - 273.15;

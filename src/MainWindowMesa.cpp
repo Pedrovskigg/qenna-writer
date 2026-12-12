@@ -4,6 +4,7 @@
 
 #include "MainWindow.h"
 
+#include "CriadorWindow.h"
 #include "DialogueStore.h"
 #include "DocCache.h"
 #include "EditorHost.h"
@@ -12,6 +13,7 @@
 #include "GlossaryStore.h"
 #include "LeftBar.h"
 #include "LousaPanel.h"
+#include "ManuscriptPanel.h"
 #include "MarkerStore.h"
 #include "MemoriesStore.h"
 #include "MesaPanel.h"
@@ -19,12 +21,14 @@
 #include "OnboardingTour.h"
 #include "PensarioPanel.h"
 #include "ProjectModel.h"
+#include "RightBar.h"
 #include "RecentesFeed.h"
 #include "RemindersPanel.h"
 #include "RemindersStore.h"
 #include "SpellEditor.h"
 #include "TimelinePanel.h"
 #include "TopToolbar.h"
+#include "WorldStore.h"
 
 #include <QShortcut>
 
@@ -34,15 +38,18 @@ void MainWindow::setupMesa()
     recentesFeed->markers   = markerStore;
     recentesFeed->notes     = notesStore;
     recentesFeed->memories  = memoriesStore;
-    recentesFeed->dialogues = dialogueStore;
     recentesFeed->ganchos   = ganchoStore;
     recentesFeed->reminders = remindersStore;
     recentesFeed->glossary  = glossaryStore;
     recentesFeed->elements  = elementsStore;
+    recentesFeed->project   = projectModel;
+    recentesFeed->places    = territorioStore;
+    recentesFeed->systems   = construtorStore;
+    recentesFeed->world     = worldStore;
     recentesFeed->chapterLabel = [this](const QString& id) -> QString {
         const Chapter* ch = projectModel ? projectModel->findChapter(id) : nullptr;
         if (!ch) return QString();
-        return ch->title.trimmed().isEmpty() ? tr("Capítulo sem título") : ch->title.trimmed();
+        return ch->title.trimmed().isEmpty() ? projectModel->chapterDisplayLabel(*ch) : ch->title.trimmed();
     };
     recentesFeed->docLabel = [this](const QString& key) -> QString {
         const EditorHost::ViewMode vm = viewModeForDocKey(key);
@@ -68,6 +75,15 @@ void MainWindow::setupMesa()
     mesaPanel->takeFromPensario = [this](const QString& id) { if (notesStore) notesStore->removeNote(id); };
     mesaPanel->sendToLousa = [this](const CanvasCard& c) { return ensureLousaPanel()->receiveCard(c); };
     mesaPanel->takeFromLousa = [this](const QString& id) { if (lousaPanel) lousaPanel->takeBack(id); };
+    mesaPanel->tipsRequested = [this]() { showPanelTips(QStringLiteral("mesa")); };
+    mesaPanel->openChanged = [this](bool open) {
+        // A Mesa subiu com os balões abertos: eles saem junto. No fim do passo a
+        // passo, guardar a mesa é justamente o que ele pede.
+        if (open || !m_toolTip || m_toolTipId != QLatin1String("mesa")) return;
+        if (mesaPanel->tipsLate()) markToolTipsSeen(QStringLiteral("mesa"));
+        m_toolTipId.clear();
+        delete m_toolTip.data();
+    };
     mesaPanel->openItem = [this](const RecentItem& it) { openRecentItem(it); };
 
     connect(toolbar, &TopToolbar::emptyPressed, mesaPanel, [this](const QPoint& g) { mesaPanel->pullPressed(g); });
@@ -158,8 +174,60 @@ void MainWindow::openRecentItem(const RecentItem& it)
         if (projectModel)
             for (const Drawer& d : projectModel->drawers())
                 for (const DrawerItem& item : d.items)
-                    if (item.elementId == it.id) { openDocKeyInEditor(DocCache::itemKey(item.id)); return; }
+                    if (item.elementId == it.id || item.id == it.id) { openDocKeyInEditor(DocCache::itemKey(item.id)); return; }
         gone();
+        return;
+    }
+    if (k == QStringLiteral("doc")) {
+        if (projectModel && projectModel->findDrawerItem(it.id)) openDocKeyInEditor(DocCache::itemKey(it.id));
+        else gone();
+        return;
+    }
+    if (k == QStringLiteral("chapter") || k == QStringLiteral("sequence")) {
+        const Chapter* ch = projectModel ? projectModel->findChapter(it.id) : nullptr;
+        if (ch) openDocKeyInEditor(DocCache::chapterKey(ch->manuscriptId, ch->id));
+        else gone();
+        return;
+    }
+    if (k == QStringLiteral("scene")) {
+        if (projectModel)
+            for (const Chapter& ch : projectModel->chapters())
+                for (int i = 0; i < ch.scenes.size(); ++i)
+                    if (ch.scenes.at(i).id == it.id) {
+                        reopenSourceLocation(QStringLiteral("scene"), ch.id, i, ch.manuscriptId, QString(), QString());
+                        return;
+                    }
+        gone();
+        return;
+    }
+    if (k == QStringLiteral("book")) {   // o livro abre no primeiro capítulo
+        const QList<const Chapter*> chs = projectModel && projectModel->findManuscript(it.id)
+            ? projectModel->orderedChaptersForManuscript(it.id) : QList<const Chapter*>();
+        if (projectModel && projectModel->findManuscript(it.id)) projectModel->setActiveManuscriptId(it.id);
+        else { gone(); return; }
+        if (!chs.isEmpty()) openDocKeyInEditor(DocCache::chapterKey(chs.first()->manuscriptId, chs.first()->id));
+        else if (manuscriptPanel) manuscriptPanel->open();
+        return;
+    }
+    if (k == QStringLiteral("place")) {
+        if (territorioStore && territorioStore->territorio(it.id)) openCriadorPlace(it.id, QString());
+        else gone();
+        return;
+    }
+    if (k == QStringLiteral("system")) {
+        if (construtorStore && construtorStore->system(it.id)) openCriadorSystem(it.id, QString());
+        else gone();
+        return;
+    }
+    if (const auto wk = WorldStore::kindFromId(k); wk && WorldStore::isOwnKind(*wk)) {
+        const WorldStore::Entity* en = worldStore ? worldStore->entity(it.id) : nullptr;
+        if (!en || en->trashedAt > 0) { gone(); return; }
+        CriadorWindow* w = ensureCriadorWindow();
+        if (rightBar) rightBar->watchPanel(RightBar::Construtor, w);
+        w->show();
+        w->raise();
+        w->activateWindow();
+        w->openEntry(*wk, it.id);
         return;
     }
     if (k == QStringLiteral("event")) {

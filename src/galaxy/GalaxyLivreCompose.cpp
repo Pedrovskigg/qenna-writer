@@ -440,7 +440,7 @@ void Livre::showSysPeek(QWidget* at, const QString& k)
     };
     if (st.temp > 0) fact(tr("Temperatura"), QStringLiteral("%1 K").arg(nf(std::round(st.temp / 10) * 10)));
     if (st.lum > 0) fact(tr("Luminosidade"), QStringLiteral("%1 L☉").arg(sig(st.lum)));
-    if (sy->hasHz) fact(tr("Zona habitável"), QStringLiteral("%1–%2 UA").arg(sig(sy->hz[0]), sig(sy->hz[1])));
+    if (sy->hasHz) fact(tr("Zona habitável"), auText(QStringLiteral("%1–%2").arg(sig(sy->hz[0]), sig(sy->hz[1]))));
     fact(tr("Mundos"), QString::number(ws.size()) + (moons ? QStringLiteral(" · ") + (moons == 1 ? tr("1 lua") : tr("%1 luas").arg(moons)) : QString()));
     v->addLayout(facts);
     // a mistura das classes numa barra só

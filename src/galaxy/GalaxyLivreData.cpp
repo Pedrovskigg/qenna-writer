@@ -817,7 +817,7 @@ QHash<QString, QString> Livre::motorFicha(const QString& k) const
     out.insert(QStringLiteral("temp"), celsius(b->temp));
     if (!b->atm.empty()) out.insert(QStringLiteral("atm"), atmText(*b));
     if (b->look.vegKeyV != Veg::None) out.insert(QStringLiteral("veg"), coreT(vegLabel(b->look.vegKeyV)));
-    out.insert(QStringLiteral("dist"), QStringLiteral("%1 UA").arg(sig(b->a)));
+    out.insert(QStringLiteral("dist"), auText(sig(b->a)));
     out.insert(QStringLiteral("exc"), nf(b->e, 3));
     out.insert(QStringLiteral("ano"), periodText(b->P));
     out.insert(QStringLiteral("dia"), b->locked ? tr("Igual ao ano") : periodText(b->dayH / 24));

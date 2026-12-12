@@ -524,6 +524,7 @@ qt_add_executable(qenna-writer
     src/MesaDesk.cpp
     src/MesaDesk.h
     src/MesaRecentes.cpp
+    src/MesaTips.cpp
     src/MesaRecentes.h
     src/MesaPanel.cpp
     src/MesaPanel.h

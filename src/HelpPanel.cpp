@@ -710,7 +710,7 @@ QString HelpPanel::startHereContent() const
     html += QStringLiteral("<p><a href='tips:tools' style='color:%1;text-decoration:none;font-weight:600;'>%2</a>"
                            "<br><span style='color:%3;'>%4</span></p>")
                 .arg(Theme::accentDefault(), tr("Rever as dicas das ferramentas"),
-                     Theme::textMuted(), tr("Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa, Mapa, Linha do Tempo e Outline) aparecem de novo na próxima vez que você abrir cada uma."));
+                     Theme::textMuted(), tr("Os balões de cada ferramenta (gavetas, Referência, Criador, Pensário, Ganchos, Contador, Lousa, Mesa, Mapa, Linha do Tempo e Outline) aparecem de novo na próxima vez que você abrir cada uma."));
     html += QStringLiteral("<p>%1</p>").arg(tr("Aqui, está a sua interface básica de usuário."));
     html += QStringLiteral(
         "<p align='center'>"
@@ -2585,9 +2585,11 @@ QString HelpPanel::mesaContent() const
             "embaixo escreve a legenda, e a presilha pode ser fita adesiva, clipe ou nenhuma."));
 
     step(4, tr("Recentes."),
-         tr("A lista da direita junta, por dia, o que você fez por último no projeto: marcadores, comentários, notas do "
-            "Pensário, trechos guardados, falas guardadas à mão, ganchos, lembretes, termos do glossário, fichas, eventos da "
-            "Timeline e post-its da Lousa. Os filtros de cima mostram só marcadores, comentários ou notas."));
+         tr("A lista da direita junta, por dia, o que você fez por último no projeto: capítulos, cenas e livros novos, "
+             "fichas e documentos das gavetas, eventos da Timeline, o que nasceu no Criador de Mundos, marcadores, "
+             "comentários, notas do Pensário, trechos guardados, ganchos, lembretes, termos do glossário e post-its "
+             "da Lousa. Os filtros de cima separam: Novos é o que foi criado, Marcações são os marcadores e comentários, e "
+             "Notas é o que está no Pensário."));
     sub(tr("Clicar leva até lá."), tr("A Mesa sobe e o Qenna abre o lugar: o trecho no texto, a nota no Pensário, o evento na "
                                       "Timeline."));
     sub(tr("Arrastar vira nota."), tr("Solte um item da lista no tampo e ele vira uma nota com uma etiqueta embaixo, que diz "
@@ -2595,14 +2597,16 @@ QString HelpPanel::mesaContent() const
     sub(tr("Recolher a lista."), tr("O botão no canto dela fecha os Recentes e libera o espaço pra mais notas. O botão Recentes, no "
                                     "mesmo canto da mesa, traz a lista de volta. Se houver notas embaixo dela, elas chegam pro "
                                     "lado, e voltam pro lugar quando você recolher de novo."));
-    sub(tr("O que entra na lista."), tr("Quase tudo já tinha data, então a lista vem cheia até em projeto antigo. Fichas, eventos "
-                                        "da Timeline e post-its da Lousa não guardavam a data: só entram os criados a partir "
-                                        "desta versão. As falas que o Qenna acha sozinho ficam de fora."));
+    sub(tr("O que entra na lista."), tr("Muita coisa já tinha data, então a lista vem cheia até em projeto antigo. Livros, capítulos, "
+                                         "cenas, documentos das gavetas, eventos da Timeline e post-its da Lousa não guardavam "
+                                         "a data: só entram os criados a partir desta versão. Ficam de fora os diálogos e "
+                                         "o que chega de uma vez numa importação."));
 
     step(5, tr("O tampo."),
          tr("O botão no canto de cima troca a mesa: madeira, a cor do tema, couro ou um dos fundos da Lousa (pontos, grade, "
             "caderno, liso, cortiça e lousa branca). \"Outra cor\" pinta o tampo da cor que você quiser. A escolha vale pra "
             "todos os projetos."));
+    para(tr("O ponto de interrogação, no canto de cima, mostra o passo a passo da Mesa a qualquer hora."));
     return html;
 }
 

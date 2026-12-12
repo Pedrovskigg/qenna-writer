@@ -641,7 +641,7 @@ QList<QPair<QString, QString>> GalaxyWorld::tech(const QString& k) const
             add(T("Temperatura média"), celsius(b.temp));
             add(T("Atmosfera"), atmText(b));
             if (b.look.vegKeyV != Veg::None) add(T("Vegetação"), coreT(vegLabel(b.look.vegKeyV)));
-            add(T("Distância da estrela"), QStringLiteral("%1 UA").arg(sig(b.a)));
+            add(T("Distância da estrela"), auText(sig(b.a)));
             add(T("Excentricidade"), nf(b.e, 3));
             add(T("Ano"), periodText(b.P));
             add(T("Dia"), b.locked ? T("Igual ao ano") : periodText(b.dayH / 24));
@@ -1287,7 +1287,7 @@ QList<GalaxyWorld::Call> GalaxyWorld::plate(const QString& key, bool right) cons
         }
         out.append({ moon ? T("Uma volta") : T("Ano"), periodText(b.P), {}, {} });
         if (moon) out.append({ tr("Do planeta"), QStringLiteral("%1 km").arg(nf(std::round(b.dist / 100) * 100)), {}, {} });
-        else if (!m_doc->isSolo(*o.sys)) out.append({ tr("Da estrela"), QStringLiteral("%1 UA").arg(sig(b.a)), {}, {} });
+        else if (!m_doc->isSolo(*o.sys)) out.append({ tr("Da estrela"), auText(sig(b.a)), {}, {} });
     }
     return out;
 }

@@ -632,12 +632,12 @@ void OnboardingTour::place()
     m_shade->area = m_dimArea ? m_dimArea() : QRect();
     // Alvo largo demais pra ter balão do lado (o Elenco inteiro da Timeline,
     // 11/12/2026): o balão desce pra baixo dele, senão saía da janela.
-    if (arrow && edge != Qt::TopEdge) {
+    if (arrow && edge != Qt::TopEdge && edge != Qt::BottomEdge) {
         const int sideW = (m_cardWidth > 0 ? m_cardWidth : kCardWidth) + kArrow;
         if (t.left() - sideW - kGap < kMargin && t.right() + kGap + sideW > host.width() - kMargin) edge = Qt::TopEdge;
     }
     m_card->setArrow(arrow, edge);
-    const int w = qMin((m_cardWidth > 0 ? m_cardWidth : kCardWidth) + ((arrow && edge != Qt::TopEdge) ? kArrow : 0), host.width() - 2 * kMargin);
+    const int w = qMin((m_cardWidth > 0 ? m_cardWidth : kCardWidth) + ((arrow && (edge == Qt::LeftEdge || edge == Qt::RightEdge)) ? kArrow : 0), host.width() - 2 * kMargin);
     m_card->setFixedWidth(w);
     m_card->layout()->invalidate();
     const int h = m_card->layout()->totalHeightForWidth(w);
@@ -647,6 +647,10 @@ void OnboardingTour::place()
     if (!arrow) {
         x = (host.width() - w) / 2;
         y = (host.height() - h) / 2;
+    } else if (edge == Qt::BottomEdge) {   // em cima do alvo (a barra com a Mesa aberta, 12/12/2026)
+        x = qBound(kMargin, t.center().x() - w / 2, qMax(kMargin, host.width() - w - kMargin));
+        y = qMax(kMargin, t.top() - h - kGap + kHolePad / 2);
+        m_card->arrowPos = qBound(18, t.center().x() - x, w - 18);
     } else if (edge == Qt::TopEdge) {
         x = qBound(kMargin, t.center().x() - w / 2, qMax(kMargin, host.width() - w - kMargin));
         y = qMin(t.bottom() + kGap - kHolePad / 2, qMax(kMargin, host.height() - h - kMargin));
@@ -677,6 +681,7 @@ void OnboardingTour::place()
     QRect body = m_card->geometry();
     if (arrow) {
         if (edge == Qt::TopEdge) body.setTop(body.top() + kArrow);
+        else if (edge == Qt::BottomEdge) body.setBottom(body.bottom() - kArrow);
         else if (edge == Qt::LeftEdge) body.setLeft(body.left() + kArrow);
         else if (edge == Qt::RightEdge) body.setRight(body.right() - kArrow);
     }

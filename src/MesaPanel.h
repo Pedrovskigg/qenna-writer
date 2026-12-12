@@ -1,6 +1,7 @@
 #pragma once
 
 #include "MesaStore.h"
+#include "OnboardingTour.h"
 #include "RecentesFeed.h"
 
 #include <QColor>
@@ -87,6 +88,13 @@ public:
     void setRecentesOpen(bool open);
     bool recentesOpen() const { return m_recOpen; }
 
+    // O passo a passo (MesaTips.cpp): balões na janela, em cima da mesa aberta.
+    QList<OnboardingTour::Step> tipSteps(bool script);
+    bool tipsReady() const { return m_locked && !m_moving && !m_pull.on; }
+    bool tipsLate() const { return m_tipsLate; }       // já passou do principal
+    bool tipsEscBusy() const { return selectedCard() != nullptr; }   // o Esc é da nota
+    std::function<void()> tipsRequested;               // o "?" do tampo
+
 protected:
     void paintEvent(QPaintEvent* e) override;
     bool eventFilter(QObject* o, QEvent* e) override;
@@ -117,6 +125,7 @@ private:
     void pullEnded();
     bool soloNow() const;             // a barra não pode descer junto
     QRect barRect() const;
+    QRect gripRect() const;
     qreal halfLine() const;
     void updateGrip();
     void updateSay();
@@ -205,6 +214,8 @@ private:
     QWidget*      m_photoBtn = nullptr;
     QWidget*      m_surfaceBtn = nullptr;
     QWidget*      m_trashBtn = nullptr;
+    QWidget*      m_tipsBtn = nullptr;        // "?": o passo a passo
+    bool          m_tipsLate = false;
     QWidget*      m_recBtn = nullptr;         // reabre os Recentes recolhidos
     QVariantAnimation* m_recAnim = nullptr;
     bool          m_recOpen = true;

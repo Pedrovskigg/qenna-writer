@@ -50,7 +50,7 @@ private:
     QListView*           m_list  = nullptr;
     QStandardItemModel*  m_model = nullptr;
     QList<QToolButton*>  m_filters;
-    QString              m_filter;      // "" | marker | comment | note
+    QString              m_filter;      // "" | new | mark | note
     QVector<RecentItem>  m_items;
     QTimer*              m_clock = nullptr;   // "6 min" envelhece
     bool    m_stale = true;

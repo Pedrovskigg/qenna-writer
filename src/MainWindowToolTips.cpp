@@ -19,6 +19,7 @@
 #include "DrawerListPanel.h"
 #include "GanchosPanel.h"
 #include "ManuscriptPanel.h"
+#include "MesaPanel.h"
 #include "OnboardingTour.h"
 #include <QHash>
 #include "PensarioPanel.h"
@@ -39,7 +40,7 @@ namespace {
 
 const QStringList kToolTipIds = { QStringLiteral("criador"), QStringLiteral("manuscritos"), QStringLiteral("personagens"),
                                   QStringLiteral("referencia"), QStringLiteral("pensario"), QStringLiteral("ganchos"),
-                                  QStringLiteral("contador") };
+                                  QStringLiteral("contador"), QStringLiteral("mesa") };
 
 // O retângulo dos widgets visíveis, nas coordenadas do host (que pode ser
 // outra janela: vai pelo global).
@@ -102,6 +103,7 @@ bool MainWindow::toolTipToolOpen(const QString& id) const
     if (id == QLatin1String("referencia")) return refMenuPanel && refMenuPanel->isVisible();
     if (id == QLatin1String("pensario")) return pensarioPanel && pensarioPanel->isVisible() && pensarioPanel->isPanelOpen();
     if (id == QLatin1String("ganchos")) return ganchosPanel && ganchosPanel->isPanelOpen();
+    if (id == QLatin1String("mesa")) return mesaPanel && mesaPanel->tipsReady();
     if (id == QLatin1String("contador")) return wordCountPanel && wordCountPanel->isVisible() && wordCountPanel->isFullMode();
     return false;
 }
@@ -122,7 +124,8 @@ void MainWindow::pollToolTips()
 {
     if (m_toolTip) {
         // A ferramenta fechou (ou trocou de gaveta) no meio: os balões saem sem contar como vistos.
-        if (!toolTipToolOpen(m_toolTipId)) delete m_toolTip.data();
+        // (a Mesa avisa sozinha quando sobe: um puxão na barra no meio do passo não conta)
+        if (m_toolTipId != QLatin1String("mesa") && !toolTipToolOpen(m_toolTipId)) delete m_toolTip.data();
         return;
     }
     QSettings s;
@@ -337,6 +340,10 @@ void MainWindow::startToolTipsFor(const QString& id)
                     return r;
                 }, false);
         steps[i].enter = page(2);
+    } else if (id == QLatin1String("mesa")) {
+        name = tr("Mesa");
+        skipTip = tr("Fecha as dicas da Mesa.");
+        steps = mesaPanel->tipSteps(script);
     }
     if (steps.isEmpty() || !host) return;
 
@@ -352,10 +359,15 @@ void MainWindow::startToolTipsFor(const QString& id)
             { QStringLiteral("ganchos"), QStringLiteral("ganchos") },
             { QStringLiteral("contador"), QStringLiteral("meta-diaria-contador") },
             { QStringLiteral("criador"), QStringLiteral("construtor") },
+            { QStringLiteral("mesa"), QStringLiteral("mesa") },
         };
         m_toolTip->setHelpTopic(topics.value(id));
     }
     m_toolTip->setSkipTip(skipTip);
+    if (id == QLatin1String("mesa")) {
+        m_toolTip->setCardWidth(380);
+        m_toolTip->setEscBusy([this]() { return mesaPanel && mesaPanel->tipsEscBusy(); });
+    }
     connect(m_toolTip, &OnboardingTour::finished, this, [this, id](bool) {
         markToolTipsSeen(id);
         if (m_toolTipId == id) m_toolTipId.clear();

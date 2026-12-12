@@ -1,13 +1,16 @@
 #include "RecentesFeed.h"
 
-#include "DialogueStore.h"
+#include "ConstrutorStore.h"
 #include "ElementsStore.h"
 #include "GanchoStore.h"
 #include "GlossaryStore.h"
 #include "MarkerStore.h"
 #include "MemoriesStore.h"
 #include "NotesStore.h"
+#include "ProjectModel.h"
 #include "RemindersStore.h"
+#include "TerritorioStore.h"
+#include "WorldStore.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -43,6 +46,12 @@ RecentesFeed::RecentesFeed(QObject* parent)
     m_save->setSingleShot(true);
     m_save->setInterval(800);
     connect(m_save, &QTimer::timeout, this, &RecentesFeed::flush);
+    // Espera a ação terminar: uma quebra nova num capítulo corrido cria duas cenas,
+    // e abrir um projeto avisa tudo antes de dizer que carregou.
+    m_sync = new QTimer(this);
+    m_sync->setSingleShot(true);
+    m_sync->setInterval(0);
+    connect(m_sync, &QTimer::timeout, this, &RecentesFeed::syncProject);
 }
 
 void RecentesFeed::connectStores()
@@ -50,11 +59,20 @@ void RecentesFeed::connectStores()
     if (markers)   connect(markers,   &MarkerStore::markersChanged, this, &RecentesFeed::touch);
     if (notes)     connect(notes,     &NotesStore::notesChanged,    this, &RecentesFeed::touch);
     if (memories)  connect(memories,  &MemoriesStore::changed,      this, &RecentesFeed::touch);
-    if (dialogues) connect(dialogues, &DialogueStore::changed,      this, &RecentesFeed::touch);
     if (ganchos)   connect(ganchos,   &GanchoStore::changed,        this, &RecentesFeed::touch);
     if (reminders) connect(reminders, &RemindersStore::changed,     this, &RecentesFeed::touch);
     if (glossary)  connect(glossary,  &GlossaryStore::changed,      this, &RecentesFeed::touch);
-    if (elements)  connect(elements,  &ElementsStore::changed,      this, &RecentesFeed::syncElements);
+    if (elements)  connect(elements,  &ElementsStore::changed,      this, &RecentesFeed::touch);
+    if (places)    connect(places,    &TerritorioStore::changed,    this, &RecentesFeed::touch);
+    if (systems)   connect(systems,   &ConstrutorStore::changed,    this, &RecentesFeed::touch);
+    if (world)     connect(world,     &WorldStore::changed,         this, &RecentesFeed::touch);
+    if (project) {
+        auto later = [this]() { m_sync->start(); };
+        connect(project, &ProjectModel::manuscriptsChanged, this, later);
+        connect(project, &ProjectModel::chaptersChanged,    this, later);
+        connect(project, &ProjectModel::drawersChanged,     this, later);
+        connect(project, &ProjectModel::loaded,             this, [this]() { if (m_ready) { baseline(); touch(); } });
+    }
 }
 
 void RecentesFeed::touch() { m_touch->start(); }
@@ -64,32 +82,64 @@ void RecentesFeed::setProjectRoot(const QString& root)
     flush();
     m_root = root;
     m_log.clear();
-    m_knownElements.clear();
-    m_elementsReady = false;
+    m_ready = false;
     load();
-    // As fichas que já existem são a linha de partida: só conta como nova a que
-    // nascer daqui pra frente.
-    if (elements && !root.isEmpty()) {
-        for (const Element& e : elements->elements()) m_knownElements.insert(e.id);
-        m_elementsReady = true;
-    }
+    if (!root.isEmpty()) { baseline(); m_ready = true; }
     touch();
 }
 
-void RecentesFeed::syncElements()
+void RecentesFeed::baseline()
 {
-    if (!elements || !m_elementsReady) return;
-    QSet<QString> now;
-    QVector<Element> fresh;
-    for (const Element& e : elements->elements()) {
-        now.insert(e.id);
-        if (!m_knownElements.contains(e.id)) fresh.append(e);
+    m_sync->stop();
+    m_known.clear();
+    if (!project) return;
+    for (const Manuscript& m : project->manuscripts()) m_known.insert(QStringLiteral("book:") + m.id);
+    for (const Chapter& c : project->chapters()) {
+        m_known.insert(QStringLiteral("chapter:") + c.id);
+        for (const Scene& sc : c.scenes) m_known.insert(QStringLiteral("scene:") + sc.id);
     }
-    // Muitas de uma vez = o arquivo foi recarregado ou importado, não é trabalho de agora.
-    if (fresh.size() <= 4)
-        for (const Element& e : fresh) log({ QStringLiteral("element"), e.id, e.type, e.name, 0 });
-    m_knownElements = now;
-    touch();
+    for (const Drawer& d : project->drawers())
+        for (const DrawerItem& it : d.items) m_known.insert(QStringLiteral("doc:") + it.id);
+}
+
+void RecentesFeed::syncProject()
+{
+    if (!project || !m_ready) return;
+    QVector<Entry> books, chapters, scenes, docs;
+    auto fresh = [this](const QString& kind, const QString& id) {
+        const QString key = kind + QLatin1Char(':') + id;
+        if (id.isEmpty() || m_known.contains(key)) return false;
+        m_known.insert(key);
+        // Já está no diário: voltou da Lixeira, não nasceu de novo.
+        return std::none_of(m_log.cbegin(), m_log.cend(), [&](const Entry& x) { return x.kind == kind && x.id == id; });
+    };
+    const QString kBook = QStringLiteral("book"), kChapter = QStringLiteral("chapter"),
+                  kScene = QStringLiteral("scene"), kDoc = QStringLiteral("doc");
+    for (const Manuscript& m : project->manuscripts())
+        if (fresh(kBook, m.id)) books.append({ kBook, m.id, QString(), m.title, 0 });
+    for (const Chapter& c : project->chapters()) {
+        const bool born = !m_known.contains(kChapter + QLatin1Char(':') + c.id);
+        if (fresh(kChapter, c.id)) chapters.append({ kChapter, c.id, QString(), c.title, 0 });
+        const bool hadScenes = std::any_of(c.scenes.cbegin(), c.scenes.cend(), [&](const Scene& sc) {
+            return m_known.contains(kScene + QLatin1Char(':') + sc.id);
+        });
+        for (int i = 0; i < c.scenes.size(); ++i) {
+            const Scene& sc = c.scenes.at(i);
+            if (!fresh(kScene, sc.id)) continue;
+            // Capítulo que chegou já dividido (importado) conta só como capítulo. E a
+            // primeira cena de um capítulo corrido é o texto que já estava lá.
+            if (born || (!hadScenes && i == 0)) continue;
+            scenes.append({ kScene, sc.id, c.id, sc.title, 0 });
+        }
+    }
+    for (const Drawer& d : project->drawers())
+        for (const DrawerItem& it : d.items)
+            if (fresh(kDoc, it.id) && !it.isChapter) docs.append({ kDoc, it.id, QString(), it.title, 0 });
+    // Muitos de uma vez = importação, não é trabalho de agora.
+    for (const auto* list : { &books, &chapters, &scenes, &docs })
+        if (list->size() <= 4)
+            for (const Entry& e : *list) log(e);
+    touch();   // nome trocado, coisa apagada ou de volta
 }
 
 void RecentesFeed::log(const Entry& in)
@@ -211,17 +261,8 @@ QVector<RecentItem> RecentesFeed::items(int limit) const
         for (const MemoriesStore::Memory& m : memories->memories())
             add(QStringLiteral("memory"), m.id, QString(), m.name.trimmed().isEmpty() ? m.text : m.name,
                 m.sourceLabel, m.createdAt, m.name.trimmed().isEmpty());
-    if (dialogues)
-        for (const DialogueStore::Dialogue& d : dialogues->dialogues()) {
-            // As falas que o motor acha sozinho são centenas: aqui só as que a
-            // pessoa guardou à mão.
-            if (!d.isManual()) continue;
-            QString who = d.extraLabel;
-            if (!d.characterId.isEmpty() && elements)
-                if (const Element* e = elements->findElement(d.characterId)) who = e->name;
-            add(QStringLiteral("dialogue"), d.id, QString(), d.spokenText(),
-                who.isEmpty() ? d.sourceLabel : QStringLiteral("%1, %2").arg(who, d.sourceLabel), d.createdAt, true);
-        }
+    // Os diálogos ficam de fora (pedido do Pe, 12/12/2026): enchiam a lista e
+    // afogavam o resto. Eles têm o painel deles.
     if (ganchos)
         for (const GanchoStore::Gancho& g : ganchos->ganchos())
             add(QStringLiteral("gancho"), g.id, QString(), g.name.trimmed().isEmpty() ? g.plant.text : g.name,
@@ -235,8 +276,58 @@ QVector<RecentItem> RecentesFeed::items(int limit) const
             add(QStringLiteral("glossary"), g.id, QString(),
                 g.definition.trimmed().isEmpty() ? g.term : g.term + QStringLiteral(": ") + g.definition,
                 tr("Glossário"), g.addedAt);
+    // Criador de Mundos: tudo lá já tem data.
+    const QString criador = tr("Criador de Mundos");
+    auto named = [](const QString& n) { return n.trimmed().isEmpty() ? tr("Sem nome") : n; };
+    if (places)
+        for (const auto& t : places->territorios())
+            add(QStringLiteral("place"), t.id, QString(), named(t.name), criador, t.createdAt);
+    if (systems)
+        for (const auto& y : systems->systems())
+            add(QStringLiteral("system"), y.id, QString(), named(y.name), criador, y.createdAt);
+    if (world)
+        for (const auto kind : { WorldStore::Kind::Faction, WorldStore::Kind::Species,
+                                 WorldStore::Kind::Religion, WorldStore::Kind::Language })
+            for (const auto& w : world->entities(kind))
+                add(WorldStore::kindId(kind), w.id, QString(), named(w.name), criador, w.createdAt);
+
+    // Documento que é ficha sai como ficha; o diário antigo guardava a ficha em si.
+    struct DocAt { const DrawerItem* item; const Drawer* drawer; };
+    QHash<QString, DocAt> docs;
+    QSet<QString> sheetsShown;
+    if (project)
+        for (const Drawer& d : project->drawers())
+            for (const DrawerItem& it : d.items) docs.insert(it.id, { &it, &d });
+    for (const Entry& e : m_log)
+        if (e.kind == QStringLiteral("doc") && docs.contains(e.id)) sheetsShown.insert(docs.value(e.id).item->elementId);
+
     for (const Entry& e : m_log) {
-        if (e.kind == QStringLiteral("element")) {
+        if (e.kind == QStringLiteral("doc")) {
+            const auto it = docs.constFind(e.id);
+            if (it == docs.constEnd()) continue;
+            const bool sheet = !it->item->elementType.isEmpty() || !it->item->elementId.isEmpty();
+            add(sheet ? QStringLiteral("element") : e.kind, sheet && !it->item->elementId.isEmpty() ? it->item->elementId : e.id,
+                QString(), it->item->title.trimmed().isEmpty() ? tr("Documento sem título") : it->item->title,
+                it->drawer->title, e.at);
+        } else if (e.kind == QStringLiteral("book")) {
+            const Manuscript* m = project ? project->findManuscript(e.id) : nullptr;
+            if (m) add(e.kind, e.id, QString(), project->manuscriptEffectiveTitle(e.id), QString(), e.at);
+        } else if (e.kind == QStringLiteral("chapter")) {
+            const Chapter* c = project ? project->findChapter(e.id) : nullptr;
+            if (!c) continue;
+            const QString label = project->chapterDisplayLabel(*c);
+            const bool titled = !c->title.trimmed().isEmpty();
+            add(project->isScreenplay() ? QStringLiteral("sequence") : e.kind, e.id, QString(), titled ? c->title : label,
+                titled ? label : project->manuscriptEffectiveTitle(c->manuscriptId), e.at);
+        } else if (e.kind == QStringLiteral("scene")) {
+            if (!project) continue;
+            for (const Chapter& c : project->chapters())
+                for (int i = 0; i < c.scenes.size(); ++i)
+                    if (c.scenes.at(i).id == e.id)
+                        add(e.kind, e.id, QString(), c.scenes.at(i).title.trimmed().isEmpty() ? tr("Cena %1").arg(i + 1) : c.scenes.at(i).title,
+                            c.title.trimmed().isEmpty() ? project->chapterDisplayLabel(c) : c.title, e.at);
+        } else if (e.kind == QStringLiteral("element")) {
+            if (sheetsShown.contains(e.id)) continue;
             const Element* el = elements ? elements->findElement(e.id) : nullptr;
             if (!el) continue;   // ficha apagada
             const QString where = el->type == QStringLiteral("character") ? tr("Personagens")

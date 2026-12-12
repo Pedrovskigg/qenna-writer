@@ -8,20 +8,24 @@
 
 #include <functional>
 
-class DialogueStore;
+class ConstrutorStore;
 class ElementsStore;
 class GanchoStore;
 class GlossaryStore;
 class MarkerStore;
 class MemoriesStore;
 class NotesStore;
+class ProjectModel;
 class QTimer;
 class RemindersStore;
+class TerritorioStore;
+class WorldStore;
 
 // Um item da lista de Recentes (a lista da Mesa).
 struct RecentItem {
-    // marker | comment | note | memory | dialogue | gancho | reminder |
-    // glossary | element | event | lousa
+    // marker | comment | note | memory | gancho | reminder |
+    // glossary | element | event | lousa | chapter | sequence (roteiro) | scene |
+    // book | doc | place | system | fac | esp | rel | lang (WorldStore::kindId)
     QString kind;
     QString id;
     QString docKey;     // marcador/comentário: documento; Lousa: id do quadro
@@ -33,8 +37,8 @@ struct RecentItem {
 
 // O motor dos Recentes (12/12/2026). Quase toda ferramenta já grava o dia e a
 // hora de cada coisa: a lista nasce cheia até em projeto antigo, lendo essas
-// datas na hora. O que não tem data no arquivo (ficha nova, evento da Timeline,
-// post-it da Lousa) o motor anota num diário do projeto (recentes.json), então
+// datas na hora. O que não tem data no arquivo (livro, capítulo, cena, documento de
+// gaveta, evento da Timeline, post-it da Lousa) o motor anota num diário do projeto (recentes.json), então
 // só aparece da 3.2 em diante.
 class RecentesFeed : public QObject {
     Q_OBJECT
@@ -44,11 +48,14 @@ public:
     MarkerStore*    markers    = nullptr;
     NotesStore*     notes      = nullptr;
     MemoriesStore*  memories   = nullptr;
-    DialogueStore*  dialogues  = nullptr;
     GanchoStore*    ganchos    = nullptr;
     RemindersStore* reminders  = nullptr;
     GlossaryStore*  glossary   = nullptr;
     ElementsStore*  elements   = nullptr;
+    ProjectModel*    project   = nullptr;
+    TerritorioStore* places    = nullptr;
+    ConstrutorStore* systems   = nullptr;
+    WorldStore*      world     = nullptr;
     // Nome do documento pra mostrar embaixo do item ("" = não existe mais).
     std::function<QString(const QString& docKey)> docLabel;
     std::function<QString(const QString& chapterId)> chapterLabel;
@@ -74,15 +81,17 @@ private:
     struct Entry { QString kind, id, docKey, text; qint64 at = 0; };
     void load();
     void touch();                 // avisa (agrupado) que a lista mudou
-    void syncElements();
+    void baseline();              // o que já existe agora é a linha de partida
+    void syncProject();           // livro, capítulo, cena e documento que nasceram
     void log(const Entry& e);
     void scheduleSave();
 
     QString        m_root;
     QVector<Entry> m_log;
-    QSet<QString>  m_knownElements;
-    bool           m_elementsReady = false;
+    QSet<QString>  m_known;       // "tipo:id"; só cresce (voltar da Lixeira não é nascer)
+    bool           m_ready = false;
     bool           m_dirty = false;
     QTimer*        m_touch = nullptr;
     QTimer*        m_save  = nullptr;
+    QTimer*        m_sync  = nullptr;
 };

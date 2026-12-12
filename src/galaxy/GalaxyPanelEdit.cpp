@@ -282,7 +282,7 @@ void Panel::renderEdit(QVBoxLayout* body, const QString& k, const Ref& o)
         QSlider* dist = range(add, tr("Distância da estrela"), 0, 1000, (std::log(a0 / lo) / std::log(hi / lo)) * 1000, [s, toA](double v) {
             const double x = toA(v);
             const QString zone = !s->hasHz ? QString() : x < s->hz[0] ? Panel::tr(" · mais quente que a zona habitável") : x > s->hz[1] ? Panel::tr(" · mais fria que a zona habitável") : Panel::tr(" · na zona habitável");
-            return QStringLiteral("%1 UA").arg(sig(x)) + zone;
+            return auText(sig(x)) + zone;
         }, [](double) {});
         btn(add, tr("Adicionar planeta"), [this, s, type, dist, toA]() {
             Body* p = addPlanet(*s, *type, toA(dist->value()), randSeed());
@@ -297,7 +297,7 @@ void Panel::renderEdit(QVBoxLayout* body, const QString& k, const Ref& o)
         const auto ps = planetsOf(*s);
         if (!ps.empty()) {
             auto* ls = sect(tr("Planetas"));
-            for (Body* p : ps) removeRow(ls, keyP(*s, *p), m_doc.labelOf(keyP(*s, *p)), QStringLiteral("%1 · %2 UA").arg(coreT(typeLabel(p->type)), sig(p->a)));
+            for (Body* p : ps) removeRow(ls, keyP(*s, *p), m_doc.labelOf(keyP(*s, *p)), QStringLiteral("%1 · %2").arg(coreT(typeLabel(p->type)), auText(sig(p->a))));
         }
         if (s->hand) removeBtn(tr("Remover este sistema"));
     } else if (o.kind == RefKind::Planet) {

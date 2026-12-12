@@ -542,6 +542,10 @@ void MesaPanel::buildUi()
     surface->setToolTip(tr("Tampo da mesa"));
     connect(surface, &QAbstractButton::clicked, this, &MesaPanel::showSurfacePicker);
     m_surfaceBtn = surface;
+    auto* tips = new DeskButton(QStringLiteral("help"), QSize(30, 30), false, m_live);
+    tips->setToolTip(tr("Como usar a Mesa, passo a passo"));
+    connect(tips, &QAbstractButton::clicked, this, [this]() { if (tipsRequested) tipsRequested(); });
+    m_tipsBtn = tips;
     auto* trash = new DeskButton(QStringLiteral("trash"), QSize(30, 30), false, m_live);
     connect(trash, &QAbstractButton::clicked, this, &MesaPanel::showTrash);
     m_trashBtn = trash;
@@ -618,7 +622,7 @@ void MesaPanel::applyTheme()
     m_rec->applyTheme();
     m_actions->applyTheme();
     const bool light = MesaSurface::isLight(m_style, m_color);
-    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
+    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
     m_toast->setStyleSheet(Theme::qss(QStringLiteral(
         "QWidget#mesaToast { background: %1; border: 1px solid %2; border-radius: @radius-panel; }"
         "QLabel { background: transparent; color: %3; font-size: 13px; }"
@@ -632,6 +636,8 @@ void MesaPanel::applyTheme()
 }
 
 // ═════════════════════════════ O movimento ══════════════════════════════════
+
+QRect MesaPanel::gripRect() const { return m_grip ? m_grip->geometry() : QRect(); }
 
 bool MesaPanel::soloNow() const
 {
@@ -1132,7 +1138,8 @@ void MesaPanel::layoutDesk()
     }
     m_photoBtn->move(22, y - 44);
     m_surfaceBtn->move(14, 14);
-    m_trashBtn->move(50, 14);
+    m_tipsBtn->move(50, 14);
+    m_trashBtn->move(86, 14);
     m_drop->setGeometry(10, 10, m_deskW - 20, m_mh - 20);
     layoutCards();
     for (QWidget* w : std::as_const(m_pads)) w->raise();
@@ -1702,7 +1709,7 @@ void MesaPanel::setSurface(const QString& style, const QColor& color)
     m_color = color;
     m_scene->setSurface(style, color);
     const bool light = MesaSurface::isLight(style, color);
-    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
+    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
     QSettings st;
     st.setValue(QStringLiteral("mesa/surface"), style);
     st.setValue(QStringLiteral("mesa/color"), color.isValid() ? color.name() : QString());

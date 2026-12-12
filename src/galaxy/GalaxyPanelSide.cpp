@@ -258,7 +258,7 @@ std::vector<std::pair<QString, QString>> Panel::quickFacts(const QString&, const
         add(tr("Espectro"), !s.stars[0].spec.empty() ? QString::fromStdString(s.stars[0].spec) : QStringLiteral("—"));
         add(tr("Planetas"), np ? QString::number(np) : tr("Nenhum"));
         add(tr("Mundos vivos"), nl ? QString::number(nl) : tr("Nenhum"));
-        if (s.hasHz) add(tr("Zona habitável"), QStringLiteral("%1–%2 UA").arg(sig(s.hz[0]), sig(s.hz[1])));
+        if (s.hasHz) add(tr("Zona habitável"), auText(QStringLiteral("%1–%2").arg(sig(s.hz[0]), sig(s.hz[1]))));
     } else if (o.kind == RefKind::Planet) {
         const Body& p = *o.body;
         if (p.people != 0) add(tr("População"), fmtCount(p.people));
@@ -277,11 +277,11 @@ std::vector<std::pair<QString, QString>> Panel::quickFacts(const QString&, const
         add(tr("Tamanho"), QStringLiteral("%1%").arg(qRound(o.build->scale * 100)));
         add(tr("Onde"), o.host ? m_doc.labelOf(keyP(*o.sys, *o.host)) : o.sys ? m_doc.labelOf(keyS(*o.sys)) : tr("Espaço aberto"));
     } else if (o.kind == RefKind::Comet) {
-        add(tr("Órbita"), QStringLiteral("%1 UA").arg(sig(o.comet->a)));
+        add(tr("Órbita"), auText(sig(o.comet->a)));
         add(tr("Volta"), periodText(o.comet->P));
     } else if (o.kind == RefKind::Belt) {
-        add(tr("De"), QStringLiteral("%1 UA").arg(sig(o.belt->a0)));
-        add(tr("Até"), QStringLiteral("%1 UA").arg(sig(o.belt->a1)));
+        add(tr("De"), auText(sig(o.belt->a0)));
+        add(tr("Até"), auText(sig(o.belt->a1)));
     }
     return r;
 }
@@ -433,7 +433,7 @@ QWidget* Panel::physSection(const Ref& o, bool flat)
         add(tr("Temperatura média"), celsius(b.temp));
         add(tr("Atmosfera"), atmText(b));
         if (b.look.vegKeyV != Veg::None) add(tr("Vegetação"), QCoreApplication::translate("galaxy::Core", vegLabel(b.look.vegKeyV)));
-        add(tr("Distância da estrela"), QStringLiteral("%1 UA").arg(sig(b.a)));
+        add(tr("Distância da estrela"), auText(sig(b.a)));
         add(tr("Ano"), periodText(b.P));
         add(tr("Dia"), b.locked ? tr("Igual ao ano") : periodText(b.dayH / 24));
         add(tr("Inclinação do eixo"), QStringLiteral("%1°").arg(nf(b.tilt, 0)));

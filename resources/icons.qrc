@@ -367,6 +367,7 @@
         <file alias="canvasicons/export-plan-area.svg">../src/assets/icons/canvasicons/export-plan-area.svg</file>
         <file alias="canvasicons/export-all-plan-areas.svg">../src/assets/icons/canvasicons/export-all-plan-areas.svg</file>
         <file alias="lousa/postit.svg">../src/assets/icons/lousa/postit.svg</file>
+        <file alias="mesa/help.svg">../src/assets/icons/mesa/help.svg</file>
         <file alias="mesa/comment.svg">../src/assets/icons/mesa/comment.svg</file>
         <file alias="mesa/dialogue.svg">../src/assets/icons/mesa/dialogue.svg</file>
         <file alias="mesa/element.svg">../src/assets/icons/mesa/element.svg</file>
@@ -381,6 +382,13 @@
         <file alias="mesa/reminder.svg">../src/assets/icons/mesa/reminder.svg</file>
         <file alias="mesa/surface.svg">../src/assets/icons/mesa/surface.svg</file>
         <file alias="mesa/recents.svg">../src/assets/icons/mesa/recents.svg</file>
+        <file alias="mesa/chapter.svg">../src/assets/icons/mesa/chapter.svg</file>
+        <file alias="mesa/scene.svg">../src/assets/icons/mesa/scene.svg</file>
+        <file alias="mesa/doc.svg">../src/assets/icons/mesa/doc.svg</file>
+        <file alias="mesa/book.svg">../src/assets/icons/mesa/book.svg</file>
+        <file alias="mesa/place.svg">../src/assets/icons/mesa/place.svg</file>
+        <file alias="mesa/system.svg">../src/assets/icons/mesa/system.svg</file>
+        <file alias="mesa/world.svg">../src/assets/icons/mesa/world.svg</file>
         <file alias="mesa/trash.svg">../src/assets/icons/mesa/trash.svg</file>
         <file alias="lousa/everywhere.svg">../src/assets/icons/lousa/everywhere.svg</file>
         <file alias="lousa/to-board.svg">../src/assets/icons/lousa/to-board.svg</file>

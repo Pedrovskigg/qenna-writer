@@ -13,6 +13,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QScrollBar>
+#include <QSet>
 #include <QSettings>
 #include <QStandardItemModel>
 #include <QStyledItemDelegate>
@@ -55,7 +56,9 @@ QPixmap kindIcon(const QString& kind, qreal dpr)
     pm.setDevicePixelRatio(dpr);
     pm.fill(Qt::transparent);
     QPainter p(&pm);
-    QSvgRenderer r(QStringLiteral(":/icons/mesa/%1.svg").arg(kind));
+    static const QSet<QString> worldly = { QStringLiteral("fac"), QStringLiteral("esp"), QStringLiteral("rel"), QStringLiteral("lang") };
+    const QString file = worldly.contains(kind) ? QStringLiteral("world") : kind == QStringLiteral("sequence") ? QStringLiteral("chapter") : kind;
+    QSvgRenderer r(QStringLiteral(":/icons/mesa/%1.svg").arg(file));
     r.render(&p, QRectF(0, 0, 17, 17));
     p.setCompositionMode(QPainter::CompositionMode_SourceIn);
     p.fillRect(QRectF(0, 0, 17, 17), MesaRecentes::kindColor(kind));
@@ -184,6 +187,17 @@ QString MesaRecentes::kindLabel(const QString& k)
     if (k == QStringLiteral("element"))  return tr("Ficha nova");
     if (k == QStringLiteral("event"))    return tr("Evento");
     if (k == QStringLiteral("lousa"))    return tr("Post-it");
+    if (k == QStringLiteral("book"))     return tr("Livro novo");
+    if (k == QStringLiteral("chapter"))  return tr("Capítulo novo");
+    if (k == QStringLiteral("sequence")) return tr("Sequência nova");
+    if (k == QStringLiteral("scene"))    return tr("Cena nova");
+    if (k == QStringLiteral("doc"))      return tr("Documento novo");
+    if (k == QStringLiteral("place"))    return tr("Lugar");
+    if (k == QStringLiteral("system"))   return tr("Sistema");
+    if (k == QStringLiteral("fac"))      return tr("Facção");
+    if (k == QStringLiteral("esp"))      return tr("Espécie");
+    if (k == QStringLiteral("rel"))      return tr("Religião");
+    if (k == QStringLiteral("lang"))     return tr("Idioma");
     return QString();
 }
 
@@ -199,6 +213,13 @@ QColor MesaRecentes::kindColor(const QString& k)
     if (k == QStringLiteral("glossary")) return QColor(0x7f, 0xa8, 0x6b);
     if (k == QStringLiteral("event"))    return QColor(0x5f, 0xa3, 0xc4);
     if (k == QStringLiteral("lousa"))    return QColor(0xc9, 0xa6, 0x5a);
+    if (k == QStringLiteral("book") || k == QStringLiteral("chapter") || k == QStringLiteral("sequence"))
+        return QColor(0xd9, 0x8a, 0x5b);
+    if (k == QStringLiteral("scene"))    return QColor(0xcf, 0xa5, 0x74);
+    if (k == QStringLiteral("doc"))      return QColor(0x93, 0xa1, 0xb8);
+    if (k == QStringLiteral("place") || k == QStringLiteral("system") || k == QStringLiteral("fac")
+        || k == QStringLiteral("esp") || k == QStringLiteral("rel") || k == QStringLiteral("lang"))
+        return QColor(0x5f, 0xb0, 0xa8);
     return QColor(0xc9, 0x8f, 0xb8);
 }
 
@@ -236,8 +257,8 @@ MesaRecentes::MesaRecentes(RecentesFeed* feed, QWidget* parent)
     row->setContentsMargins(8, 0, 8, 8);
     row->setSpacing(0);
     const QList<QPair<QString, QString>> filters = {
-        { QString(), tr("Tudo") }, { QStringLiteral("marker"), tr("Marcadores") },
-        { QStringLiteral("comment"), tr("Comentários") }, { QStringLiteral("note"), tr("Notas") } };
+        { QString(), tr("Tudo") }, { QStringLiteral("new"), tr("Novos", "filtro dos Recentes: o que foi criado") },
+        { QStringLiteral("mark"), tr("Marcações", "filtro dos Recentes: marcadores e comentários") }, { QStringLiteral("note"), tr("Notas") } };
     for (const auto& f : filters) {
         auto* b = new QToolButton(this);
         b->setObjectName(QStringLiteral("mesaRecFilter"));
@@ -344,8 +365,14 @@ void MesaRecentes::rebuild()
     for (int i = 0; i < m_items.size(); ++i) {
         const RecentItem& r = m_items[i];
         // "Notas" inclui o trecho guardado, que também mora no Pensário.
-        const bool ok = m_filter.isEmpty() || r.kind == m_filter
-                     || (m_filter == QStringLiteral("note") && r.kind == QStringLiteral("memory"));
+        static const QSet<QString> born = {
+            QStringLiteral("book"), QStringLiteral("chapter"), QStringLiteral("sequence"), QStringLiteral("scene"),
+            QStringLiteral("doc"), QStringLiteral("element"), QStringLiteral("event"), QStringLiteral("place"),
+            QStringLiteral("system"), QStringLiteral("fac"), QStringLiteral("esp"), QStringLiteral("rel"), QStringLiteral("lang") };
+        const bool ok = m_filter.isEmpty()
+                     || (m_filter == QStringLiteral("new")  && born.contains(r.kind))
+                     || (m_filter == QStringLiteral("mark") && (r.kind == QStringLiteral("marker") || r.kind == QStringLiteral("comment")))
+                     || (m_filter == QStringLiteral("note") && (r.kind == QStringLiteral("note") || r.kind == QStringLiteral("memory")));
         if (!ok) continue;
         const QDate d = QDateTime::fromMSecsSinceEpoch(r.at).date();
         if (d != day) {
@@ -373,7 +400,7 @@ void MesaRecentes::rebuild()
     m_list->setVisible(shown > 0);
     if (shown == 0)
         m_empty->setText(m_items.isEmpty()
-            ? tr("Marcadores, comentários, notas e o resto do que você fizer neste projeto aparecem aqui, do mais novo pro mais antigo.")
+            ? tr("Capítulos, cenas, fichas, marcadores, notas e o resto do que você fizer neste projeto aparecem aqui, do mais novo pro mais antigo.")
             : tr("Nada desse tipo ainda."));
     m_list->verticalScrollBar()->setValue(scroll);
 }

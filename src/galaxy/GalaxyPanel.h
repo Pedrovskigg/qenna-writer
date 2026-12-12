@@ -439,6 +439,7 @@ private:
 // fábrica de texto e número, igual ao Lab
 QString nf(double n, int d = 0);
 QString sig(double n);
+QString auText(const QString& v);   // "0,645 UA"; em inglês, AU
 QString celsius(double k);
 QString periodText(double days);
 QString fmtCount(double n);

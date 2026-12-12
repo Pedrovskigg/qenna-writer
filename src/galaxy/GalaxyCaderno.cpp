@@ -994,7 +994,7 @@ void Caderno::renderFicha(QVBoxLayout* box, const QString& k)
             if (b.look.vegKeyV != Veg::None) add(tr("Vegetação"), coreT(vegLabel(b.look.vegKeyV)));
             sec(tr("Corpo"), r);
             r.clear();
-            add(tr("Distância da estrela"), QStringLiteral("%1 UA").arg(sig(b.a)));
+            add(tr("Distância da estrela"), auText(sig(b.a)));
             add(tr("Excentricidade"), nf(b.e, 3));
             add(tr("Ano"), periodText(b.P));
             add(tr("Dia"), b.locked ? tr("Igual ao ano") : periodText(b.dayH / 24));
