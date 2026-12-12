@@ -19060,6 +19060,100 @@ void Manager::loadBundled()
         m_themes.append(t);
     }
 
+    // ---- Theme Lab, leva 23 (2026-12-12): simples, na linha do Gruvbox e do Tokyo Night; uma base discreta e a dupla destaque + título ----
+    // Night Garden: A base azul-noite do Tokyo Night, com pistache no lugar do azul e rosa-orquídea no título.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("night-garden");
+        t.name = QStringLiteral("Night Garden");
+        t.bundled = true;
+        t.panelRadius = 10;
+        t.appBackground = QStringLiteral("#191b28");
+        t.panelBackground = QStringLiteral("#272b3d");
+        t.panelBorder = QStringLiteral("#3d4259");
+        t.textPrimary = QStringLiteral("#bfc4d9");
+        t.textMuted = QStringLiteral("#7f86a3");
+        t.textBright = QStringLiteral("#eceffa");
+        t.hoverOverlay = QStringLiteral("rgba(191,196,217,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(191,196,217,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(191,196,217,0.1)");
+        t.accentDefault = QStringLiteral("#b8d98c");
+        t.hoverStrong = QStringLiteral("rgba(191,196,217,0.12)");
+        t.borderStrong = QStringLiteral("rgba(191,196,217,0.22)");
+        t.focusBorder = QStringLiteral("rgba(191,196,217,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.25)");
+        t.disabledText = QStringLiteral("rgba(191,196,217,0.3)");
+        t.selectionRing = QStringLiteral("#eceffa");
+        t.accentSuccess = QStringLiteral("#86cfa4");
+        t.accentSuccessSoft = QStringLiteral("rgba(134,207,164,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(134,207,164,0.5)");
+        t.accentDanger = QStringLiteral("#f08497");
+        t.accentDangerSoft = QStringLiteral("rgba(240,132,151,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(240,132,151,0.5)");
+        t.accentWarning = QStringLiteral("#ecc07e");
+        t.accentInfo = QStringLiteral("#8bb9f0");
+        t.accentInfoSoft = QStringLiteral("rgba(139,185,240,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(139,185,240,0.55)");
+        t.editorBackground = QStringLiteral("#1f2231");
+        t.editorTextColor = QStringLiteral("#c8cde0");
+        t.editorOpacity = 100;
+        t.panelOpacity = 100;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(0,0,0,0.32)");
+        t.pageShadowRadius = 24;
+        t.pageShadowOffset = 5;
+        t.pageGlowEnabled = false;
+        t.docHeaderColor = QStringLiteral("#e2a0cf");
+        t.drawerAccentFromTheme = true;
+        m_themes.append(t);
+    }
+    // Bramble: Amora no pé: a base quente do Gruvbox, mas o destaque é azul-violeta em vez de amarelo, com pêssego no título.
+    {
+        MiraTheme t;
+        t.id = QStringLiteral("bramble");
+        t.name = QStringLiteral("Bramble");
+        t.bundled = true;
+        t.panelRadius = 10;
+        t.appBackground = QStringLiteral("#1f1b1a");
+        t.panelBackground = QStringLiteral("#312b29");
+        t.panelBorder = QStringLiteral("#4a413e");
+        t.textPrimary = QStringLiteral("#d0c4b8");
+        t.textMuted = QStringLiteral("#94877d");
+        t.textBright = QStringLiteral("#f3e9dc");
+        t.hoverOverlay = QStringLiteral("rgba(208,196,184,0.06)");
+        t.pressedOverlay = QStringLiteral("rgba(208,196,184,0.04)");
+        t.subtleBorder = QStringLiteral("rgba(208,196,184,0.1)");
+        t.accentDefault = QStringLiteral("#a9aef2");
+        t.hoverStrong = QStringLiteral("rgba(208,196,184,0.12)");
+        t.borderStrong = QStringLiteral("rgba(208,196,184,0.22)");
+        t.focusBorder = QStringLiteral("rgba(208,196,184,0.32)");
+        t.inputBackground = QStringLiteral("rgba(0,0,0,0.25)");
+        t.disabledText = QStringLiteral("rgba(208,196,184,0.3)");
+        t.selectionRing = QStringLiteral("#f3e9dc");
+        t.accentSuccess = QStringLiteral("#a9c286");
+        t.accentSuccessSoft = QStringLiteral("rgba(169,194,134,0.18)");
+        t.accentSuccessBorderSoft = QStringLiteral("rgba(169,194,134,0.5)");
+        t.accentDanger = QStringLiteral("#e67f78");
+        t.accentDangerSoft = QStringLiteral("rgba(230,127,120,0.14)");
+        t.accentDangerBorderSoft = QStringLiteral("rgba(230,127,120,0.5)");
+        t.accentWarning = QStringLiteral("#e3bd74");
+        t.accentInfo = QStringLiteral("#86bcc4");
+        t.accentInfoSoft = QStringLiteral("rgba(134,188,196,0.22)");
+        t.accentInfoBorderSoft = QStringLiteral("rgba(134,188,196,0.55)");
+        t.editorBackground = QStringLiteral("#272221");
+        t.editorTextColor = QStringLiteral("#d9cdc0");
+        t.editorOpacity = 100;
+        t.panelOpacity = 100;
+        t.pageShadowEnabled = true;
+        t.pageShadowColor = QStringLiteral("rgba(0,0,0,0.32)");
+        t.pageShadowRadius = 24;
+        t.pageShadowOffset = 5;
+        t.pageGlowEnabled = false;
+        t.docHeaderColor = QStringLiteral("#eeb08c");
+        t.drawerAccentFromTheme = true;
+        m_themes.append(t);
+    }
+
     // ---- Temas Animados (2026-10-14): clima na mesa, pintado pelo AnimBackground ----
     // Paletas e cenas aprovadas no Weather Lab (C:/mira-writing/anim-lab). animScene diz o
     // que a mesa desenha; animTod/animRain/animExtras são o padrão de fábrica do Personalizar.
@@ -22558,6 +22652,8 @@ void Manager::loadBundled()
         { QStringLiteral("olive-drab"), QStringLiteral("dark") },
         { QStringLiteral("adobe-night"), QStringLiteral("dark") },
         { QStringLiteral("soft-graphite"), QStringLiteral("dark") },
+        { QStringLiteral("night-garden"), QStringLiteral("dark") },
+        { QStringLiteral("bramble"), QStringLiteral("dark") },
         { QStringLiteral("pool-tile"), QStringLiteral("colorful") },
         { QStringLiteral("princess-phone"), QStringLiteral("colorful") },
         { QStringLiteral("hydrangea"), QStringLiteral("colorful") },
