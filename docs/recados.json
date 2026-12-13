@@ -1,6 +1,43 @@
 {
   "recados": [
     {
+      "id": "2026-12-mesa-chegando",
+      "date": "2026-12-13",
+      "tag": {
+        "pt": "Em construção",
+        "en": "In the works",
+        "es": "En construcción",
+        "it": "In lavorazione",
+        "fr": "En chantier"
+      },
+      "image": "https://qennawriter.com/img/blog-mesa.webp",
+      "video": "https://qennawriter.com/vid/mesa.mp4",
+      "title": {
+        "pt": "Novidades chegando! Vem ver!",
+        "en": "New stuff on the way! Come see!",
+        "es": "¡Novedades en camino! ¡Ven a ver!",
+        "it": "Novità in arrivo! Vieni a vedere!",
+        "fr": "Des nouveautés arrivent ! Viens voir !"
+      },
+      "body": {
+        "pt": "E aí, pessoal! Como estão?\nPassando aqui para avisar vocês que já estou trabalhando em algumas coisas para a próxima versão.\nEla ainda não tem previsão de sair e, sendo sincero, o mais provável é que, por já estarmos na metade de dezembro, eu acabe lançando-a em algum momento da primeira quinzena de janeiro, se nada der errado. E é pouco provável que dê.\nE, só para deixar vocês ansiosos, uma das novas funções que vão chegar: a Mesa (ou \"gavetão\", como eu prefiro chamar. Não dei esse nome oficialmente porque é feio 🤣).\nAh, se quiserem ver ela funcionando de verdade, deixei um vídeo no blog do site, é só clicar para ver. O Mensageiro aqui dentro do app ainda não suporta vídeos 🥺\nVejo vocês logo com mais novidades! Até lá!\nCafeinado,",
+        "en": "Hey, everyone! How are you doing?\nJust stopping by to let you know I'm already working on a few things for the next version.\nThere's no release date yet and, to be honest, since we're already halfway through December, I'll most likely end up releasing it sometime in the first half of January, if nothing goes wrong. And it probably won't.\nAnd, just to make you a little anxious, one of the new features on the way: the Desk (or \"the big drawer\", as I prefer to call it. I didn't make that the official name because it's ugly 🤣).\nOh, if you want to see it actually working, I left a video on the website's blog, just click to watch. The Messenger here inside the app doesn't support videos yet 🥺\nSee you soon with more news! Until then!\nCaffeinated,",
+        "es": "¡Hola, gente! ¿Cómo están?\nPaso por aquí para avisarles que ya estoy trabajando en algunas cosas para la próxima versión.\nTodavía no tiene fecha de salida y, siendo sincero, como ya estamos a mitad de diciembre, lo más probable es que termine lanzándola en algún momento de la primera quincena de enero, si nada sale mal. Y es poco probable que salga.\nY, solo para dejarlos ansiosos, una de las nuevas funciones que van a llegar: la Mesa (o el \"cajonzote\", como prefiero llamarla. No le di ese nombre oficialmente porque es feo 🤣).\nAh, si quieren verla funcionando de verdad, dejé un video en el blog del sitio, solo tienen que hacer clic para verlo. El Mensajero aquí dentro de la app todavía no admite videos 🥺\n¡Nos vemos pronto con más novedades! ¡Hasta entonces!\nCafeinado,",
+        "it": "Ciao a tutti! Come state?\nPasso di qui per avvisarvi che sto già lavorando ad alcune cose per la prossima versione.\nNon ha ancora una data di uscita e, a essere sincero, visto che siamo già a metà dicembre, molto probabilmente finirò per pubblicarla in un momento della prima metà di gennaio, se non va storto niente. E difficilmente andrà storto.\nE, giusto per mettervi un po' d'ansia, una delle nuove funzioni in arrivo: la Scrivania (o \"il cassettone\", come preferisco chiamarla io. Non le ho dato questo nome ufficialmente perché è brutto 🤣).\nAh, se volete vederla funzionare davvero, ho lasciato un video sul blog del sito, basta cliccare per guardarlo. Il Messaggero qui dentro l'app non supporta ancora i video 🥺\nCi vediamo presto con altre novità! A presto!\nCaffeinato,",
+        "fr": "Salut tout le monde ! Comment ça va ?\nJe passe vous dire que je travaille déjà sur quelques trucs pour la prochaine version.\nElle n'a pas encore de date de sortie et, pour être honnête, comme on est déjà à la mi-décembre, je finirai très probablement par la sortir dans la première quinzaine de janvier, si rien ne tourne mal. Et il y a peu de chances que ça tourne mal.\nEt, juste pour vous rendre impatients, une des nouvelles fonctions qui arrivent : le Bureau (ou le \"tiroir géant\", comme je préfère l'appeler. Je ne lui ai pas donné ce nom officiellement parce qu'il est moche 🤣).\nAh, si vous voulez le voir fonctionner pour de vrai, j'ai laissé une vidéo sur le blog du site, il suffit de cliquer pour la voir. Le Messager ici dans l'app ne gère pas encore les vidéos 🥺\nÀ bientôt avec d'autres nouveautés ! D'ici là !\nCaféiné,"
+      },
+      "link": {
+        "url": "https://qennawriter.com/pt/blog.html#2026-12-mesa-chegando",
+        "label": {
+          "pt": "Ver o vídeo da Mesa",
+          "en": "Watch the Desk video",
+          "es": "Ver el video de la Mesa",
+          "it": "Guarda il video della Scrivania",
+          "fr": "Voir la vidéo du Bureau"
+        }
+      }
+    },
+    {
       "id": "2026-12-tres-ponto-zero-chegou",
       "date": "2026-12-11",
       "version": "3.0",
