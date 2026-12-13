@@ -100,7 +100,7 @@ const QHash<QString, QStringList>& recommended()
                                           QStringLiteral("one-dark"), QStringLiteral("basalt") } },
         { QStringLiteral("light"),      { QStringLiteral("solarized-light"), QStringLiteral("manuscrito"), QStringLiteral("tokyo-day"),
                                           QStringLiteral("e-ink-gray"), QStringLiteral("brutalismo") } },
-        { QStringLiteral("estampados"), { QStringLiteral("redemption"), QStringLiteral("paper-city-yellowed"), QStringLiteral("tokyo-noir"), QStringLiteral("one-dark-skyline"),
+        { QStringLiteral("estampados"), { QStringLiteral("redemption"), QStringLiteral("paper-city-yellowed"), QStringLiteral("tokyo-noir"), QStringLiteral("gruvbox-noir"), QStringLiteral("one-dark-skyline"),
                                           QStringLiteral("solarized-highlands"), QStringLiteral("arquivo"),
                                           QStringLiteral("desk-mahogany"), QStringLiteral("cloud-sea"),
                                           // os melhores das levas 15 a 19, escolhidos pelo Pe em 17/11
