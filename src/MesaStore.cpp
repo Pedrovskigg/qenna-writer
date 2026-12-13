@@ -64,7 +64,12 @@ bool sameItem(const MesaItem& a, const MesaItem& b)
         && x.type == y.type && x.title == y.title && x.description == y.description
         && x.color == y.color && x.shape == y.shape && x.fastener == y.fastener && x.frame == y.frame
         && qAbs(x.width - y.width) < 0.01 && qAbs(x.height - y.height) < 0.01
-        && x.content == y.content;
+        && x.content == y.content
+        // giro, adesivo e texto solto (13/12)
+        && qAbs(x.rotation - y.rotation) < 0.01 && x.flipX == y.flipX && x.flipY == y.flipY
+        && x.outline == y.outline && x.locked == y.locked   // z não: a ordem do monte é a da lista
+        && x.fontSize == y.fontSize && x.bold == y.bold && x.italic == y.italic
+        && x.fontFamily == y.fontFamily && qAbs(x.wrapWidth - y.wrapWidth) < 0.01;
 }
 
 bool sameList(const QVector<MesaItem>& a, const QVector<MesaItem>& b)

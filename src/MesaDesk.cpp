@@ -288,8 +288,16 @@ void MesaScene::setDeskSize(const QSize& size, qreal dpr)
     if (size == m_size && qFuzzyCompare(dpr, m_dpr)) return;
     m_size = size;
     m_dpr = dpr;
-    setSceneRect(QRectF(QPointF(0, 0), QSizeF(size)));
+    // O tampo não tem borda: a cena é grande e a vista mostra o pedaço de agora.
+    setSceneRect(QRectF(-200000, -200000, 400000, 400000));
     invalidateSurface();
+}
+
+void MesaScene::setOrigin(const QPointF& origin)
+{
+    if (origin == m_origin) return;
+    m_origin = origin;
+    update();
 }
 
 void MesaScene::setPanelShadow(const QRectF& panel)
@@ -310,18 +318,22 @@ void MesaScene::drawBackground(QPainter* painter, const QRectF& rect)
     if (MesaSurface::isOwn(m_surface)) {
         if (m_tile.isNull() && !m_size.isEmpty()) m_tile = MesaSurface::render(m_surface, m_size, m_dpr);
         if (!m_tile.isNull())
-            painter->drawPixmap(rect, m_tile, QRectF(rect.topLeft() * m_dpr, rect.size() * m_dpr));
+            painter->drawPixmap(rect, m_tile, QRectF((rect.topLeft() - m_origin) * m_dpr, rect.size() * m_dpr));
     } else {
         LousaScene::drawBackground(painter, rect);
     }
+    // Daqui pra baixo, tudo preso à janela e não ao tampo.
+    painter->save();
+    painter->translate(m_origin);
+    const QRectF rect0 = rect.translated(-m_origin);
     // A sombra da parede de cima, onde a mesa entra por baixo da moldura da janela.
-    if (rect.top() < 22) {
+    if (rect0.top() < 22) {
         QLinearGradient g(0, 0, 0, 22);
         g.setColorAt(0, QColor(0, 0, 0, 80));
         g.setColorAt(1, QColor(0, 0, 0, 0));
-        painter->fillRect(QRectF(rect.left(), 0, rect.width(), 22), g);
+        painter->fillRect(QRectF(rect0.left(), 0, rect0.width(), 22), g);
     }
-    if (!m_panel.isEmpty() && rect.intersects(m_panel.adjusted(-24, -18, 24, 30))) {
+    if (!m_panel.isEmpty() && rect0.intersects(m_panel.adjusted(-24, -18, 24, 30))) {
         painter->save();
         painter->setRenderHint(QPainter::Antialiasing);
         painter->setPen(Qt::NoPen);
@@ -332,6 +344,7 @@ void MesaScene::drawBackground(QPainter* painter, const QRectF& rect)
         }
         painter->restore();
     }
+    painter->restore();
 }
 
 // ═════════════════════════════ Pino e etiqueta ══════════════════════════════
@@ -468,41 +481,100 @@ void MesaView::raiseCard(CardItem* card)
 {
     if (!card) return;
     for (CardItem* c : m_scene->cardItems()) m_topZ = qMax(m_topZ, c->zValue());
-    if (card->zValue() < m_topZ || m_scene->cardItems().size() > 1) card->setZValue(m_topZ += 0.001);
+    if (card->zValue() < m_topZ || m_scene->cardItems().size() > 1) {
+        m_topZ += 0.001;
+        // O adesivo guarda a camada nos dados (e volta pra ela quando muda): grava junto.
+        if (card->isSticker()) card->setStickerZ(m_topZ);
+        else card->setZValue(m_topZ);
+    }
 }
 
 void MesaView::mousePressEvent(QMouseEvent* e)
 {
+    // Botão do meio anda pelo tampo em qualquer ponto, até em cima de nota.
+    if (e->button() == Qt::MiddleButton && !m_held) {
+        m_panning = true;
+        m_panMoved = false;
+        m_panLast = e->position().toPoint();
+        viewport()->setCursor(Qt::ClosedHandCursor);
+        e->accept();
+        return;
+    }
     if (e->button() != Qt::LeftButton) { e->accept(); return; }
+    m_native = false;
     QGraphicsItem* hit = itemAt(e->position().toPoint());
     if (dynamic_cast<MesaOriginTag*>(hit)) { QGraphicsView::mousePressEvent(e); return; }
     CardItem* card = cardAt(e->position().toPoint());
+    const bool multi = e->modifiers() & (Qt::ShiftModifier | Qt::ControlModifier);
     if (!card) {
-        m_scene->clearCardSelection();
-        m_scene->setFocusItem(nullptr);
+        if (!multi) {
+            m_scene->clearCardSelection();
+            m_scene->setFocusItem(nullptr);
+        }
+        // Vazio: segurou e arrastou, anda pelo tampo.
+        m_panning = true;
+        m_panMoved = false;
+        m_panLast = e->position().toPoint();
+        setFocus(Qt::MouseFocusReason);
         e->accept();
         return;
     }
     const QPointF local = card->mapFromScene(mapToScene(e->position().toPoint()));
+    // Shift ou Ctrl: só marca e desmarca, pra levar várias de uma vez (13/12).
+    if (multi && !card->onSpinKnob(local)) {
+        m_scene->setFocusItem(nullptr);
+        m_scene->toggleCardSelection(card);
+        setFocus(Qt::MouseFocusReason);
+        e->accept();
+        return;
+    }
     raiseCard(card);
+    // Adesivo e texto solto são da Lousa: as alças (girar, tamanho) e o arrasto
+    // são do próprio card, que também leva junto as outras escolhidas.
+    // A bolinha de girar da foto também é dela.
+    const QString ty = card->cardData().type;
+    if (card->isSticker() || ty == QStringLiteral("text") || ty == QStringLiteral("symbol") || card->onSpinKnob(local)) {
+        if (QGraphicsItem* fi = m_scene->focusItem())
+            if (fi->topLevelItem() != card) m_scene->setFocusItem(nullptr);
+        m_native = true;
+        QGraphicsView::mousePressEvent(e);
+        return;
+    }
     // Alça de tamanho, ou o cursor de quem já está escrevendo: é do próprio card.
     const QGraphicsItem* pen = m_scene->focusItem();
     const bool typingHere = pen && pen->parentItem() == card
         && pen->contains(pen->mapFromScene(mapToScene(e->position().toPoint())));
-    if (card->onResizeZone(local) || typingHere) { QGraphicsView::mousePressEvent(e); return; }
+    if (card->onResizeZone(local) || typingHere) { m_native = true; QGraphicsView::mousePressEvent(e); return; }
     if (QGraphicsItem* fi = m_scene->focusItem())
         if (fi->topLevelItem() != card) m_scene->setFocusItem(nullptr);
-    m_scene->selectOnlyCard(card);
+    // Clicou numa das escolhidas: o grupo fica, pra andar junto.
+    if (!(card->isCardSelected() && m_scene->selectedCardItems().size() > 1))
+        m_scene->selectOnlyCard(card);
     m_held = card;
     m_moving = false;
     m_pressPos = e->position().toPoint();
     m_pressOrigin = card->pos();
+    m_group.clear();
+    for (CardItem* c : m_scene->selectedCardItems())
+        if (c != card) m_group.append({ QPointer<CardItem>(c), c->pos() });
     setFocus(Qt::MouseFocusReason);
     e->accept();
 }
 
 void MesaView::mouseMoveEvent(QMouseEvent* e)
 {
+    if (m_panning) {
+        const QPoint p = e->position().toPoint();
+        if (!m_panMoved) {
+            if ((p - m_panLast).manhattanLength() < 4) { e->accept(); return; }
+            m_panMoved = true;
+            viewport()->setCursor(Qt::ClosedHandCursor);
+        }
+        emit panRequested(QPointF(m_panLast - p));
+        m_panLast = p;
+        e->accept();
+        return;
+    }
     if (!m_held) { QGraphicsView::mouseMoveEvent(e); return; }
     const QPoint d = e->position().toPoint() - m_pressPos;
     if (!m_moving) {
@@ -514,14 +586,26 @@ void MesaView::mouseMoveEvent(QMouseEvent* e)
         emit dragStarted();
     }
     m_held->setPos(m_pressOrigin + QPointF(d));
+    for (const auto& g : std::as_const(m_group))
+        if (g.first) g.first->setPos(g.second + QPointF(d));
     e->accept();
 }
 
 void MesaView::mouseReleaseEvent(QMouseEvent* e)
 {
+    if (m_panning) {
+        if (e->button() == Qt::LeftButton || e->button() == Qt::MiddleButton) {
+            m_panning = false;
+            viewport()->unsetCursor();
+        }
+        e->accept();
+        return;
+    }
     if (!m_held) { QGraphicsView::mouseReleaseEvent(e); return; }
     QPointer<CardItem> card = m_held;
     m_held = nullptr;
+    const bool group = !m_group.isEmpty();
+    m_group.clear();
     if (m_moving) {
         m_moving = false;
         card->setScale(1.0);
@@ -529,6 +613,7 @@ void MesaView::mouseReleaseEvent(QMouseEvent* e)
         emit cardDropped(card);
         return;
     }
+    if (group) m_scene->selectOnlyCard(card);   // clique sem arrastar: fica só esta
     const QPointF local = card->mapFromScene(mapToScene(e->position().toPoint()));
     if (card->isPrint()) {
         if (local.y() >= card->cardData().height - CardItem::kCaptionH) card->beginCaptionEdit();
@@ -545,8 +630,9 @@ void MesaView::mouseDoubleClickEvent(QMouseEvent* e)
     if (e->button() != Qt::LeftButton) return;
     CardItem* card = cardAt(e->position().toPoint());
     if (!card) { emit createRequested(mapToScene(e->position().toPoint())); e->accept(); return; }
-    if (card->isPrint() && !card->isTyping()) { emit photoOpenRequested(card); e->accept(); return; }
-    QGraphicsView::mouseDoubleClickEvent(e);   // seleciona a palavra
+    const QPointF local = card->mapFromScene(mapToScene(e->position().toPoint()));
+    if (card->isPrint() && !card->isTyping() && !card->onSpinKnob(local)) { emit photoOpenRequested(card); e->accept(); return; }
+    QGraphicsView::mouseDoubleClickEvent(e);   // seleciona a palavra; texto solto começa a escrever
 }
 
 void MesaView::contextMenuEvent(QContextMenuEvent* e)
@@ -560,7 +646,15 @@ void MesaView::contextMenuEvent(QContextMenuEvent* e)
 
 void MesaView::wheelEvent(QWheelEvent* e)
 {
-    if (CardItem* card = cardAt(e->position().toPoint())) card->wheelScroll(e->angleDelta().y());
+    if (CardItem* card = cardAt(e->position().toPoint())) {
+        card->wheelScroll(e->angleDelta().y());
+    } else {
+        // Fora das notas a rodinha anda pelo tampo: pra baixo e pra cima, e com
+        // Shift (ou o touchpad de lado) pros lados.
+        QPointF d = !e->pixelDelta().isNull() ? QPointF(e->pixelDelta()) : QPointF(e->angleDelta()) * (60.0 / 120.0);
+        if ((e->modifiers() & Qt::ShiftModifier) && qFuzzyIsNull(d.x())) d = QPointF(d.y(), 0);
+        if (!d.isNull()) emit panRequested(-d);
+    }
     e->accept();   // sobra de rolagem não vaza pra folha que está embaixo
 }
 

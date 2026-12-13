@@ -2564,9 +2564,18 @@ QString HelpPanel::mesaContent() const
                                             "topo com F10, e o puxador fica na beirada dela."));
 
     step(2, tr("Notas."),
-         tr("Clique num dos bloquinhos do canto pra pôr uma nota nova, arraste uma folha dele até onde quiser, ou dê dois "
-            "cliques no tampo. Um clique na nota já escreve; arrastar por qualquer ponto muda ela de lugar; o canto de "
-            "baixo muda o tamanho. Ctrl+V cola um texto como nota."));
+         tr("Clique num dos bloquinhos do canto pra pôr uma nota nova, ou arraste uma folha dele até onde quiser. Um "
+            "clique na nota já escreve; arrastar por qualquer ponto muda ela de lugar; o canto de baixo muda o tamanho. "
+            "Ctrl+V cola um texto como nota."));
+    sub(tr("Texto solto."), tr("Dois cliques num vazio do tampo escrevem direto na mesa, sem papel, como um título ou um lembrete "
+                               "grande. A barrinha dele troca a cor, a fonte, o negrito e o itálico; a bolinha de cima gira e "
+                               "o canto muda o tamanho da letra. Texto que fica vazio some sozinho."));
+    sub(tr("Várias de uma vez."), tr("Segure Shift (ou Ctrl) e clique nas notas, fotos e textos que quiser: todas ficam marcadas, "
+                                     "andam juntas quando você arrasta uma delas e vão juntas pra lixeira com Delete."));
+    sub(tr("Espaço sem fim."), tr("O tampo não acaba na beirada da janela. Segure num vazio da mesa e arraste pra andar por "
+                                  "ele, como quem empurra os papéis pro lado. A rodinha do mouse fora das notas também anda "
+                                  "(com Shift, pros lados), e o botão do meio arrasta até por cima de uma nota. Longe do "
+                                  "começo, aparece em cima o botão \"Voltar ao começo\"."));
     sub(tr("A barra da nota."), tr("Aparece quando a nota é escolhida. Muda a cor e o estilo (formato, presilha, borda e cor, os "
                                    "mesmos da Lousa, com a opção de usar nos próximos), guarda a nota no Pensário ou leva pra "
                                    "Lousa. As duas mudanças podem ser desfeitas no aviso que aparece embaixo."));
@@ -2582,7 +2591,12 @@ QString HelpPanel::mesaContent() const
     step(3, tr("Fotos."),
          tr("O botão acima dos bloquinhos põe uma imagem na mesa como foto revelada. Também dá pra arrastar o arquivo pra cima "
             "da barra fechada (a Mesa abre pra receber) ou colar com Ctrl+V. Dois cliques mostram a foto grande, um clique "
-            "embaixo escreve a legenda, e a presilha pode ser fita adesiva, clipe ou nenhuma."));
+            "embaixo escreve a legenda, e a presilha pode ser fita adesiva, clipe ou nenhuma. Com a foto escolhida, a "
+            "bolinha em cima dela gira (com Shift, de 15 em 15 graus; dois cliques na bolinha endireitam)."));
+    sub(tr("Adesivos."), tr("PNG com fundo transparente entra como adesivo: a figura solta, sem papel, com um recorte branco em "
+                            "volta, igual aos da Lousa. Gira pela bolinha, muda de tamanho pelos cantos e pode ser espelhado. "
+                            "\"Virar adesivo\", na barrinha da foto, faz o mesmo com qualquer imagem, e \"Virar foto revelada\" "
+                            "desfaz."));
 
     step(4, tr("Recentes."),
          tr("A lista da direita junta, por dia, o que você fez por último no projeto: capítulos, cenas e livros novos, "
@@ -2594,9 +2608,9 @@ QString HelpPanel::mesaContent() const
                                       "Timeline."));
     sub(tr("Arrastar vira nota."), tr("Solte um item da lista no tampo e ele vira uma nota com uma etiqueta embaixo, que diz "
                                       "de onde veio. Clicar na etiqueta volta pra origem."));
-    sub(tr("Recolher a lista."), tr("O botão no canto dela fecha os Recentes e libera o espaço pra mais notas. O botão Recentes, no "
-                                    "mesmo canto da mesa, traz a lista de volta. Se houver notas embaixo dela, elas chegam pro "
-                                    "lado, e voltam pro lugar quando você recolher de novo."));
+    sub(tr("Abrir e recolher a lista."), tr("A Mesa chega com a lista guardada no botão Recentes, no canto de cima, pra sobrar "
+                                            "espaço. Um clique abre; o botão no canto dela recolhe de novo. Nota solta em cima "
+                                            "da lista chega pro lado sozinha."));
     sub(tr("O que entra na lista."), tr("Muita coisa já tinha data, então a lista vem cheia até em projeto antigo. Livros, capítulos, "
                                          "cenas, documentos das gavetas, eventos da Timeline e post-its da Lousa não guardavam "
                                          "a data: só entram os criados a partir desta versão. Ficam de fora os diálogos e "

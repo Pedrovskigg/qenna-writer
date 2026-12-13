@@ -76,6 +76,9 @@ public:
     // foto da Lousa continua na moldura escura com pin.
     bool isPrint() const { return m_data.type == QStringLiteral("image") && m_data.frame == QStringLiteral("print"); }
     void setPrintFastener(const QString& fastener);
+    // Gira com a bolinha em cima (13/12): o adesivo e a foto revelada da Mesa.
+    bool canSpin() const { return isSticker() || isPrint(); }
+    bool onSpinKnob(const QPointF& p) const;
     QSize photoPixels() const { return m_pixmap.size(); }
     QPixmap photo() const { return m_pixmap; }
     // O corpo de texto da nota está sendo escrito (cursor dentro dele).

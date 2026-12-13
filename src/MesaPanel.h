@@ -80,7 +80,11 @@ public:
     MesaState state() const { return buildState(); }
     CardItem* createNote(const QColor& color, const QPointF& topLeft, const MesaOrigin& origin = MesaOrigin(),
                          const QString& title = QString(), const QString& text = QString());
+    // PNG com transparência vira adesivo; o resto, foto revelada.
     CardItem* addPhoto(const QImage& image, const QPointF* center = nullptr);
+    CardItem* addSticker(const QImage& image, const QPointF* center = nullptr);
+    CardItem* createText(const QPointF& at);       // dois cliques no tampo: texto solto
+    void trashSelected();
     void trashCard(CardItem* card);
     void undo();
     void redo();
@@ -141,6 +145,18 @@ private:
     void recolorPad(QWidget* pad, int index);
     void pickNoteColor(CardItem* card, const QPoint& globalPos);
     QPointF clampPos(const QPointF& p, const QSizeF& card) const;
+    // O tampo é livre (13/12): m_pan é onde a vista está. Ponto da janela da mesa
+    // (m_live) = ponto do tampo - m_pan.
+    void panBy(const QPointF& delta);
+    void setPan(const QPointF& pan, bool animated = false);
+    void applyPan();
+    QPointF toDesk(const QPointF& viewPt) const { return viewPt + m_pan; }
+    void keepClearOfRecentes(CardItem* card);
+    MesaItem printItem(const QImage& image) const;
+    MesaItem stickerItem(const QImage& image) const;
+    CardItem* placeImage(MesaItem m, const QPointF* center);
+    void swapImageKind(CardItem* card, bool toSticker);
+    QColor deskInk() const;   // tinta do texto solto: clara na madeira escura, escura no tampo claro
     CardItem* addItem(const MesaItem& m);
     void decorate(const QString& id);
     void syncDecor();
@@ -217,6 +233,9 @@ private:
     QWidget*      m_tipsBtn = nullptr;        // "?": o passo a passo
     bool          m_tipsLate = false;
     QWidget*      m_recBtn = nullptr;         // reabre os Recentes recolhidos
+    QWidget*      m_homeBtn = nullptr;        // volta a vista pro começo do tampo
+    QPointF       m_pan;
+    QVariantAnimation* m_panAnim = nullptr;
     QVariantAnimation* m_recAnim = nullptr;
     bool          m_recOpen = true;
     bool          m_picking = false;          // seletor de cor aberto numa nota

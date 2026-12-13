@@ -488,7 +488,7 @@ void CardItem::refreshTilt()
 {
     if (isTextSymbol()) { refreshContentMetrics(); return; }
     setTransformOriginPoint(m_data.width / 2.0, m_data.height / 2.0);
-    setRotation(isSticker() ? m_data.rotation : tiltDegrees());
+    setRotation(canSpin() ? m_data.rotation : tiltDegrees());
 }
 
 QPointF CardItem::pinScenePos() const
@@ -1168,6 +1168,11 @@ QRectF CardItem::boundingRect() const
         const qreal r = std::hypot(m_data.width, m_data.height) / 2.0 + 48.0;
         return QRectF(m_data.width / 2.0 - r, m_data.height / 2.0 - r, r * 2, r * 2);
     }
+    if (isPrint()) {
+        // gira em volta do centro (como o adesivo), com a bolinha de girar em cima
+        const qreal r = std::hypot(m_data.width, m_data.height) / 2.0 + 48.0;
+        return QRectF(m_data.width / 2.0 - r, m_data.height / 2.0 - r, r * 2, r * 2);
+    }
     // sombra, pin (sobe 8 px), anel de seleção e brilho do snap
     constexpr qreal kMargin = 18.0;
     const qreal extraH = (m_data.type == QStringLiteral("comment")) ? kTailH : 0.0;
@@ -1221,6 +1226,10 @@ QPainterPath CardItem::shape() const
     p = outlinePath();
     QPainterPath extra;
     extra.addEllipse(anchorPoint(), 10.0, 10.0);   // o pin (ou a presilha) pega o clique
+    if (isPrint() && m_selected && !m_data.locked) {
+        extra.addRect(stkRotateRect());
+        extra.addRect(QRectF(m_data.width / 2.0 - 2, stkRotateRect().bottom(), 4, -stkRotateRect().bottom()));
+    }
     if (isNoteLike() && m_data.shape == QStringLiteral("round"))
         extra.addRect(QRectF(m_data.width * 0.854 - 10, m_data.height * 0.854 - 10, 20, 20));
     return p.united(extra);
@@ -1598,7 +1607,40 @@ void CardItem::paint(QPainter* p, const QStyleOptionGraphicsItem*, QWidget*)
             p->drawText(QRectF(8, h - kCaptionH + 4, w - 16, kCaptionH - 8), Qt::AlignCenter, tr("Legenda"));
         }
         paintFastener(p, QColor(0x34, 0xd3, 0x99));
-        if (m_selected) paintSelectionRing(p, paper);
+        if (m_selected) {
+            paintSelectionRing(p, paper);
+            if (!m_data.locked) {
+                // bolinha de girar, a mesma do adesivo
+                const QColor a = accent();
+                const QPointF rc = stkRotateRect().center();
+                p->setPen(QPen(a, 1.3));
+                p->drawLine(QPointF(w / 2.0, -4), QPointF(rc.x(), rc.y() + 9));
+                p->setPen(Qt::NoPen);
+                p->setBrush(a);
+                p->drawEllipse(rc, 9, 9);
+                p->setPen(QPen(Qt::white, 1.5, Qt::SolidLine, Qt::RoundCap));
+                p->setBrush(Qt::NoBrush);
+                p->drawArc(QRectF(rc.x() - 4, rc.y() - 4, 8, 8), 60 * 16, 280 * 16);
+            }
+        }
+        if (m_stkRotating) {
+            int deg = qRound(m_data.rotation) % 360;
+            if (deg > 180) deg -= 360;
+            const QString t = QStringLiteral("%1°").arg(deg);
+            p->save();
+            p->translate(w / 2.0, h / 2.0);
+            p->rotate(-rotation());
+            const QFont f = uiFont(12);
+            p->setFont(f);
+            const qreal tw = QFontMetricsF(f).horizontalAdvance(t) + 20.0;
+            const QRectF r(-tw / 2.0, std::hypot(w, h) / 2.0 + 12.0, tw, 22);
+            p->setPen(Qt::NoPen);
+            p->setBrush(QColor(0x2e, 0x2a, 0x24, 235));
+            p->drawRoundedRect(r, 11, 11);
+            p->setPen(Qt::white);
+            p->drawText(r, Qt::AlignCenter, t);
+            p->restore();
+        }
         return;
     }
 
@@ -2094,6 +2136,13 @@ void CardItem::mousePressEvent(QGraphicsSceneMouseEvent* e)
     const bool wasSelected = m_selected;
     emit cardPressed();
 
+    // Foto revelada da Mesa: a bolinha de cima gira (o resto do clique é da Mesa).
+    if (isPrint() && wasSelected && !m_data.locked && stkRotateRect().contains(e->pos())) {
+        emit gestureStarted();
+        m_stkRotating = true;
+        e->accept(); return;
+    }
+
     // Adesivo: alça de girar e cantos de tamanho (Shift na alça = de 15 em 15°).
     if (isSticker()) {
         const bool onRot = wasSelected && !m_data.locked && stkRotateRect().contains(e->pos());
@@ -2454,7 +2503,7 @@ void CardItem::hoverLeaveEvent(QGraphicsSceneHoverEvent* e)
 void CardItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent* e)
 {
     const QString t = m_data.type;
-    if (isSticker()) {
+    if (isSticker() || (isPrint() && stkRotateRect().contains(e->pos()))) {
         // dois cliques na alça de girar: volta pra 0°
         if (m_selected && !m_data.locked && stkRotateRect().contains(e->pos()) && !qFuzzyIsNull(m_data.rotation)) {
             emit gestureStarted();
@@ -2669,6 +2718,11 @@ void CardItem::ensureStickerCache()
     op.drawImage(pad, pad, work);
     op.end();
     m_stkCache = out;
+}
+
+bool CardItem::onSpinKnob(const QPointF& p) const
+{
+    return canSpin() && m_selected && !m_data.locked && stkRotateRect().contains(p);
 }
 
 QRectF CardItem::stkRotateRect() const

@@ -34,6 +34,9 @@ public:
     QColor  surfaceColor() const { return m_color; }
     void setDeskSize(const QSize& size, qreal dpr);
     void setPanelShadow(const QRectF& panel);   // sombra do painel de Recentes no tampo
+    // Onde a vista está no tampo (13/12): o tampo é livre e anda arrastando o vazio.
+    // A madeira, o couro e as sombras ficam presos à janela; os fundos da Lousa andam junto.
+    void setOrigin(const QPointF& origin);
     void invalidateSurface();                   // tema trocou
 
 protected:
@@ -46,6 +49,7 @@ private:
     qreal   m_dpr = 1.0;
     QPixmap m_tile;
     QRectF  m_panel;
+    QPointF m_origin;
 };
 
 // O pino dourado da nota que aparece em todos os projetos.
@@ -82,8 +86,9 @@ private:
     bool      m_hover = false;
 };
 
-// A vista: sem zoom e sem rolagem. Pega a nota por qualquer ponto (na Lousa é só
-// pela faixa do título): mexeu, arrasta; só clicou, escreve.
+// A vista: sem zoom. Pega a nota por qualquer ponto (na Lousa é só pela faixa do
+// título): mexeu, arrasta; só clicou, escreve. Arrastar o vazio (ou com o botão do
+// meio, ou a rodinha fora das notas) anda pelo tampo, que não tem borda.
 class MesaView : public QGraphicsView, public A11yItemSource
 {
     Q_OBJECT
@@ -101,7 +106,7 @@ public:
     void a11yActivate(int i) override;
 
 signals:
-    void createRequested(const QPointF& at);        // duplo clique no tampo
+    void createRequested(const QPointF& at);        // duplo clique no tampo: texto solto
     void cardDropped(CardItem* card);               // terminou de arrastar
     void dragStarted();
     void photoOpenRequested(CardItem* card);
@@ -111,6 +116,7 @@ signals:
     void undoRequested();
     void redoRequested();
     void escapePressed();
+    void panRequested(const QPointF& delta);        // andar pelo tampo
 
 protected:
     bool event(QEvent* e) override;
@@ -121,7 +127,7 @@ protected:
     void contextMenuEvent(QContextMenuEvent* e) override;
     void wheelEvent(QWheelEvent* e) override;
     void keyPressEvent(QKeyEvent* e) override;
-    void scrollContentsBy(int, int) override {}     // a mesa não rola
+    void scrollContentsBy(int, int) override {}     // quem anda é o MesaPanel, pelo sceneRect
 
 private:
     QList<CardItem*> ordered() const;
@@ -129,6 +135,11 @@ private:
     QPointer<CardItem> m_held;     // nota debaixo do botão do mouse
     QPoint  m_pressPos;
     QPointF m_pressOrigin;
+    QList<QPair<QPointer<CardItem>, QPointF>> m_group;   // as outras escolhidas, andando junto
+    bool    m_native = false;                            // o clique foi pro próprio card
     bool    m_moving = false;
+    bool    m_panning = false;
+    bool    m_panMoved = false;
+    QPoint  m_panLast;
     qreal   m_topZ = 1.0;
 };

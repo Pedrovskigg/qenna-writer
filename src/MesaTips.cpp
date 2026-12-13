@@ -80,7 +80,8 @@ QList<OnboardingTour::Step> MesaPanel::tipSteps(bool script)
         s.text = [this]() {
             return tr("Um clique na nota e você escreve nela. Pra mudar de lugar, clique, segure e arraste. Pra mudar o "
                       "tamanho, puxe pelo canto de baixo. É como papel em cima da mesa: ela fica onde você deixar, e vai estar "
-                      "lá amanhã.");
+                      "lá amanhã. Com Shift (ou Ctrl) você marca várias e elas andam juntas. E dois cliques num vazio da mesa "
+                      "escrevem direto nela, sem papel.");
         };
         s.target = [this, note]() -> QRect {
             CardItem* c = note();

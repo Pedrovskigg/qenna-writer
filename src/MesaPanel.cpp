@@ -8,6 +8,7 @@
 #include "LousaCardIO.h"
 #include "LousaExtras.h"
 #include "LousaNoteStyle.h"
+#include "LousaStickers.h"
 #include "MesaDesk.h"
 #include "MesaRecentes.h"
 #include "PanelMotion.h"
@@ -16,6 +17,8 @@
 
 #include <QAbstractButton>
 #include <QApplication>
+#include <QFontDatabase>
+#include <QBuffer>
 #include <QClipboard>
 #include <QCursor>
 #include <QDateTime>
@@ -486,17 +489,11 @@ void MesaPanel::buildUi()
     connect(m_scene, &LousaScene::selectionChanged, this, &MesaPanel::refreshActionBar);
     connect(m_scene, &LousaScene::gestureFinished, this, [this]() { contentChanged(); refreshActionBar(); });
     connect(m_scene, &LousaScene::cardDataChanged, this, &MesaPanel::positionActionBar);
-    connect(m_view, &MesaView::createRequested, this, [this](const QPointF& at) {
-        const CanvasCard c = newNote(QColor());
-        if (CardItem* n = createNote(c.color, at - QPointF(c.width / 2.0, 22))) n->beginTitleEdit();
-    });
+    connect(m_view, &MesaView::createRequested, this, [this](const QPointF& at) { createText(at); });
     connect(m_view, &MesaView::dragStarted, this, [this]() { m_dragging = true; m_actions->hide(); });
     connect(m_view, &MesaView::cardDropped, this, [this](CardItem* c) {
         m_dragging = false;
-        if (c) {
-            const CanvasCard d = c->cardData();
-            c->setPos(clampPos(c->pos(), QSizeF(d.width, d.height)));
-        }
+        if (c) keepClearOfRecentes(c);
         contentChanged();
         refreshActionBar();
     });
@@ -505,7 +502,7 @@ void MesaPanel::buildUi()
     });
     connect(m_view, &MesaView::menuRequested, this, &MesaPanel::showCardMenu);
     connect(m_view, &MesaView::pasteRequested, this, &MesaPanel::paste);
-    connect(m_view, &MesaView::deleteRequested, this, [this]() { if (CardItem* c = selectedCard()) trashCard(c); });
+    connect(m_view, &MesaView::deleteRequested, this, &MesaPanel::trashSelected);
     connect(m_view, &MesaView::undoRequested, this, &MesaPanel::undo);
     connect(m_view, &MesaView::redoRequested, this, &MesaPanel::redo);
     connect(m_view, &MesaView::escapePressed, this, [this]() {
@@ -524,8 +521,8 @@ void MesaPanel::buildUi()
         pad->setAccessibleName(tr("Nota nova"));
         pad->clicked = [this, i]() {
             const QSizeF a = area();
-            const QPointF at(120 + QRandomGenerator::global()->bounded(qMax(1, int(a.width() * 0.4))),
-                             a.height() * 0.30 + QRandomGenerator::global()->bounded(70));
+            const QPointF at = toDesk(QPointF(120 + QRandomGenerator::global()->bounded(qMax(1, int(a.width() * 0.4))),
+                                              a.height() * 0.30 + QRandomGenerator::global()->bounded(70)));
             if (CardItem* n = createNote(padPaper(i), at)) n->beginTitleEdit();
         };
         pad->dragBegan = [this, i](const QPoint& g, const QPointF& grab) { ghostStart(newNote(padPaper(i)), g, grab); };
@@ -549,9 +546,17 @@ void MesaPanel::buildUi()
     auto* trash = new DeskButton(QStringLiteral("trash"), QSize(30, 30), false, m_live);
     connect(trash, &QAbstractButton::clicked, this, &MesaPanel::showTrash);
     m_trashBtn = trash;
+    // Só aparece com a vista longe do começo do tampo.
+    auto* home = new DeskButton(QStringLiteral("home"), QSize(30, 32), false, m_live);
+    home->setLabel(tr("Voltar ao começo"));
+    home->setToolTip(tr("Volta a vista pro começo da mesa"));
+    home->hide();
+    connect(home, &QAbstractButton::clicked, this, [this]() { setPan(QPointF(), true); });
+    m_homeBtn = home;
+    connect(m_view, &MesaView::panRequested, this, &MesaPanel::panBy);
 
     m_rec = new MesaRecentes(m_feed, m_live);
-    m_recOpen = QSettings().value(QStringLiteral("mesa/recentesOpen"), true).toBool();
+    m_recOpen = false;   // a mesa chega com a lista recolhida (13/12)
     m_rec->setVisible(m_recOpen);
     connect(m_rec, &MesaRecentes::closeRequested, this, [this]() { setRecentesOpen(false); });
     auto* recBtn = new DeskButton(QStringLiteral("recents"), QSize(90, 32), false, m_live);
@@ -622,7 +627,7 @@ void MesaPanel::applyTheme()
     m_rec->applyTheme();
     m_actions->applyTheme();
     const bool light = MesaSurface::isLight(m_style, m_color);
-    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
+    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn, m_homeBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
     m_toast->setStyleSheet(Theme::qss(QStringLiteral(
         "QWidget#mesaToast { background: %1; border: 1px solid %2; border-radius: @radius-panel; }"
         "QLabel { background: transparent; color: %3; font-size: 13px; }"
@@ -789,6 +794,9 @@ void MesaPanel::beginMotion()
     if (m_moving) return;
     if (m_recAnim && m_recAnim->state() == QAbstractAnimation::Running) { m_recAnim->stop(); placeRecentes(); }
     if (!isOut() || !m_locked || !m_live->isVisible()) {   // vinha fechada: monta o tampo no tamanho de agora
+        // 13/12, pedido do Pe: a lista "come muito espaço". A mesa sempre chega com
+        // os Recentes recolhidos no botão do canto; abrir é um clique.
+        if (!isOut()) m_recOpen = false;
         QWidget* f = QApplication::focusWidget();
         if (f && f->window() == m_win && !isAncestorOf(f)) m_focusBack = f;
         syncGeometry();
@@ -803,7 +811,7 @@ void MesaPanel::beginMotion()
     QPainter p(&m_shotDesk);
     p.drawPixmap(m_view->pos(), m_view->grab());
     QList<QWidget*> parts = m_pads;
-    parts << m_photoBtn << m_surfaceBtn << m_trashBtn << m_recBtn;
+    parts << m_photoBtn << m_surfaceBtn << m_trashBtn << m_recBtn << m_homeBtn;
     // render() sem o fundo da janela: com grab() cada bloquinho saía numa caixa branca.
     for (QWidget* w : std::as_const(parts))
         if (!w->isHidden()) w->render(&p, w->pos(), QRegion(), QWidget::DrawChildren);
@@ -1060,7 +1068,6 @@ void MesaPanel::setRecentesOpen(bool open)
     if (open == m_recOpen) return;
     commit();
     m_recOpen = open;
-    QSettings().setValue(QStringLiteral("mesa/recentesOpen"), open);
     if (open) m_rec->refresh();
     if (!PanelMotion::enabled() || m_moving || !m_live->isVisible()) { placeRecentes(); layoutCards(); return; }
     if (!m_recAnim) {
@@ -1091,6 +1098,8 @@ void MesaPanel::placeRecentes()
     m_recBtn->setVisible(!m_recOpen);
     m_recBtn->move(m_deskW - m_recBtn->width() - 14, 14);
     m_recBtn->raise();
+    m_homeBtn->move((m_deskW - (m_recOpen ? kRecW + kRecGap : 0) - m_homeBtn->width()) / 2, 14);
+    m_homeBtn->raise();
     m_scene->setPanelShadow(m_recOpen ? QRectF(rec) : QRectF());
 }
 
@@ -1114,11 +1123,71 @@ void MesaPanel::recolorPad(QWidget* w, int i)
     pop->popupAt(pad->mapToGlobal(QPoint(pad->width(), pad->height() / 2)));
 }
 
-QPointF MesaPanel::clampPos(const QPointF& p, const QSizeF& card) const
+// O tampo não tem borda (13/12, pedido do Pe: "libera o canvas"). Só um limite
+// bem longe, pra nota nenhuma ir parar onde ninguém acha.
+QPointF MesaPanel::clampPos(const QPointF& p, const QSizeF&) const
 {
-    const QSizeF a = area();
-    return QPointF(qBound(-4.0, p.x(), qMax(-4.0, a.width() - card.width() + 6)),
-                   qBound(6.0, p.y(), qMax(6.0, a.height() - qMin(card.height() * 0.5, 60.0) - 6)));
+    const QSizeF a = baseArea();
+    const qreal fx = qMax(4000.0, a.width() * 8), fy = qMax(3000.0, a.height() * 8);
+    return QPointF(qBound(-fx, p.x(), fx), qBound(-fy, p.y(), fy));
+}
+
+// Nota solta em cima da lista de Recentes some embaixo dela: chega pro lado.
+void MesaPanel::keepClearOfRecentes(CardItem* c)
+{
+    if (!c || !m_recOpen || !m_rec) return;
+    const CanvasCard d = c->cardData();
+    const QRectF r = m_view->mapFromScene(QRectF(c->pos(), QSizeF(d.width, d.height))).boundingRect();
+    const QRectF rec = QRectF(m_rec->geometry());
+    const qreal over = r.right() - rec.left();
+    if (over <= 0 || r.bottom() < rec.top() || r.top() > rec.bottom()) return;
+    if (over < r.width() * 0.25) return;   // só a pontinha: deixa
+    c->setPos(c->pos() - QPointF(over + 10, 0));
+}
+
+void MesaPanel::panBy(const QPointF& delta)
+{
+    if (m_panAnim) m_panAnim->stop();
+    setPan(m_pan + delta);
+}
+
+void MesaPanel::setPan(const QPointF& pan, bool animated)
+{
+    const QSizeF a = baseArea();
+    const qreal fx = qMax(4000.0, a.width() * 8), fy = qMax(3000.0, a.height() * 8);
+    const QPointF to(qBound(-fx, pan.x(), fx), qBound(-fy, pan.y(), fy));
+    if (animated && PanelMotion::enabled() && m_live->isVisible() && QLineF(to, m_pan).length() > 2) {
+        if (!m_panAnim) {
+            m_panAnim = new QVariantAnimation(this);
+            m_panAnim->setDuration(320);
+            m_panAnim->setEasingCurve(QEasingCurve::OutCubic);
+            connect(m_panAnim, &QVariantAnimation::valueChanged, this, [this](const QVariant& v) {
+                m_pan = v.toPointF();
+                applyPan();
+            });
+        }
+        m_panAnim->stop();
+        m_panAnim->setStartValue(m_pan);
+        m_panAnim->setEndValue(to);
+        m_panAnim->start();
+        return;
+    }
+    if (m_panAnim) m_panAnim->stop();
+    if (to == m_pan) return;
+    m_pan = to;
+    applyPan();
+}
+
+void MesaPanel::applyPan()
+{
+    if (!m_view) return;
+    m_view->setSceneRect(QRectF(m_pan, QSizeF(m_view->size())));
+    m_scene->setOrigin(m_pan);
+    if (m_homeBtn) {
+        const bool away = QLineF(m_pan, QPointF()).length() > 40;
+        if (away != m_homeBtn->isVisible()) m_homeBtn->setVisible(away);
+    }
+    positionActionBar();
 }
 
 void MesaPanel::layoutDesk()
@@ -1141,6 +1210,7 @@ void MesaPanel::layoutDesk()
     m_tipsBtn->move(50, 14);
     m_trashBtn->move(86, 14);
     m_drop->setGeometry(10, 10, m_deskW - 20, m_mh - 20);
+    applyPan();
     layoutCards();
     for (QWidget* w : std::as_const(m_pads)) w->raise();
     m_rec->raise();
@@ -1207,10 +1277,26 @@ CardItem* MesaPanel::createNote(const QColor& color, const QPointF& topLeft, con
     return c;
 }
 
-CardItem* MesaPanel::addPhoto(const QImage& image, const QPointF* center)
+namespace {
+QImage trimTransparent(const QImage& src)
 {
-    if (image.isNull()) { toast(tr("Não consegui abrir essa imagem")); return nullptr; }
-    commit();
+    const QImage a = src.convertToFormat(QImage::Format_ARGB32);
+    int x0 = a.width(), y0 = a.height(), x1 = -1, y1 = -1;
+    for (int y = 0; y < a.height(); ++y) {
+        const auto* line = reinterpret_cast<const QRgb*>(a.constScanLine(y));
+        for (int x = 0; x < a.width(); ++x) {
+            if (qAlpha(line[x]) <= 8) continue;
+            x0 = qMin(x0, x); x1 = qMax(x1, x);
+            y0 = qMin(y0, y); y1 = qMax(y1, y);
+        }
+    }
+    if (x1 < 0) return a;
+    return a.copy(QRect(QPoint(x0, y0), QPoint(x1, y1)).adjusted(-2, -2, 2, 2).intersected(a.rect()));
+}
+}
+
+MesaItem MesaPanel::printItem(const QImage& image) const
+{
     QSize px;
     MesaItem m;
     m.card.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
@@ -1221,9 +1307,38 @@ CardItem* MesaPanel::addPhoto(const QImage& image, const QPointF* center)
     m.card.width = px.height() > px.width() * 1.2 ? 166 : 226;
     m.card.height = (m.card.width - CardItem::kPrintEdge * 2) * px.height() / qMax(1, px.width())
                   + CardItem::kPrintEdge + CardItem::kCaptionH;
+    return m;
+}
+
+// O mesmo adesivo da Lousa: PNG solto, sem papel, com recorte branco.
+MesaItem MesaPanel::stickerItem(const QImage& src) const
+{
+    QImage img = src.convertToFormat(QImage::Format_ARGB32);
+    if (qMax(img.width(), img.height()) > 1000)
+        img = img.scaled(1000, 1000, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    img = trimTransparent(img);
+    QByteArray ba;
+    QBuffer buf(&ba);
+    buf.open(QIODevice::WriteOnly);
+    img.save(&buf, "PNG");
+    MesaItem m;
+    m.card.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    m.card.type = QStringLiteral("sticker");
+    const qreal L = qMin(220.0, qreal(qMax(img.width(), img.height())));
+    const qreal sc = L / qMax(1, qMax(img.width(), img.height()));
+    m.card.width = qMax(8.0, img.width() * sc);
+    m.card.height = qMax(8.0, img.height() * sc);
+    m.card.baseWidth = m.card.width;
+    m.card.content = QString::fromLatin1(ba.toBase64());
+    return m;
+}
+
+CardItem* MesaPanel::placeImage(MesaItem m, const QPointF* center)
+{
+    commit();
     const QSizeF a = baseArea();
     const int n = int(m_scene->cardItems().size()) % 5;
-    const QPointF ctr = center ? *center : QPointF(a.width() * 0.42 + n * 34, a.height() * 0.38 + n * 22);
+    const QPointF ctr = center ? *center : toDesk(QPointF(a.width() * 0.42 + n * 34, a.height() * 0.38 + n * 22));
     const QPointF p = clampPos(ctr - QPointF(m.card.width / 2, m.card.height / 2), QSizeF(m.card.width, m.card.height));
     m.fx = p.x() / a.width();
     m.fy = p.y() / a.height();
@@ -1233,6 +1348,94 @@ CardItem* MesaPanel::addPhoto(const QImage& image, const QPointF* center)
     contentChanged();
     refreshActionBar();
     return c;
+}
+
+CardItem* MesaPanel::addPhoto(const QImage& image, const QPointF* center)
+{
+    if (image.isNull()) { toast(tr("Não consegui abrir essa imagem")); return nullptr; }
+    if (LousaStickers::hasTransparency(image)) return addSticker(image, center);
+    return placeImage(printItem(image), center);
+}
+
+CardItem* MesaPanel::addSticker(const QImage& image, const QPointF* center)
+{
+    if (image.isNull()) { toast(tr("Não consegui abrir essa imagem")); return nullptr; }
+    return placeImage(stickerItem(image), center);
+}
+
+// Foto revelada <-> adesivo, no mesmo lugar, com o mesmo giro.
+void MesaPanel::swapImageKind(CardItem* card, bool toSticker)
+{
+    if (!card) return;
+    const MesaItem old = itemOf(card);
+    const QImage img = QImage::fromData(QByteArray::fromBase64(old.card.content.toLatin1()));
+    if (img.isNull()) return;
+    MesaItem m = toSticker ? stickerItem(img) : printItem(img);
+    m.card.rotation = old.card.rotation;
+    m.everywhere = old.everywhere;
+    m.origin = old.origin;
+    if (!toSticker) m.card.description = old.card.description;
+    const QPointF ctr = card->mapToScene(QPointF(old.card.width / 2.0, old.card.height / 2.0));
+    CardItem* c = placeImage(m, &ctr);   // grava o antes: um só passo de Ctrl+Z
+    m_meta.remove(old.card.id);
+    m_scene->removeCard(old.card.id);
+    if (c) m_scene->selectOnlyCard(c);
+    contentChanged();
+    refreshActionBar();
+}
+
+QColor MesaPanel::deskInk() const
+{
+    return MesaSurface::isLight(m_style, m_color) ? QColor(0x2a, 0x26, 0x22) : QColor(0xf4, 0xef, 0xe6);
+}
+
+CardItem* MesaPanel::createText(const QPointF& at)
+{
+    commit();
+    MesaItem m;
+    m.card.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+    m.card.type = QStringLiteral("text");
+    m.card.width = 300;
+    m.card.height = 40;
+    m.card.fontSize = 22;
+    m.card.color = deskInk();
+    const QSizeF a = baseArea();
+    const QPointF p = clampPos(at - QPointF(4, 16), QSizeF(m.card.width, m.card.height));
+    m.fx = p.x() / a.width();
+    m.fy = p.y() / a.height();
+    CardItem* c = addItem(m);
+    m_view->raiseCard(c);
+    m_scene->selectOnlyCard(c);
+    m_view->setFocus();
+    c->beginTextEdit(true);
+    refreshActionBar();
+    return c;
+}
+
+void MesaPanel::trashSelected()
+{
+    const QList<CardItem*> sel = m_scene->selectedCardItems();
+    if (sel.isEmpty()) return;
+    if (sel.size() == 1) { trashCard(sel.first()); return; }
+    commit();
+    QVector<MesaItem> gone;
+    for (CardItem* c : sel) {
+        MesaItem m = itemOf(c);
+        const bool empty = (m.card.type == QStringLiteral("note") || m.card.type == QStringLiteral("text"))
+                        && m.card.title.trimmed().isEmpty() && m.card.content.trimmed().isEmpty();
+        m_meta.remove(m.card.id);
+        m_scene->removeCard(m.card.id);
+        if (empty) continue;
+        m.trashedAt = QDateTime::currentMSecsSinceEpoch();
+        m_trash.prepend(m);
+        gone.append(m);
+    }
+    refreshTools();
+    refreshActionBar();
+    contentChanged();
+    toast(tr("%n itens foram pra lixeira da mesa", "", int(sel.size())), [this, gone]() {
+        for (const MesaItem& m : gone) putBack(m);
+    });
 }
 
 CardItem* MesaPanel::addItem(const MesaItem& m)
@@ -1248,6 +1451,18 @@ CardItem* MesaPanel::addItem(const MesaItem& m)
     c->setPos(meta.laid);
     m_meta.insert(m.card.id, meta);
     decorate(m.card.id);
+    if (m.card.type == QStringLiteral("text")) {
+        // A cena apaga o texto que terminou vazio (na fila): a Mesa esquece dele junto.
+        const QString id = m.card.id;
+        connect(c, &CardItem::emptyTextFinished, this, [this, id]() {
+            QTimer::singleShot(0, this, [this, id]() {
+                if (m_scene->findCard(id)) return;
+                m_meta.remove(id);
+                refreshActionBar();
+                contentChanged();
+            });
+        });
+    }
     return c;
 }
 
@@ -1298,7 +1513,11 @@ MesaState MesaPanel::buildState() const
     MesaState st;
     QList<CardItem*> cards = m_scene->cardItems();
     std::stable_sort(cards.begin(), cards.end(), [](CardItem* a, CardItem* b) { return a->zValue() < b->zValue(); });
-    for (CardItem* c : std::as_const(cards)) st.items.append(itemOf(c));
+    for (CardItem* c : std::as_const(cards)) {
+        const CanvasCard& d = c->cardData();
+        if (d.type == QStringLiteral("text") && d.content.trimmed().isEmpty()) continue;   // texto que ainda nem nasceu
+        st.items.append(itemOf(c));
+    }
     st.trash = m_trash;
     return st;
 }
@@ -1321,6 +1540,7 @@ void MesaPanel::setProjectRoot(const QString& root)
     flush();
     if (isOut()) snapClosed();
     m_store.setProjectRoot(root);
+    setPan(QPointF());   // mesa de outro projeto começa do começo
     m_undo.clear();
     m_redo.clear();
     m_saved = root.isEmpty() ? MesaState() : m_store.load();
@@ -1413,6 +1633,32 @@ void MesaPanel::refreshActionBar()
         const int i = add(QStringLiteral("big"), QStringLiteral("search"), tr("Ver grande"));
         b[i].text = tr("Ver grande");
         add(QStringLiteral("fasten"), QStringLiteral("clip"), tr("Como ela está presa"), true);
+        add(QStringLiteral("to-sticker"), QStringLiteral("sticker"), tr("Virar adesivo: sem papel, por cima de tudo"));
+    } else if (c->isSticker()) {
+        const int fx = add(QStringLiteral("stk-flipx"), QStringLiteral("flip-h"), tr("Espelhar"));
+        b[fx].checkable = true;
+        b[fx].checked = d.flipX;
+        const int ol = add(QStringLiteral("stk-outline"), QStringLiteral("outline"), tr("Contorno"), true);
+        b[ol].text = d.outline == QStringLiteral("none")   ? tr("Sem contorno")
+                   : d.outline == QStringLiteral("shadow") ? tr("Só sombra")
+                                                           : tr("Recorte branco");
+        add(QStringLiteral("to-print"), QStringLiteral("image"), tr("Virar foto revelada"));
+    } else if (d.type == QStringLiteral("text")) {
+        LousaActionBar::Btn col;
+        col.id = QStringLiteral("custom");
+        col.swatch = d.color;
+        col.tip = tr("Cor do texto");
+        b.append(col);
+        QString fam = d.fontFamily.isEmpty() ? QStringLiteral("Segoe UI") : d.fontFamily;
+        if (fam.size() > 16) fam = fam.left(15) + QStringLiteral("…");
+        const int f = add(QStringLiteral("font"), QStringLiteral("font"), tr("Fonte"), true);
+        b[f].text = fam;
+        const int bo = add(QStringLiteral("bold"), QStringLiteral("bold"), tr("Negrito"));
+        b[bo].checkable = true;
+        b[bo].checked = d.bold;
+        const int it = add(QStringLiteral("italic"), QStringLiteral("italic"), tr("Itálico"));
+        b[it].checkable = true;
+        b[it].checked = d.italic;
     } else {
         bool ready = false;
         for (int i = 0; i < 5; ++i) {
@@ -1441,7 +1687,7 @@ void MesaPanel::refreshActionBar()
                         meta.everywhere ? tr("Deixar só neste projeto") : tr("Mostrar em todos os projetos"));
     b[pin].checkable = true;
     b[pin].checked = meta.everywhere;
-    if (!c->isPrint()) add(QStringLiteral("pensario"), QStringLiteral("pensario"), tr("Guardar no Pensário"));
+    if (!c->isPrint() && !c->isSticker()) add(QStringLiteral("pensario"), QStringLiteral("pensario"), tr("Guardar no Pensário"));
     add(QStringLiteral("lousa"), QStringLiteral("to-board"), tr("Levar pra Lousa"));
     const int t = add(QStringLiteral("trash"), QStringLiteral("trash"), tr("Jogar na lixeira da mesa (Del)"));
     b[t].danger = true;
@@ -1456,7 +1702,7 @@ void MesaPanel::positionActionBar()
     CardItem* c = selectedCard();
     if (!c || !m_actions) return;
     const CanvasCard d = c->cardData();
-    const QRectF r(c->pos(), QSizeF(d.width, d.height));
+    const QRectF r(c->pos() - m_pan, QSizeF(d.width, d.height));
     const bool above = r.top() > m_actions->height() + 24;
     const bool tag = m_meta.value(d.id).tag;
     int y = above ? qRound(r.top()) - m_actions->height() - 18 : qRound(r.bottom()) + (tag ? 32 : 14);
@@ -1482,6 +1728,62 @@ void MesaPanel::onAction(const QString& id, const QPoint& globalPos)
         QTimer::singleShot(0, this, &MesaPanel::refreshActionBar);
     } else if (id == QStringLiteral("fasten")) {
         photoStyleMenu(c, globalPos);
+    } else if (id == QStringLiteral("to-sticker") || id == QStringLiteral("to-print")) {
+        QPointer<CardItem> keep(c);
+        const bool toSticker = id == QStringLiteral("to-sticker");
+        QTimer::singleShot(0, this, [this, keep, toSticker]() { if (keep) swapImageKind(keep, toSticker); });
+    } else if (id == QStringLiteral("stk-flipx")) {
+        c->setStickerFlip(!c->cardData().flipX, c->cardData().flipY);
+        contentChanged();
+        QTimer::singleShot(0, this, &MesaPanel::refreshActionBar);
+    } else if (id == QStringLiteral("stk-outline")) {
+        QMenu menu(this);
+        const QString now = c->cardData().outline;
+        const QList<QPair<QString, QString>> opts = {
+            { QString(), tr("Recorte branco") }, { QStringLiteral("none"), tr("Nenhum") },
+            { QStringLiteral("shadow"), tr("Só sombra") } };
+        for (const auto& o : opts) {
+            QAction* a = menu.addAction(o.second);
+            a->setCheckable(true);
+            a->setChecked(now == o.first);
+            a->setData(o.first);
+        }
+        if (QAction* chosen = menu.exec(globalPos)) {
+            c->setStickerOutline(chosen->data().toString());
+            contentChanged();
+        }
+        QTimer::singleShot(0, this, &MesaPanel::refreshActionBar);
+    } else if (id == QStringLiteral("font")) {
+        static const QStringList kFamilies = {
+            QStringLiteral("Segoe UI"), QStringLiteral("Georgia"), QStringLiteral("Garamond"),
+            QStringLiteral("Palatino Linotype"), QStringLiteral("Book Antiqua"), QStringLiteral("Cambria"),
+            QStringLiteral("Constantia"), QStringLiteral("Times New Roman"), QStringLiteral("Alegreya"),
+            QStringLiteral("Courier New"), QStringLiteral("Consolas"), QStringLiteral("Segoe Print"),
+            QStringLiteral("Segoe Script"), QStringLiteral("Ink Free"), QStringLiteral("Gabriola"),
+            QStringLiteral("Comic Sans MS"), QStringLiteral("Impact") };
+        const QStringList installed = QFontDatabase::families();
+        const CanvasCard d = c->cardData();
+        const QString cur = d.fontFamily.isEmpty() ? QStringLiteral("Segoe UI") : d.fontFamily;
+        QMenu menu(this);
+        for (const QString& f : kFamilies) {
+            if (!installed.contains(f)) continue;
+            QAction* a = menu.addAction(f);
+            QFont af(f);
+            af.setPixelSize(14);
+            a->setFont(af);
+            a->setCheckable(true);
+            a->setChecked(f == cur);
+        }
+        if (QAction* chosen = menu.exec(globalPos)) {
+            c->setTextStyle(chosen->text() == QStringLiteral("Segoe UI") ? QString() : chosen->text(), d.bold, d.italic);
+            contentChanged();
+        }
+        QTimer::singleShot(0, this, &MesaPanel::refreshActionBar);
+    } else if (id == QStringLiteral("bold") || id == QStringLiteral("italic")) {
+        const CanvasCard d = c->cardData();
+        c->setTextStyle(d.fontFamily, id == QStringLiteral("bold") ? !d.bold : d.bold, id == QStringLiteral("italic") ? !d.italic : d.italic);
+        contentChanged();
+        QTimer::singleShot(0, this, &MesaPanel::refreshActionBar);
     } else if (id == QStringLiteral("big")) {
         const CanvasCard d = c->cardData();
         ImageViewerDialog::show(QImage::fromData(QByteArray::fromBase64(d.content.toLatin1())), m_win,
@@ -1587,8 +1889,8 @@ void MesaPanel::trashCard(CardItem* card)
     if (!card) return;
     commit();
     MesaItem m = itemOf(card);
-    const bool empty = m.card.type == QStringLiteral("note") && m.card.title.trimmed().isEmpty()
-                    && m.card.content.trimmed().isEmpty();
+    const bool empty = (m.card.type == QStringLiteral("note") || m.card.type == QStringLiteral("text"))
+                    && m.card.title.trimmed().isEmpty() && m.card.content.trimmed().isEmpty();
     m_meta.remove(m.card.id);
     m_scene->removeCard(m.card.id);
     if (!empty) {   // folha em branco não tem o que guardar
@@ -1630,7 +1932,8 @@ void MesaPanel::moveOut(CardItem* card, bool toLousa)
             toast(tr("A nota está vazia"));
             return;
         }
-        newId = sendToPensario(m.card.color.name(), m.card.title.trimmed(), m.card.content);
+        const QColor pc = m.card.type == QStringLiteral("text") ? padPaper(0) : m.card.color;
+        newId = sendToPensario(pc.name(), m.card.title.trimmed(), m.card.content);
     }
     if (newId.isEmpty()) { toast(tr("Não deu pra mandar a nota agora")); return; }
     m_meta.remove(m.card.id);
@@ -1705,11 +2008,16 @@ void MesaPanel::showTrash()
 
 void MesaPanel::setSurface(const QString& style, const QColor& color)
 {
+    const QColor oldInk = deskInk();
     m_style = style;
     m_color = color;
+    const QColor ink = deskInk();
+    if (ink != oldInk)   // texto solto que estava na tinta de antes acompanha o tampo novo
+        for (CardItem* c : m_scene->cardItems())
+            if (c->cardData().type == QStringLiteral("text") && c->cardData().color == oldInk) c->setCardColor(ink);
     m_scene->setSurface(style, color);
     const bool light = MesaSurface::isLight(style, color);
-    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
+    for (QWidget* w : { m_photoBtn, m_surfaceBtn, m_tipsBtn, m_trashBtn, m_recBtn, m_homeBtn }) static_cast<DeskButton*>(w)->setLightDesk(light);
     QSettings st;
     st.setValue(QStringLiteral("mesa/surface"), style);
     st.setValue(QStringLiteral("mesa/color"), color.isValid() ? color.name() : QString());
@@ -1742,7 +2050,7 @@ void MesaPanel::paste()
     const QString text = md->text().trimmed();
     if (text.isEmpty()) return;
     const QSizeF a = area();
-    createNote(QColor(), QPointF(a.width() * 0.36, a.height() * 0.30), MesaOrigin(), QString(), text);
+    createNote(QColor(), toDesk(QPointF(a.width() * 0.36, a.height() * 0.30)), MesaOrigin(), QString(), text);
 }
 
 void MesaPanel::toast(const QString& text, const std::function<void()>& undoAction)
@@ -1807,7 +2115,7 @@ bool MesaPanel::ghostDrop(const QPoint& globalPos, QPointF* topLeft)
     const QPoint p = m_live->mapFromGlobal(globalPos);
     // De volta em cima da lista, ou fora da mesa: desistiu.
     if (!QRect(0, 0, m_deskW, m_mh).contains(p) || (m_recOpen && m_rec->geometry().contains(p))) return false;
-    *topLeft = QPointF(p) - m_ghostGrab;
+    *topLeft = toDesk(QPointF(p) - m_ghostGrab);
     return true;
 }
 
@@ -1829,7 +2137,7 @@ void MesaPanel::dropEvent(QDropEvent* e)
     m_drop->hide();
     int i = 0;
     for (const QString& f : imageFiles(e->mimeData())) {
-        const QPointF at = e->position() + QPointF(i * 46, i * 28);
+        const QPointF at = toDesk(e->position() + QPointF(i * 46, i * 28));
         addPhoto(QImage(f), &at);
         ++i;
     }

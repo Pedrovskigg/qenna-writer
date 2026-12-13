@@ -390,6 +390,7 @@
         <file alias="mesa/system.svg">../src/assets/icons/mesa/system.svg</file>
         <file alias="mesa/world.svg">../src/assets/icons/mesa/world.svg</file>
         <file alias="mesa/trash.svg">../src/assets/icons/mesa/trash.svg</file>
+        <file alias="mesa/home.svg">../src/assets/icons/mesa/home.svg</file>
         <file alias="lousa/everywhere.svg">../src/assets/icons/lousa/everywhere.svg</file>
         <file alias="lousa/to-board.svg">../src/assets/icons/lousa/to-board.svg</file>
         <file alias="lousa/palette.svg">../src/assets/icons/lousa/palette.svg</file>
