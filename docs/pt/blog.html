@@ -68,7 +68,8 @@
   .dot { position: absolute; left: 95px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--red); }
   .post { min-width: 0; padding-left: 8px; }
   .fig { margin: 0 0 18px; }
-  .fig img { width: 100%; border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+  .fig img, .fig video { width: 100%; border: 1px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); }
+  .fig video { display: block; background: #000; }
   .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
   .post h2 { font-family: var(--display); font-weight: 600; font-size: 29px; line-height: 1.08; margin: 6px 0 12px; text-wrap: balance; }
   .post.lead h2 { font-size: clamp(31px, 3.9vw, 40px); }
@@ -457,14 +458,19 @@
       art.appendChild(dt);
       art.appendChild(el('span', 'dot'));
       var post = el('div', 'post' + (i === 0 ? ' lead' : ''));
-      var im = pick(x.images) || x.image; if (im) { var fig = el('figure', 'fig'); var img = el('img'); img.src = im; img.alt = ''; img.loading = 'lazy'; fig.appendChild(img); post.appendChild(fig); }
+      var im = pick(x.images) || x.image;
+      if (x.video) {
+        // Vídeo é só do site (o Mensageiro do app mostra a imagem): a imagem vira a capa dele.
+        var vf = el('figure', 'fig'); var v = el('video'); v.src = x.video; v.controls = true; v.preload = 'metadata';
+        v.setAttribute('playsinline', ''); if (im) v.poster = im; vf.appendChild(v); post.appendChild(vf);
+      } else if (im) { var fig = el('figure', 'fig'); var img = el('img'); img.src = im; img.alt = ''; img.loading = 'lazy'; fig.appendChild(img); post.appendChild(fig); }
       post.appendChild(el('span', 'tag', pick(x.tag) || T.note));
       post.appendChild(el('h2', null, pick(x.title)));
       var body = el('div', 'body');
       pick(x.body).split(/\n+/).forEach(function (p) { if (p.trim()) body.appendChild(el('p', null, p.trim())); });
       post.appendChild(body);
       var by = el('p', 'by', '— P.H. Lobato');
-      if (x.link && x.link.url) {
+      if (x.link && x.link.url && !(x.video && x.link.url.indexOf('/blog.html') >= 0)) {   // o link pro próprio vídeo só faz sentido no app
         by.appendChild(document.createTextNode(' · '));
         var a = el('a', null, pick(x.link.label) || x.link.url);
         a.href = x.link.url;
@@ -496,6 +502,8 @@
         li.appendChild(al); arch.appendChild(li);
       }
     });
+    // Link com #post (o do Mensageiro): os posts chegam depois da página, então rola até ele aqui.
+    if (location.hash && location.hash !== '#admin') { var go = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (go) go.scrollIntoView(); }
     // versão atual, a mesma do botão de download do site
     fetch('https://api.github.com/repos/Pedrovskigg/qenna-writer/releases/latest').then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) { var v = document.getElementById('curver'); if (rel && rel.tag_name && v) v.textContent = String(rel.tag_name).replace(/^v/, ''); }).catch(function () {});
