@@ -19,6 +19,7 @@
 #include "CrashLogger.h"
 #include "DocCache.h"
 #include "ProjectModel.h"
+#include "SceneBreaks.h"
 
 #include <QAbstractTextDocumentLayout>
 #include <QInputMethodEvent>
@@ -515,6 +516,7 @@ QString EditorHost::extractChapterHtml(int i, QTextDocument* out) const
 void EditorHost::flushBook()
 {
     if (!isBook() || !m_editor || !m_cache || m_bookRepairing || m_loadingContent) return;
+    SceneBreaks::rescueText(m_editor->document());   // o <hr> não guarda texto
     if (!rescanSeams()) {
         repairBook();
         if (!isBook() || !rescanSeams()) return;

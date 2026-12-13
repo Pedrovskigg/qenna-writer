@@ -96,6 +96,9 @@ signals:
     void playbackStateChanged(bool playing);
     void sleepTimerChanged(int minutes);
     void presetsChanged();
+    // O som não saiu (sem tocador no sistema, arquivo que não abre): o texto
+    // já vem pronto pra mostrar.
+    void playbackFailed(const QString& message);
 
 private:
     struct Voice {

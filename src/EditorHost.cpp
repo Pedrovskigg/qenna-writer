@@ -5,6 +5,7 @@
 #include "DocCache.h"
 #include "ProjectModel.h"
 #include "ProjectStorage.h"
+#include "SceneBreaks.h"
 #include "SceneUtils.h"
 
 #include <QCoreApplication>
@@ -88,11 +89,19 @@ bool EditorHost::eventFilter(QObject* watched, QEvent* event) {
     if (watched == m_editor && event->type() == QEvent::MouseButtonPress) {
         CrashLogger::log("EditorHost: clique no editor");
     }
+    if (watched == m_editor && event->type() == QEvent::InputMethod) {
+        auto* im = static_cast<QInputMethodEvent*>(event);
+        if (!im->commitString().isEmpty() || !im->preeditString().isEmpty()) leaveSceneBreak();
+    }
     if (watched == m_editor && isBook() && event->type() == QEvent::InputMethod) {
         if (bookGuardInputMethod(static_cast<QInputMethodEvent*>(event))) return true;
     }
     if (watched == m_editor && event->type() == QEvent::KeyPress) {
         auto* key = static_cast<QKeyEvent*>(event);
+        const QString typed = key->text();
+        if (key->matches(QKeySequence::Paste)
+            || (!typed.isEmpty() && (typed.at(0).isPrint() || typed.at(0) == QLatin1Char('\t'))))
+            leaveSceneBreak();
         if (isBook() && bookGuardKey(key)) return true;
         if (key->key() == Qt::Key_Return || key->key() == Qt::Key_Enter) {
             if (tryConvertHrShortcut()) return true;
@@ -102,6 +111,13 @@ bool EditorHost::eventFilter(QObject* watched, QEvent* event) {
         if (isPaste && tryPasteClean()) return true;
     }
     return QObject::eventFilter(watched, event);
+}
+
+void EditorHost::leaveSceneBreak()
+{
+    if (!m_editor || m_editor->isReadOnly()) return;
+    QTextCursor c = m_editor->textCursor();
+    if (SceneBreaks::leaveBreak(c)) m_editor->setTextCursor(c);
 }
 
 bool EditorHost::tryPasteClean() {
@@ -684,6 +700,8 @@ void EditorHost::syncEditorToCache() {
 
     const QString key = activeKey();
     if (key.isEmpty()) return;
+
+    SceneBreaks::rescueText(m_editor->document());   // o <hr> não guarda texto
 
     // marcadores: o arquivo guarda a cor original (ColorVision troca só na tela)
     const QString editorHtml = ColorVision::markerHtmlForStorage(m_editor->toHtml());

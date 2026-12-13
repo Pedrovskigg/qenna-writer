@@ -342,14 +342,20 @@ void Exporter::applyParagraphStyle(QTextDocument& doc, double bodyPointSize) con
         }
     }
 
-    QTextCursor c(&doc);
-    c.select(QTextCursor::Document);
     QTextBlockFormat bf;
     bf.setLineHeight(m_style.lineHeightPercent, QTextBlockFormat::ProportionalHeight);
-    bf.setTextIndent(m_style.firstLineIndent ? 30 : 0);
     bf.setTopMargin(m_style.spacingBefore);
     bf.setBottomMargin(m_style.spacingAfter);
-    c.mergeBlockFormat(bf);
+    QTextCursor edit(&doc);
+    edit.beginEditBlock();
+    for (QTextBlock blk = doc.begin(); blk.isValid(); blk = blk.next()) {
+        if (blk.userState() == kExportTitleBlock) continue;   // já nasce com o espaço dele
+        // Verso centralizado (ou à direita) não leva recuo de parágrafo: sairia torto.
+        const bool aside = blk.blockFormat().alignment() & (Qt::AlignHCenter | Qt::AlignRight);
+        bf.setTextIndent(m_style.firstLineIndent && !aside ? 30 : 0);
+        QTextCursor(blk).mergeBlockFormat(bf);
+    }
+    edit.endEditBlock();
 }
 
 QString Exporter::previewCss(const QColor& fg, const QColor& bg) const {
@@ -886,25 +892,30 @@ void Exporter::buildChaptersDocument(QTextDocument& doc, const QList<const Chapt
     QTextCursor cur(&doc);
     bool first = true;
     for (const Chapter* ch : chapters) {
-        // Bloco do título: quebra de página antes (menos no primeiro capítulo).
-        QTextBlockFormat titleBlock;
-        if (!first) titleBlock.setPageBreakPolicy(QTextFormat::PageBreak_AlwaysBefore);
-        if (first) cur.setBlockFormat(titleBlock);
-        else       cur.insertBlock(titleBlock);
+        // Abertura: "Prólogo", "Capítulo 3" e o título, em página nova (menos a
+        // do primeiro). Até a 3.0 saía só o título cru, no canto; sem título,
+        // tudo virava "Capítulo", até o prólogo (relato QW-FN2RH).
+        insertChapterOpening(cur, *ch, first);
         first = false;
 
-        QTextCharFormat titleChar;
-        titleChar.setFontWeight(QFont::Bold);
-        titleChar.setFontPointSize(16);
-        const QString title = ch->title.trimmed().isEmpty()
-            ? subTr(QT_TRANSLATE_NOOP("Exporter", "Capítulo")) : ch->title;
-        cur.block().setUserState(kExportTitleBlock);
-        cur.insertText(title, titleChar);
-
         // Corpo: novo bloco, formatação limpa, conteúdo do capítulo.
-        QTextBlockFormat bodyBlock;
-        cur.insertBlock(bodyBlock, QTextCharFormat());
-        cur.insertHtml(chapterHtmlPrimary(*ch));
+        cur.insertBlock(QTextBlockFormat(), QTextCharFormat());
+        const int bodyStart = cur.position();
+        const QString html = chapterHtmlPrimary(*ch);
+        cur.insertHtml(html);
+
+        // O insertHtml funde o primeiro parágrafo no bloco que já estava aberto
+        // e joga fora o alinhamento dele: a letra de música que abre o capítulo
+        // perdia o centro só no primeiro verso.
+        QTextDocument probe;
+        probe.setHtml(html);
+        const QTextBlock src = probe.firstBlock();
+        const QTextBlock dst = doc.findBlock(bodyStart);
+        if (dst.isValid() && src.text() == dst.text() && src.blockFormat().alignment() != dst.blockFormat().alignment()) {
+            QTextBlockFormat al;
+            al.setAlignment(src.blockFormat().alignment());
+            QTextCursor(dst).mergeBlockFormat(al);
+        }
     }
 
     applyParagraphStyle(doc, kExportBodyPt);
@@ -1375,11 +1386,18 @@ void Exporter::buildSubmissionBody(QTextDocument& doc, const QList<const Chapter
         cur.insertBlock(titleBf, plain);
         cur.block().setUserState(SubChapterTitle);
 
-        const QString title = ch->title.trimmed().isEmpty()
-            ? subTr(QT_TRANSLATE_NOOP("Exporter", "Capítulo")) : ch->title.trimmed();
-        // Sem negrito: manuscrito de submissão não usa peso de fonte pra
-        // hierarquia, o editor marca isso na diagramação.
-        cur.insertText(title.toUpper(), plain);
+        // "CAPÍTULO 3" em cima e o título embaixo, se houver. Sem negrito:
+        // manuscrito de submissão não usa peso de fonte pra hierarquia, o
+        // editor marca isso na diagramação.
+        const QString label = m_model->chapterDisplayLabel(*ch);
+        const QString title = BookSeams::ownTitle(ch->title, label);
+        cur.insertText(label.toUpper(), plain);
+        if (!title.isEmpty()) {
+            titleBf.setPageBreakPolicy(QTextFormat::PageBreak_Auto);
+            cur.insertBlock(titleBf, plain);
+            cur.block().setUserState(SubChapterTitle);
+            cur.insertText(title.toUpper(), plain);
+        }
 
         QTextBlockFormat bodyBf;
         bodyBf.setTextIndent(kSubIndentPx);
@@ -2040,7 +2058,7 @@ QList<Exporter::OutFile> Exporter::buildFiles(const Selection& sel) const {
                     ? m_model->chapterDisplayLabel(*ch) : ch->title);
                 const QString path = QStringLiteral("Manuscritos/%1/%2 - %3.%4")
                     .arg(msTitle, QString::number(i + 1).rightJustified(2, QLatin1Char('0')), chTitle, ext);
-                files.append({ path, exportItem(chapterHtmlPrimary(*ch), sel.includeMarkers, sel.format) });
+                files.append({ path, exportChapters({ ch }, sel.includeMarkers, sel.format, effectiveTitle) });
             }
         }
     }
@@ -2201,13 +2219,7 @@ QString Exporter::bookLanguage(QString* tocLabel, QString* coverLabel) const {
 // (Fios, Nó, Numeral, Romano, Margem, Fleurão). Só texto e CSS simples, pra
 // sair igual no Kindle, no celular e na prévia do Qenna: os fios viram
 // travessões, o nó vira o ponto, o fleurão vira o ❦.
-QString Exporter::chapterOpeningHtml(const Chapter& ch, qreal basePx,
-                                     const QString& muted, const QString& ink) const {
-    // basePx <= 0: EPUB (em, relativo à letra do próprio elemento); > 0: prévia (px).
-    auto len = [basePx](double x, double elementSize) {
-        return basePx > 0 ? QString::number(x * basePx, 'f', 1) + QStringLiteral("px")
-                          : QString::number(x / elementSize, 'f', 3) + QStringLiteral("em");
-    };
+QList<Exporter::OpeningPiece> Exporter::chapterOpeningPieces(const Chapter& ch) const {
     const QString label = m_model->chapterDisplayLabel(ch);
     const QString kind = m_model->chapterTypeName(ch);
     QString number;
@@ -2228,52 +2240,62 @@ QString Exporter::chapterOpeningHtml(const Chapter& ch, qreal basePx,
         }
     }
     const QString title = BookSeams::ownTitle(ch.title, label);
-    const QString esc = label.toHtmlEscaped();
+    const QString gap(2, QChar(0x00A0));
+    const QString dash = QStringLiteral("—");
 
-    struct Piece { QString html; double size; bool italic = false; bool heading = false; double spacing = 0; bool mutedColor = false; };
-    QList<Piece> pieces;
-    auto caps = [&](const QString& t, double size = 0.72) { pieces.append({ t.toUpper().toHtmlEscaped(), size, false, false, 0.22, true }); };
-    auto head = [&](const QString& rich, double size = 1.5, bool italic = false) { pieces.append({ rich, size, italic, true, 0, false }); };
-    const QString dash = QStringLiteral("<span style=\"color:%1;\">—</span>").arg(muted);
-    const BookSeams::Style style = BookSeams::style();
-    switch (style) {
+    QList<OpeningPiece> pieces;
+    auto caps = [&](const QString& t, double size = 0.72) { pieces.append({ t.toUpper(), size, false, false, 0.22, true }); };
+    auto head = [&](const QString& t, double size = 1.5, bool italic = false) { pieces.append({ t, size, italic, true, 0, false }); };
+    switch (BookSeams::style()) {
     case BookSeams::Knot:
         pieces.append({ QStringLiteral("●"), 1.0, false, false, 0, true });
-        if (!title.isEmpty()) { caps(label); head(title.toHtmlEscaped()); }
-        else head(esc);
+        if (!title.isEmpty()) { caps(label); head(title); }
+        else head(label);
         break;
     case BookSeams::Numeral:
         if (!number.isEmpty()) {
-            pieces.append({ number.toHtmlEscaped(), 2.8, true, false, 0, false });
-            pieces.append({ (title.isEmpty() ? kind : title).toUpper().toHtmlEscaped(), 0.9, false, true, 0.18, false });
-        } else head(esc);
+            pieces.append({ number, 2.8, true, false, 0, false });
+            pieces.append({ (title.isEmpty() ? kind : title).toUpper(), 0.9, false, true, 0.18, false });
+        } else if (!title.isEmpty()) { caps(label); head(title); }
+        else head(label);
         break;
     case BookSeams::Roman:
         if (numberInt > 0) {
-            pieces.append({ QStringLiteral("·&#160;&#160;%1&#160;&#160;·").arg(romanNumeral(numberInt)), 1.3, false, false, 0.06, false });
-            head((title.isEmpty() ? kind.toLower() : title).toHtmlEscaped(), title.isEmpty() ? 1.15 : 1.4, true);
-        } else if (!title.isEmpty()) { caps(label); head(title.toHtmlEscaped(), 1.4, true); }
-        else head(esc, 1.4, true);
+            pieces.append({ QStringLiteral("·") + gap + romanNumeral(numberInt) + gap + QStringLiteral("·"), 1.3, false, false, 0.06, false });
+            head(title.isEmpty() ? kind.toLower() : title, title.isEmpty() ? 1.15 : 1.4, true);
+        } else if (!title.isEmpty()) { caps(label); head(title, 1.4, true); }
+        else head(label, 1.4, true);
         break;
     case BookSeams::Margin:
-        if (!title.isEmpty()) { caps(QStringLiteral("— ") + label); head(title.toHtmlEscaped()); }
-        else head(dash + QStringLiteral("&#160;") + esc);
+        if (!title.isEmpty()) { caps(dash + QLatin1Char(' ') + label); head(title); }
+        else head(dash + QChar(0x00A0) + label);
         break;
     case BookSeams::Fleuron:
         pieces.append({ QStringLiteral("❦"), 1.5, false, false, 0, true });
-        if (!title.isEmpty()) { caps(label); head(title.toHtmlEscaped(), 1.45, true); }
-        else head(esc, 1.45);
+        if (!title.isEmpty()) { caps(label); head(title, 1.45, true); }
+        else head(label, 1.45);
         break;
     case BookSeams::Threads:
     default:
-        if (!title.isEmpty()) { caps(QStringLiteral("— ") + label + QStringLiteral(" —")); head(title.toHtmlEscaped()); }
-        else head(dash + QStringLiteral("&#160;&#160;") + esc + QStringLiteral("&#160;&#160;") + dash);
+        if (!title.isEmpty()) { caps(dash + QLatin1Char(' ') + label + QLatin1Char(' ') + dash); head(title); }
+        else head(dash + gap + label + gap + dash);
         break;
     }
-    const QString align = style == BookSeams::Margin ? QStringLiteral("left") : QStringLiteral("center");
+    return pieces;
+}
+
+QString Exporter::chapterOpeningHtml(const Chapter& ch, qreal basePx,
+                                     const QString& muted, const QString& ink) const {
+    // basePx <= 0: EPUB (em, relativo à letra do próprio elemento); > 0: prévia (px).
+    auto len = [basePx](double x, double elementSize) {
+        return basePx > 0 ? QString::number(x * basePx, 'f', 1) + QStringLiteral("px")
+                          : QString::number(x / elementSize, 'f', 3) + QStringLiteral("em");
+    };
+    const QList<OpeningPiece> pieces = chapterOpeningPieces(ch);
+    const QString align = BookSeams::style() == BookSeams::Margin ? QStringLiteral("left") : QStringLiteral("center");
     QString out;
     for (int i = 0; i < pieces.size(); ++i) {
-        const Piece& pc = pieces.at(i);
+        const OpeningPiece& pc = pieces.at(i);
         const double top = i == 0 ? 2.6 : (pc.heading ? 0.35 : 0.25);
         const double bottom = i == pieces.size() - 1 ? 2.0 : 0.0;
         const QString tag = pc.heading ? QStringLiteral("h1") : QStringLiteral("p");
@@ -2281,9 +2303,42 @@ QString Exporter::chapterOpeningHtml(const Chapter& ch, qreal basePx,
             .arg(len(top, pc.size), len(bottom, pc.size), align, len(pc.size, 1.0), pc.mutedColor ? muted : ink);
         if (pc.italic) css += QStringLiteral(" font-style:italic;");
         if (pc.spacing > 0) css += QStringLiteral(" letter-spacing:%1;").arg(len(pc.size * pc.spacing, pc.size));
-        out += QStringLiteral("<%1 style=\"%2\">%3</%1>\n").arg(tag, css, pc.html);
+        QString html = pc.text.toHtmlEscaped();
+        html.replace(QChar(0x00A0), QStringLiteral("&#160;"));
+        // Os travessões dos fios saem na cor apagada, mesmo na linha do título.
+        if (pc.heading && html.contains(QStringLiteral("—&#160;")))
+            html.replace(QStringLiteral("—"), QStringLiteral("<span style=\"color:%1;\">—</span>").arg(muted));
+        out += QStringLiteral("<%1 style=\"%2\">%3</%1>\n").arg(tag, css, html);
     }
     return out;
+}
+
+// A mesma abertura, na página: os blocos ficam marcados com kExportTitleBlock
+// pra o applyParagraphStyle não passar por cima (tamanho, recuo, margens).
+void Exporter::insertChapterOpening(QTextCursor& cur, const Chapter& ch, bool firstInDocument) const {
+    const QList<OpeningPiece> pieces = chapterOpeningPieces(ch);
+    const double px = kExportBodyPt * 96.0 / 72.0;   // margens do documento são em px
+    for (int i = 0; i < pieces.size(); ++i) {
+        const OpeningPiece& pc = pieces.at(i);
+        QTextBlockFormat bf;
+        bf.setAlignment(BookSeams::style() == BookSeams::Margin ? Qt::AlignLeft : Qt::AlignHCenter);
+        bf.setTopMargin(px * (i == 0 ? 2.6 : (pc.heading ? 0.35 : 0.25)));
+        bf.setBottomMargin(i == pieces.size() - 1 ? px * 2.0 : 0.0);
+        bf.setLineHeight(125, QTextBlockFormat::ProportionalHeight);
+        if (i == 0 && !firstInDocument) bf.setPageBreakPolicy(QTextFormat::PageBreak_AlwaysBefore);
+        QTextCharFormat cf;
+        if (!m_style.fontFamily.isEmpty()) cf.setFontFamilies({ m_style.fontFamily });
+        cf.setFontPointSize(kExportBodyPt * pc.size);
+        cf.setFontItalic(pc.italic);
+        if (pc.spacing > 0) {
+            cf.setFontLetterSpacingType(QFont::PercentageSpacing);
+            cf.setFontLetterSpacing(100 + pc.spacing * 100);
+        }
+        if (i == 0 && firstInDocument) { cur.setBlockFormat(bf); cur.setBlockCharFormat(cf); }
+        else cur.insertBlock(bf, cf);
+        cur.block().setUserState(kExportTitleBlock);
+        cur.insertText(pc.text, cf);
+    }
 }
 
 QString Exporter::epubCss() const {
@@ -2929,10 +2984,10 @@ Exporter::PagePreview Exporter::buildPagePreview(const Selection& sel, int total
 
     // ── PDF, DOCX e ODT: a página A4 do estilo de leitura ──
     p.kind = PagePreview::Paged;
-    if (!head.isEmpty() && single) {
-        buildChaptersDocument(*doc, head, sel.includeMarkers);
+    if (!head.isEmpty()) {
+        buildChaptersDocument(*doc, single ? head : head.mid(0, 1), sel.includeMarkers);
     } else {
-        doc->setHtml(!head.isEmpty() ? headHtml.first() : itemHtml(*firstItem));
+        doc->setHtml(itemHtml(*firstItem));
         applyParagraphStyle(*doc, kExportBodyPt);
         forceTextColor(*doc, Qt::black);
         if (!sel.includeMarkers) stripMarkers(*doc);

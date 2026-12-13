@@ -10,6 +10,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QRandomGenerator>
+#include <QRegularExpression>
 #include <QSettings>
 #include <QUrl>
 #include <QUrlQuery>
@@ -54,6 +55,38 @@ BugReport parseBug(const QJsonObject& o)
     b.updated = fromMs(o.value(QStringLiteral("updated")));
     return b;
 }
+}
+
+QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt)
+{
+    static const QRegularExpression mark(QStringLiteral("(?:^|\\n\\s*\\n)— (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}) —\\n"));
+    QList<BugMessage> out;
+    qsizetype from = 0;
+    QDateTime at;
+    auto push = [&](qsizetype end) {
+        const QString t = reply.mid(from, end - from).trimmed();
+        if (!t.isEmpty()) out.append({ at, t });
+    };
+    auto it = mark.globalMatch(reply);
+    while (it.hasNext()) {
+        const QRegularExpressionMatch m = it.next();
+        push(m.capturedStart());
+        from = m.capturedEnd();
+        at = QDateTime::fromString(m.captured(1), QStringLiteral("yyyy-MM-dd HH:mm"));
+    }
+    push(reply.size());
+    if (out.size() == 1 && !out.first().at.isValid()) out.first().at = replyAt;
+    return out;
+}
+
+QString joinBugReply(const QList<BugMessage>& messages)
+{
+    if (messages.isEmpty()) return {};
+    if (messages.size() == 1) return messages.first().text;
+    QStringList parts;
+    for (const BugMessage& m : messages)
+        parts << (m.at.isValid() ? QStringLiteral("— %1 —\n").arg(m.at.toLocalTime().toString(QStringLiteral("yyyy-MM-dd HH:mm"))) : QString()) + m.text;
+    return parts.join(QStringLiteral("\n\n"));
 }
 
 BugFeed* BugFeed::instance()
@@ -191,16 +224,18 @@ void BugFeed::update(qint64 id, const QString& stage, const QString& reply, cons
     o.insert(QStringLiteral("version"), version);
     QNetworkReply* r = RecadosFeed::instance()->network()->post(request(QStringLiteral("/bugs/%1").arg(id), true),
                                                                 QJsonDocument(o).toJson(QJsonDocument::Compact));
-    connect(r, &QNetworkReply::finished, this, [this, r, id]() {
+    connect(r, &QNetworkReply::finished, this, [this, r, id, reply]() {
         r->deleteLater();
         const int status = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         if (status == 403) { RecadosFeed::instance()->setAdminKey(QString()); emit adminKeyRejected(); return; }
         const QJsonObject res = QJsonDocument::fromJson(r->readAll()).object();
-        if (!res.value(QStringLiteral("ok")).toBool()) { emit failed(QStringLiteral("network")); return; }
+        if (!res.value(QStringLiteral("ok")).toBool()) { emit updated(id, false); return; }
         const BugReport b = parseBug(res.value(QStringLiteral("bug")).toObject());
         for (BugReport& x : m_all) if (x.id == id) x = b;
         for (BugReport& x : m_mine) if (x.id == id) x = b;
         for (BugReport& x : m_public) if (x.id == id) x = b;
+        // o servidor corta resposta comprida demais: isso não é "enviado"
+        emit updated(id, b.reply.size() + 50 >= reply.trimmed().size());   // 50: o que a limpeza de lá tira
         emit changed();
     });
 }

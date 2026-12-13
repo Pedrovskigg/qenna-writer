@@ -302,6 +302,18 @@ private:
     QList<EpubPart> epubParts(const Selection& sel) const;
     // A abertura do capítulo no estilo que o projeto usa no editor (BookSeams).
     // basePx <= 0 = EPUB (medidas em em); > 0 = prévia (px). muted e ink são as cores.
+    // A abertura do capítulo, linha por linha, no estilo escolhido pro editor.
+    // Uma fonte só pros dois destinos: HTML (EPUB e prévia) e página (PDF, DOCX, ODT).
+    struct OpeningPiece {
+        QString text;
+        double size = 1.0;      // vezes o tamanho do corpo
+        bool italic = false;
+        bool heading = false;
+        double spacing = 0;     // espaço entre letras, em vezes o tamanho da linha
+        bool mutedColor = false;
+    };
+    QList<OpeningPiece> chapterOpeningPieces(const Chapter& ch) const;
+    void insertChapterOpening(QTextCursor& cur, const Chapter& ch, bool firstInDocument) const;
     QString chapterOpeningHtml(const Chapter& ch, qreal basePx, const QString& muted, const QString& ink) const;
     QString epubCss() const;
     // O idioma do livro (o do corretor) e os rótulos de sumário e capa nele.

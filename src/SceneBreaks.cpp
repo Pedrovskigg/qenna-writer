@@ -1,5 +1,7 @@
 #include "SceneBreaks.h"
 
+#include "BookSeams.h"
+
 #include "Theme.h"
 #include "TimelineTracksTypes.h"
 
@@ -126,6 +128,60 @@ void applySpacing(QTextDocument* doc, bool joinPrevious)
     }
     c.endEditBlock();
     doc->setModified(wasModified);
+}
+
+namespace {
+bool isBreak(const QTextBlock& b)
+{
+    return b.isValid() && b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth);
+}
+bool isProse(const QTextBlock& b) { return b.isValid() && !isBreak(b) && !BookSeams::isSeam(b); }
+
+// O parágrafo que nasce embaixo da quebra se parece com o vizinho de baixo
+// (ou com o de cima, quando embaixo não tem texto).
+void insertProseBelow(QTextCursor& c, const QTextBlock& brk)
+{
+    const QTextBlock near = isProse(brk.next()) ? brk.next() : brk.previous();
+    QTextBlockFormat bf;
+    QTextCharFormat cf;
+    if (isProse(near)) {
+        bf = near.blockFormat();
+        bf.clearProperty(QTextFormat::PageBreakPolicy);
+        cf.setFontFamilies(near.charFormat().fontFamilies().toStringList());
+        if (near.charFormat().fontPointSize() > 0) cf.setFontPointSize(near.charFormat().fontPointSize());
+        if (near.charFormat().hasProperty(QTextFormat::ForegroundBrush)) cf.setForeground(near.charFormat().foreground());
+    }
+    c.insertBlock(bf, cf);
+}
+} // namespace
+
+bool leaveBreak(QTextCursor& c)
+{
+    const QTextBlock brk = c.block();
+    if (c.hasSelection() || !isBreak(brk)) return false;
+    const QTextBlock below = brk.next();
+    if (isProse(below) && below.length() <= 1) {
+        c.setPosition(below.position());
+        return true;
+    }
+    c.movePosition(QTextCursor::EndOfBlock);
+    insertProseBelow(c, brk);
+    return true;
+}
+
+int rescueText(QTextDocument* doc)
+{
+    if (!doc) return 0;
+    int n = 0;
+    for (QTextBlock b = doc->begin(); b.isValid(); b = b.next()) {
+        if (!isBreak(b) || b.length() <= 1) continue;
+        QTextCursor c(b);
+        c.joinPreviousEditBlock();
+        insertProseBelow(c, b);   // divide no começo: a quebra fica vazia, o texto desce
+        c.endEditBlock();
+        ++n;
+    }
+    return n;
 }
 
 QList<QPair<QRect, QString>> paint(QTextEdit* ed, QPainter& p, const QRect& clip, const InfoFn& info)

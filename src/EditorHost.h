@@ -177,6 +177,7 @@ private:
     bool isSeamPosition(int position) const;
     void deleteAcrossSeams(int from, int to);
     bool bookGuardKey(class QKeyEvent* key);
+    void leaveSceneBreak();   // cursor em cima da quebra de cena: desce antes de escrever
     bool bookGuardInputMethod(class QInputMethodEvent* ev);
     void placeCursorInChapter(const QString& chapterId, int relPos, int sceneIndex);
     void onModelChaptersChanged();

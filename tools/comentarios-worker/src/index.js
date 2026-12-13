@@ -327,7 +327,7 @@ async function updateBug(request, env, id) {
   if (!b) return fail('gone', 404);
   const now = Date.now();
   const stage = BUG_STAGES.includes(d.stage) ? d.stage : b.stage;
-  const reply = d.reply != null ? clean(d.reply, 2000) : b.reply;
+  const reply = d.reply != null ? clean(d.reply, 12000) : b.reply;
   const version = d.version != null ? clean(d.version, 20) : b.version;
   const replyAt = reply !== b.reply ? (reply ? now : null) : b.reply_at;
   await env.DB.prepare('UPDATE bugs SET stage = ?, reply = ?, reply_at = ?, version = ?, updated = ? WHERE id = ?')

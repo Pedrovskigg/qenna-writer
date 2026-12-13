@@ -1,5 +1,6 @@
 #include "AmbienceManager.h"
 #include "AppPaths.h"
+#include "CrashLogger.h"
 
 #include <QAudioOutput>
 #include <QCoreApplication>
@@ -450,6 +451,11 @@ void AmbienceManager::syncVoices()
         v.audio = new QAudioOutput(this);
         v.player->setAudioOutput(v.audio);
         v.player->setLoops(QMediaPlayer::Infinite);
+        connect(v.player, &QMediaPlayer::errorOccurred, this, [this, id = m.id](QMediaPlayer::Error err, const QString& what) {
+            CrashLogger::log(QStringLiteral("Ambience: erro %1 em %2: %3").arg(int(err)).arg(id, what));
+            const Track* bad = track(id);
+            emit playbackFailed(tr("Não deu para tocar “%1”.").arg(bad ? bad->name : id));
+        });
         v.player->setSource(QUrl::fromLocalFile(t->filePath));
         m_voices.append(v);
         if (m_playing) v.player->play();
@@ -470,6 +476,19 @@ void AmbienceManager::applyVolumes()
 void AmbienceManager::setPlaying(bool on)
 {
     if (on && m_mix.isEmpty()) on = false;
+    // Sem os componentes de mídia do Windows (edições N, instalação enxuta) o
+    // tocador do Qt nem carrega, e antes o painel fingia que estava tocando.
+    if (on && !QMediaPlayer().isAvailable()) {
+        on = false;
+        CrashLogger::log("Ambience: sem tocador de midia neste sistema");
+        QMetaObject::invokeMethod(this, [this]() {
+#ifdef Q_OS_WIN
+            emit playbackFailed(tr("Faltam os componentes de mídia do Windows para tocar os sons. Instale o “Pacote de Recursos de Mídia” em Configurações, Sistema, Recursos opcionais, e abra o Qenna de novo."));
+#else
+            emit playbackFailed(tr("Este sistema não tem um tocador de mídia para os sons."));
+#endif
+        }, Qt::QueuedConnection);
+    }
     if (on && m_fade && m_fade->state() == QAbstractAnimation::Running) {
         m_fade->stop();
         m_fadeFactor = 1.0;

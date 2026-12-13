@@ -15,6 +15,11 @@
 #include <QMap>
 #include <QPainter>
 #include <QPlainTextEdit>
+#include <QtMath>
+#include <QTimer>
+#include <QTextCursor>
+#include <QTextDocument>
+#include <QAbstractTextDocumentLayout>
 #include <QPushButton>
 #include <QRegularExpression>
 #include <QSet>
@@ -26,6 +31,21 @@
 #include <functional>
 
 namespace {
+// Caixa de texto que começa com espaço de verdade e cresce com o que se escreve,
+// até maxLines; daí em diante rola por dentro.
+void growWithText(QPlainTextEdit* e, int minLines, int maxLines)
+{
+    auto fit = [e, minLines, maxLines]() {
+        // no QPlainTextEdit a altura do documento é contada em linhas na tela
+        const int lines = qBound(minLines, qCeil(e->document()->documentLayout()->documentSize().height()), maxLines);
+        const int h = lines * e->fontMetrics().lineSpacing() + 2 * qCeil(e->document()->documentMargin()) + 16;
+        if (e->height() != h || e->minimumHeight() != h) e->setFixedHeight(h);
+    };
+    QObject::connect(e->document()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged, e, fit);
+    QTimer::singleShot(0, e, fit);   // a fonte do tema entra depois de criada
+    fit();
+}
+
 const char* kMail = "qennawriter@gmail.com";
 
 QColor stageColor(const QString& stage)
@@ -88,6 +108,14 @@ BugReportView::BugReportView(QWidget* parent)
     connect(feed, &BugFeed::changed, this, [this, feed]() {
         refreshLists();
         emit newsChanged(feed->hasNews() && !isVisible());
+    });
+    connect(feed, &BugFeed::updated, this, [this](qint64 id, bool ok) {
+        const bool message = m_replySending.remove(id);
+        if (!ok) return;   // o cartão mostra o erro e fica com o texto
+        m_replyDrafts.remove(id);
+        m_replyEditing.remove(id);
+        m_sentId = id;
+        m_sentMessage = message;
     });
     feed->fetchMine();   // já na abertura das Configurações: o pontinho no trilho
 }
@@ -271,12 +299,12 @@ QWidget* BugReportView::buildForm()
     auto* body = new QPlainTextEdit();
     body->setObjectName(QStringLiteral("bugEdit"));
     body->setPlaceholderText(tr("O que você esperava que acontecesse, e o que aconteceu."));
-    body->setFixedHeight(110);
+    growWithText(body, 8, 20);
     body->setTabChangesFocus(true);
     auto* steps = new QPlainTextEdit();
     steps->setObjectName(QStringLiteral("bugEdit"));
     steps->setPlaceholderText(tr("1. Abri um projeto  2. Cliquei em…"));
-    steps->setFixedHeight(70);
+    growWithText(steps, 5, 14);
     steps->setTabChangesFocus(true);
     auto* name = new QLineEdit();
     name->setObjectName(QStringLiteral("bugEdit"));
@@ -522,8 +550,11 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
     env->setWordWrap(true);
     v->addWidget(env);
 
-    if (!author && !b.reply.isEmpty()) {
+    const QList<BugMessage> messages = splitBugReply(b.reply, b.replyAt);
+    QLabel* editLink = nullptr;
+    for (int i = 0; i < messages.size(); ++i) {
         // igual à resposta de comentário nos Recados: recuada, fio fino, nome + selo + data
+        const BugMessage& msg = messages.at(i);
         auto* wrap = new QHBoxLayout();
         wrap->setContentsMargins(0, 4, 0, 0);
         wrap->addSpacing(18);
@@ -541,12 +572,18 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         auto* badge = new QLabel(tr("AUTOR"), rep);
         badge->setObjectName(QStringLiteral("bugBadge"));
         who->addWidget(badge);
-        auto* rw = new QLabel(dateText(b.replyAt), rep);
+        auto* rw = new QLabel(msg.at.isValid() ? dateText(msg.at) + msg.at.toLocalTime().toString(QStringLiteral(" · HH:mm")) : QString(), rep);
         rw->setObjectName(QStringLiteral("bugReplyWhen"));
         who->addWidget(rw);
         who->addStretch(1);
+        if (author && i == messages.size() - 1) {
+            editLink = new QLabel(rep);
+            editLink->setObjectName(QStringLiteral("bugHint"));
+            editLink->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+            who->addWidget(editLink);
+        }
         rv->addLayout(who);
-        auto* rt = new QLabel(b.reply, rep);
+        auto* rt = new QLabel(msg.text, rep);
         rt->setObjectName(QStringLiteral("bugReplyText"));
         rt->setTextFormat(Qt::PlainText);
         rt->setWordWrap(true);
@@ -579,9 +616,10 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         v->addLayout(st);
         auto* reply = new QPlainTextEdit(card);
         reply->setObjectName(QStringLiteral("bugEdit"));
-        reply->setPlaceholderText(b.reply.isEmpty() ? tr("Responder (sai com o selo AUTOR)") : tr("Atualizar a resposta"));
-        reply->setPlainText(b.reply);
-        reply->setFixedHeight(64);
+        reply->setPlaceholderText(messages.isEmpty() ? tr("Responder (sai com o selo AUTOR)") : tr("Escrever outra mensagem"));
+        const qint64 id = b.id;
+        reply->setPlainText(m_replyDrafts.value(id));
+        growWithText(reply, 7, 20);
         reply->setTabChangesFocus(true);
         v->addWidget(reply);
         auto* row = new QHBoxLayout();
@@ -594,13 +632,16 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         ver->setText(b.version.isEmpty() ? QCoreApplication::applicationVersion().section(QLatin1Char('.'), 0, 1) : b.version);
         row->addWidget(verLbl);
         row->addWidget(ver);
-        row->addStretch(1);
+        auto* status = new QLabel(card);
+        status->setObjectName(QStringLiteral("bugHint"));
+        status->setWordWrap(true);
+        row->addWidget(status, 1);
         auto* del = new QPushButton(tr("apagar"), card);
         del->setObjectName(QStringLiteral("bugLink"));
         del->setCursor(Qt::PointingHandCursor);
         del->setFlat(true);
         row->addWidget(del);
-        auto* save = new QPushButton(tr("Salvar"), card);
+        auto* save = new QPushButton(card);
         save->setObjectName(QStringLiteral("bugSend"));
         save->setCursor(Qt::PointingHandCursor);
         row->addWidget(save);
@@ -626,13 +667,78 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
                 syncVer();
             });
         }
-        const qint64 id = b.id;
-        connect(save, &QPushButton::clicked, card, [id, chosen, reply, ver, save]() {
+        auto say = [status](const QString& t, bool err) {
+            status->setText(t);
+            status->setProperty("err", err);
+            repolish(status);
+        };
+        // O botão diz o que vai acontecer: mandar mensagem, trocar a última ou só guardar o estágio.
+        auto syncButton = [this, id, reply, save, editLink]() {
+            const bool editing = m_replyEditing.contains(id);
+            save->setText(editing ? tr("Salvar edição") : reply->toPlainText().trimmed().isEmpty() ? tr("Salvar") : tr("Enviar"));
+            if (editLink)
+                editLink->setText(QStringLiteral("<a href=\"e\" style=\"color:%1; text-decoration:none;\">%2</a>")
+                                      .arg(Theme::textMuted(), editing ? tr("cancelar edição") : tr("editar")));
+        };
+        syncButton();
+        connect(reply, &QPlainTextEdit::textChanged, this, [this, id, reply, syncButton, say]() {
+            m_replyDrafts.insert(id, reply->toPlainText());
+            syncButton();
+            say(QString(), false);
+        });
+        if (editLink) {
+            connect(editLink, &QLabel::linkActivated, this, [this, id, reply, syncButton, last = messages.last().text](const QString&) {
+                const bool editing = m_replyEditing.contains(id);
+                if (editing) m_replyEditing.remove(id); else m_replyEditing.insert(id);
+                reply->setPlainText(editing ? QString() : last);
+                syncButton();
+                reply->setFocus();
+                reply->moveCursor(QTextCursor::End);
+            });
+        }
+        if (m_sentId == id) {
+            say(m_sentMessage ? tr("Mensagem enviada") : tr("Salvo"), false);
+            status->setStyleSheet(QStringLiteral("QLabel#bugHint { color: %1; font-weight: 600; }").arg(stageColor(QStringLiteral("done")).name()));
+            QTimer::singleShot(6000, status, [this, id, status]() {
+                if (m_sentId == id) m_sentId = 0;
+                status->clear();
+                status->setStyleSheet(QString());
+            });
+        }
+        connect(save, &QPushButton::clicked, card, [this, id, chosen, reply, ver, save, say, status, messages, b]() {
+            const QString text = reply->toPlainText().trimmed();
+            const bool editing = m_replyEditing.contains(id);
+            QList<BugMessage> out = messages;
+            if (editing) {
+                out.removeLast();
+                if (!text.isEmpty()) out.append({ messages.last().at, text });
+            } else if (!text.isEmpty()) {
+                out.append({ QDateTime::currentDateTime(), text });
+            }
+            const bool message = editing || !text.isEmpty();
+            const QString version = *chosen == QLatin1String("done") ? ver->text().trimmed() : QString();
+            status->setStyleSheet(QString());
+            if (!message && *chosen == b.stage && version == b.version) {
+                say(tr("Nada para enviar ainda."), false);
+                return;
+            }
+            const QString full = message ? joinBugReply(out) : b.reply;
+            if (full.size() > 11900) {   // o servidor guarda 12 mil letras por relato
+                say(tr("O relato passou do tamanho máximo."), true);
+                return;
+            }
             QString stage = *chosen;
             // respondeu um relato ainda vermelho: já vira "em andamento"
-            if (stage == QLatin1String("sent") && !reply->toPlainText().trimmed().isEmpty()) stage = QStringLiteral("work");
+            if (stage == QLatin1String("sent") && !text.isEmpty()) stage = QStringLiteral("work");
             save->setEnabled(false);
-            BugFeed::instance()->update(id, stage, reply->toPlainText().trimmed(), stage == QLatin1String("done") ? ver->text().trimmed() : QString());
+            say(tr("Enviando…"), false);
+            if (message) m_replySending.insert(id);
+            BugFeed::instance()->update(id, stage, full, version);
+        });
+        connect(BugFeed::instance(), &BugFeed::updated, card, [id, save, say](qint64 which, bool ok) {
+            if (which != id || ok) return;
+            save->setEnabled(true);
+            say(tr("Não foi possível enviar. O texto continua aqui: tente de novo."), true);
         });
         connect(del, &QPushButton::clicked, card, [id]() { BugFeed::instance()->remove(id); });
     }

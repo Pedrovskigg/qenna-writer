@@ -659,6 +659,7 @@ AmbiencePanel::AmbiencePanel(AmbienceManager* manager, QWidget* parent)
         connect(m_manager, &AmbienceManager::playbackStateChanged, this, [this](bool) {
             refreshPlaying();
         });
+        connect(m_manager, &AmbienceManager::playbackFailed, this, [this](const QString& why) { showToast(why); });
         connect(m_manager, &AmbienceManager::volumeChanged, this, [this](int v) {
             if (m_master && m_master->value() != v) {
                 const QSignalBlocker b(m_master);
@@ -1304,13 +1305,18 @@ void AmbiencePanel::showToast(const QString& text, std::function<void()> undo)
     } else {
         m_toast->setText(text.toHtmlEscaped());
     }
+    // Aviso comprido quebra em linhas e fica o tempo de ler.
+    const bool longText = text.size() > 60;
+    m_toast->setWordWrap(longText);
+    m_toast->setMinimumWidth(longText ? qMin(420, width() - 48) : 0);
+    m_toast->setMaximumWidth(longText ? qMin(420, width() - 48) : QWIDGETSIZE_MAX);
     m_toast->adjustSize();
     const QWidget* bar = findChild<QFrame*>(QStringLiteral("ambBar"));
     const int y = bar ? bar->y() - m_toast->height() - 8 : height() - m_toast->height() - 70;
     m_toast->move((width() - m_toast->width()) / 2, y);
     m_toast->raise();
     m_toast->show();
-    m_toastTimer->start(m_undo ? 5000 : 2200);
+    m_toastTimer->start(longText ? 14000 : m_undo ? 5000 : 2200);
     QTimer::singleShot(40, this, [this]() { update(); });
 }
 

@@ -3,6 +3,8 @@
 // Usuário: Novo relato · Todos os relatos (público) · Meus bugs. Autor: a Central de bugs,
 // com filtros por estágio, resposta e "resolvido na versão".
 
+#include <QHash>
+#include <QSet>
 #include <QWidget>
 
 class QStackedWidget;
@@ -47,4 +49,10 @@ private:
     QVBoxLayout* m_allList = nullptr;
     QWidget* m_userBox = nullptr;
     QWidget* m_authorBox = nullptr;
+    // Central do autor: a lista se remonta a cada envio, isto atravessa.
+    QHash<qint64, QString> m_replyDrafts;   // mensagens ainda não enviadas
+    QSet<qint64> m_replyEditing;            // o rascunho é uma edição da última mensagem
+    QSet<qint64> m_replySending;            // tinha mensagem no envio (não só o estágio)
+    qint64 m_sentId = 0;                    // acabou de ir: mostra "Mensagem enviada"
+    bool m_sentMessage = false;
 };

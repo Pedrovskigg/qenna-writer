@@ -24,6 +24,13 @@ struct BugReport {
     QDateTime at, replyAt, updated;
 };
 
+// As mensagens do autor num relato. O servidor guarda um texto só por relato (e
+// a 3.0 mostra esse texto inteiro), então cada mensagem entra com uma linha de
+// data: "— 2026-12-12 20:28 —".
+struct BugMessage { QDateTime at; QString text; };
+QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt);
+QString joinBugReply(const QList<BugMessage>& messages);
+
 class BugFeed : public QObject {
     Q_OBJECT
 public:
@@ -60,6 +67,7 @@ signals:
     void changed();
     void submitted(const QString& code);
     void failed(const QString& reason);   // empty, too-long, no-links, slow-down, banned, network
+    void updated(qint64 id, bool ok);     // resposta/estágio do autor: chegou no servidor ou não
     void adminKeyRejected();
 
 private:

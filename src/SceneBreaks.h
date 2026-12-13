@@ -23,6 +23,7 @@
 #include <functional>
 
 class QPainter;
+class QTextCursor;
 class QTextDocument;
 class QTextEdit;
 
@@ -60,6 +61,16 @@ bool qtRulerHidden(const QTextEdit* editor);
 // (seguro chamar a cada edição). joinPrevious = junta ao último passo do
 // desfazer (a quebra recém-digitada e o espaço dela saem juntos no Ctrl+Z).
 void applySpacing(QTextDocument* doc, bool joinPrevious);
+
+// O bloco da quebra é uma linha do documento como outra qualquer: dá pra pôr o
+// cursor nele e escrever. Só que o Qt grava esse bloco como "<hr />" e JOGA FORA
+// o texto dele: aparecia na tela e sumia ao reabrir. Duas travas (12/12/2026):
+// leaveBreak: cursor em cima da quebra vai pra linha de baixo (a que já estiver
+//   vazia, ou uma nova) antes de escrever, colar ou ditar. true = moveu.
+// rescueText: texto que entrou na quebra por outro caminho (arrastar, menu do
+//   mouse) desce pra um parágrafo logo abaixo. Chamar antes de gravar.
+bool leaveBreak(QTextCursor& c);
+int rescueText(QTextDocument* doc);
 
 // Pinta as quebras visíveis. Devolve a área de cada uma com o texto do tooltip.
 QList<QPair<QRect, QString>> paint(QTextEdit* editor, QPainter& p, const QRect& clip, const InfoFn& info);
