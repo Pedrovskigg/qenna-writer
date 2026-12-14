@@ -1,4 +1,7 @@
 #include "DrawerListPanel.h"
+#include <QAbstractButton>
+#include <QPointer>
+#include <QTimer>
 #include "AiGate.h"
 #include "FlowLayout.h"
 #include "SheetDialogs.h"
@@ -53,6 +56,8 @@
 
 namespace {
 constexpr const char* kItemMime = "application/x-mira-drawer-item";
+// "drawerKey|folderId" da pasta sendo arrastada.
+constexpr const char* kFolderMime = "application/x-qenna-drawer-folder";
 }
 
 namespace {
@@ -833,13 +838,7 @@ void DrawerListPanel::rebuildFolderStrip() {
     }
 
     // Raiz: pastas filhas de "" como chips, e o m_folderBtn visível depois delas.
-    QList<Folder> roots;
-    for (const auto& f : drawer->folders) {
-        if (f.parentId.isEmpty()) roots.append(f);
-    }
-    std::sort(roots.begin(), roots.end(), [](const Folder& a, const Folder& b) {
-        return QString::localeAwareCompare(a.title, b.title) < 0;
-    });
+    const QList<Folder> roots = ProjectModel::childFolders(*drawer, QString());
     for (const auto& f : roots) {
         const QString fid = f.id;
         auto* chip = new QPushButton(f.title, m_folderStrip);
@@ -858,6 +857,7 @@ void DrawerListPanel::rebuildFolderStrip() {
             showFolderContextMenu(fid, chip->mapToGlobal(pos));
         });
         installDropTargetOnFolderChip(chip, fid);
+        installFolderDragSource(chip, fid);
         m_folderStripLayout->addWidget(chip);
     }
     finish(true);
@@ -2002,6 +2002,17 @@ void DrawerListPanel::showFolderContextMenu(const QString& folderId, const QPoin
     )")).arg(Theme::panelBackground(), Theme::textPrimary(), Theme::panelBorder(),
            Theme::hoverOverlay(), Theme::textBright()));
 
+    QString currentTitle;
+    for (const auto& f : drawer->folders) if (f.id == folderId) { currentTitle = f.title; break; }
+    connect(menu.addAction(tr("Renomear pasta")), &QAction::triggered, this, [this, folderId, currentTitle]() {
+        bool ok = false;
+        const QString title = Sheets::askText(this, tr("Renomear pasta"), tr("Nome da pasta"),
+            currentTitle, &ok, tr("Renomear")).trimmed();
+        if (!ok || title.isEmpty() || !m_model) return;
+        m_model->renameDrawerFolder(m_currentKey, folderId, title);
+    });
+    menu.addSeparator();
+
     QMenu* moveMenu = menu.addMenu(tr("Mover pasta para"));
     auto* rootAction = moveMenu->addAction(tr("Raiz da gaveta"));
     connect(rootAction, &QAction::triggered, this, [this, folderId]() {
@@ -2117,6 +2128,73 @@ void DrawerListPanel::showItemDropIndicatorAt(QWidget* targetCard, bool before) 
     m_dropIndicator->setGeometry(targetCard->x(), y, targetCard->width(), 2);
     m_dropIndicator->raise();
     m_dropIndicator->show();
+}
+
+void DrawerListPanel::showFolderDropIndicatorAt(QWidget* target, bool before) {
+    if (!target) return;
+    const bool horizontal = target->parentWidget() == m_folderStrip;
+    if (!horizontal) { showItemDropIndicatorAt(target, before); return; }
+    if (!m_dropIndicator) {
+        m_dropIndicator = new QWidget(target->parentWidget());
+        m_dropIndicator->setStyleSheet(Theme::qss(QStringLiteral(
+            "background: %1; border-radius: @radius-item;").arg(Theme::accentDefault())));
+        m_dropIndicator->setAttribute(Qt::WA_TransparentForMouseEvents);
+    } else if (m_dropIndicator->parentWidget() != target->parentWidget()) {
+        m_dropIndicator->setParent(target->parentWidget());
+    }
+    m_dropIndicator->setMinimumHeight(0);
+    m_dropIndicator->setMaximumHeight(QWIDGETSIZE_MAX);
+    const int x = before ? target->x() - 3 : target->x() + target->width() + 1;
+    m_dropIndicator->setGeometry(x, target->y() - 2, 2, target->height() + 4);
+    m_dropIndicator->raise();
+    m_dropIndicator->show();
+}
+
+void DrawerListPanel::installFolderDragSource(QWidget* w, const QString& folderId) {
+    if (!w || folderId.isEmpty()) return;
+    class FolderDragFilter : public QObject {
+    public:
+        FolderDragFilter(DrawerListPanel* panel, QWidget* w, QString folderId)
+            : QObject(w), m_panel(panel), m_w(w), m_folderId(std::move(folderId)) {}
+    protected:
+        bool eventFilter(QObject* obj, QEvent* ev) override {
+            if (obj != m_w) return false;
+            if (ev->type() == QEvent::MouseButtonPress) {
+                auto* me = static_cast<QMouseEvent*>(ev);
+                if (me->button() == Qt::LeftButton) m_press = me->position().toPoint();
+                else m_press = QPoint(-1, -1);
+            } else if (ev->type() == QEvent::MouseMove && m_press.x() >= 0) {
+                auto* me = static_cast<QMouseEvent*>(ev);
+                if (!(me->buttons() & Qt::LeftButton)) { m_press = QPoint(-1, -1); return false; }
+                if ((me->position().toPoint() - m_press).manhattanLength() < QApplication::startDragDistance())
+                    return false;
+                m_press = QPoint(-1, -1);
+                // Solta o botão antes do arraste: senão o clique entraria na pasta.
+                if (auto* ab = qobject_cast<QAbstractButton*>(m_w)) ab->setDown(false);
+                auto* drag = new QDrag(m_w);
+                auto* mime = new QMimeData();
+                mime->setData(QLatin1String(kFolderMime),
+                              (m_panel->m_currentKey + QLatin1Char('|') + m_folderId).toUtf8());
+                drag->setMimeData(mime);
+                const QPixmap pm = m_w->grab();
+                drag->setPixmap(pm);
+                drag->setHotSpot(me->position().toPoint());
+                QPointer<DrawerListPanel> panel(m_panel);
+                drag->exec(Qt::MoveAction);
+                if (panel) panel->clearItemDropIndicator();
+                return true;
+            } else if (ev->type() == QEvent::MouseButtonRelease) {
+                m_press = QPoint(-1, -1);
+            }
+            return false;
+        }
+    private:
+        DrawerListPanel* m_panel;
+        QWidget* m_w;
+        QString m_folderId;
+        QPoint m_press{-1, -1};
+    };
+    w->installEventFilter(new FolderDragFilter(this, w, folderId));
 }
 
 // Decompõe payload "drawerKey|itemId" do MIME.
@@ -2319,6 +2397,43 @@ void DrawerListPanel::installDropTargetOnFolderChip(QWidget* chip, const QString
     protected:
         bool eventFilter(QObject* obj, QEvent* ev) override {
             if (obj != m_chip) return QObject::eventFilter(obj, ev);
+            // Pasta arrastada por cima de outra pasta: troca de lugar.
+            if (m_folderId.isEmpty()) {
+                // "Sem pasta" não é pasta: não entra na fila de reordenar.
+            } else if (ev->type() == QEvent::DragEnter || ev->type() == QEvent::DragMove
+                       || ev->type() == QEvent::Drop) {
+                auto* de = static_cast<QDropEvent*>(ev);
+                if (de->mimeData()->hasFormat(QLatin1String(kFolderMime))) {
+                    QString srcKey, srcId;
+                    parseItemPayload(de->mimeData()->data(QLatin1String(kFolderMime)), srcKey, srcId);
+                    if (srcKey != m_panel->m_currentKey || srcId == m_folderId) {
+                        de->ignore();
+                        m_panel->clearItemDropIndicator();
+                        return true;
+                    }
+                    const bool horizontal = m_chip->parentWidget() == m_panel->m_folderStrip;
+                    const QPointF p = de->position();
+                    const bool before = horizontal ? p.x() < m_chip->width() / 2.0
+                                                   : p.y() < m_chip->height() / 2.0;
+                    if (ev->type() == QEvent::Drop) {
+                        m_panel->clearItemDropIndicator();
+                        // Depois do arraste terminar: a lista é refeita e o
+                        // chip que está sendo arrastado não pode sumir no meio.
+                        QPointer<DrawerListPanel> panel(m_panel);
+                        const QString key = m_panel->m_currentKey, target = m_folderId;
+                        QTimer::singleShot(0, m_panel, [panel, key, srcId, target, before]() {
+                            if (panel && panel->m_model)
+                                panel->m_model->reorderDrawerFolder(key, srcId, target, before);
+                        });
+                    } else {
+                        m_panel->showFolderDropIndicatorAt(m_chip, before);
+                    }
+                    de->acceptProposedAction();
+                    return true;
+                }
+            } else if (ev->type() == QEvent::DragLeave) {
+                m_panel->clearItemDropIndicator();
+            }
             if (ev->type() == QEvent::DragEnter) {
                 auto* de = static_cast<QDragEnterEvent*>(ev);
                 if (!de->mimeData()->hasFormat(QLatin1String(kItemMime))) return false;

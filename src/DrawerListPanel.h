@@ -295,6 +295,11 @@ private:
     void startItemDrag(QWidget* photoLabel, const QString& itemId);
     void clearItemDropIndicator();
     void showItemDropIndicatorAt(QWidget* targetCard, bool before);
+    // Linha de soltar ao lado de uma pasta: em pé entre os chips, deitada
+    // entre os cabeçalhos de pasta (estilos de documento).
+    void showFolderDropIndicatorAt(QWidget* target, bool before);
+    // Pasta pode ser arrastada pra trocar de lugar com as outras.
+    void installFolderDragSource(QWidget* w, const QString& folderId);
     void installDropTargetOnCard(QWidget* card, const QString& itemId);
     void installDropTargetOnFolderChip(QWidget* chip, const QString& folderId);
     class QToolButton* m_tipsBtn = nullptr;

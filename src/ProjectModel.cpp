@@ -383,6 +383,7 @@ QJsonObject drawerToJson(const Drawer& d) {
     QJsonArray folders;
     for (const auto& f : d.folders) folders.append(folderToJson(f));
     o.insert(QStringLiteral("folders"), folders);
+    if (d.manualFolderOrder) o.insert(QStringLiteral("folderOrder"), QStringLiteral("manual"));
     QJsonArray items;
     for (const auto& it : d.items) items.append(drawerItemToJson(it));
     o.insert(QStringLiteral("items"), items);
@@ -423,6 +424,7 @@ Drawer drawerFromJson(const QJsonObject& o) {
     d.drawerElementIcon = jsonStringOrEmpty(o.value(QStringLiteral("drawerElementIcon")));
     const QJsonArray folders = o.value(QStringLiteral("folders")).toArray();
     for (const auto& fv : folders) d.folders.append(folderFromJson(fv.toObject()));
+    d.manualFolderOrder = o.value(QStringLiteral("folderOrder")).toString() == QLatin1String("manual");
     const QJsonArray items = o.value(QStringLiteral("items")).toArray();
     for (const auto& iv : items) d.items.append(drawerItemFromJson(iv.toObject()));
     return d;
@@ -884,6 +886,70 @@ bool ProjectModel::moveDrawerFolder(const QString& drawerKey, const QString& fol
                 return true;
             }
         }
+    }
+    return false;
+}
+
+bool ProjectModel::renameDrawerFolder(const QString& drawerKey, const QString& folderId, const QString& title) {
+    const QString t = title.trimmed();
+    if (t.isEmpty()) return false;
+    for (auto& d : m_drawers) {
+        if (d.key != drawerKey) continue;
+        for (auto& f : d.folders) {
+            if (f.id != folderId) continue;
+            if (f.title == t) return true;
+            f.title = t;
+            emit drawersChanged();
+            return true;
+        }
+    }
+    return false;
+}
+
+QList<Folder> ProjectModel::childFolders(const Drawer& d, const QString& parentId) {
+    QList<Folder> kids;
+    for (const Folder& f : d.folders) if (f.parentId == parentId) kids << f;
+    if (!d.manualFolderOrder) {
+        std::stable_sort(kids.begin(), kids.end(), [](const Folder& a, const Folder& b) {
+            return QString::localeAwareCompare(a.title, b.title) < 0;
+        });
+    }
+    return kids;
+}
+
+bool ProjectModel::reorderDrawerFolder(const QString& drawerKey, const QString& folderId,
+                                       const QString& targetFolderId, bool before) {
+    if (folderId == targetFolderId) return false;
+    for (auto& d : m_drawers) {
+        if (d.key != drawerKey) continue;
+        // Primeira arrumação à mão: congela a ordem alfabética que a pessoa
+        // estava vendo, pra nada mais mudar de lugar além da pasta arrastada.
+        if (!d.manualFolderOrder) {
+            std::stable_sort(d.folders.begin(), d.folders.end(), [](const Folder& a, const Folder& b) {
+                return QString::localeAwareCompare(a.title, b.title) < 0;
+            });
+            d.manualFolderOrder = true;
+        }
+        int src = -1, dst = -1;
+        for (int i = 0; i < d.folders.size(); ++i) {
+            if (d.folders.at(i).id == folderId) src = i;
+            if (d.folders.at(i).id == targetFolderId) dst = i;
+        }
+        if (src < 0 || dst < 0) return false;
+        // Não deixa a pasta virar irmã de uma pasta que mora dentro dela.
+        const QString newParent = d.folders.at(dst).parentId;
+        for (QString up = newParent; !up.isEmpty();) {
+            if (up == folderId) return false;
+            QString next;
+            for (const Folder& f : d.folders) if (f.id == up) { next = f.parentId; break; }
+            up = next;
+        }
+        Folder moved = d.folders.takeAt(src);
+        moved.parentId = newParent;
+        if (src < dst) --dst;
+        d.folders.insert(before ? dst : dst + 1, moved);
+        emit drawersChanged();
+        return true;
     }
     return false;
 }

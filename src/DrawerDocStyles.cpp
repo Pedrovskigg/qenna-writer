@@ -404,6 +404,7 @@ QWidget* DrawerListPanel::makeFolderHeader(const QString& folderId, const QStrin
         connect(b, &QPushButton::customContextMenuRequested, this, [this, b, folderId](const QPoint& pos) { showFolderContextMenu(folderId, b->mapToGlobal(pos)); });
     }
     installDropTargetOnFolderChip(b, folderId);
+    installFolderDragSource(b, folderId);
     return b;
 }
 
@@ -414,9 +415,7 @@ QList<FolderRow> folderOrder(const Drawer& d)
 {
     QList<FolderRow> out;
     std::function<void(const QString&, const QString&, int)> walk = [&](const QString& parent, const QString& path, int depth) {
-        QList<Folder> kids;
-        for (const Folder& f : d.folders) if (f.parentId == parent) kids << f;
-        std::sort(kids.begin(), kids.end(), [](const Folder& a, const Folder& b) { return QString::localeAwareCompare(a.title, b.title) < 0; });
+        const QList<Folder> kids = ProjectModel::childFolders(d, parent);
         for (const Folder& f : kids) {
             const QString p = path.isEmpty() ? f.title : path + QStringLiteral(" / ") + f.title;
             out.append({ f.id, f.title, p, depth });

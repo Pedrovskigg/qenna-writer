@@ -2939,13 +2939,7 @@ void RefMenuPanel::buildDrawerView()
     }
 
     // Folders strip — pastas em chips horizontais (estilo Mira 1 drawer strip)
-    QList<Folder> childFolders;
-    for (const auto& f : d->folders) {
-        if ((f.parentId.isEmpty() && m_currentFolderId.isEmpty())
-            || (f.parentId == m_currentFolderId && !m_currentFolderId.isEmpty())) {
-            childFolders.append(f);
-        }
-    }
+    const QList<Folder> childFolders = ProjectModel::childFolders(*d, m_currentFolderId);
     if (!childFolders.isEmpty()) {
         auto* foldersScroll = new QScrollArea(m_navInner);
         foldersScroll->setWidgetResizable(true);

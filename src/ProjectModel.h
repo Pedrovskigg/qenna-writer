@@ -212,6 +212,9 @@ struct Drawer {
     QString drawerElementIcon;
     QList<Folder> folders;
     QList<DrawerItem> items;
+    // false: pastas em ordem alfabética (o de sempre). Vira true na primeira vez
+    // que a pessoa arrasta uma pasta: aí vale a ordem da lista.
+    bool manualFolderOrder = false;
 };
 
 struct CharacterBond {
@@ -303,6 +306,12 @@ public:
     bool moveDrawerItemToDrawer(const QString& srcDrawerKey, const QString& itemId,
                                 const QString& destDrawerKey, const QString& destFolderId);
     bool moveDrawerFolder(const QString& drawerKey, const QString& folderId, const QString& newParentId);
+    bool renameDrawerFolder(const QString& drawerKey, const QString& folderId, const QString& title);
+    // Arrasta a pasta pra antes/depois de outra (e pro mesmo nível dela).
+    bool reorderDrawerFolder(const QString& drawerKey, const QString& folderId,
+                             const QString& targetFolderId, bool before);
+    // Pastas filhas de parentId na ordem em que aparecem na tela.
+    static QList<Folder> childFolders(const Drawer& d, const QString& parentId);
     bool reorderDrawer(const QString& drawerKey, int targetIndex);
     bool reorderDrawerItem(const QString& drawerKey, const QString& itemId, int targetIndex);
     bool removeDrawerItem(const QString& itemId);
