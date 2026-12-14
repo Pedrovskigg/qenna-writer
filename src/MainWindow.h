@@ -5,6 +5,8 @@
 #include "PovPicker.h"
 #include "CharacterDetector.h"
 #include <QPointer>
+#include <QPixmap>
+#include <QRectF>
 #include <functional>
 #include "ConstrutorStore.h"
 #include "TerritorioStore.h"
@@ -44,6 +46,8 @@ class QTimer;
 class QPropertyAnimation;
 // TopToolbar já incluído acima (necessário para TopToolbar::AlignScope)
 class ImageOverlay;
+class ImageHandlesOverlay;
+class QMimeData;
 class LeftBar;
 class RightBar;
 class DrawerListPanel;
@@ -543,6 +547,10 @@ private:
     void hideOverlay();
     void changeSelectedImageWidth(int delta);
     void changeSelectedImageAlignment(int alignment);
+    bool insertImagesFromMime(const QMimeData *mime);
+    void repositionImageUi();
+    int imageMaxWidth() const;
+    bool handleImageMouse(QEvent *event);
     void detectScenesForPending();
     // insertedAt >= 0: uma quebra nova abriu a cena desse índice — a cena nova
     // entra ali e as seguintes levam título, resumo e marcador junto (sem isso,
@@ -605,6 +613,20 @@ private:
     SpellEditor *editor;
     TopToolbar *toolbar;
     ImageOverlay *imageOverlay;
+    // Alças de redimensionar e prévia do arraste da imagem selecionada.
+    ImageHandlesOverlay *imageHandles = nullptr;
+    enum class ImgDrag { None, Pending, Move, Resize };
+    ImgDrag m_imgDrag = ImgDrag::None;
+    QPoint m_imgPressPos;
+    QRectF m_imgStartRect;
+    int m_imgHandle = -1;
+    int m_imgAlign = 1;
+    int m_imgPreviewW = 0;
+    int m_imgDropAlign = 1;
+    QPixmap m_imgDragPixmap;
+    bool m_imgHoverCursor = false;
+    bool m_floatReflowPending = false;
+    int m_floatReflowFrom = 0;
     LeftBar *leftBar;
     RightBar *rightBar = nullptr;
     // Largura da barra flutuante (13/11): 0 = automática (a de cada estilo),

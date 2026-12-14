@@ -1,4 +1,8 @@
 #include "SpellEditor.h"
+#include "EditorImages.h"
+#include <QDragEnterEvent>
+#include <QDragMoveEvent>
+#include <QDropEvent>
 #include "DropCap.h"
 #include "Typist.h"
 #include "TypewriterMode.h"
@@ -567,8 +571,52 @@ void SpellEditor::pulseRange(int start, int length)
     }
 }
 
+bool SpellEditor::canInsertFromMimeData(const QMimeData* source) const
+{
+    if (m_imageMimeHandler && EditorImages::canInsert(source)) return true;
+    return QTextEdit::canInsertFromMimeData(source);
+}
+
+// Arquivo arrastado do Explorer: sempre COPIAR. Se o editor aceitasse como
+// "mover", o Windows poderia apagar o arquivo de origem depois de soltar.
+void SpellEditor::dragEnterEvent(QDragEnterEvent* event)
+{
+    QTextEdit::dragEnterEvent(event);
+    if (m_imageMimeHandler && EditorImages::canInsert(event->mimeData())) {
+        event->setDropAction(Qt::CopyAction);
+        event->accept();
+    }
+}
+
+void SpellEditor::dragMoveEvent(QDragMoveEvent* event)
+{
+    QTextEdit::dragMoveEvent(event);
+    if (m_imageMimeHandler && EditorImages::canInsert(event->mimeData())) {
+        event->setDropAction(Qt::CopyAction);
+        event->accept();
+    }
+}
+
+void SpellEditor::dropEvent(QDropEvent* event)
+{
+    if (m_imageMimeHandler && EditorImages::canInsert(event->mimeData())) {
+        QDragLeaveEvent leave;
+        QTextEdit::dragLeaveEvent(&leave);   // apaga o cursor de arraste
+        setTextCursor(cursorForPosition(event->position().toPoint()));
+        insertFromMimeData(event->mimeData());
+        event->setDropAction(Qt::CopyAction);
+        event->accept();
+        return;
+    }
+    QTextEdit::dropEvent(event);
+}
+
 void SpellEditor::insertFromMimeData(const QMimeData* source)
 {
+    if (m_imageMimeHandler && EditorImages::canInsert(source)
+        && m_imageMimeHandler(source)) {
+        return;
+    }
     const int from = textCursor().selectionStart();
     QTextEdit::insertFromMimeData(source);
     emit pasted(from, textCursor().position());
@@ -992,6 +1040,7 @@ bool SpellEditor::screenplayKeyPress(QKeyEvent* event)
 
 void SpellEditor::keyPressEvent(QKeyEvent* event)
 {
+    if (m_keyInterceptor && m_keyInterceptor(event)) return;
     if (event->key() == Qt::Key_Control && !event->isAutoRepeat())
         emit refHighlightRequested(true);   // "modo ver os links"
 

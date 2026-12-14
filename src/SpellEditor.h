@@ -13,6 +13,9 @@
 
 class SpellChecker;
 class QContextMenuEvent;
+class QDragEnterEvent;
+class QDragMoveEvent;
+class QDropEvent;
 class QMimeData;
 class QVariantAnimation;
 
@@ -32,6 +35,15 @@ public:
     SynonymProvider synonymProvider() const { return m_synProvider; }
     // Sem o painel grande de sinônimos (ele mora no editor principal): fica só o submenu rápido.
     void setFullSynonyms(bool on) { m_fullSynonyms = on; }
+
+    // Imagem colada (Ctrl+V) ou arquivo de imagem solto no texto. Quem cuida
+    // é a MainWindow (sabe onde fica a pasta do projeto); devolve true se tratou.
+    using ImageMimeHandler = std::function<bool(const QMimeData*)>;
+    void setImageMimeHandler(ImageMimeHandler fn) { m_imageMimeHandler = std::move(fn); }
+    // Tecla que a MainWindow quer tratar antes do editor (Delete com imagem
+    // selecionada). Devolve true se consumiu.
+    using KeyInterceptor = std::function<bool(QKeyEvent*)>;
+    void setKeyInterceptor(KeyInterceptor fn) { m_keyInterceptor = std::move(fn); }
 
     // Expõe setViewportMargins (protected em QAbstractScrollArea) para a
     // MainWindow ajustar o respiro interno da "página" de escrita.
@@ -149,6 +161,10 @@ protected:
     void wheelEvent(QWheelEvent* event) override;
     void focusOutEvent(QFocusEvent* event) override;
     void insertFromMimeData(const QMimeData* source) override;
+    bool canInsertFromMimeData(const QMimeData* source) const override;
+    void dragEnterEvent(QDragEnterEvent* event) override;
+    void dragMoveEvent(QDragMoveEvent* event) override;
+    void dropEvent(QDropEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
     void changeEvent(QEvent* event) override;
 
@@ -172,6 +188,8 @@ private:
 
     SpellChecker* m_checker = nullptr;
     SynonymProvider m_synProvider;
+    ImageMimeHandler m_imageMimeHandler;
+    KeyInterceptor m_keyInterceptor;
     bool m_fullSynonyms = true;
     bool m_screenplayMode = false;
     QSet<QString> m_screenplayCues;

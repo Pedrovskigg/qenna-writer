@@ -137,6 +137,8 @@
 #include "ImageCropDialog.h"
 #include "ImageInsertDialog.h"
 #include "ImageOverlay.h"
+#include "EditorImages.h"
+#include <QMimeData>
 #include "LeftBar.h"
 #include "RightBar.h"
 #include "Relevo.h"
@@ -618,14 +620,7 @@ QColor parseColor(const QString& s)
 // fica em 0 (não há texto pra afastar); o lado do texto recebe o gap real.
 void applyFloatFrameStyle(QTextFrameFormat &ff, bool isLeft, int w)
 {
-    ff.setPosition(isLeft ? QTextFrameFormat::FloatLeft : QTextFrameFormat::FloatRight);
-    ff.setBorder(0);
-    ff.setPadding(0);
-    ff.setLeftMargin(isLeft ? 0 : 16);
-    ff.setRightMargin(isLeft ? 16 : 0);
-    ff.setTopMargin(4);
-    ff.setBottomMargin(4);
-    ff.setWidth(QTextLength(QTextLength::FixedLength, w));
+    EditorImages::applyFloatFrameStyle(ff, isLeft, w);
 }
 
 // Grava no disco a imagem recortada no diálogo de inserção e devolve o caminho
@@ -969,11 +964,54 @@ MainWindow::MainWindow(QWidget *parent)
     imageOverlay->hide();
     connect(imageOverlay, &ImageOverlay::widthChangeRequested, this, &MainWindow::changeSelectedImageWidth);
     connect(imageOverlay, &ImageOverlay::alignmentRequested, this, &MainWindow::changeSelectedImageAlignment);
+    imageHandles = new ImageHandlesOverlay(editor->viewport());
+    imageOverlay->raise();
+    editor->setImageMimeHandler([this](const QMimeData *m) { return insertImagesFromMime(m); });
+    // Imagem selecionada (com as alças): Delete/Backspace apaga, Esc solta.
+    editor->setKeyInterceptor([this](QKeyEvent *e) {
+        if (!imageHandles || !imageHandles->hasSelection() || m_imgDrag != ImgDrag::None)
+            return false;
+        if (e->key() == Qt::Key_Escape) { hideOverlay(); return true; }
+        if (e->key() != Qt::Key_Delete && e->key() != Qt::Key_Backspace) return false;
+        if (e->modifiers() & ~(Qt::KeypadModifier)) return false;
+        if (selectedImageCursor.isNull() || selectedImageCursor.document() != editor->document()
+            || selectedImageCursor.selectionEnd() - selectedImageCursor.selectionStart() != 1
+            || !selectedImageCursor.charFormat().isImageFormat()) {
+            hideOverlay();
+            return false;
+        }
+        const int at = EditorImages::deleteImage(editor, selectedImageCursor.selectionStart());
+        hideOverlay();
+        if (at >= 0) {
+            QTextCursor c(editor->document());
+            c.setPosition(qBound(0, at, editor->document()->characterCount() - 1));
+            editor->setTextCursor(c);
+        }
+        return true;
+    });
+    // Digitou do lado de uma imagem flutuante: o layout do Qt refaz só a linha
+    // mexida e os parágrafos de baixo passavam por cima da imagem (print do Pe,
+    // 14/12). Refaz o trecho em volta dela, uma vez por rodada de eventos.
+    connect(editor->document(), &QTextDocument::contentsChange, this, [this](int pos, int, int) {
+        if (editor->document()->rootFrame()->childFrames().isEmpty()) return;
+        m_floatReflowFrom = m_floatReflowPending ? qMin(m_floatReflowFrom, pos) : pos;
+        if (m_floatReflowPending) return;
+        m_floatReflowPending = true;
+        QTimer::singleShot(0, this, [this]() {
+            m_floatReflowPending = false;
+            EditorImages::reflowNear(editor->document(), m_floatReflowFrom);
+        });
+    });
+    // Texto mudou (digitou, desfez, trocou de capítulo): alças acompanham a imagem.
+    connect(editor, &QTextEdit::textChanged, this, [this]() {
+        if (imageHandles && imageHandles->hasSelection() && m_imgDrag == ImgDrag::None)
+            QTimer::singleShot(0, this, [this]() { repositionImageUi(); });
+    });
 
     editor->viewport()->installEventFilter(this);
     editor->viewport()->setMouseTracking(true);
     connect(editor->verticalScrollBar(), &QAbstractSlider::valueChanged, this, [this]() {
-        hideOverlay();
+        repositionImageUi();
         if (markerHoverPopup && markerHoverPopup->isVisible()) {
             markerHoverPopup->hide();
             markerHoverId.clear();
@@ -1710,6 +1748,13 @@ void MainWindow::setupEditor()
             }
         };
         scan(editor->document()->rootFrame());
+        // Respiro novo entre imagem e texto também nas imagens antigas, sem
+        // marcar o capítulo como alterado.
+        const bool wasModified = editor->document()->isModified();
+        if (EditorImages::normalizeSpacing(editor->document()))
+            editor->document()->setModified(wasModified);
+        if (!editor->document()->rootFrame()->childFrames().isEmpty())
+            EditorImages::reflow(editor->document());
     });
 
     // Sincroniza settings do projeto ao carregar (line-height + indent + paragraph spacing).
@@ -6441,8 +6486,21 @@ void MainWindow::onAddImageRequested()
         this,
         tr("Selecionar imagem"),
         QString(),
-        tr("Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)"));
+        tr("Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)") + QStringLiteral(";;")
+            + tr("Todos os arquivos (*)"));
     if (path.isEmpty()) return;
+    {
+        // Arquivo que não abre (corrompido, extensão trocada): avisa com o
+        // motivo, em vez de abrir o diálogo vazio.
+        QImageReader probe(path);
+        if (!probe.canRead()) {
+            QMessageBox::warning(this, tr("Inserir imagem"),
+                tr("O Qenna não conseguiu abrir:\n\n%1")
+                    .arg(QFileInfo(path).fileName() + QStringLiteral(" (")
+                         + probe.errorString() + QStringLiteral(")")));
+            return;
+        }
+    }
 
     ImageInsertDialog dialog(path, this);
     if (dialog.exec() != QDialog::Accepted) return;
@@ -6482,8 +6540,8 @@ void MainWindow::onAddImageRequested()
         QTextBlockFormat bf;
         bf.setAlignment(Qt::AlignHCenter);
         bf.setTextIndent(0);
-        bf.setTopMargin(6);
-        bf.setBottomMargin(6);
+        bf.setTopMargin(EditorImages::kCenterGap);
+        bf.setBottomMargin(EditorImages::kCenterGap);
         cursor.setBlockFormat(bf);
         cursor.insertImage(imgFmt);
 
@@ -6504,6 +6562,7 @@ void MainWindow::onAddImageRequested()
     // Pré-registra o pixmap suavemente redimensionado para que Qt não precise
     // escalar sem SmoothPixmapTransform na hora de pintar.
     refreshImageResource(editor, QUrl(fileUrl), w);
+    EditorImages::reflow(editor->document());
 }
 
 void MainWindow::closeEvent(QCloseEvent *event)
@@ -6764,13 +6823,8 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
     }
 
     if (watched == editor->viewport()) {
+        if (handleImageMouse(event)) return true;
         if (event->type() == QEvent::MouseButtonPress) {
-            auto *me = static_cast<QMouseEvent*>(event);
-            QTextCursor imageCursor;
-            if (findImageAt(me->pos(), imageCursor)) {
-                showOverlayForImage(imageCursor);
-                return true;
-            }
             hideOverlay();
         } else if (event->type() == QEvent::MouseMove) {
             auto *me = static_cast<QMouseEvent*>(event);
@@ -7607,36 +7661,9 @@ void MainWindow::finishDialogueScanToast(int total)
 
 bool MainWindow::findImageAt(const QPoint &viewportPos, QTextCursor &imageCursor) const
 {
-    auto *layout = editor->document()->documentLayout();
-    QTextFrame *root = editor->document()->rootFrame();
-    const int scrollY = editor->verticalScrollBar()->value();
-
-    for (QTextBlock block = editor->document()->begin(); block.isValid(); block = block.next()) {
-        for (auto it = block.begin(); !it.atEnd(); ++it) {
-            QTextFragment frag = it.fragment();
-            if (!frag.isValid() || !frag.charFormat().isImageFormat()) continue;
-
-            QTextCursor probe(editor->document());
-            probe.setPosition(frag.position());
-
-            QTextFrame *parentFrame = probe.currentFrame();
-            QRect visRect;
-            if (parentFrame && parentFrame != root) {
-                visRect = layout->frameBoundingRect(parentFrame).toRect();
-            } else {
-                visRect = layout->blockBoundingRect(block).toRect();
-            }
-            visRect.translate(0, -scrollY);
-
-            if (visRect.adjusted(-4, -4, 4, 4).contains(viewportPos)) {
-                imageCursor = QTextCursor(editor->document());
-                imageCursor.setPosition(frag.position());
-                imageCursor.setPosition(frag.position() + frag.length(), QTextCursor::KeepAnchor);
-                return true;
-            }
-        }
-    }
-    return false;
+    // Retângulo exato da imagem (antes era o parágrafo inteiro: clicar do lado
+    // de uma imagem centralizada selecionava ela).
+    return EditorImages::imageAt(editor, viewportPos, imageCursor);
 }
 
 int MainWindow::detectAlignmentForImage(const QTextCursor &imageCursor) const
@@ -7666,21 +7693,29 @@ void MainWindow::showOverlayForImage(const QTextCursor &imageCursor)
     imageOverlay->setCurrentWidth(imgW);
     imageOverlay->setCurrentAlignment(align);
 
-    auto *layout = editor->document()->documentLayout();
-    QTextFrame *root = editor->document()->rootFrame();
-    QTextFrame *parentFrame = imageCursor.currentFrame();
-
+    const QRectF exact = EditorImages::imageRect(editor, imageCursor.selectionStart());
     QRect visRect;
-    if (parentFrame && parentFrame != root) {
-        visRect = layout->frameBoundingRect(parentFrame).toRect();
+    if (exact.isValid()) {
+        visRect = exact.toAlignedRect();
+        if (imageHandles) imageHandles->showSelection(exact);
     } else {
-        visRect = layout->blockBoundingRect(imageCursor.block()).toRect();
+        auto *layout = editor->document()->documentLayout();
+        QTextFrame *root = editor->document()->rootFrame();
+        QTextFrame *parentFrame = imageCursor.currentFrame();
+        if (parentFrame && parentFrame != root) {
+            visRect = layout->frameBoundingRect(parentFrame).toRect();
+        } else {
+            visRect = layout->blockBoundingRect(imageCursor.block()).toRect();
+        }
+        visRect.translate(0, -editor->verticalScrollBar()->value());
     }
-    visRect.translate(0, -editor->verticalScrollBar()->value());
 
     imageOverlay->adjustSize();
     int x = visRect.center().x() - imageOverlay->width() / 2;
-    int y = visRect.top() + 4;
+    // A barrinha fica em cima da imagem (sem tampar a foto); sem espaço lá
+    // em cima, entra por dentro, no topo.
+    int y = visRect.top() - imageOverlay->height() - 8;
+    if (y < 4) y = visRect.top() + 8;
 
     if (x + imageOverlay->width() > editor->viewport()->width() - 4) {
         x = editor->viewport()->width() - imageOverlay->width() - 4;
@@ -7696,6 +7731,291 @@ void MainWindow::showOverlayForImage(const QTextCursor &imageCursor)
 void MainWindow::hideOverlay()
 {
     if (imageOverlay) imageOverlay->hide();
+    if (imageHandles) imageHandles->clearSelection();
+    if (m_imgHoverCursor && editor) {
+        editor->viewport()->setCursor(Qt::IBeamCursor);
+        m_imgHoverCursor = false;
+    }
+    m_imgDrag = ImgDrag::None;
+}
+
+int MainWindow::imageMaxWidth() const
+{
+    QTextDocument *doc = editor->document();
+    qreal tw = doc->textWidth();
+    if (tw <= 0) tw = editor->viewport()->width();
+    return qMax(60, int(tw - 2 * doc->documentMargin()));
+}
+
+static bool imageCursorAlive(const QTextCursor &c, QTextDocument *doc)
+{
+    return !c.isNull() && c.document() == doc
+        && c.selectionEnd() - c.selectionStart() == 1
+        && c.charFormat().isImageFormat();
+}
+
+void MainWindow::repositionImageUi()
+{
+    if (!imageHandles || !imageHandles->hasSelection()) {
+        if (imageOverlay && imageOverlay->isVisible()) hideOverlay();
+        return;
+    }
+    if (!imageCursorAlive(selectedImageCursor, editor->document())) { hideOverlay(); return; }
+    if (m_imgDrag == ImgDrag::None) {
+        showOverlayForImage(selectedImageCursor);
+    } else {
+        const QRectF r = EditorImages::imageRect(editor, selectedImageCursor.selectionStart());
+        if (r.isValid()) imageHandles->showSelection(r);
+    }
+}
+
+// Mouse em cima das imagens: clicar seleciona (alças nos cantos), arrastar a
+// imagem leva ela pra outro parágrafo (o terço da página onde ela cai decide
+// esquerda, centro ou direita), arrastar uma alça muda o tamanho.
+bool MainWindow::handleImageMouse(QEvent *event)
+{
+    const QEvent::Type t = event->type();
+    if (t != QEvent::MouseButtonPress && t != QEvent::MouseMove
+        && t != QEvent::MouseButtonRelease)
+        return false;
+    if (!imageHandles) return false;
+    auto *me = static_cast<QMouseEvent*>(event);
+    const QPoint pos = me->position().toPoint();
+    QWidget *vp = editor->viewport();
+    QTextDocument *doc = editor->document();
+
+    if (t == QEvent::MouseButtonPress) {
+        if (me->button() == Qt::LeftButton && imageHandles->hasSelection()
+            && imageCursorAlive(selectedImageCursor, doc)) {
+            const int h = imageHandles->handleAt(pos);
+            if (h >= 0) {
+                const QTextImageFormat f = selectedImageCursor.charFormat().toImageFormat();
+                m_imgDrag = ImgDrag::Resize;
+                m_imgHandle = h;
+                m_imgPressPos = pos;
+                m_imgStartRect = imageHandles->selection();
+                m_imgAlign = EditorImages::alignmentOf(doc, selectedImageCursor.selectionStart());
+                m_imgPreviewW = int(f.width() > 0 ? f.width() : m_imgStartRect.width());
+                m_imgDragPixmap = EditorImages::pixmapFor(doc, selectedImageCursor.selectionStart());
+                imageOverlay->hide();
+                return true;
+            }
+        }
+        QTextCursor ic;
+        if (findImageAt(pos, ic)) {
+            showOverlayForImage(ic);
+            editor->setFocus(Qt::MouseFocusReason);
+            if (me->button() == Qt::LeftButton) {
+                m_imgDrag = ImgDrag::Pending;
+                m_imgPressPos = pos;
+                m_imgStartRect = imageHandles->selection();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    if (t == QEvent::MouseMove) {
+        if (m_imgDrag == ImgDrag::Pending) {
+            if ((pos - m_imgPressPos).manhattanLength() < 6) return true;
+            if (!imageCursorAlive(selectedImageCursor, doc)) { m_imgDrag = ImgDrag::None; return true; }
+            m_imgDrag = ImgDrag::Move;
+            m_imgDragPixmap = EditorImages::pixmapFor(doc, selectedImageCursor.selectionStart());
+            m_imgDropAlign = EditorImages::alignmentOf(doc, selectedImageCursor.selectionStart());
+            imageOverlay->hide();
+            vp->setCursor(Qt::ClosedHandCursor);
+            m_imgHoverCursor = true;
+        }
+        if (m_imgDrag == ImgDrag::Move) {
+            // Perto da borda de cima/baixo, a página rola sozinha.
+            auto *sb = editor->verticalScrollBar();
+            if (pos.y() < 28) sb->setValue(sb->value() - (28 - pos.y()));
+            else if (pos.y() > vp->height() - 28) sb->setValue(sb->value() + (pos.y() - (vp->height() - 28)));
+
+            const QRectF ghost(QPointF(pos) - (QPointF(m_imgPressPos) - m_imgStartRect.topLeft()),
+                               m_imgStartRect.size());
+            const EditorImages::Drop d = EditorImages::dropTarget(editor, pos);
+            int align = EditorImages::Center;
+            const qreal L = d.left, R = d.right;
+            if (R - L > 30) {
+                const qreal tt = (ghost.center().x() - L) / (R - L);
+                align = tt < 1.0 / 3 ? EditorImages::Left
+                      : tt > 2.0 / 3 ? EditorImages::Right : EditorImages::Center;
+            }
+            m_imgDropAlign = align;
+            const qreal w = qMin(ghost.width(), qMax<qreal>(20, R - L));
+            const qreal x = align == EditorImages::Left ? L
+                          : align == EditorImages::Right ? R - w : (L + R) / 2 - w / 2;
+            const QRectF landing(x, d.lineY, w, ghost.height() * w / qMax<qreal>(1, ghost.width()));
+            imageHandles->setMovePreview(ghost, m_imgDragPixmap, d, landing);
+            return true;
+        }
+        if (m_imgDrag == ImgDrag::Resize) {
+            const int dx = pos.x() - m_imgPressPos.x();
+            const bool rightSide = m_imgHandle == ImageHandlesOverlay::TopRight
+                                || m_imgHandle == ImageHandlesOverlay::BottomRight;
+            const qreal factor = m_imgAlign == EditorImages::Center ? 2.0 : 1.0;
+            const qreal w0 = qMax<qreal>(1, m_imgStartRect.width());
+            const qreal h0 = m_imgStartRect.height();
+            int nw = qRound(w0 + (rightSide ? dx : -dx) * factor);
+            nw = qBound(60, nw, imageMaxWidth());
+            const qreal nh = h0 * nw / w0;
+            QRectF r;
+            if (m_imgAlign == EditorImages::Right)
+                r = QRectF(m_imgStartRect.right() - nw, m_imgStartRect.top(), nw, nh);
+            else if (m_imgAlign == EditorImages::Center)
+                r = QRectF(m_imgStartRect.center().x() - nw / 2.0, m_imgStartRect.top(), nw, nh);
+            else
+                r = QRectF(m_imgStartRect.left(), m_imgStartRect.top(), nw, nh);
+            m_imgPreviewW = nw;
+            imageHandles->setResizePreview(r, m_imgDragPixmap, nw);
+            return true;
+        }
+        // Só passando o mouse: mãozinha na imagem, setas nas alças.
+        if (me->buttons() == Qt::NoButton) {
+            bool want = false;
+            Qt::CursorShape shape = Qt::OpenHandCursor;
+            if (imageHandles->hasSelection()) {
+                const int h = imageHandles->handleAt(pos);
+                if (h >= 0) {
+                    want = true;
+                    shape = (h == ImageHandlesOverlay::TopLeft || h == ImageHandlesOverlay::BottomRight)
+                        ? Qt::SizeFDiagCursor : Qt::SizeBDiagCursor;
+                }
+            }
+            if (!want) {
+                QTextCursor ic;
+                want = findImageAt(pos, ic);
+            }
+            if (want) {
+                vp->setCursor(shape);
+                m_imgHoverCursor = true;
+            } else if (m_imgHoverCursor) {
+                vp->setCursor(Qt::IBeamCursor);
+                m_imgHoverCursor = false;
+            }
+        }
+        return false;
+    }
+
+    // Soltou o botão.
+    if (m_imgDrag == ImgDrag::None) return false;
+    const ImgDrag was = m_imgDrag;
+    m_imgDrag = ImgDrag::None;
+    imageHandles->clearPreview();
+    m_imgDragPixmap = QPixmap();
+    if (!imageCursorAlive(selectedImageCursor, doc)) { hideOverlay(); return true; }
+
+    if (was == ImgDrag::Resize) {
+        const QTextImageFormat f = selectedImageCursor.charFormat().toImageFormat();
+        const int curW = int(f.width() > 0 ? f.width() : m_imgStartRect.width());
+        if (m_imgPreviewW > 0 && m_imgPreviewW != curW)
+            changeSelectedImageWidth(m_imgPreviewW - curW);
+        else
+            showOverlayForImage(selectedImageCursor);
+    } else if (was == ImgDrag::Move) {
+        const EditorImages::Drop d = EditorImages::dropTarget(editor, pos);
+        if (d.valid) {
+            const int np = EditorImages::moveImage(editor, selectedImageCursor.selectionStart(),
+                                                   d, m_imgDropAlign);
+            if (np >= 0) {
+                QTextCursor c(doc);
+                c.setPosition(np);
+                c.setPosition(np + 1, QTextCursor::KeepAnchor);
+                selectedImageCursor = c;
+            }
+        }
+        vp->setCursor(Qt::OpenHandCursor);
+        QTimer::singleShot(0, this, [this]() {
+            if (imageCursorAlive(selectedImageCursor, editor->document()))
+                showOverlayForImage(selectedImageCursor);
+        });
+    }
+    return true;
+}
+
+// Ctrl+V de imagem (print, "Copiar imagem") ou arquivo de imagem colado ou
+// solto no texto. Entra centralizada, num parágrafo só dela, já selecionada
+// (com as alças) pra pessoa ajustar o tamanho na hora.
+bool MainWindow::insertImagesFromMime(const QMimeData *mime)
+{
+    struct Item { QString path; QSize size; };
+    QList<Item> items;
+    QStringList failed;
+
+    const QStringList files = EditorImages::imageFiles(mime);
+    for (const QString &f : files) {
+        QImageReader r(f);
+        r.setAutoTransform(true);
+        QSize sz = r.size();
+        if (!r.canRead() || !sz.isValid()) {
+            failed << QFileInfo(f).fileName() + QStringLiteral(" (") + r.errorString() + QStringLiteral(")");
+            continue;
+        }
+        if (r.transformation() & QImageIOHandler::TransformationRotate90) sz.transpose();
+        items.append({f, sz});
+    }
+    if (files.isEmpty() && EditorImages::hasRawImage(mime)) {
+        const QImage img = qvariant_cast<QImage>(mime->imageData());
+        if (img.isNull()) return false;
+        // Imagem colada não tem arquivo: vira um dentro da pasta do projeto.
+        const QString saved = saveCroppedImage(img, QStringLiteral("imagem-colada"), projectRoot);
+        if (saved.isEmpty()) {
+            QMessageBox::warning(this, tr("Inserir imagem"),
+                                 tr("Não foi possível salvar a imagem colada."));
+            return true;
+        }
+        items.append({saved, img.size()});
+    }
+
+    if (items.isEmpty()) {
+        if (!failed.isEmpty())
+            QMessageBox::warning(this, tr("Inserir imagem"),
+                                 tr("O Qenna não conseguiu abrir:\n\n%1").arg(failed.join(QLatin1Char('\n'))));
+        return !failed.isEmpty();
+    }
+
+    QTextCursor c = editor->textCursor();
+    int pos = 0;
+    bool before = true;
+    EditorImages::insertionPointForCursor(c, pos, before);
+    c.beginEditBlock();
+    int lastPos = -1;
+    QList<QPair<QString, int>> loaded;
+    for (const Item &it : items) {
+        const int w = qBound(40, qMin(it.size.width(), 320), imageMaxWidth());
+        QTextImageFormat f;
+        f.setName(QUrl::fromLocalFile(it.path).toString());
+        f.setWidth(w);
+        lastPos = EditorImages::insertAt(c, pos, before, f, EditorImages::Center, w);
+        const QTextBlock b = editor->document()->findBlock(lastPos);
+        pos = b.position() + b.length() - 1;
+        before = false;
+        loaded.append({f.name(), w});
+    }
+    c.endEditBlock();
+    for (const auto &l : loaded) EditorImages::refreshResource(editor, QUrl(l.first), l.second);
+    EditorImages::reflow(editor->document());
+
+    // O cursor vai pra linha de baixo da imagem, pronto pra continuar escrevendo.
+    QTextCursor after(editor->document());
+    after.setPosition(lastPos + 1);
+    if (after.movePosition(QTextCursor::NextBlock)) editor->setTextCursor(after);
+    editor->setFocus();
+    QTimer::singleShot(0, this, [this, lastPos]() {
+        QTextCursor ic(editor->document());
+        ic.setPosition(lastPos);
+        ic.setPosition(lastPos + 1, QTextCursor::KeepAnchor);
+        if (ic.charFormat().isImageFormat()) {
+            editor->ensureCursorVisible();
+            showOverlayForImage(ic);
+        }
+    });
+
+    if (!failed.isEmpty())
+        QMessageBox::warning(this, tr("Inserir imagem"),
+                             tr("O Qenna não conseguiu abrir:\n\n%1").arg(failed.join(QLatin1Char('\n'))));
+    return true;
 }
 
 void MainWindow::changeSelectedImageWidth(int delta)
@@ -7718,7 +8038,7 @@ void MainWindow::changeSelectedImageWidth(int delta)
             frame->setFrameFormat(ff);
             const int frameStart = frame->firstPosition();
             const int docEnd = editor->document()->characterCount();
-            editor->document()->markContentsDirty(frameStart, qMax(1, docEnd - frameStart));
+            Q_UNUSED(frameStart); Q_UNUSED(docEnd);
         }
     }
 
@@ -7727,6 +8047,7 @@ void MainWindow::changeSelectedImageWidth(int delta)
 
     // Atualiza o cache de recurso com a nova largura para manter qualidade suave.
     refreshImageResource(editor, QUrl(fmt.name()), newWidth);
+    EditorImages::reflow(editor->document());
 }
 
 void MainWindow::changeSelectedImageAlignment(int alignment)
@@ -7752,7 +8073,8 @@ void MainWindow::changeSelectedImageAlignment(int alignment)
         // Forçar relayout do texto ao redor — Qt não reflowa sozinho após mudar o frame.
         const int frameStart = currentFrame->firstPosition();
         const int docEnd = editor->document()->characterCount();
-        editor->document()->markContentsDirty(frameStart, qMax(1, docEnd - frameStart));
+        Q_UNUSED(frameStart); Q_UNUSED(docEnd);
+        EditorImages::reflow(editor->document());
         imageOverlay->setCurrentAlignment(static_cast<ImageOverlay::Alignment>(alignment));
         showOverlayForImage(selectedImageCursor);
         return;
@@ -7785,8 +8107,8 @@ void MainWindow::changeSelectedImageAlignment(int alignment)
         QTextBlockFormat bf;
         bf.setAlignment(Qt::AlignHCenter);
         bf.setTextIndent(0);
-        bf.setTopMargin(6);
-        bf.setBottomMargin(6);
+        bf.setTopMargin(EditorImages::kCenterGap);
+        bf.setBottomMargin(EditorImages::kCenterGap);
         c.setBlockFormat(bf);
         c.insertImage(imgFmt);
         newImagePos = c.position() - 1;
@@ -7799,6 +8121,7 @@ void MainWindow::changeSelectedImageAlignment(int alignment)
     }
 
     c.endEditBlock();
+    EditorImages::reflow(editor->document());
 
     if (newImagePos >= 0) {
         QTextCursor found(editor->document());

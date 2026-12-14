@@ -85,7 +85,9 @@ qt_add_executable(qenna-writer
     src/ImageInsertDialog.cpp
     src/ImageInsertDialog.h
     src/ImageOverlay.cpp
+    src/EditorImages.cpp
     src/ImageOverlay.h
+    src/EditorImages.h
     src/ProjectModel.cpp
     src/ProjectModel.h
     src/ProjectStorage.cpp
