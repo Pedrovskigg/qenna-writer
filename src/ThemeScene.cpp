@@ -1,6 +1,7 @@
 #include "ThemeScene.h"
 
 #include "AnimBackground.h"
+#include "ScriptTheme.h"
 #include "Typist.h"
 #include "BackgroundOverlay.h"
 #include "MetalTexture.h"
@@ -1328,6 +1329,28 @@ QImage glassBackdrop(const Theme::MiraTheme& t, const Pal& c, const QPixmap& bg,
 
 } // namespace
 
+// Tema de roteiro: o front(ctx) dele por cima da folha da miniatura (a máquina,
+// o que ele tiver na frente). area e sheet nas coordenadas do pintor.
+static void scriptFront(QPainter& p, const QRectF& area, const QRectF& sheet, const Theme::MiraTheme& t, const Pal& c)
+{
+    if (t.animScene != ScriptTheme::kScene || t.scriptDir.isEmpty() || area.height() < 8) return;
+    const double s = area.height() / kSceneH;
+    ScriptTheme::Preview pv;
+    pv.W = area.width() / s;
+    pv.sheet = QRectF((sheet.left() - area.left()) / s, (sheet.top() - area.top()) / s, sheet.width() / s, sheet.height() / s);
+    pv.app = c.app;
+    pv.page = c.ed;
+    pv.ink = c.tx;
+    pv.accent = c.ac;
+    pv.dark = c.app.lightnessF() < 0.5;
+    p.save();
+    p.setClipRect(area, Qt::IntersectClip);
+    p.translate(area.topLeft());
+    p.scale(s, s);
+    ScriptTheme::paintPreviewFront(t.scriptDir, p, pv);
+    p.restore();
+}
+
 void paintThumb(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, const QPixmap& bg, qreal radius)
 {
     const Pal c = palette(t);
@@ -1390,6 +1413,7 @@ void paintThumb(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, const Q
     // Destaque
     p.setBrush(c.ac);
     p.drawRoundedRect(QRectF(r.left() + w * 0.30, r.bottom() - h * 0.10 - lineH, w * 0.18, lineH), lineH / 2, lineH / 2);
+    scriptFront(p, r, pg, t, c);
     p.restore();
 }
 
@@ -1414,6 +1438,7 @@ void paintScene(QPainter& p, const QRectF& r, const Theme::MiraTheme& t, Scene s
     drawBackground(p, all, t, c.app, bg, true);
     p.save(); p.translate(0, g.dy); paintSheet(p, c, t); p.restore();
     if (t.animScene == Typist::kScene) Typist::paintPreviewMachine(p, all, kSheet.translated(0, g.dy));
+    scriptFront(p, all, kSheet.translated(0, g.dy), t, c);
     if (!g.edge) paintTopBar(p, c, g);
     p.save(); p.translate(g.refDx, g.dy); paintRefMenu(p, c); p.restore();
     if (scene == Writing) paintCounter(p, c);

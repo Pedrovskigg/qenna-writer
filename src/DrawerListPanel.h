@@ -13,6 +13,7 @@
 #include <QString>
 #include <QStringList>
 #include <QWidget>
+#include <functional>
 
 class QLabel;
 class QPushButton;
@@ -63,6 +64,11 @@ public:
     QString currentDrawerKey() const { return m_currentKey; }
     bool heightIsUserSet() const { return m_heightUserSet; }
     int desiredHeight() const { return m_desiredHeight; }
+    // Aviso no pé da gaveta ("foi pra lixeira", com Desfazer). 15/12/2026.
+    void showToast(const QString& text, std::function<void()> undo = {});
+    // A lixeira desta gaveta, no lugar da lista (vem pelo menu ⋯).
+    void showTrash(bool on);
+    bool trashShown() const { return m_trashView; }
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
@@ -76,7 +82,9 @@ signals:
     void newFolderRequested(QString drawerKey, QString parentFolderId);
     void panelClosed();
     void editItemRequested(QString drawerKey, QString itemId);
-    void deleteItemRequested(QString drawerKey, QString itemId);
+    void deleteItemRequested(QString drawerKey, QString itemId);   // vai pra lixeira (15/12/2026)
+    void restoreItemRequested(QString drawerKey, QString itemId);  // volta da lixeira
+    void purgeItemRequested(QString drawerKey, QString itemId);    // "Excluir de vez", de dentro da lixeira
     void openInRefMenuRequested(QString drawerKey, QString itemId);
     void addElementRequested(QString drawerKey, QString itemId);
     void removeElementRequested(QString drawerKey, QString itemId);
@@ -303,4 +311,17 @@ private:
     void installDropTargetOnCard(QWidget* card, const QString& itemId);
     void installDropTargetOnFolderChip(QWidget* chip, const QString& folderId);
     class QToolButton* m_tipsBtn = nullptr;
+
+    // ---- lixeira da gaveta (DrawerTrash.cpp) ----
+    bool m_trashView = false;
+    QWidget* m_actionBar = nullptr;
+    QWidget* m_toast = nullptr;
+    QLabel* m_toastText = nullptr;
+    QPushButton* m_toastUndo = nullptr;
+    QTimer* m_toastTimer = nullptr;
+    std::function<void()> m_toastUndoFn;
+    QList<ProjectModel::TrashedItem> trashHere() const;
+    void buildTrash();
+    void placeToast();
+    void showTrashItemMenu(const QString& itemId, const QPoint& globalPos);
 };

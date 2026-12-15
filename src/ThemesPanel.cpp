@@ -8,6 +8,7 @@
 #include "ThemeScene.h"
 #include "AnimBackground.h"
 #include "IconUtils.h"
+#include "ScriptTheme.h"
 #include "Typist.h"
 
 #include <QAbstractButton>
@@ -125,7 +126,11 @@ bool isTonyPick(const QString& id)
 }
 // Themes Especiais (05/12/2026): homenagens, com título na fonte própria do tema
 // (a do alto da folha) e o adorno dourado na grade e no lado do painel.
-bool isSpecial(const Theme::MiraTheme& t) { return t.category == QLatin1String("especiais"); }
+// Especial: os da casa (a Penina) e todo tema de roteiro, que chega de fora sem categoria.
+bool isSpecial(const Theme::MiraTheme& t)
+{
+    return t.category == QLatin1String("especiais") || t.animScene == ScriptTheme::kScene;
+}
 int specialNumber(const QString& id) { return id == Typist::kThemeId ? 1 : 0; }
 const QColor kSpecialGold(201, 162, 74);
 const QColor kSpecialGoldLight(241, 212, 138);
@@ -150,7 +155,9 @@ protected:
         QFont f(QStringLiteral("Cinzel"));
         f.setPixelSize(10);
         f.setLetterSpacing(QFont::AbsoluteSpacing, 1.6);
-        const QString text = QCoreApplication::translate("ThemesPanel", "Tema especial nº %1").arg(m_n).toUpper();
+        // Os da casa têm número; um especial que chegou de fora (tema de roteiro) não toma o nº 1 da Penina.
+        const QString text = (m_n > 0 ? QCoreApplication::translate("ThemesPanel", "Tema especial nº %1").arg(m_n)
+                                      : QCoreApplication::translate("ThemesPanel", "Tema especial")).toUpper();
         const QFontMetricsF fm(f);
         const double cy = height() / 2.0, tw = fm.horizontalAdvance(text), x0 = 4, x1 = width() - 4;
         const double tl = (width() - tw) / 2 - 10, tr = (width() + tw) / 2 + 10;
@@ -792,6 +799,8 @@ private:
         // O Typist muda de cara no Personalizar sem mudar de tema: o visual
         // dele entra na chave, senão a prévia ficava com a máquina antiga.
         if (t.id == Typist::kThemeId) key += QLatin1Char('|') + Typist::lookKey();
+        // O tema de roteiro também (e quando o roteiro recarrega).
+        if (!t.scriptDir.isEmpty()) key += QLatin1Char('|') + ScriptTheme::stateKey(t.scriptDir);
         const auto it = m_cache.constFind(key);
         if (it != m_cache.constEnd()) return it.value();
         QPixmap pm(QSize(qCeil(width() * dpr), qCeil(height() * dpr)));
@@ -1594,6 +1603,7 @@ QWidget* ThemesPanel::buildSide()
     lay->addWidget(m_similarWrap);
     lay->addWidget(buildAnimSection(side));
     lay->addWidget(buildTypistSection(side));
+    lay->addWidget(buildScriptSection(side));
 
     lay->addStretch(1);
 
@@ -1750,6 +1760,8 @@ void ThemesPanel::rebuildGrid()
         }
     } else {
         for (const auto& t : mgr->bundledThemes()) if (t.category == m_view) list.append(t);
+        if (m_view == QLatin1String("especiais"))
+            for (const auto& t : mgr->customThemes()) if (isSpecial(t)) list.append(t);
         // As recomendações da categoria vêm primeiro, na ordem da lista.
         const QStringList rec = recommended().value(m_view);
         std::stable_sort(list.begin(), list.end(), [&rec](const Theme::MiraTheme& a, const Theme::MiraTheme& b) {
@@ -1797,6 +1809,7 @@ void ThemesPanel::refreshCounts()
     const auto bundled = mgr->bundledThemes();
     QHash<QString, int> n;
     for (const auto& t : bundled) n[t.category] += 1;
+    for (const auto& t : mgr->customThemes()) if (isSpecial(t)) n[QStringLiteral("especiais")] += 1;
     int fav = 0;
     for (const auto& t : mgr->available()) if (mgr->isFavorite(t.id)) ++fav;
     for (auto it = m_railItems.constBegin(); it != m_railItems.constEnd(); ++it) {
@@ -1832,7 +1845,7 @@ void ThemesPanel::refreshSide()
         nf.setWeight(QFont::DemiBold);
         m_nameLabel->setFont(special ? specialTitleFont(*shown, 24) : nf);
         m_nameLabel->setStyleSheet(special ? QStringLiteral("color: %1;").arg(kSpecialGoldLight.name()) : QString());
-        static_cast<SpecialOrnament*>(m_specialOrnament)->setNumber(qMax(1, specialNumber(shown->id)));
+        static_cast<SpecialOrnament*>(m_specialOrnament)->setNumber(specialNumber(shown->id));
         m_specialOrnament->setVisible(special);
     }
     // Créditos embaixo do nome: quem fez o tema, quem fotografou o fundo e a
@@ -2907,6 +2920,252 @@ void ThemesPanel::refreshTypist()
     m_typReset->setVisible(l != Typist::Look());
 }
 
+// ---------------------------------------------------------------- Temas de roteiro
+
+QWidget* ThemesPanel::buildScriptSection(QWidget* side)
+{
+    m_scriptWrap = new QWidget(side);
+    m_scriptWrap->setObjectName(QStringLiteral("animWrap"));
+    auto* v = new QVBoxLayout(m_scriptWrap);
+    v->setContentsMargins(0, 4, 0, 0);
+    v->setSpacing(6);
+    m_scriptBody = new QWidget(m_scriptWrap);
+    v->addWidget(m_scriptBody);
+    // O Personalizar mudou (aqui ou em outro lugar) ou o roteiro recarregou.
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::settingsChanged, this, [this](const QString&) {
+        refreshScript();
+        if (m_grid) m_grid->update();
+        // a prévia guarda uma cópia do tema: a folha nova só chega entregando de novo
+        if (m_preview && m_zoomPreview) {
+            const Theme::MiraTheme& cur = Theme::Manager::instance()->current();
+            const Theme::MiraTheme* shown = themeById(shownId());
+            if (!shown) shown = &cur;
+            m_preview->setThemes(cur, *shown);
+            m_zoomPreview->setThemes(cur, *shown);
+        }
+        if (m_preview) m_preview->update();
+        if (m_zoomPreview) m_zoomPreview->update();
+    });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString&) {
+        m_scriptBuiltFor.clear();
+        if (m_scriptWrap && m_scriptWrap->isVisible()) QTimer::singleShot(0, this, [this]() { rebuildScript(); });
+        if (m_grid) m_grid->update();
+        if (m_preview) m_preview->update();
+    });
+    m_scriptWrap->hide();
+    return m_scriptWrap;
+}
+
+void ThemesPanel::rebuildScript()
+{
+    const Theme::MiraTheme* t = themeById(shownId());
+    if (!t || t->scriptDir.isEmpty() || !m_scriptBody) return;
+    const QString dir = t->scriptDir;
+    const QString err = ScriptTheme::lastError(dir);
+    const QString stamp = dir + QLatin1Char('|') + err;
+    if (stamp == m_scriptBuiltFor) { refreshScript(); return; }
+    m_scriptBuiltFor = stamp;
+
+    // refaz o miolo (o antigo sai depois do clique que o chamou terminar)
+    QWidget* old = m_scriptBody;
+    m_scriptBody = new QWidget(m_scriptWrap);
+    m_scriptWrap->layout()->replaceWidget(old, m_scriptBody);
+    old->hide();
+    old->deleteLater();
+    m_scriptRows.clear();
+    m_scriptError = nullptr;
+    m_scriptRetry = nullptr;
+    m_scriptReset = nullptr;
+
+    QWidget* body = m_scriptBody;
+    auto* v = new QVBoxLayout(body);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(6);
+    const QString title = ScriptTheme::settingsTitle(dir);
+    v->addWidget(sectionHead(title.isEmpty() ? tr("Personalizar") : title, body));
+
+    if (!err.isEmpty()) {
+        m_scriptError = new QLabel(tr("O roteiro deste tema parou: %1").arg(err.toHtmlEscaped()), body);
+        m_scriptError->setWordWrap(true);
+        m_scriptError->setTextInteractionFlags(Qt::TextSelectableByMouse);
+        m_scriptError->setStyleSheet(QStringLiteral("color: %1;").arg(Theme::accentDanger()));
+        v->addWidget(m_scriptError);
+        m_scriptRetry = new QPushButton(tr("Tentar de novo"), body);
+        m_scriptRetry->setObjectName(QStringLiteral("linkBtn"));
+        m_scriptRetry->setCursor(Qt::PointingHandCursor);
+        connect(m_scriptRetry, &QPushButton::clicked, this, [dir]() { ScriptTheme::reload(dir); });
+        auto* row = new QHBoxLayout;
+        row->setContentsMargins(-8, 0, 0, 0);
+        row->addWidget(m_scriptRetry);
+        row->addStretch(1);
+        v->addLayout(row);
+        return;
+    }
+
+    const QList<ScriptTheme::Setting> spec = ScriptTheme::settings(dir);
+    if (spec.isEmpty()) {
+        auto* l = new QLabel(tr("Este tema não tem nada pra personalizar."), body);
+        l->setObjectName(QStringLiteral("animKey"));
+        l->setWordWrap(true);
+        v->addWidget(l);
+        return;
+    }
+    auto key = [body](const QString& text) {
+        auto* l = new QLabel(text, body);
+        l->setObjectName(QStringLiteral("animKey"));
+        l->setWordWrap(true);
+        return l;
+    };
+    // os toggles que ligam um slider levam o slider na mesma linha (como o som do Penina)
+    QHash<QString, QHBoxLayout*> toggleRows;
+    for (const ScriptTheme::Setting& s : spec) {
+        ScriptRow row;
+        row.id = s.id;
+        row.type = s.type;
+        row.label = s.label;
+        const QString id = s.id;
+        if (s.type == QLatin1String("swatches")) {
+            row.key = key(s.label);
+            v->addWidget(row.key);
+            auto* h = new QHBoxLayout;
+            h->setSpacing(2);
+            for (const ScriptTheme::Option& o : s.options) {
+                auto* b = new TypSwatch(o.id, QColor(o.color), false, body);
+                b->setToolTip(o.label);
+                const QString val = o.id;
+                connect(b, &QAbstractButton::clicked, this, [dir, id, val]() { ScriptTheme::setSettingValue(dir, id, val); });
+                row.buttons.append(b);
+                h->addWidget(b);
+            }
+            if (s.custom) {
+                auto* custom = new TypSwatch(QString(), QColor(), true, body);
+                custom->setToolTip(tr("Escolher outra cor"));
+                const QString pickTitle = s.label;
+                connect(custom, &QAbstractButton::clicked, this, [this, dir, id, pickTitle]() {
+                    const QString cur = ScriptTheme::settingValue(dir, id).toString();
+                    const QColor start = cur.startsWith(QLatin1Char('#')) ? QColor(cur) : QColor(QStringLiteral("#806040"));
+                    const QColor c = QColorDialog::getColor(start, this, pickTitle);
+                    if (c.isValid()) ScriptTheme::setSettingValue(dir, id, c.name());
+                    refreshScript();
+                });
+                row.buttons.append(custom);
+                h->addWidget(custom);
+            }
+            h->addStretch(1);
+            v->addLayout(h);
+        } else if (s.type == QLatin1String("chips")) {
+            row.key = key(s.label);
+            v->addWidget(row.key);
+            // no máximo 4 pílulas por linha; acima disso, mais linhas
+            QHBoxLayout* h = nullptr;
+            for (int i = 0; i < s.options.size(); ++i) {
+                if (i % 4 == 0) {
+                    if (h) { h->addStretch(1); v->addLayout(h); }
+                    h = new QHBoxLayout;
+                    h->setSpacing(6);
+                }
+                const ScriptTheme::Option& o = s.options.at(i);
+                auto* b = new QPushButton(o.label, body);
+                b->setObjectName(QStringLiteral("themeFilterChip"));
+                b->setCheckable(true);
+                b->setCursor(Qt::PointingHandCursor);
+                b->setFocusPolicy(Qt::NoFocus);
+                b->setProperty("scriptValue", o.id);
+                const QString val = o.id;
+                connect(b, &QPushButton::clicked, this, [this, dir, id, val]() {
+                    ScriptTheme::setSettingValue(dir, id, val);
+                    refreshScript();
+                });
+                row.buttons.append(b);
+                h->addWidget(b);
+            }
+            if (h) { h->addStretch(1); v->addLayout(h); }
+        } else if (s.type == QLatin1String("toggle")) {
+            row.check = new QCheckBox(s.label, body);
+            row.check->setCursor(Qt::PointingHandCursor);
+            connect(row.check, &QCheckBox::toggled, this, [dir, id](bool on) { ScriptTheme::setSettingValue(dir, id, on); });
+            auto* h = new QHBoxLayout;
+            h->setSpacing(10);
+            h->addWidget(row.check);
+            h->addStretch(1);
+            v->addLayout(h);
+            toggleRows.insert(s.id, h);
+        } else {   // slider
+            row.slider = new QSlider(Qt::Horizontal, body);
+            row.slider->setRange(s.min, s.max);
+            row.slider->setCursor(Qt::PointingHandCursor);
+            row.slider->setToolTip(s.label);
+            row.slider->setAccessibleName(s.label);
+            connect(row.slider, &QSlider::valueChanged, this, [dir, id](int val) { ScriptTheme::setSettingValue(dir, id, val); });
+            if (QHBoxLayout* h = toggleRows.value(s.enabledBy)) {
+                row.slider->setFixedWidth(110);
+                h->insertWidget(1, row.slider);
+            } else {
+                row.key = key(s.label);
+                v->addWidget(row.key);
+                v->addWidget(row.slider);
+            }
+        }
+        m_scriptRows.append(row);
+    }
+    m_scriptReset = new QPushButton(tr("Voltar ao padrão do tema"), body);
+    m_scriptReset->setObjectName(QStringLiteral("linkBtn"));
+    m_scriptReset->setCursor(Qt::PointingHandCursor);
+    connect(m_scriptReset, &QPushButton::clicked, this, [dir]() { ScriptTheme::resetSettings(dir); });
+    auto* resetRow = new QHBoxLayout;
+    resetRow->setContentsMargins(-8, 0, 0, 0);
+    resetRow->addWidget(m_scriptReset);
+    resetRow->addStretch(1);
+    v->addLayout(resetRow);
+    refreshScript();
+}
+
+void ThemesPanel::refreshScript()
+{
+    const Theme::MiraTheme* t = themeById(shownId());
+    if (!t || t->scriptDir.isEmpty() || m_scriptRows.isEmpty()) return;
+    const QString dir = t->scriptDir;
+    const QList<ScriptTheme::Setting> spec = ScriptTheme::settings(dir);
+    QHash<QString, bool> toggles;
+    for (const ScriptTheme::Setting& s : spec)
+        if (s.type == QLatin1String("toggle")) toggles.insert(s.id, ScriptTheme::settingValue(dir, s.id).toBool());
+    for (ScriptRow& row : m_scriptRows) {
+        const ScriptTheme::Setting* s = nullptr;
+        for (const ScriptTheme::Setting& x : spec) if (x.id == row.id) s = &x;
+        if (!s) continue;
+        const QVariant val = ScriptTheme::settingValue(dir, row.id);
+        if (row.type == QLatin1String("swatches")) {
+            const QString cur = val.toString();
+            bool found = false;
+            TypSwatch* custom = nullptr;
+            for (QAbstractButton* b : row.buttons) {
+                auto* sw = static_cast<TypSwatch*>(b);
+                if (sw->isCustom()) { custom = sw; continue; }
+                QString color;
+                for (const ScriptTheme::Option& o : s->options) if (o.id == sw->value()) color = o.color;
+                const bool on = sw->value() == cur || (!color.isEmpty() && color.compare(cur, Qt::CaseInsensitive) == 0);
+                sw->setChecked(on);
+                found = found || on;
+            }
+            if (custom) {
+                custom->setChecked(!found);
+                custom->setColor(found ? QColor() : QColor(cur));
+            }
+            if (row.key) row.key->setText(tr("%1: %2").arg(row.label, ScriptTheme::optionLabel(*s, cur)));
+        } else if (row.type == QLatin1String("chips")) {
+            for (QAbstractButton* b : row.buttons) b->setChecked(b->property("scriptValue").toString() == val.toString());
+        } else if (row.check) {
+            const QSignalBlocker block(row.check);
+            row.check->setChecked(val.toBool());
+        } else if (row.slider) {
+            const QSignalBlocker block(row.slider);
+            row.slider->setValue(val.toInt());
+            row.slider->setEnabled(s->enabledBy.isEmpty() || toggles.value(s->enabledBy, true));
+        }
+    }
+    if (m_scriptReset) m_scriptReset->setVisible(!ScriptTheme::settingsAtDefault(dir));
+}
+
 void ThemesPanel::editAnim(const std::function<void(AnimBg::Config&)>& change)
 {
     const Theme::MiraTheme* t = themeById(shownId());
@@ -2922,13 +3181,16 @@ void ThemesPanel::refreshAnim()
     if (!m_animWrap) return;
     const Theme::MiraTheme* t = themeById(shownId());
     const bool typist = t && t->animScene == Typist::kScene;
-    const bool anim = t && !t->animScene.isEmpty() && !typist;
+    const bool script = t && t->animScene == ScriptTheme::kScene;
+    const bool anim = t && !t->animScene.isEmpty() && !typist && !script;
     m_animWrap->setVisible(anim);
     if (m_typistWrap) m_typistWrap->setVisible(typist);
-    if (m_similarWrap) m_similarWrap->setVisible(!anim && !typist);
+    if (m_scriptWrap) m_scriptWrap->setVisible(script);
+    if (m_similarWrap) m_similarWrap->setVisible(!anim && !typist && !script);
     if (typist) refreshTypist();
+    if (script) rebuildScript();
     // A prévia compara o tema em uso com o mostrado: anda se algum dos dois for Animado.
-    const bool showing = anim || typist || !Theme::Manager::instance()->current().animScene.isEmpty();
+    const bool showing = anim || typist || script || !Theme::Manager::instance()->current().animScene.isEmpty();
     if (showing && isVisible()) { if (!m_animTimer->isActive()) m_animTimer->start(); }
     else m_animTimer->stop();
     if (!anim) return;

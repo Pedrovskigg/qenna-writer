@@ -36,7 +36,8 @@ public:
     std::function<void(const GalOpts&, const QString& name, Mode)> accepted;
     std::function<void()> dismissed;
     bool organicOff = true;             // a Semeação Orgânica foi extinta: quem faz o papel dela é a proclamação
-    std::function<void()> wantEarth;    // a pessoa escolheu Terra na chave de cima
+    std::function<void()> wantEarth;    // a pessoa escolheu Fantasia na chave de cima
+    std::function<void()> wantReal;     // ... ou Mundo real
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -82,7 +83,7 @@ private:
     QLabel* m_title = nullptr;
     QWidget* m_previewBox = nullptr;
     QLabel* m_info = nullptr;
-    QToolButton *m_tabEarth = nullptr, *m_tabGal = nullptr;
+    QToolButton *m_tabEarth = nullptr, *m_tabGal = nullptr, *m_tabReal = nullptr;
     QComboBox *m_preset = nullptr, *m_style = nullptr;
     QLabel* m_presetNote = nullptr;
     QLineEdit* m_name = nullptr;

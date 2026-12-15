@@ -58,6 +58,7 @@ public:
     std::function<void(const NewMapChoice&, Mode)> accepted;
     std::function<void()> dismissed;
     std::function<void()> wantGalaxy;   // a pessoa escolheu Galáxia na chave de cima
+    std::function<void()> wantReal;     // ... ou Mundo real
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -92,6 +93,7 @@ private:
     QToolButton* m_tabEarth = nullptr;
     QToolButton* m_tabGalaxy = nullptr;
     QToolButton* m_tabImage = nullptr;
+    QToolButton* m_tabReal = nullptr;
     bool m_imageMode = false;
     QImage m_srcImage;              // a imagem escolhida (até kImageMaxSide)
     QString m_srcName;

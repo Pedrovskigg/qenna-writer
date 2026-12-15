@@ -128,6 +128,7 @@
 #include "DocTagsPicker.h"
 #include "ElementsPresentDialog.h"
 #include "ElementsStore.h"
+#include "WorldCatalog.h"
 #include "RoleTiers.h"
 #include "FindBar.h"
 #include "GlobalSearchPanel.h"
@@ -210,6 +211,7 @@
 #include "SpellEditor.h"
 #include "TrechoFont.h"
 #include "TypistOverlay.h"
+#include "ScriptOverlay.h"
 #include "TypistSound.h"
 #include "SpellHighlighter.h"
 #include "BackupService.h"
@@ -3488,6 +3490,15 @@ void MainWindow::setupEditor()
     m_typist->setShadowBottomCallback([this](int y) {
         if (backgroundWidget) backgroundWidget->setSheetShadowBottom(y);
     });
+    // Temas de roteiro (15/12/2026): a frente da folha do tema especial (ScriptOverlay.h).
+    m_scriptOverlay = new ScriptOverlay(editorScroll, editorColumnWidget, editor);
+    m_scriptOverlay->setSheetMovedCallback([this]() {
+        positionPageGlow();
+        positionExternalScrollBar();
+    });
+    m_scriptOverlay->setShadowBottomCallback([this](int y) {
+        if (backgroundWidget) backgroundWidget->setSheetShadowBottom(y);
+    });
 
     // Largura e margens internas — vêm do EditorLayout (global, QSettings).
     applyEditorLayout();
@@ -4871,37 +4882,48 @@ void MainWindow::setupEditor()
         if (refMenuPanel) refMenuPanel->openForDrawer(drawerKey, itemId);
     });
 
+    // Excluir da gaveta = mandar pra lixeira (15/12/2026). Antes era de vez, depois de um "não pode ser
+    // desfeita"; agora vai pra mesma lixeira do Criador de Mundos (data.drawerTrash), com o elemento e os
+    // vínculos junto, um aviso de Desfazer no pé da gaveta e a lixeira no menu ⋯ dela.
     connect(drawerListPanel, &DrawerListPanel::deleteItemRequested, this,
-            [this](const QString& /*drawerKey*/, const QString& itemId) {
+            [this](const QString& drawerKey, const QString& itemId) {
         const DrawerItem* item = projectModel->findDrawerItem(itemId);
         if (!item) return;
         const QString title = item->title.isEmpty() ? tr("(sem título)") : item->title;
-        const auto ret = QMessageBox::question(this, tr("Excluir item"),
-            tr("Excluir \"%1\" da gaveta? Esta ação não pode ser desfeita.").arg(title),
+        // o que está no editor vai pro disco antes: o texto viaja com o item e volta inteiro
+        if (projectSaver) projectSaver->saveProject();
+        if (editorHost) {
+            const auto docs = editorHost->openDocs();
+            for (int i = docs.size() - 1; i >= 0; --i)
+                if (docs[i].type == EditorHost::DrawerDoc && docs[i].itemId == itemId) editorHost->closeDocAt(i);
+        }
+        if (characterSheetPanel && characterSheetPanel->currentItemId() == itemId) hideCharacterSheet();
+        if (!WorldCatalog::trashItem(projectModel, elementsStore, itemId)) return;
+        if (projectSaver) projectSaver->saveProject();
+        drawerListPanel->showToast(tr("\"%1\" foi pra lixeira.").arg(title), [this, drawerKey, itemId]() {
+            if (WorldCatalog::restoreItem(projectModel, elementsStore, itemId, drawerKey) && projectSaver)
+                projectSaver->saveProject();
+        });
+    });
+    connect(drawerListPanel, &DrawerListPanel::restoreItemRequested, this,
+            [this](const QString& drawerKey, const QString& itemId) {
+        QString title;
+        for (const auto& t : projectModel->trashedDrawerItems()) if (t.id == itemId) title = t.title;
+        if (!WorldCatalog::restoreItem(projectModel, elementsStore, itemId, drawerKey)) return;
+        if (projectSaver) projectSaver->saveProject();
+        drawerListPanel->showToast(tr("\"%1\" voltou pra gaveta.").arg(title.isEmpty() ? tr("(sem título)") : title));
+    });
+    // "Excluir de vez": o único jeito de algo sumir, só de dentro da lixeira e com confirmação.
+    connect(drawerListPanel, &DrawerListPanel::purgeItemRequested, this,
+            [this](const QString& /*drawerKey*/, const QString& itemId) {
+        QString title;
+        for (const auto& t : projectModel->trashedDrawerItems()) if (t.id == itemId) title = t.title;
+        if (title.isEmpty()) title = tr("(sem título)");
+        const auto ret = QMessageBox::question(this, tr("Excluir de vez"),
+            tr("Excluir \"%1\" de vez? Esse é o único jeito de algo sumir de verdade: o texto, a ficha e os vínculos não voltam mais.").arg(title),
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (ret != QMessageBox::Yes) return;
-        const QString elementId = item->elementId; // captura antes de remover o item
-        projectModel->removeDrawerItem(itemId);
-        projectModel->removeBondsForItem(itemId);
-        // O Element vinculado (personagem/cenário/objeto) não some sozinho
-        // quando o item da gaveta é excluído — sem isso ele vira um
-        // "fantasma" permanente em elements.json: nunca mais aparece em
-        // nenhuma UI (nada mais aponta pra ele), mas continua contando pra
-        // checagem de nome único do detector de diálogos e nas Estatísticas
-        // (bug real já visto em produção: personagem "teste" fantasma nas
-        // Estatísticas de outro projeto). Só remove se nenhum OUTRO item da
-        // gaveta ainda apontar pro mesmo elementId (setDrawerItemElement
-        // permite reatribuir o mesmo Element pra um item diferente).
-        if (elementsStore && !elementId.isEmpty()) {
-            bool stillReferenced = false;
-            for (const Drawer& d : projectModel->drawers()) {
-                for (const DrawerItem& di : d.items) {
-                    if (di.elementId == elementId) { stillReferenced = true; break; }
-                }
-                if (stillReferenced) break;
-            }
-            if (!stillReferenced) elementsStore->removeElement(elementId);
-        }
+        if (projectModel->purgeDrawerItem(itemId) && projectSaver) projectSaver->saveProject();
     });
 
     // ---- Vínculos: drag-to-create e clique numa linha ----
@@ -10259,6 +10281,7 @@ void MainWindow::positionExternalScrollBar()
     externalScrollBar->raise();
     // Penina Typist: a máquina passa na frente da barra.
     if (m_typist && m_typist->isVisible()) externalScrollBar->stackUnder(m_typist);
+    if (m_scriptOverlay && m_scriptOverlay->isVisible()) externalScrollBar->stackUnder(m_scriptOverlay);
     // externalScrollBar é filho de container, mesmo pai dos painéis flutuantes
     // (Pensário, RefMenu, Estatísticas...) — o raise() acima venceria o z-order
     // deles toda vez que o editor rolasse/redimensionasse (ex.: usuário rolando
@@ -11325,6 +11348,7 @@ void MainWindow::positionPageGlow()
         backgroundWidget->setSheetRect(sheet.isEmpty() || pageModeEnabled() ? QRect() : QRect(vp->mapTo(this, sheet.topLeft()), sheet.size()));
     syncDeskPages();
     if (m_typist) m_typist->sync();
+    if (m_scriptOverlay) m_scriptOverlay->sync();
 
     const QColor c = parseColor(Theme::pageShadowColor());
     if (!Theme::pageGlowEnabled() || c.alpha() == 0) {
@@ -12070,6 +12094,7 @@ void MainWindow::showCharacterSheet(const QString& itemId)
     if (wordCounter) wordCounter->setActiveSheetItem(itemId);
     // A ficha não é datilografada: a máquina do Typist sai de cena.
     if (m_typist) m_typist->setSuspended(true);
+    if (m_scriptOverlay) m_scriptOverlay->setSuspended(true);
     positionCharacterSheet();
     panel->show();
     panel->raise();
@@ -12092,6 +12117,7 @@ void MainWindow::hideCharacterSheet()
     if (characterSheetPanel && characterSheetPanel->isVisible())
         characterSheetPanel->hide();
     if (m_typist) m_typist->setSuspended(false);
+    if (m_scriptOverlay) m_scriptOverlay->setSuspended(false);
     // Contador volta ao escopo normal.
     if (wordCounter) wordCounter->setActiveSheetItem(QString());
     // Espelha o hide de showCharacterSheet() — sem isso a barra flutuante
@@ -12459,6 +12485,11 @@ void MainWindow::syncCriadorSources()
     s.spell = spellChecker;
     // Calendário do mundo: "+ novo evento neste dia" cria o evento na Timeline (fonte única).
     s.createEvent = [this](const QString& marker) { return ensureTimelinePanel()->promptWorldEvent(marker); };
+    s.setEventPlace = [this](const QString& eventId, const QString& placeId) { ensureTimelinePanel()->setEventPlace(eventId, placeId); };
+    s.saveProject = [this]() { if (projectSaver) projectSaver->saveProject(); };
+    s.renamed = [this](const QString& elementId, const QString& oldName, const QString& newName) {
+        offerProjectWideRename(elementId, oldName, newName);
+    };
     s.presence = m_presenceProvider;
     s.systems = construtorStore;   // Sistemas (04/12): o Construtor mora no Criador 3.0
     criadorWindow->setSources(s);

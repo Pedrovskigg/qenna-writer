@@ -48,6 +48,8 @@ public:
     // chamado pelo MainWindow ao excluir um Território no Criador de Mundos,
     // pra não deixar placeId órfão apontando pra um território inexistente.
     void clearPlaceReferences(const QString& territorioId);
+    // Criador de Mundos (14/12/2026): o "Onde" do evento escolhido na ficha. Vazio = sem lugar.
+    void setEventPlace(const QString& eventId, const QString& territorioId);
     void setElementsStore(ElementsStore* store);
     // Resolve o texto de um doc vinculado (capítulo/cena/gaveta) p/ a descrição.
     void setDocTextResolver(std::function<QString(const QString&)> resolver);

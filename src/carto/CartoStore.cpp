@@ -119,7 +119,7 @@ MapMeta Store::createMap(const QString& name, const QString& kind)
     m.id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     m.name = name;
     m.kind = kind;
-    m.file = (kind == QLatin1String("galaxy") ? QStringLiteral("mapas/%1.qgal") : QStringLiteral("mapas/%1.qmap")).arg(m.id);
+    m.file = (kind == QLatin1String("galaxy") ? QStringLiteral("mapas/%1.qgal") : kind == QLatin1String("real") ? QStringLiteral("mapas/%1.qreal") : QStringLiteral("mapas/%1.qmap")).arg(m.id);
     QDir(m_root).mkpath(QStringLiteral("mapas"));
     m_maps.append(m);
     m_activeId = m.id;

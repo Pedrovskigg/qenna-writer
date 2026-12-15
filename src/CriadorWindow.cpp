@@ -4,6 +4,8 @@
 #include "SystemKit.h"
 #include "CriadorGalaxy.h"
 #include "CriadorMap.h"
+#include "RealPanel.h"
+#include "RealWorld.h"
 #include "CriadorStrip.h"
 #include "CriadorTree.h"
 
@@ -15,9 +17,11 @@
 #include <QSet>
 #include <QSettings>
 #include <QShortcut>
+#include <QKeyEvent>
 #include <QSplitter>
 
 #include "FlowLayout.h"
+#include "BondTypes.h"
 #include "ProjectModel.h"
 #include "TerritorioStore.h"
 #include "Theme.h"
@@ -41,6 +45,7 @@
 #include <QLabel>
 #include <QLineEdit>
 #include <QListWidget>
+#include <QCompleter>
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
@@ -346,12 +351,27 @@ QFont serif(int px, bool bold = true)
 // Uma linha da lista, pintada (retrato, nome e subtítulo). Antes cada linha era um punhado de widgets: com 300
 // fichas a lista travava. O retrato só é feito quando a linha aparece.
 namespace {
-enum RowRole { RowName = Qt::UserRole + 1, RowSub, RowDim, RowFace };
+enum RowRole { RowName = Qt::UserRole + 1, RowSub, RowDim, RowFace, RowHead };   // RowHead: 1 = título do grupo, 2 = "Nenhum ainda."
 class RowPainter : public QStyledItemDelegate {
 public:
     RowPainter(QObject* parent, std::function<QPixmap(const QString&)> face, std::function<bool()> wide) : QStyledItemDelegate(parent), m_face(std::move(face)), m_wide(std::move(wide)) {}
     void paint(QPainter* p, const QStyleOptionViewItem& option, const QModelIndex& index) const override
     {
+        if (const int head = index.data(RowHead).toInt()) {
+            // os grupos da lista (Mundo real: "Do mundo real" / "Inventados")
+            if (!m_wide()) return;
+            QFont f = option.font;
+            f.setPixelSize(head == 1 ? 11 : 12);
+            f.setWeight(head == 1 ? QFont::DemiBold : QFont::Normal);
+            f.setItalic(head == 2);
+            p->save();
+            p->setFont(f);
+            p->setPen(tc(th().textMuted));
+            const QRect r = option.rect.adjusted(12, 0, -8, head == 1 ? -3 : 0);
+            p->drawText(r, (head == 1 ? Qt::AlignBottom : Qt::AlignVCenter) | Qt::AlignLeft | Qt::TextSingleLine, index.data(RowName).toString());
+            p->restore();
+            return;
+        }
         QStyledItemDelegate::paint(p, option, index);   // o fundo (seleção e mouse em cima) é do tema
         QPixmap face = index.data(RowFace).value<QPixmap>();
         if (face.isNull()) {
@@ -594,10 +614,15 @@ void CriadorWindow::buildUi()
     m_list->setSpacing(1);
     m_list->setUniformItemSizes(true);
     m_list->setItemDelegate(new RowPainter(m_list, [this](const QString& id) {
+        if (m_kind == K::Place && realMode()) if (const real::Item* it = realItem(id)) return realSwatch(*it, 32);
         const auto e = m_catalog.entry(m_kind, id);
         return e ? m_catalog.portrait(*e, 32, devicePixelRatioF(), m_year) : QPixmap();
     }, [this]() { return !m_collapsed; }));
+    // Ctrl/Shift+clique escolhem várias (pra mandar pra lixeira de uma vez); o clique simples abre a ficha
+    m_list->setSelectionMode(QAbstractItemView::ExtendedSelection);
     connect(m_list, &QListWidget::itemClicked, this, [this](QListWidgetItem* it) {
+        if (it->data(RowHead).toInt()) return;
+        if (QApplication::keyboardModifiers() & (Qt::ControlModifier | Qt::ShiftModifier)) return;
         m_selected = it->data(Qt::UserRole).toString();
         rebuildList();
         rebuildPage();
@@ -610,29 +635,55 @@ void CriadorWindow::buildUi()
     m_trashBtn->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
     connect(m_trashBtn, &QToolButton::clicked, this, &CriadorWindow::showTrashMenu);
     ll->addWidget(m_trashBtn);
-    // botão direito numa ficha própria: mandar pra lixeira (nada se apaga de vez)
+    // botão direito numa ficha: renomear, tirar do mapa (mundo real) e mandar pra lixeira (nada se apaga de vez).
+    // Com várias escolhidas (Ctrl/Shift+clique), o menu vale pra todas.
+    const auto chosen = [this]() {
+        QStringList ids;
+        for (QListWidgetItem* x : m_list->selectedItems())
+            if (!x->data(RowHead).toInt() && !x->data(Qt::UserRole).toString().isEmpty()) ids << x->data(Qt::UserRole).toString();
+        return ids;
+    };
+    const auto trashable = [](K kind) {
+        return WorldStore::isOwnKind(kind) || kind == K::System || kind == K::Place || kind == K::Character || kind == K::Item;
+    };
     m_list->setContextMenuPolicy(Qt::CustomContextMenu);
-    connect(m_list, &QListWidget::customContextMenuRequested, this, [this](const QPoint& pos) {
+    connect(m_list, &QListWidget::customContextMenuRequested, this, [this, chosen, trashable](const QPoint& pos) {
         QListWidgetItem* it = m_list->itemAt(pos);
-        if (!it || !(WorldStore::isOwnKind(m_kind) || m_kind == K::System)) return;
+        if (!it) return;
         const QString id = it->data(Qt::UserRole).toString();
+        if (id.isEmpty() || it->data(RowHead).toInt()) return;   // título de grupo
+        const K kind = m_kind;
+        QStringList ids = chosen();
+        if (!ids.contains(id)) {   // botão direito fora da seleção: vale só ela
+            m_list->clearSelection();
+            it->setSelected(true);
+            ids = QStringList{ id };
+        }
+        if (!WorldCatalog::canRename(kind) && !trashable(kind)) return;
         QMenu menu(m_list);
-        menu.addAction(tr("Mandar pra lixeira"), this, [this, id]() {
-            if (m_kind == K::System) {
-                if (auto* st = m_catalog.sources().systems) {
-                    if (m_selected == id) m_selected.clear();
-                    st->removeSystem(id);
-                    flash(tr("Foi pra lixeira. Dá pra trazer de volta pelo botão Lixeira, embaixo da lista."));
-                }
-                return;
-            }
-            if (auto* w = m_catalog.sources().world) {
-                if (m_selected == id) m_selected.clear();
-                w->trashEntity(id);
-                flash(tr("Foi pra lixeira. Dá pra trazer de volta pelo botão Lixeira, embaixo da lista."));
-            }
-        });
+        if (ids.size() == 1 && WorldCatalog::canRename(kind))
+            menu.addAction(tr("Renomear"), this, [this, id]() { m_selected = id; refreshAll(); focusName(); });
+        if (kind == K::Place && realMode()) {
+            QStringList onMap;
+            for (const QString& x : ids) if (realItem(x)) onMap << x;
+            if (!onMap.isEmpty())
+                menu.addAction(onMap.size() == 1 ? tr("Tirar do mapa") : tr("Tirar %n do mapa", nullptr, int(onMap.size())), this, [this, onMap]() {
+                    if (auto* rp = m_map ? m_map->realPanel() : nullptr) for (const QString& x : onMap) rp->removePlace(x);
+                });
+        }
+        if (trashable(kind)) {
+            menu.addSeparator();
+            menu.addAction(ids.size() == 1 ? tr("Mandar pra lixeira") : tr("Mandar %n pra lixeira", nullptr, int(ids.size())),
+                           this, [this, ids, kind]() { trashEntries(kind, ids); });
+        }
         menu.exec(m_list->viewport()->mapToGlobal(pos));
+    });
+    // Delete com a lista em foco: o mesmo "Mandar pra lixeira"
+    auto* del = new QShortcut(QKeySequence::Delete, m_list);
+    del->setContext(Qt::WidgetShortcut);
+    connect(del, &QShortcut::activated, this, [this, chosen, trashable]() {
+        const QStringList ids = chosen();
+        if (!ids.isEmpty() && trashable(m_kind)) trashEntries(m_kind, ids);
     });
     m_noMap = new QWidget(m_listPane);
     m_noMap->setObjectName(QStringLiteral("crNoMap"));
@@ -1192,10 +1243,10 @@ void CriadorWindow::rebuildView()
         m_famScroll->setVisible(has);
         m_famEmpty->setVisible(!has);
         const QString name = root.isEmpty() ? QString() : m_catalog.name(K::Character, root);
-        m_famEmpty->setText(root.isEmpty() ? tr("Ainda não há família ligada. Crie vínculos de família (pai, mãe, filho, cônjuge) nas fichas da gaveta e a árvore se monta sozinha.")
-                                           : tr("%1 ainda não tem família ligada. Crie vínculos de família na gaveta e a árvore se monta sozinha.").arg(name));
+        m_famEmpty->setText(root.isEmpty() ? tr("Ainda não há família ligada. Abra um personagem e use \"+ vínculo de família\" (pai, mãe, filho, cônjuge): a árvore se monta sozinha.")
+                                           : tr("%1 ainda não tem família ligada. Use \"+ vínculo de família\" na ficha e a árvore se monta sozinha.").arg(name));
         m_famSub->setText(root.isEmpty() ? QString()
-                                         : tr("A partir de <a href=\"go:%1\" style=\"color:%2;font-weight:600;\">%3</a>. Montada pelos vínculos da gaveta.")
+                                         : tr("A partir de <a href=\"go:%1\" style=\"color:%2;font-weight:600;\">%3</a>. Montada pelos vínculos de família.")
                                                .arg(WorldStore::ownerKey(K::Character, root), th().textPrimary, name.toHtmlEscaped()));
         return;
     }
@@ -1756,7 +1807,7 @@ QWidget* CriadorWindow::buildCalendarEditor()
         s->setFixedWidth(70);
         return s;
     };
-    const auto rowButtons = [this, commit](QHBoxLayout* rl, QWidget* parent, std::function<void(WorldStore::Calendar&, int)> move, std::function<void(WorldStore::Calendar&)> del) {
+    const auto rowButtons = [this, w, commit](QHBoxLayout* rl, QWidget* parent, std::function<void(WorldStore::Calendar&, int)> move, std::function<void(WorldStore::Calendar&)> del) {
         for (const auto& [text, d] : QList<QPair<QString, int>>{{QStringLiteral("↑"), -1}, {QStringLiteral("↓"), 1}}) {
             auto* b = new QToolButton(parent);
             b->setObjectName(QStringLiteral("crChipX"));
@@ -1768,7 +1819,11 @@ QWidget* CriadorWindow::buildCalendarEditor()
         auto* x = new QToolButton(parent);
         x->setObjectName(QStringLiteral("crChipX"));
         x->setText(QStringLiteral("×"));
-        connect(x, &QToolButton::clicked, this, [commit, del]() { commit(del); });
+        connect(x, &QToolButton::clicked, this, [this, w, commit, del]() {
+            const WorldStore::Calendar before = w->world().calendar;
+            pushUndo(tr("Linha do calendário tirada."), [w, before]() { w->setCalendar(before); });
+            commit(del);
+        });
         rl->addWidget(x);
     };
     const auto& cal = w->world().calendar;
@@ -1849,7 +1904,11 @@ QWidget* CriadorWindow::buildCalendarEditor()
         auto* x = new QToolButton(cell);
         x->setObjectName(QStringLiteral("crChipX"));
         x->setText(QStringLiteral("×"));
-        connect(x, &QToolButton::clicked, this, [commit, i]() { commit([&](WorldStore::Calendar& c) { if (c.weekdays.size() > 1 && i < c.weekdays.size()) c.weekdays.removeAt(i); }); });
+        connect(x, &QToolButton::clicked, this, [this, w, commit, i]() {
+            const WorldStore::Calendar before = w->world().calendar;
+            pushUndo(tr("Dia da semana tirado."), [w, before]() { w->setCalendar(before); });
+            commit([&](WorldStore::Calendar& c) { if (c.weekdays.size() > 1 && i < c.weekdays.size()) c.weekdays.removeAt(i); });
+        });
         cl->addWidget(e);
         cl->addWidget(x);
         wl->addWidget(cell);
@@ -2387,6 +2446,11 @@ void CriadorWindow::refreshTrashButton()
     if (auto* w = m_catalog.sources().world)
         for (const auto& t : w->trashedEntities()) if (t.kind == m_kind) ++trashed;
     if (m_kind == K::System && m_catalog.sources().systems) trashed = m_catalog.sources().systems->trashedSystems().size();
+    if (m_kind == K::Place && m_catalog.sources().places) trashed = m_catalog.sources().places->trashed().size();
+    if ((m_kind == K::Character || m_kind == K::Item) && m_catalog.sources().project) {
+        const QString type = m_kind == K::Character ? QStringLiteral("character") : QStringLiteral("object");
+        for (const auto& t : m_catalog.sources().project->trashedDrawerItems()) if (t.elementType == type) ++trashed;
+    }
     m_trashBtn->setVisible(trashed > 0 && !m_collapsed);
     m_trashBtn->setText(tr("Lixeira (%1)").arg(trashed));
     m_trashBtn->setToolTip(tr("Fichas mandadas pra lixeira. Clique pra restaurar."));
@@ -2401,6 +2465,31 @@ void CriadorWindow::showTrashMenu()
         for (const auto& sy : st->trashedSystems()) {
             const QString id = sy.id;
             menu.addAction(tr("Restaurar “%1”").arg(sy.name), this, [this, st, id]() { m_selected = id; st->restoreSystem(id); });
+        }
+        menu.exec(m_trashBtn->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
+        return;
+    }
+    if ((m_kind == K::Character || m_kind == K::Item) && m_catalog.sources().project) {
+        const QString type = m_kind == K::Character ? QStringLiteral("character") : QStringLiteral("object");
+        QMenu menu(m_trashBtn);
+        for (const auto& t : m_catalog.sources().project->trashedDrawerItems()) {
+            if (t.elementType != type) continue;
+            const QString id = t.id;
+            menu.addAction(tr("Restaurar “%1”").arg(t.title), this, [this, id]() {
+                if (m_catalog.restoreDrawerEntry(id)) { m_selected = id; refreshAll(); }
+            });
+        }
+        if (menu.isEmpty()) return;
+        menu.exec(m_trashBtn->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
+        return;
+    }
+    if (m_kind == K::Place) {
+        TerritorioStore* ps = m_catalog.sources().places;
+        if (!ps || ps->trashed().isEmpty()) return;
+        QMenu menu(m_trashBtn);
+        for (const auto& tr_ : ps->trashed()) {
+            const QString id = tr_.t.id;
+            menu.addAction(tr("Restaurar “%1”").arg(tr_.t.name), this, [this, ps, id]() { m_selected = id; ps->restoreTerritorio(id); });
         }
         menu.exec(m_trashBtn->mapToGlobal(QPoint(0, -menu.sizeHint().height())));
         return;
@@ -2458,13 +2547,39 @@ void CriadorWindow::rebuildList()
         rebuildTree();
         return;
     }
-    const auto all = m_catalog.entries(m_kind);
+    auto all = m_catalog.entries(m_kind);
     if (m_selected.isEmpty() && !all.isEmpty()) m_selected = all.first().id;
     const int keep = m_list->verticalScrollBar()->value();
     m_list->clear();
     const QString f = m_filter.trimmed();
-    for (const auto& e : all) {
+    // Mundo real (Lab): os lugares em dois grupos, os que vieram da Terra e os que a história inventou
+    const bool grouped = m_kind == K::Place && realMode();
+    m_list->setUniformItemSizes(!grouped);
+    int split = -1;
+    if (grouped) {
+        std::stable_partition(all.begin(), all.end(), [this](const WorldCatalog::Entry& e) { const real::Item* it = realItem(e.id); return it && it->isReal(); });
+        split = 0;
+        for (const auto& e : all) { const real::Item* it = realItem(e.id); if (it && it->isReal()) ++split; }
+    }
+    const auto groupRow = [&](const QString& text, int kind) {
+        auto* h = new QListWidgetItem(m_list);
+        h->setFlags(Qt::NoItemFlags);
+        h->setData(RowHead, kind);
+        h->setData(RowName, text);
+        h->setSizeHint(QSize(0, kind == 1 ? 28 : 24));
+    };
+    int shown = 0;
+    for (int n = 0; n < all.size(); ++n) {
+        const auto& e = all[n];
+        if (grouped && (n == 0 || n == split)) {
+            if (n == 0) {
+                groupRow(tr("Do mundo real"), 1);
+                if (split == 0 && f.isEmpty()) groupRow(tr("Nenhum ainda."), 2);
+            }
+            if (n == split) groupRow(tr("Inventados"), 1);
+        }
         if (!f.isEmpty() && !e.name.contains(f, Qt::CaseInsensitive)) continue;
+        ++shown;
         auto* item = new QListWidgetItem(m_list);
         item->setData(Qt::UserRole, e.id);
         item->setToolTip(e.name);
@@ -2482,12 +2597,22 @@ void CriadorWindow::rebuildList()
             subText = (since && m_year < *since ? tr("surge em %1 · %2").arg(*since) : tr("até %1 · %2").arg(m_catalog.systemUntil(e.id).value_or(0))).arg(e.subtitle);
             dim = true;
         }
+        if (grouped) if (const real::Item* rit = realItem(e.id)) subText = real::Facts::kindLine(*rit);
         item->setData(RowName, e.name);
         item->setData(RowSub, subText);
         item->setData(RowDim, dim);
         item->setSizeHint(QSize(0, 46));
         if (e.id == m_selected) item->setSelected(true);
     }
+    if (grouped && all.isEmpty()) {   // mundo vazio: os dois grupos, vazios
+        groupRow(tr("Do mundo real"), 1);
+        groupRow(tr("Nenhum ainda."), 2);
+    }
+    if (grouped && split == all.size()) {   // nada inventado ainda
+        groupRow(tr("Inventados"), 1);
+        if (f.isEmpty()) groupRow(tr("Nenhum ainda."), 2);
+    }
+    Q_UNUSED(shown);
     m_list->verticalScrollBar()->setValue(keep);
 }
 
@@ -2505,10 +2630,13 @@ void CriadorWindow::rebuildPage()
     } else {
         page = new QWidget;
         auto* l = new QVBoxLayout(page);
-        auto* msg = new QLabel(WorldCatalog::canCreate(m_kind)
-                                   ? tr("Nada aqui ainda. Clique em \"+ Novo\" pra criar.")
-                                   : (m_kind == K::Event ? tr("Os eventos vêm da Timeline. Crie um lá e ele aparece aqui.")
-                                                         : tr("Esses nascem nas gavetas. Crie lá e eles aparecem aqui.")),
+        auto* msg = new QLabel(m_kind == K::Place && realMode()
+                                   ? tr("Mundo vazio. Clique em \"+ Novo\" pra trazer um lugar real do mapa, desenhar um território ou marcar um lugar inventado.")
+                               : m_kind == K::Event
+                                   ? tr("Nenhum evento ainda. Clique em \"+ Novo\" pra criar: ele entra na Timeline também.")
+                               : (m_kind == K::Character || m_kind == K::Item)
+                                   ? tr("Nada aqui ainda. Clique em \"+ Novo\" pra criar: a ficha aparece na gaveta também.")
+                                   : tr("Nada aqui ainda. Clique em \"+ Novo\" pra criar."),
                                page);
         msg->setObjectName(QStringLiteral("crEmpty"));
         msg->setWordWrap(true);
@@ -2575,15 +2703,80 @@ void CriadorWindow::createNew()
         else openNovo(m_newCat);
         return;
     }
-    const QString base = tr("Nova ficha");
-    const QString id = m_catalog.create(m_kind, base);
+    if (m_kind == K::Place && realMode()) { realNewMenu(); return; }   // com a Terra de verdade: como o lugar entra
+    createPlain();
+}
+
+void CriadorWindow::createPlain()
+{
+    QString base = m_kind == K::Character ? tr("Novo personagem")
+                 : m_kind == K::Item ? tr("Novo objeto")
+                 : tr("Nova ficha");
+    // nada de dois "Novo personagem" iguais na lista
+    if (!m_catalog.nameTaken(m_kind, base, QString()).isEmpty()) {
+        int n = 2;
+        while (!m_catalog.nameTaken(m_kind, QStringLiteral("%1 %2").arg(base).arg(n), QString()).isEmpty()) ++n;
+        base = QStringLiteral("%1 %2").arg(base).arg(n);
+    }
+    const QString id = m_catalog.create(m_kind, base);   // evento: abre a janela da Timeline
     if (id.isEmpty()) return;
     m_selected = id;
     refreshAll();
-    if (auto* edit = m_scroll->widget() ? m_scroll->widget()->findChild<QLineEdit*>(QStringLiteral("crNameEdit")) : nullptr) {
-        edit->setFocus();
-        edit->selectAll();
+    focusName();
+}
+
+void CriadorWindow::trashEntries(K kind, const QStringList& ids)
+{
+    QStringList done, names;
+    for (const QString& id : ids) {
+        const QString name = m_catalog.name(kind, id);
+        bool ok = false;
+        if (kind == K::System) { if (auto* st = m_catalog.sources().systems) ok = st->removeSystem(id); }
+        else if (kind == K::Place) { if (auto* ps = m_catalog.sources().places) ok = ps->trashTerritorio(id); }
+        else if (kind == K::Character || kind == K::Item) ok = m_catalog.trashDrawerEntry(id);
+        else if (auto* w = m_catalog.sources().world) { w->trashEntity(id); ok = true; }
+        if (!ok) continue;
+        done << id;
+        names << name;
+        if (m_selected == id) m_selected.clear();
     }
+    if (done.isEmpty()) return;
+    const QString msg = done.size() == 1 ? tr("“%1” foi pra lixeira.").arg(names.first())
+                                         : tr("%n fichas foram pra lixeira.", nullptr, int(done.size()));
+    pushUndo(msg, [this, kind, done]() {
+        for (const QString& id : done) {
+            if (kind == K::System) { if (auto* st = m_catalog.sources().systems) st->restoreSystem(id); }
+            else if (kind == K::Place) { if (auto* ps = m_catalog.sources().places) ps->restoreTerritorio(id); }
+            else if (kind == K::Character || kind == K::Item) m_catalog.restoreDrawerEntry(id);
+            else if (auto* w = m_catalog.sources().world) w->restoreEntity(id);
+        }
+        if (done.size() == 1) m_selected = done.first();
+        refreshAll();
+    });
+    refreshAll();
+}
+
+void CriadorWindow::pushUndo(const QString& msg, std::function<void()> undo)
+{
+    m_fichaUndo.append({ msg, std::move(undo) });
+    if (m_fichaUndo.size() > 50) m_fichaUndo.removeFirst();
+    flash(msg, tr("Desfazer"), [this]() { undoFicha(); });
+}
+
+bool CriadorWindow::undoFicha()
+{
+    if (m_fichaUndo.isEmpty()) return false;
+    const UndoStep st = m_fichaUndo.takeLast();
+    if (st.fn) st.fn();
+    flash(tr("Desfeito."));
+    return true;
+}
+
+void CriadorWindow::keyPressEvent(QKeyEvent* event)
+{
+    // chega aqui quando ninguém de dentro quis a tecla (as caixas de texto desfazem o próprio texto)
+    if (event->matches(QKeySequence::Undo) && undoFicha()) { event->accept(); return; }
+    QWidget::keyPressEvent(event);
 }
 
 // ================================================================ ficha
@@ -2713,8 +2906,12 @@ QWidget* CriadorWindow::buildField(const WorldCatalog::Entry& e, const FieldDef&
         else for (const auto& x : v.toArray()) ids << x.toString();
         for (const QString& id : ids) {
             if (!m_catalog.entry(def.target, id)) continue;
-            fl->addWidget(chip(WorldStore::ownerKey(def.target, id), {}, [w, owner, def, id]() {
+            fl->addWidget(chip(WorldStore::ownerKey(def.target, id), {}, [this, w, owner, def, id]() {
                 if (!w) return;
+                const QJsonValue before = w->field(owner, def.key);
+                pushUndo(tr("Ligação com “%1” tirada.").arg(m_catalog.name(def.target, id)), [w, owner, def, before]() {
+                    w->setField(owner, def.key, before);
+                });
                 if (def.type == FieldType::Link) { w->setField(owner, def.key, QJsonValue()); return; }
                 QJsonArray a = w->field(owner, def.key).toArray();
                 for (int i = a.size() - 1; i >= 0; --i) if (a[i].toString() == id) a.removeAt(i);
@@ -2782,7 +2979,9 @@ QWidget* CriadorWindow::buildField(const WorldCatalog::Entry& e, const FieldDef&
             x->setText(QStringLiteral("×"));
             x->setToolTip(tr("Remover"));
             x->setVisible(false);
-            connect(x, &QToolButton::clicked, this, [w, owner, def, i]() {
+            connect(x, &QToolButton::clicked, this, [this, w, owner, def, i]() {
+                const QJsonValue before = w->field(owner, def.key);
+                pushUndo(tr("Período tirado."), [w, owner, def, before]() { w->setField(owner, def.key, before); });
                 auto l = readReign(w->field(owner, def.key));
                 if (i < l.size()) l.removeAt(i);
                 w->setField(owner, def.key, writeReign(l));
@@ -2832,49 +3031,191 @@ QWidget* CriadorWindow::buildField(const WorldCatalog::Entry& e, const FieldDef&
         // Mora no dono original (fonte única): só mostra, com o caminho de volta.
         if (e.kind == K::System) return buildSystemField(e, def.key);
         if (e.kind == K::Place && def.key == QStringLiteral("population")) return buildPopulation(e.id);
-        if (e.kind == K::Place && (def.key == QStringLiteral("population") || def.key == QStringLiteral("climate"))) {
-            QString val = m_catalog.placeProfile(e.id, def.key);
-            if (def.key == QStringLiteral("population")) {
-                QString digits;
-                for (QChar c : val) if (c.isDigit()) digits += c;
-                if (!digits.isEmpty() && digits.size() == val.trimmed().remove(QLatin1Char('.')).remove(QLatin1Char(' ')).size())
-                    val = fmtNumber(digits.toLongLong());
+        // Campos da ficha do território (fonte única: TerritorioStore). Antes só se mexia
+        // na janela do território; o Criador agora edita direto (14/12/2026).
+        if (e.kind == K::Place) {
+            static const QStringList profileKeys{QStringLiteral("climate"), QStringLiteral("government"), QStringLiteral("leadership"),
+                                                 QStringLiteral("cultures"), QStringLiteral("economy"), QStringLiteral("military")};
+            if (!profileKeys.contains(def.key)) return nullptr;
+            TerritorioStore* places = m_catalog.sources().places;
+            if (!places || places->isProvisional(e.id)) {
+                // astro só clicado: a primeira letra o faria virar lugar; deixa a escrita pra quando ele existir
+                if (!places) return nullptr;
             }
-            auto* l = new QLabel(val.isEmpty() ? QStringLiteral("—") : val);
-            l->setObjectName(QStringLiteral("crValue"));
-            l->setWordWrap(true);
-            l->setToolTip(tr("Vem da ficha do território"));
-            return l;
+            auto* ed = new QLineEdit(m_catalog.placeProfile(e.id, def.key));
+            ed->setObjectName(QStringLiteral("crText"));
+            ed->setPlaceholderText(QStringLiteral("—"));
+            const QString id = e.id, key = def.key;
+            connect(ed, &QLineEdit::editingFinished, this, [this, ed, id, key]() {
+                TerritorioStore* st = m_catalog.sources().places;
+                if (!st || st->territorio(id) == nullptr) return;
+                const QString val = ed->text().trimmed();
+                if (val == m_catalog.placeProfile(id, key)) return;
+                if (st->isProvisional(id)) st->promote(id);
+                st->setProfileValue(id, key, val);
+            });
+            return ed;
         }
-        if (e.kind == K::Character && def.key == QStringLiteral("origin")) {
-            const QString o = m_catalog.characterOrigin(e.id);
-            if (!o.isEmpty() && m_catalog.entry(K::Place, o)) return chip(WorldStore::ownerKey(K::Place, o), {}, {});
-            auto* l = new QLabel(QStringLiteral("—"));
-            l->setObjectName(QStringLiteral("crValue"));
-            l->setToolTip(tr("A origem se escolhe na ficha da gaveta"));
-            return l;
+        // Onde o personagem nasceu e onde ele está agora: guardados no item da gaveta
+        // (o mesmo que as Estatísticas usam), escolhidos aqui entre os Lugares.
+        if (e.kind == K::Character && (def.key == QStringLiteral("origin") || def.key == QStringLiteral("current"))) {
+            ProjectModel* pm = m_catalog.sources().project;
+            const DrawerItem* it = pm ? pm->findDrawerItem(e.id) : nullptr;
+            if (!it) return nullptr;
+            const bool origin = def.key == QStringLiteral("origin");
+            const QString cur = origin ? it->origemTerritorioId : it->localAtualTerritorioId;
+            const QString itemId = e.id;
+            const auto set = [this, itemId, origin](const QString& placeId) {
+                ProjectModel* m = m_catalog.sources().project;
+                const DrawerItem* i = m ? m->findDrawerItem(itemId) : nullptr;
+                if (!i) return;
+                m->updateDrawerItemTerritorios(itemId, origin ? placeId : i->origemTerritorioId,
+                                               origin ? i->localAtualTerritorioId : placeId);
+                if (m_catalog.sources().saveProject) m_catalog.sources().saveProject();
+            };
+            auto* box = new QWidget;
+            auto* fl = new FlowLayout(box, 12);
+            if (!cur.isEmpty() && m_catalog.entry(K::Place, cur))
+                fl->addWidget(chip(WorldStore::ownerKey(K::Place, cur), {}, [this, set, cur]() {
+                    pushUndo(tr("Ligação com “%1” tirada.").arg(m_catalog.name(K::Place, cur)), [set, cur]() { set(cur); });
+                    set(QString());
+                }));
+            else
+                fl->addWidget(addButton(tr("+ escolher lugar"), K::Place, set));
+            return box;
         }
+        // Como o personagem está (morto, ferido, preso...): o mesmo estado das Estatísticas.
+        if (e.kind == K::Character && def.key == QStringLiteral("status")) {
+            ProjectModel* pm = m_catalog.sources().project;
+            const DrawerItem* it = pm ? pm->findDrawerItem(e.id) : nullptr;
+            if (!it) return nullptr;
+            auto* ed = new QLineEdit(it->charStatus);
+            ed->setObjectName(QStringLiteral("crText"));
+            ed->setPlaceholderText(QStringLiteral("—"));
+            const QStringList presets{tr("Morto"), tr("Desaparecido"), tr("Ferido"), tr("Curado"), tr("Apaixonado"), tr("Raivoso"),
+                                      tr("Feliz"), tr("Triste"), tr("Confuso"), tr("Traído"), tr("Com medo"), tr("Em fuga"),
+                                      tr("Preso"), tr("Transformado"), tr("Aliviado"), tr("Perdido")};
+            auto* comp = new QCompleter(presets, ed);
+            comp->setCaseSensitivity(Qt::CaseInsensitive);
+            comp->setCompletionMode(QCompleter::UnfilteredPopupCompletion);
+            ed->setCompleter(comp);
+            ed->setToolTip(tr("Como o personagem está agora. É o mesmo estado das Estatísticas."));
+            const QString itemId = e.id;
+            connect(ed, &QLineEdit::editingFinished, this, [this, ed, itemId]() {
+                ProjectModel* m = m_catalog.sources().project;
+                const DrawerItem* i = m ? m->findDrawerItem(itemId) : nullptr;
+                if (!i || i->charStatus == ed->text().trimmed()) return;
+                m->updateDrawerItemConsistency(itemId, ed->text().trimmed(), i->charStatusDetail, i->charLocation);
+                if (m_catalog.sources().saveProject) m_catalog.sources().saveProject();
+            });
+            return ed;
+        }
+        // Família: os vínculos moram na gaveta (os mesmos do quadro de vínculos). Daqui dá pra
+        // criar e desfazer; "Pai de A = B" fica gravado com a direção, sem depender de palpite.
         if (e.kind == K::Character && def.key == QStringLiteral("parents")) {
             auto* box = new QWidget;
             auto* fl = new FlowLayout(box, 12);
             const auto bonds = m_catalog.familyBonds(e.id);
-            for (const auto& b : bonds)
-                if (m_catalog.entry(K::Character, b.otherId))
-                    fl->addWidget(chip(WorldStore::ownerKey(K::Character, b.otherId), b.role, {}));
-            if (bonds.isEmpty()) {
-                auto* l = new QLabel(tr("Nenhum vínculo de família ainda (os vínculos se criam na gaveta)"), box);
-                l->setObjectName(QStringLiteral("crMuted"));
+            for (const auto& b : bonds) {
+                if (!m_catalog.entry(K::Character, b.otherId)) continue;
+                const QString bondId = b.bondId;
+                const QString otherName = m_catalog.name(K::Character, b.otherId);
+                fl->addWidget(chip(WorldStore::ownerKey(K::Character, b.otherId), b.role, [this, bondId, otherName]() {
+                    ProjectModel* pm = m_catalog.sources().project;
+                    if (!pm) return;
+                    for (const auto& cb : pm->characterBonds())
+                        if (cb.id == bondId) {
+                            const CharacterBond keep = cb;
+                            pushUndo(tr("Vínculo com “%1” tirado.").arg(otherName), [this, keep]() {
+                                if (ProjectModel* m = m_catalog.sources().project) m->restoreCharacterBond(keep);
+                                if (m_catalog.sources().saveProject) m_catalog.sources().saveProject();
+                            });
+                            break;
+                        }
+                    if (ProjectModel* m = m_catalog.sources().project) m->removeCharacterBond(bondId);
+                    if (m_catalog.sources().saveProject) m_catalog.sources().saveProject();
+                }));
+            }
+            auto* add = new QToolButton(box);
+            add->setObjectName(QStringLiteral("crAdd"));
+            add->setText(bonds.isEmpty() ? tr("+ vínculo de família") : QStringLiteral("+"));
+            add->setCursor(Qt::PointingHandCursor);
+            const QString me = e.id;
+            connect(add, &QToolButton::clicked, this, [this, add, me]() {
+                ProjectModel* m = m_catalog.sources().project;
+                QString drawerKey;
+                if (!m || !m->findDrawerItem(me, &drawerKey)) return;
+                QMenu menu(add);
+                const auto people = m_catalog.entries(K::Character);
+                const qreal dpr = devicePixelRatioF();
+                // tipo gravado (pt-BR, como na gaveta) → quem é o pai/mãe do laço (vazio = não é laço de pai e filho)
+                struct Kind { const char* raw; bool otherIsParent; bool parentChild; };
+                static const Kind kinds[] = {{"Pai", true, true}, {"Mãe", true, true}, {"Filho", false, true}, {"Filha", false, true},
+                                             {"Irmão", false, false}, {"Irmã", false, false}, {"Cônjuge", false, false},
+                                             {"Avô", false, false}, {"Avó", false, false}, {"Tio", false, false}, {"Tia", false, false},
+                                             {"Primo", false, false}, {"Prima", false, false}};
+                for (const auto& k : kinds) {
+                    const QString raw = QString::fromUtf8(k.raw);
+                    QMenu* sub = menu.addMenu(BondTypes::displayName(raw));
+                    int n = 0;
+                    for (const auto& o : people) {
+                        if (o.id == me) continue;
+                        ++n;
+                        auto* a = sub->addAction(QIcon(m_catalog.portrait(o, 18, dpr, m_year)), o.name);
+                        const QString other = o.id;
+                        const bool pc = k.parentChild, otherParent = k.otherIsParent;
+                        connect(a, &QAction::triggered, this, [this, drawerKey, me, other, raw, pc, otherParent]() {
+                            ProjectModel* pm = m_catalog.sources().project;
+                            if (!pm) return;
+                            // a gaveta guarda um vínculo só por par: se já existe ("Amigo"), ele vira o novo tipo
+                            const CharacterBond* old = nullptr;
+                            for (const auto& b : pm->characterBondsForItem(me))
+                                if (b.fromItemId == other || b.toItemId == other) { old = pm->findCharacterBond(b.id); break; }
+                            QString id;
+                            if (old) {
+                                id = old->id;
+                                const QString was = BondTypes::displayName(old->type);
+                                if (old->type != raw) {
+                                    pm->updateCharacterBond(id, raw, old->description, old->color);
+                                    flash(tr("Os dois já tinham um vínculo (%1). Agora é %2.").arg(was, BondTypes::displayName(raw)));
+                                }
+                            } else {
+                                id = pm->addCharacterBond(drawerKey, me, other, raw, QString(), BondTypes::defaultColor());
+                            }
+                            if (pc && !id.isEmpty()) m_catalog.setParentOf(id, otherParent ? other : me);
+                            if (m_catalog.sources().saveProject) m_catalog.sources().saveProject();
+                        });
+                    }
+                    if (n == 0) sub->addAction(tr("Nenhum outro personagem ainda"))->setEnabled(false);
+                }
+                menu.exec(add->mapToGlobal(QPoint(0, add->height())));
+            });
+            fl->addWidget(add);
+            return box;
+        }
+        // Onde o evento aconteceu: o lugar mora no evento da Timeline (fonte única).
+        if (e.kind == K::Event && def.key == QStringLiteral("place")) {
+            const QString p = m_catalog.eventPlace(e.id);
+            const QString evId = e.id;
+            const auto set = [this, evId](const QString& placeId) {
+                if (m_catalog.sources().setEventPlace) m_catalog.sources().setEventPlace(evId, placeId);
+                scheduleRefresh();
+            };
+            auto* box = new QWidget;
+            auto* fl = new FlowLayout(box, 12);
+            if (!p.isEmpty() && m_catalog.entry(K::Place, p))
+                fl->addWidget(chip(WorldStore::ownerKey(K::Place, p), {}, [this, set, p]() {
+                    pushUndo(tr("Ligação com “%1” tirada.").arg(m_catalog.name(K::Place, p)), [set, p]() { set(p); });
+                    set(QString());
+                }));
+            else if (m_catalog.sources().setEventPlace)
+                fl->addWidget(addButton(tr("+ escolher lugar"), K::Place, set));
+            else {
+                auto* l = new QLabel(QStringLiteral("—"));
+                l->setObjectName(QStringLiteral("crValue"));
                 fl->addWidget(l);
             }
             return box;
-        }
-        if (e.kind == K::Event && def.key == QStringLiteral("place")) {
-            const QString p = m_catalog.eventPlace(e.id);
-            if (!p.isEmpty() && m_catalog.entry(K::Place, p)) return chip(WorldStore::ownerKey(K::Place, p), {}, {});
-            auto* l = new QLabel(QStringLiteral("—"));
-            l->setObjectName(QStringLiteral("crValue"));
-            l->setToolTip(tr("O lugar do evento se escolhe na Timeline"));
-            return l;
         }
         return nullptr;
     }
@@ -2987,7 +3328,7 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
     auto* tl = new QVBoxLayout(texts);
     tl->setContentsMargins(0, 0, 0, 0);
     tl->setSpacing(3);
-    const bool renamable = WorldCatalog::canCreate(e.kind);
+    const bool renamable = WorldCatalog::canRename(e.kind);
     if (renamable) {
         auto* name = new QLineEdit(e.name, texts);
         name->setObjectName(QStringLiteral("crNameEdit"));
@@ -3001,8 +3342,15 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
             if (WorldStore::isOwnKind(kind)) { if (auto* w = m_catalog.sources().world) w->renameEntity(id, t); }
             else if (kind == K::Place) { if (auto* p = m_catalog.sources().places) p->updateTerritorio(id, t); }
             else if (kind == K::System) { if (auto* st = m_catalog.sources().systems) st->renameSystem(id, t); }
+            else if (kind == K::Character || kind == K::Item) m_catalog.renameDrawerEntry(id, t);
+            // nome repetido: avisa e deixa (lugar pode repetir de verdade: o estado e a cidade de São Paulo)
+            if (kind != K::Place && !m_catalog.nameTaken(kind, t, id).isEmpty())
+                flash(kind == K::Character || kind == K::Item
+                          ? tr("Já existe outro “%1”. O Qenna acha os dois pelo nome no texto, então vale diferenciar (um sobrenome, um apelido).").arg(t)
+                          : tr("Já existe outra ficha chamada “%1” aqui.").arg(t));
         });
         tl->addWidget(name);
+        if (QWidget* rn = buildRealName(e)) tl->addWidget(rn);   // o nome real guardado embaixo do da história
     } else {
         auto* name = new QLabel(e.name, texts);
         name->setObjectName(QStringLiteral("crName"));
@@ -3018,9 +3366,17 @@ QWidget* CriadorWindow::buildHeader(const WorldCatalog::Entry& e)
     sl->addWidget(kindIcon);
     QString sub = WorldCatalog::kindSingular(e.kind);
     if (!e.subtitle.isEmpty()) sub += QStringLiteral("   ") + e.subtitle;
+    const real::Item* rit = e.kind == K::Place ? realItem(e.id) : nullptr;
+    if (rit) sub = real::Facts::kindLine(*rit);
     auto* subL = new QLabel(sub, subRow);
     subL->setObjectName(QStringLiteral("crSub"));
     sl->addWidget(subL);
+    if (rit && rit->isReal() && e.name.trimmed() != rit->realName) {
+        // a etiqueta do Lab: "real: São Paulo"
+        auto* tag = new QLabel(tr("real: %1").arg(rit->realName), subRow);
+        tag->setStyleSheet(QStringLiteral("color:%1;font-size:12px;font-weight:600;background:transparent;").arg(Theme::accentInfo()));
+        sl->addWidget(tag);
+    }
     if (e.kind == K::Character && !e.drawerKey.isEmpty()) {
         auto* open = new QToolButton(subRow);
         open->setObjectName(QStringLiteral("crAdd"));
@@ -3088,6 +3444,18 @@ CriadorMap* CriadorWindow::ensureMap()
         m_map->hide();
         connect(m_map, &CriadorMap::placeClicked, this, [this](const QString& pid) { navigate(WorldStore::ownerKey(K::Place, pid)); });
         connect(m_map, &CriadorMap::expandRequested, this, [this]() { setView(QStringLiteral("mapa")); });
+        connect(m_map, &CriadorMap::realChanged, this, &CriadorWindow::scheduleRefresh);
+        // desfazer um lugar trazido pro mapa: a ficha só sai junto se nada no projeto a usa
+        m_map->placeInUse = [this](const QString& pid) {
+            const QString key = WorldStore::ownerKey(K::Place, pid);
+            if (auto* w = m_catalog.sources().world; w && !w->fields(key).isEmpty()) return true;
+            if (!m_catalog.backlinks(key).isEmpty()) return true;
+            if (auto* pm = m_catalog.sources().project)
+                for (const auto& d : pm->drawers())
+                    for (const auto& it : d.items)
+                        if (it.origemTerritorioId == pid || it.localAtualTerritorioId == pid) return true;
+            return false;
+        };
         connect(m_map, &CriadorMap::loaded, this, [this]() {
             if (m_galaxyOn) return;
             if (m_map->available() != m_minimapOn) rebuildPage();
@@ -3372,6 +3740,7 @@ void CriadorWindow::buildCartoPage()
     full->setCursor(Qt::PointingHandCursor);
     connect(full, &QToolButton::clicked, this, [this]() { emit openOnMapRequested(m_mapFocus); });
     auto* eye = new QToolButton(m_cartoBtns);
+    m_cartoEye = eye;
     eye->setObjectName(QStringLiteral("crCartoBtn"));
     eye->setText(tr("Vista"));
     eye->setIcon(CriadorMap::glyph(QStringLiteral("eye"), ic, dpr));
@@ -3413,8 +3782,8 @@ void CriadorWindow::enterCarto()
             layoutCarto();
             if (m_map) m_map->focusPlace(m_mapFocus, QString(), false);
         });
-        // o mapa vai junto
-        if (m_map) { m_map->setParent(m_cartoMapHost); m_map->show(); m_map->lower(); }
+        // o mapa vai junto (o mundo real ganha as ferramentas dele)
+        if (m_map) { m_map->setParent(m_cartoMapHost); m_map->show(); m_map->lower(); m_map->setDesk(true); }
         style()->unpolish(m_nav);
         style()->polish(m_nav);
     }
@@ -3440,6 +3809,7 @@ void CriadorWindow::leaveCarto()
     style()->polish(m_nav);
     m_leftSplit->show();
     if (m_map) {
+        m_map->setDesk(false);
         m_map->setCover(0);   // no minimapa nada flutua por cima
         m_map->setParent(m_mapBody);
         m_mapBody->layout()->addWidget(m_map);
@@ -3462,13 +3832,17 @@ void CriadorWindow::layoutCarto()
     m_navShut->adjustSize();
     m_navShut->move(m_navHidden ? 10 : navW + 18, 10);
     m_navShut->raise();
+    // Mundo real: as ferramentas são as dele (no mapa, depois da lista); as do mapa de fantasia e o olho saem
+    const bool real = realMode();
+    m_cartoBar->setVisible(!real);
+    if (m_cartoEye) m_cartoEye->setVisible(!real);
     m_cartoBar->adjustSize();
     m_cartoBar->move(qMax(m_navHidden ? 50 : navW + 60, r.width() - m_cartoBar->width() - 12), 10);
     m_cartoBar->raise();
     m_cartoBtns->adjustSize();
     m_cartoBtns->move(m_navHidden ? 10 : navW + 18, r.height() - m_cartoBtns->height() - 12);
     m_cartoBtns->raise();
-    if (m_map) m_map->setCover(m_navHidden ? 0 : navW + 14);
+    if (m_map) m_map->setCover(real ? m_navShut->geometry().right() + 8 : m_navHidden ? 0 : navW + 14);
 }
 
 std::optional<QString> CriadorWindow::mapPlaceFor(const WorldCatalog::Entry& e)
@@ -3509,6 +3883,7 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
     if (m_galaxyOn && !m_pageIn) vl->addWidget(buildGalaxyTitle(e));   // na Página, o título já está por cima do planeta
     for (const auto& a : m_catalog.alerts())
         if (a.keys.contains(e.key()) && !m_catalog.isIgnored(a)) vl->addWidget(buildAlertCard(a, true));
+    if (QWidget* rf = buildRealFacts(e)) vl->addWidget(rf);   // o que o mapa da Terra sabe do lugar
     const auto astroKind = m_galaxy->kindOf(astro);
     if (isMapOnly(e)) {
         vl->addWidget(buildMapOnly(astro));

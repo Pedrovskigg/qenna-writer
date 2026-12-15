@@ -1,4 +1,6 @@
 #include "LousaPanel.h"
+
+#include <QTextDocumentFragment>
 #include "SheetDialogs.h"
 #include "ColorPopover.h"
 
@@ -3599,6 +3601,31 @@ void LousaPanel::showEvent(QShowEvent* event)
     });
 }
 
+// Ficha (formulário) como texto do card: só os campos preenchidos, pra um card
+// pequeno não virar uma coluna de rótulos vazios. Sem nada preenchido = vazio.
+static QString sheetHtmlForCard(const CharacterSheet& sheet)
+{
+    CharacterSheet filled = sheet;
+    filled.fields.clear();
+    for (const SheetField& f : sheet.fields) {
+        const QString plain = f.kind == QStringLiteral("data")
+            ? f.value : QTextDocumentFragment::fromHtml(f.value).toPlainText();
+        if (!plain.trimmed().isEmpty()) filled.fields.append(f);
+    }
+    return filled.fields.isEmpty() ? QString()
+                                   : ProjectModel::characterSheetToHtml(filled, QString(), QString(), QString());
+}
+
+// O texto de um documento de gaveta pro card: a ficha, se for ficha (15/12: o card
+// de personagem lia o texto livre antigo e vinha vazio com a ficha preenchida).
+QString LousaPanel::linkedItemHtml(const DrawerItem* di) const
+{
+    if (di->isSheet) return sheetHtmlForCard(di->sheet);
+    QString html = htmlFor(DocCache::itemKey(di->id));
+    if (html.isEmpty()) html = di->html;
+    return html;
+}
+
 void LousaPanel::refreshDocCards()
 {
     if (!m_scene || !m_projectModel) return;
@@ -3608,8 +3635,7 @@ void LousaPanel::refreshDocCards()
             QString drawerKey;
             const DrawerItem* di = m_projectModel->findDrawerItem(d.linkedItemId, &drawerKey);
             if (!di) { item->setLinkedMeta(tr("Documento não encontrado"), QString()); continue; }
-            QString html = htmlFor(DocCache::itemKey(di->id));
-            if (html.isEmpty()) html = di->html;
+            const QString html = linkedItemHtml(di);
             item->setLinkedHtml(html);
             item->setLinkedTitle(di->title);
             const Drawer* dr = m_projectModel->findDrawer(drawerKey);
@@ -3617,9 +3643,7 @@ void LousaPanel::refreshDocCards()
         } else if (d.type == QStringLiteral("character")) {
             const DrawerItem* di = m_projectModel->findDrawerItem(d.linkedItemId);
             if (!di) continue;
-            QString html = htmlFor(DocCache::itemKey(di->id));
-            if (html.isEmpty()) html = di->html;
-            item->setLinkedHtml(html);
+            item->setLinkedHtml(linkedItemHtml(di));
             item->setLinkedTitle(di->title);
             if (m_elementsStore && !di->elementId.isEmpty()) {
                 if (const Element* el = m_elementsStore->findElement(di->elementId)) {

@@ -1011,6 +1011,116 @@ bool ProjectModel::removeDrawerItem(const QString& itemId) {
     return false;
 }
 
+QList<ProjectModel::TrashedItem> ProjectModel::trashedDrawerItems() const
+{
+    QList<TrashedItem> out;
+    for (const auto& v : m_dataExtras.value(QStringLiteral("drawerTrash")).toArray()) {
+        const QJsonObject o = v.toObject();
+        const QJsonObject it = o.value(QStringLiteral("item")).toObject();
+        TrashedItem t;
+        t.id = it.value(QStringLiteral("id")).toString();
+        t.title = it.value(QStringLiteral("title")).toString();
+        t.elementType = it.value(QStringLiteral("elementType")).toString();
+        t.drawerKey = o.value(QStringLiteral("drawerKey")).toString();
+        t.role = it.value(QStringLiteral("role")).toString();
+        t.isSheet = it.value(QStringLiteral("isSheet")).toBool();
+        t.image = o.value(QStringLiteral("extra")).toObject().value(QStringLiteral("element")).toObject()
+                      .value(QStringLiteral("image")).toString();
+        t.trashedAt = o.value(QStringLiteral("trashedAt")).toVariant().toLongLong();
+        if (!t.id.isEmpty()) out.append(t);
+    }
+    return out;
+}
+
+bool ProjectModel::trashDrawerItem(const QString& itemId, const QJsonObject& extra)
+{
+    QString drawerKey;
+    const DrawerItem* item = nullptr;
+    for (const auto& d : m_drawers)
+        for (const auto& it : d.items)
+            if (it.id == itemId) { drawerKey = d.key; item = &it; }
+    if (!item) return false;
+    QJsonObject entry;
+    entry.insert(QStringLiteral("item"), drawerItemToJson(*item));
+    entry.insert(QStringLiteral("drawerKey"), drawerKey);
+    entry.insert(QStringLiteral("trashedAt"), QDateTime::currentMSecsSinceEpoch());
+    QJsonArray bonds;
+    for (const auto& b : m_characterBonds)
+        if (b.fromItemId == itemId || b.toItemId == itemId) bonds.append(characterBondToJson(b));
+    if (!bonds.isEmpty()) entry.insert(QStringLiteral("bonds"), bonds);
+    if (!extra.isEmpty()) entry.insert(QStringLiteral("extra"), extra);
+    QJsonArray trash = m_dataExtras.value(QStringLiteral("drawerTrash")).toArray();
+    trash.append(entry);
+    m_dataExtras.insert(QStringLiteral("drawerTrash"), trash);
+    removeBondsForItem(itemId);
+    removeDrawerItem(itemId);   // o texto do item continua no disco: volta junto ao restaurar (mesmo id)
+    return true;
+}
+
+bool ProjectModel::purgeDrawerItem(const QString& itemId)
+{
+    QJsonArray trash = m_dataExtras.value(QStringLiteral("drawerTrash")).toArray();
+    for (int i = 0; i < trash.size(); ++i) {
+        if (trash[i].toObject().value(QStringLiteral("item")).toObject().value(QStringLiteral("id")).toString() != itemId) continue;
+        trash.removeAt(i);
+        m_dataExtras.insert(QStringLiteral("drawerTrash"), trash);
+        emit drawersChanged();
+        return true;
+    }
+    return false;
+}
+
+bool ProjectModel::restoreDrawerItem(const QString& itemId, QJsonObject* extraOut, const QString& fallbackKey)
+{
+    QJsonArray trash = m_dataExtras.value(QStringLiteral("drawerTrash")).toArray();
+    for (int i = 0; i < trash.size(); ++i) {
+        const QJsonObject entry = trash[i].toObject();
+        DrawerItem it = drawerItemFromJson(entry.value(QStringLiteral("item")).toObject());
+        if (it.id != itemId) continue;
+        if (findDrawerItem(itemId)) return false;
+        // a mesma gaveta; se ela sumiu, uma do mesmo tipo; se não há, uma nova
+        QString key = entry.value(QStringLiteral("drawerKey")).toString();
+        if (!findDrawer(key)) {
+            key = findDrawer(fallbackKey) ? fallbackKey : QString();
+            if (key.isEmpty())
+                for (const auto& d : m_drawers)
+                    if (!it.elementType.isEmpty() && d.drawerElementType == it.elementType) { key = d.key; break; }
+        }
+        if (key.isEmpty()) {
+            Drawer d;
+            d.key = QStringLiteral("drawer_") + uid();
+            const bool chr = it.elementType == QStringLiteral("character");
+            d.title = chr ? tr("Personagens") : it.elementType == QStringLiteral("object") ? tr("Objetos") : tr("Restaurados");
+            d.color = chr ? QStringLiteral("#ff4d4d") : QStringLiteral("#ff9f43");
+            d.drawerElementType = it.elementType;
+            d.drawerElementIcon = chr ? QStringLiteral("user") : QStringLiteral("cube");
+            addDrawer(d);
+            key = d.key;
+        }
+        if (const Drawer* d = findDrawer(key)) {
+            bool folderOk = it.folderId.isEmpty();
+            for (const auto& f : d->folders) if (f.id == it.folderId) folderOk = true;
+            if (!folderOk) it.folderId.clear();
+        }
+        trash.removeAt(i);
+        m_dataExtras.insert(QStringLiteral("drawerTrash"), trash);
+        addDrawerItem(key, it);
+        bool bondsBack = false;
+        for (const auto& bv : entry.value(QStringLiteral("bonds")).toArray()) {
+            const CharacterBond b = characterBondFromJson(bv.toObject());
+            const QString other = b.fromItemId == itemId ? b.toItemId : b.fromItemId;
+            if (!findDrawerItem(other)) continue;   // a outra ponta também precisa existir
+            bool dup = false;
+            for (const auto& x : m_characterBonds) if (x.id == b.id) dup = true;
+            if (!dup) { m_characterBonds.append(b); bondsBack = true; }
+        }
+        if (bondsBack) emit characterBondsChanged();
+        if (extraOut) *extraOut = entry.value(QStringLiteral("extra")).toObject();
+        return true;
+    }
+    return false;
+}
+
 bool ProjectModel::removeDrawerFolder(const QString& drawerKey, const QString& folderId) {
     for (auto& d : m_drawers) {
         if (d.key != drawerKey) continue;
@@ -1092,6 +1202,7 @@ bool ProjectModel::updateDrawerItemSheet(const QString& itemId, const CharacterS
             if (it.id != itemId) continue;
             it.isSheet = true;
             it.sheet = sheet;
+            emit drawerItemSheetChanged(itemId);
             return true;
         }
     }
@@ -1454,6 +1565,14 @@ bool ProjectModel::removeCharacterBond(const QString& bondId) {
         }
     }
     return false;
+}
+
+bool ProjectModel::restoreCharacterBond(const CharacterBond& b) {
+    if (b.id.isEmpty() || !findDrawerItem(b.fromItemId) || !findDrawerItem(b.toItemId)) return false;
+    for (const auto& x : m_characterBonds) if (x.id == b.id) return false;
+    m_characterBonds.append(b);
+    emit characterBondsChanged();
+    return true;
 }
 
 void ProjectModel::removeBondsForItem(const QString& itemId) {

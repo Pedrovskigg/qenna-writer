@@ -34,7 +34,7 @@ bool MapPinsStore::load()
     const QString path = sidecarPath();
     if (path.isEmpty()) return false;
     QFile f(path);
-    if (!f.exists()) return true;
+    if (!f.exists()) { emit pinsChanged(); return true; }
     if (!f.open(QIODevice::ReadOnly)) return false;
     const QByteArray data = f.readAll();
     f.close();
@@ -54,6 +54,7 @@ bool MapPinsStore::load()
         if (p.id.isEmpty()) continue;
         m_pins.append(p);
     }
+    emit pinsChanged(); // projeto trocado: o mapa aberto relê os pins
     return true;
 }
 

@@ -16,7 +16,12 @@
 namespace TypewriterMode {
 
 bool enabled();
+// Ligar com um tema de máquina em uso não liga (devolve sem mudar nada).
 void setEnabled(bool on);
+// O tema em uso já segura a linha que se escreve (Penina Typist ou tema de roteiro).
+// Os dois juntos brigam pela rolagem e a página pula (Pe, 15/12): o modo desliga
+// quando um desses temas entra e não religa enquanto ele estiver em uso.
+bool blockedByTheme();
 
 class Notifier : public QObject {
     Q_OBJECT

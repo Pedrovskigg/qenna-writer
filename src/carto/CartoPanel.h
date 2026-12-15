@@ -32,6 +32,8 @@ class OnboardingTour;
 
 namespace galaxy { class Panel; class NewGalaxy; }
 
+namespace real { class Panel; class NewRealMap; }
+
 namespace carto {
 
 class Astrolabe;
@@ -56,6 +58,7 @@ public:
     void useTool(const QString& id);            // Mesa do cartógrafo do Criador: abre já com a ferramenta (brush, realm, build, names...)
     void setProjectLink(const ProjectLink& link);   // Explorar: o projeto (gavetas, grupos, Criador de Mundos)
     void newMapWindow();   // a janela Novo mapa (o Criador de Mundos pede)
+    void openNewReal();    // a janela Novo mapa › Mundo real
     void flushPending();                            // grava já o que estava esperando (o programa vai fechar)
     // Dicas do Mapa (08/12/2026, Tutorial Lab 4): balões na primeira vez que o
     // editor abre com um mundo. A MainWindow diz se elas ainda estão devendo.
@@ -145,6 +148,11 @@ private:
     void leaveGalaxy();
     void dropEarth();
     void openNewGalaxy(bool regen);
+    // o Mundo real (14/12/2026): a Terra de verdade, o terceiro tipo da lista (CartoPanelReal.cpp)
+    void buildRealHost();
+    bool isRealMap(const QString& id) const;
+    void openReal(const QString& id);
+    void leaveReal();
     void scheduleSave();
     void saveNow();
     QString autoTitle() const;
@@ -275,6 +283,9 @@ private:
     galaxy::Panel* m_galaxy = nullptr;
     galaxy::NewGalaxy* m_newGalaxy = nullptr;
     bool m_galaxyOpen = false;
+    ::real::Panel* m_real = nullptr;
+    ::real::NewRealMap* m_newReal = nullptr;
+    bool m_realOpen = false;
     bool m_firstRun = false;      // o mapa em branco de fundo da janela de Novo mapa (o projeto ainda não tinha mapa)
 
     QString m_tool = QStringLiteral("pan");

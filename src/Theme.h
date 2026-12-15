@@ -188,6 +188,9 @@ struct MiraTheme {
     QString animTod = QStringLiteral("theme");
     QString animRain = QStringLiteral("none");
     QStringList animExtras;
+    // Temas de roteiro (15/12/2026): com animScene == "script", a pasta onde mora o
+    // roteiro do tema (main.js + arte), já extraída do .qtheme. Ver ScriptTheme.h.
+    QString scriptDir;
     // Metal (22/11, Metal Lab, criado pro tema do Transformers): material com
     // textura nos painéis e na mesa, em Metal::kinds() ("brushed", "plate",
     // "paint", "chrome", "heat"). A cor base é a do painel / a da mesa. Vazio =
@@ -306,6 +309,8 @@ public:
     // Penina Typist: a cor da folha vem do Personalizar dele. Reaplica
     // a folha (e a tinta) e avisa quem desenha, se o tema estiver em uso.
     void refreshTypistPage();
+    // Temas de roteiro: a folha (e a tinta) do Personalizar do tema. dir vazio = todos.
+    void refreshScriptPages(const QString& dir = QString());
 
 signals:
     void themeChanged();

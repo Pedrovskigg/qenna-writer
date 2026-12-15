@@ -45,6 +45,7 @@ class QShortcut;
 class PageEdge;
 namespace galaxy { class Globes; class NewGalaxy; class Panel; }
 namespace carto { struct ProjectLink; }
+namespace real { class NewRealMap; struct Item; }
 
 class CriadorWindow : public QWidget {
     Q_OBJECT
@@ -74,6 +75,7 @@ signals:
 protected:
     void hideEvent(QHideEvent* event) override;
     bool eventFilter(QObject* watched, QEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;   // Ctrl+Z: desfaz o último × ou lixeira da ficha
     void showEvent(QShowEvent* event) override;
     void changeEvent(QEvent* event) override;
 
@@ -94,6 +96,13 @@ private:
     void selectKind(WorldStore::Kind kind);
     void navigate(const QString& ownerKey);
     void createNew();
+    void trashEntries(WorldStore::Kind kind, const QStringList& ids);   // botão direito › Mandar pra lixeira (uma ou várias)
+    // Desfazer (15/12): tirar uma ligação (×) e mandar pra lixeira avisam com "Desfazer", e o Ctrl+Z refaz o caminho
+    struct UndoStep { QString msg; std::function<void()> fn; };
+    QList<UndoStep> m_fichaUndo;
+    void pushUndo(const QString& msg, std::function<void()> undo);
+    bool undoFicha();
+    void createPlain();               // a ficha nova, sem pergunta (o "+ Novo" de sempre)
     void changeImage(const WorldCatalog::Entry& e);
     void showTrashMenu();
     void refreshTrashButton();
@@ -222,6 +231,17 @@ private:
     QWidget* buildSysFoot(const QString& key);   // "" = um território novo
     QString m_paintKey;               // o que espera o mapa chegar ("+" = um novo)
     QString m_globesFile;
+    // Mundo real (14/12, CriadorWindowReal.cpp): a Terra de verdade como o mapa do mundo
+    bool realMode() const;
+    const real::Item* realItem(const QString& placeId) const;   // o lugar no mapa real (nada = fora dele)
+    QPixmap realSwatch(const real::Item& it, int px) const;
+    QWidget* buildRealName(const WorldCatalog::Entry& e);
+    QWidget* buildRealFacts(const WorldCatalog::Entry& e);
+    void realTool(const QString& tool);
+    void realNewMenu();
+    void newRealMap();
+    real::NewRealMap* m_newReal = nullptr;
+    QToolButton* m_cartoEye = nullptr;
     // criar e trocar de mapa sem sair daqui
     void newMapWindow();
     void switchMap(const QString& id);

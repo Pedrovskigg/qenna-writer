@@ -705,6 +705,7 @@ void CriadorWindow::newMapWindow()
         m_newGalaxy->organicOff = true;
         m_newGalaxy->dismissed = [this]() { setFocus(); };
         m_newGalaxy->wantEarth = [this]() { m_newGalaxy->hide(); emit newEarthMapRequested(); };
+        m_newGalaxy->wantReal = [this]() { m_newGalaxy->hide(); newRealMap(); };
         m_newGalaxy->accepted = [this](const galaxy::GalOpts& o, const QString& name, galaxy::NewGalaxy::Mode) {
             QApplication::setOverrideCursor(Qt::WaitCursor);
             galaxy::Doc d;
@@ -935,7 +936,18 @@ void CriadorWindow::focusName()
         m_scroll->verticalScrollBar()->setValue(0);
         edit->setFocus();
         edit->selectAll();
+        return;
     }
+    // o cabeçalho das fichas comuns não mora dentro do m_scroll: procura na janela toda,
+    // depois que a página nova assentou (a velha ainda está saindo)
+    QTimer::singleShot(0, this, [this]() {
+        for (auto* edit : findChildren<QLineEdit*>(QStringLiteral("crNameEdit"))) {
+            if (!edit->isVisible()) continue;
+            edit->setFocus();
+            edit->selectAll();
+            break;
+        }
+    });
 }
 
 void CriadorWindow::fillAstroAdd(QMenu* menu, const QString& key)

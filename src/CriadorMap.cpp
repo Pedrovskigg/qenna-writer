@@ -1,5 +1,6 @@
 #include "CriadorMap.h"
 
+#include "RealPanel.h"
 #include "TerritorioStore.h"
 #include "Theme.h"
 #include "carto/CartoCanvas.h"
@@ -420,6 +421,7 @@ void CriadorMap::setProject(const QString& root, TerritorioStore* places)
     m_places = places;
     if (root == m_root) return;
     m_root = root;
+    if (m_realMode) leaveRealMode();
     m_canvas->waitIdle();
     m_canvas->setDoc(nullptr, false);
     m_doc.reset();
@@ -452,6 +454,19 @@ void CriadorMap::load()
     carto::Store st;
     st.setProjectRoot(m_root);
     st.loadManifest();
+    // o mapa ativo é a Terra de verdade: o minimapa é ele (14/12)
+    const int ai = st.indexOf(st.activeId());
+    if (ai >= 0 && st.maps()[ai].kind == QLatin1String("real")) {
+        if (openReal(st.activeId(), st.absolutePath(st.activeId()), st.maps()[ai].name)) {
+            layoutOverlays();
+            syncVignette();
+            // no próximo ciclo: quem perguntou (available) ainda está montando a ficha
+            QTimer::singleShot(0, this, [this]() { if (m_realMode) emit loaded(); });
+        }
+        else if (m_realMode) leaveRealMode();
+        return;
+    }
+    if (m_realMode) leaveRealMode();
     // o mapa ativo, se for de fantasia; senão o primeiro de fantasia da lista
     QString id;
     for (const carto::MapMeta& m : st.maps())
@@ -536,6 +551,22 @@ void CriadorMap::adopt(std::shared_ptr<carto::Doc> doc, const QString& id, const
 void CriadorMap::reloadIfChanged()
 {
     if (!m_tried) return;
+    {
+        // trocou o tipo do mapa ativo (ou o mapa real ativo): lê tudo de novo
+        carto::Store st;
+        st.setProjectRoot(m_root);
+        st.loadManifest();
+        const int ai = st.indexOf(st.activeId());
+        const bool wantReal = ai >= 0 && st.maps()[ai].kind == QLatin1String("real");
+        if (wantReal != m_realMode || (wantReal && st.activeId() != m_mapId)) { load(); return; }
+        if (m_realMode) {
+            m_realName = st.maps()[ai].name;
+            m_real->setMapName(m_realName);
+            m_real->reloadIfChanged();
+            syncVignette();
+            return;
+        }
+    }
     if (m_file.isEmpty()) {   // não tinha mapa: talvez agora tenha
         carto::Store st;
         st.setProjectRoot(m_root);
@@ -581,6 +612,21 @@ void CriadorMap::setViewMode(const QString& mode)
 void CriadorMap::showViewMenu(QWidget* anchor)
 {
     if (!ensureLoaded()) return;
+    if (m_realMode) {
+        // a Terra: globo ou plano
+        QMenu menu(anchor);
+        const bool g = m_real->globe();
+        QAction* a = menu.addAction(tr("Globo"));
+        a->setCheckable(true);
+        a->setChecked(g);
+        QObject::connect(a, &QAction::triggered, this, [this]() { m_real->showGlobe(true); });
+        QAction* b = menu.addAction(tr("Mapa plano"));
+        b->setCheckable(true);
+        b->setChecked(!g);
+        QObject::connect(b, &QAction::triggered, this, [this]() { m_real->showGlobe(false); });
+        menu.exec(anchor->mapToGlobal(QPoint(0, anchor->height() + 2)));
+        return;
+    }
     const QString pick = QSettings().value(QStringLiteral("criador/mapMode")).toString();
     const QString cur = m_canvas->mode();
     QMenu menu(anchor);
@@ -657,7 +703,7 @@ void CriadorMap::setFrameColors(const QColor& page, const QColor& text, const QC
 void CriadorMap::syncVignette()
 {
     auto* vig = static_cast<Vignette*>(m_vig);
-    vig->name = !m_capName.isEmpty() ? m_capName : m_doc ? m_doc->displayTitle() : QString();
+    vig->name = !m_capName.isEmpty() ? m_capName : m_realMode ? m_realName : m_doc ? m_doc->displayTitle() : QString();
     vig->sub = m_capName.isEmpty() ? QString() : m_capSub;
     layoutOverlays();
 }
@@ -691,11 +737,29 @@ QString CriadorMap::placeOfRealm(int r) const
     return QString();
 }
 
-bool CriadorMap::hasPlace(const QString& placeId) { return ensureLoaded() && realmOf(placeId) >= 0; }
+bool CriadorMap::hasPlace(const QString& placeId)
+{
+    if (!ensureLoaded()) return false;
+    if (m_realMode) {
+        const ::real::Item* it = m_real->doc().itemOfPlace(placeId);
+        return it && m_real->live(*it);
+    }
+    return realmOf(placeId) >= 0;
+}
 
 void CriadorMap::focusPlace(const QString& placeId, const QString& label, bool animate)
 {
     if (!ensureLoaded()) { m_label = label; return; }
+    if (m_realMode) {
+        if (m_flown && placeId == m_focus && !m_pendingFly) { m_label = label; return; }
+        m_flown = true;
+        m_focus = placeId;
+        m_label = label;
+        m_real->highlight(placeId, false);
+        if (width() < 40 || height() < 40 || !isVisible()) { m_pendingFly = true; return; }
+        flyNow(animate);
+        return;
+    }
     // a mesma ficha refeita (mudou um campo): o mapa fica onde o usuário deixou
     if (m_flown && placeId == m_focus && !m_pendingFly) { m_label = label; syncCrumb(); return; }
     m_flown = true;
@@ -716,6 +780,7 @@ void CriadorMap::flyNow(bool animate)
     // vazio dá zoom infinito (e o desenho do terreno cai). Espera o tamanho de verdade.
     if (width() < 40 || height() < 40) { m_pendingFly = true; return; }
     m_pendingFly = false;
+    if (m_realMode) { m_real->highlight(m_focus, true); return; }
     if (!m_doc || !m_doc->info) return;
     const carto::Info& in = *m_doc->info;
     const double W = width(), H = height();
@@ -803,6 +868,11 @@ void CriadorMap::syncCrumb()
 void CriadorMap::layoutOverlays()
 {
     m_canvas->setGeometry(rect());
+    m_canvas->setVisible(!m_realMode);
+    if (m_real) {
+        m_real->setGeometry(rect());
+        m_real->setVisible(m_realMode);
+    }
     m_wait->setGeometry(rect());
     // a Vinheta: encaixado (minimapa ou Mesa do cartógrafo); no minimapa a beirada some e o nome aparece, na Mesa só a rosa
     auto* vig = static_cast<Vignette*>(m_vig);
@@ -811,7 +881,7 @@ void CriadorMap::layoutOverlays()
     vig->setGeometry(rect());
     vig->raise();
     vig->update();
-    m_compassHit->setVisible(vig->isVisible());
+    m_compassHit->setVisible(vig->isVisible() && !m_realMode);   // a Terra não gira na rosa
     m_compassHit->setGeometry(vig->compassRect().toAlignedRect());
     m_compassHit->raise();
     m_shade->setVisible(!m_docked);
@@ -861,4 +931,71 @@ void CriadorMap::showEvent(QShowEvent*)
 {
     layoutOverlays();
     if (m_pendingFly) QTimer::singleShot(0, this, [this]() { if (m_pendingFly) flyNow(false); });
+}
+
+// ---------------------------------------------------------------- Mundo real (14/12)
+
+bool CriadorMap::openReal(const QString& id, const QString& file, const QString& name)
+{
+    if (!QFileInfo::exists(file)) return false;
+    if (!m_real) {
+        m_real = new ::real::Panel(this);
+        m_real->setMode(m_desk ? ::real::Panel::Mode::Desk : ::real::Panel::Mode::Mini);
+        m_real->setCover(m_desk ? m_cover : 0);
+        // clicar num lugar do mundo (ou criar um) abre a ficha dele
+        connect(m_real, &::real::Panel::placeSelected, this, [this](const QString& pid) {
+            m_focus = pid;
+            m_flown = true;
+            emit placeClicked(pid);
+        });
+        connect(m_real, &::real::Panel::changed, this, &CriadorMap::realChanged);
+        m_real->placeInUse = [this](const QString& pid) { return placeInUse && placeInUse(pid); };
+    }
+    m_real->setPlaces(m_places);
+    if (!(m_realMode && m_real->path() == file)) {
+        if (!m_real->openFile(file, name)) return false;
+        m_flown = false;
+    } else m_real->reloadIfChanged();
+    m_realMode = true;
+    m_realName = name;
+    m_real->setMapName(name);
+    m_mapId = id;
+    m_file = file;
+    m_stamp = QFileInfo(file).lastModified();
+    m_ok = true;
+    m_loading = false;
+    m_wait->hide();
+    m_canvas->waitIdle();
+    m_canvas->setDoc(nullptr, false);
+    m_doc.reset();
+    m_sel = -1;
+    return true;
+}
+
+void CriadorMap::leaveRealMode()
+{
+    if (!m_realMode) return;
+    m_real->closeMap();
+    m_real->hide();
+    m_realMode = false;
+    m_ok = false;
+    m_mapId.clear();
+    m_file.clear();
+    m_flown = false;
+    m_canvas->show();
+}
+
+void CriadorMap::setDesk(bool on)
+{
+    m_desk = on;
+    if (m_real) {
+        m_real->setMode(on ? ::real::Panel::Mode::Desk : ::real::Panel::Mode::Mini);
+        m_real->setCover(on ? m_cover : 0);
+    }
+}
+
+void CriadorMap::setCover(int leftPx)
+{
+    m_cover = leftPx;
+    if (m_real) m_real->setCover(m_desk ? leftPx : 0);
 }

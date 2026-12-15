@@ -1,5 +1,6 @@
 #include "TypistSound.h"
 
+#include "ScriptTheme.h"
 #include "Typist.h"
 
 #include <QCoreApplication>
@@ -209,7 +210,8 @@ void TypistSound::attachEditor(QTextEdit* editor)
 bool TypistSound::eventFilter(QObject* obj, QEvent* ev)
 {
     if (obj != m_editor || ev->type() != QEvent::KeyPress) return QObject::eventFilter(obj, ev);
-    if (Typist::active() || !everywhere() || everywhereVolume() <= 0 || m_editor->isReadOnly()) return false;
+    // o Penina Typist e os temas de roteiro com som de tecla próprio tocam o deles
+    if (Typist::active() || ScriptTheme::ownsKeySound() || !everywhere() || everywhereVolume() <= 0 || m_editor->isReadOnly()) return false;
     auto* ke = static_cast<QKeyEvent*>(ev);
     const Qt::KeyboardModifiers mods = ke->modifiers();
     if ((mods & Qt::ControlModifier) && !(mods & Qt::AltModifier)) return false;   // atalho

@@ -294,8 +294,8 @@ void SpellEditor::extendScrollToLastPage()
 
 bool SpellEditor::typewriterOn() const
 {
-    // No Penina Typist em texto corrido a máquina já faz isso do jeito dela.
-    return TypewriterMode::enabled() && !(Typist::active() && !m_pageMode);
+    // Com a Penina (ou um tema de roteiro) a máquina já faz isso do jeito dela.
+    return TypewriterMode::enabled() && !TypewriterMode::blockedByTheme();
 }
 
 void SpellEditor::typewriterCenter(bool animate)

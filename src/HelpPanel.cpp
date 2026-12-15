@@ -1035,8 +1035,12 @@ QString HelpPanel::drawersContent() const
         .arg(tr("Mover para."),
              tr("Move o documento para outra gaveta."));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>6- %1</b><br>%2</p>")
-        .arg(tr("Excluir."),
-             tr("Exclui o documento (quem diria, hein?)."));
+        .arg(tr("Mandar pra lixeira."),
+             tr("Tira o documento da gaveta sem perguntar nada: aparece um aviso com \"Desfazer\" no pé "
+                "da gaveta. Se passar do aviso, ele continua guardado na lixeira daquela gaveta, que abre "
+                "pelo menu ⋯ (\"Ver lixeira\"). De lá ele volta com \"Restaurar\", com o texto, a ficha, "
+                "a foto e os vínculos, pro mesmo lugar. Só \"Excluir de vez\", de dentro da lixeira, "
+                "apaga de verdade. Personagem mandado pra lixeira pelo Criador de Mundos cai na mesma lixeira."));
 
     return html;
 }
@@ -1171,7 +1175,8 @@ QString HelpPanel::editorContent() const
         "Ao lado deles mora o <b>Modo máquina de escrever</b> (Máquina de escrever): a linha que você está "
         "escrevendo fica sempre no meio da tela, como no tema Penina Typist, com ou sem página, até na "
         "primeira e na última linha do capítulo. Só o teclado puxa a linha pro meio: a roda e o clique do "
-        "mouse rolam livres, e a próxima letra traz a linha de volta. Combina com os outros dois."));
+        "mouse rolam livres, e a próxima letra traz a linha de volta. Combina com os outros dois. "
+        "Com a Penina Typist (ou outro tema de máquina) ele desliga sozinho: a máquina já segura a linha do jeito dela."));
 
     html += QStringLiteral("<p style='margin-bottom:4px;'><b>5- %1</b></p>")
         .arg(tr("Página e margens."));
@@ -2384,17 +2389,20 @@ QString HelpPanel::builderContent() const
             "Idiomas, Sistemas e Eventos. Clique num tipo e a lista ao lado mostra as fichas dele, com retrato e uma "
             "linha curta embaixo do nome (o ano da morte, a gaveta de onde veio, o subtítulo). A busca no topo da lista "
             "filtra pelo nome."));
-    sub(tr("Fichas que nascem no Criador."), tr("Lugares, Facções, Espécies, Religiões, Idiomas e Sistemas se criam ali "
-                                               "mesmo, no \"+ Novo\" do lado da busca. A ficha nova já abre com o nome "
-                                               "selecionado, pronto pra trocar."));
-    sub(tr("Fichas que vêm de outro lugar."), tr("Personagens e Itens são os mesmos das suas gavetas: não é cópia, é a "
-                                                 "mesma ficha. Se você tem mais de uma gaveta de personagens, todas "
-                                                 "aparecem juntas, com o nome da gaveta embaixo. \"abrir na gaveta\" leva "
-                                                 "até lá. Eventos são os da Linha do Tempo: crie lá, ou pelo Calendário, "
-                                                 "e eles aparecem aqui."));
-    sub(tr("Lixeira."), tr("Clique com o botão direito numa ficha criada no Criador e escolha \"Mandar pra lixeira\". "
-                           "Nada some de vez: o botão \"Lixeira\", embaixo da lista, mostra o que foi pra lá e traz de "
-                           "volta com um clique."));
+    sub(tr("Tudo nasce ali mesmo."), tr("Qualquer tipo se cria no \"+ Novo\" do lado da busca, sem sair do Criador. "
+                                       "A ficha nova já abre com o nome selecionado, pronto pra trocar."));
+    sub(tr("Personagens, Itens e Eventos são os mesmos do projeto."),
+        tr("Não é cópia: é a mesma ficha. Um personagem ou item criado aqui aparece na gaveta também (se o projeto "
+           "ainda não tem uma gaveta daquele tipo, ela nasce junto), e trocar o nome aqui troca lá. Se você tem mais "
+           "de uma gaveta de personagens, todas aparecem juntas, com o nome da gaveta embaixo; \"abrir na gaveta\" "
+           "leva até lá. Um evento novo abre a janela de evento da Linha do Tempo e fica nela também."));
+    sub(tr("Lixeira."), tr("Clique com o botão direito numa ficha e escolha \"Mandar pra lixeira\" (ou aperte Delete). "
+                           "Com Ctrl ou Shift+clique dá pra escolher várias e mandar todas de uma vez. Nada some de vez: "
+                           "o botão \"Lixeira\", embaixo da lista, mostra o que foi pra lá e traz de volta com um clique. "
+                           "Personagens e itens voltam pra gaveta com os vínculos deles."));
+    sub(tr("Desfazer."), tr("Tirar uma ligação no ×, um período ou uma linha do calendário, ou mandar algo pra lixeira, "
+                            "mostra um aviso com \"Desfazer\". O Ctrl+Z faz o mesmo, um passo de cada vez. No mapa do "
+                            "mundo real, o Ctrl+Z desfaz o que você fez no mapa."));
 
     step(2, tr("O cabeçalho da ficha."),
          tr("Em cima, uma faixa com a imagem da ficha, o retrato, o nome, o tipo e uma frase que resume a situação no "
@@ -2405,8 +2413,9 @@ QString HelpPanel::builderContent() const
 
     step(3, tr("Os campos e as ligações."),
          tr("Embaixo do cabeçalho ficam os campos, em seções que mudam com o tipo. Um lugar tem Geografia (fica em, "
-            "clima, população), Poder (governantes, controle, religião oficial) e Povos. Um personagem tem Vida "
-            "(nascimento, morte, espécie, origem), Família e Lealdades (facções, fé, mentor). Uma facção tem sede, "
+            "clima, população), Poder (governo, liderança, governantes, controle, religião oficial), Povos (com as "
+            "culturas) e Recursos (economia e forças militares). Um personagem tem Vida (nascimento, morte, espécie, "
+            "origem, onde está e estado), Família e Lealdades (facções, fé, mentor). Uma facção tem sede, "
             "liderança e religião, e um evento tem ano, data, lugar, participantes e lados."));
     para(tr("A maioria dos campos é uma ligação com outra ficha: aparece como um nome com um pontinho da cor dela. "
             "Clique no nome pra abrir a ficha. \"+ ligar\" escolhe uma ficha do tipo certo, e o × que aparece com o "
@@ -2416,10 +2425,14 @@ QString HelpPanel::builderContent() const
                                               "que o mundo fez sozinho\": ninguém digitou, vem dos campos das outras "
                                               "fichas. Ali também fica \"Mencionado em\", com os artigos que citam o "
                                               "nome dela."));
-    sub(tr("O que mora em outro lugar."), tr("Alguns campos são da ficha original e só aparecem aqui: a população e o "
-                                             "clima vêm da ficha do território, a família vem dos vínculos da gaveta, a "
-                                             "origem vem da ficha da gaveta e o lugar do evento vem da Linha do Tempo. "
-                                             "Mudar num lugar muda no outro."));
+    sub(tr("Um dado, um lugar só."), tr("Alguns campos são guardados junto com a ficha original, mas se editam ali "
+                                       "mesmo: o clima, o governo, as culturas, a economia e as forças militares do "
+                                       "território; a origem, onde o personagem está agora, o estado dele e os "
+                                       "vínculos de família; o lugar do evento. Mudar no Criador muda na gaveta, no "
+                                       "mapa e na Linha do Tempo, e o contrário também."));
+    sub(tr("A ficha da gaveta no Visão geral."), tr("Se o personagem ou o item é uma ficha da gaveta, o Visão geral "
+                                                   "mostra a própria ficha, e dá pra preencher ali. O que você escreve "
+                                                   "aparece no editor também, e vice-versa."));
 
     step(4, tr("Reinados, lideranças e posses."),
          tr("Governantes, controle de um lugar, liderança de uma facção e quem tem um objeto são períodos: cada um com "
@@ -2907,16 +2920,18 @@ QString HelpPanel::criadorViewsContent() const
             "elas se montam sozinhas com o que já está nas fichas, e todas seguem o ano escolhido na régua."));
 
     step(1, tr("Família."),
-         tr("A árvore genealógica, montada com os vínculos de família que você criou nas fichas da gaveta (pai, mãe, "
+         tr("A árvore genealógica, montada com os vínculos de família dos personagens (pai, mãe, "
             "filho, cônjuge). Ela começa pelo personagem que está aberto. Clique em qualquer pessoa pra abrir a ficha "
             "dela."));
     html += helpImage(QStringLiteral("/help/construtor/family.png"), 720);
     sub(tr("O ano muda a árvore."), tr("Quem já tinha morrido no ano escolhido aparece apagado, e quem ainda não tinha "
                                        "nascido aparece com a borda tracejada."));
-    sub(tr("O ponto de interrogação."), tr("O vínculo da gaveta diz que duas pessoas são pai e filho, mas não diz quem é "
-                                           "quem. O Criador descobre pelas datas de nascimento. Quando falta uma data, ele "
-                                           "chuta e põe um \"?\" na linha: um clique inverte, e a escolha fica guardada."));
-    para(tr("Se ninguém tiver família ainda, a aba explica onde criar os vínculos: na ficha do personagem, na gaveta."));
+    sub(tr("O ponto de interrogação."), tr("O vínculo criado na gaveta diz que duas pessoas são pai e filho, mas não diz "
+                                           "quem é quem. O Criador descobre pelas datas de nascimento. Quando falta uma "
+                                           "data, ele chuta e põe um \"?\" na linha: um clique inverte, e a escolha fica "
+                                           "guardada. Criado no Criador, o vínculo já sabe quem é o pai."));
+    para(tr("Pra criar um vínculo, abra o personagem, vá em Família e use \"+ vínculo de família\": escolha o tipo "
+            "(pai, mãe, irmã, cônjuge...) e a pessoa. Na gaveta também dá."));
 
     step(2, tr("Facções."),
          tr("Uma teia com as facções e as relações entre elas no ano escolhido: guerra, aliança, vassalagem, comércio, "
@@ -3203,7 +3218,7 @@ QString HelpPanel::bondsContent() const
     html += QStringLiteral("<p>%1</p>").arg(tr(
         "Nessa visão, você pode editar o vínculo (lápis), criar um documento a partir dele — "
         "já sugerindo o nome \"Fulano ↔ Beltrana\" e pedindo a gaveta de destino —, excluir ou "
-        "fechar. Excluir um personagem remove automaticamente todos os vínculos que ele tinha."));
+        "fechar. Mandar um personagem pra lixeira leva junto os vínculos dele, e eles voltam se ele for restaurado."));
 
     return html;
 }
@@ -3284,6 +3299,9 @@ QString HelpPanel::fantasyMapContent() const
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
         .arg(tr("Já tem um mapa desenhado?"),
              tr("Na janela Novo mapa, escolha Imagem pronta na chave de cima e abra a imagem (PNG ou JPG), ou arraste o arquivo pra janela. Ela vira o chão do mapa: gira e inclina com a mesa, e dá pra pôr territórios, construções e nomes e usar o Explorar em cima dela. O Qenna acha o mar pela cor da borda da imagem e, na prévia, pinta de azul o que entendeu como mar, pra os territórios ficarem só na terra. Se pegou terra ou deixou mar de fora, ajuste o Mar. Quanto maior o tamanho, mais nítida a imagem fica de perto. Nesse mapa, Área, Pincel e Clima ficam desligados, porque o terreno é a imagem. Pra trocar a imagem ou ajustar o Mar depois, use Gerar: se o tamanho não mudar, os territórios, as construções e os nomes ficam."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("A história se passa no mundo real?"),
+             tr("Na janela Novo mapa, escolha Mundo real na chave de cima e decida o que entra: a Terra inteira, um país ou um estado (por enquanto, os estados de nove países). O mapa já vem com os países e as cidades de verdade, e com os estados desses nove. Com Trazer lugar real, clique num estado, país ou cidade: ele entra no mundo com a borda real e com dados como população e área. O que a história inventa, você desenha com Desenhar território ou marca com Marcar lugar, e o mapa descobre em que estado o lugar fica e perto de que cidade. Renomear dá a um lugar real o nome que ele tem na sua história, e o nome real fica guardado. No Criador, a lista de Lugares se divide em Do mundo real e Inventados, a ficha mostra o nome real, com um atalho pra voltar a ele, e Tirar do mapa tira o lugar do mapa sem apagar a ficha."));
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>2- %1</b><br>%2</p>")
         .arg(tr("Andando pelo mapa."),
              tr("Arraste com o botão esquerdo pra mover e use a rodinha pra aproximar. Arrastar com o botão direito gira e inclina, Q e E giram de 15 em 15 graus, e a tecla F enquadra o mapa inteiro de novo. Com um pincel ou outra ferramenta na mão, o botão do meio (ou Alt + arrastar) continua movendo."));
@@ -3532,7 +3550,7 @@ QString HelpPanel::statsContent() const
                            "cruzados (o menu do lado escolhe). Clique num nome pra abrir só os diálogos entre os dois, com "
                            "um menu pra pular pra um capítulo. Essa janela se arrasta pelo título."));
     html += helpImage(QStringLiteral("/help/estatisticas/chemistry-dialog.png"), 480);
-    sub(tr("Vínculos e ficha."), tr("Os vínculos dele (que se criam na gaveta) e o texto da ficha ou do documento, ali "
+    sub(tr("Vínculos e ficha."), tr("Os vínculos dele (que se criam na gaveta ou no Criador de Mundos) e o texto da ficha ou do documento, ali "
                                     "mesmo, sem abrir a gaveta."));
 
     step(6, tr("Mover e redimensionar."),

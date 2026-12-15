@@ -1,5 +1,9 @@
 #include "ArticlePane.h"
 
+#include "CharacterSheetPanel.h"
+#include "ProjectModel.h"
+#include "WorldStore.h"
+
 #include "MemoriesStore.h"
 #include "SpellHighlighter.h"
 #include "ConstrutorStore.h"
@@ -248,6 +252,9 @@ void ArticlePane::buildUi()
 
     auto* col = new QWidget(this);
     m_col = col;
+    // A lista de artigos fecha sozinha quando a pessoa volta pro texto (ou pra ficha):
+    // abriu, escolheu, clicou pra escrever e ela sai da frente.
+    qApp->installEventFilter(this);
     col->setObjectName(QStringLiteral("apCol"));
     auto* cl = new QVBoxLayout(col);
     cl->setContentsMargins(22, 10, 12, 10);
@@ -633,6 +640,18 @@ void ArticlePane::openArticle(const QString& art)
     rebuildPanel();
 }
 
+QString ArticlePane::sheetItemFor(const QString& owner, const QString& art) const
+{
+    if (art != QStringLiteral("main")) return {};
+    WorldStore::Kind kind;
+    QString id;
+    if (!WorldStore::splitOwnerKey(owner, &kind, &id)) return {};
+    if (kind != WorldStore::Kind::Character && kind != WorldStore::Kind::Item) return {};
+    const ProjectModel* pm = m_cat->sources().project;
+    const DrawerItem* it = pm ? pm->findDrawerItem(id) : nullptr;
+    return it && it->isSheet ? id : QString();
+}
+
 void ArticlePane::loadArticle()
 {
     m_loading = true;
@@ -640,6 +659,25 @@ void ArticlePane::loadArticle()
         m_spell = new SpellHighlighter(m_editor->document(), m_cat->sources().spell, m_editor);
     const QString html = m_owner.isEmpty() ? QString() : m_book->html(m_owner, m_art);
     m_editor->setHtml(html);
+    // Ficha estruturada: no "Visão geral" a coluna mostra a própria ficha da gaveta (no modo
+    // leitor continua o texto corrido, que esconde segredos).
+    const QString sheetItem = m_reader ? QString() : sheetItemFor(m_owner, m_art);
+    if (!sheetItem.isEmpty()) {
+        const auto& src = m_cat->sources();
+        if (!m_sheet && src.project) {
+            m_sheet = new CharacterSheetPanel(src.project, src.elements, m_col);
+            m_sheet->setContentFont(QFont(QStringLiteral("Georgia")));
+            m_sheet->setFitWidth(true);
+            if (auto* cl = qobject_cast<QVBoxLayout*>(m_col->layout())) cl->insertWidget(cl->indexOf(m_editor) + 1, m_sheet, 1);
+            connect(m_sheet, &CharacterSheetPanel::edited, this, [this]() {
+                if (m_cat->sources().saveProject) m_cat->sources().saveProject();
+            });
+        }
+        if (m_sheet && m_sheet->currentItemId() != sheetItem) m_sheet->openItem(sheetItem);
+    }
+    const bool sheetOn = m_sheet && !sheetItem.isEmpty();
+    if (m_sheet) m_sheet->setVisible(sheetOn);
+    m_editor->setVisible(!sheetOn);
     QHash<QString, QString> kinds;
     const QString plain = m_editor->toPlainText();
     for (const auto& m : m_book->marksOf(m_owner, m_art)) {
@@ -672,7 +710,7 @@ void ArticlePane::loadArticle()
     const bool canEdit = !m_owner.isEmpty() && m_book->editable(m_owner, m_art, &note);
     m_editor->setReadOnly(m_reader || (!canEdit && m_art != QStringLiteral("virtual")));
     m_note->setText(note);
-    m_note->setVisible(!note.isEmpty());
+    m_note->setVisible(!note.isEmpty() && !sheetOn);
     const QStringList path = m_book->path(m_owner, m_art);
     m_crumb->setText(path.isEmpty() ? QString() : path.join(QStringLiteral(" › ")) + QStringLiteral(" ›"));
     m_crumb->setVisible(!path.isEmpty());
@@ -689,7 +727,7 @@ void ArticlePane::loadArticle()
     m_secretBtn->setToolTip(secret ? tr("Artigo secreto: fica fora das exportações") : tr("Marcar o artigo inteiro como segredo"));
     m_secretBtn->setVisible(!m_owner.isEmpty() && !m_reader);
     m_toolbar->setEnabled(canEdit || m_art == QStringLiteral("virtual"));
-    m_toolbar->setVisible(!m_reader);
+    m_toolbar->setVisible(!m_reader && !sheetOn);
     m_title->setReadOnly(m_reader || m_title->isReadOnly());
     m_loading = false;
     m_dirty = false;
@@ -1081,6 +1119,17 @@ void ArticlePane::rebuildPanel()
 
 bool ArticlePane::eventFilter(QObject* watched, QEvent* event)
 {
+    if (event->type() == QEvent::MouseButtonPress && m_panel == QStringLiteral("tree") && m_col && watched->isWidgetType()) {
+        auto* w = static_cast<QWidget*>(watched);
+        if ((w == m_col || m_col->isAncestorOf(w)) && w->window() == window()) {
+            QTimer::singleShot(0, this, [this]() {
+                if (m_panel != QStringLiteral("tree")) return;
+                m_panel.clear();
+                rebuildStrip();
+                rebuildPanel();
+            });
+        }
+    }
     if (event->type() == QEvent::MouseButtonRelease && watched->property("jumpMark").isValid()) {
         const QString art = watched->property("jumpArt").toString();
         const QString mark = watched->property("jumpMark").toString();

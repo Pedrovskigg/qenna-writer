@@ -55,6 +55,8 @@ public:
     QString addElement(Element e); // retorna id (gera se vazio)
     bool updateElement(const QString& id, const Element& e);
     bool removeElement(const QString& id);
+    static QJsonObject elementJson(const Element& e);       // a lixeira dos itens guarda o elemento junto
+    static Element elementFromJsonObject(const QJsonObject& o);
 
     // Tipos (definição estática, mas exposta pra UI/extensão futura)
     QList<ElementType> elementTypes() const { return m_elementTypes; }

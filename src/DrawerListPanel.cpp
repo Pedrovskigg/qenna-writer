@@ -411,6 +411,7 @@ DrawerListPanel::DrawerListPanel(ProjectModel* model, QWidget* parent)
 
     // ---- Barra de ação (criar item + pasta) ----
     auto* actionBar = new QWidget(this);
+    m_actionBar = actionBar;
     actionBar->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
     auto* actionLayout = new QVBoxLayout(actionBar);
     actionLayout->setContentsMargins(12, 12, 12, 10);
@@ -646,6 +647,7 @@ void DrawerListPanel::openDrawer(const QString& drawerKey, const QString& folder
         m_dossierSel.clear();
         m_compareA.clear();
         m_compareB.clear();
+        m_trashView = false;
         applyStyleWidth();
     }
     if (m_tipsBtn) m_tipsBtn->setVisible(currentDrawerIsCharacter());
@@ -1043,6 +1045,17 @@ void DrawerListPanel::rebuildContents() {
 
     updateBreadcrumb();
     updateViewButton();
+    if (m_actionBar) m_actionBar->setVisible(!m_trashView);
+    if (m_trashView) {
+        if (m_bondsLayer) {
+            m_bondsLayer->setBonds({});
+            m_bondsLayer->setCardPositions({});
+        }
+        m_scroll->hide();
+        m_altHost->show();
+        buildTrash();
+        return;
+    }
     if (m_toolAppears && currentDrawerIsElement()) computeAppearances();
     else { m_appears.clear(); m_chapterLabels.clear(); }
 
@@ -1974,7 +1987,7 @@ void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& g
 
     menu.addSeparator();
 
-    auto* deleteAct = menu.addAction(tr("Excluir"));
+    auto* deleteAct = menu.addAction(tr("Mandar pra lixeira"));
     connect(deleteAct, &QAction::triggered, this, [this, drawerKey, itemId]() {
         emit deleteItemRequested(drawerKey, itemId);
     });
@@ -2048,6 +2061,7 @@ void DrawerListPanel::showFolderContextMenu(const QString& folderId, const QPoin
 
 void DrawerListPanel::resizeEvent(QResizeEvent* event) {
     QWidget::resizeEvent(event);
+    if (m_toast && m_toast->isVisible()) placeToast();
     if (m_resizeHandle) {
         m_resizeHandle->setGeometry(width() - kResizeHandleWidth, 0, kResizeHandleWidth, height());
         m_resizeHandle->raise();

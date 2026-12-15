@@ -341,7 +341,7 @@ void NewMap::build()
     head->addWidget(m_close, 0, Qt::AlignTop);
     outer->addLayout(head);
 
-    // Terra ou Galáxia: o mapa novo pode ser um mundo ou uma galáxia inteira
+    // Fantasia, imagem, Galáxia ou Mundo real: o mapa novo pode ser um mundo inventado, uma galáxia inteira ou a Terra de verdade
     auto* kinds = new QHBoxLayout();
     kinds->setContentsMargins(22, 10, 22, 0);
     kinds->setSpacing(4);
@@ -356,7 +356,7 @@ void NewMap::build()
         kinds->addWidget(b);
         return b;
     };
-    m_tabEarth = kindBtn(tr("Terra"));
+    m_tabEarth = kindBtn(tr("Fantasia"));
     m_tabEarth->setChecked(true);
     m_tabImage = kindBtn(tr("Imagem pronta"));
     m_tabImage->setToolTip(tr("Um mapa que você já tem (desenhado à mão, de outro programa) vira o chão: territórios, construções, nomes e o Explorar em cima dele."));
@@ -364,6 +364,9 @@ void NewMap::build()
     connect(m_tabEarth, &QToolButton::clicked, this, [this]() { setImageMode(false); });
     connect(m_tabImage, &QToolButton::clicked, this, [this]() { setImageMode(true); if (m_srcImage.isNull()) pickImage(); });
     connect(m_tabGalaxy, &QToolButton::clicked, this, [this]() { m_tabGalaxy->setChecked(false); if (wantGalaxy) wantGalaxy(); });
+    m_tabReal = kindBtn(tr("Mundo real"));
+    m_tabReal->setToolTip(tr("A Terra de verdade: inteira, um país ou um estado."));
+    connect(m_tabReal, &QToolButton::clicked, this, [this]() { m_tabReal->setChecked(false); if (wantReal) wantReal(); });
     outer->addLayout(kinds);
 
     auto caption = [](QWidget* parent, const QString& text) {
@@ -583,7 +586,8 @@ void NewMap::applyTheme()
 
 void NewMap::open(Mode mode, const World* current, const QString& currentName, const QString& terrainStyle)
 {
-    m_tabGalaxy->setVisible(mode != Mode::Regen);   // no Regenerar dá pra trocar Terra por imagem, mas galáxia é outro mapa
+    m_tabGalaxy->setVisible(mode != Mode::Regen);
+    m_tabReal->setVisible(mode != Mode::Regen);   // no Regenerar dá pra trocar Terra por imagem, mas galáxia é outro mapa
     m_mode = mode;
     m_style = terrainStyle;
     m_loading = true;

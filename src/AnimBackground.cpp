@@ -4,6 +4,7 @@
 
 #include "Theme.h"
 #include "Typist.h"
+#include "ScriptTheme.h"
 
 #include <QCache>
 #include <QElapsedTimer>
@@ -2226,7 +2227,8 @@ void Stack::setup(const Theme::MiraTheme& t, const Config& cfg, double sceneW, c
     c.rain = cfg.rain;
     c.neon = t.animScene == QLatin1String("neon") || t.animScene == QLatin1String("neoncity");
     c.hasNeonCols = false;
-    d->scene = makeScene(t.animScene);
+    // Tema de roteiro: a mesa é o roteiro do pacote (ScriptTheme.h)
+    d->scene = t.animScene == ScriptTheme::kScene ? ScriptTheme::makeLayer(t.scriptDir) : makeScene(t.animScene);
     for (const QString& id : extraIds())
         if (cfg.extras.contains(id))
             if (auto e = makeExtra(id)) d->extras.push_back(std::move(e));

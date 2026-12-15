@@ -315,6 +315,16 @@ public:
     bool reorderDrawer(const QString& drawerKey, int targetIndex);
     bool reorderDrawerItem(const QString& drawerKey, const QString& itemId, int targetIndex);
     bool removeDrawerItem(const QString& itemId);
+    // Lixeira dos itens (14/12): o item sai da gaveta com os vínculos dele e fica guardado no projeto
+    // (data.drawerTrash). Restaurar devolve pra mesma gaveta (ou pra uma do mesmo tipo) e os vínculos voltam.
+    // extra: o que quem manda guarda junto (o Criador guarda o elemento) e recebe de volta ao restaurar.
+    struct TrashedItem { QString id, title, elementType, drawerKey, role, image; bool isSheet = false; qint64 trashedAt = 0; };
+    QList<TrashedItem> trashedDrawerItems() const;
+    bool trashDrawerItem(const QString& itemId, const QJsonObject& extra = {});
+    // fallbackKey: se a gaveta de origem não existe mais, volta pra esta (a que abriu a lixeira).
+    bool restoreDrawerItem(const QString& itemId, QJsonObject* extraOut = nullptr, const QString& fallbackKey = QString());
+    // "Excluir de vez", só de dentro da lixeira: some da lixeira (o arquivo do texto, se houver, fica no disco).
+    bool purgeDrawerItem(const QString& itemId);
     bool removeDrawerFolder(const QString& drawerKey, const QString& folderId);
     bool removeDrawer(const QString& drawerKey);
     bool drawerIsEmpty(const QString& drawerKey) const;
@@ -411,6 +421,7 @@ public:
                              const QString& description, const QString& color);
     bool removeCharacterBond(const QString& bondId);
     void removeBondsForItem(const QString& itemId);
+    bool restoreCharacterBond(const CharacterBond& b);   // o desfazer: volta com o mesmo id (a direção pai/filho vem junto)
     void removeBondsForDrawer(const QString& drawerKey);
     const CharacterBond* findCharacterBond(const QString& bondId) const;
 
@@ -553,6 +564,9 @@ signals:
     void drawersChanged();
     void groupsChanged();
     void characterBondsChanged();
+    // A ficha estruturada de um item mudou (só ela: não redesenha a gaveta). Quem mostra a mesma
+    // ficha em outra janela (editor × Criador de Mundos) relê.
+    void drawerItemSheetChanged(const QString& itemId);
     void activeManuscriptChanged();
     void activeChapterChanged();
     void settingsChanged();

@@ -113,6 +113,12 @@ public:
     bool updateProfileField(const QString& id, const QString& fieldId, const QString& name, const QString& value);
     bool removeProfileField(const QString& id, const QString& fieldId);
     bool removeTerritorio(const QString& id);
+    bool insertTerritorio(const Territorio& t);
+    // Lixeira (14/12): nada some de vez. A ficha sai das listas e do mapa e volta inteira, com as ligações.
+    struct Trashed { Territorio t; QList<TerritorioLink> links; qint64 trashedAt = 0; };
+    bool trashTerritorio(const QString& id);
+    bool restoreTerritorio(const QString& id);
+    const QList<Trashed>& trashed() const { return m_trash; }   // volta um lugar tirado (o refazer do mapa do mundo real)
     bool setTerritorioTags(const QString& id, const QStringList& tags);
 
     // CRUD — nós (parentNodeId vazio = filho direto do território)
@@ -148,6 +154,9 @@ signals:
 
 private:
     Territorio* findTerritorio(const QString& id);
+    Territorio territorioFromJson(const QJsonObject& o);
+    QJsonObject territorioToJson(const Territorio& t) const;
+    QList<Trashed> m_trash;
     static Node* findNode(QList<Node>& nodes, const QString& id);
     static bool removeNodeRecursive(QList<Node>& nodes, const QString& id);
     QString sidecarPath() const;

@@ -12,6 +12,8 @@
 #include "../SheetDialogs.h"
 #include "../galaxy/GalaxyNewGalaxy.h"
 #include "../galaxy/GalaxyPanel.h"
+#include "../RealNewMap.h"
+#include "../RealPanel.h"
 #include "../Theme.h"
 
 #include <QApplication>
@@ -133,6 +135,7 @@ void Panel::buildGalaxyHost()
     connect(m_galaxy, &galaxy::Panel::regenerateRequested, this, [this]() { openNewGalaxy(true); });
     m_newGalaxy = new galaxy::NewGalaxy(this);
     m_newGalaxy->dismissed = [this]() { if (m_galaxyOpen) m_galaxy->setFocus(); else m_canvas->setFocus(); };
+    m_newGalaxy->wantReal = [this]() { m_newGalaxy->hide(); openNewReal(); };
     m_newGalaxy->wantEarth = [this]() {
         // a chave Terra da janela: volta pra Novo mapa
         const bool first = m_firstRun;
@@ -156,6 +159,7 @@ void Panel::buildGalaxyHost()
             m_hasWorld = false;
             m_mapId.clear();
         } else if (m_saveTimer->isActive()) saveNow();
+        leaveReal();
         dropEarth();
         const MapMeta m = m_store.createMap(title, QStringLiteral("galaxy"));
         m_mapId = m.id;
@@ -179,6 +183,7 @@ void Panel::openGalaxy(const QString& id)
     const int i = m_store.indexOf(id);
     if (i < 0) return;
     if (m_tips) delete m_tips.data();   // a galáxia tem ferramentas próprias: as dicas do Mapa saem (voltam depois)
+    leaveReal();
     dropEarth();
     m_mapId = id;
     m_store.setActiveId(id);
@@ -205,6 +210,7 @@ void Panel::dropEarth()
 }
 void Panel::leaveGalaxy()
 {
+    leaveReal();
     if (!m_galaxyOpen) return;
     m_galaxy->closeMap();
     m_galaxy->hide();
@@ -233,10 +239,21 @@ void Panel::fillMapList(QMenu& menu)
         });
     }
     menu.addSeparator();
-    menu.addAction(tr("Novo mapa…"), this, [this]() { if (m_galaxyOpen) openNewGalaxy(false); else openNewMap(NewMap::Mode::New); });
-    menu.addAction(m_galaxyOpen ? tr("Regenerar galáxia") : tr("Regenerar mapa"), this, [this]() { if (m_galaxyOpen) openNewGalaxy(true); else openNewMap(NewMap::Mode::Regen); });
+    menu.addAction(tr("Novo mapa…"), this, [this]() { if (m_galaxyOpen) openNewGalaxy(false); else if (m_realOpen) openNewReal(); else openNewMap(NewMap::Mode::New); });
+    if (!m_realOpen)
+        menu.addAction(m_galaxyOpen ? tr("Regenerar galáxia") : tr("Regenerar mapa"), this, [this]() { if (m_galaxyOpen) openNewGalaxy(true); else openNewMap(NewMap::Mode::Regen); });
     menu.addAction(tr("Renomear…"), this, [this]() {
         if (m_galaxyOpen) { m_galaxy->beginRename(); return; }
+        if (m_realOpen) {
+            const int i = m_store.indexOf(m_mapId);
+            if (i < 0) return;
+            bool ok = false;
+            const QString n = Sheets::askText(this, tr("Renomear mapa"), tr("Nome do mapa"), m_store.maps()[i].name, &ok, tr("Renomear")).trimmed();
+            if (!ok || n.isEmpty()) return;
+            m_store.renameMap(m_mapId, n);
+            m_real->setMapName(n);
+            return;
+        }
         m_title->hide(); m_titleEdit->setText(m_title->text()); m_titleEdit->show(); m_titleEdit->setFocus(); m_titleEdit->selectAll(); positionOverlays();
     });
     QAction* del = menu.addAction(tr("Excluir este mapa…"), this, [this]() {
@@ -248,6 +265,7 @@ void Panel::fillMapList(QMenu& menu)
         m_canvas->waitIdle();
         flushSaves();   // uma gravação atrasada não pode recriar o arquivo apagado
         if (m_galaxyOpen) { m_galaxy->forgetFile(); leaveGalaxy(); }
+        if (m_realOpen) leaveReal();
         m_store.removeMap(m_mapId);
         m_hasWorld = false;
         m_mapId.clear();
@@ -443,6 +461,7 @@ void Panel::buildUi()
     m_newMap = new NewMap(this);
     m_newMap->accepted = [this](const NewMapChoice& c, NewMap::Mode mode) { m_firstRun = false; leaveGalaxy(); applyNewMap(c, mode != NewMap::Mode::New); maybeStartTips(); };
     m_newMap->wantGalaxy = [this]() { openNewGalaxy(false); };
+    m_newMap->wantReal = [this]() { openNewReal(); };
     m_newMap->dismissed = [this]() { m_canvas->setFocus(); syncUi(); maybeStartTips(); };
 
     m_ring = new Ring(this);
@@ -494,6 +513,7 @@ void Panel::buildUi()
     m_dock->raise();
     applyUiMode();
     buildGalaxyHost();
+    buildRealHost();
 }
 
 void Panel::buildBrushCard()
@@ -846,6 +866,7 @@ void Panel::positionOverlays()
     if (m_explore) m_explore->place();
     // a janela de Novo mapa fica por cima de tudo (a doca e o Explorar sobem quando se arrumam)
     if (m_galaxy && m_galaxy->isVisible()) { m_galaxy->setGeometry(rect()); m_galaxy->raise(); }
+    if (m_real && m_real->isVisible()) { m_real->setGeometry(rect()); m_real->raise(); }
     if (m_newMap->isVisible()) {
         m_newMap->setGeometry(rect());
         m_newMap->raise();
@@ -977,11 +998,18 @@ void Panel::setProjectRoot(const QString& root)
 void Panel::flushPending()
 {
     if (m_galaxyOpen) m_galaxy->saveNow();
+    if (m_realOpen) m_real->flush();
 }
 void Panel::setProjectLink(const ProjectLink& link)
 {
     if (m_explore) { m_explore->setLink(link); m_explore->syncGroups(nullptr); }
     if (m_galaxy) m_galaxy->setProjectLink(link);
+    if (m_real) {
+        m_real->setPlaces(link.places);
+        // "Abrir a ficha": o lugar no Criador de Mundos
+        const auto open = link.openPlace;
+        m_real->openPlace = open ? std::function<void(const QString&)>([open](const QString& id) { open(id, QString()); }) : std::function<void(const QString&)>();
+    }
     m_openHelp = link.openHelp;
 }
 
@@ -999,9 +1027,10 @@ void Panel::changeEvent(QEvent* e)
 }
 void Panel::followActive()
 {
-    if (m_store.projectRoot().isEmpty() || (!m_hasWorld && !m_galaxyOpen)) return;
+    if (m_store.projectRoot().isEmpty() || (!m_hasWorld && !m_galaxyOpen && !m_realOpen)) return;
     m_store.refresh();
     const QString id = m_store.activeId();
+    if (id == m_mapId && m_realOpen) { m_real->reloadIfChanged(); return; }   // o Criador mexeu no mundo real
     if (id.isEmpty() || id == m_mapId || m_store.indexOf(id) < 0) return;
     if (m_firstRun) {   // o mapa em branco de fundo da primeira janela não fica pra trás
         m_firstRun = false;
@@ -1010,6 +1039,7 @@ void Panel::followActive()
         flushSaves();
         m_newMap->hide();
         m_newGalaxy->hide();
+        m_newReal->hide();
         m_store.removeMap(m_mapId);
         m_store.setActiveId(id);
     } else if (m_saveTimer->isActive()) saveNow();
@@ -1024,7 +1054,7 @@ void Panel::newMapWindow()
 
 void Panel::ensureMap()
 {
-    if (m_hasWorld || m_galaxyOpen || m_store.projectRoot().isEmpty()) return;
+    if (m_hasWorld || m_galaxyOpen || m_realOpen || m_store.projectRoot().isEmpty()) return;
     if (m_store.maps().isEmpty()) {
         // o primeiro mapa do projeto nasce em branco: o usuário desenha ou gera
         newBlankMap();
@@ -1040,6 +1070,8 @@ QString Panel::autoTitle() const { return m_hasWorld ? mapTitle(m_doc.world) : t
 void Panel::openMap(const QString& id)
 {
     if (isGalaxyMap(id)) { openGalaxy(id); return; }
+    if (isRealMap(id)) { openReal(id); return; }
+    leaveReal();
     m_canvas->waitIdle();
     World w;
     MapViewState v;
@@ -1122,7 +1154,7 @@ void Panel::saveNow()
 {
     CARTO_PROF("salvar (painel)");
     m_saveTimer->stop();
-    if (!m_hasWorld || m_mapId.isEmpty() || isGalaxyMap(m_mapId)) return;
+    if (!m_hasWorld || m_mapId.isEmpty() || isGalaxyMap(m_mapId) || isRealMap(m_mapId)) return;
     m_view.ang = m_canvas->angle();
     m_view.pitch = m_canvas->pitch();
     m_view.mode = m_canvas->mode();
@@ -1141,11 +1173,13 @@ void Panel::hideEvent(QHideEvent* e)
     setPlaying(false);
     if (m_saveTimer->isActive()) saveNow();
     if (m_galaxyOpen) m_galaxy->saveNow();
+    if (m_realOpen) m_real->flush();
 }
 void Panel::closeEvent(QCloseEvent* e)
 {
     if (m_saveTimer->isActive()) saveNow();
     if (m_galaxyOpen) m_galaxy->saveNow();
+    if (m_realOpen) m_real->flush();
     flushSaves();
     emit closeRequested();
     e->accept();
@@ -1428,6 +1462,7 @@ void Panel::restore(bool undoing)
 void Panel::keyPressEvent(QKeyEvent* e)
 {
     if (m_galaxyOpen) { if (!m_galaxy->handleKey(e)) QWidget::keyPressEvent(e); return; }
+    if (m_realOpen) { QWidget::keyPressEvent(e); return; }
     const int k = e->key();
     const bool ctrl = e->modifiers() & Qt::ControlModifier;
     if (m_explore && k == Qt::Key_Escape && m_explore->escape()) { syncUi(); return; }
@@ -1557,6 +1592,10 @@ bool Panel::eventFilter(QObject* o, QEvent* e)
 bool carto::Panel::revealPlace(const QString& placeId)
 {
     if (m_galaxy && m_galaxy->isOpen()) { m_galaxy->revealPlace(placeId); return true; }   // galáxia: vai até o astro do lugar
+    if (m_realOpen) {   // mundo real: escolhe e voa até o lugar (fora do mapa: o recorte inteiro)
+        if (!placeId.isEmpty() && m_real->doc().indexOfPlace(placeId) >= 0) m_real->selectPlace(placeId, true);
+        return true;
+    }
     // Só liga o Explorar se o território está mesmo neste mapa (o Pe achou o Explorar
     // aberto em cima de um mapa vazio quando o projeto não tinha mapa).
     if (!m_explore || !m_hasWorld || !m_doc.hasContent()) {

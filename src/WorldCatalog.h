@@ -64,6 +64,9 @@ public:
         class MemoriesStore* memories = nullptr;          // Memória → Pensário
         class SpellChecker* spell = nullptr;
         std::function<QString(const QString& marker)> createEvent;   // calendário: novo evento na Timeline
+        std::function<void(const QString& eventId, const QString& placeId)> setEventPlace;   // "Onde" do evento, gravado na Timeline
+        std::function<void()> saveProject;   // grava já (origem, estado e vínculos não marcam o projeto como sujo)
+        std::function<void(const QString& elementId, const QString& oldName, const QString& newName)> renamed;   // oferece trocar no texto
         // Coerência com o manuscrito: o mesmo detector de presença da Timeline e das Estatísticas.
         std::function<void(const QStringList&, QHash<QString, CharPresenceResult>*, int*, int*)> presence;
         class ConstrutorStore* systems = nullptr;         // Sistemas (04/12): magia, política... fonte única
@@ -90,6 +93,7 @@ public:
     static QPixmap kindIcon(Kind kind, const QColor& color, int px, qreal dpr);
     static QPixmap icon(const QString& name, const QColor& color, int px, qreal dpr); // "lock", "plus"...
     static bool canCreate(Kind kind);
+    static bool canRename(Kind kind);
     static QString relationLabel(const QString& kind);   // "war" -> "Guerra"
     static WorldStore::Calendar calendarPreset(const QString& id);   // "real" | "simples"
     // Calendário do mundo: a era de cada ano (a contagem segue reta; a era troca a sigla)
@@ -108,6 +112,15 @@ public:
     QString name(Kind kind, const QString& id) const;
     QString nameByKey(const QString& ownerKey) const;
     QString create(Kind kind, const QString& name);   // vazio se o tipo não nasce aqui
+    void renameDrawerEntry(const QString& itemId, const QString& name);   // personagem/objeto: gaveta + elemento
+    bool trashDrawerEntry(const QString& itemId);     // personagem/objeto pra lixeira (o elemento vai junto)
+    bool restoreDrawerEntry(const QString& itemId);   // e volta
+    // A mesma lixeira pra qualquer item de gaveta (documento, ficha, personagem...), sem salvar:
+    // quem chama salva. A gaveta usa direto; o Criador passa pelos de cima.
+    static bool trashItem(ProjectModel* project, ElementsStore* elements, const QString& itemId);
+    static bool restoreItem(ProjectModel* project, ElementsStore* elements, const QString& itemId,
+                            const QString& fallbackDrawerKey = QString());
+    QString nameTaken(Kind kind, const QString& name, const QString& exceptId) const;   // o id de outra ficha com esse nome
 
     QColor colorOf(Kind kind, const QString& id, int year) const;
     QPixmap portrait(const Entry& e, int px, qreal dpr, int year) const;
@@ -120,7 +133,7 @@ public:
     QString placeProfile(const QString& placeId, const QString& key) const;
     QString characterOrigin(const QString& itemId) const;
     QString eventPlace(const QString& eventId) const;
-    struct Bond { QString otherId; QString type; QString role; };   // role = papel do outro, visto daqui
+    struct Bond { QString otherId; QString type; QString role; QString bondId; };   // role = papel do outro, visto daqui
     QList<Bond> familyBonds(const QString& itemId) const;
 
     // Árvore da família. O vínculo da gaveta não diz quem é o pai de quem:
@@ -130,6 +143,8 @@ public:
     QList<Kin> parentLinks() const;
     QStringList spousesOf(const QString& itemId) const;
     bool flipBond(const QString& bondId);
+    // Grava quem é o pai/mãe num vínculo de família (o mesmo "_bondDir" que o flipBond usa).
+    bool setParentOf(const QString& bondId, const QString& parentItemId);
 
     QList<Back> backlinks(const QString& ownerKey) const;
 

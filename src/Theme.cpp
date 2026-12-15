@@ -4,6 +4,7 @@
 
 #include "CrashLogger.h"
 #include "MetalTexture.h"
+#include "ScriptTheme.h"
 #include "Typist.h"
 
 #include <cmath>
@@ -58,6 +59,10 @@ Manager::Manager()
     // Visão de cores trocada: todo mundo que pinta com as cores de sentido se refaz.
     QObject::connect(ColorVision::notifier(), &ColorVision::Notifier::changed, this, [this]() { emit themeChanged(); });
     loadCustomThemes();
+    // Temas de roteiro: a cor da folha pode vir do Personalizar do tema.
+    refreshScriptPages();
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::settingsChanged, this, [this](const QString& dir) { refreshScriptPages(dir); });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString& dir) { refreshScriptPages(dir); });
     loadFromSettings();
     loadAutoSwitchSettings();
     loadFavorites();
@@ -22824,6 +22829,23 @@ void Manager::refreshTypistPage()
     if (current().id == Typist::kThemeId) emit themeChanged();
 }
 
+void Manager::refreshScriptPages(const QString& dir)
+{
+    bool touchedCurrent = false;
+    for (int i = m_bundledCount; i < m_themes.size(); ++i) {
+        MiraTheme& t = m_themes[i];
+        if (t.scriptDir.isEmpty() || (!dir.isEmpty() && QDir::cleanPath(t.scriptDir) != QDir::cleanPath(dir))) continue;
+        const QString paper = ScriptTheme::pageColor(t.scriptDir);
+        if (paper.isEmpty()) continue;
+        const QString ink = Typist::inkFor(QColor(paper)).name();
+        if (t.editorBackground == paper && t.editorTextColor == ink) continue;
+        t.editorBackground = paper;
+        t.editorTextColor = ink;
+        if (i == m_currentIndex) touchedCurrent = true;
+    }
+    if (touchedCurrent) emit themeChanged();
+}
+
 void Manager::loadFromSettings()
 {
     QSettings s;
@@ -23008,6 +23030,7 @@ const QSet<QString>& knownThemeKeys()
         QStringLiteral("animTod"),
         QStringLiteral("animRain"),
         QStringLiteral("animExtras"),
+        QStringLiteral("scriptDir"),
         QStringLiteral("name"),
         QStringLiteral("appBackground"),
         QStringLiteral("panelBackground"),
@@ -23167,6 +23190,7 @@ QJsonObject themeToJson(const MiraTheme& t)
         o["animTod"] = t.animTod;
         o["animRain"] = t.animRain;
         o["animExtras"] = QJsonArray::fromStringList(t.animExtras);
+        if (!t.scriptDir.isEmpty()) o["scriptDir"] = t.scriptDir;
     }
     if (!t.panelColors.isEmpty()) {
         QJsonObject pc;
@@ -23270,6 +23294,7 @@ MiraTheme themeFromJson(const QJsonObject& o)
     t.animRain = o.value("animRain").toString(QStringLiteral("none"));
     t.animExtras.clear();
     for (const QJsonValue& v : o.value("animExtras").toArray()) t.animExtras << v.toString();
+    t.scriptDir = o.value("scriptDir").toString();
     const QJsonObject pc = o.value("panelColors").toObject();
     for (auto it = pc.constBegin(); it != pc.constEnd(); ++it) {
         const QJsonObject one = it.value().toObject();
@@ -23388,6 +23413,7 @@ QString Manager::upsertCustom(const MiraTheme& theme)
     if (!replaced) {
         m_themes.append(t);
     }
+    if (!t.scriptDir.isEmpty()) refreshScriptPages(t.scriptDir);
     saveCustomThemes();
     emit customThemesChanged();
     // Se o tema atualizado é o em uso, reaplica.

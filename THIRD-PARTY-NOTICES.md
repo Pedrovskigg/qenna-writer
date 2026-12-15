@@ -175,6 +175,10 @@ added.
   texture (`ocean.png`). Image by NASA Earth Observatory, from the GEBCO
   bathymetry/topography data. Source:
   https://visibleearth.nasa.gov/images/73934
+- **Natural Earth II raster** — land cover (forest, desert, ice) baked, with
+  the app's own planet painter, into the globe textures (`earth.jpg`,
+  `earth8k/`, `clouds.jpg`, `lights.png`). **Public domain.** Made with
+  Natural Earth. Source: https://www.naturalearthdata.com
 - **flag-icons** — country flags (`src/assets/flags/*.svg`).
   **MIT License**, Copyright (c) 2013 Panayiotis Lipiridis.
   Source: https://github.com/lipis/flag-icons

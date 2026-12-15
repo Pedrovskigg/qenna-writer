@@ -158,6 +158,82 @@ QString TerritorioStore::writeAvatarFile(const Territorio& t) const
     return rel;
 }
 
+TerritorioStore::Territorio TerritorioStore::territorioFromJson(const QJsonObject& o)
+{
+    Territorio t;
+    t.id            = o.value(QStringLiteral("id")).toString();
+    t.name          = o.value(QStringLiteral("name")).toString();
+    t.content       = o.value(QStringLiteral("content")).toString();
+    const auto profile = o.value(QStringLiteral("profile")).toObject();
+    for (auto it = profile.begin(); it != profile.end(); ++it)
+        if (it.value().isString()) t.profile.insert(it.key(), it.value().toString());
+    for (const auto& fv : o.value(QStringLiteral("customFields")).toArray()) {
+        const auto f = fv.toObject();
+        ProfileField field{f.value("id").toString(), f.value("name").toString(), f.value("value").toString()};
+        if (!field.id.isEmpty()) t.customFields.append(field);
+    }
+    t.avatarDataUrl = o.value(QStringLiteral("avatarDataUrl")).toString();   // projetos antigos (migra no próximo save)
+    const QString avatarFile = o.value(QStringLiteral("avatarFile")).toString();
+    if (!avatarFile.isEmpty() && !avatarFile.contains(QStringLiteral(".."))) {
+        QFile img(QDir::cleanPath(m_root + QLatin1Char('/') + avatarFile));
+        if (img.open(QIODevice::ReadOnly)) {
+            const QString ext = QFileInfo(avatarFile).suffix().toLower();
+            const QString mime = ext == QLatin1String("png") ? QStringLiteral("image/png")
+                               : ext == QLatin1String("webp") ? QStringLiteral("image/webp")
+                                                              : QStringLiteral("image/jpeg");
+            t.avatarDataUrl = QStringLiteral("data:%1;base64,").arg(mime) + QString::fromLatin1(img.readAll().toBase64());
+            m_avatarOnDisk.insert(t.id, {qHash(t.avatarDataUrl), avatarFile});
+        }
+    }
+    t.createdAt     = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
+    t.updatedAt     = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
+    for (const auto& nv : o.value(QStringLiteral("nodes")).toArray())
+        t.nodes.append(nodeFromJson(nv.toObject()));
+    for (const auto& mv : o.value(QStringLiteral("mentions")).toArray())
+        t.mentions.append(mentionFromJson(mv.toObject()));
+    for (const auto& tv : o.value(QStringLiteral("tags")).toArray())
+        if (!tv.toString().trimmed().isEmpty()) t.tags.append(tv.toString().trimmed());
+    return t;
+}
+
+QJsonObject TerritorioStore::territorioToJson(const Territorio& t) const
+{
+    QJsonObject o;
+    o.insert(QStringLiteral("id"),        t.id);
+    o.insert(QStringLiteral("name"),      t.name);
+    if (!t.profile.isEmpty()) {
+        QJsonObject profile;
+        for (auto it = t.profile.cbegin(); it != t.profile.cend(); ++it) profile.insert(it.key(), it.value());
+        o.insert(QStringLiteral("profile"), profile);
+    }
+    if (!t.customFields.isEmpty()) {
+        QJsonArray fields;
+        for (const auto& f : t.customFields)
+            fields.append(QJsonObject{{"id", f.id}, {"name", f.name}, {"value", f.value}});
+        o.insert(QStringLiteral("customFields"), fields);
+    }
+    if (!t.content.isEmpty())
+        o.insert(QStringLiteral("content"), t.content);
+    if (!t.avatarDataUrl.isEmpty()) {
+        const QString file = writeAvatarFile(t);
+        if (!file.isEmpty()) o.insert(QStringLiteral("avatarFile"), file);
+        else o.insert(QStringLiteral("avatarDataUrl"), t.avatarDataUrl);   // formato estranho: fica como estava
+    }
+    if (!t.tags.isEmpty())
+        o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(t.tags));
+    o.insert(QStringLiteral("createdAt"), t.createdAt);
+    o.insert(QStringLiteral("updatedAt"), t.updatedAt);
+    QJsonArray nodes;
+    for (const Node& n : t.nodes)
+        nodes.append(nodeToJson(n));
+    o.insert(QStringLiteral("nodes"), nodes);
+    QJsonArray mentions;
+    for (const Mention& m : t.mentions)
+        mentions.append(mentionToJson(m));
+    o.insert(QStringLiteral("mentions"), mentions);
+    return o;
+}
+
 bool TerritorioStore::load()
 {
     m_territorios.clear();
@@ -176,42 +252,18 @@ bool TerritorioStore::load()
     if (err.error != QJsonParseError::NoError || !doc.isObject()) return false;
 
     for (const auto& v : doc.object().value(QStringLiteral("territorios")).toArray()) {
-        const QJsonObject o = v.toObject();
-        Territorio t;
-        t.id            = o.value(QStringLiteral("id")).toString();
-        t.name          = o.value(QStringLiteral("name")).toString();
-        t.content       = o.value(QStringLiteral("content")).toString();
-        const auto profile = o.value(QStringLiteral("profile")).toObject();
-        for (auto it = profile.begin(); it != profile.end(); ++it)
-            if (it.value().isString()) t.profile.insert(it.key(), it.value().toString());
-        for (const auto& fv : o.value(QStringLiteral("customFields")).toArray()) {
-            const auto f = fv.toObject();
-            ProfileField field{f.value("id").toString(), f.value("name").toString(), f.value("value").toString()};
-            if (!field.id.isEmpty()) t.customFields.append(field);
-        }
-        t.avatarDataUrl = o.value(QStringLiteral("avatarDataUrl")).toString();   // projetos antigos (migra no próximo save)
-        const QString avatarFile = o.value(QStringLiteral("avatarFile")).toString();
-        if (!avatarFile.isEmpty() && !avatarFile.contains(QStringLiteral(".."))) {
-            QFile img(QDir::cleanPath(m_root + QLatin1Char('/') + avatarFile));
-            if (img.open(QIODevice::ReadOnly)) {
-                const QString ext = QFileInfo(avatarFile).suffix().toLower();
-                const QString mime = ext == QLatin1String("png") ? QStringLiteral("image/png")
-                                   : ext == QLatin1String("webp") ? QStringLiteral("image/webp")
-                                                                  : QStringLiteral("image/jpeg");
-                t.avatarDataUrl = QStringLiteral("data:%1;base64,").arg(mime) + QString::fromLatin1(img.readAll().toBase64());
-                m_avatarOnDisk.insert(t.id, {qHash(t.avatarDataUrl), avatarFile});
-            }
-        }
-        t.createdAt     = o.value(QStringLiteral("createdAt")).toVariant().toLongLong();
-        t.updatedAt     = o.value(QStringLiteral("updatedAt")).toVariant().toLongLong();
-        for (const auto& nv : o.value(QStringLiteral("nodes")).toArray())
-            t.nodes.append(nodeFromJson(nv.toObject()));
-        for (const auto& mv : o.value(QStringLiteral("mentions")).toArray())
-            t.mentions.append(mentionFromJson(mv.toObject()));
-        for (const auto& tv : o.value(QStringLiteral("tags")).toArray())
-            if (!tv.toString().trimmed().isEmpty()) t.tags.append(tv.toString().trimmed());
+        Territorio t = territorioFromJson(v.toObject());
         if (!t.id.isEmpty())
             m_territorios.append(std::move(t));
+    }
+    m_trash.clear();
+    for (const auto& v : doc.object().value(QStringLiteral("trash")).toArray()) {
+        const QJsonObject o = v.toObject();
+        Trashed tr;
+        tr.t = territorioFromJson(o);
+        tr.trashedAt = o.value(QStringLiteral("trashedAt")).toVariant().toLongLong();
+        for (const auto& lv : o.value(QStringLiteral("trashLinks")).toArray()) tr.links.append(linkFromJson(lv.toObject()));
+        if (!tr.t.id.isEmpty()) m_trash.append(std::move(tr));
     }
     for (const auto& v : doc.object().value(QStringLiteral("links")).toArray()) {
         TerritorioLink l = linkFromJson(v.toObject());
@@ -227,42 +279,8 @@ bool TerritorioStore::save() const
     if (path.isEmpty()) return false;
 
     QJsonArray territorios;
-    for (const Territorio& t : m_territorios) {
-        QJsonObject o;
-        o.insert(QStringLiteral("id"),        t.id);
-        o.insert(QStringLiteral("name"),      t.name);
-        if (!t.profile.isEmpty()) {
-            QJsonObject profile;
-            for (auto it = t.profile.cbegin(); it != t.profile.cend(); ++it) profile.insert(it.key(), it.value());
-            o.insert(QStringLiteral("profile"), profile);
-        }
-        if (!t.customFields.isEmpty()) {
-            QJsonArray fields;
-            for (const auto& f : t.customFields)
-                fields.append(QJsonObject{{"id", f.id}, {"name", f.name}, {"value", f.value}});
-            o.insert(QStringLiteral("customFields"), fields);
-        }
-        if (!t.content.isEmpty())
-            o.insert(QStringLiteral("content"), t.content);
-        if (!t.avatarDataUrl.isEmpty()) {
-            const QString file = writeAvatarFile(t);
-            if (!file.isEmpty()) o.insert(QStringLiteral("avatarFile"), file);
-            else o.insert(QStringLiteral("avatarDataUrl"), t.avatarDataUrl);   // formato estranho: fica como estava
-        }
-        if (!t.tags.isEmpty())
-            o.insert(QStringLiteral("tags"), QJsonArray::fromStringList(t.tags));
-        o.insert(QStringLiteral("createdAt"), t.createdAt);
-        o.insert(QStringLiteral("updatedAt"), t.updatedAt);
-        QJsonArray nodes;
-        for (const Node& n : t.nodes)
-            nodes.append(nodeToJson(n));
-        o.insert(QStringLiteral("nodes"), nodes);
-        QJsonArray mentions;
-        for (const Mention& m : t.mentions)
-            mentions.append(mentionToJson(m));
-        o.insert(QStringLiteral("mentions"), mentions);
-        territorios.append(o);
-    }
+    for (const Territorio& t : m_territorios)
+        territorios.append(territorioToJson(t));
     QJsonArray links;
     for (const TerritorioLink& l : m_links)
         links.append(linkToJson(l));
@@ -270,6 +288,18 @@ bool TerritorioStore::save() const
     QJsonObject root;
     root.insert(QStringLiteral("territorios"), territorios);
     root.insert(QStringLiteral("links"), links);
+    if (!m_trash.isEmpty()) {
+        QJsonArray trash;
+        for (const Trashed& tr : m_trash) {
+            QJsonObject o = territorioToJson(tr.t);
+            o.insert(QStringLiteral("trashedAt"), tr.trashedAt);
+            QJsonArray tl;
+            for (const auto& l : tr.links) tl.append(linkToJson(l));
+            if (!tl.isEmpty()) o.insert(QStringLiteral("trashLinks"), tl);
+            trash.append(o);
+        }
+        root.insert(QStringLiteral("trash"), trash);
+    }
 
     QSaveFile f(path);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate)) return false;
@@ -381,6 +411,48 @@ bool TerritorioStore::removeTerritorio(const QString& id)
     save();
     emit changed();
     return true;
+}
+
+bool TerritorioStore::insertTerritorio(const Territorio& t)
+{
+    if (t.id.isEmpty() || findTerritorio(t.id)) return false;
+    m_territorios.append(t);
+    save();
+    emit changed();
+    return true;
+}
+
+bool TerritorioStore::trashTerritorio(const QString& id)
+{
+    const int i = [&]() { for (int k = 0; k < m_territorios.size(); ++k) if (m_territorios[k].id == id) return k; return -1; }();
+    if (i < 0) return false;
+    Trashed tr;
+    tr.t = m_territorios.takeAt(i);
+    tr.trashedAt = QDateTime::currentMSecsSinceEpoch();
+    // as ligações vão junto (e voltam junto)
+    for (int k = m_links.size() - 1; k >= 0; --k)
+        if (m_links[k].fromTerritorioId == id || m_links[k].toTerritorioId == id) tr.links.prepend(m_links.takeAt(k));
+    m_trash.append(std::move(tr));
+    save();
+    emit changed();
+    return true;
+}
+
+bool TerritorioStore::restoreTerritorio(const QString& id)
+{
+    for (int i = 0; i < m_trash.size(); ++i) {
+        if (m_trash[i].t.id != id) continue;
+        Trashed tr = m_trash.takeAt(i);
+        if (!findTerritorio(id)) m_territorios.append(tr.t);
+        for (const auto& l : tr.links) {
+            const bool other = l.fromTerritorioId == id ? territorio(l.toTerritorioId) : territorio(l.fromTerritorioId);
+            if (other) m_links.append(l);   // a outra ponta também precisa existir
+        }
+        save();
+        emit changed();
+        return true;
+    }
+    return false;
 }
 
 // ── Nodes CRUD ────────────────────────────────────────────────────────────────

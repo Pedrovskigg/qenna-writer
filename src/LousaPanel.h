@@ -16,6 +16,8 @@
 
 #include <functional>
 
+struct DrawerItem;
+
 class LousaScene;
 class LousaView;
 class LousaDock;
@@ -217,6 +219,7 @@ private:
     QPointer<QDialog> m_elementSheet;
 
     QString htmlFor(const QString& docKey) const;
+    QString linkedItemHtml(const DrawerItem* di) const;
     void scheduleProjectRefresh();   // projeto mudou: atualiza agora ou ao abrir
     bool m_projectDirty = false;
 

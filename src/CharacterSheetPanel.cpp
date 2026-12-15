@@ -423,6 +423,12 @@ CharacterSheetPanel::CharacterSheetPanel(ProjectModel* model, ElementsStore* ele
     m_saveTimer->setSingleShot(true);
     m_saveTimer->setInterval(600);
     connect(m_saveTimer, &QTimer::timeout, this, &CharacterSheetPanel::commitNow);
+    if (m_model) {
+        connect(m_model, &ProjectModel::drawersChanged, this, &CharacterSheetPanel::syncFromModel, Qt::QueuedConnection);
+        connect(m_model, &ProjectModel::drawerItemSheetChanged, this, [this](const QString& id) {
+            if (id == m_itemId) syncFromModel();
+        }, Qt::QueuedConnection);
+    }
 
     auto* outer = new QVBoxLayout(this);
     outer->setContentsMargins(0, 0, 0, 0);
@@ -706,6 +712,19 @@ void CharacterSheetPanel::closeFind()
     m_activeMatch = -1;
     for (QTextEdit* te : m_textEdits) te->setExtraSelections({});
     setFocus();
+}
+
+void CharacterSheetPanel::syncFromModel()
+{
+    if (m_itemId.isEmpty() || !m_model || (m_saveTimer && m_saveTimer->isActive())) return;
+    const DrawerItem* item = m_model->findDrawerItem(m_itemId);
+    if (!item || !item->isSheet) return;
+    if (ProjectModel::characterSheetToJson(item->sheet) == ProjectModel::characterSheetToJson(m_sheet)) return;
+    // quem está digitando aqui não perde o lugar: guarda a rolagem e relê
+    const int scroll = m_scroll ? m_scroll->verticalScrollBar()->value() : 0;
+    m_sheet = item->sheet;
+    rebuild();
+    if (m_scroll) QTimer::singleShot(0, this, [this, scroll]() { if (m_scroll) m_scroll->verticalScrollBar()->setValue(scroll); });
 }
 
 void CharacterSheetPanel::openItem(const QString& itemId)
@@ -1245,7 +1264,7 @@ void CharacterSheetPanel::rebuild()
     auto* page = new QWidget;
     page->setObjectName(QStringLiteral("sheetPage"));
     page->setAttribute(Qt::WA_StyledBackground, true);
-    page->setFixedWidth(elementType() == QStringLiteral("character") ? EditorLayout::pageWidth()
+    page->setFixedWidth(elementType() == QStringLiteral("character") && !m_fit ? EditorLayout::pageWidth()
         : qMin(EditorLayout::pageWidth(), qMax(360, width() - scrollBarRoom())));
     page->installEventFilter(this);
     m_page = page;
@@ -1373,12 +1392,15 @@ void CharacterSheetPanel::buildInfobox(QWidget* page)
     for (const SheetField& f : fieldsOfKind(QStringLiteral("data"))) tv->addWidget(buildFact(f, FactStyle::Row));
     xv->addWidget(tbl);
     xv->addWidget(buildAdd(QStringLiteral("data")), 0, Qt::AlignLeft);
-    box->setFixedWidth(kBoxW);
+    // no topo (página estreita, como a coluna do Criador) a caixa usa a largura que tem: com 250 fixos, os
+    // valores longos ("Klara Castelo Schumann") saíam cortados
+    if (narrow) { box->setMinimumWidth(kBoxW); box->setMaximumWidth(520); }
+    else box->setFixedWidth(kBoxW);
 
     auto* lead = buildIdentity(36, Qt::AlignLeft, true);
     m_roles.removeLast();      // o papel já está na caixa
     lead->findChild<QLabel*>(QStringLiteral("shRole"))->hide();
-    if (narrow) bv->addWidget(indented(box), 0, Qt::AlignLeft);
+    if (narrow) bv->addWidget(indented(box));   // sem alinhar: estica junto com a coluna (até 520)
     bv->addWidget(indented(lead));
     for (const SheetField& f : fieldsOfKind(QStringLiteral("text"))) bv->addWidget(buildSection(f));
     bv->addWidget(indented(buildAdd(QStringLiteral("text"))), 0, Qt::AlignLeft);
@@ -1772,9 +1794,9 @@ void CharacterSheetPanel::showToast(const QString& text, std::function<void()> u
 void CharacterSheetPanel::resizeEvent(QResizeEvent* event)
 {
     QWidget::resizeEvent(event);
-    if (elementType() != QStringLiteral("character")) {
+    if (elementType() != QStringLiteral("character") || m_fit) {
         QTimer::singleShot(0, this, [this]() {
-            if (!m_page || m_itemId.isEmpty() || elementType() == QStringLiteral("character")) return;
+            if (!m_page || m_itemId.isEmpty() || (elementType() == QStringLiteral("character") && !m_fit)) return;
             const int w = qMin(EditorLayout::pageWidth(), qMax(360, width() - scrollBarRoom()));
             if (m_page->width() == w) return;
             const bool changeStructure = (m_page->width() < 760) != (w < 760)

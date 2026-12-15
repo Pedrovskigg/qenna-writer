@@ -1,4 +1,5 @@
 #pragma once
+#include <functional>
 
 // Criador de Mundos 3.0 — o mapa mora dentro do Criador (Lab B3Me1fiSgwasnCoAhFWNEG,
 // aprovado pelo Pe em 30/11: "vai ficar adulto"). Este é o mapa da FAIXA da ficha:
@@ -20,10 +21,12 @@ class QToolButton;
 class QHBoxLayout;
 
 namespace carto { class Canvas; struct Doc; }
+namespace real { class Panel; }
 
 class CriadorMap : public QWidget {
     Q_OBJECT
 public:
+    std::function<bool(const QString& placeId)> placeInUse;   // o desfazer do mundo real: a ficha já é usada?
     explicit CriadorMap(QWidget* parent = nullptr);
     ~CriadorMap() override;
 
@@ -47,7 +50,7 @@ public:
     // botões do canto (quem tem os botões é o cabeçalho do minimapa).
     void setDocked(bool on);
     // quanto da esquerda está coberto por cima do mapa (a lista flutuando na Mesa do cartógrafo)
-    void setCover(int leftPx) { m_cover = leftPx; }
+    void setCover(int leftPx);
     // a vista do mapa no Criador (Completo, Atlas, Tinta e as de arte), escolhida no olho do minimapa
     // (Pe, 01/12). Gravada só no Criador: a vista do Mapa grande fica como está. Vazio = igual ao Mapa
     void showViewMenu(QWidget* anchor);
@@ -57,11 +60,17 @@ public:
     void setFrameColors(const QColor& page, const QColor& text, const QColor& muted);
     // os desenhos dos botões do minimapa: "expand", "full", "up", "down", "back", "eye"
     static QIcon glyph(const QString& name, const QColor& color, qreal dpr);
+    // Mundo real (14/12): com o mapa ativo sendo a Terra de verdade, o minimapa é ele (real::Panel no modo Mini);
+    // na Mesa do cartógrafo (setDesk) ganha as ferramentas de trazer, desenhar, marcar e renomear
+    bool isReal() const { return m_realMode; }
+    ::real::Panel* realPanel() const { return m_realMode ? m_real : nullptr; }
+    void setDesk(bool on);
 
 signals:
     void placeClicked(const QString& placeId);
     void expandRequested();
     void loaded();        // o mapa abriu (ou descobriu que não tem território)
+    void realChanged();   // o mundo real ganhou, perdeu ou mudou um lugar
 
 protected:
     void resizeEvent(QResizeEvent* e) override;
@@ -105,4 +114,10 @@ private:
     QWidget* m_crumb = nullptr;
     QHBoxLayout* m_crumbLayout = nullptr;
     QWidget* m_btns = nullptr;
+    ::real::Panel* m_real = nullptr;
+    bool m_realMode = false;
+    bool m_desk = false;
+    QString m_realName;
+    bool openReal(const QString& id, const QString& file, const QString& name);
+    void leaveRealMode();
 };

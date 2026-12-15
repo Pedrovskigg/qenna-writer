@@ -329,7 +329,7 @@ void NewGalaxy::build()
     connect(m_close, &QToolButton::clicked, this, &NewGalaxy::dismiss);
     head->addWidget(m_close);
     f->addLayout(head);
-    // Terra ou Galáxia
+    // Fantasia, Galáxia ou Mundo real
     auto* tabs = new QHBoxLayout();
     tabs->setSpacing(4);
     const auto tab = [&](const QString& text) {
@@ -343,11 +343,13 @@ void NewGalaxy::build()
         tabs->addWidget(b);
         return b;
     };
-    m_tabEarth = tab(tr("Terra"));
+    m_tabEarth = tab(tr("Fantasia"));
     m_tabGal = tab(tr("Galáxia"));
     m_tabGal->setChecked(true);
     connect(m_tabEarth, &QToolButton::clicked, this, [this]() { m_tabEarth->setChecked(false); if (wantEarth) wantEarth(); });
     connect(m_tabGal, &QToolButton::clicked, this, [this]() { m_tabGal->setChecked(true); });
+    m_tabReal = tab(tr("Mundo real"));
+    connect(m_tabReal, &QToolButton::clicked, this, [this]() { m_tabReal->setChecked(false); if (wantReal) wantReal(); });
     f->addLayout(tabs);
     const auto cap = [&](const QString& t, QWidget* parent) { auto* c = new QLabel(t, parent); c->setObjectName(QStringLiteral("cartoCaption")); return c; };
     // Navegador ou Astrônomo: no Astrônomo a galáxia nasce vazia e só existe o que o autor cria
@@ -673,6 +675,7 @@ void NewGalaxy::open(Mode mode, const GalOpts* current, int currentCount)
     m_go->setText(regen ? tr("Regenerar galáxia") : tr("Criar galáxia"));
     m_tabEarth->setVisible(!regen);
     m_tabGal->setVisible(!regen);
+    m_tabReal->setVisible(!regen && wantReal);
     m_close->setVisible(mode != Mode::First);
     applyTheme();
     setGeometry(parentWidget()->rect());

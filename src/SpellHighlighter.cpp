@@ -3,6 +3,7 @@
 #include "DropCap.h"
 #include "SpellChecker.h"
 #include "Theme.h"
+#include "ScriptTheme.h"
 #include "Typist.h"
 
 #include <QColor>
@@ -37,9 +38,11 @@ void SpellHighlighter::setTypistAware(bool on)
     m_typistAware = on;
     if (on) {
         connect(Typist::Notifier::instance(), &Typist::Notifier::lookChanged, this, &SpellHighlighter::refreshTypist);
+        connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::jitterChanged, this, &SpellHighlighter::refreshTypist);
         connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, &SpellHighlighter::refreshTypist);
     } else {
         disconnect(Typist::Notifier::instance(), nullptr, this, nullptr);
+        disconnect(ScriptTheme::Notifier::instance(), nullptr, this, nullptr);
         disconnect(Theme::Manager::instance(), nullptr, this, nullptr);
     }
     refreshTypist();
@@ -54,7 +57,8 @@ void SpellHighlighter::setTypistInk(const QColor& ink)
 // Liga/desliga (ou a tinta mudou com a cor da folha): refaz as letras.
 void SpellHighlighter::refreshTypist()
 {
-    const bool on = m_typistAware && Typist::jitterActive();
+    // o Penina Typist ou um tema de roteiro que pediu (Qenna.editor.jitter)
+    const bool on = m_typistAware && (Typist::jitterActive() || ScriptTheme::jitterActive());
     const QColor ink = !on ? QColor() : m_baseInk.isValid() ? m_baseInk : QColor(Theme::editorTextColor());
     if (on == m_typistOn && ink == m_typistInk) return;
     m_typistOn = on;

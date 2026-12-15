@@ -22,7 +22,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Svg Multimedia Network TextToSpeech LinguistTools)
+find_package(Qt6 6.8 REQUIRED COMPONENTS Core Gui Widgets Svg Multimedia Network TextToSpeech Qml LinguistTools)
 
 # zlib: usada pelo ZipReader pra descompactar deflate cru (o que vive dentro de
 # um .zip). O ZipWriter não precisa dela — comprime via qCompress, do Qt.
@@ -127,6 +127,14 @@ qt_add_executable(qenna-writer
     src/GeoData.cpp
     src/GeoData.h
     src/MapView.cpp
+    src/EarthRender.cpp
+    src/EarthRender.h
+    src/RealWorld.cpp
+    src/RealWorld.h
+    src/RealNewMap.cpp
+    src/RealNewMap.h
+    src/RealPanel.cpp
+    src/RealPanel.h
     src/MapView.h
     src/MapPanel.cpp
     src/MapPanel.h
@@ -195,6 +203,10 @@ qt_add_executable(qenna-writer
     src/DrawerListPanel.h
     src/DrawerListPanelStyles.cpp
     src/DrawerDocStyles.cpp
+    src/DrawerTrash.cpp
+    src/ScriptCanvas.cpp
+    src/ScriptTheme.cpp
+    src/ScriptOverlay.cpp
     src/DrawerViews.cpp
     src/DrawerViews.h
     src/DrawerCreateDialog.cpp
@@ -389,6 +401,7 @@ qt_add_executable(qenna-writer
     src/CriadorTree.cpp
     src/CriadorTree.h
     src/CriadorWindowGalaxy.cpp
+    src/CriadorWindowReal.cpp
     src/CriadorWindow.h
     src/CriadorMap.h
     src/WorldArticles.cpp
@@ -615,6 +628,7 @@ qt_add_executable(qenna-writer
     src/carto/CartoAstrolabe.h
     src/carto/CartoRing.cpp
     src/carto/CartoRing.h
+    src/carto/CartoPanelReal.cpp
     src/carto/CartoPanel.cpp
     src/carto/CartoPanel.h
     src/carto/CartoPanelDocks.cpp
@@ -727,6 +741,8 @@ set_source_files_properties(src/Typist.cpp src/TypistDesk.cpp src/TypistSound.cp
 # O Mapa pinta milhões de pixels por quadro (gerador, pintor, pincéis): otimizado mesmo no Debug
 set_source_files_properties(src/carto/CartoCore.cpp src/carto/CartoPaint.cpp src/carto/CartoEdit.cpp src/carto/CartoInfo.cpp src/carto/CartoNames.cpp src/carto/CartoSprites.cpp src/carto/CartoSpritesArts.cpp src/carto/CartoSpritesArts4.cpp src/carto/CartoScene.cpp
                             src/carto/CartoCanvas.cpp src/carto/CartoCanvasTools.cpp src/carto/CartoCanvasExplore.cpp src/carto/CartoDoc.cpp src/carto/CartoStore.cpp src/carto/CartoImage.cpp src/carto/CartoGl.cpp PROPERTIES COMPILE_OPTIONS "-O2")
+# O Mapa-múndi pinta a Terra pixel a pixel a cada giro (EarthRender): otimizado mesmo no Debug
+set_source_files_properties(src/MapView.cpp src/EarthRender.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 
 qt_add_translations(qenna-writer
     TS_FILES
@@ -761,6 +777,7 @@ target_link_libraries(qenna-writer PRIVATE
     Qt6::Multimedia
     Qt6::Network
     Qt6::TextToSpeech
+    Qt6::Qml
     hunspell
     mypaint
     ZLIB::ZLIB
@@ -860,6 +877,18 @@ if(WIN32)
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
                     "${_qt_tts_dll}" "$<TARGET_FILE_DIR:qenna-writer>/"
             COMMENT "Sincronizando runtime de voz: Qt6TextToSpeech"
+            VERBATIM)
+    endif()
+    # Temas de roteiro (15/12/2026): o motor de JavaScript do Qt (Qt6Qml).
+    get_target_property(_qt_qml_dll Qt6::Qml IMPORTED_LOCATION_RELEASE)
+    if(NOT _qt_qml_dll)
+        get_target_property(_qt_qml_dll Qt6::Qml IMPORTED_LOCATION)
+    endif()
+    if(_qt_qml_dll AND EXISTS "${_qt_qml_dll}")
+        add_custom_command(TARGET sync-runtime-assets POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    "${_qt_qml_dll}" "$<TARGET_FILE_DIR:qenna-writer>/"
+            COMMENT "Sincronizando o motor dos temas de roteiro: Qt6Qml"
             VERBATIM)
     endif()
     # Plugin SAPI: sem ele o QTextToSpeech nasce em estado Error e a feature

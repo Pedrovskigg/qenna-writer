@@ -27,6 +27,7 @@ class QFrame;
 class QTextEdit;
 class SpellHighlighter;
 class SystemRulesPane;
+class CharacterSheetPanel;
 
 class ArticleEditor : public QTextEdit {
     Q_OBJECT
@@ -127,6 +128,10 @@ private:
     QToolButton* m_secretBtn = nullptr;
     QLabel* m_note = nullptr;
     ArticleEditor* m_editor = nullptr;
+    // Personagem/objeto com ficha estruturada (14/12/2026): o "Visão geral" É a ficha da
+    // gaveta, editável aqui mesmo (o mesmo componente do editor, fonte única).
+    QPointer<CharacterSheetPanel> m_sheet;
+    QString sheetItemFor(const QString& owner, const QString& art) const;
     QWidget* m_panelBox = nullptr;
     QVBoxLayout* m_panelLayout = nullptr;
     QWidget* m_strip = nullptr;

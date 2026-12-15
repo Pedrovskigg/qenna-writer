@@ -253,6 +253,9 @@ bool ElementsStore::updateElement(const QString& id, const Element& e) {
     return true;
 }
 
+QJsonObject ElementsStore::elementJson(const Element& e) { return elementToJson(e); }
+Element ElementsStore::elementFromJsonObject(const QJsonObject& o) { return elementFromJson(o); }
+
 bool ElementsStore::removeElement(const QString& id) {
     if (!m_elements.contains(id)) return false;
     m_elements.remove(id);

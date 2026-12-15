@@ -71,6 +71,13 @@ public:
     // por um gatilho externo (menu de contexto da gaveta, tool da Mira).
     void refreshPhoto();
 
+    // A mesma ficha pode estar aberta no editor e no Criador de Mundos (14/12/2026). Cada uma
+    // grava a ficha inteira; quando a OUTRA grava, esta relê do modelo pra não devolver o texto
+    // velho na próxima gravação. Não mexe enquanto esta tem gravação pendente.
+    void syncFromModel();
+    // Na coluna do Criador a folha cabe no espaço (no editor, a ficha de personagem tem a largura da página).
+    void setFitWidth(bool on) { m_fit = on; }
+
 signals:
     void edited();        // disparado (com debounce) quando algo muda — pede save
     void closeRequested();
@@ -176,4 +183,5 @@ private:
     struct FindMatch { QWidget* w; int pos; int len; };
     QList<FindMatch> m_matches;
     int m_activeMatch = -1;
+    bool m_fit = false;
 };

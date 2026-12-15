@@ -853,6 +853,24 @@ void TimelinePanel::clearPlaceReferences(const QString& territorioId)
     if (changed) save();
 }
 
+void TimelinePanel::setEventPlace(const QString& eventId, const QString& territorioId)
+{
+    for (auto& e : m_events) {
+        if (e.id != eventId) continue;
+        if (e.placeId == territorioId) return;
+        e.placeId = territorioId;
+        if (m_scene) {
+            if (auto* item = m_scene->findEvent(e.id)) {
+                TimelineEvent d = item->eventData();
+                d.placeId = territorioId;
+                item->setEventData(d);
+            }
+        }
+        save();
+        return;
+    }
+}
+
 void TimelinePanel::setProjectModel(ProjectModel* model)
 {
     if (m_projectModel == model) return;

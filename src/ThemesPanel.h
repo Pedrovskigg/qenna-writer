@@ -102,6 +102,10 @@ private:
     // mesa, janela, letras tortinhas, som, quem anda, abaixar na pausa).
     QWidget* buildTypistSection(QWidget* side);
     void refreshTypist();
+    // Temas de roteiro: o Personalizar que o próprio roteiro declara (e o erro dele, se parou).
+    QWidget* buildScriptSection(QWidget* side);
+    void rebuildScript();
+    void refreshScript();
 
     QString shownId() const;
     const Theme::MiraTheme* themeById(const QString& id) const;
@@ -175,6 +179,22 @@ private:
     QCheckBox* m_typSound = nullptr;
     class QSlider* m_typVolume = nullptr;
     QPushButton* m_typReset = nullptr;
+    // Tema de roteiro
+    struct ScriptRow {
+        QString id, type;
+        QLabel* key = nullptr;
+        QString label;
+        QList<QAbstractButton*> buttons;
+        QCheckBox* check = nullptr;
+        class QSlider* slider = nullptr;
+    };
+    QWidget* m_scriptWrap = nullptr;
+    QWidget* m_scriptBody = nullptr;
+    QString m_scriptBuiltFor;
+    QList<ScriptRow> m_scriptRows;
+    QLabel* m_scriptError = nullptr;
+    QPushButton* m_scriptRetry = nullptr;
+    QPushButton* m_scriptReset = nullptr;
 
     // Rodapé
     QLabel* m_usingLabel = nullptr;

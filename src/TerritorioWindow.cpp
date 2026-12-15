@@ -2468,17 +2468,14 @@ void TerritorioWindow::deleteTerritorio(const QString& id)
     const auto* t = m_store->territorio(id);
     if (!t) return;
     const auto r = QMessageBox::question(this, tr("Excluir território"),
-        tr("Excluir o território \"%1\" e tudo o que ele contém?\n\nEssa ação não pode ser desfeita.").arg(t->name),
+        tr("Mandar o território \"%1\" pra lixeira?\n\nDá pra trazer de volta inteiro pela Lixeira dos Lugares, no Criador de Mundos.").arg(t->name),
         QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel);
     if (r != QMessageBox::Yes) return;
     flushAll();
     if (m_currentId == id) { m_kind = Kind::None; m_currentId.clear(); }
-    m_store->removeTerritorio(id);
-    // Limpeza cross-store: fichas (origem/local), Timeline (placeId) e
-    // Construtor (territoryIds) não podem ficar apontando pra ele.
-    if (m_projectModel) m_projectModel->clearTerritorioReferences(id);
-    if (m_construtorStore) m_construtorStore->removeTerritoryFromAllSystems(id);
-    if (m_placeReferenceCleaner) m_placeReferenceCleaner(id);
+    // Lixeira (14/12): nada some de vez. As fichas que apontam pra ele (origem, lugar de evento, sistemas)
+    // ficam como estão: o lugar some das listas e, se voltar, volta tudo ligado.
+    m_store->trashTerritorio(id);
 }
 
 void TerritorioWindow::deleteSistema(const QString& id)
@@ -2487,7 +2484,7 @@ void TerritorioWindow::deleteSistema(const QString& id)
     const auto* s = m_construtorStore->system(id);
     if (!s) return;
     const auto r = QMessageBox::question(this, tr("Excluir sistema"),
-        tr("Excluir o sistema \"%1\" e todos os seus nós?\n\nEssa ação não pode ser desfeita.").arg(s->name),
+        tr("Mandar o sistema \"%1\" pra lixeira?\n\nDá pra trazer de volta inteiro pela Lixeira dos Sistemas, no Criador de Mundos.").arg(s->name),
         QMessageBox::Yes | QMessageBox::Cancel, QMessageBox::Cancel);
     if (r != QMessageBox::Yes) return;
     flushAll();

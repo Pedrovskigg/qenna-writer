@@ -2,6 +2,8 @@
 #include "BondTypes.h"
 
 #include "ConstrutorStore.h"
+#include "CharacterSheetPanel.h"
+#include "ElementCreateDialog.h"
 #include "ElementsStore.h"
 #include "SystemKit.h"
 #include "ProjectModel.h"
@@ -164,7 +166,15 @@ QPixmap WorldCatalog::icon(const QString& name, const QColor& color, int px, qre
 
 bool WorldCatalog::canCreate(K k)
 {
-    return k == K::Place || k == K::System || WorldStore::isOwnKind(k);
+    // 14/12: o Criador anda sozinho. Personagem e objeto nascem aqui do mesmo
+    // jeito que nascem na gaveta; evento abre a janela de novo evento da Timeline.
+    return k == K::Place || k == K::System || k == K::Character || k == K::Item || k == K::Event
+        || WorldStore::isOwnKind(k);
+}
+
+bool WorldCatalog::canRename(K k)
+{
+    return canCreate(k) && k != K::Event;   // o título do evento é da Timeline
 }
 
 // ---------------------------------------------------------------- entradas
@@ -289,7 +299,136 @@ QString WorldCatalog::create(K kind, const QString& name)
     if (WorldStore::isOwnKind(kind)) return m.world ? m.world->addEntity(kind, name) : QString();
     if (kind == K::System && m.systems) return m.systems->addSystem(name, QStringLiteral("other"), SystemKit::middleStop(QStringLiteral("other")));
     if (kind == K::Place && m.places) return m.places->addTerritorio(name);
+    if (kind == K::Event && m.createEvent) return m.createEvent(QString());
+    if ((kind == K::Character || kind == K::Item) && m.project) {
+        // Mesmo caminho do "+" da gaveta: o elemento (pra o texto reconhecer o
+        // nome) e o documento na primeira gaveta do tipo. Sem gaveta do tipo,
+        // ela nasce agora, igual à dos projetos novos.
+        const bool chr = kind == K::Character;
+        const QString type = chr ? QStringLiteral("character") : QStringLiteral("object");
+        QString drawerKey;
+        for (const auto& d : m.project->drawers())
+            if (d.drawerElementType == type) { drawerKey = d.key; break; }
+        if (drawerKey.isEmpty()) {
+            Drawer d;
+            d.key = QStringLiteral("drawer_") + ProjectModel::uid();
+            d.title = chr ? tr("Personagens") : tr("Objetos");
+            d.color = chr ? QStringLiteral("#ff4d4d") : QStringLiteral("#ff9f43");
+            d.drawerElementType = type;
+            d.drawerElementIcon = chr ? QStringLiteral("user") : QStringLiteral("cube");
+            m.project->addDrawer(d);
+            drawerKey = d.key;
+        }
+        QString elementId;
+        if (m.elements) {
+            Element el;
+            el.name = name;
+            el.type = type;
+            el.icon = chr ? QStringLiteral("user") : QStringLiteral("cube");
+            elementId = m.elements->addElement(el);
+        }
+        DrawerItem it;
+        it.id = ProjectModel::uid();
+        it.title = name;
+        it.elementType = type;
+        it.elementId = elementId;
+        // ficha ou documento livre: a mesma escolha que vale pra gaveta (Configurações)
+        const bool asSheet = chr ? ElementCreateDialog::newCharacterAsSheet() : ElementCreateDialog::newElementAsSheet(type);
+        if (asSheet) {
+            it.isSheet = true;
+            it.sheet = ProjectModel::defaultElementSheet(type);
+            it.sheet.layout = CharacterSheetPanel::defaultLayout(type);
+        } else {
+            it.hasInlineHtml = true;
+            it.html = QStringLiteral("<p></p>");
+        }
+        if (!m.project->addDrawerItem(drawerKey, it)) return {};
+        if (m.saveProject) m.saveProject();
+        return it.id;
+    }
     return {};
+}
+
+bool WorldCatalog::trashItem(ProjectModel* project, ElementsStore* elements, const QString& itemId)
+{
+    if (!project) return false;
+    const DrawerItem* it = project->findDrawerItem(itemId);
+    if (!it) return false;
+    // o elemento sai junto (senão vira fantasma no detector de falas e nas Estatísticas), a menos que
+    // outro item da gaveta também use ele
+    QJsonObject extra;
+    const QString elementId = it->elementId;
+    if (elements && !elementId.isEmpty()) {
+        bool shared = false;
+        for (const auto& d : project->drawers())
+            for (const auto& x : d.items) if (x.id != itemId && x.elementId == elementId) shared = true;
+        if (const Element* el = elements->findElement(elementId); el && !shared) {
+            extra.insert(QStringLiteral("element"), ElementsStore::elementJson(*el));
+        }
+    }
+    if (!project->trashDrawerItem(itemId, extra)) return false;
+    if (elements && extra.contains(QStringLiteral("element"))) {
+        elements->removeElement(elementId);
+        elements->save();
+    }
+    return true;
+}
+
+bool WorldCatalog::restoreItem(ProjectModel* project, ElementsStore* elements, const QString& itemId,
+                               const QString& fallbackDrawerKey)
+{
+    if (!project) return false;
+    QJsonObject extra;
+    if (!project->restoreDrawerItem(itemId, &extra, fallbackDrawerKey)) return false;
+    const QJsonObject el = extra.value(QStringLiteral("element")).toObject();
+    if (elements && !el.isEmpty()) {
+        const Element e = ElementsStore::elementFromJsonObject(el);
+        if (!e.id.isEmpty() && !elements->findElement(e.id)) elements->addElement(e);
+        elements->save();
+    }
+    return true;
+}
+
+bool WorldCatalog::trashDrawerEntry(const QString& itemId)
+{
+    if (!trashItem(m.project, m.elements, itemId)) return false;
+    if (m.saveProject) m.saveProject();
+    return true;
+}
+
+bool WorldCatalog::restoreDrawerEntry(const QString& itemId)
+{
+    if (!restoreItem(m.project, m.elements, itemId)) return false;
+    if (m.saveProject) m.saveProject();
+    return true;
+}
+
+QString WorldCatalog::nameTaken(K kind, const QString& name, const QString& exceptId) const
+{
+    const QString n = name.trimmed();
+    if (n.isEmpty()) return {};
+    for (const auto& e : entries(kind))
+        if (e.id != exceptId && e.name.trimmed().compare(n, Qt::CaseInsensitive) == 0) return e.id;
+    return {};
+}
+
+void WorldCatalog::renameDrawerEntry(const QString& itemId, const QString& name)
+{
+    if (!m.project) return;
+    const DrawerItem* it = m.project->findDrawerItem(itemId);
+    if (!it || it->title == name) return;
+    const QString oldTitle = it->title;
+    const QString elementId = it->elementId;
+    m.project->updateDrawerItemMeta(itemId, name, it->role);
+    if (m.elements && !elementId.isEmpty())
+        if (const Element* el = m.elements->findElement(elementId)) {
+            Element copy = *el;
+            copy.name = name;
+            m.elements->updateElement(copy.id, copy);
+        }
+    if (m.saveProject) m.saveProject();
+    // o mesmo convite da gaveta: trocar o nome antigo no texto do projeto
+    if (m.renamed && !elementId.isEmpty() && !oldTitle.isEmpty()) m.renamed(elementId, oldTitle, name);
 }
 
 // ---------------------------------------------------------------- cores e imagens
@@ -552,6 +691,17 @@ QStringList WorldCatalog::spousesOf(const QString& itemId) const
     return out;
 }
 
+bool WorldCatalog::setParentOf(const QString& bondId, const QString& parentItemId)
+{
+    if (!m.world || !m.project) return false;
+    const CharacterBond* b = m.project->findCharacterBond(bondId);
+    if (!b || (parentItemId != b->fromItemId && parentItemId != b->toItemId)) return false;
+    const QString owner = WorldStore::ownerKey(K::Character, b->fromItemId);
+    QJsonObject dirs = m.world->field(owner, QStringLiteral("_bondDir")).toObject();
+    dirs.insert(bondId, parentItemId);
+    return m.world->setField(owner, QStringLiteral("_bondDir"), dirs);
+}
+
 bool WorldCatalog::flipBond(const QString& bondId)
 {
     if (!m.world) return false;
@@ -573,7 +723,7 @@ QList<WorldCatalog::Bond> WorldCatalog::familyBonds(const QString& itemId) const
     for (const auto& k : parentLinks()) kin.insert(k.bondId, k);
     for (const auto& b : m.project->characterBondsForItem(itemId)) {
         if (!familyTypes().contains(b.type)) continue;
-        Bond out1{b.fromItemId == itemId ? b.toItemId : b.fromItemId, b.type, BondTypes::displayName(b.type)};
+        Bond out1{b.fromItemId == itemId ? b.toItemId : b.fromItemId, b.type, BondTypes::displayName(b.type), b.id};
         if (kin.contains(b.id)) {
             const Kin& k = kin.value(b.id);
             const bool otherIsParent = k.parent == out1.otherId;

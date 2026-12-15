@@ -49,6 +49,33 @@ QString normLatin(const QString& s)
     }
     return out;
 }
+
+// Nomes já normalizados, calculados uma vez só: a busca roda a cada letra
+// digitada e normalizar as 69 mil cidades toda vez travava o campo.
+struct NormNames {
+    QVector<QString> countries, countriesEn, states, places, placesAscii;
+};
+
+const NormNames& normNames()
+{
+    static const NormNames n = [] {
+        NormNames r;
+        const GeoData& geo = GeoData::instance();
+        for (const GeoData::Country& c : geo.countries()) {
+            r.countries.push_back(normLatin(c.name));
+            r.countriesEn.push_back(normLatin(c.nameEn));
+        }
+        for (const GeoData::State& st : geo.states()) r.states.push_back(normLatin(st.name));
+        r.places.reserve(geo.places().size());
+        r.placesAscii.reserve(geo.places().size());
+        for (const GeoData::Place& p : geo.places()) {
+            r.places.push_back(normLatin(p.name));
+            r.placesAscii.push_back(p.asciiName.toLower());
+        }
+        return r;
+    }();
+    return n;
+}
 }
 
 MapPanel::MapPanel(MapPinsStore* pins, ProjectModel* model, QWidget* parent)
@@ -714,6 +741,7 @@ void MapPanel::updateSuggestions(const QString& text)
 
     const QString nq = normLatin(q);
     const GeoData& geo = GeoData::instance();
+    const NormNames& nn = normNames();
     m_suggest->clear();
 
     auto add = [&](const QString& name, const QString& sub,
@@ -727,7 +755,7 @@ void MapPanel::updateSuggestions(const QString& text)
     int nC = 0;
     for (int i = 0; i < geo.countries().size() && nC < 5; ++i) {
         const GeoData::Country& c = geo.countries().at(i);
-        if (normLatin(c.name).startsWith(nq) || normLatin(c.nameEn).startsWith(nq)) {
+        if (nn.countries.at(i).startsWith(nq) || nn.countriesEn.at(i).startsWith(nq)) {
             add(c.name, tr("País"), QStringLiteral("country"), i);
             ++nC;
         }
@@ -735,7 +763,7 @@ void MapPanel::updateSuggestions(const QString& text)
     int nS = 0;
     for (int i = 0; i < geo.states().size() && nS < 5; ++i) {
         const GeoData::State& s = geo.states().at(i);
-        if (normLatin(s.name).startsWith(nq)) {
+        if (nn.states.at(i).startsWith(nq)) {
             add(s.name, tr("Estado · %1").arg(s.country), QStringLiteral("state"), i);
             ++nS;
         }
@@ -743,9 +771,8 @@ void MapPanel::updateSuggestions(const QString& text)
     struct Cm { int idx; qint64 pop; };
     QVector<Cm> cm;
     for (int i = 0; i < geo.places().size(); ++i) {
-        const GeoData::Place& p = geo.places().at(i);
-        if (normLatin(p.name).startsWith(nq) || normLatin(p.asciiName).startsWith(nq))
-            cm.push_back({ i, p.population });
+        if (nn.places.at(i).startsWith(nq) || nn.placesAscii.at(i).startsWith(nq))
+            cm.push_back({ i, geo.places().at(i).population });
     }
     std::sort(cm.begin(), cm.end(), [](const Cm& a, const Cm& b) { return a.pop > b.pop; });
     for (int k = 0; k < cm.size() && k < 7; ++k) {

@@ -1,5 +1,8 @@
 #include "TopToolbar.h"
 
+#include <QCursor>
+#include <QToolTip>
+
 #include "AiGate.h"
 #include "MiraPersonality.h"
 
@@ -418,7 +421,19 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
                                       "como no Penina Typist."));
     m_typewriterButton->setCheckable(true);
     m_typewriterButton->setChecked(TypewriterMode::enabled());
-    connect(m_typewriterButton, &QToolButton::toggled, this, [](bool on) { TypewriterMode::setEnabled(on); });
+    connect(m_typewriterButton, &QToolButton::toggled, this, [this](bool on) {
+        if (on && TypewriterMode::blockedByTheme()) {
+            // Com a Penina a máquina já segura a linha: os dois juntos fazem a página pular.
+            QSignalBlocker block(m_typewriterButton);
+            m_typewriterButton->setChecked(false);
+            QToolTip::showText(QCursor::pos(),
+                               tr("Este tema já segura a linha que você escreve. "
+                                  "Com ele, o Modo máquina de escrever fica desligado."),
+                               m_typewriterButton);
+            return;
+        }
+        TypewriterMode::setEnabled(on);
+    });
     connect(TypewriterMode::notifier(), &TypewriterMode::Notifier::changed, this, [this]() {
         QSignalBlocker block(m_typewriterButton);
         m_typewriterButton->setChecked(TypewriterMode::enabled());

@@ -381,6 +381,15 @@ void DrawerListPanel::showMoreMenu() {
         QAction* hint = menu.addAction(tr("Lado a lado: botão direito num item › Comparar com…"));
         hint->setEnabled(false);
     }
+    // Lixeira (15/12/2026): o que saiu desta gaveta, pra voltar. Fica aqui no ⋯, sem ocupar a gaveta.
+    menu.addSeparator();
+    heading(tr("Lixeira"));
+    {
+        const int n = trashHere().size();
+        QAction* a = menu.addAction(n ? tr("Ver lixeira (%1)").arg(n) : tr("Lixeira vazia"));
+        a->setEnabled(n > 0 || m_trashView);
+        connect(a, &QAction::triggered, this, [this]() { showTrash(true); });
+    }
     PanelMotion::animateMenu(&menu);
     menu.exec(m_moreBtn->mapToGlobal(QPoint(0, m_moreBtn->height() + 2)));
 }

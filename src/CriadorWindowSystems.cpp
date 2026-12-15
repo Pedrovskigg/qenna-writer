@@ -449,9 +449,13 @@ QWidget* CriadorWindow::buildSystemField(const WorldCatalog::Entry& e, const QSt
         QStringList ok;
         for (const QString& pid : sy->territoryIds) if (m_catalog.entry(K::Place, pid)) ok << pid;
         for (const QString& pid : ok) {
-            fl->addWidget(chip(WorldStore::ownerKey(K::Place, pid), {}, [st, id, pid]() {
+            fl->addWidget(chip(WorldStore::ownerKey(K::Place, pid), {}, [this, st, id, pid]() {
                 const auto* s2 = st->system(id);
                 if (!s2) return;
+                const QStringList before = s2->territoryIds;
+                pushUndo(tr("Ligação com “%1” tirada.").arg(m_catalog.name(K::Place, pid)), [st, id, before]() {
+                    if (st->system(id)) st->updateSystemTerritories(id, before);
+                });
                 QStringList l = s2->territoryIds;
                 l.removeAll(pid);
                 st->updateSystemTerritories(id, l);

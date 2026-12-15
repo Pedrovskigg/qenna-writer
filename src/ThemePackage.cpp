@@ -2,6 +2,7 @@
 
 #include "ZipReader.h"
 #include "ZipWriter.h"
+#include "ScriptTheme.h"
 
 #include <QCoreApplication>
 #include <QDateTime>
@@ -141,6 +142,12 @@ bool exportToFile(const Theme::MiraTheme& theme, const QString& path, QString* e
         }
     }
 
+    // --- roteiro (tema especial) ---
+    // A pasta inteira vai pra script/ dentro do zip; o campo vira só o marcador,
+    // porque o caminho daqui não existe (e não deve aparecer) em outra máquina.
+    const QString scriptDir = out.scriptDir;
+    if (!scriptDir.isEmpty()) out.scriptDir = QStringLiteral("script");
+
     // --- envelope ---
     QJsonObject root;
     root[QStringLiteral("kind")] = kindTag();
@@ -157,6 +164,11 @@ bool exportToFile(const Theme::MiraTheme& theme, const QString& path, QString* e
     // gastaria tempo pra não encolher quase nada.
     if (!imageBytes.isEmpty())
         zip.addFile(imageEntryName, imageBytes, /*compress=*/false);
+    if (!scriptDir.isEmpty()) {
+        QString scriptErr;
+        if (!ScriptTheme::addToZip(zip, scriptDir, &scriptErr))
+            return fail(QCoreApplication::translate("ThemePackage", "O roteiro deste tema não pôde ir junto: %1").arg(scriptErr));
+    }
 
     QFile f(path);
     if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
@@ -271,6 +283,16 @@ bool importFromFile(const QString& path, ImportResult* out, QString* error)
         if (result.theme.backgroundImage.isEmpty() && result.warning.isEmpty())
             result.warning = QCoreApplication::translate("ThemePackage", "A imagem de fundo deste tema não pôde ser carregada. "
                                  "O resto do tema foi importado normalmente.");
+    }
+
+    // --- roteiro (tema especial) ---
+    result.theme.scriptDir.clear();
+    if (result.theme.animScene == ScriptTheme::kScene) {
+        QString scriptErr;
+        const QString dir = ScriptTheme::extractFromZip(zip, result.theme.uuid, &scriptErr);
+        if (dir.isEmpty())
+            return fail(QCoreApplication::translate("ThemePackage", "Este tema especial veio sem o roteiro dele. (%1)").arg(scriptErr));
+        result.theme.scriptDir = dir;
     }
 
     *out = result;
