@@ -59,6 +59,7 @@ qt_add_executable(qenna-writer
     src/ExportPanel.cpp
     src/ExportPanel.h
     src/Exporter.cpp
+    src/SheetPrint.cpp
     src/Exporter.h
     src/ZipWriter.cpp
     src/ZipWriter.h

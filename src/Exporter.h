@@ -20,6 +20,7 @@ class GlossaryStore;
 class ConstrutorStore;
 class TerritorioStore;
 class MapPinsStore;
+class ElementsStore;
 class QObject;
 class QPainter;
 struct Chapter;
@@ -99,6 +100,10 @@ public:
     };
 
     Exporter(ProjectModel* model, const QString& projectRoot, const DocStyle& style);
+
+    // De onde vêm foto, nome, apelidos e papel das fichas. Sem ele a ficha
+    // sai com o título do documento e sem foto.
+    void setElements(const ElementsStore* elements) { m_elements = elements; }
 
     // Bíblia do universo: gavetas + vínculos + glossário + territórios +
     // sistemas do mundo + locais do mapa num documento só, para quem precisa
@@ -208,6 +213,9 @@ private:
     // HTML do capítulo com a variação PRIMÁRIA de cada cena.
     QString chapterHtmlPrimary(const Chapter& ch) const;
     QString itemHtml(const DrawerItem& it) const;
+    // A ficha montada como na tela (SheetPrint), na largura widthPx.
+    void buildSheetDocument(QTextDocument& doc, const DrawerItem& it, qreal widthPx) const;
+    QByteArray exportSheet(const DrawerItem& it, Format fmt) const;
 
     // Monta o QTextDocument e serializa no formato pedido (ODT ou PDF).
     // docTitle vazio cai no fallback de sempre (nome do projeto) — só passado
@@ -342,6 +350,7 @@ private:
     ProjectModel* m_model;
     QString m_root;
     DocStyle m_style;
+    const ElementsStore* m_elements = nullptr;
     // Fontes de trecho (TrechoFont.h) que apareceram nos corpos do EPUB; o
     // buildEpub embute as que vêm com o app.
     mutable QSet<QString> m_epubTrechoFonts;

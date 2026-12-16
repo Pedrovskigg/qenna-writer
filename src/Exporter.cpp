@@ -13,6 +13,10 @@
 #include "ConstrutorStore.h"
 #include "TerritorioStore.h"
 #include "MapPinsStore.h"
+#include "ElementsStore.h"
+#include "RoleTiers.h"
+#include "SheetPrint.h"
+#include "CharacterSheetPanel.h"
 
 #include <QBuffer>
 #include <QRawFont>
@@ -50,6 +54,7 @@
 #include <QTextCursor>
 #include <QTextDocument>
 #include <QTextDocumentWriter>
+#include <QTextTable>
 #include <QTextFrame>
 #include <QTextLayout>
 #include <algorithm>
@@ -150,7 +155,13 @@ QList<EmbedFace> bundledFaces(const QString& family)
     for (const QString& path : std::as_const(paths)) {
         const QRawFont raw(path, 12);
         if (!raw.isValid()) continue;
-        const int w = raw.weight();
+        // O peso vem do OS/2 (usWeightClass): o QRawFont diz 400 pra Lora
+        // Medium e SemiBold, e a Medium (primeira na ordem) entrava como o
+        // "normal". O LibreOffice registra a Medium como outra família e
+        // trocava o texto normal pelo itálico (15/12/2026).
+        int w = raw.weight();
+        const QByteArray os2 = raw.fontTable("OS/2");
+        if (os2.size() >= 6) w = (int(uchar(os2.at(4))) << 8) | int(uchar(os2.at(5)));
         const int italic = raw.style() == QFont::StyleNormal ? 0 : 1;
         for (int bold = 0; bold < 2; ++bold) {
             const int d = qAbs(w - (bold ? 700 : 400));
@@ -428,6 +439,49 @@ QString Exporter::itemHtml(const DrawerItem& it) const {
     return it.html; // pode estar vazio
 }
 
+namespace {
+// Largura útil da folha A4 com 1 polegada de margem, na régua de 96 dpi: a
+// mesma do PDF, do DOCX e da prévia.
+constexpr qreal kSheetWidthPx = (210.0 - 2 * 25.4) * 96.0 / 25.4;
+}
+
+void Exporter::buildSheetDocument(QTextDocument& doc, const DrawerItem& it, qreal widthPx) const {
+    SheetPrint::Source s;
+    s.sheet = it.sheet;
+    const Element* e = (m_elements && !it.elementId.isEmpty()) ? m_elements->findElement(it.elementId) : nullptr;
+    s.type = !it.elementType.isEmpty() ? it.elementType
+           : (e && !e->type.isEmpty() ? e->type : QStringLiteral("character"));
+    s.name = e && !e->name.isEmpty() ? e->name : it.title;
+    if (e) {
+        s.aliases = e->aliases.join(QStringLiteral(", "));
+        s.photo = e->image;
+    }
+    QString role = it.role;
+    if (role.isEmpty() && e) role = e->role;
+    if (s.type == QStringLiteral("setting")) role = QCoreApplication::translate("CharacterSheetPanel", "Cenário");
+    else if (s.type == QStringLiteral("object")) role = QCoreApplication::translate("CharacterSheetPanel", "Objeto");
+    else if (!role.isEmpty()) role = RoleTiers::roleDisplayName(role);
+    s.role = role.toUpper();
+    static const QStringList known = { QStringLiteral("dossie"), QStringLiteral("infobox"), QStringLiteral("prontuario"),
+                                       QStringLiteral("revista"), QStringLiteral("abas") };
+    s.layout = known.contains(it.sheet.layout) ? it.sheet.layout : CharacterSheetPanel::defaultLayout(s.type);
+    s.family = m_style.fontFamily;
+    SheetPrint::build(doc, s, widthPx);
+}
+
+QByteArray Exporter::exportSheet(const DrawerItem& it, Format fmt) const {
+    QTextDocument doc;
+    buildSheetDocument(doc, it, kSheetWidthPx);
+    if (fmt == Format::Odt) {   // o do Qt desmonta as tabelas
+        return SheetPrint::toOdt(doc, it.title, [](const QString& family) {
+            QStringList files;
+            for (const EmbedFace& f : bundledFaces(family)) files << f.path;
+            return files;
+        });
+    }
+    return writeDoc(doc, fmt, it.title);
+}
+
 QString Exporter::formatExt(Format fmt) {
     switch (fmt) {
         case Format::Pdf:  return QStringLiteral("pdf");
@@ -522,6 +576,16 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         if (fnt.bold())      p += QStringLiteral("<w:b/>");
         if (fnt.italic())    p += QStringLiteral("<w:i/>");
         if (fnt.strikeOut()) p += QStringLiteral("<w:strike/>");
+        // Cor só quando não é preto (o texto do livro chega todo preto do
+        // forceTextColor; a ficha usa cinza e a cor de destaque).
+        if (f.foreground().style() != Qt::NoBrush) {
+            const QColor c = f.foreground().color();
+            if (c.isValid() && (c.red() | c.green() | c.blue()) != 0)
+                p += QStringLiteral("<w:color w:val=\"%1\"/>").arg(colorHex(c));
+        }
+        if (f.hasProperty(QTextFormat::FontLetterSpacing) && f.fontLetterSpacingType() == QFont::AbsoluteSpacing
+            && f.fontLetterSpacing() > 0)
+            p += QStringLiteral("<w:spacing w:val=\"%1\"/>").arg(qRound(f.fontLetterSpacing() * kTwipsPerPx));
         if (f.hasProperty(QTextFormat::FontPointSize) && f.fontPointSize() > 0) {
             const int halfPt = qRound(f.fontPointSize() * 2);
             p += QStringLiteral("<w:sz w:val=\"%1\"/><w:szCs w:val=\"%1\"/>").arg(halfPt);
@@ -557,9 +621,8 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         .arg(page.widthTw).arg(page.heightTw).arg(page.topTw).arg(page.rightTw)
         .arg(page.bottomTw).arg(page.leftTw);
 
-    QString body;
     bool afterSectionBreak = false;
-    for (QTextBlock blk = doc.begin(); blk.isValid(); blk = blk.next()) {
+    auto paraXml = [&](const QTextBlock& blk) -> QString {
         const QTextBlockFormat bf = blk.blockFormat();
 
         // Ordem fixa do schema OOXML (CT_PPr): pageBreakBefore → spacing → ind → jc → sectPr.
@@ -598,6 +661,14 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
         if (al & Qt::AlignRight)        pPr += QStringLiteral("<w:jc w:val=\"right\"/>");
         else if (al & Qt::AlignHCenter) pPr += QStringLiteral("<w:jc w:val=\"center\"/>");
         else if (al & Qt::AlignJustify) pPr += QStringLiteral("<w:jc w:val=\"both\"/>");
+        // Parágrafo vazio: a altura dele é a do tamanho da marca de parágrafo
+        // (sem isso, um respiro de 4 px virava uma linha inteira no Word).
+        if (blk.length() <= 1) {
+            const QTextCharFormat mark = blk.charFormat();
+            if (mark.hasProperty(QTextFormat::FontPointSize) && mark.fontPointSize() > 0)
+                pPr += QStringLiteral("<w:rPr><w:sz w:val=\"%1\"/><w:szCs w:val=\"%1\"/></w:rPr>")
+                           .arg(qMax(2, qRound(mark.fontPointSize() * 2)));
+        }
 
         // Fim da página de rosto: a seção dela não tem cabeçalho, e a seguinte
         // recomeça a contagem — a primeira página do roteiro é a 1.
@@ -671,8 +742,95 @@ QByteArray Exporter::docxFromDocument(QTextDocument& doc, const QString& running
                 }
             }
         }
-        body += QStringLiteral("<w:p>") + pPr + runs + QStringLiteral("</w:p>");
-    }
+        return QStringLiteral("<w:p>") + pPr + runs + QStringLiteral("</w:p>");
+    };
+
+    // Tabelas (a ficha exportada é feita delas): <w:tbl> com as larguras,
+    // fundo, fios e respiros de cada célula. Dentro da célula vale o mesmo
+    // percurso do corpo, inclusive tabela dentro de tabela.
+    std::function<QString(QTextFrame::iterator, QTextFrame::iterator, int)> rangeXml;
+    auto borderXml = [&](const char* tag, qreal w, const QBrush& b, QTextFrameFormat::BorderStyle st) -> QString {
+        if (w <= 0 || b.style() == Qt::NoBrush || st == QTextFrameFormat::BorderStyle_None) return QString();
+        // w:sz em oitavos de ponto; 1 px = 0,75 pt
+        return QStringLiteral("<w:%1 w:val=\"single\" w:sz=\"%2\" w:space=\"0\" w:color=\"%3\"/>")
+            .arg(QLatin1String(tag)).arg(qMax(2, qRound(w * 6))).arg(colorHex(b.color()));
+    };
+    auto tableXml = [&](QTextTable* t, int availTw) -> QString {
+        const int rows = t->rows(), cols = t->columns();
+        const QList<QTextLength> cons = t->format().columnWidthConstraints();
+        QList<int> w(cols, -1);
+        int fixedSum = 0, varCount = 0;
+        for (int c = 0; c < cols; ++c) {
+            const QTextLength len = c < cons.size() ? cons.at(c) : QTextLength();
+            if (len.type() == QTextLength::FixedLength) w[c] = qRound(len.rawValue() * kTwipsPerPx);
+            else if (len.type() == QTextLength::PercentageLength) w[c] = qRound(availTw * len.rawValue() / 100.0);
+            else { ++varCount; continue; }
+            fixedSum += w[c];
+        }
+        if (varCount) {
+            const int rest = qMax(varCount * 300, availTw - fixedSum) / varCount;
+            for (int& x : w) if (x < 0) x = rest;
+        }
+        int total = 0;
+        for (int x : w) total += x;
+        QString x = QStringLiteral("<w:tbl><w:tblPr><w:tblW w:w=\"%1\" w:type=\"dxa\"/>"
+            "<w:tblLayout w:type=\"fixed\"/><w:tblCellMar><w:top w:w=\"0\" w:type=\"dxa\"/>"
+            "<w:left w:w=\"0\" w:type=\"dxa\"/><w:bottom w:w=\"0\" w:type=\"dxa\"/>"
+            "<w:right w:w=\"0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr><w:tblGrid>").arg(total);
+        for (int c = 0; c < cols; ++c) x += QStringLiteral("<w:gridCol w:w=\"%1\"/>").arg(w[c]);
+        x += QStringLiteral("</w:tblGrid>");
+        for (int r = 0; r < rows; ++r) {
+            x += QStringLiteral("<w:tr>");
+            for (int c = 0; c < cols; ++c) {
+                const QTextTableCell cell = t->cellAt(r, c);
+                if (!cell.isValid() || cell.column() != c) continue;   // coberta por um colspan
+                const int span = qMax(1, cell.columnSpan());
+                int cw = 0;
+                for (int k = c; k < qMin(cols, c + span); ++k) cw += w[k];
+                const QTextTableCellFormat cf = cell.format().toTableCellFormat();
+                QString pr = QStringLiteral("<w:tcW w:w=\"%1\" w:type=\"dxa\"/>").arg(cw);
+                if (span > 1) pr += QStringLiteral("<w:gridSpan w:val=\"%1\"/>").arg(span);
+                const bool continued = cell.row() != r;
+                if (continued) pr += QStringLiteral("<w:vMerge/>");
+                else if (cell.rowSpan() > 1) pr += QStringLiteral("<w:vMerge w:val=\"restart\"/>");
+                const QString bd = borderXml("top", cf.topBorder(), cf.topBorderBrush(), cf.topBorderStyle())
+                    + borderXml("left", cf.leftBorder(), cf.leftBorderBrush(), cf.leftBorderStyle())
+                    + borderXml("bottom", cf.bottomBorder(), cf.bottomBorderBrush(), cf.bottomBorderStyle())
+                    + borderXml("right", cf.rightBorder(), cf.rightBorderBrush(), cf.rightBorderStyle());
+                if (!bd.isEmpty()) pr += QStringLiteral("<w:tcBorders>") + bd + QStringLiteral("</w:tcBorders>");
+                if (cf.background().style() != Qt::NoBrush)
+                    pr += QStringLiteral("<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"%1\"/>")
+                              .arg(colorHex(cf.background().color()));
+                const int pt = qRound(cf.topPadding() * kTwipsPerPx), pl = qRound(cf.leftPadding() * kTwipsPerPx);
+                const int pb = qRound(cf.bottomPadding() * kTwipsPerPx), prr = qRound(cf.rightPadding() * kTwipsPerPx);
+                pr += QStringLiteral("<w:tcMar><w:top w:w=\"%1\" w:type=\"dxa\"/><w:left w:w=\"%2\" w:type=\"dxa\"/>"
+                                     "<w:bottom w:w=\"%3\" w:type=\"dxa\"/><w:right w:w=\"%4\" w:type=\"dxa\"/></w:tcMar>")
+                          .arg(pt).arg(pl).arg(pb).arg(prr);
+                if (cf.verticalAlignment() == QTextCharFormat::AlignMiddle) pr += QStringLiteral("<w:vAlign w:val=\"center\"/>");
+                else if (cf.verticalAlignment() == QTextCharFormat::AlignBottom) pr += QStringLiteral("<w:vAlign w:val=\"bottom\"/>");
+                QString content = continued ? QString() : rangeXml(cell.begin(), cell.end(), qMax(300, cw - pl - prr));
+                // Toda célula termina num parágrafo, inclusive a que acaba numa tabela.
+                if (content.isEmpty() || content.endsWith(QLatin1String("</w:tbl>"))) content += QStringLiteral("<w:p/>");
+                x += QStringLiteral("<w:tc><w:tcPr>") + pr + QStringLiteral("</w:tcPr>") + content + QStringLiteral("</w:tc>");
+            }
+            x += QStringLiteral("</w:tr>");
+        }
+        return x + QStringLiteral("</w:tbl>");
+    };
+    rangeXml = [&](QTextFrame::iterator it, QTextFrame::iterator end, int availTw) -> QString {
+        QString out;
+        for (; it != end; ++it) {
+            if (QTextFrame* f = it.currentFrame()) {
+                if (auto* t = qobject_cast<QTextTable*>(f)) out += tableXml(t, availTw);
+                else out += rangeXml(f->begin(), f->end(), availTw);
+            } else if (it.currentBlock().isValid()) {
+                out += paraXml(it.currentBlock());
+            }
+        }
+        return out;
+    };
+    QString body = rangeXml(doc.rootFrame()->begin(), doc.rootFrame()->end(),
+                            page.widthTw - page.leftTw - page.rightTw);
 
     // ── styles.xml: fonte/tamanho padrão do projeto como docDefaults ──
     const QString defFamily = m_style.fontFamily.isEmpty()
@@ -2075,8 +2233,10 @@ QList<Exporter::OutFile> Exporter::buildFiles(const Selection& sel) const {
                     if ((it.folderId.isEmpty() ? QString() : it.folderId) != folderId) continue;
                     if (!sel.itemIds.contains(it.id)) continue;
                     const QString itTitle = safeName(it.title);
+                    // Ficha sai com a forma da tela (EPUB não passa por aqui).
                     files.append({ QStringLiteral("%1%2.%3").arg(prefix, itTitle, formatExt(sel.format)),
-                                   exportItem(itemHtml(it), sel.includeMarkers, sel.format) });
+                                   it.isSheet ? exportSheet(it, sel.format)
+                                              : exportItem(itemHtml(it), sel.includeMarkers, sel.format) });
                 }
                 for (const Folder& f : d.folders) {
                     if ((f.parentId.isEmpty() ? QString() : f.parentId) != folderId) continue;
@@ -2986,6 +3146,8 @@ Exporter::PagePreview Exporter::buildPagePreview(const Selection& sel, int total
     p.kind = PagePreview::Paged;
     if (!head.isEmpty()) {
         buildChaptersDocument(*doc, single ? head : head.mid(0, 1), sel.includeMarkers);
+    } else if (firstItem->isSheet) {
+        buildSheetDocument(*doc, *firstItem, kPrevA4W - 2 * kPrevMargin);
     } else {
         doc->setHtml(itemHtml(*firstItem));
         applyParagraphStyle(*doc, kExportBodyPt);

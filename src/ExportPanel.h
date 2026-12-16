@@ -33,7 +33,8 @@ public:
 
     // A prévia monta as páginas com o exportador do projeto (pasta e estilo
     // de parágrafo). Sem isso, a folha fica vazia e o resto funciona igual.
-    void setPreviewSource(const QString& projectRoot, const Exporter::DocStyle& style);
+    void setPreviewSource(const QString& projectRoot, const Exporter::DocStyle& style,
+                          const ElementsStore* elements = nullptr);
     // Palavras de cada capítulo (o contador do app, com cache): o resumo e a
     // estimativa de páginas usam.
     std::function<int(const QString& chapterId)> chapterWords;

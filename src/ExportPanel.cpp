@@ -11,6 +11,8 @@
 #include <QFont>
 #include <QFormLayout>
 #include <QHBoxLayout>
+#include <QIcon>
+#include <QPixmap>
 #include <QLabel>
 #include <QLineEdit>
 #include <QLocale>
@@ -33,6 +35,25 @@
 #include <functional>
 
 namespace {
+
+// O "v" dos formatos marcados (pedido do Pe, 15/12/2026: com vários ligados
+// ao mesmo tempo, só o fundo do botão não deixava claro quais iam sair).
+QIcon formatCheckIcon(const QColor& color, qreal dpr)
+{
+    constexpr int kSide = 10;
+    QPixmap pm(QSize(kSide, kSide) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    p.setPen(QPen(color, 1.8, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+    QPainterPath path;
+    path.moveTo(1.5, 5.4);
+    path.lineTo(4.0, 8.0);
+    path.lineTo(8.6, 2.2);
+    p.drawPath(path);
+    return QIcon(pm);
+}
 
 QColor mixTo(const QColor& a, const QColor& b, qreal t) {
     return QColor::fromRgbF(a.redF() + (b.redF() - a.redF()) * t, a.greenF() + (b.greenF() - a.greenF()) * t,
@@ -591,10 +612,12 @@ ExportPanel::ExportPanel(ProjectModel* model, QWidget* parent)
 
 ExportPanel::~ExportPanel() = default;
 
-void ExportPanel::setPreviewSource(const QString& projectRoot, const Exporter::DocStyle& style) {
+void ExportPanel::setPreviewSource(const QString& projectRoot, const Exporter::DocStyle& style,
+                                   const ElementsStore* elements) {
     m_root = projectRoot;
     m_style = style;
     m_exporter = std::make_unique<Exporter>(m_model, projectRoot, style);
+    m_exporter->setElements(elements);
     refreshSummary();   // as palavras (chapterWords) chegam junto com a fonte
     schedulePreview();
 }
@@ -655,8 +678,10 @@ void ExportPanel::applyFormats() {
     if (!m_formats.contains(m_format)) m_format = m_formats.last();
     QSettings().setValue(QStringLiteral("ui/exportFormat"), m_format);
     QSettings().setValue(QStringLiteral("ui/exportFormats"), m_formats);
+    const QIcon check = formatCheckIcon(QColor(Theme::accentDefault()), devicePixelRatioF());
     for (QPushButton* b : std::as_const(m_formatBtns)) {
         const QString bf = b->property("fmt").toString();
+        b->setIconSize(QSize(10, 10));
         if (bf == QLatin1String("more")) {
             QStringList inMore;
             for (const QString& f : { QStringLiteral("odt"), QStringLiteral("epub") })
@@ -666,6 +691,7 @@ void ExportPanel::applyFormats() {
         } else {
             b->setChecked(m_formats.contains(bf));
         }
+        b->setIcon(b->isChecked() ? check : QIcon());
     }
     if (m_moreMenu)
         for (QAction* a : m_moreMenu->actions()) a->setChecked(m_formats.contains(a->data().toString()));

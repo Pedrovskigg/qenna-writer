@@ -1089,6 +1089,13 @@ QString HelpPanel::exportContent() const
              tr("Já abre com o manuscrito inteiro marcado. Clique pra abrir a lista e marcar só alguns "
                 "capítulos, outro manuscrito ou documentos das gavetas."));
 
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("As fichas saem como na tela."),
+             tr("Ficha de personagem, cenário ou objeto sai no PDF, no DOCX e no ODT na forma que você escolheu "
+                "nela (Dossiê, Infobox, Prontuário, Revista ou Abas), com a foto, as colunas, a caixa e os fios. "
+                "Campo vazio fica de fora. Nas Abas, as seções saem todas, uma embaixo da outra. No EPUB, a ficha "
+                "vai como texto corrido."));
+
     html += QStringLiteral("<p style='margin-bottom:12px;'><b>4- %1</b><br>%2</p>")
         .arg(tr("Um arquivo ou um por capítulo."),
              tr("Junta tudo num arquivo só, na ordem do livro, ou gera um arquivo pra cada capítulo. Logo "

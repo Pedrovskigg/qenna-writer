@@ -10939,6 +10939,7 @@ Exporter::DocStyle MainWindow::exportDocStyle() const
 void MainWindow::runExport(const Exporter::Selection& sel)
 {
     Exporter exporter(projectModel, projectRoot, exportDocStyle());
+    exporter.setElements(elementsStore);
     QString err;
     bool nothing = false;
     const bool ok = sel.formats.size() > 1 ? exporter.runMany(sel, this, &err, &nothing)
@@ -10980,7 +10981,7 @@ void MainWindow::onExportRequested()
     // A folha da prévia é montada pelo exportador de verdade, com o estilo de
     // parágrafo do projeto; as palavras vêm do contador do app.
     panel->chapterWords = [this](const QString& id) { return wordCounter ? wordCounter->countChapter(id) : 0; };
-    panel->setPreviewSource(projectRoot, exportDocStyle());
+    panel->setPreviewSource(projectRoot, exportDocStyle(), elementsStore);
     connect(panel, &ExportPanel::bibleRequested, this, [this](Exporter::Format fmt) {
         Exporter::BibleSources src;
         src.glossary = glossaryStore;
