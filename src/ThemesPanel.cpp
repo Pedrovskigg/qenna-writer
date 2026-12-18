@@ -131,7 +131,7 @@ bool isSpecial(const Theme::MiraTheme& t)
 {
     return t.category == QLatin1String("especiais") || t.animScene == ScriptTheme::kScene;
 }
-int specialNumber(const QString& id) { return id == Typist::kThemeId ? 1 : 0; }
+int specialNumber(const QString& id) { return id == Typist::kThemeId ? 1 : id == ScriptTheme::kBedsideId ? 2 : 0; }
 const QColor kSpecialGold(201, 162, 74);
 const QColor kSpecialGoldLight(241, 212, 138);
 QFont specialTitleFont(const Theme::MiraTheme& t, int pxSize)
@@ -2956,6 +2956,12 @@ QWidget* ThemesPanel::buildScriptSection(QWidget* side)
     return m_scriptWrap;
 }
 
+// O número do slider de um tema de roteiro: valor / div, com casas e sufixo ("7,9 cm", "209%").
+static QString scriptSliderText(const ScriptTheme::Setting& s, int val)
+{
+    return QLocale().toString(val / s.div, 'f', s.decimals) + s.suffix;
+}
+
 void ThemesPanel::rebuildScript()
 {
     const Theme::MiraTheme* t = themeById(shownId());
@@ -3101,9 +3107,22 @@ void ThemesPanel::rebuildScript()
                 row.slider->setFixedWidth(110);
                 h->insertWidget(1, row.slider);
             } else {
+                // Rótulo em cima; embaixo, um slider curto com o número do lado (o Pe: "tá enorme").
                 row.key = key(s.label);
                 v->addWidget(row.key);
-                v->addWidget(row.slider);
+                row.slider->setFixedWidth(200);
+                row.value = new QLabel(body);
+                row.value->setObjectName(QStringLiteral("animKey"));
+                row.value->setMinimumWidth(56);
+                const ScriptTheme::Setting spec = s;
+                QLabel* num = row.value;
+                connect(row.slider, &QSlider::valueChanged, num, [num, spec](int val) { num->setText(scriptSliderText(spec, val)); });
+                auto* sliderRow = new QHBoxLayout;
+                sliderRow->setSpacing(10);
+                sliderRow->addWidget(row.slider);
+                sliderRow->addWidget(row.value);
+                sliderRow->addStretch(1);
+                v->addLayout(sliderRow);
             }
         }
         m_scriptRows.append(row);
@@ -3161,6 +3180,7 @@ void ThemesPanel::refreshScript()
             const QSignalBlocker block(row.slider);
             row.slider->setValue(val.toInt());
             row.slider->setEnabled(s->enabledBy.isEmpty() || toggles.value(s->enabledBy, true));
+            if (row.value) row.value->setText(scriptSliderText(*s, val.toInt()));
         }
     }
     if (m_scriptReset) m_scriptReset->setVisible(!ScriptTheme::settingsAtDefault(dir));

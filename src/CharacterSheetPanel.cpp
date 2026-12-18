@@ -14,6 +14,7 @@
 #include "RoleTiers.h"
 #include "SheetTemplatesStore.h"
 #include "Theme.h"
+#include "LampChrome.h"
 #include "TimelineTracksTypes.h"
 
 #include <QAbstractTextDocumentLayout>
@@ -583,6 +584,16 @@ void CharacterSheetPanel::applyStyle()
     ).arg(css(c.paper), css(c.ink), css(c.dim), css(c.accent), css(c.hover), css(c.focus),
           css(c.rule), css(alpha(c.ink, 0.4)), css(c.box))
      .arg(css(c.page))));
+    // Página inteira (tinta): a ficha fica na folha acesa e a barra de rolagem vira um traço
+    // de tinta, sem a coluna escura do app ao lado da ficha.
+    if (LampChrome::ink())
+        setStyleSheet(styleSheet() + QStringLiteral(
+            "#sheetScroll QScrollBar:vertical { background: transparent; width: 8px; margin: 0; }"
+            "#sheetScroll QScrollBar::handle:vertical { background: %1; border-radius: 4px; min-height: 30px; }"
+            "#sheetScroll QScrollBar::handle:vertical:hover { background: %2; }"
+            "#sheetScroll QScrollBar::add-line:vertical, #sheetScroll QScrollBar::sub-line:vertical { height: 0; }"
+            "#sheetScroll QScrollBar::add-page:vertical, #sheetScroll QScrollBar::sub-page:vertical { background: transparent; }")
+            .arg(css(alpha(c.ink, 0.22)), css(alpha(c.ink, 0.45))));
 }
 
 void CharacterSheetPanel::buildFindBar()

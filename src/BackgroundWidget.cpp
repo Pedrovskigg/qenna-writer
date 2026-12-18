@@ -1,9 +1,11 @@
 #include "BackgroundWidget.h"
+#include "LampChrome.h"
 
 #include "AnimBackground.h"
 #include "BackgroundOverlay.h"
 #include "MetalTexture.h"
 #include "PanelGlass.h"
+#include "ScriptTheme.h"
 #include "Theme.h"
 #include "Typist.h"
 
@@ -34,6 +36,15 @@ BackgroundWidget::BackgroundWidget(QWidget* parent)
     // Penina Typist: a mesa muda com o Personalizar dele e com a câmera da máquina.
     connect(Typist::Notifier::instance(), &Typist::Notifier::lookChanged, this, [this]() { if (m_anim) update(); });
     connect(Typist::Notifier::instance(), &Typist::Notifier::rigChanged, this, [this]() { if (m_anim) update(); });
+    // Tema de roteiro: o Personalizar mudou (ou o roteiro recarregou). A mesa repinta inteira, inclusive
+    // atrás da folha, que o quadro a quadro pula: um tema com a folha transparente pinta o papel ali.
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::settingsChanged, this, [this](const QString& dir) {
+        // mesa parada (still): ela avisa sozinha quando muda (repaintDesk); repintar a janela inteira a cada
+        // passo de um slider deixava o Personalizar arrastado
+        if (m_anim && !ScriptTheme::stillBack(dir)) update();
+    });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::deskDirty, this, [this](const QString&) { if (m_anim) update(); });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString&) { updateTimer(); if (m_anim) update(); });
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState) { m_clock.restart(); });
 }
 
@@ -146,6 +157,8 @@ void BackgroundWidget::paintEvent(QPaintEvent* event)
     // 4) Degradê e grão do tema por cima da mesa (cor ou foto).
     BackgroundOverlay::paint(p, QRectF(rect()), Theme::Manager::instance()->current());
     if (m_anim || m_paintShadow) paintSheetShadow(p);
+    // 5) A luzinha do mouse da Luz de cabeceira, onde nenhuma barra nem a folha cobrem (os cantos de cima).
+    LampChrome::paintCursorLight(p, this);
 }
 
 void BackgroundWidget::paintImage(QPainter& p)
@@ -333,7 +346,12 @@ void BackgroundWidget::paintAnimLow(QPainter& p, const QRegion& region, double s
 void BackgroundWidget::updateTimer()
 {
     m_timer->setInterval(qRound(1000.0 / AnimBg::fps()));
-    const bool run = m_anim && AnimBg::enabled() && isVisible();
+    bool run = m_anim && AnimBg::enabled() && isVisible();
+    // Tema de roteiro com a mesa parada (still): nada a animar, a mesa só repinta quando algo muda.
+    if (run) {
+        const Theme::MiraTheme& t = Theme::Manager::instance()->current();
+        if (t.animScene == ScriptTheme::kScene && ScriptTheme::stillBack(t.scriptDir)) run = false;
+    }
     if (run && !m_timer->isActive()) { m_clock.restart(); m_timer->start(); }
     else if (!run && m_timer->isActive()) m_timer->stop();
 }

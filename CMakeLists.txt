@@ -329,8 +329,12 @@ qt_add_executable(qenna-writer
     src/ThemeScene.cpp
     src/ThemeScene.h
     src/PanelGlass.cpp
+    src/LampChrome.cpp
+    src/LampMenu.cpp
     src/MetalTexture.cpp
     src/PanelGlass.h
+    src/LampChrome.h
+    src/LampMenu.h
     src/MetalTexture.h
     src/ThemePreviewWidget.h
     src/ProjectInfoPanel.cpp
@@ -724,6 +728,7 @@ qt_add_executable(qenna-writer
     resources/silhouettes.qrc
     resources/whatsnew.qrc
     resources/fonts.qrc
+    resources/scriptthemes.qrc
     $<$<PLATFORM_ID:Windows>:resources/mira.rc>
 )
 

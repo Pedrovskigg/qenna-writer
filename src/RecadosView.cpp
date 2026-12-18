@@ -2,6 +2,7 @@
 
 #include "Recados.h"
 #include "Theme.h"
+#include "LampChrome.h"
 #include "PanelMotion.h"
 
 #include <QDesktopServices>
@@ -395,7 +396,8 @@ void RecadosStrip::refresh()
 void RecadosStrip::applyTheme()
 {
     const QColor accent = Theme::toColor(Theme::accentDefault());
-    const QColor bg = Theme::toColor(Theme::chromeBackground());
+    // na Luz de cabeceira o menu é a folha: a faixa é papel com a tinta por cima, não uma tarja escura
+    const QColor bg = LampChrome::ink() ? LampChrome::look().paper : Theme::toColor(Theme::chromeBackground());
     const QColor tint = mix(bg, accent, 0.07);
     const QColor text = Theme::toColor(Theme::textPrimary());
     const QColor muted = Theme::toColor(Theme::textMuted());

@@ -1,4 +1,5 @@
 #include "SheetDialog.h"
+#include "LampChrome.h"
 
 #include "TagField.h"
 #include "Theme.h"
@@ -530,7 +531,15 @@ void SheetDialog::applySheetTheme(const QString& extraQss)
               mix(pal.accent, pal.bright, 0.85).name(),    // 19
               pal.danger.name(),                           // 20
               mix(pal.ink, pal.page, 0.50).name())         // 21
-        + extraQss);
+        + extraQss
+        // A Luz na página inteira (17/12): a folha é escura com a lâmpada do lado (LampChrome pinta o cartão)
+        + (LampChrome::ink() ? QStringLiteral(R"(
+        QFrame#sheetCard { background: transparent; border-color: transparent; }
+        QLineEdit#sheetFld, QTextEdit#sheetTxa, QPushButton#sheetPick, QFrame#sheetChoiceList,
+        QCheckBox#sheetChk::indicator { background: %1; }
+        QPushButton#sheetPri { color: %2; }
+        )").arg(css(alpha(pal.ink, 0.06)), LampChrome::look().lit1.name()) : QString()));
+    LampChrome::markPanel(m_card);
     setPlaceholderColors();
 }
 

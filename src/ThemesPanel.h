@@ -187,6 +187,7 @@ private:
         QList<QAbstractButton*> buttons;
         QCheckBox* check = nullptr;
         class QSlider* slider = nullptr;
+        QLabel* value = nullptr;   // o número do lado do slider
     };
     QWidget* m_scriptWrap = nullptr;
     QWidget* m_scriptBody = nullptr;

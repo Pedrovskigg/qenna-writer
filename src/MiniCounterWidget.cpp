@@ -1,4 +1,5 @@
 #include "MiniCounterWidget.h"
+#include "LampChrome.h"
 
 #include "Theme.h"
 
@@ -333,7 +334,8 @@ void MiniCounterWidget::paintEvent(QPaintEvent*)
             for (int i = 0; i < padded.size(); ++i) if (padded.at(i) != QLatin1Char('0')) return i;
             return n - 1;   // tudo zero: só a última casa acesa
         }();
-        QColor cell = Theme::toColor(Theme::chromeBackground()); cell.setAlpha(150);
+        // na Luz (página inteira) o contador é escrito na folha: as casas do odômetro não têm caixa
+        QColor cell = Theme::toColor(Theme::chromeBackground()); cell.setAlpha(LampChrome::ink() ? 0 : 150);
         QColor lead = t2; lead.setAlphaF(lead.alphaF() * 0.5);
         const QFont df = mono(12, true);
         const QFontMetricsF dm(df);

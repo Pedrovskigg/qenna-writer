@@ -1149,7 +1149,7 @@ void TopToolbar::applyRootStyle()
             "  background: %1;"
             "  border: 1px solid %2;"
             "  border-radius: %3px;"
-            "}").arg(Theme::accentDefault(), Theme::panelBackground())
+            "}").arg(Theme::accentDefault(), Theme::panelBackgroundFor(Theme::PanelKey::TopToolbar))
                  .arg(radius)));
     }
 

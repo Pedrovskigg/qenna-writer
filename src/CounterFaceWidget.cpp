@@ -1,6 +1,7 @@
 #include "CounterFaceWidget.h"
 
 #include "Theme.h"
+#include "LampChrome.h"
 
 #include <QFontMetricsF>
 #include <QMouseEvent>
@@ -111,8 +112,10 @@ CounterFaceWidget::CounterFaceWidget(QWidget* parent)
     setMouseTracking(true);
     setAttribute(Qt::WA_TranslucentBackground, true);
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
-    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
-            this, qOverload<>(&QWidget::update));
+    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, [this]() {
+        updateGeometry();   // a Luz na página inteira troca o tamanho (o contador escrito é mais baixo)
+        update();
+    });
 }
 
 bool CounterFaceWidget::isFaceStyle(const QString& key)
@@ -165,8 +168,22 @@ qreal classicTitleHeight(const QFont& f, const QString& t)
 }
 }
 
+namespace {
+// O contador escrito na folha (Luz de cabeceira, página inteira), como o rodapé do Lab:
+// "Contador · Estatísticas ›", o número grande, a linha de baixo e um traço de progresso.
+QFont inkFont(qreal size)
+{
+    QFont f(QStringLiteral("Alegreya"));
+    f.setStyleHint(QFont::Serif);
+    f.setPixelSize(qRound(size));
+    return f;
+}
+constexpr qreal kInkH = 98;
+}
+
 QSize CounterFaceWidget::baseSize() const
 {
+    if (LampChrome::ink()) return { 254, qRound(kInkH) };
     if (m_style == QLatin1String("classic")) {
         const QFont base = font();
         const QFont tf = px(base, 11), vf = px(base, 15, QFont::DemiBold);
@@ -196,6 +213,49 @@ void CounterFaceWidget::paintEvent(QPaintEvent*)
     const qreal H = height() / m_scale;
     const qreal right = W - kPad;
     const bool card = m_style == QLatin1String("face-card");
+
+    if (LampChrome::ink()) {
+        const QColor ink = LampChrome::look().inkColor;
+        QColor soft = ink; soft.setAlphaF(0.35f);
+        const QFont hf = inkFont(13), bf = inkFont(20), sf = inkFont(13);
+        const qreal x0 = kPad;
+        // cabeçalho
+        const QString head = m_d.title + QStringLiteral(" · ");
+        qreal y = 8 + QFontMetricsF(hf).ascent();
+        text(p, hf, ink, x0, y, head);
+        const qreal sx = x0 + QFontMetricsF(hf).horizontalAdvance(head);
+        const qreal sw = QFontMetricsF(hf).horizontalAdvance(m_d.statsText);
+        text(p, hf, ink, sx, y, m_d.statsText);
+        m_statsRect = QRectF(sx - 3, y - QFontMetricsF(hf).ascent() - 3, sw + 6, QFontMetricsF(hf).height() + 6);
+        if (m_statsHover) {
+            p.setPen(QPen(ink, 1.5));
+            p.drawLine(QPointF(sx, y + 4), QPointF(sx + sw, y + 4));
+        }
+        // o número grande e a linha de baixo
+        y += QFontMetricsF(hf).descent() + 2 + QFontMetricsF(bf).ascent();
+        text(p, bf, ink, x0, y, m_d.value1 + QLatin1Char(' ') + m_d.unit1);
+        QString sub = m_d.value2 + QLatin1Char(' ') + m_d.unit2;
+        if (m_d.showGoal && !m_d.goalLine.isEmpty()) {
+            QString g = m_d.goalLine;
+            if (!g.isEmpty()) g[0] = g[0].toLower();
+            sub += QStringLiteral(" · ") + g;
+        }
+        y += QFontMetricsF(bf).descent() + 1 + QFontMetricsF(sf).ascent();
+        text(p, sf, ink, x0, y, QFontMetricsF(sf).elidedText(sub, Qt::ElideRight, W - 2 * kPad));
+        // o traço da meta
+        if (m_d.showGoal) {
+            const qreal ly = y + QFontMetricsF(sf).descent() + 9;
+            p.setPen(Qt::NoPen);
+            p.setBrush(soft);
+            p.drawRect(QRectF(x0, ly, 160, 2));
+            const int f = qBound(0, m_d.pct, 100);
+            if (f > 0) {
+                p.setBrush(ink);
+                p.drawRect(QRectF(x0, ly - 1, qMax<qreal>(3, 160.0 * f / 100.0), 4));
+            }
+        }
+        return;
+    }
 
     // ---- Ficha: pauta + margem, sangrando até a borda do painel ----
     const qreal cardLeft = 40;    // texto começa depois da margem

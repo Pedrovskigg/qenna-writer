@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/script-themes">
+        <file alias="luz-de-cabeceira/main.js">script-themes/luz-de-cabeceira/main.js</file>
+        <file alias="luz-de-cabeceira/cabecas.js">script-themes/luz-de-cabeceira/cabecas.js</file>
+        <file alias="luz-de-cabeceira/luz.js">script-themes/luz-de-cabeceira/luz.js</file>
+        <file alias="luz-de-cabeceira/mesa.js">script-themes/luz-de-cabeceira/mesa.js</file>
+        <file alias="luz-de-cabeceira/tex/papel.jpg">script-themes/luz-de-cabeceira/tex/papel.jpg</file>
+    </qresource>
+</RCC>

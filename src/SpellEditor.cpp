@@ -261,7 +261,7 @@ void SpellEditor::setMarginOutsideHistory(qreal margin)
 void SpellEditor::extendScrollToLastPage()
 {
     if (m_adjustingRange) return;
-    const bool tw = typewriterOn();
+    const bool tw = lineHeld();
     if (!m_pageMode && !tw) return;
     QScrollBar* sb = verticalScrollBar();
     // Onde a rolagem termina sem o modo máquina: no pé da última folha (modo de
@@ -284,8 +284,8 @@ void SpellEditor::extendScrollToLastPage()
     // Meia tela antes do começo e depois do fim: a primeira e a última linha
     // também chegam ao meio. O vazio rola junto com o texto (valor negativo da
     // barra = o texto desce), sem faixa parada na tela.
-    const int reach = typewriterReach();
-    const int lo = -reach, hi = natural + reach;
+    const int reach = holdY();
+    const int lo = -reach, hi = natural + qMax(0, viewport()->height() - reach);
     if (sb->minimum() == lo && sb->maximum() == hi) return;
     m_adjustingRange = true;
     sb->setRange(lo, hi);
@@ -300,11 +300,11 @@ bool SpellEditor::typewriterOn() const
 
 void SpellEditor::typewriterCenter(bool animate)
 {
-    if (!typewriterOn() || !isVisible()) return;
+    if (!lineHeld() || !isVisible()) return;
     extendScrollToLastPage();
     QScrollBar* sb = verticalScrollBar();
     const QRect cr = cursorRect();
-    const int target = qBound(sb->minimum(), sb->value() + cr.center().y() - viewport()->height() / 2, sb->maximum());
+    const int target = qBound(sb->minimum(), sb->value() + cr.center().y() - holdY(), sb->maximum());
     if (m_twAnim) m_twAnim->stop();
     if (qAbs(target - sb->value()) < 2) return;
     // Pulo grande (Ctrl+Home, outra página): vai direto. Linha a linha: desliza.
@@ -328,10 +328,25 @@ void SpellEditor::typewriterCenter(bool animate)
 void SpellEditor::typewriterToggled()
 {
     if (m_twAnim) m_twAnim->stop();
-    if (typewriterOn()) {
+    if (lineHeld()) {
         typewriterCenter(true);
         return;
     }
+    dropExtendedRange();
+}
+
+void SpellEditor::setHoldLine(int viewportY)
+{
+    viewportY = viewportY < 0 ? -1 : viewportY;
+    if (viewportY == m_holdLineY) return;
+    m_holdLineY = viewportY;
+    if (m_twAnim && !lineHeld()) m_twAnim->stop();
+    if (lineHeld()) extendScrollToLastPage();
+    else dropExtendedRange();
+}
+
+void SpellEditor::dropExtendedRange()
+{
     // Desligou: a barra volta à conta do Qt (o valor negativo é cortado sozinho).
     if (QAbstractTextDocumentLayout* lay = document()->documentLayout())
         emit lay->documentSizeChanged(lay->documentSize());
@@ -1056,7 +1071,7 @@ void SpellEditor::keyPressEvent(QKeyEvent* event)
     handleKey(event);
     if (fix.start >= 0) applyNameFix(fix);
     // Modo máquina de escrever: a tecla que escreveu ou andou com o cursor puxa a linha pro meio.
-    if (typewriterOn() && (textCursor().position() != posBefore || document()->revision() != revBefore))
+    if (lineHeld() && (textCursor().position() != posBefore || document()->revision() != revBefore))
         typewriterCenter(true);
 }
 
@@ -1064,7 +1079,7 @@ void SpellEditor::inputMethodEvent(QInputMethodEvent* event)
 {
     QTextEdit::inputMethodEvent(event);
     // O ditado do Windows (Win+H) e os acentos compostos chegam por aqui.
-    if (typewriterOn() && !event->commitString().isEmpty()) typewriterCenter(true);
+    if (lineHeld() && !event->commitString().isEmpty()) typewriterCenter(true);
 }
 
 void SpellEditor::wheelEvent(QWheelEvent* event)

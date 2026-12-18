@@ -26,10 +26,15 @@ public:
     void sync();
     // A ficha de personagem toma o lugar da folha: o tema sai de cena até ela voltar.
     void setSuspended(bool on);
+    // A ficha do personagem está aberta por cima da folha: o roteiro fica sabendo (app.characterSheet)
+    // e continua desenhando; quem quiser acende a página pra ela (a Luz de cabeceira).
+    void setCharacterSheet(bool on);
     // A folha andou (Qenna.editor.moveSheet): halo e rolagem vão atrás.
     void setSheetMovedCallback(std::function<void()> fn) { m_sheetMoved = std::move(fn); }
     // Onde a sombra da folha acaba, em pixels da janela (-1 = inteira).
     void setShadowBottomCallback(std::function<void(int)> fn) { m_shadowBottomFn = std::move(fn); }
+    // O roteiro escondeu (true) ou devolveu (false) a barra de rolagem do lado da folha.
+    void setScrollbarHiddenCallback(std::function<void(bool)> fn) { m_scrollbarFn = std::move(fn); }
 
 protected:
     void paintEvent(QPaintEvent*) override;
@@ -40,6 +45,7 @@ private:
     void deactivate();
     void pushLive();
     void lineAt(double y, double below, bool scroll, bool keepTop);
+    void holdLine(double y, bool scroll);
     void moveSheet(double dx);
     void applyShift();
     void setShadowBottom(double y);
@@ -62,6 +68,7 @@ private:
     int m_frames = 0;             // quadros pedidos (repaint) além do que o tick() quer
     bool m_active = false;
     bool m_suspended = false;
+    bool m_characterSheet = false;
     bool m_holding = false;       // o roteiro pediu lineAt: a folha está reservada
     bool m_mouseEaten = false;    // o roteiro ficou com o clique: o resto dele também é dele
     double m_sheetDx = 0;         // o deslocamento pedido (unidades da cena)
@@ -70,4 +77,8 @@ private:
     int m_shadowBottom = -1;
     std::function<void()> m_sheetMoved;
     std::function<void(int)> m_shadowBottomFn;
+    std::function<void(bool)> m_scrollbarFn;
+    bool m_scrollbarHidden = false;
+    bool m_wantPaint = false;   // o roteiro pediu quadro (Qenna.editor.repaint)
+    void setScrollbarHidden(bool hidden);
 };

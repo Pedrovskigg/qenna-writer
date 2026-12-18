@@ -3,6 +3,7 @@
 // A faixa de nomes que sai da barra com o mouse em cima (LeftBar e RightBar).
 // Mora aqui desde 13/11/2026 pra RightBar usar a mesma, com o mesmo desenho.
 
+#include "LampChrome.h"
 #include "Theme.h"
 #include "UiScale.h"
 
@@ -104,7 +105,10 @@ protected:
         QLinearGradient sh(QPointF(sx, 0), QPointF(sx + kLabelsShadow, 0));
         sh.setColorAt(m_mirrored ? 1 : 0, QColor(0, 0, 0, 70));
         sh.setColorAt(m_mirrored ? 0 : 1, QColor(0, 0, 0, 0));
-        p.fillRect(QRectF(sx, 8, kLabelsShadow, height() - 16), sh);
+        // a Luz na página inteira: a faixa não tem caixa, os nomes são escritos na própria folha
+        // (a luz do mouse, que passa por baixo, é que acende eles)
+        const bool ink = LampChrome::ink();
+        if (!ink) p.fillRect(QRectF(sx, 8, kLabelsShadow, height() - 16), sh);
 
         // Fundo com os cantos arredondados só do lado de fora; o lado da barra
         // passa por baixo dela, sem borda, pra as duas parecerem uma peça só.
@@ -113,11 +117,13 @@ protected:
         const QRectF shape = m_mirrored ? QRectF(visL, body.top(), shown + 20, body.height())
                                         : QRectF(visL - 20, body.top(), shown + 20, body.height());
         path.addRoundedRect(shape, r, r);
-        QColor bg = Theme::toColor(Theme::panelBackground());
-        bg.setAlphaF(qMax(bg.alphaF(), 0.97f));
-        p.setPen(QPen(Theme::toColor(Theme::panelBorder()), 1));
-        p.setBrush(bg);
-        p.drawPath(path);
+        if (!ink) {
+            QColor bg = Theme::toColor(Theme::panelBackground());
+            bg.setAlphaF(qMax(bg.alphaF(), 0.97f));
+            p.setPen(QPen(Theme::toColor(Theme::panelBorder()), 1));
+            p.setBrush(bg);
+            p.drawPath(path);
+        }
 
         const qreal fade = qBound(0.0, (m_reveal - 0.35) / 0.65, 1.0);
         p.setOpacity(fade);

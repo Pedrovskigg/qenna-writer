@@ -864,6 +864,7 @@ private:
     bool m_autoNavEnabled = true;
     bool m_autoNavCooldown = false;
     bool m_sliderHeld = false;
+    bool m_scriptHidesScrollbar = false;   // o tema de roteiro esconde a barra do lado da folha
     int m_wheelOverscroll = 0;
     AutoNavHint *m_autoNavHint = nullptr;
     PageGlow *m_pageGlow = nullptr;

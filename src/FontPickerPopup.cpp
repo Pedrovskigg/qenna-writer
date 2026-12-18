@@ -138,7 +138,7 @@ const QHash<QString, QString> &catalog()
                     "Monofett;Nova Square;Odibee Sans;Orbitron;Oxanium;Quantico;Rajdhani;"
                     "Saira Stencil One;Sekuya;Share Tech;Stalinist One;Syncopate;Turret Road;"
                     "Unica One;Wallpoet;Zen Tokyo Zoo");
-        add(kMono, "Courier New;Courier;Special Elite");
+        add(kMono, "Courier Prime;Courier New;Courier;Special Elite");
         add(kSymbol, "Wingdings;Wingdings 2;Wingdings 3;Webdings;Symbol;Marlett;Bookshelf Symbol 7;"
                      "MS Outlook;MS Reference Specialty;MT Extra;Segoe Fluent Icons;Segoe MDL2 Assets;"
                      "Segoe UI Emoji;Segoe UI Symbol;TtsNote;Cambria Math");

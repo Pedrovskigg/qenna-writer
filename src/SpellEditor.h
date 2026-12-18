@@ -53,7 +53,13 @@ public:
     // Penina Typist: a linha que se escreve fica na altura da máquina.
     // extraTop = respiro a mais em cima (documento curto: o papel ainda está
     // entrando); bottom >= 0 troca o de baixo (a área de texto acaba no rolo).
-    void setTypistInset(int extraTop, int bottom);
+    void setTypistInset(int extraTop, int bottom);
+    // Tema de roteiro (Luz de cabeceira, 18/12): a linha do cursor fica nessa altura do
+    // viewport, como no modo máquina de escrever: a rolagem ganha folga em cima e embaixo
+    // em vez de a folha encurtar (o texto de baixo continua à vista). -1 = solta.
+    void setHoldLine(int viewportY);
+    int holdLine() const { return m_holdLineY; }
+    void centerHeldLine(bool animate) { typewriterCenter(animate); }
     int typistTop() const { return m_typistTop; }
     int typistBottom() const { return m_typistBottom; }
 
@@ -209,8 +215,12 @@ private:
     // Modo máquina de escrever (TypewriterMode): a rolagem vai meia tela além de
     // cada ponta e a linha do cursor é puxada pro meio depois de cada tecla.
     bool typewriterOn() const;
-    int typewriterReach() const { return viewport()->height() / 2; }
+    // A linha presa: a do modo máquina (meio da tela) ou a de um tema de roteiro (setHoldLine).
+    bool lineHeld() const { return typewriterOn() || m_holdLineY >= 0; }
+    int holdY() const { return m_holdLineY >= 0 ? qBound(0, m_holdLineY, viewport()->height()) : viewport()->height() / 2; }
     void typewriterCenter(bool animate = true);
+    void dropExtendedRange();
+    int m_holdLineY = -1;
     void typewriterToggled();
     class QVariantAnimation* m_twAnim = nullptr;
     // O Qt às vezes perde o aviso da altura final de um documento grande (fica

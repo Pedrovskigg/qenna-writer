@@ -9,8 +9,10 @@
 #include <QStandardPaths>
 #include <QEasingCurve>
 #include <QEvent>
+#include <QFontMetricsF>
 #include <QKeyEvent>
 #include "Theme.h"
+#include "ScriptTheme.h"
 #include <QPainter>
 #include <QScrollBar>
 #include <QSettings>
@@ -368,6 +370,10 @@ void SmoothCaret::prepareLetterFade() {
     // do tema que aparece através da página: o viewport sozinho dava só a cor
     // da página meio transparente, e a "cobertura" virava um quadrado claro.
     if (!c.atBlockEnd()) return;
+    // Tema de roteiro (Luz de cabeceira, 16/12/2026): a foto da janela já vem com a
+    // frente do tema (a luz multiplicada), e a frente pinta de novo por cima. A letra
+    // ganhava luz duas vezes: uma sombra em volta dela. Ali, a letra entra sem fade.
+    if (Theme::Manager::instance()->current().animScene == ScriptTheme::kScene) return;
     const int w = qMax(24, int(cr.height() * 1.6));
     const QRect g = QRect(int(std::floor(cr.x())), int(std::floor(cr.y())), w, int(std::ceil(cr.height())) + 1)
                         .intersected(m_ed->viewport()->rect());
@@ -453,6 +459,36 @@ void SmoothCaret::paintEvent(QPaintEvent*) {
     }
     p.translate(off);
     if (!shouldDraw()) return;
-    const QColor color = Theme::toColor(Theme::editorTextColor());
-    p.fillRect(QRectF(m_cur.x(), m_cur.y(), m_nativeWidth, m_cur.height()), color.isValid() ? color : m_ed->palette().color(QPalette::Text));
+    // A risca (Pe, 18/12/2026: "acho ela mt marcada"): do tamanho das letras, não da linha
+    // inteira com a entrelinha; a cor do texto um pouco mais suave; e presa no pixel da tela,
+    // pra não borrar em dois pixels nas escalas de 125% e 150% do Windows.
+    QColor color = Theme::toColor(Theme::editorTextColor());
+    if (!color.isValid()) color = m_ed->palette().color(QPalette::Text);
+    color.setAlphaF(color.alphaF() * 0.78);
+    qreal top = m_cur.y(), h = m_cur.height();
+    {
+        const QTextCursor c = m_ed->textCursor();
+        const QTextBlock b = c.block();
+        const QTextLayout* lay = b.isValid() ? b.layout() : nullptr;
+        if (lay && lay->lineCount() > 0) {
+            QTextLine line = lay->lineForTextPosition(c.position() - b.position());
+            if (!line.isValid()) line = lay->lineAt(lay->lineCount() - 1);
+            const QFontMetricsF fm(m_ed->currentFont());
+            const qreal lh = line.height();
+            if (lh > 1) {
+                // a parte da linha onde estão as letras, em fração (vale também no meio do deslize):
+                // do topo das letras altas (um pouco acima da maiúscula; a fonte guarda espaço pro
+                // acento, que a risca não precisa) até um pouco abaixo da linha de base
+                const qreal capTop = fm.capHeight() > 0 ? fm.capHeight() * 1.22 : fm.ascent() * 0.86;
+                const qreal f0 = qBound(0.0, (line.ascent() - qMin(capTop, fm.ascent())) / lh, 1.0);
+                const qreal f1 = qBound(f0, (line.ascent() + fm.descent() * 0.8) / lh, 1.0);
+                top = m_cur.y() + h * f0;
+                h = h * (f1 - f0);
+            }
+        }
+    }
+    const qreal dpr = devicePixelRatioF();
+    const qreal px = qMax<qreal>(1.0, std::round(m_nativeWidth * dpr));
+    const qreal x = std::round(m_cur.x() * dpr) / dpr;
+    p.fillRect(QRectF(x, std::round(top * dpr) / dpr, px / dpr, std::round(h * dpr) / dpr), color);
 }

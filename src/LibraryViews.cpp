@@ -1,6 +1,7 @@
 #include "LibraryViews.h"
 
 #include "IconUtils.h"
+#include "LampChrome.h"
 #include "PanelMotion.h"
 #include "Theme.h"
 #include "WordCounter.h"
@@ -1306,6 +1307,9 @@ protected:
         const QColor bg = tc(Theme::chromeBackground());
 
         // Fundo: a capa do destaque, desfocada e fraquinha, apagando nas bordas.
+        // Na Luz de cabeceira não: o fundo é a folha, e quem acende é a lâmpada (LampMenu).
+        const bool ink = LampChrome::ink();
+        if (!ink) {
         if (m_bgScaled.isNull()) m_bgScaled = scaledBg(m_bg);
         if (m_prevScaled.isNull() && !m_prevBg.isNull()) m_prevScaled = scaledBg(m_prevBg);
         const qreal glow = isDark() ? 0.34 : 0.12;   // no claro, o borrão escuro vira cinza sujo
@@ -1337,6 +1341,7 @@ protected:
             edge(QRectF(0, 0, e, height()), QPointF(0, 0), QPointF(e, 0));
             edge(QRectF(width() - e, 0, e, height()), QPointF(width(), 0), QPointF(width() - e, 0));
         }
+        }
 
         // Os livros, do fundo para a frente.
         const qreal now = m_clock.elapsed() / 1000.0;
@@ -1354,7 +1359,8 @@ protected:
         }
 
         // Vinheta no canto de baixo à direita: a fileira some em vez de acabar seca.
-        {
+        // (Na Luz de cabeceira quem some é o escuro.)
+        if (!ink) {
             const QRectF vr(width() - 440 * s, 420 * s, 440 * s, height() - 420 * s);
             if (m_vignette.isNull() || m_vignetteColor != bg) {
                 // alfa = some da esquerda para a direita × some de cima para baixo
@@ -1374,6 +1380,9 @@ protected:
         }
 
         paintText(p, s);
+        // pra lâmpada da Luz de cabeceira: onde está o livro em destaque (o descanso dela)
+        if (ink && m_cur < m_items.size() && m_items.at(m_cur).hit.size() == 4)
+            setProperty("lampRest", m_items.at(m_cur).hit.boundingRect());
         // Quanto o quadro custa (média móvel): é o que decide o ritmo da flutuação.
         const qreal ms = cost.nsecsElapsed() / 1e6;
         m_paintMs = m_paintMs <= 0 ? ms : m_paintMs * 0.9 + ms * 0.1;
@@ -1383,6 +1392,7 @@ protected:
     {
         const int k = hitTest(e->position());
         setCursor(k >= 0 ? Qt::PointingHandCursor : Qt::ArrowCursor);
+        updateLampAim(k, e->position());
         for (int i = 0; i < m_items.size(); ++i) {
             Item& it = m_items[i];
             if (i == k) {
@@ -1405,6 +1415,7 @@ protected:
     }
     void leaveEvent(QEvent* e) override
     {
+        setProperty("lampAim", QRectF());
         for (Item& it : m_items) { it.try_ = kRestRy; it.trx = 0; it.ttz = 0; }
         wake();
         QWidget::leaveEvent(e);
@@ -1447,6 +1458,21 @@ protected:
 
 private:
     qreal scale() const { return qMax(0.45, qMin(width() / kDW, height() / kDH)); }
+
+    // A lâmpada da Luz de cabeceira mira o livro embaixo do mouse ou o texto do destaque;
+    // fora dos dois, um retângulo vazio (ela fica onde está). Ver LampMenu.
+    void updateLampAim(int k, const QPointF& pos)
+    {
+        if (!LampChrome::ink()) return;
+        QRectF aim;
+        if (k >= 0) aim = m_items.at(k).hit.boundingRect();
+        else if (!m_entries.isEmpty()) {
+            const qreal s = scale();
+            const QRectF text(textLeft(s) - 20 * s, 80 * s, textWidth(s) + 40 * s, m_go->geometry().bottom() + 20 * s - 80 * s);
+            if (text.contains(pos)) aim = text;
+        }
+        setProperty("lampAim", aim);
+    }
     bool isDark() const { return tc(Theme::chromeBackground()).lightnessF() < 0.5; }
     bool motion() const { return PanelMotion::enabled(); }
 

@@ -178,6 +178,11 @@ public:
     // reservar embaixo dela (a máquina cobre o pé da folha). scroll = rolar até ela agora;
     // keepTop = só a reserva de baixo muda (o respiro de cima fica: o papel não pula).
     Q_INVOKABLE void lineAt(double y, double below = -1, bool scroll = true, bool keepTop = false);
+    // A linha que se escreve fica nessa altura (unidades da cena) sem a folha encurtar: a
+    // rolagem ganha folga em cima e embaixo, como no modo máquina de escrever do app (o texto
+    // de baixo continua à vista e a roda do mouse rola livre). Cada tecla traz a linha de volta.
+    // scroll = levar a linha pra lá agora. release() solta.
+    Q_INVOKABLE void holdLine(double y, bool scroll = true);
     // A folha volta a ser como sempre foi.
     Q_INVOKABLE void release();
     // Mais quadros da frente da folha: o app chama tick(dt) enquanto ele devolver true.
@@ -194,6 +199,12 @@ public:
     Q_INVOKABLE void type(const QString& text);
     // Chama tick(dt) de novo daqui a `seconds` (sem pedir quadros até lá): pra esperar uma pausa.
     Q_INVOKABLE void wake(double seconds);
+    // Rola o texto até essa posição (unidades da cena; app.scroll diz onde está e até onde vai).
+    Q_INVOKABLE void scrollTo(double y);
+    // Mostra ou esconde a barra de rolagem do lado da folha (o tema faz a dele).
+    Q_INVOKABLE void scrollbar(bool on);
+    // Tema com a mesa parada (still): a mesa mudou (página, posição...), repinta ela inteira.
+    Q_INVOKABLE void repaintDesk();
 private:
     Engine* m_e;
 };
@@ -253,7 +264,18 @@ public:
     const QString& dir() const { return m_dir; }
     double now() const { return m_clock.isValid() ? double(m_clock.elapsed()) : 0.0; }
     bool keySounds() const { return m_keySounds; }
+    bool still() const { return m_still; }
+    bool quietFront() const { return m_quietFront; }
     QString title() const { return m_title; }
+    // Qenna.theme({ chrome(settings) { return {...}; } }): como a casca do app se veste com este tema.
+    QVariantMap chrome()
+    {
+        if (!ok()) return {};
+        const QJSValue fn = m_def.property(QStringLiteral("chrome"));
+        if (!fn.isCallable()) return {};
+        const QJSValue r = call(fn, m_def, { settingsObject() }, kCallMs, QStringLiteral("chrome"));
+        return r.isObject() ? r.toVariant().toMap() : QVariantMap();
+    }
     void reload() { load(); }
     void load();
 
@@ -452,13 +474,34 @@ public:
     // ---- Personalizar ----
     const QList<Setting>& settingsSpec() const { return m_spec; }
     QString settingsGroup() const { return QStringLiteral("scriptThemes/") + QFileInfo(m_dir).fileName(); }
+    // O grupo do valor de agora, nos itens guardados por opção de outro (vazio = a chave de sempre).
+    QString perGroup(const Setting& s) const
+    {
+        if (s.per.isEmpty()) return {};
+        const QString pv = value(s.per).toString();
+        return s.perKey.contains(pv) ? s.perKey.value(pv) : pv;
+    }
+    QString storeKey(const Setting& s) const
+    {
+        const QString g = perGroup(s);
+        return settingsGroup() + QLatin1Char('/') + s.id + (g.isEmpty() ? QString() : QStringLiteral("__") + g);
+    }
+    QVariant defaultFor(const Setting& s) const
+    {
+        if (!s.per.isEmpty()) {
+            const QString g = perGroup(s), pv = value(s.per).toString();
+            if (s.perDefault.contains(g)) return s.perDefault.value(g);
+            if (s.perDefault.contains(pv)) return s.perDefault.value(pv);
+        }
+        return s.def;
+    }
     QVariant value(const QString& id) const
     {
         for (const Setting& s : m_spec) {
             if (s.id != id) continue;
             QSettings q;
-            const QVariant v = q.value(settingsGroup() + QLatin1Char('/') + id);
-            if (!v.isValid()) return s.def;
+            const QVariant v = q.value(storeKey(s));
+            if (!v.isValid()) return defaultFor(s);
             if (s.type == QLatin1String("toggle")) return v.toBool();
             if (s.type == QLatin1String("slider")) return qBound(s.min, v.toInt(), s.max);
             return v.toString();
@@ -467,8 +510,10 @@ public:
     }
     void setValue(const QString& id, const QVariant& v)
     {
+        QString key = settingsGroup() + QLatin1Char('/') + id;
+        for (const Setting& s : m_spec) if (s.id == id) key = storeKey(s);
         QSettings q;
-        q.setValue(settingsGroup() + QLatin1Char('/') + id, v);
+        q.setValue(key, v);
         settingsChanged();
     }
     void resetValues()
@@ -480,7 +525,7 @@ public:
     bool atDefault() const
     {
         for (const Setting& s : m_spec)
-            if (value(s.id) != s.def) return false;
+            if (value(s.id) != defaultFor(s)) return false;
         return true;
     }
 
@@ -575,6 +620,8 @@ private:
         m_settingsObj = QJSValue();
         m_spec.clear();
         m_keySounds = false;
+        m_still = false;
+        m_quietFront = false;
         m_title.clear();
         m_error.clear();
         m_watchdog.reset();
@@ -600,7 +647,8 @@ private:
         // vigia a pasta e os arquivos (editar o roteiro recarrega na hora)
         if (!m_watch->files().isEmpty()) m_watch->removePaths(m_watch->files());
         if (!m_watch->directories().isEmpty()) m_watch->removePaths(m_watch->directories());
-        if (QFileInfo(m_dir).isDir()) {
+        // (o que mora dentro do app, ":/...", não muda: nada a vigiar)
+        if (!m_dir.startsWith(QLatin1Char(':')) && QFileInfo(m_dir).isDir()) {
             m_watch->addPath(m_dir);
             for (QDirIterator it(m_dir, { QStringLiteral("*.js"), QStringLiteral("*.png"), QStringLiteral("*.jpg"), QStringLiteral("*.webp") },
                                  QDir::Files, QDirIterator::Subdirectories); it.hasNext();)
@@ -617,6 +665,8 @@ private:
         if (m_error.isEmpty()) {
             readSpec();
             m_keySounds = m_def.property(QStringLiteral("keySounds")).toBool();
+            m_still = m_def.property(QStringLiteral("still")).toBool();
+            m_quietFront = m_def.property(QStringLiteral("quietFront")).toBool();
             m_title = localized(m_def.property(QStringLiteral("settingsTitle")));
             writeLog(QStringLiteral("carregado: %1 (geração %2)").arg(m_dir).arg(m_gen));
         }
@@ -652,6 +702,10 @@ private:
             const QJSValue mn = o.property(QStringLiteral("min")), mx = o.property(QStringLiteral("max"));
             if (mn.isNumber()) s.min = mn.toInt();
             if (mx.isNumber()) s.max = qMax(s.min + 1, mx.toInt());
+            const QJSValue dv = o.property(QStringLiteral("div")), dc = o.property(QStringLiteral("decimals"));
+            if (dv.isNumber() && dv.toNumber() > 0) s.div = dv.toNumber();
+            if (dc.isNumber()) s.decimals = qBound(0, dc.toInt(), 3);
+            s.suffix = o.property(QStringLiteral("suffix")).isString() ? o.property(QStringLiteral("suffix")).toString().left(8) : QString();
             const QJSValue opts = o.property(QStringLiteral("options"));
             const int no = qMin(24, opts.property(QStringLiteral("length")).toInt());
             for (int k = 0; k < no; ++k) {
@@ -663,9 +717,25 @@ private:
                 if (!x.id.isEmpty()) s.options.append(x);
             }
             const QJSValue d = o.property(QStringLiteral("default"));
-            if (s.type == QLatin1String("toggle")) s.def = d.toBool();
-            else if (s.type == QLatin1String("slider")) s.def = qBound(s.min, d.isNumber() ? d.toInt() : s.min, s.max);
-            else s.def = d.isString() ? d.toString() : (s.options.isEmpty() ? QString() : s.options.first().id);
+            auto typed = [&s](const QJSValue& x) -> QVariant {
+                if (s.type == QLatin1String("toggle")) return x.toBool();
+                if (s.type == QLatin1String("slider")) return qBound(s.min, x.isNumber() ? x.toInt() : s.min, s.max);
+                return x.isString() ? x.toString() : (s.options.isEmpty() ? QString() : s.options.first().id);
+            };
+            s.def = typed(d);
+            const QJSValue per = o.property(QStringLiteral("per"));
+            if (per.isString() && per.toString() != s.id && idRe.match(per.toString()).hasMatch()) {
+                s.per = per.toString();
+                static const QRegularExpression keyRe(QStringLiteral("^[A-Za-z0-9_]{0,40}$"));
+                QJSValueIterator ki(o.property(QStringLiteral("perKey")));
+                while (ki.hasNext()) {
+                    ki.next();
+                    const QString g = ki.value().toString();
+                    if (keyRe.match(g).hasMatch()) s.perKey.insert(ki.name(), g);
+                }
+                QJSValueIterator di(o.property(QStringLiteral("perDefault")));
+                while (di.hasNext()) { di.next(); s.perDefault.insert(di.name(), typed(di.value())); }
+            }
             m_spec.append(s);
         }
     }
@@ -755,8 +825,19 @@ private:
             if (m_host.release) m_host.release();
             if (m_host.moveSheet) m_host.moveSheet(0);
             if (m_host.shadowBottom) m_host.shadowBottom(-1);
+            if (m_host.scrollbar) m_host.scrollbar(true);
         }
         if (m_gen > 1 || m_loaded) announce();
+        // Tropeço de um tema que já vinha rodando bem (um quadro que falhou uma vez, uma
+        // engasgada do PC): recarrega sozinho em vez de apagar até alguém clicar em
+        // "Tentar de novo". Erro que volta logo (o roteiro quebrado de verdade) fica na tela.
+        const bool ranFine = m_loaded && m_clock.isValid() && m_clock.elapsed() > 5000;
+        const bool recentRecover = m_recovered.isValid() && m_recovered.elapsed() < 30000;
+        if (ranFine && !recentRecover) {
+            m_recovered.start();
+            writeLog(QStringLiteral("%1: recarregando sozinho depois do erro").arg(QFileInfo(m_dir).fileName()));
+            QTimer::singleShot(0, this, [this]() { loadNow(); });
+        }
     }
 
     void fillApp(QJSValue& app, const FrameInfo& f)
@@ -805,9 +886,16 @@ private:
         app.setProperty(QStringLiteral("margin"), l.margin);
         app.setProperty(QStringLiteral("sheetShift"), l.sheetShift);
         app.setProperty(QStringLiteral("pageMode"), l.pageMode);
+        app.setProperty(QStringLiteral("characterSheet"), l.characterSheet);
+        QJSValue sc = app.property(QStringLiteral("scroll"));
+        if (!sc.isObject()) { sc = m_js->newObject(); app.setProperty(QStringLiteral("scroll"), sc); }
+        sc.setProperty(QStringLiteral("pos"), l.scrollPos);
+        sc.setProperty(QStringLiteral("max"), l.scrollMax);
+        sc.setProperty(QStringLiteral("page"), l.scrollPage);
         rect(app, QStringLiteral("sheet"), l.sheet);
         rect(app, QStringLiteral("view"), l.view);
         rect(app, QStringLiteral("text"), l.text);
+        rect(app, QStringLiteral("editor"), l.editor);
     }
 
     int m_liveId = -1;
@@ -825,6 +913,8 @@ private:
     QJSValue m_settingsObj;
     QList<Setting> m_spec;
     bool m_keySounds = false;
+    bool m_still = false;        // a mesa não anda: o app não repinta ela a cada quadro
+    bool m_quietFront = false;   // a frente só repinta quando o roteiro pede
     QString m_title;
     QString m_error;
     int m_gen = 0;
@@ -832,6 +922,7 @@ private:
     int m_depth = 0;
     bool m_loaded = false;
     QElapsedTimer m_clock;
+    QElapsedTimer m_recovered;   // a última vez que o tema se recuperou sozinho de um erro
     QHash<int, Inst> m_insts;
     QHash<QString, QImage> m_images;
     QSet<QString> m_included;
@@ -864,6 +955,7 @@ void EditorApi::lineAt(double y, double below, bool scroll, bool keepTop)
 {
     if (m_e->host().lineAt && std::isfinite(y) && std::isfinite(below)) m_e->host().lineAt(y, below, scroll, keepTop);
 }
+void EditorApi::holdLine(double y, bool scroll) { if (m_e->host().holdLine && std::isfinite(y)) m_e->host().holdLine(y, scroll); }
 void EditorApi::release() { if (m_e->host().release) m_e->host().release(); }
 void EditorApi::repaint() { if (m_e->host().repaint) m_e->host().repaint(); }
 void EditorApi::moveSheet(double dx) { if (m_e->host().moveSheet && std::isfinite(dx)) m_e->host().moveSheet(dx); }
@@ -871,6 +963,9 @@ void EditorApi::shadowBottom(double y) { if (m_e->host().shadowBottom && std::is
 void EditorApi::jitter(bool on) { if (m_e->host().active && g_liveDir == m_e->dir()) setJitter(on); }
 void EditorApi::press(const QString& code) { if (m_e->host().press) m_e->host().press(code); }
 void EditorApi::type(const QString& text) { if (m_e->host().type && text.size() <= 2000) m_e->host().type(text); }
+void EditorApi::scrollTo(double y) { if (m_e->host().scrollTo && std::isfinite(y)) m_e->host().scrollTo(y); }
+void EditorApi::repaintDesk() { const QString d = m_e->dir(); QTimer::singleShot(0, Notifier::instance(), [d]() { emit Notifier::instance()->deskDirty(d); }); }
+void EditorApi::scrollbar(bool on) { if (m_e->host().scrollbar) m_e->host().scrollbar(on); }
 void EditorApi::wake(double seconds) { if (m_e->host().wake && std::isfinite(seconds)) m_e->host().wake(qBound(0.0, seconds, 3600.0)); }
 
 // ---- a camada da mesa ----
@@ -973,6 +1068,9 @@ QString lastError(const QString& dir)
 }
 
 void setLive(const QString& dir, const Live& live) { if (!dir.isEmpty()) Engine::forDir(dir)->setLive(live); }
+bool stillBack(const QString& dir) { return !dir.isEmpty() && Engine::forDir(dir)->still(); }
+bool quietFront(const QString& dir) { return !dir.isEmpty() && Engine::forDir(dir)->quietFront(); }
+
 bool hasFront(const QString& dir)
 {
     if (dir.isEmpty()) return false;
@@ -1016,6 +1114,26 @@ QString stateKey(const QString& dir)
     QStringList parts{ QString::number(e->generation()), e->error().isEmpty() ? QStringLiteral("ok") : QStringLiteral("err") };
     for (const Setting& s : e->settingsSpec()) parts << e->value(s.id).toString();
     return parts.join(QLatin1Char('|'));
+}
+
+Chrome chrome(const QString& dir)
+{
+    Chrome c;
+    if (dir.isEmpty()) return c;
+    const QVariantMap m = Engine::forDir(dir)->chrome();
+    const QString look = m.value(QStringLiteral("look")).toString();
+    if (look != QLatin1String("tinta") && look != QLatin1String("vidro")) return c;
+    c.look = look;
+    c.lamp = QColor(m.value(QStringLiteral("lamp")).toString());
+    c.paper = QColor(m.value(QStringLiteral("paper")).toString());
+    c.ink = QColor(m.value(QStringLiteral("ink")).toString());
+    c.side = m.value(QStringLiteral("side")).toString();
+    if (m.contains(QStringLiteral("cursorLight"))) c.cursorLight = m.value(QStringLiteral("cursorLight")).toDouble();
+    if (!(c.cursorLight > 0)) c.cursorLight = 1.0;
+    if (!c.lamp.isValid()) c.lamp = QColor(0xff, 0xf1, 0xd9);
+    if (!c.paper.isValid()) c.paper = QColor(0xee, 0xe7, 0xd8);
+    if (!c.ink.isValid()) c.ink = QColor(0x2b, 0x22, 0x19);
+    return c;
 }
 
 QString pageColor(const QString& dir)

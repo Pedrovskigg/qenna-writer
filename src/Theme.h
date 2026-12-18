@@ -311,6 +311,9 @@ public:
     void refreshTypistPage();
     // Temas de roteiro: a folha (e a tinta) do Personalizar do tema. dir vazio = todos.
     void refreshScriptPages(const QString& dir = QString());
+    // Temas de roteiro: a casca do app (Qenna.theme({ chrome })). Troca as cores do tema em uso
+    // enquanto a casca está ligada e devolve as originais quando desliga (nunca grava as trocadas).
+    void refreshScriptChrome();
 
 signals:
     void themeChanged();
@@ -343,6 +346,13 @@ private:
     QSet<QString> m_favorites;
     QStringList m_recentlyUsed;
     void noteUsed(const QString& id);
+
+    // A casca do tema de roteiro: o tema que está com as cores trocadas e os valores originais.
+    QString m_chromeId;
+    QJsonObject m_chromeSaved;
+    QString m_chromeKey;
+    bool applyScriptChrome();   // true = mudou alguma coisa
+    void restoreScriptChrome();
 };
 
 // API legada — chamadas existentes (`Theme::appBackground()` etc.) seguem

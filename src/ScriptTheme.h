@@ -37,6 +37,7 @@
 #include <QList>
 #include <QObject>
 #include <QRectF>
+#include <QHash>
 #include <QString>
 #include <QVariant>
 
@@ -52,6 +53,9 @@ namespace AnimBg { class Layer; }
 namespace ScriptTheme {
 
 inline const QString kScene = QStringLiteral("script");
+// Os temas de roteiro que vêm dentro do app (moram no executável, resources/script-themes).
+inline const QString kBedsideId = QStringLiteral("luz-de-cabeceira");
+inline const QString kBedsideDir = QStringLiteral(":/script-themes/luz-de-cabeceira");
 // Pasta de dentro do .qtheme onde mora o roteiro.
 inline const QString kZipFolder = QStringLiteral("script/");
 
@@ -77,6 +81,7 @@ struct Live {
     QRectF sheet;          // a folha
     QRectF view;           // a área visível da coluna (a viewport da rolagem)
     QRectF text;           // onde o texto mora (a viewport do editor)
+    QRectF editor;         // o editor inteiro, com o respiro de cima e de baixo (o topo dele = logo abaixo do DocHeader)
     QRectF caret;          // o cursor (a linha que se escreve)
     double caretDocY = 0;  // o topo do cursor no documento (não muda com a rolagem)
     double scale = 1;      // pixels da janela por unidade
@@ -85,10 +90,17 @@ struct Live {
     double margin = 40;    // margem do texto dentro da folha
     double sheetShift = 0; // quanto a folha está deslocada (Qenna.editor.moveSheet)
     bool pageMode = false; // modo de página (a folha não anda nem reserva)
+    bool characterSheet = false; // a ficha de um personagem está aberta por cima da folha (app.characterSheet)
+    double scrollPos = 0, scrollMax = 0, scrollPage = 0;   // a rolagem do texto (unidades da cena)
 };
 void setLive(const QString& dir, const Live& live);
 // O roteiro tem front(ctx)? (a mesa de verdade já montou a instância dele)
 bool hasFront(const QString& dir);
+// Qenna.theme({ still: true }): a mesa é parada; o app só repinta ela quando algo muda (Personalizar, tamanho).
+bool stillBack(const QString& dir);
+// Qenna.theme({ quietFront: true }): tecla, cursor e rolagem não repintam a frente sozinhos;
+// ela repinta quando o roteiro pede (Qenna.editor.repaint() ou tick devolvendo true).
+bool quietFront(const QString& dir);
 // Pinta front(ctx) da instância da mesa de verdade. O pincel já está nas unidades da cena.
 void paintFront(const QString& dir, QPainter& p);
 // Um passo da frente (tick(dt) do roteiro). true = ainda tem algo se mexendo.
@@ -116,12 +128,15 @@ struct EditorHost {
     bool active = false;
     std::function<void(double y, double below, bool scroll, bool keepTop)> lineAt;   // linha que se escreve nessa altura
     std::function<void()> release;                                      // devolve a folha como era
+    std::function<void(double y, bool scroll)> holdLine;                // linha nessa altura sem encurtar a folha
     std::function<void()> repaint;                                      // pede quadros da frente
     std::function<void(double dx)> moveSheet;                           // a folha anda pro lado (0 = no lugar)
     std::function<void(double y)> shadowBottom;                         // a sombra da folha acaba aqui (< 0 = inteira)
     std::function<void(const QString& code)> press;                    // aperta uma tecla ("Enter", "Backspace", "Tab", "KeyA"...)
     std::function<void(const QString& text)> type;                      // escreve um texto
     std::function<void(double seconds)> wake;                           // tick(dt) de novo daqui a tanto
+    std::function<void(double y)> scrollTo;                             // rola o texto até essa posição (unidades)
+    std::function<void(bool on)> scrollbar;                             // mostra/esconde a barra de rolagem do lado da folha
 };
 void setEditorHost(const QString& dir, const EditorHost& host);
 
@@ -145,6 +160,15 @@ struct Setting {
     int min = 0, max = 100;       // slider
     QString enabledBy;            // id de um toggle que liga este
     bool page = false;            // swatches: a cor da folha
+    double div = 1;               // slider: o número mostrado é o valor / div
+    int decimals = 0;             // slider: casas do número mostrado
+    QString suffix;               // slider: o que vem depois do número ("%", " cm", "°")
+    // Guardado à parte por opção de outro item (18/12/2026, a Luz de cabeceira: cada posição da
+    // haste com os seus ajustes). per = id de um chips; perKey: opção → grupo que divide o mesmo
+    // valor ("" = a chave de sempre); perDefault: grupo (ou opção) → o padrão dele.
+    QString per;
+    QHash<QString, QString> perKey;
+    QHash<QString, QVariant> perDefault;
 };
 QList<Setting> settings(const QString& dir);
 QVariant settingValue(const QString& dir, const QString& id);
@@ -157,6 +181,21 @@ QString settingsTitle(const QString& dir);
 QString stateKey(const QString& dir);
 // A cor da folha escolhida no Personalizar (vazio = o tema não muda a folha).
 QString pageColor(const QString& dir);
+// A casca do app (17/12/2026, a Luz de cabeceira): o roteiro diz em Qenna.theme({ chrome(s) {...} })
+// como as barras, gavetas, menus e fichas se vestem com as escolhas do Personalizar.
+//   look "tinta": a casca vira tinta na própria folha escura; o que tem fundo ganha uma luz do lado.
+//   look "vidro": vidro escuro e quente, com a cor da lâmpada no lugar do destaque do app.
+// Vazio = o tema não mexe na casca.
+struct Chrome {
+    QString look;
+    QColor lamp, paper, ink;
+    double cursorLight = 1.0;   // tamanho da luz do mouse fora do editor (1 = o do Lab)
+    QString side;   // de que lado a lâmpada se prende na folha: "esquerda" (padrão), "direita" ou "emcima"
+    bool isEmpty() const { return look.isEmpty(); }
+    bool operator==(const Chrome& o) const { return look == o.look && lamp == o.lamp && paper == o.paper && ink == o.ink && side == o.side && qFuzzyCompare(cursorLight, o.cursorLight); }
+    bool operator!=(const Chrome& o) const { return !(*this == o); }
+};
+Chrome chrome(const QString& dir);
 // O nome de uma opção (ou "personalizada" pra cor livre).
 QString optionLabel(const Setting& s, const QString& value);
 
@@ -181,6 +220,8 @@ signals:
     void settingsChanged(const QString& dir);
     void jitterChanged();
     void reloaded(const QString& dir);
+    // Qenna.editor.repaintDesk(): a mesa parada (still) mudou e precisa ser repintada.
+    void deskDirty(const QString& dir);
 private:
     Notifier() = default;
 };

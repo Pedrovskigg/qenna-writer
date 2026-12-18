@@ -5,6 +5,7 @@
 // usa é o GanchosPanel.
 
 #include "GanchoStore.h"
+#include "LampChrome.h"
 #include "Theme.h"
 
 #include <QEvent>
@@ -70,7 +71,10 @@ protected:
         const QColor line = GanchoFiosDraw::themeColor(Theme::subtleBorder());
         const QColor thread = GanchoFiosDraw::themeColor(Theme::accentDanger());
         const QColor accent = GanchoFiosDraw::themeColor(Theme::accentDefault());
-        const QColor bg = GanchoFiosDraw::themeColor(Theme::panelBackground());
+        // na Luz de cabeceira o fundo é a luz da lâmpada (varia de ponto a ponto): o ponto não leva
+        // fundo de papel, e o fio é recortado em volta do ponto vazado pra não passar por dentro
+        const bool ink = LampChrome::ink();
+        const QColor bg = ink ? QColor(Qt::transparent) : GanchoFiosDraw::themeColor(Theme::panelBackground());
         const int n = m_chapters.size();
         const QRectF tr = track();
 
@@ -135,6 +139,13 @@ protected:
             const qreal x0 = row.plant >= 0 ? X(row.plant) : tr.left();
             if (row.state == GanchoStore::State::Paid) {
                 const qreal x1 = row.payOutside ? tr.right() : (row.pay >= 0 ? X(row.pay) : x0);
+                const bool hollow = !row.payOutside && row.pay >= 0;
+                if (ink && hollow) {
+                    QPainterPath all, hole;
+                    all.addRect(QRectF(rect()));
+                    hole.addEllipse(QPointF(x1, cy), 5.0, 5.0);
+                    p.setClipPath(all.subtracted(hole));
+                }
                 p.setPen(QPen(thread, 2.4, Qt::SolidLine, Qt::RoundCap));
                 p.drawLine(QPointF(x0, cy), QPointF(x1, cy));
                 for (int e : row.echoes) {
@@ -144,8 +155,9 @@ protected:
                     p.setPen(QPen(thread, 2, Qt::SolidLine, Qt::RoundCap));
                     p.drawLine(QPointF(X(e), cy - 5), QPointF(X(e), cy + 5));
                 }
+                if (ink && hollow) p.setClipping(false);
                 if (row.plant >= 0) dot(p, QPointF(x0, cy), thread, bg, true);
-                if (!row.payOutside && row.pay >= 0) dot(p, QPointF(x1, cy), thread, bg, false);
+                if (hollow) dot(p, QPointF(x1, cy), thread, bg, false);
             } else if (row.state == GanchoStore::State::Open) {
                 // prazo: uma bandeirinha na coluna do capítulo combinado
                 if (row.due >= 0 && row.due < n) {

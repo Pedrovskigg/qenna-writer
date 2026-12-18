@@ -229,6 +229,7 @@
 #include "BackgroundOverlay.h"
 #include "BackgroundWidget.h"
 #include "PanelGlass.h"
+#include "LampChrome.h"
 #include "WordCountPanel.h"
 #include "DocTabs.h"
 #include "AvatarUtils.h"
@@ -2229,7 +2230,7 @@ void MainWindow::setupEditor()
     // Som imersivo: manager (varre assets/ambience-sounds, persiste em QSettings)
     // + painel flutuante invocado pelo botão da TopToolbar.
     ambienceManager = new AmbienceManager(this);
-    ambiencePanel = new AmbiencePanel(ambienceManager, this);
+    ambiencePanel = new AmbiencePanel(ambienceManager, this); LampChrome::watchFullPanel(ambiencePanel);
     PanelMotion::installFromEdge(ambiencePanel,
         [this]() { return (toolbar && toolbar->barSide() == Qt::RightEdge) ? Qt::RightEdge : Qt::TopEdge; },
         [this]() { PanelMotion::autoCascade(ambiencePanel,
@@ -2497,7 +2498,7 @@ void MainWindow::setupEditor()
 
     // Painel de Ajuda: janela própria (não modal, sem auto-fechar) — fica
     // aberta lado a lado com o app. Clicar em "?" de novo só traz pra frente.
-    helpPanel = new HelpPanel(this);
+    helpPanel = new HelpPanel(this); LampChrome::watchFullPanel(helpPanel);
     // O lembrete "Caso ainda tenha dúvidas..." no fim de cada passo a passo abre a Ajuda aqui.
     OnboardingTour::setHelpOpener([this](const QString& id) { if (helpPanel) helpPanel->openTopic(id); });
     connect(toolbar, &TopToolbar::helpRequested, this, [this]() {
@@ -2743,6 +2744,7 @@ void MainWindow::setupEditor()
     // Ganchos: o store grava sozinho a cada mudança (ganchos.json).
     ganchoStore = new GanchoStore(this);
     ganchoPopup = new GanchoPopup(this);
+    LampChrome::markPanel(ganchoPopup);   // na Luz de cabeceira: a folha acesa, como os menus
     connect(ganchoPopup, &GanchoPopup::createConfirmed, this, [this](const QString& name, int dueIn) {
         if (!ganchoStore || !m_pendingGancho.has_value()) return;
         const QString id = ganchoStore->add(name, *m_pendingGancho, dueIn);
@@ -2775,7 +2777,7 @@ void MainWindow::setupEditor()
 
     // Lembretes: store (sidecar JSON) + painel flutuante + polling de notificações.
     remindersStore = new RemindersStore(this);
-    remindersPanel = new RemindersPanel(remindersStore, this);
+    remindersPanel = new RemindersPanel(remindersStore, this); LampChrome::watchFullPanel(remindersPanel);
     PanelMotion::installFromEdge(remindersPanel,
         [this]() { return (toolbar && toolbar->barSide() == Qt::RightEdge) ? Qt::RightEdge : Qt::TopEdge; },
         [this]() { PanelMotion::autoCascade(remindersPanel,
@@ -3499,6 +3501,16 @@ void MainWindow::setupEditor()
     m_scriptOverlay->setShadowBottomCallback([this](int y) {
         if (backgroundWidget) backgroundWidget->setSheetShadowBottom(y);
     });
+    // O tema de roteiro pediu pra esconder a barra de rolagem (a Luz de cabeceira rola pela haste).
+    m_scriptOverlay->setScrollbarHiddenCallback([this](bool hidden) {
+        m_scriptHidesScrollbar = hidden;
+        if (!externalScrollBar) return;
+        if (hidden) externalScrollBar->hide();
+        else if (!(characterSheetPanel && characterSheetPanel->isVisible())) {
+            externalScrollBar->show();
+            positionExternalScrollBar();
+        }
+    });
 
     // Largura e margens internas — vêm do EditorLayout (global, QSettings).
     applyEditorLayout();
@@ -3611,6 +3623,36 @@ void MainWindow::setupEditor()
     if (auto* frame = refMenuPanel->findChild<QWidget*>(QStringLiteral("refFrame"))) PanelGlass::attach(frame);
     // A barra da direita não tinha vidro; com material de metal o fundo QSS dela fica transparente e a placa pinta.
     if (rightBar) PanelGlass::attach(rightBar);
+    // A Luz de cabeceira na página inteira (17/12): as barras viram tinta sem caixa e os
+    // painéis ganham o fundo escuro com a lâmpada do lado (LampChrome.h).
+    for (QWidget* w : std::initializer_list<QWidget*>{ toolbar, leftBar, rightBar })
+        LampChrome::markBare(w);
+    // a luzinha do mouse acende as bordas da folha (perto das barras) e os cantos do fundo
+    if (m_scriptOverlay) LampChrome::addLightSurface(m_scriptOverlay, 2);
+    LampChrome::addLightSurface(backgroundWidget, 0);
+    // A zona do editor, onde ela não acende (a regra do Lab): da lâmpada até perto da barra do outro
+    // lado, de logo abaixo da barra de cima até o pé da janela.
+    LampChrome::setEditorZone([this]() -> QRect {
+        if (!editor || !editor->isVisible()) return QRect();
+        QWidget* vp = editor->viewport();
+        const QRect t(vp->mapTo(this, QPoint(0, 0)), vp->size());
+        const int top = (toolbarHolder && toolbarHolder->isVisible()) ? toolbarHolder->geometry().bottom() + 16 : 64;
+        const int leftEdge = (leftBar && leftBar->isVisible()) ? leftBar->mapTo(this, QPoint(leftBar->width(), 0)).x() : 0;
+        const int rightEdge = (rightBar && rightBar->isVisible()) ? rightBar->mapTo(this, QPoint(0, 0)).x() : width();
+        const QString side = LampChrome::look().side;
+        int l = t.left() - 85, r = t.right() + 85;
+        if (side == QLatin1String("direita")) l = qMin(l, leftEdge + 128);
+        else if (side != QLatin1String("emcima") && side != QLatin1String("embaixo")) r = qMax(r, rightEdge - 128);
+        return QRect(mapToGlobal(QPoint(l, top)), mapToGlobal(QPoint(r, height())));
+    });
+    for (QWidget* w : std::initializer_list<QWidget*>{ drawerListPanel, manuscriptPanel, projectDrawerPanel, pensarioPanel })
+        LampChrome::markDrawer(w);
+    if (auto* frame = refMenuPanel->findChild<QWidget*>(QStringLiteral("refFrame"))) LampChrome::markDrawer(frame);
+    for (QWidget* w : wordCountPanel->findChildren<QWidget*>()) {
+        if (w->objectName() == QLatin1String("wcpBody") || w->objectName() == QLatin1String("wcpFullBody")
+            || w->inherits("MiniCounterWidget"))
+            LampChrome::markBare(w);
+    }
     for (QWidget* w : wordCountPanel->findChildren<QWidget*>()) {
         if (w->objectName() == QLatin1String("wcpBody") || w->objectName() == QLatin1String("wcpFullBody")
             || w->inherits("MiniCounterWidget"))
@@ -3669,7 +3711,7 @@ void MainWindow::setupEditor()
         if (pensarioPanel) pensarioPanel->togglePanel();
     });
 
-    statsPanel = new StatsPanel(projectModel, elementsStore, container);
+    statsPanel = new StatsPanel(projectModel, elementsStore, container); LampChrome::watchFullPanel(statsPanel);
     statsPanel->setDocCache(docCache);
     statsPanel->setDialogueStore(dialogueStore);
     statsPanel->setTerritorioStore(territorioStore);
@@ -3695,6 +3737,7 @@ void MainWindow::setupEditor()
     });
 
     ganchosPanel = new GanchosPanel(projectModel, ganchoStore, container);
+    LampChrome::markDrawer(ganchosPanel);   // na Luz de cabeceira: a lampadinha no topo, como o Pensário
     connect(ganchosPanel, &GanchosPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("ganchos")); });
     ganchosPanel->setTopInset(chromeInset(Qt::TopEdge));
     ganchosPanel->setRightInset(chromeInset(Qt::RightEdge));
@@ -3722,7 +3765,7 @@ void MainWindow::setupEditor()
         if (ganchoStore) connect(ganchoStore, &GanchoStore::changed, this, kick);
     }
 
-    aiChatPanel = new AIChatPanel(projectModel, elementsStore, docCache, container);
+    aiChatPanel = new AIChatPanel(projectModel, elementsStore, docCache, container); LampChrome::watchFullPanel(aiChatPanel);
     PanelMotion::installFromEdge(aiChatPanel, []() { return Qt::RightEdge; },
         [this]() { PanelMotion::autoCascade(aiChatPanel, Qt::RightEdge); });
     aiChatPanel->setTopInset(chromeInset(Qt::TopEdge));
@@ -3839,7 +3882,7 @@ void MainWindow::setupEditor()
     });
 
     // GlobalSearchPanel (Ctrl+Shift+F) — busca no projeto inteiro.
-    globalSearchPanel = new GlobalSearchPanel(projectModel, docCache, projectRoot, container);
+    globalSearchPanel = new GlobalSearchPanel(projectModel, docCache, projectRoot, container); LampChrome::watchFullPanel(globalSearchPanel);
     // Busca por tag (#guerra): tudo que tem tag no projeto, e como abrir cada um.
     globalSearchPanel->tagEntries = [this]() {
         QVector<GlobalSearchPanel::TagEntry> out;
@@ -4192,7 +4235,7 @@ void MainWindow::setupEditor()
             }
         } else if (action == LeftBar::Groups) {
             if (!groupsPanel) {
-                groupsPanel = new GroupsPanel(projectModel, this);
+                groupsPanel = new GroupsPanel(projectModel, this); LampChrome::watchFullPanel(groupsPanel);
                 connect(groupsPanel, &GroupsPanel::closeRequested, this, [this]() {
                     if (groupsPanel) groupsPanel->hide();
                     leftBar->clearSelection();
@@ -9322,7 +9365,8 @@ void MainWindow::openMainMenu()
         // dialog tem parent, o Windows o trata como "owned window" e ele só
         // aparece na taskbar do dono — o que falha se o MainWindow estiver
         // hidden, deixando o menu impossível de recuperar após minimizar.
-        mainMenuDialog = new MainMenuDialog(nullptr);
+        mainMenuDialog = new MainMenuDialog(nullptr); LampChrome::watchFullPanel(mainMenuDialog);
+        LampChrome::keepInkFor(mainMenuDialog);   // na Luz de cabeceira o menu tem a lâmpada dele (LampMenu)
 
         connect(mainMenuDialog, &QDialog::finished, this, [this]() { restoreEditorAfterMenu(); });
 
@@ -10756,7 +10800,7 @@ void MainWindow::refreshBackupStatusLabel()
 void MainWindow::onSettingsRequested()
 {
     if (!settingsPanel) {
-        settingsPanel = new SettingsPanel(this);
+        settingsPanel = new SettingsPanel(this); LampChrome::watchFullPanel(settingsPanel);
         settingsPanel->setAvailableSpellLanguages(SpellChecker::availableLanguages(),
                                                   SpellChecker::downloadableLanguages());
         connect(settingsPanel, &SettingsPanel::themesRequested, this, &MainWindow::onThemePanelRequested);
@@ -11022,7 +11066,7 @@ void MainWindow::onThemePanelRequested()
         themesPanel = nullptr;
     }
     if (!themesPanel) {
-        themesPanel = new ThemesPanel(this);
+        themesPanel = new ThemesPanel(this); LampChrome::watchFullPanel(themesPanel);
         chromeAtBirth = chromeNow;
     }
     themesPanel->show();
@@ -12059,7 +12103,7 @@ void MainWindow::createDocFromBond(const QString& drawerKey, const QString& bond
 CharacterSheetPanel* MainWindow::ensureCharacterSheetPanel()
 {
     if (!characterSheetPanel) {
-        characterSheetPanel = new CharacterSheetPanel(projectModel, elementsStore, editorContainer);
+        characterSheetPanel = new CharacterSheetPanel(projectModel, elementsStore, editorContainer); LampChrome::watchFullPanel(characterSheetPanel); LampChrome::keepInkFor(characterSheetPanel);
         characterSheetPanel->setTemplatesStore(sheetTemplatesStore);
         characterSheetPanel->hide();
         // Duplo clique no nome da ficha: a mesma folha de editar da gaveta.
@@ -12095,7 +12139,16 @@ void MainWindow::showCharacterSheet(const QString& itemId)
     if (wordCounter) wordCounter->setActiveSheetItem(itemId);
     // A ficha não é datilografada: a máquina do Typist sai de cena.
     if (m_typist) m_typist->setSuspended(true);
-    if (m_scriptOverlay) m_scriptOverlay->setSuspended(true);
+    // Na Página inteira (tinta) a folha continua viva e acende inteira pra ficha (o tema
+    // decide, por app.characterSheet); nos outros temas a frente descansa como sempre.
+    if (m_scriptOverlay) {
+        const bool keep = LampChrome::ink();
+        m_scriptOverlay->setCharacterSheet(keep);
+        m_scriptOverlay->setSuspended(!keep);
+    }
+    // O texto do editor sai de cena: em tema de folha transparente (a Luz) a ficha não tem
+    // fundo próprio, e o documento antigo do item aparecia atrás dela como um fantasma.
+    if (editor) editor->viewport()->hide();
     positionCharacterSheet();
     panel->show();
     panel->raise();
@@ -12117,14 +12170,15 @@ void MainWindow::hideCharacterSheet()
 {
     if (characterSheetPanel && characterSheetPanel->isVisible())
         characterSheetPanel->hide();
+    if (editor) editor->viewport()->show();
     if (m_typist) m_typist->setSuspended(false);
-    if (m_scriptOverlay) m_scriptOverlay->setSuspended(false);
+    if (m_scriptOverlay) { m_scriptOverlay->setCharacterSheet(false); m_scriptOverlay->setSuspended(false); }
     // Contador volta ao escopo normal.
     if (wordCounter) wordCounter->setActiveSheetItem(QString());
     // Espelha o hide de showCharacterSheet() — sem isso a barra flutuante
     // ficava escondida pro resto da sessão depois da primeira ficha aberta,
     // mesmo voltando pra capítulo/cena normal (só reaparecia reabrindo o app).
-    if (externalScrollBar) {
+    if (externalScrollBar && !m_scriptHidesScrollbar) {
         externalScrollBar->show();
         positionExternalScrollBar();
     }
@@ -12255,7 +12309,7 @@ bool MainWindow::moveSceneAcrossChapters(const QString& srcChapterId, int srcInd
 OutlinePanel* MainWindow::ensureOutlinePanel()
 {
     if (!outlinePanel) {
-        outlinePanel = new OutlinePanel(projectModel, this);
+        outlinePanel = new OutlinePanel(projectModel, this); LampChrome::watchFullPanel(outlinePanel);
         connect(outlinePanel, &OutlinePanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("outline")); });
         PanelGlass::attach(outlinePanel);
         outlinePanel->setWordCounter(wordCounter);
@@ -12344,7 +12398,7 @@ OutlinePanel* MainWindow::ensureOutlinePanel()
 LousaPanel* MainWindow::ensureLousaPanel()
 {
     if (!lousaPanel) {
-        lousaPanel = new LousaPanel(this);
+        lousaPanel = new LousaPanel(this); LampChrome::watchFullPanel(lousaPanel);
         connect(lousaPanel, &LousaPanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("lousa")); });
         connect(lousaPanel, &LousaPanel::closeRequested, this, [this]() {
             leftBar->clearSelection();
@@ -12400,7 +12454,7 @@ LousaPanel* MainWindow::ensureLousaPanel()
 TimelinePanel* MainWindow::ensureTimelinePanel()
 {
     if (!timelinePanel) {
-        timelinePanel = new TimelinePanel(this);
+        timelinePanel = new TimelinePanel(this); LampChrome::watchFullPanel(timelinePanel);
         connect(timelinePanel, &TimelinePanel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("timeline")); });
         connect(timelinePanel, &TimelinePanel::closeRequested, this, [this]() {
             leftBar->clearSelection();
@@ -12522,7 +12576,7 @@ void MainWindow::openCriadorPlace(const QString& placeId, const QString& nodeId)
 CriadorWindow* MainWindow::ensureCriadorWindow()
 {
     if (!criadorWindow) {
-        criadorWindow = new CriadorWindow(WorldCatalog::Sources{}, this);
+        criadorWindow = new CriadorWindow(WorldCatalog::Sources{}, this); LampChrome::watchFullPanel(criadorWindow);
         connect(criadorWindow, &CriadorWindow::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("criador")); });
         connect(criadorWindow, &CriadorWindow::openCharacterSheetRequested, this,
                 [this](const QString& drawerKey, const QString& itemId) {
@@ -12564,7 +12618,7 @@ CriadorWindow* MainWindow::ensureCriadorWindow()
 TerritorioWindow* MainWindow::ensureTerritorioWindow()
 {
     if (!territorioWindow) {
-        territorioWindow = new TerritorioWindow(territorioStore, this);
+        territorioWindow = new TerritorioWindow(territorioStore, this); LampChrome::watchFullPanel(territorioWindow);
         territorioWindow->setConstrutorStore(construtorStore);
         territorioWindow->setProjectModel(projectModel);
         territorioWindow->setElementsStore(elementsStore);
@@ -12656,7 +12710,7 @@ carto::ProjectLink MainWindow::cartoProjectLink()
 void MainWindow::showCartoPanel()
 {
     if (!cartoPanel) {
-        cartoPanel = new carto::Panel(this);
+        cartoPanel = new carto::Panel(this); LampChrome::watchFullPanel(cartoPanel);
         connect(cartoPanel, &carto::Panel::tipsRequested, this, [this]() { showPanelTips(QStringLiteral("mapa")); });
         connect(cartoPanel, &carto::Panel::closeRequested, this, [this]() { leftBar->clearSelection(); });
         // Dicas do Mapa (Tutorial Lab 4): na primeira vez que o editor abre com um mundo.

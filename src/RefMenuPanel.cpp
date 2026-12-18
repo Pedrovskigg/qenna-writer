@@ -4466,6 +4466,9 @@ void RefMenuPanel::clampToScreen()
         QRect sg = scr->availableGeometry();
         QRect g = geometry();
         if (g.width() > sg.width() - 8) g.setWidth(sg.width() - 8);
+        // A altura também: numa tela baixa (notebook 1080p em 150%, ~690 de altura útil)
+        // os 720 de fábrica passavam do fundo e levavam o rodapé e as alças junto.
+        if (g.height() > sg.height() - 8) g.setHeight(qMax(kMinH, sg.height() - 8));
         if (g.right() > sg.right()) g.moveRight(sg.right() - 4);
         if (g.bottom() > sg.bottom()) g.moveBottom(sg.bottom() - 4);
         if (g.left() < sg.left() + 4) g.moveLeft(sg.left() + 4);

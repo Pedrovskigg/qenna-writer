@@ -1,4 +1,5 @@
 #include "WordCountPanel.h"
+#include "LampChrome.h"
 
 #include "EditorHost.h"
 #include "MiniCounterWidget.h"
@@ -280,8 +281,10 @@ void WordCountPanel::buildUi()
     applyThemeStyle();
     updateBodyVisibility();
 
-    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged,
-            this, &WordCountPanel::applyThemeStyle);
+    connect(Theme::Manager::instance(), &Theme::Manager::themeChanged, this, [this]() {
+        applyThemeStyle();
+        updateBodyVisibility();   // a Luz na página inteira escreve o contador na folha (sem os mini)
+    });
 }
 
 void WordCountPanel::applyThemeStyle()
@@ -744,7 +747,8 @@ void WordCountPanel::updateBodyVisibility()
 {
     // Os mini são a alternativa de tamanho: só eles trocam o corpo no
     // compacto. Clássico e os estilos padrão aparecem sempre no tamanho normal.
-    const bool mini = MiniCounterWidget::isMiniStyle(m_compactStyle) && !m_fullMode;
+    // Na Luz de cabeceira (página inteira) o contador é escrito na folha: sempre o rosto.
+    const bool mini = !LampChrome::ink() && MiniCounterWidget::isMiniStyle(m_compactStyle) && !m_fullMode;
     if (m_mini) {
         if (mini) m_mini->setStyleKey(m_compactStyle);
         m_mini->setVisible(m_expanded && mini);

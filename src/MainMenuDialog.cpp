@@ -7,6 +7,8 @@
 #include "AboutDialog.h"
 #include "TrashDialog.h"
 #include "IconUtils.h"
+#include "LampChrome.h"
+#include "LampMenu.h"
 #include "LibraryViews.h"
 #include "PanelMotion.h"
 #include "RemindersStore.h"
@@ -67,6 +69,9 @@
 #include <QResizeEvent>
 #include <QScrollArea>
 #include <QSettings>
+#include <QFontDatabase>
+#include <QFontMetricsF>
+#include <QCursor>
 #include <QShowEvent>
 #include <QSlider>
 #include <QSpinBox>
@@ -96,6 +101,13 @@ constexpr int kLogoSize = 280;   // largura da caixa do logo (e do quote) — ca
 // Altura da caixa do logo. O Q é mais alto que largo, então a caixa é em pé:
 // a letra cresce na altura sem estourar a largura da barra lateral.
 constexpr int kLogoHeight = 350;
+// Na Luz de cabeceira a coluna é a do Lab (18/12/2026): o Q pequeno, encostado à esquerda,
+// com o peso do Q redondo de 92 do Lab, e as margens de lá (64 em cima, 40 dos lados, 32 embaixo).
+constexpr int kLampLogoW = 92;
+constexpr int kLampLogoH = 112;
+constexpr int kSideMarginL = 40;
+constexpr int kSideMarginR = 36;
+constexpr int kSideInnerW = kSidebarW - kSideMarginL - kSideMarginR;
 constexpr int kLogoHoldMs = 5000;   // tempo de cada arte do Q parada na tela
 constexpr int kLogoFadeMs = 900;    // duração do crossfade entre duas artes
 
@@ -124,7 +136,17 @@ QRect opaqueBounds(const QImage& img)
 // artes saem daqui com o mesmo tamanho de quadro e a letra na mesma posição,
 // que é o que o crossfade precisa pra não tremer. Imagem sem canal alpha cai
 // no caminho de baixo e é usada inteira.
-QImage normalizedLogo(const QString& path, const QSize& box)
+// A vista gravada (library/viewMode e, na Luz de cabeceira, library/viewModeLamp) pelo índice
+// do enum. "estante", "lista" e "prateleira" eram as vistas antigas: quem estava nelas cai no
+// Continuar, que é o padrão.
+const char* const kViewKeys[] = { "continuar", "vitrine", "cinema", "seudia", "prateleiras", "pilha", "destaque" };
+int viewFromKey(const QString& saved, int fallback)
+{
+    for (int i = 0; i < 7; ++i) if (saved == QLatin1String(kViewKeys[i])) return i;
+    return fallback;
+}
+
+QImage normalizedLogo(const QString& path, const QSize& logicalBox, qreal dpr = 1.0, bool centered = true)
 {
     QImage img(path);
     if (img.isNull()) return {};
@@ -132,11 +154,14 @@ QImage normalizedLogo(const QString& path, const QSize& box)
     const QRect bounds = opaqueBounds(img);
     if (bounds.isValid()) img = img.copy(bounds);
 
+    const QSize box = (QSizeF(logicalBox) * dpr).toSize();
     const QImage scaled = img.scaled(box, Qt::KeepAspectRatio, Qt::SmoothTransformation);
     QImage frame(box, QImage::Format_ARGB32_Premultiplied);
     frame.fill(Qt::transparent);
     QPainter painter(&frame);
-    painter.drawImage((box.width() - scaled.width()) / 2, (box.height() - scaled.height()) / 2, scaled);
+    painter.drawImage(centered ? (box.width() - scaled.width()) / 2 : 0, (box.height() - scaled.height()) / 2, scaled);
+    painter.end();
+    frame.setDevicePixelRatio(dpr);
     return frame;
 }
 
@@ -162,6 +187,7 @@ QPixmap crossfadedLogo(const QImage& from, const QImage& to, qreal progress)
                        (qBlue(a[i])  * (256 - w) + qBlue(b[i])  * w) >> 8,
                        (qAlpha(a[i]) * (256 - w) + qAlpha(b[i]) * w) >> 8);
     }
+    out.setDevicePixelRatio(from.devicePixelRatio());
     return QPixmap::fromImage(out);
 }
 
@@ -185,9 +211,10 @@ QImage solidLogo(const QImage& shape, const QColor& color)
 QPixmap shinedLogo(const QImage& art, qreal progress)
 {
     QImage out = art.convertToFormat(QImage::Format_ARGB32_Premultiplied);
-    const qreal band = out.width() * 0.32;
-    const qreal cx = -band + (out.width() + 2 * band) * progress;
-    const QPointF center(cx, out.height() / 2.0);
+    const QSizeF sz = out.deviceIndependentSize();   // o pintor anda em coordenada lógica
+    const qreal band = sz.width() * 0.32;
+    const qreal cx = -band + (sz.width() + 2 * band) * progress;
+    const QPointF center(cx, sz.height() / 2.0);
     const QPointF along = QPointF(1, 0.36) * (band / qSqrt(1 + 0.36 * 0.36));
     QLinearGradient light(center - along, center + along);
     light.setColorAt(0, QColor(255, 248, 230, 0));
@@ -1126,16 +1153,13 @@ MainMenuDialog::MainMenuDialog(QWidget* parent)
         // de estado inicial do alternador dentro de buildUi() já lê
         // m_viewMode pra marcar o botão certo e mostrar a view certa.
         QSettings qs;
-        // "estante", "lista" e "prateleira" eram as vistas antigas; quem
-        // estava nelas cai no Continuar, que é o novo padrão.
-        const QString saved = qs.value(QStringLiteral("library/viewMode")).toString();
-        if (saved == QStringLiteral("vitrine"))          m_viewMode = ViewMode::Vitrine;
-        else if (saved == QStringLiteral("cinema"))      m_viewMode = ViewMode::Cinema;
-        else if (saved == QStringLiteral("seudia"))      m_viewMode = ViewMode::SeuDia;
-        else if (saved == QStringLiteral("prateleiras")) m_viewMode = ViewMode::Estante;
-        else if (saved == QStringLiteral("pilha"))       m_viewMode = ViewMode::Pilha;
-        else if (saved == QStringLiteral("destaque"))    m_viewMode = ViewMode::Destaque;
-        else                                              m_viewMode = ViewMode::Continuar;
+        m_viewMode = ViewMode(viewFromKey(qs.value(QStringLiteral("library/viewMode")).toString(), 0));
+        // Na Luz de cabeceira o menu tem a vista dele (o Destaque, até a pessoa trocar lá dentro).
+        m_normalView = m_viewMode;
+        if (LampChrome::ink()) {
+            m_lampViews = true;
+            m_viewMode = ViewMode(viewFromKey(qs.value(QStringLiteral("library/viewModeLamp")).toString(), int(ViewMode::Destaque)));
+        }
     }
     buildUi();
     applyDialogStyle();
@@ -1164,26 +1188,45 @@ void MainMenuDialog::buildUi()
     root->setSpacing(0);
 
     auto* sidebar = new QFrame(this);
+    m_sidebar = sidebar;
     sidebar->setObjectName(QStringLiteral("menuSidebar"));
     sidebar->setFixedWidth(kSidebarW);
     auto* sideCol = new QVBoxLayout(sidebar);
-    sideCol->setContentsMargins(28, 26, 28, 22);
+    m_sideCol = sideCol;
     sideCol->setSpacing(14);
     buildSidebar(sideCol);
     root->addWidget(sidebar);
 
     auto* mainArea = new QWidget(this);
+    m_mainArea = mainArea;
     mainArea->setObjectName(QStringLiteral("menuMainArea"));
     auto* mainCol = new QVBoxLayout(mainArea);
+    m_mainCol = mainCol;
     mainCol->setContentsMargins(34, 26, 30, 22);
     mainCol->setSpacing(16);
     buildMainArea(mainCol);
     root->addWidget(mainArea, 1);
+
+    // A lâmpada da Luz de cabeceira, por cima de tudo (só aparece com a casca em tinta).
+    m_lamp = new LampMenuOverlay(this);
+    m_lamp->setStops({ sidebar, mainArea, m_viewHost, m_header });
+    m_lamp->setRestTarget([this]() -> QRectF {
+        // o livro em destaque (a vista diz onde ele está), ou o começo da vista
+        QWidget* v = (m_stackView && m_stackView->isVisible()) ? static_cast<QWidget*>(m_stackView) : m_currentView;
+        if (!v) return {};
+        const QPoint o = v->mapTo(this, QPoint(0, 0));
+        const QRectF r = v->property("lampRest").toRectF();
+        if (!r.isEmpty()) return r.translated(o);
+        return QRectF(o.x(), o.y(), v->width() * 0.45, qMin(v->height(), 520));
+    });
 }
 
 void MainMenuDialog::buildSidebar(QVBoxLayout* col)
 {
-    // --- Logo no topo (bom tamanho), centralizado ---
+    Q_UNUSED(col);   // a ordem dos itens é montada em layoutSidebar(), que troca com o tema
+    // Duas colunas com as mesmas peças: a de sempre (Q grande no meio, frase, botões cheios
+    // embaixo, idioma e botõezinhos no pé) e, na Luz de cabeceira, a do Lab (18/12/2026: o Q
+    // pequeno, a frase com a assinatura, os botões contornados logo abaixo e o pé em links).
     m_logoLabel = new QLabel(this);
     m_logoLabel->setObjectName(QStringLiteral("menuLogo"));
     m_logoLabel->setFixedSize(kLogoSize, kLogoHeight);
@@ -1221,156 +1264,275 @@ void MainMenuDialog::buildSidebar(QVBoxLayout* col)
         // Pasta ausente ou vazia: cai no logo fixo de sempre.
         QPixmap logoPm(QStringLiteral(":/app/logo.png"));
         if (!logoPm.isNull()) {
-            m_logoLabel->setPixmap(logoPm.scaled(kLogoSize, kLogoHeight,
-                                                 Qt::KeepAspectRatio,
-                                                 Qt::SmoothTransformation));
+            const qreal dpr = devicePixelRatioF();
+            QPixmap pm = logoPm.scaled((QSizeF(kLogoSize, kLogoHeight) * dpr).toSize(),
+                                       Qt::KeepAspectRatio, Qt::SmoothTransformation);
+            pm.setDevicePixelRatio(dpr);
+            m_logoLabel->setPixmap(pm);
         } else {
             m_logoLabel->setText(QStringLiteral("Qenna Writer"));
         }
     }
-    // --- "Ver atualizações": o patch note da versão instalada, a qualquer
-    // hora (antes só aparecia uma vez, logo depois do update) ---
+
+    // --- "Ver atualizações" + sininho dos recados (só na coluna de sempre) ---
+    m_sideTopRow = new QWidget(this);
     {
-        auto* row = new QHBoxLayout();
+        auto* row = new QHBoxLayout(m_sideTopRow);
         row->setContentsMargins(0, 0, 0, 0);
-        auto* whatsNewBtn = new QPushButton(tr("Ver atualizações"), this);
+        auto* whatsNewBtn = new QPushButton(tr("Ver atualizações"), m_sideTopRow);
         whatsNewBtn->setObjectName(QStringLiteral("menuWhatsNewBtn"));
         whatsNewBtn->setCursor(Qt::PointingHandCursor);
         whatsNewBtn->setFocusPolicy(Qt::NoFocus);
         whatsNewBtn->setFixedHeight(24);
         whatsNewBtn->setToolTip(tr("O que mudou na versão %1").arg(QStringLiteral(APP_VERSION)));
-        connect(whatsNewBtn, &QPushButton::clicked, this, [this]() {
-            auto* dlg = new WhatsNewDialog(this);
-            dlg->setAttribute(Qt::WA_DeleteOnClose);
-            dlg->open();
-        });
+        connect(whatsNewBtn, &QPushButton::clicked, this, [this]() { openFooterLink(QStringLiteral("news")); });
         row->addWidget(whatsNewBtn);
         row->addStretch(1);
-        // Sininho dos recados no canto direito (o "Ver atualizações" foi pro
-        // esquerdo, a pedido do Pe): volta pros recados depois que a faixa da
-        // Biblioteca foi fechada.
-        auto* bell = new RecadosBell(this);
-        connect(bell, &RecadosBell::readRequested, this, [this]() {
-            RecadosDialog dlg(this);
-            dlg.exec();
-        });
+        auto* bell = new RecadosBell(m_sideTopRow);
+        connect(bell, &RecadosBell::readRequested, this, [this]() { openFooterLink(QStringLiteral("msg")); });
         row->addWidget(bell);
-        col->addLayout(row);
     }
-    col->addWidget(m_logoLabel, 0, Qt::AlignHCenter);
 
-    // --- Quote literário rotativo ---
-    // Ancorado abaixo do logo, acima de um stretch. Pode crescer pra mostrar o
-    // texto inteiro (sem corte): a folga vem do stretch, então nem o logo nem
-    // os botões se mexem ao rotacionar.
+    // --- A frase da vez ---
     m_quoteLabel = new QLabel(this);
     m_quoteLabel->setObjectName(QStringLiteral("menuQuote"));
-    m_quoteLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
     m_quoteLabel->setWordWrap(true);
-    m_quoteLabel->setFixedWidth(kLogoSize);
-    m_quoteLabel->setMinimumHeight(80);
     m_quoteLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
-    // Efeito de opacidade pro crossfade entre quotes (sidebar não é scroll
-    // area, então o efeito não sofre o problema de repaint cortado).
+    // Efeito de opacidade pro crossfade entre frases (a coluna não é scroll area, então o
+    // efeito não sofre o problema de repaint cortado).
     m_quoteOpacity = new QGraphicsOpacityEffect(m_quoteLabel);
     m_quoteOpacity->setOpacity(1.0);
     m_quoteLabel->setGraphicsEffect(m_quoteOpacity);
-    col->addWidget(m_quoteLabel, 0, Qt::AlignHCenter);
 
-    col->addStretch(1);
-
-    // --- Botões de ação com ícone, largura cheia ---
-    m_newBtn = new QPushButton(tr("Novo projeto"), this);
-    m_newBtn->setObjectName(QStringLiteral("menuPrimaryBtn"));
-    m_newBtn->setCursor(Qt::PointingHandCursor);
-    m_newBtn->setIconSize(QSize(18, 18));
+    // --- As três ações ---
+    auto action = [&](const QString& text, const char* objName) {
+        auto* b = new QPushButton(text, this);
+        b->setObjectName(QLatin1String(objName));
+        b->setCursor(Qt::PointingHandCursor);
+        b->setIconSize(QSize(18, 18));
+        return b;
+    };
+    m_newBtn = action(tr("Novo projeto"), "menuPrimaryBtn");
     connect(m_newBtn, &QPushButton::clicked, this, [this]() { emit newProjectRequested(); });
-    col->addWidget(m_newBtn);
-
-    m_newIdeaBtn = new QPushButton(tr("Nova ideia"), this);
-    m_newIdeaBtn->setObjectName(QStringLiteral("menuSecondaryBtn"));
-    m_newIdeaBtn->setCursor(Qt::PointingHandCursor);
-    m_newIdeaBtn->setIconSize(QSize(18, 18));
+    m_newIdeaBtn = action(tr("Nova ideia"), "menuSecondaryBtn");
     m_newIdeaBtn->setToolTip(tr("Comece a escrever agora, sem criar um projeto ainda"));
     connect(m_newIdeaBtn, &QPushButton::clicked, this, [this]() { emit newIdeaRequested(); });
-    col->addWidget(m_newIdeaBtn);
-
-    m_loadBtn = new QPushButton(tr("Carregar pasta"), this);
-    m_loadBtn->setObjectName(QStringLiteral("menuSecondaryBtn"));
-    m_loadBtn->setCursor(Qt::PointingHandCursor);
-    m_loadBtn->setIconSize(QSize(18, 18));
+    m_loadBtn = action(tr("Carregar pasta"), "menuSecondaryBtn");
     connect(m_loadBtn, &QPushButton::clicked, this, [this]() { emit loadProjectRequested(); });
-    col->addWidget(m_loadBtn);
 
-    refreshActionIcons();
-
-    col->addSpacing(8);
-
-    // --- Seletor de idioma discreto no rodapé ---
-    auto* langRow = new QHBoxLayout();
-    langRow->setSpacing(6);
-    langRow->setContentsMargins(0, 0, 0, 0);
-    auto* langLbl = new QLabel(tr("Idioma:"), this);
-    langLbl->setObjectName(QStringLiteral("menuLangLabel"));
-    m_langCombo = new QComboBox(this);
-    m_langCombo->setObjectName(QStringLiteral("menuLangCombo"));
-    m_langCombo->setCursor(Qt::PointingHandCursor);
-    m_langCombo->addItem(tr("Português (BR)"), QStringLiteral("pt_BR"));
-    m_langCombo->addItem(tr("English"),        QStringLiteral("en"));
-    m_langCombo->addItem(tr("Español"),        QStringLiteral("es"));
-    m_langCombo->addItem(QStringLiteral("Italiano"), QStringLiteral("it"));
-    m_langCombo->addItem(QStringLiteral("Français"), QStringLiteral("fr"));
+    // --- Pé da coluna de sempre: idioma + atualizar + sobre + lixeira ---
+    m_sideLangRow = new QWidget(this);
     {
-        QSettings qs;
-        const QString cur = qs.value(QStringLiteral("app/language"), QStringLiteral("pt_BR")).toString();
-        const int idx = m_langCombo->findData(cur);
-        m_langCombo->setCurrentIndex(idx >= 0 ? idx : 0);
+        auto* langRow = new QHBoxLayout(m_sideLangRow);
+        langRow->setSpacing(6);
+        langRow->setContentsMargins(0, 0, 0, 0);
+        auto* langLbl = new QLabel(tr("Idioma:"), m_sideLangRow);
+        langLbl->setObjectName(QStringLiteral("menuLangLabel"));
+        m_langCombo = new QComboBox(m_sideLangRow);
+        m_langCombo->setObjectName(QStringLiteral("menuLangCombo"));
+        m_langCombo->setCursor(Qt::PointingHandCursor);
+        m_langCombo->addItem(tr("Português (BR)"), QStringLiteral("pt_BR"));
+        m_langCombo->addItem(tr("English"),        QStringLiteral("en"));
+        m_langCombo->addItem(tr("Español"),        QStringLiteral("es"));
+        m_langCombo->addItem(QStringLiteral("Italiano"), QStringLiteral("it"));
+        m_langCombo->addItem(QStringLiteral("Français"), QStringLiteral("fr"));
+        {
+            QSettings qs;
+            const QString cur = qs.value(QStringLiteral("app/language"), QStringLiteral("pt_BR")).toString();
+            const int idx = m_langCombo->findData(cur);
+            m_langCombo->setCurrentIndex(idx >= 0 ? idx : 0);
+        }
+        connect(m_langCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
+            applyLanguage(m_langCombo->itemData(idx).toString());
+        });
+        langRow->addWidget(langLbl);
+        langRow->addWidget(m_langCombo, 1);
+
+        auto* checkUpdatesBtn = new QPushButton(QStringLiteral("↑"), m_sideLangRow);
+        checkUpdatesBtn->setObjectName(QStringLiteral("menuInfoBtn"));
+        checkUpdatesBtn->setCursor(Qt::PointingHandCursor);
+        checkUpdatesBtn->setFixedSize(24, 24);
+        checkUpdatesBtn->setToolTip(tr("Verificar atualizações"));
+        connect(checkUpdatesBtn, &QPushButton::clicked, this, [this]() { emit checkUpdatesRequested(); });
+        langRow->addWidget(checkUpdatesBtn);
+
+        // Ícone desenhado, não o caractere "ⓘ": no Linux nem toda fonte tem esse
+        // símbolo e o botão virava um quadradinho vazio.
+        m_infoBtn = new QPushButton(m_sideLangRow);
+        m_infoBtn->setObjectName(QStringLiteral("menuInfoBtn"));
+        m_infoBtn->setCursor(Qt::PointingHandCursor);
+        m_infoBtn->setFixedSize(24, 24);
+        m_infoBtn->setIconSize(QSize(14, 14));
+        m_infoBtn->setToolTip(tr("Sobre o Qenna Writer"));
+        connect(m_infoBtn, &QPushButton::clicked, this, [this]() { openFooterLink(QStringLiteral("about")); });
+        langRow->addWidget(m_infoBtn);
+
+        m_trashBtn = new QPushButton(m_sideLangRow);
+        m_trashBtn->setObjectName(QStringLiteral("menuInfoBtn"));
+        m_trashBtn->setCursor(Qt::PointingHandCursor);
+        m_trashBtn->setFixedSize(24, 24);
+        m_trashBtn->setIconSize(QSize(14, 14));
+        m_trashBtn->setToolTip(tr("Lixeira — projetos excluídos"));
+        connect(m_trashBtn, &QPushButton::clicked, this, [this]() { openFooterLink(QStringLiteral("trash")); });
+        langRow->addWidget(m_trashBtn);
     }
-    connect(m_langCombo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, [this](int idx) {
-        applyLanguage(m_langCombo->itemData(idx).toString());
-    });
-    langRow->addWidget(langLbl);
-    langRow->addWidget(m_langCombo, 1);
 
-    auto* checkUpdatesBtn = new QPushButton(QStringLiteral("↑"), this);
-    checkUpdatesBtn->setObjectName(QStringLiteral("menuInfoBtn"));
-    checkUpdatesBtn->setCursor(Qt::PointingHandCursor);
-    checkUpdatesBtn->setFixedSize(24, 24);
-    checkUpdatesBtn->setToolTip(tr("Verificar atualizações"));
-    connect(checkUpdatesBtn, &QPushButton::clicked, this, [this]() {
+    // --- Pé da coluna do Lab: idioma + links (Mensageiro só aparece quando há mensagens) ---
+    m_footerLabel = new QLabel(this);
+    m_footerLabel->setObjectName(QStringLiteral("menuFooter"));
+    m_footerLabel->setTextFormat(Qt::RichText);
+    m_footerLabel->setWordWrap(true);
+    m_footerLabel->setFixedWidth(kSideInnerW);
+    m_footerLabel->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
+    m_footerLabel->setFocusPolicy(Qt::NoFocus);
+    {
+        QFont ff(QFontDatabase::hasFamily(QStringLiteral("Alegreya Sans")) ? QStringLiteral("Alegreya Sans") : font().family());
+        ff.setPixelSize(14);
+        m_footerLabel->setFont(ff);
+    }
+    connect(m_footerLabel, &QLabel::linkActivated, this, &MainMenuDialog::openFooterLink);
+    RecadosFeed* feed = RecadosFeed::instance();
+    connect(feed, &RecadosFeed::changed, this, &MainMenuDialog::refreshFooter);
+    connect(feed, &RecadosFeed::stateChanged, this, &MainMenuDialog::refreshFooter);
+
+    layoutSidebar(LampChrome::ink());
+}
+
+void MainMenuDialog::layoutSidebar(bool lamp)
+{
+    if (!m_sideCol || (m_sideLaidOut && lamp == m_sideLamp)) return;
+    m_sideLaidOut = true;
+    m_sideLamp = lamp;
+    // tira tudo da coluna (as peças ficam vivas) e põe de volta na ordem do desenho da vez
+    while (QLayoutItem* it = m_sideCol->takeAt(0))
+        delete it;   // só o item: o widget continua filho do diálogo
+    m_sideTopRow->setVisible(!lamp);
+    m_sideLangRow->setVisible(!lamp);
+    m_footerLabel->setVisible(lamp);
+
+    m_logoFrames.clear();   // as artes mudam de tamanho entre as duas colunas
+    if (lamp) {
+        m_sideCol->setContentsMargins(kSideMarginL, 64, kSideMarginR, 32);
+        m_logoLabel->setFixedSize(kLampLogoW, kLampLogoH);
+        m_logoLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+        m_sideCol->addWidget(m_logoLabel, 0, Qt::AlignLeft);
+        m_quoteLabel->setAlignment(Qt::AlignLeft | Qt::AlignTop);
+        m_quoteLabel->setTextFormat(Qt::RichText);
+        m_quoteLabel->setFixedWidth(kSideInnerW);
+        m_quoteLabel->setMinimumHeight(0);
+        m_quoteLabel->setContentsMargins(0, 10, 0, 18);   // os espaços do Lab, somados aos 14 entre os itens
+        m_sideCol->addWidget(m_quoteLabel, 0, Qt::AlignLeft);
+        m_sideCol->addWidget(m_newBtn);
+        m_sideCol->addWidget(m_newIdeaBtn);
+        m_sideCol->addWidget(m_loadBtn);
+        m_sideCol->addStretch(1);
+        m_sideCol->addWidget(m_footerLabel, 0, Qt::AlignLeft);
+        refreshFooter();
+    } else {
+        m_sideCol->setContentsMargins(28, 26, 28, 22);
+        m_sideCol->addWidget(m_sideTopRow);
+        m_logoLabel->setFixedSize(kLogoSize, kLogoHeight);
+        m_logoLabel->setAlignment(Qt::AlignCenter);
+        m_sideCol->addWidget(m_logoLabel, 0, Qt::AlignHCenter);
+        // Ancorado abaixo do logo, acima de um stretch. Pode crescer pra mostrar o texto
+        // inteiro (sem corte): a folga vem do stretch, então nem o logo nem os botões se
+        // mexem ao rotacionar.
+        m_quoteLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
+        m_quoteLabel->setTextFormat(Qt::PlainText);
+        m_quoteLabel->setFixedWidth(kLogoSize);
+        m_quoteLabel->setMinimumHeight(80);
+        m_quoteLabel->setContentsMargins(0, 0, 0, 0);
+        m_sideCol->addWidget(m_quoteLabel, 0, Qt::AlignHCenter);
+        m_sideCol->addStretch(1);
+        m_sideCol->addWidget(m_newBtn);
+        m_sideCol->addWidget(m_newIdeaBtn);
+        m_sideCol->addWidget(m_loadBtn);
+        m_sideCol->addSpacing(8);
+        m_sideCol->addWidget(m_sideLangRow);
+    }
+    if (!m_logoPaths.isEmpty() && !m_logoAnim) m_logoLabel->setPixmap(QPixmap::fromImage(currentLogoImage()));
+    renderQuote();
+}
+
+namespace {
+struct MenuLang { const char* code; const char* name; };
+// os nomes ficam na própria língua (é assim que a pessoa procura a dela)
+const MenuLang kMenuLangs[] = {
+    { "pt_BR", "Português (BR)" }, { "en", "English" }, { "es", "Español" },
+    { "it", "Italiano" }, { "fr", "Français" },
+};
+}
+
+void MainMenuDialog::refreshFooter()
+{
+    if (!m_footerLabel) return;
+    const QString cur = QSettings().value(QStringLiteral("app/language"), QStringLiteral("pt_BR")).toString();
+    QString langName = QString::fromUtf8(kMenuLangs[0].name);
+    for (const MenuLang& l : kMenuLangs)
+        if (cur == QLatin1String(l.code)) langName = QString::fromUtf8(l.name);
+
+    QColor ink = Theme::toColor(Theme::textPrimary());
+    ink.setAlphaF(0.88);
+    const QString inkCss = QStringLiteral("rgba(%1,%2,%3,%4)").arg(ink.red()).arg(ink.green()).arg(ink.blue()).arg(ink.alphaF(), 0, 'f', 2);
+    const QString accent = Theme::toColor(Theme::accentDefault()).name();
+    auto link = [&](const QString& key, const QString& text) {
+        return QStringLiteral("<a href=\"%1\" style=\"color:%2; text-decoration:underline;\">%3</a>")
+            .arg(key, inkCss, text.toHtmlEscaped().replace(QLatin1Char(' '), QStringLiteral("&nbsp;")));
+    };
+
+    QStringList links;
+    RecadosFeed* feed = RecadosFeed::instance();
+    const QList<Recado> recados = feed->recados();
+    if (!recados.isEmpty()) {
+        bool unread = false;
+        for (const Recado& r : recados) unread = unread || !feed->isRead(r.id);
+        // o pontinho de "tem mensagem nova", na cor de destaque
+        links << link(QStringLiteral("msg"), tr("Mensageiro"))
+                     + (unread ? QStringLiteral("<span style=\"color:%1;\">&nbsp;&#9679;</span>").arg(accent) : QString());
+    }
+    links << link(QStringLiteral("news"), tr("Ver atualizações"))
+          << link(QStringLiteral("check"), tr("Buscar versão nova"))
+          << link(QStringLiteral("about"), tr("Sobre"))
+          << link(QStringLiteral("trash"), tr("Lixeira"));
+
+    m_footerLabel->setText(QStringLiteral("<div style=\"color:%1; line-height:150%;\">%2 %3<br>%4</div>")
+        .arg(inkCss, tr("Idioma:").toHtmlEscaped(),
+             QStringLiteral("<a href=\"lang\" style=\"color:%1; text-decoration:none;\">%2</a>").arg(inkCss, langName.toHtmlEscaped()),
+             links.join(QStringLiteral(" · "))));
+}
+
+void MainMenuDialog::openFooterLink(const QString& key)
+{
+    if (key == QLatin1String("lang")) {
+        QMenu menu(this);
+        const QString cur = QSettings().value(QStringLiteral("app/language"), QStringLiteral("pt_BR")).toString();
+        for (const MenuLang& l : kMenuLangs) {
+            QAction* a = menu.addAction(QString::fromUtf8(l.name));
+            a->setCheckable(true);
+            a->setChecked(cur == QLatin1String(l.code));
+            a->setData(QString::fromLatin1(l.code));
+        }
+        PanelMotion::animateMenu(&menu);
+        if (QAction* chosen = menu.exec(QCursor::pos()))
+            applyLanguage(chosen->data().toString());
+    } else if (key == QLatin1String("msg")) {
+        RecadosDialog dlg(this);
+        dlg.exec();
+        refreshFooter();
+    } else if (key == QLatin1String("news")) {
+        auto* dlg = new WhatsNewDialog(this);
+        dlg->setAttribute(Qt::WA_DeleteOnClose);
+        dlg->open();
+    } else if (key == QLatin1String("check")) {
         emit checkUpdatesRequested();
-    });
-    langRow->addWidget(checkUpdatesBtn);
-
-    // Ícone desenhado, não o caractere "ⓘ": no Linux nem toda fonte tem esse
-    // símbolo e o botão virava um quadradinho vazio.
-    auto* infoBtn = new QPushButton(this);
-    m_infoBtn = infoBtn;
-    infoBtn->setObjectName(QStringLiteral("menuInfoBtn"));
-    infoBtn->setCursor(Qt::PointingHandCursor);
-    infoBtn->setFixedSize(24, 24);
-    infoBtn->setIconSize(QSize(14, 14));
-    infoBtn->setToolTip(tr("Sobre o Qenna Writer"));
-    connect(infoBtn, &QPushButton::clicked, this, [this]() {
+    } else if (key == QLatin1String("about")) {
         AboutDialog dlg(this);
         dlg.exec();
-    });
-    langRow->addWidget(infoBtn);
-
-    m_trashBtn = new QPushButton(this);
-    m_trashBtn->setObjectName(QStringLiteral("menuInfoBtn"));
-    m_trashBtn->setCursor(Qt::PointingHandCursor);
-    m_trashBtn->setFixedSize(24, 24);
-    m_trashBtn->setIconSize(QSize(14, 14));
-    m_trashBtn->setToolTip(tr("Lixeira — projetos excluídos"));
-    connect(m_trashBtn, &QPushButton::clicked, this, [this]() {
+    } else if (key == QLatin1String("trash")) {
         TrashDialog dlg(this);
         dlg.exec();
         refreshRecents();
-    });
-    langRow->addWidget(m_trashBtn);
-
-    col->addLayout(langRow);
+    }
 }
 
 void MainMenuDialog::buildMainArea(QVBoxLayout* col)
@@ -1485,8 +1647,10 @@ void MainMenuDialog::setViewMode(ViewMode mode)
     if (changed && m_viewHost && m_viewHost->isVisible()) PanelMotion::swapOut(m_viewHost);
     populateActiveView();
 
-    static const char* kKeys[] = { "continuar", "vitrine", "cinema", "seudia", "prateleiras", "pilha", "destaque" };
-    QSettings().setValue(QStringLiteral("library/viewMode"), QLatin1String(kKeys[int(mode)]));
+    // Na Luz de cabeceira a escolha fica com o tema; a de fora não muda.
+    QSettings().setValue(m_lampViews ? QStringLiteral("library/viewModeLamp") : QStringLiteral("library/viewMode"),
+                         QLatin1String(kViewKeys[int(mode)]));
+    if (m_lamp && m_lamp->isVisible()) QTimer::singleShot(60, m_lamp, [this]() { m_lamp->rest(false); });
 }
 
 void MainMenuDialog::refreshRecents()
@@ -1788,33 +1952,27 @@ void MainMenuDialog::refreshActionIcons()
         const QColor ic(Theme::textMuted()), ih(Theme::textBright());
         m_viewPick->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/layout.svg"), ic, ih, ih, QSize(16, 16)));
     }
-    if (m_newBtn) {
-        // Ícone claro fixo sobre o preenchimento de acento (independe do tema).
-        const QColor onAccent(245, 247, 246);
-        m_newBtn->setIcon(IconUtils::loadToolbarIcon(
-            QStringLiteral(":/icons/newproject.svg"), onAccent, onAccent, onAccent,
-            QSize(18, 18)));
-    }
-    if (m_loadBtn) {
+    // na coluna do Lab (Luz de cabeceira) os três botões são só texto
+    if (m_sideLamp) {
+        for (QPushButton* b : { m_newBtn, m_newIdeaBtn, m_loadBtn }) if (b) b->setIcon(QIcon());
+    } else {
+        if (m_newBtn) {
+            // Ícone claro fixo sobre o preenchimento de acento (independe do tema).
+            const QColor onAccent(245, 247, 246);
+            m_newBtn->setIcon(IconUtils::loadToolbarIcon(
+                QStringLiteral(":/icons/newproject.svg"), onAccent, onAccent, onAccent, QSize(18, 18)));
+        }
         const QColor c(Theme::textPrimary());
-        m_loadBtn->setIcon(IconUtils::loadToolbarIcon(
-            QStringLiteral(":/icons/loadproject.svg"), c, c, c, QSize(18, 18)));
+        if (m_loadBtn)
+            m_loadBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/loadproject.svg"), c, c, c, QSize(18, 18)));
+        if (m_newIdeaBtn)
+            m_newIdeaBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/doc-plus.svg"), c, c, c, QSize(18, 18)));
     }
-    if (m_newIdeaBtn) {
-        const QColor c(Theme::textPrimary());
-        m_newIdeaBtn->setIcon(IconUtils::loadToolbarIcon(
-            QStringLiteral(":/icons/doc-plus.svg"), c, c, c, QSize(18, 18)));
-    }
-    if (m_infoBtn) {
-        const QColor c(Theme::textPrimary());
-        m_infoBtn->setIcon(IconUtils::loadToolbarIcon(
-            QStringLiteral(":/icons/leftbar/projectinfo.svg"), c, c, c, QSize(14, 14)));
-    }
-    if (m_trashBtn) {
-        const QColor c(Theme::textPrimary());
-        m_trashBtn->setIcon(IconUtils::loadToolbarIcon(
-            QStringLiteral(":/icons/trash.svg"), c, c, c, QSize(14, 14)));
-    }
+    const QColor c(Theme::textPrimary());
+    if (m_infoBtn)
+        m_infoBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/leftbar/projectinfo.svg"), c, c, c, QSize(14, 14)));
+    if (m_trashBtn)
+        m_trashBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/trash.svg"), c, c, c, QSize(14, 14)));
 }
 
 void MainMenuDialog::editProject(const QString& path, bool openCover)
@@ -1918,7 +2076,8 @@ void MainMenuDialog::showNextQuote()
 {
     if (!m_quoteLabel) return;
     const QString quote = Quotes::next();
-    m_quoteLabel->setText(QStringLiteral("“%1”").arg(quote));
+    m_quoteText = quote;
+    renderQuote();
     if (m_quoteOpacity) {
         m_quoteOpacity->setOpacity(0.0);
         auto* fadeIn = new QPropertyAnimation(m_quoteOpacity, "opacity", this);
@@ -1932,6 +2091,25 @@ void MainMenuDialog::showNextQuote()
         const int ms = quote.size() > 120 ? 9000 : 6000;
         m_quoteTimer->start(ms);
     }
+}
+
+void MainMenuDialog::renderQuote()
+{
+    if (!m_quoteLabel || m_quoteText.isEmpty()) return;
+    if (!m_sideLamp) { m_quoteLabel->setText(QStringLiteral("“%1”").arg(m_quoteText)); return; }
+    // "Frase. — Autor, quem é": o autor desce pra linha de baixo, em letra menor e reta
+    QString body = m_quoteText, who;
+    const int cut = body.lastIndexOf(QStringLiteral(" — "));
+    if (cut > 0) { who = body.mid(cut + 3).trimmed(); body = body.left(cut).trimmed(); }
+    QColor muted = Theme::toColor(Theme::textPrimary());
+    muted.setAlphaF(0.78);
+    QString html = QStringLiteral("<div style=\"color:%1; line-height:108%;\">%2</div>")
+        .arg(Theme::toColor(Theme::textPrimary()).name(), body.toHtmlEscaped());
+    if (!who.isEmpty())
+        html += QStringLiteral("<div style=\"margin-top:6px; font-style:normal; font-size:13px; color:rgba(%1,%2,%3,%4);\">— %5</div>")
+            .arg(muted.red()).arg(muted.green()).arg(muted.blue()).arg(muted.alphaF(), 0, 'f', 2)
+            .arg(who.toHtmlEscaped());
+    m_quoteLabel->setText(html);
 }
 
 void MainMenuDialog::loadLogoVariants()
@@ -1959,7 +2137,9 @@ QImage MainMenuDialog::logoVariant(int index)
     auto it = m_logoFrames.constFind(index);
     if (it != m_logoFrames.constEnd()) return it.value();
 
-    const QImage frame = normalizedLogo(m_logoPaths.at(index), QSize(kLogoSize, kLogoHeight));
+    const QSize box = m_sideLamp ? QSize(kLampLogoW, kLampLogoH) : QSize(kLogoSize, kLogoHeight);
+    // na coluna do Lab o Q encosta à esquerda; na de sempre fica no meio da caixa
+    const QImage frame = normalizedLogo(m_logoPaths.at(index), box, devicePixelRatioF(), !m_sideLamp);
     m_logoFrames.insert(index, frame);
     return frame;
 }
@@ -1967,7 +2147,8 @@ QImage MainMenuDialog::logoVariant(int index)
 QImage MainMenuDialog::currentLogoImage()
 {
     const QImage art = logoVariant(m_logoIndex);
-    if (!m_logoSolid || art.isNull()) return art;
+    // Na Luz de cabeceira o Q é tinta na folha, como o resto (sem mexer na escolha da pessoa).
+    if ((!m_logoSolid && !LampChrome::ink()) || art.isNull()) return art;
     return solidLogo(art, QColor(Theme::accentDefault()));
 }
 
@@ -2014,7 +2195,7 @@ void MainMenuDialog::showLogoMenu(const QPoint& globalPos)
 
 void MainMenuDialog::rotateLogo()
 {
-    if (!m_logoLabel || m_logoPaths.size() < 2 || m_logoPinned || m_logoSolid) return;
+    if (!m_logoLabel || m_logoPaths.size() < 2 || m_logoPinned || m_logoSolid || LampChrome::ink()) return;
     if (m_logoAnim) return;   // transição já em curso
 
     const int nextIndex = (m_logoIndex + 1) % m_logoPaths.size();
@@ -2115,7 +2296,7 @@ void MainMenuDialog::showEvent(QShowEvent* event)
 {
     rotateQuote();
     refreshRecents();
-    if (m_logoTimer && !m_logoTimer->isActive() && !m_logoAnim && !m_logoPinned && !m_logoSolid) {
+    if (m_logoTimer && !m_logoTimer->isActive() && !m_logoAnim && !m_logoPinned && !m_logoSolid && !LampChrome::ink()) {
         m_logoTimer->start(kLogoHoldMs);
     }
     QDialog::showEvent(event);
@@ -2141,9 +2322,45 @@ void MainMenuDialog::hideEvent(QHideEvent* event)
     QDialog::hideEvent(event);
 }
 
+namespace {
+// Só na Luz de cabeceira (casca em tinta). Os três botões da coluna, como no Lab: só contorno na tinta do tema
+// (o "Novo projeto" com o traço cheio, os outros mais fracos), texto à esquerda, e um véu
+// leve da mesma tinta no hover. Os %% de transparência não cabem nos 9 argumentos da folha
+// principal, então vêm à parte.
+QString sideButtonsCss()
+{
+    const QColor ink = Theme::toColor(Theme::textPrimary());
+    auto a = [&](qreal al) {
+        return QStringLiteral("rgba(%1,%2,%3,%4)").arg(ink.red()).arg(ink.green()).arg(ink.blue()).arg(al, 0, 'f', 2);
+    };
+    return QStringLiteral(R"(
+        #menuQuote {
+            font-family: "Alegreya", "Georgia";
+            font-size: 17px;
+            font-style: italic;
+        }
+        QPushButton#menuPrimaryBtn, QPushButton#menuSecondaryBtn {
+            background: transparent;
+            color: %1;
+            border: 1px solid %2;
+            border-radius: 8px;
+            padding: 12px 16px;
+            text-align: left;
+            font-family: "Alegreya Sans";
+            font-size: 17px;
+            font-weight: 500;
+            min-height: 0;
+        }
+        QPushButton#menuPrimaryBtn { border: 2px solid %1; padding: 11px 15px; }
+        QPushButton#menuPrimaryBtn:hover, QPushButton#menuSecondaryBtn:hover { background: %3; }
+        QPushButton#menuPrimaryBtn:pressed, QPushButton#menuSecondaryBtn:pressed { background: %4; }
+    )").arg(ink.name(), a(0.34), a(0.07), a(0.13));
+}
+}
+
 void MainMenuDialog::applyDialogStyle()
 {
-    const QString css = Theme::qss(QStringLiteral(R"(
+    const QString css = (Theme::qss(QStringLiteral(R"(
         #mainMenuDialog { background: %1; }
         #menuSidebar { background: %5; border-right: 1px solid %6; }
         #menuMainArea { background: %1; }
@@ -2375,7 +2592,19 @@ void MainMenuDialog::applyDialogStyle()
         #stackSynopsisScroll QScrollBar::sub-line:vertical { height: 0; }
         #stackSynopsisScroll QScrollBar::add-page:vertical,
         #stackSynopsisScroll QScrollBar::sub-page:vertical { background: transparent; }
-    )")).arg(
+    )")) + (LampChrome::ink() ? sideButtonsCss() : QString()) + (LampChrome::ink() ? Theme::qss(QStringLiteral(R"(
+        #mainMenuDialog { background: %1; }
+        #menuSidebar { background: transparent; border-right: none; }
+        #menuMainArea { background: transparent; }
+        QPushButton#libGo {
+            background: transparent;
+            color: %2;
+            border: 2px solid %2;
+        }
+        QPushButton#libGo:hover { background: %3; border-color: %2; }
+        QPushButton#libGo:pressed { background: %4; }
+    )")).arg(LampChrome::look().paper.name(), Theme::textPrimary(), Theme::hoverOverlay(), Theme::pressedOverlay())
+                             : QString())).arg(
         Theme::chromeBackground(),    // 1
         Theme::textPrimary(),      // 2
         Theme::textBright(),       // 3
@@ -2389,6 +2618,40 @@ void MainMenuDialog::applyDialogStyle()
         Theme::subtleBorder(),     // 8
         Theme::accentDefault()     // 9
     );
+    layoutSidebar(LampChrome::ink());   // antes do estilo: os ícones e a frase dependem da coluna
     setStyleSheet(css);
     refreshActionIcons();
+    renderQuote();
+    refreshFooter();
+    syncLampMode();
+}
+
+void MainMenuDialog::syncLampMode()
+{
+    const bool ink = LampChrome::ink();
+    // a haste mora no vão entre a coluna e a Biblioteca: o vão cresce um pouco pra ela caber
+    if (m_mainCol) m_mainCol->setContentsMargins(ink ? 64 : 34, 26, 30, 22);
+    if (m_lamp) m_lamp->setRodX(kSidebarW + 42);
+    if (ink != m_lampViews) {
+        m_lampViews = ink;
+        if (ink) {
+            m_normalView = m_viewMode;
+            m_viewMode = ViewMode(viewFromKey(QSettings().value(QStringLiteral("library/viewModeLamp")).toString(),
+                                              int(ViewMode::Destaque)));
+        } else {
+            m_viewMode = m_normalView;
+        }
+        for (int i = 0; i < m_viewActions.size(); ++i) m_viewActions[i]->setChecked(i == int(m_viewMode));
+        if (m_viewPick) m_viewPick->setToolTip(tr("Trocar a vista da Biblioteca (agora: %1)").arg(m_viewNames.value(int(m_viewMode))));
+        if (isVisible()) populateActiveView();
+    }
+    // o Q troca entre a arte e a tinta, e a rotação para ou volta
+    if (m_logoLabel && !m_logoPaths.isEmpty() && !m_logoAnim) {
+        m_logoLabel->setPixmap(QPixmap::fromImage(currentLogoImage()));
+        if (m_logoTimer) {
+            if (ink) m_logoTimer->stop();
+            else if (isVisible() && !m_logoTimer->isActive() && !m_logoPinned && !m_logoSolid) m_logoTimer->start(kLogoHoldMs);
+        }
+    }
+    if (m_lamp) m_lamp->sync();
 }

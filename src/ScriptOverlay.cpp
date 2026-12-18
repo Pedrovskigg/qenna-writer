@@ -1,4 +1,5 @@
 #include "ScriptOverlay.h"
+#include "LampChrome.h"
 
 #include "AnimBackground.h"
 #include "EditorLayout.h"
@@ -78,6 +79,17 @@ void ScriptOverlay::setSuspended(bool on)
     sync();
 }
 
+void ScriptOverlay::setCharacterSheet(bool on)
+{
+    if (m_characterSheet == on) return;
+    m_characterSheet = on;
+    if (!m_active || m_dir.isEmpty()) return;
+    pushLive();
+    ScriptTheme::sendEvent(m_dir, QStringLiteral("characterSheet"));
+    ensureTicking(1);
+    update();
+}
+
 double ScriptOverlay::unit() const
 {
     return qMax(1, window()->height()) / AnimBg::kSceneH;
@@ -94,6 +106,7 @@ void ScriptOverlay::deactivate()
 {
     if (m_active && !m_dir.isEmpty()) ScriptTheme::sendEvent(m_dir, QStringLiteral("stop"));
     if (m_holding && m_editor) m_editor->setTypistInset(0, -1);
+    if (m_editor) m_editor->setHoldLine(-1);
     m_holding = false;
     m_sheetDx = 0;
     if (m_appliedShift != 0 && m_column) {
@@ -105,6 +118,7 @@ void ScriptOverlay::deactivate()
     }
     if (m_shadowBottom >= 0 && m_shadowBottomFn) m_shadowBottomFn(-1);
     m_shadowBottom = -1;
+    setScrollbarHidden(false);
     m_mouseEaten = false;
     if (!m_dir.isEmpty()) {
         ScriptTheme::setLive(m_dir, ScriptTheme::Live{});
@@ -133,9 +147,11 @@ void ScriptOverlay::sync()
         host.release = [self]() {
             if (!self || !self->m_editor) return;
             self->m_editor->setTypistInset(0, -1);
+            self->m_editor->setHoldLine(-1);
             self->m_holding = false;
         };
-        host.repaint = [self]() { if (self) self->ensureTicking(); };
+        host.holdLine = [self](double y, bool scroll) { if (self) self->holdLine(y, scroll); };
+        host.repaint = [self]() { if (self) { self->m_wantPaint = true; self->ensureTicking(); } };
         host.moveSheet = [self](double dx) { if (self) self->moveSheet(dx); };
         host.shadowBottom = [self](double y) { if (self) self->setShadowBottom(y); };
         // apertar e escrever só depois que a chamada do roteiro acabar (a tecla volta pra ele)
@@ -145,6 +161,12 @@ void ScriptOverlay::sync()
         host.type = [self](const QString& text) {
             if (self) QTimer::singleShot(0, self, [self, text]() { if (self) self->typeText(text); });
         };
+        host.scrollTo = [self](double y) {
+            if (!self || !self->m_editor) return;
+            auto* sb = self->m_editor->verticalScrollBar();
+            sb->setValue(qBound(sb->minimum(), int(std::lround(y * self->unit())), sb->maximum()));
+        };
+        host.scrollbar = [self](bool on) { if (self) self->setScrollbarHidden(!on); };
         host.wake = [self](double secs) {
             if (!self) return;
             self->m_wake.start(qMax(1, int(std::lround(secs * 1000))));
@@ -185,6 +207,7 @@ void ScriptOverlay::pushLive()
     if (m_scroll) l.view = toScene(QRectF(m_scroll->viewport()->mapTo(win, QPoint(0, 0)), m_scroll->viewport()->size()));
     const QPoint vpWin = m_editor->viewport()->mapTo(win, QPoint(0, 0));
     l.text = toScene(QRectF(vpWin, m_editor->viewport()->size()));
+    l.editor = toScene(QRectF(m_editor->mapTo(win, QPoint(0, 0)), m_editor->size()));
     const QRect cr = m_editor->cursorRect();
     l.caret = QRectF((vpWin.x() + cr.x()) / u, (vpWin.y() + cr.y()) / u, qMax(1, cr.width()) / u, cr.height() / u);
     l.caretDocY = (cr.top() + m_editor->verticalScrollBar()->value()) / u;
@@ -194,6 +217,13 @@ void ScriptOverlay::pushLive()
     l.margin = EditorLayout::horizontalMargin() / u;
     l.sheetShift = m_appliedShift / u;
     l.pageMode = m_editor->isPageMode();
+    l.characterSheet = m_characterSheet;
+    {
+        const QScrollBar* sb = m_editor->verticalScrollBar();
+        l.scrollPos = sb->value() / u;
+        l.scrollMax = sb->maximum() / u;
+        l.scrollPage = sb->pageStep() / u;
+    }
     ScriptTheme::setLive(m_dir, l);
 }
 
@@ -238,6 +268,25 @@ void ScriptOverlay::lineAt(double y, double below, bool scroll, bool keepTop)
     });
 }
 
+// A linha que se escreve fica na altura y (cena, a base das letras) sem a folha encurtar:
+// o editor estica a rolagem como no modo máquina de escrever (Luz de cabeceira, 18/12: com a
+// folha cortada na linha, o texto de baixo sumia e a primeira rodada da roda pulava o texto).
+void ScriptOverlay::holdLine(double y, bool scroll)
+{
+    SpellEditor* e = m_editor;
+    if (!e || e->isPageMode() || !m_active) return;
+    if (m_holding) { e->setTypistInset(0, -1); m_holding = false; }
+    const double u = unit();
+    const QPoint vpWin = e->viewport()->mapTo(window(), QPoint(0, 0));
+    const QFontMetricsF fm(e->currentFont());
+    const QRect cr = e->cursorRect();
+    const double h = qMax<double>(fm.height(), cr.height());
+    const int vy = int(std::lround(y * u - vpWin.y() + fm.descent() - h / 2));
+    if (vy < h || vy > e->viewport()->height()) { e->setHoldLine(-1); return; }
+    e->setHoldLine(vy);
+    if (scroll) e->centerHeldLine(false);
+}
+
 // ---------------------------------------------------------------- a folha anda
 
 void ScriptOverlay::moveSheet(double dx)
@@ -258,6 +307,13 @@ void ScriptOverlay::applyShift()
     m_appliedShift = want;
     if (m_sheetMoved) m_sheetMoved();
     pushLive();
+}
+
+void ScriptOverlay::setScrollbarHidden(bool hidden)
+{
+    if (hidden == m_scrollbarHidden) return;
+    m_scrollbarHidden = hidden;
+    if (m_scrollbarFn) m_scrollbarFn(hidden);
 }
 
 void ScriptOverlay::setShadowBottom(double y)
@@ -327,7 +383,9 @@ void ScriptOverlay::ensureTicking(int frames)
         m_lastTick = m_clock.elapsed();
         m_tick.start();
     }
-    update();
+    // Frente quieta (Luz de cabeceira): repintar a frente repinta junto o editor inteiro por
+    // baixo dela; só quando o roteiro pediu, não a cada tecla.
+    if (!ScriptTheme::quietFront(m_dir) || m_wantPaint) { m_wantPaint = false; update(); }
 }
 
 void ScriptOverlay::tick()
@@ -337,7 +395,7 @@ void ScriptOverlay::tick()
     const double dt = qBound(0.0, (now - m_lastTick) / 1000.0, 0.1);
     m_lastTick = now;
     const bool busy = ScriptTheme::tickFront(m_dir, dt);
-    update();
+    if (busy || m_wantPaint || !ScriptTheme::quietFront(m_dir)) { m_wantPaint = false; update(); }
     if (m_frames > 0) --m_frames;
     if (!busy && m_frames <= 0) m_tick.stop();
 }
@@ -352,6 +410,9 @@ void ScriptOverlay::paintEvent(QPaintEvent*)
     const double u = unit();
     p.scale(u, u);
     ScriptTheme::paintFront(m_dir, p);
+    // a luzinha do mouse fora do texto (a Luz na página inteira): por cima da frente, senão a sombra dela apaga
+    p.resetTransform();
+    LampChrome::paintCursorLight(p, this);
 }
 
 // ---------------------------------------------------------------- mouse

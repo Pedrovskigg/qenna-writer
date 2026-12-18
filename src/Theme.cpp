@@ -3,6 +3,7 @@
 #include "ColorVision.h"
 
 #include "CrashLogger.h"
+#include "LampChrome.h"
 #include "MetalTexture.h"
 #include "ScriptTheme.h"
 #include "Typist.h"
@@ -63,6 +64,11 @@ Manager::Manager()
     refreshScriptPages();
     connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::settingsChanged, this, [this](const QString& dir) { refreshScriptPages(dir); });
     connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString& dir) { refreshScriptPages(dir); });
+    // ...e a casca do app (a Luz de cabeceira): depois do Personalizar, e quando um painel de verdade abre ou fecha.
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::settingsChanged, this, [this](const QString&) { refreshScriptChrome(); });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString&) { refreshScriptChrome(); });
+    connect(LampChrome::Notifier::instance(), &LampChrome::Notifier::suspendedChanged, this, [this]() { refreshScriptChrome(); });
+    QTimer::singleShot(0, this, [this]() { refreshScriptChrome(); });
     loadFromSettings();
     loadAutoSwitchSettings();
     loadFavorites();
@@ -21712,6 +21718,26 @@ void Manager::loadBundled()
         m_themes.append(t);
     }
     {
+        // Luz de cabeceira (16-18/12/2026), o Theme Especial nº 2, presente de ano novo: escrever no
+        // escuro com uma luzinha presa numa haste do lado da folha. Nasceu como tema de roteiro pra
+        // quem doasse (.qtheme); o Pe mudou de ideia e soltou de graça, dentro do app. O roteiro mora
+        // no próprio executável (resources/script-themes); a casca é a do Grace Dark, a folha é papel.
+        MiraTheme t;
+        for (const MiraTheme& x : std::as_const(m_themes))
+            if (x.id == QLatin1String("grace-dark")) { t = x; break; }
+        t.id = ScriptTheme::kBedsideId;
+        t.name = QStringLiteral("Luz de cabeceira");
+        t.bundled = true;
+        t.editorBackground = QStringLiteral("#eee7d8");
+        t.editorTextColor = QStringLiteral("#2b2219");
+        t.editorOpacity = 0;
+        t.pageShadowEnabled = false;
+        t.pageGlowEnabled = false;
+        t.animScene = ScriptTheme::kScene;
+        t.scriptDir = ScriptTheme::kBedsideDir;
+        m_themes.append(t);
+    }
+    {
         // Echelon (leva 9, 22/11, inspirado em Splinter Cell): pátio industrial de madrugada na garoa, dois holofotes
         // varrendo o chão (a chuva aparece forte só no facho), guarda com lanterna, câmera com LED e os três pontinhos
         // verdes num canto escuro. Interface quase preta e fria, o verde do óculos só no destaque e no título. Cena em AnimLeva9.cpp.
@@ -22811,7 +22837,7 @@ void Manager::loadBundled()
     // Temas Animados têm categoria própria, pela cena — não entram no mapa.
     for (MiraTheme& t : m_themes)
         t.category = t.animScene.isEmpty() ? kCategory.value(t.id, QStringLiteral("colorful"))
-                     : t.animScene == Typist::kScene ? QStringLiteral("especiais")
+                     : t.animScene == Typist::kScene || t.animScene == ScriptTheme::kScene ? QStringLiteral("especiais")
                                                       : QStringLiteral("animados");
 }
 
@@ -22844,6 +22870,145 @@ void Manager::refreshScriptPages(const QString& dir)
         if (i == m_currentIndex) touchedCurrent = true;
     }
     if (touchedCurrent) emit themeChanged();
+}
+
+namespace {
+// Os campos que a casca do roteiro troca (texto e número).
+struct ChromeStr { const char* key; QString MiraTheme::* m; };
+const ChromeStr kChromeStr[] = {
+    { "textPrimary", &MiraTheme::textPrimary }, { "textMuted", &MiraTheme::textMuted },
+    { "textBright", &MiraTheme::textBright }, { "hoverOverlay", &MiraTheme::hoverOverlay },
+    { "pressedOverlay", &MiraTheme::pressedOverlay }, { "subtleBorder", &MiraTheme::subtleBorder },
+    { "accentDefault", &MiraTheme::accentDefault }, { "hoverStrong", &MiraTheme::hoverStrong },
+    { "borderStrong", &MiraTheme::borderStrong }, { "focusBorder", &MiraTheme::focusBorder },
+    { "inputBackground", &MiraTheme::inputBackground }, { "disabledText", &MiraTheme::disabledText },
+    { "selectionRing", &MiraTheme::selectionRing }, { "panelBackground", &MiraTheme::panelBackground },
+    { "panelBorder", &MiraTheme::panelBorder }, { "iconColor", &MiraTheme::iconColor },
+    { "panelBorderGradient", &MiraTheme::panelBorderGradient },
+    { "accentDanger", &MiraTheme::accentDanger }, { "accentDangerSoft", &MiraTheme::accentDangerSoft },
+    { "accentDangerBorderSoft", &MiraTheme::accentDangerBorderSoft },
+};
+struct ChromeInt { const char* key; int MiraTheme::* m; };
+const ChromeInt kChromeInt[] = { { "panelOpacity", &MiraTheme::panelOpacity }, { "panelBlur", &MiraTheme::panelBlur } };
+
+QString rgba(const QColor& c, double a)
+{
+    return QStringLiteral("rgba(%1,%2,%3,%4)").arg(c.red()).arg(c.green()).arg(c.blue()).arg(QString::number(a, 'f', 3));
+}
+
+// O que cada jeito da casca troca no tema.
+QJsonObject chromeOverrides(const ScriptTheme::Chrome& c)
+{
+    QJsonObject o;
+    if (c.look == QLatin1String("tinta")) {
+        // tudo vira tinta; o que não ganha fundo próprio (os popups) sai em papel aceso, pra nunca sumir no escuro
+        const QColor ink = c.ink;
+        LampChrome::Look lk;   // o papel aceso com a mesma curva da luz da página
+        lk.lamp = c.lamp; lk.paper = c.paper; lk.dark = QColor(0x2b, 0x2b, 0x2d);
+        const QColor lit = lk.litAt(2.3);
+        o["textPrimary"] = ink.name();
+        o["textBright"] = ink.name();
+        // texto e borda em cor cheia: muita gente no app lê essas com QColor(), que não entende rgba()
+        o["textMuted"] = QColor(qRound(ink.red() * 0.6 + lit.red() * 0.4 * 0.62), qRound(ink.green() * 0.6 + lit.green() * 0.4 * 0.62),
+                                qRound(ink.blue() * 0.6 + lit.blue() * 0.4 * 0.62)).name();
+        o["iconColor"] = ink.name();
+        o["accentDefault"] = ink.name();
+        o["hoverOverlay"] = rgba(ink, 0.10);
+        o["pressedOverlay"] = rgba(ink, 0.18);
+        o["hoverStrong"] = rgba(ink, 0.16);
+        o["subtleBorder"] = rgba(ink, 0.22);
+        o["borderStrong"] = rgba(ink, 0.38);
+        o["focusBorder"] = ink.name();
+        o["selectionRing"] = ink.name();
+        o["inputBackground"] = rgba(ink, 0.06);
+        // o vermelho de alerta (fios dos Ganchos, Excluir, prazo vencido) vira tinta vermelha escura:
+        // o vermelho claro do tema some no papel âmbar e no rubi
+        const QColor red = QColor(qRound(ink.red() * 0.35 + 0x9e * 0.65), qRound(ink.green() * 0.35 + 0x1e * 0.65),
+                                  qRound(ink.blue() * 0.35 + 0x16 * 0.65));
+        o["accentDanger"] = red.name();
+        o["accentDangerSoft"] = rgba(red, 0.12);
+        o["accentDangerBorderSoft"] = rgba(red, 0.35);
+        o["disabledText"] = rgba(ink, 0.40);
+        o["panelBackground"] = lit.name();
+        o["panelBorder"] = QColor(qRound(ink.red() * 0.45 + lit.red() * 0.55 * 0.75), qRound(ink.green() * 0.45 + lit.green() * 0.55 * 0.75),
+                                  qRound(ink.blue() * 0.45 + lit.blue() * 0.55 * 0.75)).name();
+        o["panelBorderGradient"] = QString();
+        o["panelOpacity"] = 100;
+        o["panelBlur"] = 0;
+    } else if (c.look == QLatin1String("vidro")) {
+        // vidro escuro e quente; o destaque do app é a cor da lâmpada
+        o["accentDefault"] = c.lamp.name();
+        o["focusBorder"] = c.lamp.name();
+        o["selectionRing"] = c.lamp.name();
+        o["panelBackground"] = QStringLiteral("#261c14");
+        o["panelBorder"] = QStringLiteral("rgba(255,245,230,0.06)");
+        o["panelBorderGradient"] = QString();
+        o["panelOpacity"] = 80;
+        o["panelBlur"] = 10;
+    }
+    return o;
+}
+
+QJsonValue chromeRead(const MiraTheme& t, const QString& key)
+{
+    for (const auto& f : kChromeStr) if (key == QLatin1String(f.key)) return t.*(f.m);
+    for (const auto& f : kChromeInt) if (key == QLatin1String(f.key)) return t.*(f.m);
+    return {};
+}
+void chromeWrite(MiraTheme& t, const QString& key, const QJsonValue& v)
+{
+    for (const auto& f : kChromeStr) if (key == QLatin1String(f.key)) { t.*(f.m) = v.toString(); return; }
+    for (const auto& f : kChromeInt) if (key == QLatin1String(f.key)) { t.*(f.m) = v.toInt(); return; }
+}
+} // namespace
+
+void Manager::restoreScriptChrome()
+{
+    if (!m_chromeId.isEmpty()) {
+        for (MiraTheme& t : m_themes) {
+            if (t.id != m_chromeId) continue;
+            for (auto it = m_chromeSaved.begin(); it != m_chromeSaved.end(); ++it) chromeWrite(t, it.key(), it.value());
+            break;
+        }
+    }
+    m_chromeId.clear();
+    m_chromeSaved = QJsonObject();
+    m_chromeKey.clear();
+    if (LampChrome::ink() || LampChrome::glass()) LampChrome::setLook(QString(), QColor(), QColor(), QColor());
+}
+
+bool Manager::applyScriptChrome()
+{
+    if (m_currentIndex < 0 || m_currentIndex >= m_themes.size()) return false;
+    const MiraTheme& cur = m_themes.at(m_currentIndex);
+    ScriptTheme::Chrome c;
+    if (!cur.scriptDir.isEmpty() && cur.animScene == ScriptTheme::kScene && !LampChrome::suspended())
+        c = ScriptTheme::chrome(cur.scriptDir);
+    const QJsonObject want = c.isEmpty() ? QJsonObject() : chromeOverrides(c);
+    const QString key = want.isEmpty() ? QString()
+        : cur.id + QLatin1Char('|') + QString::fromUtf8(QJsonDocument(want).toJson(QJsonDocument::Compact));
+    if (key == m_chromeKey) {
+        // as cores não mudaram, mas o lado da lâmpada ou o tamanho da luz do mouse podem ter mudado
+        if (!want.isEmpty() && (LampChrome::look().side != c.side || !qFuzzyCompare(LampChrome::look().cursorLight, c.cursorLight)))
+            LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
+        return false;
+    }
+    restoreScriptChrome();
+    if (want.isEmpty()) return true;
+    MiraTheme& t = m_themes[m_currentIndex];
+    for (auto it = want.begin(); it != want.end(); ++it) {
+        m_chromeSaved[it.key()] = chromeRead(t, it.key());
+        chromeWrite(t, it.key(), it.value());
+    }
+    m_chromeId = t.id;
+    m_chromeKey = key;
+    LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
+    return true;
+}
+
+void Manager::refreshScriptChrome()
+{
+    if (applyScriptChrome()) emit themeChanged();
 }
 
 void Manager::loadFromSettings()
@@ -23342,7 +23507,11 @@ void Manager::saveCustomThemes() const
 {
     QJsonArray arr;
     for (int i = m_bundledCount; i < m_themes.size(); ++i) {
-        arr.append(themeToJson(m_themes.at(i)));
+        QJsonObject o = themeToJson(m_themes.at(i));
+        // a casca do roteiro troca cores só enquanto está ligada: grava as originais
+        if (!m_chromeId.isEmpty() && m_themes.at(i).id == m_chromeId)
+            for (auto it = m_chromeSaved.begin(); it != m_chromeSaved.end(); ++it) o[it.key()] = it.value();
+        arr.append(o);
     }
     QSettings s;
     s.setValue(QStringLiteral("theme/customThemes"),
@@ -23471,7 +23640,9 @@ void Manager::setCurrent(const QString& id)
     for (int i = 0; i < m_themes.size(); ++i) {
         if (m_themes.at(i).id == id) {
             if (i == m_currentIndex) return;
+            restoreScriptChrome();
             m_currentIndex = i;
+            applyScriptChrome();
             saveToSettings();
             if (!m_applyingAutoSwitch) noteUsed(id);
             // Escolha manual (fora do tick do timer) enquanto a troca automática
@@ -23560,6 +23731,11 @@ QColor mixColor(const QColor& a, const QColor& b, double t)
 
 QString chromeBackground()
 {
+    // na tinta, as faixas e cartões de dentro dos painéis são só um sopro de tinta sobre o fundo da lâmpada
+    if (LampChrome::ink()) {
+        const QColor c = LampChrome::look().inkColor;
+        return QStringLiteral("rgba(%1,%2,%3,0.05)").arg(c.red()).arg(c.green()).arg(c.blue());
+    }
     const MiraTheme& t = Manager::instance()->current();
     // roda em paintEvent: guarda o último resultado
     static QString lastKey, lastOut;
@@ -23679,6 +23855,8 @@ QString panelBackgroundCss()
 
 QString panelBackgroundFor(const QString& key)
 {
+    // A Luz na página inteira: a casca não tem caixa (as barras) ou ganha o fundo da lâmpada (LampChrome).
+    if (LampChrome::ink()) return QStringLiteral("transparent");
     const auto& pc = Manager::instance()->current().panelColors;
     const auto it = pc.constFind(key);
     if (it != pc.constEnd() && !it->background.isEmpty()) return it->background;
@@ -23689,6 +23867,7 @@ QString panelBackgroundFor(const QString& key)
 
 QString panelBorderFor(const QString& key)
 {
+    if (LampChrome::ink()) return QStringLiteral("transparent");
     const auto& pc = Manager::instance()->current().panelColors;
     const auto it = pc.constFind(key);
     if (it != pc.constEnd() && !it->border.isEmpty()) return it->border;
@@ -23706,6 +23885,7 @@ QString panelBorderFor(const QString& key)
 
 bool panelBorderIsGradient(const QString& key)
 {
+    if (LampChrome::ink()) return false;
     const auto& t = Manager::instance()->current();
     if (t.panelBorderGradient.isEmpty() || !toColor(t.panelBorderGradient).isValid()) return false;
     const QString k = key == PanelKey::RightBar && !t.panelColors.contains(PanelKey::RightBar) ? PanelKey::LeftBar : key;

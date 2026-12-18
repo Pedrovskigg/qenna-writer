@@ -7,6 +7,7 @@
 #include "PanelMotion.h"
 #include "ProjectModel.h"
 #include "Theme.h"
+#include "LampChrome.h"
 #include "ToolbarGroupWidget.h"
 #include "UiScale.h"
 
@@ -106,6 +107,13 @@ QString fixedButtonQss() {
             Theme::textBright(),
             Theme::accentDefault(),
             Theme::pressedOverlay());
+}
+
+// A cor de uma gaveta na barra. Na Luz de cabeceira (página inteira) tudo é tinta na folha:
+// o ícone fica, a cor da gaveta sai (senão as cores estragam a folha).
+QString drawerAccent(const QString& color) {
+    if (LampChrome::ink()) return Theme::iconColor();
+    return color.isEmpty() ? Theme::accentDefault() : color;
 }
 
 QString drawerButtonQss(const QString& accent) {
@@ -503,7 +511,7 @@ QList<LeftBarDrawerInfo> LeftBar::drawerInfos() const {
         LeftBarDrawerInfo i;
         i.key = d.key;
         i.title = d.title;
-        i.color = d.color.isEmpty() ? Theme::accentDefault() : d.color;
+        i.color = drawerAccent(d.color);
         i.iconId = !d.drawerIcon.isEmpty() ? d.drawerIcon : d.drawerElementIcon;
         i.count = d.items.size();
         for (const auto& it : d.items)
@@ -601,7 +609,7 @@ void LeftBar::updateFloaters() {
         if (!mirrored) { x0 = br.right() + 1 + gap; x1 = g.right() + 1 + 10; }
         else           { x0 = g.left() - 10;        x1 = br.left() - gap; }
         const Drawer* d = m_model ? m_model->findDrawer(m_activeDrawer) : nullptr;
-        m_thread->setColor(QColor(d && !d->color.isEmpty() ? d->color : Theme::accentDefault()));
+        m_thread->setColor(QColor(drawerAccent(d ? d->color : QString())));
         m_thread->setGeometry(x0, br.center().y() - th / 2 + 1, qMax(0, x1 - x0), th);
         m_thread->raise();
         m_thread->show();
@@ -638,7 +646,7 @@ void LeftBar::setSceneElements(const QStringList& elementIds, const QString& hea
 }
 
 void LeftBar::styleDrawerButton(QToolButton* btn, const Drawer& d) {
-    const QString accent = d.color.isEmpty() ? Theme::accentDefault() : d.color;
+    const QString accent = drawerAccent(d.color);
     const QColor col(accent);
     const QString iconId = !d.drawerIcon.isEmpty() ? d.drawerIcon : d.drawerElementIcon;
     const QString path = QStringLiteral(":/icons/elements/%1.svg").arg(iconId);
@@ -707,7 +715,7 @@ void LeftBar::showSceneCard(QToolButton* btn) {
     for (const auto& it : sceneItems(key)) names << it.second;
     if (!m_sceneCard) m_sceneCard = new LeftBarSceneCard(h);
     if (m_sceneCard->parentWidget() != h) m_sceneCard->setParent(h);
-    m_sceneCard->setContent(d->title, d->color.isEmpty() ? Theme::accentDefault() : d->color, m_sceneHeading, names);
+    m_sceneCard->setContent(d->title, drawerAccent(d->color), m_sceneHeading, names);
     const bool mirrored = (m_barSide == Qt::RightEdge);
     const int gap = qRound(8 * UiScale::scale());
     int x;
@@ -1103,7 +1111,7 @@ QToolButton* LeftBar::makeDrawerButton(const QString& drawerKey,
     btn->setCheckable(true);
     btn->setAutoRaise(true);
 
-    const QString accent = color.isEmpty() ? Theme::accentDefault() : color;
+    const QString accent = drawerAccent(color);
 
     // Se a gaveta tem ícone escolhido, renderiza-o tintado com a cor da gaveta;
     // senão, cai pra letra inicial (fallback).

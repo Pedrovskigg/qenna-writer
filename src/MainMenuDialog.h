@@ -21,6 +21,7 @@ class QVariantAnimation;
 class QVBoxLayout;
 class QPoint;
 class StackView;
+class LampMenuOverlay;
 struct LibraryHooks;
 
 // Tela inicial / menu do app — figurino próprio do Mira 2, layout editorial
@@ -129,6 +130,9 @@ private:
     // Recolore os ícones dos botões de ação conforme o tema atual (SVG tintado
     // no load não acompanha troca de tema sozinho).
     void refreshActionIcons();
+    // Luz de cabeceira (18/12/2026): com a casca em tinta, o menu ganha a lâmpada por cima
+    // (LampMenu) e guarda a vista à parte, que começa no Destaque (a M1 do Lab).
+    void syncLampMode();
 
     // --- Barra lateral ---
     QLabel* m_quoteLabel = nullptr;
@@ -150,6 +154,20 @@ private:
     QPushButton* m_infoBtn = nullptr;
     QPushButton* m_trashBtn = nullptr;
     QComboBox* m_langCombo = nullptr;
+    // Luz de cabeceira (18/12/2026): a coluna vira a do Lab (Q pequeno, frase com a assinatura,
+    // botões contornados, pé em links). As peças são as mesmas; layoutSidebar() troca a ordem.
+    QVBoxLayout* m_sideCol = nullptr;
+    QWidget* m_sideTopRow = nullptr;    // "Ver atualizações" + sininho (coluna de sempre)
+    QWidget* m_sideLangRow = nullptr;   // idioma + ↑ + sobre + lixeira (coluna de sempre)
+    bool m_sideLamp = false;
+    bool m_sideLaidOut = false;
+    void layoutSidebar(bool lamp);
+    // "Idioma: ..." e os links Mensageiro · Ver atualizações · Buscar versão nova · Sobre · Lixeira.
+    QLabel* m_footerLabel = nullptr;
+    QString m_quoteText;   // a frase que está na tela (re-pintada quando o tema muda)
+    void refreshFooter();
+    void renderQuote();
+    void openFooterLink(const QString& key);
 
     // --- Área principal ---
     QLabel* m_headingLabel = nullptr;
@@ -166,6 +184,12 @@ private:
     StackView* m_stackView = nullptr;     // pilha — fixa, só esconde
 
     ViewMode m_viewMode = ViewMode::Continuar;
+    ViewMode m_normalView = ViewMode::Continuar;   // a vista de fora do tema, enquanto a lâmpada usa a dela
+    bool m_lampViews = false;
+    LampMenuOverlay* m_lamp = nullptr;
+    QWidget* m_sidebar = nullptr;
+    QWidget* m_mainArea = nullptr;
+    QVBoxLayout* m_mainCol = nullptr;
     QStringList m_recentPaths;
     QString m_autoOpenPath;
 };
