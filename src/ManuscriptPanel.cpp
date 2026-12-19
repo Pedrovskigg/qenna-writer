@@ -3735,6 +3735,13 @@ void ManuscriptPanel::showSceneContextMenu(const QString& manuscriptId, const QS
     QMenu menu(this);
     menu.setStyleSheet(contextMenuQss());
 
+    // o clique abre o capítulo inteiro na cena; daqui, a cena sozinha no editor
+    auto* aloneAct = menu.addAction(tr("Abrir só esta cena"));
+    connect(aloneAct, &QAction::triggered, this, [this, manuscriptId, chapterId, sceneIndex]() {
+        emit sceneAloneRequested(manuscriptId, chapterId, sceneIndex);
+    });
+    menu.addSeparator();
+
     auto* renameAct = menu.addAction(tr("Renomear cena"));
     connect(renameAct, &QAction::triggered, this, [this, chapterId, sceneIndex]() {
         emit renameSceneRequested(chapterId, sceneIndex);

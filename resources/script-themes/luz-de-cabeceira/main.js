@@ -76,10 +76,10 @@ Qenna.theme({
       opt("maquina", "Máquina de escrever", "Typewriter", "Máquina de escribir", "Macchina da scrivere", "Machine à écrire"),
     ] },
     { id: "sombra", type: "slider", label: L5("Sombra", "Shadow", "Sombra", "Ombra", "Ombre"), min: 0, max: 100, default: 59, suffix: "%" },
-    { id: "intensidade", type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 60, emcima: 45 } },
+    { id: "intensidade", type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
     { id: "abertura", type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
-    { id: "altura", type: "slider", label: L5("Altura da luz", "Light height", "Altura de la luz", "Altezza della luce", "Hauteur de la lumière"), min: 5, max: 150, default: 79, div: 10, decimals: 1, suffix: " cm", per: "posicao", perKey: SIDES, perDefault: { embaixo: 40, emcima: 45 } },
-    { id: "alcance", type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 135, emcima: 180 } },
+    { id: "altura", type: "slider", label: L5("Altura da luz", "Light height", "Altura de la luz", "Altezza della luce", "Hauteur de la lumière"), min: 5, max: 150, default: 79, div: 10, decimals: 1, suffix: " cm", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
+    { id: "alcance", type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
     { id: "luzMouse", type: "slider", label: L5("Luz do mouse (fora do editor)", "Mouse light (outside the editor)", "Luz del ratón (fuera del editor)", "Luce del mouse (fuori dall'editor)", "Lumière de la souris (hors de l'éditeur)"), min: 50, max: 300, default: 100, suffix: "%" },
     { id: "adormece", type: "toggle", label: L5("A luz adormece quando você para de escrever", "The light dims when you stop writing", "La luz se apaga cuando dejas de escribir", "La luce si abbassa quando smetti di scrivere", "La lumière baisse quand vous arrêtez d'écrire"), default: false },
   ],
@@ -186,8 +186,16 @@ Qenna.theme({
         const rodY = topRod(g);
         return { vert: false, dirH: 1, down: true, x: g.px + g.pw / 2, y: rodY + g.fs * 0.75, rot: Math.PI, rodY: rodY, top: rodY - g.fs * 0.55 };
       }
-      const y = baseY + g.fs * 3.15;
-      return { vert: false, dirH: 1, down: false, x: g.px + g.pw / 2, y: y, rot: 0, rodY: y + g.fs * 0.75 };
+      // embaixo (19/12, o Pe: "faz ela ficar embaixo mesmo, no fim da página, iluminando de baixo"):
+      // a haste fica parada no pé da área de texto (dali pra baixo o editor não escreve) e a
+      // lâmpada sentada nela acende a página de baixo pra cima. Não anda mais com o cursor.
+      const rodY = bottomRod(g);
+      return { vert: false, dirH: 1, down: false, x: g.px + g.pw / 2, y: rodY - g.fs * 0.75, rot: 0, rodY: rodY };
+    }
+    // onde a haste de baixo se prende: logo abaixo do fim da área de texto
+    function bottomRod(g) {
+      const t = g.lv && app.text && app.text.h > 0 ? app.text.y + app.text.h : g.view.y + g.view.h * 0.9;
+      return Math.min(g.view.y + g.view.h - g.fs * 0.6, t + g.fs * 0.55);
     }
     // onde a haste de cima se prende: logo abaixo do título do capítulo (o topo do editor)
     function topRod(g) {
@@ -327,6 +335,34 @@ Qenna.theme({
       }
       return deskCv;
     }
+    // Em cima, a lâmpada fica no meio da haste, logo abaixo do título do capítulo: um pouco da luz
+    // vaza pra cima e acende o cabeçalho, mais forte junto da lâmpada e sumindo na penumbra do
+    // quarto (19/12, o Pe: "o doc header ficou mt escuro"). Antes, acima da haste só havia sombra.
+    function leakUp(ctx, g, st, L, lt) {
+      // vai até a própria haste: ela cobre a emenda com o mapa de baixo (senão sobrava um degrau)
+      const v = g.view, top = L.rodY;
+      if (!(top > v.y + 1)) return;
+      const room = lt.room, col = lt.col;
+      const k = Math.min(1, 0.26 + 0.65 * st.forca) * lt.power;
+      const at = (s) => "rgb(" + [0, 1, 2].map((i) => {
+        const lit = Math.min(1, col[i] * 0.98);
+        return Math.round(Math.max(0, Math.min(1, room[i] + (lit - room[i]) * k * s)) * 255);
+      }).join(",") + ")";
+      const ry = Math.max(g.fs * 3, (L.rodY - v.y) * 1.35), rx = Math.max(ry * 1.6, g.pw * 0.62);
+      ctx.save();
+      ctx.beginPath(); ctx.rect(v.x, v.y, v.w, top - v.y); ctx.clip();
+      ctx.translate(L.x, L.rodY);
+      ctx.scale(rx / ry, 1);
+      const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+      gr.addColorStop(0, at(1));
+      gr.addColorStop(0.3, at(0.8));
+      gr.addColorStop(0.62, at(0.42));
+      gr.addColorStop(0.85, at(0.13));
+      gr.addColorStop(1, at(0));
+      ctx.fillStyle = gr;
+      ctx.fillRect(-(L.x - v.x) * ry / rx - 2, v.y - L.rodY - 2, v.w * ry / rx + 4, top - v.y + 4);
+      ctx.restore();
+    }
     function scrollY() {
       return live() && app.caret ? app.caret.docY - (app.caret.y - (app.text ? app.text.y : 0)) : 0;
     }
@@ -370,7 +406,13 @@ Qenna.theme({
         const p = params(g, st, L), lt = lightNow(p, st);
         const fx = st.estilo === "vela" ? flick * g.fs * 3 : 0;
         ctx.globalCompositeOperation = "multiply";
-        if (lt) ctx.drawImage(lt.canvas, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
+        if (lt && L.top != null) {
+          // em cima: o mapa só da haste pra baixo; acima dela, o que vaza da lâmpada (19/12)
+          ctx.save(); ctx.beginPath(); ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY); ctx.clip();
+          ctx.drawImage(lt.canvas, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
+          ctx.restore();
+          leakUp(ctx, g, st, L, lt);
+        } else if (lt) ctx.drawImage(lt.canvas, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
         else { ctx.fillStyle = "rgb(60,60,68)"; ctx.fillRect(v.x, v.y, v.w, v.h); }
         ctx.globalCompositeOperation = "source-over";
         if (L.vert) CORPO.drawRod(ctx, L.rodX, v.y - 10, g.pb + g.fs * 2.4, g.fs);

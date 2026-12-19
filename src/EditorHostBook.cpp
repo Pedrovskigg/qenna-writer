@@ -640,6 +640,36 @@ bool EditorHost::scrollToChapter(const QString& chapterId, int sceneIndex)
     return true;
 }
 
+bool EditorHost::focusScene(int sceneIndex)
+{
+    if (!m_editor || m_viewMode.type != ChapterDoc) return false;
+    m_spotPending = false;   // o "onde parou" não puxa o cursor de volta
+    QTextDocument* doc = m_editor->document();
+    QTextBlock brk, target = doc->begin();
+    if (sceneIndex > 0) {
+        int k = 0;
+        for (QTextBlock b = doc->begin(); b.isValid(); b = b.next()) {
+            if (!b.blockFormat().hasProperty(QTextFormat::BlockTrailingHorizontalRulerWidth)) continue;
+            if (++k == sceneIndex) { brk = b; target = b.next().isValid() ? b.next() : b; break; }
+        }
+        if (!brk.isValid()) return false;
+    }
+    QTextCursor c(target);
+    m_editor->setTextCursor(c);
+    const int at = c.position();
+    QPointer<QTextEdit> ed(m_editor);
+    const QTextBlock top = brk.isValid() ? brk : target;
+    auto apply = [this, ed, top, at]() {
+        if (!ed || m_viewMode.type != ChapterDoc || ed->textCursor().position() != at) return;
+        const QRectF r = ed->document()->documentLayout()->blockBoundingRect(top);
+        ed->verticalScrollBar()->setValue(int(r.top()) - 8);   // o nó da divisão à vista, logo no alto
+    };
+    apply();
+    for (int ms : { 0, 120, 400 }) QTimer::singleShot(ms, this, apply);
+    m_editor->setFocus();
+    return true;
+}
+
 void EditorHost::replaceOpenTab(const QString& oldKey)
 {
     // virar a chave troca a aba no lugar: o capítulo vira o livro e vice-versa

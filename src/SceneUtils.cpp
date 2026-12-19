@@ -53,6 +53,15 @@ QString replaceSceneHtml(const QString& fullHtml, int sceneIndex, const QString&
     return joinScenesHtml(segments);
 }
 
+QString replaceSceneRange(const QString& fullHtml, int sceneIndex, int count, const QString& newSegment) {
+    QStringList segments = splitHtmlIntoScenes(fullHtml);
+    if (sceneIndex < 0 || sceneIndex >= segments.size()) return fullHtml;
+    count = qBound(1, count, int(segments.size()) - sceneIndex);
+    for (int i = 1; i < count; ++i) segments.removeAt(sceneIndex + 1);
+    segments[sceneIndex] = newSegment;
+    return joinScenesHtml(segments);
+}
+
 int countSceneDelimiters(const QString& html) {
     if (html.isEmpty()) return 0;
     int count = 0;

@@ -100,6 +100,8 @@ public:
     QVector<BookPart> bookParts() const;
     // No livro: põe o cursor no começo do capítulo (ou da cena) e rola até a abertura.
     bool scrollToChapter(const QString& chapterId, int sceneIndex = -1);
+    // Capítulo inteiro aberto: o cursor vai pro começo da cena e a folha rola até a divisão dela.
+    bool focusScene(int sceneIndex);
     // No livro: a quebra de cena k (contada no livro todo) é a quebra local de qual capítulo.
     int bookBreakLocal(int breakIndex, QString* chapterId) const;
 
@@ -201,6 +203,10 @@ private:
     QTimer* m_flushTimer;
     QString m_projectRoot;
     bool m_loadingContent = false;
+    // Cena aberta sozinha: quantas cenas do capítulo o editor ocupa agora. Começa em 1; um
+    // "----" dentro dela faz virar 2 (bug de 18/12: cada gravação trocava só UMA cena pelo texto
+    // inteiro, com a divisão, e o pedaço de baixo se acumulava: 1 divisão virava 3, 4, 5...).
+    int m_sceneSpan = 1;
     // Quebras de cena no documento, pra saber QUAL foi apagada (a detecção de
     // cenas só vê a contagem e, sem isso, jogava fora os dados da última cena).
     int m_breakCount = 0;

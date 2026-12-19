@@ -169,6 +169,25 @@ void SpellEditor::syncScrollRangeToDocument()
 {
     QAbstractTextDocumentLayout* lay = document()->documentLayout();
     if (!lay) return;
+    // A montagem preguiçosa do Qt às vezes se dá por terminada no meio de um documento grande
+    // (bug de 18/12, "o scroll chega no fim, mas o documento não; corta metade"): os parágrafos
+    // dali pra baixo ficam sem linha nenhuma, com altura zero, e o tamanho que ele informa acaba
+    // ali também. Medir o último parágrafo termina o que estiver na fila; se mesmo assim ele não
+    // tiver linhas, acha onde a montagem parou e manda remontar dali até o fim.
+    const QTextBlock last = document()->lastBlock();
+    if (last.isValid() && last.isVisible()) {
+        lay->blockBoundingRect(last);
+        if (last.layout() && last.layout()->lineCount() == 0) {
+            int lo = 0, hi = last.blockNumber();   // o primeiro sem linhas (os montados vêm antes)
+            while (lo < hi) {
+                const int mid = (lo + hi) / 2;
+                const QTextBlock b = document()->findBlockByNumber(mid);
+                if (b.isVisible() && b.layout() && b.layout()->lineCount() == 0) hi = mid; else lo = mid + 1;
+            }
+            const int from = document()->findBlockByNumber(lo).position();
+            document()->markContentsDirty(from, document()->characterCount() - from);
+        }
+    }
     const QSizeF size = lay->documentSize();
     // o QTextEdit refaz a conta da barra quando ouve este sinal (é o mesmo que o
     // layout manda; aqui só é reenviado quando a barra ficou curta)

@@ -710,7 +710,8 @@ void EditorHost::syncEditorToCache() {
         const QString currentChapterHtml = m_cache->has(key)
             ? m_cache->get(key)
             : hydrateFromModel(m_viewMode);
-        toStore = SceneUtils::replaceSceneHtml(currentChapterHtml, m_viewMode.sceneIndex, editorHtml);
+        toStore = SceneUtils::replaceSceneRange(currentChapterHtml, m_viewMode.sceneIndex, m_sceneSpan, editorHtml);
+        m_sceneSpan = SceneUtils::countSceneDelimiters(editorHtml) + 1;
     }
     m_cache->set(key, toStore, /*markDirty=*/true);
     emit contentFlushed(key);
@@ -733,6 +734,7 @@ void EditorHost::loadIntoEditor(const QString& html) {
 void EditorHost::replaceContent(const QString& html) {
     if (!m_editor) return;
     m_loadingContent = true;
+    m_sceneSpan = qMax(1, SceneUtils::countSceneDelimiters(html) + 1);   // o que entrou ocupa isso no capítulo
     auto* doc = m_editor->document();
     const bool undoWas = doc->isUndoRedoEnabled();
     doc->setUndoRedoEnabled(false);

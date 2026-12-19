@@ -1921,27 +1921,27 @@ Profitez-en.</translation>
 <context>
     <name>BookCard</name>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1670"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1772"/>
         <source>Abrir automaticamente</source>
         <translation>Ouvrir automatiquement</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1673"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1775"/>
         <source>Editar projeto</source>
         <translation>Modifier le projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1674"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1776"/>
         <source>Criar capa</source>
         <translation>Créer une couverture</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1676"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1778"/>
         <source>Remover dos recentes</source>
         <translation>Retirer des récents</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1677"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1779"/>
         <source>Excluir projeto</source>
         <translation>Supprimer le projet</translation>
     </message>
@@ -6439,12 +6439,12 @@ Cette action est irréversible.</translation>
 <context>
     <name>DeleteConfirmDialog</name>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1078"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1081"/>
         <source>Excluir projeto</source>
         <translation>Supprimer le projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1088"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1091"/>
         <source>Tem certeza que deseja excluir &quot;%1&quot;?
 
 Pasta: %2
@@ -6457,19 +6457,19 @@ Dossier&#xa0;: %2
 Le projet ira dans la Corbeille (accessible via l&apos;icône de corbeille ci-dessous), d&apos;où il pourra être restauré plus tard.</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1099"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1102"/>
         <source>Cancelar</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1100"/>
-        <location filename="../src/MainMenuDialog.cpp" line="1118"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1103"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1121"/>
         <source>Excluir</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1111"/>
-        <location filename="../src/MainMenuDialog.cpp" line="1120"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1114"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1123"/>
         <source>Excluir (%1)</source>
         <translation>Supprimer (%1)</translation>
     </message>
@@ -7853,7 +7853,7 @@ Le projet ira dans la Corbeille (accessible via l&apos;icône de corbeille ci-de
         <translation>L&apos;ouverture du chapitre a été rétablie. La dernière modification n&apos;a pas pu être conservée.</translation>
     </message>
     <message>
-        <location filename="../src/EditorHostBook.cpp" line="685"/>
+        <location filename="../src/EditorHostBook.cpp" line="715"/>
         <source>Não deu pra abrir o livro inteiro. O capítulo continua aberto como antes.</source>
         <translation>Impossible d&apos;ouvrir le livre entier. Le chapitre reste ouvert comme avant.</translation>
     </message>
@@ -19838,102 +19838,111 @@ En cas de doute, les sections ci-dessous expliquent tout.</translation>
 <context>
     <name>MainMenuDialog</name>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1137"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1140"/>
         <source>Qenna Writer</source>
         <translation>Qenna Writer</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1392"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1282"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1493"/>
         <source>Ver atualizações</source>
         <translation>Voir les nouveautés</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1287"/>
         <source>O que mudou na versão %1</source>
-        <translation type="vanished">Ce qui a changé dans la version %1</translation>
+        <translation>Ce qui a changé dans la version %1</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1324"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1315"/>
         <source>Novo projeto</source>
         <translation>Nouveau projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1326"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1317"/>
         <source>Nova ideia</source>
         <translation>Nouvelle idée</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1327"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1318"/>
         <source>Comece a escrever agora, sem criar um projeto ainda</source>
         <translation>Commencez à écrire tout de suite, sans créer de projet pour l&apos;instant</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1329"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1320"/>
         <source>Carregar pasta</source>
         <translation>Charger un dossier</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1389"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1490"/>
         <source>Mensageiro</source>
         <translation>Messager</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1393"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1494"/>
         <source>Buscar versão nova</source>
         <translation>Chercher une nouvelle version</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1394"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1495"/>
         <source>Sobre</source>
         <translation>À propos</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1395"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1496"/>
         <source>Lixeira</source>
         <translation>Corbeille</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1398"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1329"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1499"/>
         <source>Idioma:</source>
         <translation>Langue&#xa0;:</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1334"/>
         <source>Português (BR)</source>
-        <translation type="vanished">Português (BR)</translation>
+        <translation>Português (BR)</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1335"/>
         <source>English</source>
-        <translation type="vanished">English</translation>
+        <translation>English</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1336"/>
         <source>Español</source>
-        <translation type="vanished">Español</translation>
+        <translation>Español</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1355"/>
         <source>Verificar atualizações</source>
-        <translation type="vanished">Rechercher des mises à jour</translation>
+        <translation>Rechercher des mises à jour</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1366"/>
         <source>Sobre o Qenna Writer</source>
-        <translation type="vanished">À propos de Qenna Writer</translation>
+        <translation>À propos de Qenna Writer</translation>
     </message>
     <message>
+        <location filename="../src/MainMenuDialog.cpp" line="1375"/>
         <source>Lixeira — projetos excluídos</source>
-        <translation type="vanished">Corbeille — projets supprimés</translation>
+        <translation>Corbeille — projets supprimés</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1449"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1551"/>
         <source>Biblioteca</source>
         <translation>Bibliothèque</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1463"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1565"/>
         <source>Estante</source>
         <translation>Étagère</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1484"/>
-        <location filename="../src/MainMenuDialog.cpp" line="1544"/>
-        <location filename="../src/MainMenuDialog.cpp" line="2442"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1586"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1646"/>
+        <location filename="../src/MainMenuDialog.cpp" line="2645"/>
         <source>Trocar a vista da Biblioteca (agora: %1)</source>
         <translation>Changer la vue de la Bibliothèque (actuelle : %1)</translation>
     </message>
@@ -19946,7 +19955,7 @@ En cas de doute, les sections ci-dessous expliquent tout.</translation>
         <translation type="vanished">Rayonnage</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1463"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1565"/>
         <source>Pilha</source>
         <translation>Pile</translation>
     </message>
@@ -19965,12 +19974,12 @@ Cliquez sur «&#xa0;Nouveau projet&#xa0;» pour commencer, ou sur «&#xa0;Charge
         <translation type="vanished">Aucun projet pour l&apos;instant</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1732"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1834"/>
         <source>1 projeto</source>
         <translation>1 projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1732"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1834"/>
         <source>%1 projetos</source>
         <translation>%1 projets</translation>
     </message>
@@ -19983,18 +19992,18 @@ Cliquez sur «&#xa0;Nouveau projet&#xa0;» pour commencer, ou sur «&#xa0;Charge
         <translation type="vanished">Aucune</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1860"/>
-        <location filename="../src/MainMenuDialog.cpp" line="1914"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1983"/>
+        <location filename="../src/MainMenuDialog.cpp" line="2037"/>
         <source>Erro</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1861"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1984"/>
         <source>Não foi possível ler o projeto para edição.</source>
         <translation>Impossible de lire le projet pour le modifier.</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1915"/>
+        <location filename="../src/MainMenuDialog.cpp" line="2038"/>
         <source>Não foi possível salvar as alterações:
 %1</source>
         <translation>Impossible d&apos;enregistrer les modifications&#xa0;:
@@ -20017,27 +20026,27 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation type="vanished">Exécutez &apos;npm run build&apos; dans le dossier mira-cover pour activer le créateur de couvertures en mode développement.</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1462"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1564"/>
         <source>Continuar</source>
         <translation>Continuer</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1462"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1564"/>
         <source>Vitrine</source>
         <translation>Vitrine</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1462"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1564"/>
         <source>Cinema</source>
         <translation>Cinéma</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1463"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1565"/>
         <source>Seu dia</source>
         <translation>Votre journée</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1463"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1565"/>
         <source>Destaque</source>
         <translation>À la une</translation>
     </message>
@@ -20046,27 +20055,27 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation type="vanished">Changer la vue de la Bibliothèque</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1597"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1699"/>
         <source>Capítulo %1</source>
         <translation>Chapitre %1</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1602"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1704"/>
         <source>cap. %1 · %2</source>
         <translation>chap. %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1667"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1769"/>
         <source>Abrir</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="1668"/>
+        <location filename="../src/MainMenuDialog.cpp" line="1770"/>
         <source>Continuar de onde parei</source>
         <translation>Reprendre là où j&apos;en étais</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="2062"/>
+        <location filename="../src/MainMenuDialog.cpp" line="2188"/>
         <source>Cor sólida do tema</source>
         <translation>Couleur unie du thème</translation>
     </message>
@@ -20075,7 +20084,7 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
     <name>MainWindow</name>
     <message>
         <location filename="../src/MainWindow.cpp" line="893"/>
-        <location filename="../src/MainWindow.cpp" line="8325"/>
+        <location filename="../src/MainWindow.cpp" line="8336"/>
         <source>Qenna Writer</source>
         <translation>Qenna Writer</translation>
     </message>
@@ -20191,23 +20200,23 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <location filename="../src/MainWindow.cpp" line="1580"/>
         <location filename="../src/MainWindow.cpp" line="1608"/>
         <location filename="../src/MainWindow.cpp" line="1847"/>
-        <location filename="../src/MainWindow.cpp" line="4553"/>
-        <location filename="../src/MainWindow.cpp" line="5397"/>
-        <location filename="../src/MainWindow.cpp" line="6982"/>
-        <location filename="../src/MainWindow.cpp" line="6983"/>
+        <location filename="../src/MainWindow.cpp" line="4564"/>
+        <location filename="../src/MainWindow.cpp" line="5408"/>
+        <location filename="../src/MainWindow.cpp" line="6993"/>
         <location filename="../src/MainWindow.cpp" line="6994"/>
-        <location filename="../src/MainWindow.cpp" line="7220"/>
-        <location filename="../src/MainWindow.cpp" line="7319"/>
-        <location filename="../src/MainWindow.cpp" line="12930"/>
-        <location filename="../src/MainWindow.cpp" line="12995"/>
-        <location filename="../src/MainWindow.cpp" line="13052"/>
+        <location filename="../src/MainWindow.cpp" line="7005"/>
+        <location filename="../src/MainWindow.cpp" line="7231"/>
+        <location filename="../src/MainWindow.cpp" line="7330"/>
+        <location filename="../src/MainWindow.cpp" line="12941"/>
+        <location filename="../src/MainWindow.cpp" line="13006"/>
+        <location filename="../src/MainWindow.cpp" line="13063"/>
         <source>Cena %1</source>
         <translation>Scène %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="1615"/>
         <location filename="../src/MainWindow.cpp" line="3587"/>
-        <location filename="../src/MainWindow.cpp" line="10177"/>
+        <location filename="../src/MainWindow.cpp" line="10188"/>
         <source>(item sem título)</source>
         <translation>(élément sans titre)</translation>
     </message>
@@ -20217,11 +20226,11 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation>Nouvelle scène créée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7221"/>
-        <location filename="../src/MainWindow.cpp" line="7320"/>
-        <location filename="../src/MainWindow.cpp" line="12931"/>
-        <location filename="../src/MainWindow.cpp" line="12996"/>
-        <location filename="../src/MainWindow.cpp" line="13053"/>
+        <location filename="../src/MainWindow.cpp" line="7232"/>
+        <location filename="../src/MainWindow.cpp" line="7331"/>
+        <location filename="../src/MainWindow.cpp" line="12942"/>
+        <location filename="../src/MainWindow.cpp" line="13007"/>
+        <location filename="../src/MainWindow.cpp" line="13064"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
@@ -20268,24 +20277,24 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2813"/>
-        <location filename="../src/MainWindow.cpp" line="8312"/>
+        <location filename="../src/MainWindow.cpp" line="8323"/>
         <source>Lembrete</source>
         <translation>Rappel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8699"/>
+        <location filename="../src/MainWindow.cpp" line="8710"/>
         <source>Backup automático</source>
         <translation>Sauvegarde automatique</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8696"/>
+        <location filename="../src/MainWindow.cpp" line="8707"/>
         <source>Projeto salvo em:
 %1</source>
         <translation>Projet enregistré dans&#xa0;:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8710"/>
+        <location filename="../src/MainWindow.cpp" line="8721"/>
         <source>Backup automático falhou</source>
         <translation>Échec de la sauvegarde automatique</translation>
     </message>
@@ -20313,21 +20322,21 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3038"/>
-        <location filename="../src/MainWindow.cpp" line="4391"/>
+        <location filename="../src/MainWindow.cpp" line="4402"/>
         <source>Nenhum manuscrito</source>
         <translation>Aucun manuscrit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3039"/>
-        <location filename="../src/MainWindow.cpp" line="4392"/>
+        <location filename="../src/MainWindow.cpp" line="4403"/>
         <source>Você precisa criar um manuscrito antes de adicionar capítulos. Vamos criar um agora.</source>
         <translation>Vous devez créer un manuscrit avant d&apos;ajouter des chapitres. Créons-en un maintenant.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2954"/>
-        <location filename="../src/MainWindow.cpp" line="3797"/>
-        <location filename="../src/MainWindow.cpp" line="9426"/>
-        <location filename="../src/MainWindow.cpp" line="9458"/>
+        <location filename="../src/MainWindow.cpp" line="3798"/>
+        <location filename="../src/MainWindow.cpp" line="9437"/>
+        <location filename="../src/MainWindow.cpp" line="9469"/>
         <source>Erro ao abrir</source>
         <translation>Erreur d&apos;ouverture</translation>
     </message>
@@ -20348,69 +20357,69 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2955"/>
-        <location filename="../src/MainWindow.cpp" line="3798"/>
-        <location filename="../src/MainWindow.cpp" line="9427"/>
-        <location filename="../src/MainWindow.cpp" line="9459"/>
+        <location filename="../src/MainWindow.cpp" line="3799"/>
+        <location filename="../src/MainWindow.cpp" line="9438"/>
+        <location filename="../src/MainWindow.cpp" line="9470"/>
         <source>Não foi possível abrir o projeto:
 %1</source>
         <translation>Impossible d&apos;ouvrir le projet&#xa0;:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4441"/>
-        <location filename="../src/MainWindow.cpp" line="4457"/>
-        <location filename="../src/MainWindow.cpp" line="4533"/>
-        <location filename="../src/MainWindow.cpp" line="4935"/>
-        <location filename="../src/MainWindow.cpp" line="4957"/>
-        <location filename="../src/MainWindow.cpp" line="4964"/>
+        <location filename="../src/MainWindow.cpp" line="4452"/>
+        <location filename="../src/MainWindow.cpp" line="4468"/>
+        <location filename="../src/MainWindow.cpp" line="4544"/>
+        <location filename="../src/MainWindow.cpp" line="4946"/>
+        <location filename="../src/MainWindow.cpp" line="4968"/>
+        <location filename="../src/MainWindow.cpp" line="4975"/>
         <source>(sem título)</source>
         <translation>(sans titre)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4458"/>
+        <location filename="../src/MainWindow.cpp" line="4469"/>
         <source>Excluir manuscrito</source>
         <translation>Supprimer le manuscrit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4459"/>
+        <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Excluir &quot;%1&quot;? Todos os capítulos serão removidos. Esta ação não pode ser desfeita.</source>
         <translation>Supprimer «&#xa0;%1&#xa0;»&#xa0;? Tous les chapitres seront retirés. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4534"/>
+        <location filename="../src/MainWindow.cpp" line="4545"/>
         <source>Excluir capítulo</source>
         <translation>Supprimer le chapitre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4535"/>
+        <location filename="../src/MainWindow.cpp" line="4546"/>
         <source>Excluir &quot;%1&quot;? O texto do capítulo será removido. Esta ação não pode ser desfeita.</source>
         <translation>Supprimer «&#xa0;%1&#xa0;»&#xa0;? Le texte du chapitre sera retiré. Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4591"/>
-        <location filename="../src/MainWindow.cpp" line="4595"/>
+        <location filename="../src/MainWindow.cpp" line="4602"/>
+        <location filename="../src/MainWindow.cpp" line="4606"/>
         <source>Excluir cena</source>
         <translation>Supprimer la scène</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4592"/>
+        <location filename="../src/MainWindow.cpp" line="4603"/>
         <source>Não dá pra excluir a única cena de um capítulo. Apague o texto manualmente se quiser limpar.</source>
         <translation>Impossible de supprimer la seule scène d&apos;un chapitre. Effacez le texte manuellement si vous voulez la vider.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4596"/>
+        <location filename="../src/MainWindow.cpp" line="4607"/>
         <source>Excluir esta cena? O texto da cena será removido.</source>
         <translation>Supprimer cette scène&#xa0;? Le texte de la scène sera retiré.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4637"/>
-        <location filename="../src/MainWindow.cpp" line="12390"/>
+        <location filename="../src/MainWindow.cpp" line="4648"/>
+        <location filename="../src/MainWindow.cpp" line="12401"/>
         <source>Mover cena</source>
         <translation>Déplacer la scène</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4638"/>
-        <location filename="../src/MainWindow.cpp" line="12391"/>
+        <location filename="../src/MainWindow.cpp" line="4649"/>
+        <location filename="../src/MainWindow.cpp" line="12402"/>
         <source>Não dá pra mover a única cena de um capítulo. O capítulo ficaria sem texto.</source>
         <translation>Impossible de déplacer l&apos;unique scène d&apos;un chapitre : le chapitre se retrouverait sans texte.</translation>
     </message>
@@ -20423,7 +20432,7 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation type="vanished">Nom de l&apos;élément&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4748"/>
+        <location filename="../src/MainWindow.cpp" line="4759"/>
         <source>Nova pasta</source>
         <translation>Nouveau dossier</translation>
     </message>
@@ -20432,7 +20441,7 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation type="vanished">Nom du dossier&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4868"/>
+        <location filename="../src/MainWindow.cpp" line="4879"/>
         <source>Adicionar elemento</source>
         <translation>Ajouter un élément</translation>
     </message>
@@ -20449,101 +20458,101 @@ Voulez-vous l&apos;installer maintenant&#xa0;? (rapide, sans connexion Internet)
         <translation type="vanished">Supprimer «&#xa0;%1&#xa0;» du tiroir&#xa0;? Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5027"/>
+        <location filename="../src/MainWindow.cpp" line="5038"/>
         <source>Editar gaveta…</source>
         <translation>Modifier le tiroir…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5039"/>
-        <location filename="../src/MainWindow.cpp" line="5044"/>
-        <location filename="../src/MainWindow.cpp" line="5049"/>
+        <location filename="../src/MainWindow.cpp" line="5050"/>
+        <location filename="../src/MainWindow.cpp" line="5055"/>
+        <location filename="../src/MainWindow.cpp" line="5060"/>
         <source>Excluir gaveta</source>
         <translation>Supprimer le tiroir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5045"/>
+        <location filename="../src/MainWindow.cpp" line="5056"/>
         <source>Esta gaveta não está vazia. Esvazie os itens e pastas antes de excluí-la.</source>
         <translation>Ce tiroir n&apos;est pas vide. Videz ses éléments et dossiers avant de le supprimer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5048"/>
-        <location filename="../src/MainWindow.cpp" line="12052"/>
-        <location filename="../src/MainWindow.cpp" line="12954"/>
-        <location filename="../src/MainWindow.cpp" line="13787"/>
+        <location filename="../src/MainWindow.cpp" line="5059"/>
+        <location filename="../src/MainWindow.cpp" line="12063"/>
+        <location filename="../src/MainWindow.cpp" line="12965"/>
+        <location filename="../src/MainWindow.cpp" line="13798"/>
         <source>(sem nome)</source>
         <translation>(sans nom)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5050"/>
+        <location filename="../src/MainWindow.cpp" line="5061"/>
         <source>Excluir a gaveta &quot;%1&quot;?</source>
         <translation>Supprimer le tiroir «&#xa0;%1&#xa0;»&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5232"/>
+        <location filename="../src/MainWindow.cpp" line="5243"/>
         <source>Selecione um trecho do texto primeiro.</source>
         <translation>Sélectionnez d&apos;abord un passage du texte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6435"/>
+        <location filename="../src/MainWindow.cpp" line="6446"/>
         <source>%1 advérbios em -mente neste trecho</source>
         <translation>%1 adverbes en -ment dans ce passage</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6438"/>
+        <location filename="../src/MainWindow.cpp" line="6449"/>
         <source>repete &quot;%1&quot;, %2 palavras atrás</source>
         <translation>répète «&#xa0;%1&#xa0;», %2 mots plus tôt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6477"/>
+        <location filename="../src/MainWindow.cpp" line="6488"/>
         <source>Parágrafo longo (%1 palavras). Considere dividir.</source>
         <translation>Paragraphe long (%1 mots). Pensez à le diviser.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6523"/>
+        <location filename="../src/MainWindow.cpp" line="6534"/>
         <source>Esta voz não marca palavra por palavra — o realce acompanha a frase.</source>
         <translation>Cette voix ne suit pas mot à mot — la surbrillance accompagne la phrase.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6552"/>
+        <location filename="../src/MainWindow.cpp" line="6563"/>
         <source>Selecionar imagem</source>
         <translation>Sélectionner une image</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6554"/>
+        <location filename="../src/MainWindow.cpp" line="6565"/>
         <source>Imagens (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.gif *.bmp *.webp)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6562"/>
-        <location filename="../src/MainWindow.cpp" line="6580"/>
-        <location filename="../src/MainWindow.cpp" line="8029"/>
-        <location filename="../src/MainWindow.cpp" line="8038"/>
-        <location filename="../src/MainWindow.cpp" line="8081"/>
+        <location filename="../src/MainWindow.cpp" line="6573"/>
+        <location filename="../src/MainWindow.cpp" line="6591"/>
+        <location filename="../src/MainWindow.cpp" line="8040"/>
+        <location filename="../src/MainWindow.cpp" line="8049"/>
+        <location filename="../src/MainWindow.cpp" line="8092"/>
         <source>Inserir imagem</source>
         <translation>Insérer une image</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6581"/>
+        <location filename="../src/MainWindow.cpp" line="6592"/>
         <source>Não foi possível salvar a imagem recortada. A imagem original será inserida sem o recorte.</source>
         <translation>Impossible d&apos;enregistrer l&apos;image rognée. L&apos;image originale sera insérée sans le rognage.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6660"/>
+        <location filename="../src/MainWindow.cpp" line="6671"/>
         <source>Descartar rascunho?</source>
         <translation>Abandonner le brouillon&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6661"/>
+        <location filename="../src/MainWindow.cpp" line="6672"/>
         <source>Você tem uma ideia não salva. Se sair agora, o texto será perdido. Descartar mesmo assim?</source>
         <translation>Vous avez une idée non enregistrée. Si vous quittez maintenant, le texte sera perdu. L&apos;abandonner quand même&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6679"/>
+        <location filename="../src/MainWindow.cpp" line="6690"/>
         <source>Salvar projeto</source>
         <translation>Enregistrer le projet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6680"/>
+        <location filename="../src/MainWindow.cpp" line="6691"/>
         <source>Falha ao salvar o projeto:
 %1
 
@@ -20558,27 +20567,27 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Détecter la présence par scène dans tous les chapitres</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7047"/>
+        <location filename="../src/MainWindow.cpp" line="7058"/>
         <source>Escaneando… (%1/%2)</source>
         <translation>Analyse… (%1/%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7593"/>
+        <location filename="../src/MainWindow.cpp" line="7604"/>
         <source>Escaneando diálogos… (%1/%2 capítulos)</source>
         <translation>Analyse des dialogues… (%1/%2 chapitres)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8313"/>
+        <location filename="../src/MainWindow.cpp" line="8324"/>
         <source>Lembretes (%1)</source>
         <translation>Rappels (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8317"/>
+        <location filename="../src/MainWindow.cpp" line="8328"/>
         <source>+ %1 mais</source>
         <translation>+ %1 de plus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8325"/>
+        <location filename="../src/MainWindow.cpp" line="8336"/>
         <source>Qenna Writer — %1</source>
         <translation>Qenna Writer — %1</translation>
     </message>
@@ -20587,39 +20596,39 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Modifications non enregistrées</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8343"/>
+        <location filename="../src/MainWindow.cpp" line="8354"/>
         <source>Você tem uma ideia não salva. Salvar antes de continuar?</source>
         <translation>Vous avez une idée non enregistrée. L&apos;enregistrer avant de continuer&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8344"/>
+        <location filename="../src/MainWindow.cpp" line="8355"/>
         <source>Há alterações no projeto atual. Salvar antes de continuar?</source>
         <translation>Le projet actuel contient des modifications. Les enregistrer avant de continuer&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8364"/>
+        <location filename="../src/MainWindow.cpp" line="8375"/>
         <source>Caminho do projeto vazio.</source>
         <translation>Chemin du projet vide.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8368"/>
+        <location filename="../src/MainWindow.cpp" line="8379"/>
         <source>Pasta do projeto não existe: %1</source>
         <translation>Le dossier du projet n&apos;existe pas&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8374"/>
+        <location filename="../src/MainWindow.cpp" line="8385"/>
         <source>Esta pasta é %1, não um projeto — abri-la aqui criaria arquivos do Qenna Writer dentro dela e depois excluí-la apagaria tudo que já existe lá. Escolha (ou crie) uma subpasta dedicada ao projeto.</source>
         <translation>Ce dossier est %1, pas un projet — l&apos;ouvrir ici créerait des fichiers de Qenna Writer à l&apos;intérieur, et le supprimer ensuite effacerait tout ce qu&apos;il contient déjà. Choisissez (ou créez) un sous-dossier dédié au projet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8462"/>
+        <location filename="../src/MainWindow.cpp" line="8473"/>
         <source>Carregando…</source>
         <translation>Chargement…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8743"/>
-        <location filename="../src/MainWindow.cpp" line="8929"/>
-        <location filename="../src/MainWindow.cpp" line="12064"/>
+        <location filename="../src/MainWindow.cpp" line="8754"/>
+        <location filename="../src/MainWindow.cpp" line="8940"/>
+        <location filename="../src/MainWindow.cpp" line="12075"/>
         <source>Cancelar</source>
         <translation>Annuler</translation>
     </message>
@@ -20632,57 +20641,57 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Installer le Cover Creator (%1)&#xa0;?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8976"/>
+        <location filename="../src/MainWindow.cpp" line="8987"/>
         <source>A atualização pra %1 não terminou</source>
         <translation>La mise à jour vers %1 ne s&apos;est pas terminée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8977"/>
+        <location filename="../src/MainWindow.cpp" line="8988"/>
         <source>Nova versão disponível: %1</source>
         <translation>Nouvelle version disponible&#xa0;: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9014"/>
+        <location filename="../src/MainWindow.cpp" line="9025"/>
         <source>Baixar e instalar</source>
         <translation>Télécharger et installer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9013"/>
+        <location filename="../src/MainWindow.cpp" line="9024"/>
         <source>Concluir instalação</source>
         <translation>Terminer l&apos;installation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9013"/>
+        <location filename="../src/MainWindow.cpp" line="9024"/>
         <source>Baixar e concluir</source>
         <translation>Télécharger et terminer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9014"/>
+        <location filename="../src/MainWindow.cpp" line="9025"/>
         <source>Instalar</source>
         <translation>Installer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9053"/>
+        <location filename="../src/MainWindow.cpp" line="9064"/>
         <source>Tentar novamente</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9103"/>
+        <location filename="../src/MainWindow.cpp" line="9114"/>
         <source>Baixando…</source>
         <translation>Téléchargement…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9126"/>
+        <location filename="../src/MainWindow.cpp" line="9137"/>
         <source>Não foi possível salvar o instalador no disco.</source>
         <translation>Impossible d&apos;enregistrer le programme d&apos;installation sur le disque.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9172"/>
+        <location filename="../src/MainWindow.cpp" line="9183"/>
         <source>arquivo incompleto (conexão interrompida).</source>
         <translation>fichier incomplet (connexion interrompue).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9173"/>
+        <location filename="../src/MainWindow.cpp" line="9184"/>
         <source>Falha ao baixar atualização: %1</source>
         <translation>Échec du téléchargement de la mise à jour&#xa0;: %1</translation>
     </message>
@@ -20695,7 +20704,7 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Vous pouvez maintenant utiliser le bouton «&#xa0;Créer une couverture&#xa0;» du Menu principal.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9201"/>
+        <location filename="../src/MainWindow.cpp" line="9212"/>
         <source>Não consegui salvar o projeto antes de atualizar: %1</source>
         <translation>Impossible d&apos;enregistrer le projet avant la mise à jour : %1</translation>
     </message>
@@ -20708,44 +20717,44 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Impossible de télécharger le Cover Creator pour le moment. Vérifiez votre connexion Internet et réessayez via le bouton «&#xa0;Créer une couverture&#xa0;».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9395"/>
+        <location filename="../src/MainWindow.cpp" line="9406"/>
         <source>Abertura automática ativada</source>
         <translation>Ouverture automatique activée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9396"/>
+        <location filename="../src/MainWindow.cpp" line="9407"/>
         <source>O app agora sempre abrirá esse projeto de forma automática. Caso queira desabilitar isso depois, basta desmarcar essa opção.</source>
         <translation>L&apos;application ouvrira désormais toujours ce projet automatiquement. Pour désactiver cela plus tard, il suffit de décocher cette option.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9420"/>
+        <location filename="../src/MainWindow.cpp" line="9431"/>
         <source>Abrir projeto</source>
         <translation>Ouvrir un projet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9495"/>
+        <location filename="../src/MainWindow.cpp" line="9506"/>
         <source>Não é possível excluir</source>
         <translation>Suppression impossible</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9496"/>
+        <location filename="../src/MainWindow.cpp" line="9507"/>
         <source>Este é o projeto aberto no momento. Feche-o antes de excluí-lo.</source>
         <translation>C&apos;est le projet actuellement ouvert. Fermez-le avant de le supprimer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9501"/>
+        <location filename="../src/MainWindow.cpp" line="9512"/>
         <source>Erro ao excluir</source>
         <translation>Erreur de suppression</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9502"/>
+        <location filename="../src/MainWindow.cpp" line="9513"/>
         <source>Não foi possível mover o projeto para a lixeira.
 %1</source>
         <translation>Impossible de déplacer le projet dans la corbeille.
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9525"/>
+        <location filename="../src/MainWindow.cpp" line="9536"/>
         <source>Tudo atualizado</source>
         <translation>Tout est à jour</translation>
     </message>
@@ -20754,127 +20763,127 @@ Fermer quand même&#xa0;?</translation>
         <translation type="vanished">Qenna Writer et le Cover Creator sont à jour.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9884"/>
-        <location filename="../src/MainWindow.cpp" line="10039"/>
+        <location filename="../src/MainWindow.cpp" line="9895"/>
+        <location filename="../src/MainWindow.cpp" line="10050"/>
         <source>Pasta já existe</source>
         <translation>Le dossier existe déjà</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9885"/>
-        <location filename="../src/MainWindow.cpp" line="10040"/>
+        <location filename="../src/MainWindow.cpp" line="9896"/>
+        <location filename="../src/MainWindow.cpp" line="10051"/>
         <source>A pasta &apos;%1&apos; já existe e não está vazia. Usar mesmo assim?
 Conteúdo existente pode ser sobrescrito.</source>
         <translation>Le dossier &apos;%1&apos; existe déjà et n&apos;est pas vide. L&apos;utiliser quand même&#xa0;?
 Le contenu existant pourrait être écrasé.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9893"/>
-        <location filename="../src/MainWindow.cpp" line="9928"/>
-        <location filename="../src/MainWindow.cpp" line="10048"/>
-        <location filename="../src/MainWindow.cpp" line="10089"/>
+        <location filename="../src/MainWindow.cpp" line="9904"/>
+        <location filename="../src/MainWindow.cpp" line="9939"/>
+        <location filename="../src/MainWindow.cpp" line="10059"/>
+        <location filename="../src/MainWindow.cpp" line="10100"/>
         <source>Erro</source>
         <translation>Erreur</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9894"/>
-        <location filename="../src/MainWindow.cpp" line="10049"/>
+        <location filename="../src/MainWindow.cpp" line="9905"/>
+        <location filename="../src/MainWindow.cpp" line="10060"/>
         <source>Falha ao criar o projeto:
 %1</source>
         <translation>Échec de la création du projet&#xa0;:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9929"/>
+        <location filename="../src/MainWindow.cpp" line="9940"/>
         <source>Projeto criado, mas falha ao salvar índice inicial:
 %1</source>
         <translation>Projet créé, mais l&apos;enregistrement de l&apos;index initial a échoué&#xa0;:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10090"/>
+        <location filename="../src/MainWindow.cpp" line="10101"/>
         <source>Projeto criado, mas falha ao salvar o conteúdo:
 %1</source>
         <translation>Projet créé, mais l&apos;enregistrement du contenu a échoué&#xa0;:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10275"/>
+        <location filename="../src/MainWindow.cpp" line="10286"/>
         <source>Voltando para</source>
         <translation>Retour à</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10275"/>
+        <location filename="../src/MainWindow.cpp" line="10286"/>
         <source>Avançando para</source>
         <translation>Passage à</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10530"/>
+        <location filename="../src/MainWindow.cpp" line="10541"/>
         <source>Nunca fez backup deste projeto.</source>
         <translation>Aucune sauvegarde de ce projet pour l&apos;instant.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10532"/>
+        <location filename="../src/MainWindow.cpp" line="10543"/>
         <source>Último backup: agora mesmo.</source>
         <translation>Dernière sauvegarde&#xa0;: à l&apos;instant.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10533"/>
+        <location filename="../src/MainWindow.cpp" line="10544"/>
         <source>Último backup: há %1 min.</source>
         <translation>Dernière sauvegarde&#xa0;: il y a %1 min.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10535"/>
+        <location filename="../src/MainWindow.cpp" line="10546"/>
         <source>Último backup: há %1h.</source>
         <translation>Dernière sauvegarde&#xa0;: il y a %1 h.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10537"/>
+        <location filename="../src/MainWindow.cpp" line="10548"/>
         <source>Último backup: há %1 dia(s).</source>
         <translation>Dernière sauvegarde&#xa0;: il y a %1 jour(s).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10926"/>
+        <location filename="../src/MainWindow.cpp" line="10937"/>
         <source>Escolha uma pasta</source>
         <translation>Choisissez un dossier</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10927"/>
+        <location filename="../src/MainWindow.cpp" line="10938"/>
         <source>Escolha primeiro uma pasta de destino para o backup.</source>
         <translation>Choisissez d&apos;abord un dossier de destination pour la sauvegarde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8701"/>
+        <location filename="../src/MainWindow.cpp" line="8712"/>
         <source>Backup concluído</source>
         <translation>Sauvegarde terminée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8712"/>
+        <location filename="../src/MainWindow.cpp" line="8723"/>
         <source>Erro ao fazer backup</source>
         <translation>Erreur de sauvegarde</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11039"/>
+        <location filename="../src/MainWindow.cpp" line="11050"/>
         <source>Bíblia do universo exportada</source>
         <translation>Bible de l&apos;univers exportée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11011"/>
-        <location filename="../src/MainWindow.cpp" line="11041"/>
+        <location filename="../src/MainWindow.cpp" line="11022"/>
+        <location filename="../src/MainWindow.cpp" line="11052"/>
         <source>Exportar</source>
         <translation>Exporter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10994"/>
+        <location filename="../src/MainWindow.cpp" line="11005"/>
         <source>Exportado com sucesso</source>
         <translation>Exporté avec succès</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13714"/>
+        <location filename="../src/MainWindow.cpp" line="13725"/>
         <source>Salvar “%1” em</source>
         <translation>Enregistrer « %1 » dans</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13787"/>
+        <location filename="../src/MainWindow.cpp" line="13798"/>
         <source>✓ Salvo em %1</source>
         <translation>✓ Enregistré dans %1</translation>
     </message>
@@ -20887,37 +20896,37 @@ Le contenu existant pourrait être écrasé.</translation>
         <translation type="vanished">Chargement de la zone Thèmes…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11861"/>
-        <location filename="../src/MainWindow.cpp" line="11904"/>
+        <location filename="../src/MainWindow.cpp" line="11872"/>
+        <location filename="../src/MainWindow.cpp" line="11915"/>
         <source>Excluir vínculo</source>
         <translation>Supprimer le lien</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11862"/>
-        <location filename="../src/MainWindow.cpp" line="11905"/>
+        <location filename="../src/MainWindow.cpp" line="11873"/>
+        <location filename="../src/MainWindow.cpp" line="11916"/>
         <source>Excluir este vínculo? Esta ação não pode ser desfeita.</source>
         <translation>Supprimer ce lien&#xa0;? Cette action est irréversible.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12032"/>
+        <location filename="../src/MainWindow.cpp" line="12043"/>
         <source>Documento do vínculo</source>
         <translation>Document du lien</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12040"/>
+        <location filename="../src/MainWindow.cpp" line="12051"/>
         <source>Nome do documento:</source>
         <translation>Nom du document&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12046"/>
+        <location filename="../src/MainWindow.cpp" line="12057"/>
         <source>Gaveta de destino:</source>
         <translation>Tiroir de destination&#xa0;:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="1485"/>
-        <location filename="../src/MainWindow.cpp" line="4725"/>
-        <location filename="../src/MainWindow.cpp" line="4749"/>
-        <location filename="../src/MainWindow.cpp" line="12065"/>
+        <location filename="../src/MainWindow.cpp" line="4736"/>
+        <location filename="../src/MainWindow.cpp" line="4760"/>
+        <location filename="../src/MainWindow.cpp" line="12076"/>
         <source>Criar</source>
         <translation>Créer</translation>
     </message>
@@ -20990,90 +20999,90 @@ Le contenu existant pourrait être écrasé.</translation>
         <translation>« %1 » est fermée.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3901"/>
+        <location filename="../src/MainWindow.cpp" line="3902"/>
         <location filename="../src/MainWindowToolTips.cpp" line="262"/>
         <source>Criador de Mundos</source>
         <translation>Créateur de Mondes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3908"/>
+        <location filename="../src/MainWindow.cpp" line="3909"/>
         <source>Lugar · %1</source>
         <translation>Lieu · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3924"/>
+        <location filename="../src/MainWindow.cpp" line="3925"/>
         <source>Sistema · %1</source>
         <translation>Système · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3942"/>
+        <location filename="../src/MainWindow.cpp" line="3943"/>
         <source>Memória · Pensário</source>
         <translation>Souvenir · Pensarium</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4306"/>
+        <location filename="../src/MainWindow.cpp" line="4307"/>
         <source>Abrindo o livro inteiro…</source>
         <translation>Ouverture du livre entier…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4377"/>
+        <location filename="../src/MainWindow.cpp" line="4388"/>
         <source>Abra um capítulo e ponha o cursor onde a cena nova começa.</source>
         <translation>Ouvrez un chapitre et placez le curseur là où commence la nouvelle scène.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4724"/>
+        <location filename="../src/MainWindow.cpp" line="4735"/>
         <source>Novo documento</source>
         <translation>Nouveau document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4724"/>
+        <location filename="../src/MainWindow.cpp" line="4735"/>
         <source>Nome do documento</source>
         <translation>Nom du document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4748"/>
+        <location filename="../src/MainWindow.cpp" line="4759"/>
         <source>Nome da pasta</source>
         <translation>Nom du dossier</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4868"/>
+        <location filename="../src/MainWindow.cpp" line="4879"/>
         <source>Adicionar</source>
         <translation>Ajouter</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4946"/>
+        <location filename="../src/MainWindow.cpp" line="4957"/>
         <source>&quot;%1&quot; foi pra lixeira.</source>
         <translation>« %1 » est allé à la corbeille.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4957"/>
+        <location filename="../src/MainWindow.cpp" line="4968"/>
         <source>&quot;%1&quot; voltou pra gaveta.</source>
         <translation>« %1 » est revenu dans le tiroir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4965"/>
+        <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Excluir de vez</source>
         <translation>Supprimer définitivement</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4966"/>
+        <location filename="../src/MainWindow.cpp" line="4977"/>
         <source>Excluir &quot;%1&quot; de vez? Esse é o único jeito de algo sumir de verdade: o texto, a ficha e os vínculos não voltam mais.</source>
         <translation>Supprimer « %1 » définitivement ? C&apos;est le seul moyen de faire vraiment disparaître quelque chose : le texte, la fiche et les liens ne reviendront plus.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5760"/>
+        <location filename="../src/MainWindow.cpp" line="5771"/>
         <source>Sequência %1</source>
         <translation>Séquence %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6555"/>
+        <location filename="../src/MainWindow.cpp" line="6566"/>
         <source>Todos os arquivos (*)</source>
         <translation>Tous les fichiers (*)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="6563"/>
-        <location filename="../src/MainWindow.cpp" line="8039"/>
-        <location filename="../src/MainWindow.cpp" line="8082"/>
+        <location filename="../src/MainWindow.cpp" line="6574"/>
+        <location filename="../src/MainWindow.cpp" line="8050"/>
+        <location filename="../src/MainWindow.cpp" line="8093"/>
         <source>O Qenna não conseguiu abrir:
 
 %1</source>
@@ -21082,107 +21091,107 @@ Le contenu existant pourrait être écrasé.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7038"/>
+        <location filename="../src/MainWindow.cpp" line="7049"/>
         <source>Rodar</source>
         <translation>Lancer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7424"/>
+        <location filename="../src/MainWindow.cpp" line="7435"/>
         <source>Figurante</source>
         <translation>Figurant</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7425"/>
+        <location filename="../src/MainWindow.cpp" line="7436"/>
         <source>Sempre que o texto disser &quot;%1&quot;, quem fala é %2?</source>
         <translation>Chaque fois que le texte dit « %1 », est-ce %2 qui parle ?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7426"/>
+        <location filename="../src/MainWindow.cpp" line="7437"/>
         <source>&quot;%1&quot; vira apelido de %2, e as outras falas com essa tag se resolvem sozinhas.</source>
         <translation>« %1 » devient un alias de %2, et les autres répliques avec cette incise se règlent toutes seules.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7428"/>
+        <location filename="../src/MainWindow.cpp" line="7439"/>
         <source>Sim, é %1</source>
         <translation>Oui, c&apos;est %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7477"/>
+        <location filename="../src/MainWindow.cpp" line="7488"/>
         <source>Conhecendo o elenco… (%1/%2 capítulos)</source>
         <translation>Découverte de la distribution… (%1/%2 chapitres)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7495"/>
+        <location filename="../src/MainWindow.cpp" line="7506"/>
         <source>%1 · capítulo que não existe mais</source>
         <translation>%1 · chapitre qui n&apos;existe plus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7540"/>
+        <location filename="../src/MainWindow.cpp" line="7551"/>
         <source>Fechar</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7597"/>
+        <location filename="../src/MainWindow.cpp" line="7608"/>
         <source>&lt;span style=&apos;color:%1&apos;&gt;+%2 novas&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 trocaram de locutor&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 saíram&lt;/span&gt;</source>
         <translation>&lt;span style=&apos;color:%1&apos;&gt;+%2 nouvelles&lt;/span&gt; · &lt;span style=&apos;color:%3&apos;&gt;%4 ont changé de locuteur&lt;/span&gt; · &lt;span style=&apos;color:%5&apos;&gt;−%6 retirées&lt;/span&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7630"/>
+        <location filename="../src/MainWindow.cpp" line="7641"/>
         <source>Personagem</source>
         <translation>Personnage</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7631"/>
+        <location filename="../src/MainWindow.cpp" line="7642"/>
         <source>%1 (provável)</source>
         <translation>%1 (probable)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7633"/>
+        <location filename="../src/MainWindow.cpp" line="7644"/>
         <source>%1 (figurante)</source>
         <translation>%1 (figurant)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7634"/>
+        <location filename="../src/MainWindow.cpp" line="7645"/>
         <source>sem locutor</source>
         <translation>sans locuteur</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7688"/>
+        <location filename="../src/MainWindow.cpp" line="7699"/>
         <source>%1 → %2</source>
         <translation>%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7703"/>
+        <location filename="../src/MainWindow.cpp" line="7714"/>
         <source>%1 · versão antiga de uma fala editada</source>
         <translation>%1 · ancienne version d&apos;une réplique modifiée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7704"/>
+        <location filename="../src/MainWindow.cpp" line="7715"/>
         <source>%1 · saiu do texto</source>
         <translation>%1 · n&apos;est plus dans le texte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7712"/>
+        <location filename="../src/MainWindow.cpp" line="7723"/>
         <source>Pronto: %1 de %1 capítulos lidos</source>
         <translation>Terminé : %1 sur %1 chapitres lus</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7715"/>
+        <location filename="../src/MainWindow.cpp" line="7726"/>
         <source>Nada mudou: as falas salvas já batiam com o texto.</source>
         <translation>Rien n&apos;a changé : les répliques enregistrées correspondaient déjà au texte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8030"/>
+        <location filename="../src/MainWindow.cpp" line="8041"/>
         <source>Não foi possível salvar a imagem colada.</source>
         <translation>Impossible d’enregistrer l’image collée.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8400"/>
+        <location filename="../src/MainWindow.cpp" line="8411"/>
         <source>O arquivo project.mira.json sumiu da pasta do projeto.</source>
         <translation>Le fichier project.mira.json a disparu du dossier du projet.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8423"/>
+        <location filename="../src/MainWindow.cpp" line="8434"/>
         <source>O Qenna não conseguiu ler o índice deste projeto (project.mira.json) e não mexeu em nada. Se o computador acabou de ligar, espere um pouco e tente de novo. Se continuar, restaure o índice de um backup do projeto.
 
 %1</source>
@@ -21191,12 +21200,12 @@ Le contenu existant pourrait être écrasé.</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8433"/>
+        <location filename="../src/MainWindow.cpp" line="8444"/>
         <source>O índice deste projeto (project.mira.json) tinha sumido da pasta. O Qenna abriu a cópia da gravação anterior, de %1: o texto dos capítulos não é afetado, mas uma mudança feita nos últimos instantes pode não estar aí.</source>
         <translation>L&apos;index de ce projet (project.mira.json) avait disparu du dossier. Qenna a ouvert la copie de l&apos;enregistrement précédent, du %1 : le texte des chapitres n&apos;est pas touché, mais une modification faite dans les derniers instants peut manquer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8436"/>
+        <location filename="../src/MainWindow.cpp" line="8447"/>
         <source>O índice deste projeto estava ilegível (isso acontece quando a luz cai ou o computador desliga no meio de uma gravação). O Qenna abriu a cópia da gravação anterior, de %1: o texto dos capítulos não é afetado, mas uma mudança feita nos últimos instantes antes do problema pode não estar aí.
 
 O arquivo ilegível foi guardado na pasta do projeto como %2.</source>
@@ -21205,254 +21214,254 @@ O arquivo ilegível foi guardado na pasta do projeto como %2.</source>
 Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8486"/>
+        <location filename="../src/MainWindow.cpp" line="8497"/>
         <source>O arquivo das fichas (elements.json) não abriu. Para não apagar nada, o Qenna não vai gravar mudanças nas fichas até você reabrir o projeto. Se ele estiver numa pasta de nuvem ou o antivírus estiver segurando o arquivo, feche o Qenna, espere um pouco e abra de novo.</source>
         <translation>Le fichier des fiches (elements.json) ne s&apos;est pas ouvert. Pour ne rien effacer, Qenna n&apos;enregistrera pas les modifications des fiches tant que vous n&apos;aurez pas rouvert le projet. S&apos;il se trouve dans un dossier cloud ou si l&apos;antivirus bloque le fichier, fermez Qenna, attendez un peu et rouvrez-le.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8493"/>
+        <location filename="../src/MainWindow.cpp" line="8504"/>
         <source>O arquivo das falas detectadas (dialogs.json) não abriu. As correções de falas não serão gravadas até você reabrir o projeto, para não apagar as que já existem.</source>
         <translation>Le fichier des dialogues détectés (dialogs.json) ne s&apos;est pas ouvert. Les corrections de dialogues ne seront pas enregistrées tant que vous n&apos;aurez pas rouvert le projet, pour ne pas effacer celles qui existent déjà.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8526"/>
+        <location filename="../src/MainWindow.cpp" line="8537"/>
         <source>Projeto recuperado</source>
         <translation>Projet récupéré</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8531"/>
+        <location filename="../src/MainWindow.cpp" line="8542"/>
         <source>Arquivo do projeto não abriu</source>
         <translation>Le fichier du projet ne s&apos;est pas ouvert</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8687"/>
+        <location filename="../src/MainWindow.cpp" line="8698"/>
         <source>%1 de %2 arquivos · %3%</source>
         <translation>%1 sur %2 fichiers · %3%</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8707"/>
+        <location filename="../src/MainWindow.cpp" line="8718"/>
         <source>Backup incompleto</source>
         <translation>Sauvegarde incomplète</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8716"/>
+        <location filename="../src/MainWindow.cpp" line="8727"/>
         <source>Fazendo backup…</source>
         <translation>Sauvegarde en cours…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8716"/>
+        <location filename="../src/MainWindow.cpp" line="8727"/>
         <source>Preparando os arquivos</source>
         <translation>Préparation des fichiers</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9266"/>
+        <location filename="../src/MainWindow.cpp" line="9277"/>
         <source>Não consegui substituir o aplicativo pela versão nova.</source>
         <translation>Impossible de remplacer l&apos;application par la nouvelle version.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9306"/>
+        <location filename="../src/MainWindow.cpp" line="9317"/>
         <source>Instalando…</source>
         <translation>Installation…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9326"/>
+        <location filename="../src/MainWindow.cpp" line="9337"/>
         <source>erro %1</source>
         <translation>erreur %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9328"/>
+        <location filename="../src/MainWindow.cpp" line="9339"/>
         <source>o sistema está instalando outra coisa agora. Tente de novo em alguns minutos.</source>
         <translation>le système installe autre chose en ce moment. Réessayez dans quelques minutes.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9329"/>
+        <location filename="../src/MainWindow.cpp" line="9340"/>
         <source>Não consegui instalar a versão nova: %1</source>
         <translation>Impossible d&apos;installer la nouvelle version : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9526"/>
+        <location filename="../src/MainWindow.cpp" line="9537"/>
         <source>O Qenna Writer está na versão mais recente.</source>
         <translation>Qenna Writer est à jour.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10018"/>
+        <location filename="../src/MainWindow.cpp" line="10029"/>
         <source>O sorteio escolheu %1.</source>
         <translation>Le tirage a choisi %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10196"/>
+        <location filename="../src/MainWindow.cpp" line="10207"/>
         <source>Livro inteiro</source>
         <translation>Livre entier</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11335"/>
+        <location filename="../src/MainWindow.cpp" line="11346"/>
         <source>Estilo da abertura</source>
         <translation>Style de l&apos;ouverture</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11349"/>
+        <location filename="../src/MainWindow.cpp" line="11360"/>
         <source>Usar o nó na faixa de cima</source>
         <translation>Utiliser le nœud dans la bande du haut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11352"/>
+        <location filename="../src/MainWindow.cpp" line="11363"/>
         <source>Desligado, a faixa de cima volta a mostrar só o nome do documento.</source>
         <translation>Désactivé, la bande du haut n&apos;affiche plus que le nom du document.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11959"/>
+        <location filename="../src/MainWindow.cpp" line="11970"/>
         <source>Nesta cena</source>
         <translation>Dans cette scène</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11963"/>
+        <location filename="../src/MainWindow.cpp" line="11974"/>
         <source>Neste capítulo</source>
         <translation>Dans ce chapitre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12083"/>
+        <location filename="../src/MainWindow.cpp" line="12094"/>
         <source>%1 — %2 de %3</source>
         <translation>%1 — %2 sur %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12592"/>
+        <location filename="../src/MainWindow.cpp" line="12603"/>
         <source>Este projeto ainda não tem mapa. Crie um no Mapa e desenhe os territórios pra usar o &quot;ver no mapa&quot;.</source>
         <translation>Ce projet n&apos;a pas encore de carte. Créez-en une dans la Carte et dessinez les territoires pour utiliser « voir sur la carte ».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12628"/>
+        <location filename="../src/MainWindow.cpp" line="12639"/>
         <source>(evento sem título)</source>
         <translation>(événement sans titre)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12739"/>
+        <location filename="../src/MainWindow.cpp" line="12750"/>
         <source>Escreva um capítulo pra ler como e-book</source>
         <translation>Écrivez un chapitre pour le lire comme e-book</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12752"/>
+        <location filename="../src/MainWindow.cpp" line="12763"/>
         <source>Manuscrito</source>
         <translation>Manuscrit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12753"/>
+        <location filename="../src/MainWindow.cpp" line="12764"/>
         <source>%1 · 1 capítulo</source>
         <translation>%1 · 1 chapitre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12754"/>
+        <location filename="../src/MainWindow.cpp" line="12765"/>
         <source>%1 · %2 capítulos</source>
         <translation>%1 · %2 chapitres</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12866"/>
         <location filename="../src/MainWindow.cpp" line="12877"/>
+        <location filename="../src/MainWindow.cpp" line="12888"/>
         <source>da cena</source>
         <translation>de la scène</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12870"/>
-        <location filename="../src/MainWindow.cpp" line="12871"/>
-        <location filename="../src/MainWindow.cpp" line="12890"/>
+        <location filename="../src/MainWindow.cpp" line="12881"/>
+        <location filename="../src/MainWindow.cpp" line="12882"/>
+        <location filename="../src/MainWindow.cpp" line="12901"/>
         <source>Narrativa</source>
         <translation>Narration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12874"/>
+        <location filename="../src/MainWindow.cpp" line="12885"/>
         <source>sem capítulo: vai pros Soltos</source>
         <translation>sans chapitre : va dans En vrac</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12875"/>
+        <location filename="../src/MainWindow.cpp" line="12886"/>
         <source>sem data: fica onde a cena está</source>
         <translation>sans date : reste là où se trouve la scène</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12876"/>
+        <location filename="../src/MainWindow.cpp" line="12887"/>
         <source>quando: &lt;b&gt;%1&lt;/b&gt; · %2</source>
         <translation>quand : &lt;b&gt;%1&lt;/b&gt; · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12877"/>
+        <location filename="../src/MainWindow.cpp" line="12888"/>
         <source>do capítulo</source>
         <translation>du chapitre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12881"/>
+        <location filename="../src/MainWindow.cpp" line="12892"/>
         <source>Evento “%1” na linha</source>
         <translation>Événement « %1 » sur la ligne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12891"/>
+        <location filename="../src/MainWindow.cpp" line="12902"/>
         <source>✓ Na Timeline · %1</source>
         <translation>✓ Sur la Timeline · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12892"/>
+        <location filename="../src/MainWindow.cpp" line="12903"/>
         <source>✓ Na Timeline · %1, %2</source>
         <translation>✓ Sur la Timeline · %1, %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12893"/>
+        <location filename="../src/MainWindow.cpp" line="12904"/>
         <source>ver</source>
         <translation>voir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12928"/>
         <location filename="../src/MainWindow.cpp" line="12939"/>
-        <location filename="../src/MainWindow.cpp" line="12993"/>
+        <location filename="../src/MainWindow.cpp" line="12950"/>
         <location filename="../src/MainWindow.cpp" line="13004"/>
-        <location filename="../src/MainWindow.cpp" line="13050"/>
+        <location filename="../src/MainWindow.cpp" line="13015"/>
         <location filename="../src/MainWindow.cpp" line="13061"/>
+        <location filename="../src/MainWindow.cpp" line="13072"/>
         <source>Capítulo</source>
         <translation>Chapitre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="3894"/>
-        <location filename="../src/MainWindow.cpp" line="12944"/>
-        <location filename="../src/MainWindow.cpp" line="13009"/>
-        <location filename="../src/MainWindow.cpp" line="13066"/>
+        <location filename="../src/MainWindow.cpp" line="3895"/>
+        <location filename="../src/MainWindow.cpp" line="12955"/>
+        <location filename="../src/MainWindow.cpp" line="13020"/>
+        <location filename="../src/MainWindow.cpp" line="13077"/>
         <source>Documento</source>
         <translation>Document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13540"/>
+        <location filename="../src/MainWindow.cpp" line="13551"/>
         <source>Renomear</source>
         <translation>Renommer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13541"/>
+        <location filename="../src/MainWindow.cpp" line="13552"/>
         <source>Não foi possível renomear.</source>
         <translation>Impossible de renommer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13572"/>
+        <location filename="../src/MainWindow.cpp" line="13583"/>
         <source>Capítulo sem título</source>
         <translation>Chapitre sans titre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13576"/>
+        <location filename="../src/MainWindow.cpp" line="13587"/>
         <location filename="../src/MainWindowMesa.cpp" line="59"/>
         <source>Documento sem título</source>
         <translation>Document sans titre</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13602"/>
+        <location filename="../src/MainWindow.cpp" line="13613"/>
         <source>Salvar imagem gerada</source>
         <translation>Enregistrer l&apos;image générée</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13603"/>
+        <location filename="../src/MainWindow.cpp" line="13614"/>
         <source>PNG (*.png)</source>
         <translation>PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13680"/>
+        <location filename="../src/MainWindow.cpp" line="13691"/>
         <source>Criar documento</source>
         <translation>Créer un document</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13681"/>
+        <location filename="../src/MainWindow.cpp" line="13692"/>
         <source>Crie uma gaveta antes de usar este recurso.</source>
         <translation>Créez un tiroir avant d&apos;utiliser cette fonction.</translation>
     </message>
@@ -21489,24 +21498,24 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation>Aligner</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13312"/>
-        <location filename="../src/MainWindow.cpp" line="13322"/>
-        <location filename="../src/MainWindow.cpp" line="13352"/>
+        <location filename="../src/MainWindow.cpp" line="13323"/>
+        <location filename="../src/MainWindow.cpp" line="13333"/>
+        <location filename="../src/MainWindow.cpp" line="13363"/>
         <source>Editar fala</source>
         <translation>Modifier la réplique</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13313"/>
+        <location filename="../src/MainWindow.cpp" line="13324"/>
         <source>Esta fala mudou ou saiu do texto desde que o Pensário foi aberto. Atualize a lista e tente de novo.</source>
         <translation>Cette réplique a changé ou a quitté le texte depuis l&apos;ouverture du Pensarium. Actualisez la liste et réessayez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13353"/>
+        <location filename="../src/MainWindow.cpp" line="13364"/>
         <source>Não foi possível abrir o texto de origem desta fala. Nada foi alterado.</source>
         <translation>Impossible d&apos;ouvrir le texte d&apos;origine de cette réplique. Rien n&apos;a été modifié.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13323"/>
+        <location filename="../src/MainWindow.cpp" line="13334"/>
         <source>Não foi possível localizar esta fala com segurança no texto de origem. Ela não foi alterada; abra o texto para conferir a ocorrência.</source>
         <translation>Impossible de localiser cette réplique avec certitude dans le texte d&apos;origine. Elle n&apos;a pas été modifiée ; ouvrez le texte pour vérifier l&apos;occurrence.</translation>
     </message>
@@ -22449,13 +22458,13 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <location filename="../src/ManuscriptPanel.cpp" line="2014"/>
         <location filename="../src/ManuscriptPanel.cpp" line="2049"/>
         <location filename="../src/ManuscriptPanel.cpp" line="2863"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4446"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4510"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4701"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4955"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5142"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5586"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5705"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4453"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4517"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4708"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4962"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5149"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5593"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5712"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="194"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="361"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="861"/>
@@ -22521,13 +22530,13 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="3651"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3743"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3750"/>
         <source>Elementos presentes…</source>
         <translation>Éléments présents…</translation>
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="3656"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3771"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3778"/>
         <source>Abrir no Menu de Referência</source>
         <translation>Ouvrir dans le Menu de Référence</translation>
     </message>
@@ -22537,17 +22546,17 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation>Supprimer le chapitre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3738"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3745"/>
         <source>Renomear cena</source>
         <translation>Renommer la scène</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3748"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3755"/>
         <source>Criar variação</source>
         <translation>Créer une variante</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3778"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3785"/>
         <source>Excluir cena</source>
         <translation>Supprimer la scène</translation>
     </message>
@@ -22818,7 +22827,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1373"/>
         <location filename="../src/ManuscriptPanel.cpp" line="2860"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5225"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5232"/>
         <source>Sumário</source>
         <translation>Sommaire</translation>
     </message>
@@ -23007,10 +23016,10 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <location filename="../src/ManuscriptPanel.cpp" line="1800"/>
         <location filename="../src/ManuscriptPanel.cpp" line="1874"/>
         <location filename="../src/ManuscriptPanel.cpp" line="1953"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4498"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4692"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5133"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5700"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4505"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4699"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5140"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5707"/>
         <source>Roteiro</source>
         <translation>Scénario</translation>
     </message>
@@ -23041,7 +23050,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1967"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5710"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5717"/>
         <source>roteiro %1 de %2 · %3 sequências · %4 palavras</source>
         <translation>scénario %1 sur %2 · %3 séquences · %4 mots</translation>
     </message>
@@ -23108,43 +23117,43 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation>Supprimer la séquence</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4768"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4775"/>
         <source>%1% do roteiro revisitado</source>
         <translation>%1% du scénario revisité</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4954"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4961"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="359"/>
         <source>Roteiro %1</source>
         <translation>Scénario %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5156"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5163"/>
         <source>Roteiro %1 de %2</source>
         <translation>Scénario %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5157"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5164"/>
         <source>Roteiro %1 da série %2</source>
         <translation>Scénario %1 de la série %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5213"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5220"/>
         <source>Sinopse deste livro</source>
         <translation>Synopsis de ce livre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5213"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5220"/>
         <source>Sinopse deste livro…</source>
         <translation>Synopsis de ce livre…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5213"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5220"/>
         <source>Sinopse deste roteiro</source>
         <translation>Synopsis de ce scénario</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5213"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5220"/>
         <source>Sinopse deste roteiro…</source>
         <translation>Synopsis de ce scénario…</translation>
     </message>
@@ -23166,10 +23175,10 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <location filename="../src/ManuscriptPanel.cpp" line="1800"/>
         <location filename="../src/ManuscriptPanel.cpp" line="1874"/>
         <location filename="../src/ManuscriptPanel.cpp" line="1953"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4498"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4692"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5133"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5700"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4505"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4699"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5140"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5707"/>
         <source>Livro</source>
         <translation>Livre</translation>
     </message>
@@ -23195,7 +23204,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1967"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5710"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5717"/>
         <source>livro %1 de %2 · %3 capítulos · %4 palavras</source>
         <translation>livre %1 sur %2 · %3 chapitres · %4 mots</translation>
     </message>
@@ -23377,7 +23386,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="2629"/>
         <location filename="../src/ManuscriptPanel.cpp" line="2638"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3760"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3767"/>
         <source>(sem nome)</source>
         <translation>(sans nom)</translation>
     </message>
@@ -23408,9 +23417,9 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <location filename="../src/ManuscriptPanel.cpp" line="3318"/>
         <location filename="../src/ManuscriptPanel.cpp" line="3402"/>
         <location filename="../src/ManuscriptPanel.cpp" line="3513"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4707"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4881"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5059"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4714"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4888"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5066"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="219"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="257"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="364"/>
@@ -23496,7 +23505,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="3518"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4876"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4883"/>
         <source>Sem resumo ainda.</source>
         <translation>Pas encore de résumé.</translation>
     </message>
@@ -23546,32 +23555,32 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation>Commencer une partie ici…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3756"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3763"/>
         <source>Versão ativa</source>
         <translation>Version active</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3792"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3799"/>
         <source>Renomear parte…</source>
         <translation>Renommer la partie…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3799"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3806"/>
         <source>Renomear parte</source>
         <translation>Renommer la partie</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3806"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3813"/>
         <source>Cor…</source>
         <translation>Couleur…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3812"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3819"/>
         <source>Cor da parte</source>
         <translation>Couleur de la partie</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="3819"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3826"/>
         <source>Desfazer a parte (os capítulos ficam)</source>
         <translation>Défaire la partie (les chapitres restent)</translation>
     </message>
@@ -23662,7 +23671,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="1578"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="3799"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3806"/>
         <source>Nome da parte</source>
         <translation>Nom de la partie</translation>
     </message>
@@ -23683,7 +23692,7 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
     </message>
     <message>
         <location filename="../src/ManuscriptPanel.cpp" line="3609"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="4759"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4766"/>
         <source>Começar nova revisão</source>
         <translation>Commencer une nouvelle révision</translation>
     </message>
@@ -23698,14 +23707,19 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation>Changer le dessin…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4357"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="3739"/>
+        <source>Abrir só esta cena</source>
+        <translation>Ouvrir cette scène seule</translation>
+    </message>
+    <message>
+        <location filename="../src/ManuscriptPanel.cpp" line="4364"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1491"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1901"/>
         <source>vazio</source>
         <translation>vide</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="4359"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4366"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="539"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="792"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="1491"/>
@@ -23717,22 +23731,22 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4468"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4475"/>
         <source>a saga</source>
         <translation>la saga</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4504"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4511"/>
         <source>LIVRO %1 DE %2</source>
         <translation>LIVRE %1 SUR %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4545"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4552"/>
         <source>SUMÁRIO</source>
         <translation>SOMMAIRE</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/ManuscriptPanel.cpp" line="4655"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4662"/>
         <source>%1 palavras · cerca de %n lauda(s)</source>
         <translation>
             <numerusform>%1 mots · environ %n feuillet</numerusform>
@@ -23740,118 +23754,118 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         </translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4708"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4715"/>
         <source>%1 · %2 palavras</source>
         <translation>%1 · %2 mots</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4712"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4719"/>
         <source>▸ Continuar de onde parou</source>
         <translation>▸ Reprendre là où vous étiez</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4733"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4740"/>
         <source>Botão direito: começar nova revisão</source>
         <translation>Clic droit : commencer une nouvelle révision</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4768"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4775"/>
         <source>%1% do livro revisitado</source>
         <translation>%1% du livre revu</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4775"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4782"/>
         <source>cap. %1 · %2</source>
         <translation>chap. %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4802"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4809"/>
         <source>Revisado até o fim</source>
         <translation>Révisé jusqu&apos;au bout</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4803"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4810"/>
         <source>Você foi até %1% deste capítulo</source>
         <translation>Vous êtes allé à %1% de ce chapitre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4804"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4811"/>
         <source>Ainda não passou por aqui nesta revisão</source>
         <translation>Vous n&apos;êtes pas encore passé ici dans cette révision</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4873"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4880"/>
         <source>CAP. %1</source>
         <translation>CHAP. %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4880"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4887"/>
         <source>imagem própria</source>
         <translation>image personnelle</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="4954"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="4961"/>
         <location filename="../src/ManuscriptPanelStyles2.cpp" line="359"/>
         <source>Livro %1</source>
         <translation>Livre %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5000"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5007"/>
         <source>cena %1 de %2 · onde você parou</source>
         <translation>scène %1 sur %2 · là où vous étiez</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5002"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5009"/>
         <source>onde você parou</source>
         <translation>là où vous étiez</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5019"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5026"/>
         <source>CONTINUAR</source>
         <translation>CONTINUER</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5156"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5163"/>
         <source>Livro %1 de %2</source>
         <translation>Livre %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5157"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5164"/>
         <source>Livro %1 da saga %2</source>
         <translation>Livre %1 de la saga %2</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5188"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5195"/>
         <source>PÁGINAS</source>
         <translation>PAGES</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5189"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5196"/>
         <source>PALAVRAS</source>
         <translation>MOTS</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5190"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5197"/>
         <source>CAPÍTULOS</source>
         <translation>CHAPITRES</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5198"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5205"/>
         <source>Sinopse</source>
         <translation>Synopsis</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5200"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5207"/>
         <source>Sem sinopse ainda.</source>
         <translation>Pas encore de synopsis.</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5207"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5214"/>
         <source>escrever</source>
         <translation>écrire</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5207"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5214"/>
         <source>editar</source>
         <translation>modifier</translation>
     </message>
@@ -23860,124 +23874,124 @@ Le fichier illisible a été conservé dans le dossier du projet sous le nom %2.
         <translation type="vanished">Synopsis de ce livre :</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5280"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5287"/>
         <source>Da mesma série</source>
         <translation>De la même série</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5317"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5324"/>
         <source>Trocar desenho</source>
         <translation>Changer le dessin</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5324"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5331"/>
         <source>cap. %1</source>
         <translation>chap. %1</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5354"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5361"/>
         <source>Só este capítulo</source>
         <translation>Ce chapitre seulement</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5355"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5362"/>
         <source>O livro todo</source>
         <translation>Tout le livre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5355"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5362"/>
         <source>O roteiro todo</source>
         <translation>Tout le scénario</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5438"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5445"/>
         <source>Automático</source>
         <translation>Automatique</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5454"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5461"/>
         <source>o desenho continua crescendo com o capítulo; só muda a fundação</source>
         <translation>le dessin continue de grandir avec le chapitre ; seule sa base change</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5476"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5484"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5483"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5491"/>
         <source>Cor do desenho</source>
         <translation>Couleur du dessin</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5484"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5491"/>
         <source>Cor dos desenhos do livro</source>
         <translation>Couleur des dessins du livre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5484"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5491"/>
         <source>Cor dos desenhos do roteiro</source>
         <translation>Couleur des dessins du scénario</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5500"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5507"/>
         <source>Cor dos desenhos do livro…</source>
         <translation>Couleur des dessins du livre…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5500"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5507"/>
         <source>Cor do desenho…</source>
         <translation>Couleur du dessin…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5500"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5507"/>
         <source>Cor dos desenhos do roteiro…</source>
         <translation>Couleur des dessins du scénario…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5506"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5513"/>
         <source>Voltar à cor da parte</source>
         <translation>Revenir à la couleur de la partie</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5520"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5527"/>
         <source>Usar imagem minha…</source>
         <translation>Utiliser mon image…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5520"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5527"/>
         <source>Trocar imagem…</source>
         <translation>Changer l&apos;image…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5524"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5531"/>
         <source>Imagem do capítulo</source>
         <translation>Image du chapitre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5525"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5532"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5535"/>
-        <location filename="../src/ManuscriptPanel.cpp" line="5549"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5542"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5556"/>
         <source>Recortar imagem do capítulo</source>
         <translation>Rogner l&apos;image du chapitre</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5542"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5549"/>
         <source>Recortar…</source>
         <translation>Rogner…</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5557"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5564"/>
         <source>Voltar ao desenho</source>
         <translation>Revenir au dessin</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5589"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5596"/>
         <source>A SAGA</source>
         <translation>LA SAGA</translation>
     </message>
     <message>
-        <location filename="../src/ManuscriptPanel.cpp" line="5589"/>
+        <location filename="../src/ManuscriptPanel.cpp" line="5596"/>
         <source>A SAGA %1</source>
         <translation>LA SAGA %1</translation>
     </message>
@@ -29130,221 +29144,221 @@ Le × retire une ligne qui n&apos;est pas une réplique, et elle ne revient pas.
 <context>
     <name>ProjectEditDialog</name>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="514"/>
+        <location filename="../src/MainMenuDialog.cpp" line="517"/>
         <source>Editar projeto</source>
         <translation>Modifier le projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="530"/>
-        <location filename="../src/MainMenuDialog.cpp" line="935"/>
+        <location filename="../src/MainMenuDialog.cpp" line="533"/>
+        <location filename="../src/MainMenuDialog.cpp" line="938"/>
         <source>Sem capa</source>
         <translation>Sans couverture</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="534"/>
+        <location filename="../src/MainMenuDialog.cpp" line="537"/>
         <source>Escolher capa…</source>
         <translation>Choisir une couverture…</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="540"/>
+        <location filename="../src/MainMenuDialog.cpp" line="543"/>
         <source>Escolher capa</source>
         <translation>Choisir une couverture</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="541"/>
+        <location filename="../src/MainMenuDialog.cpp" line="544"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Images (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="550"/>
+        <location filename="../src/MainMenuDialog.cpp" line="553"/>
         <source>Remover capa</source>
         <translation>Retirer la couverture</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="560"/>
+        <location filename="../src/MainMenuDialog.cpp" line="563"/>
         <source>Criar capa…</source>
         <translation>Créer une couverture…</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="578"/>
+        <location filename="../src/MainMenuDialog.cpp" line="581"/>
         <source>Detalhes da obra</source>
         <translation>Détails de l&apos;œuvre</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="597"/>
+        <location filename="../src/MainMenuDialog.cpp" line="600"/>
         <source>Nome do projeto</source>
         <translation>Nom du projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="599"/>
+        <location filename="../src/MainMenuDialog.cpp" line="602"/>
         <source>Ex: Minha história</source>
         <translation>Ex.&#xa0;: Mon histoire</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="602"/>
+        <location filename="../src/MainMenuDialog.cpp" line="605"/>
         <source>Autor</source>
         <translation>Auteur</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="604"/>
+        <location filename="../src/MainMenuDialog.cpp" line="607"/>
         <source>Ex: Maria Silva</source>
         <translation>Ex.&#xa0;: Marie Dupont</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="607"/>
+        <location filename="../src/MainMenuDialog.cpp" line="610"/>
         <source>Gêneros</source>
         <translation>Genres</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="609"/>
+        <location filename="../src/MainMenuDialog.cpp" line="612"/>
         <source>Ex: Fantasia, Romance</source>
         <translation>Ex.&#xa0;: Fantasy, Romance</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="612"/>
+        <location filename="../src/MainMenuDialog.cpp" line="615"/>
         <source>Sinopse</source>
         <translation>Synopsis</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="614"/>
+        <location filename="../src/MainMenuDialog.cpp" line="617"/>
         <source>Escreva uma breve sinopse…</source>
         <translation>Rédigez un court synopsis…</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="617"/>
+        <location filename="../src/MainMenuDialog.cpp" line="620"/>
         <source>Detalhes</source>
         <translation>Détails</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="635"/>
-        <location filename="../src/MainMenuDialog.cpp" line="646"/>
+        <location filename="../src/MainMenuDialog.cpp" line="638"/>
+        <location filename="../src/MainMenuDialog.cpp" line="649"/>
         <source>Cor da lombada</source>
         <translation>Couleur du dos</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="649"/>
-        <location filename="../src/MainMenuDialog.cpp" line="732"/>
+        <location filename="../src/MainMenuDialog.cpp" line="652"/>
+        <location filename="../src/MainMenuDialog.cpp" line="735"/>
         <source>Padrão</source>
         <translation>Par défaut</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="663"/>
+        <location filename="../src/MainMenuDialog.cpp" line="666"/>
         <source>Base da lombada</source>
         <translation>Base du dos</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="665"/>
+        <location filename="../src/MainMenuDialog.cpp" line="668"/>
         <source>Cor sólida</source>
         <translation>Couleur unie</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="667"/>
+        <location filename="../src/MainMenuDialog.cpp" line="670"/>
         <source>Usar a capa como textura</source>
         <translation>Utiliser la couverture comme texture</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="673"/>
+        <location filename="../src/MainMenuDialog.cpp" line="676"/>
         <source>Posição:</source>
         <translation>Position&#xa0;:</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="695"/>
+        <location filename="../src/MainMenuDialog.cpp" line="698"/>
         <source>Acabamento</source>
         <translation>Finition</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="697"/>
+        <location filename="../src/MainMenuDialog.cpp" line="700"/>
         <source>Liso</source>
         <translation>Lisse</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="698"/>
+        <location filename="../src/MainMenuDialog.cpp" line="701"/>
         <source>Couro</source>
         <translation>Cuir</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="699"/>
+        <location filename="../src/MainMenuDialog.cpp" line="702"/>
         <source>Linho</source>
         <translation>Lin</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="700"/>
+        <location filename="../src/MainMenuDialog.cpp" line="703"/>
         <source>Veludo</source>
         <translation>Velours</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="701"/>
+        <location filename="../src/MainMenuDialog.cpp" line="704"/>
         <source>Fosco</source>
         <translation>Mat</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="702"/>
+        <location filename="../src/MainMenuDialog.cpp" line="705"/>
         <source>Metálico</source>
         <translation>Métallique</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="710"/>
+        <location filename="../src/MainMenuDialog.cpp" line="713"/>
         <source>Fonte</source>
         <translation>Police</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="720"/>
-        <location filename="../src/MainMenuDialog.cpp" line="729"/>
+        <location filename="../src/MainMenuDialog.cpp" line="723"/>
+        <location filename="../src/MainMenuDialog.cpp" line="732"/>
         <source>Cor do texto</source>
         <translation>Couleur du texte</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="750"/>
+        <location filename="../src/MainMenuDialog.cpp" line="753"/>
         <source>Orientação</source>
         <translation>Orientation</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="752"/>
+        <location filename="../src/MainMenuDialog.cpp" line="755"/>
         <source>Vertical</source>
         <translation>Vertical</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="753"/>
+        <location filename="../src/MainMenuDialog.cpp" line="756"/>
         <source>Horizontal</source>
         <translation>Horizontal</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="758"/>
+        <location filename="../src/MainMenuDialog.cpp" line="761"/>
         <source>Posição do texto</source>
         <translation>Position du texte</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="760"/>
+        <location filename="../src/MainMenuDialog.cpp" line="763"/>
         <source>Topo</source>
         <translation>Haut</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="761"/>
+        <location filename="../src/MainMenuDialog.cpp" line="764"/>
         <source>Centro</source>
         <translation>Centre</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="762"/>
+        <location filename="../src/MainMenuDialog.cpp" line="765"/>
         <source>Baixo</source>
         <translation>Bas</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="767"/>
+        <location filename="../src/MainMenuDialog.cpp" line="770"/>
         <source>Tam. da fonte (0=auto)</source>
         <translation>Taille police (0=auto)</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="776"/>
+        <location filename="../src/MainMenuDialog.cpp" line="779"/>
         <source>Largura da lombada</source>
         <translation>Largeur du dos</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="780"/>
+        <location filename="../src/MainMenuDialog.cpp" line="783"/>
         <source>Conforme o projeto</source>
         <translation>Selon le projet</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="781"/>
+        <location filename="../src/MainMenuDialog.cpp" line="784"/>
         <source>Manual</source>
         <translation>Manuel</translation>
     </message>
@@ -29353,12 +29367,12 @@ Le × retire une ligne qui n&apos;est pas une réplique, et elle ne revient pas.
         <translation type="vanished">Dos</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="805"/>
+        <location filename="../src/MainMenuDialog.cpp" line="808"/>
         <source>Cancelar</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../src/MainMenuDialog.cpp" line="809"/>
+        <location filename="../src/MainMenuDialog.cpp" line="812"/>
         <source>Salvar</source>
         <translation>Enregistrer</translation>
     </message>
@@ -40629,7 +40643,7 @@ Ce n&apos;est pas précis à 100 %, mais cela donne une bonne idée. Si vous vou
 <context>
     <name>ScriptTheme</name>
     <message>
-        <location filename="../src/ScriptTheme.cpp" line="1110"/>
+        <location filename="../src/ScriptTheme.cpp" line="1157"/>
         <source>personalizada</source>
         <translation>personnalisé</translation>
     </message>
@@ -42811,47 +42825,47 @@ Si vous n&apos;avez pas de clé API ou ne souhaitez simplement pas utiliser l&ap
         <translation>Texte</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="653"/>
+        <location filename="../src/SpellEditor.cpp" line="687"/>
         <source>(sem sugestões)</source>
         <translation>(aucune suggestion)</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="674"/>
+        <location filename="../src/SpellEditor.cpp" line="708"/>
         <source>Adicionar &quot;%1&quot; ao dicionário</source>
         <translation>Ajouter «&#xa0;%1&#xa0;» au dictionnaire</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="708"/>
+        <location filename="../src/SpellEditor.cpp" line="742"/>
         <source>Sinônimos</source>
         <translation>Synonymes</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="720"/>
+        <location filename="../src/SpellEditor.cpp" line="754"/>
         <source>Procurar sinônimos...</source>
         <translation>Rechercher des synonymes...</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="720"/>
+        <location filename="../src/SpellEditor.cpp" line="754"/>
         <source>Todos os sinônimos...</source>
         <translation>Tous les synonymes...</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="749"/>
+        <location filename="../src/SpellEditor.cpp" line="783"/>
         <source>Adicionar ao Glossário...</source>
         <translation>Ajouter au Glossaire...</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="750"/>
+        <location filename="../src/SpellEditor.cpp" line="784"/>
         <source>Adicionar &quot;%1&quot; ao Glossário...</source>
         <translation>Ajouter «&#xa0;%1&#xa0;» au Glossaire...</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="773"/>
+        <location filename="../src/SpellEditor.cpp" line="807"/>
         <source>Ler seleção em voz alta</source>
         <translation>Lire la sélection à voix haute</translation>
     </message>
     <message>
-        <location filename="../src/SpellEditor.cpp" line="773"/>
+        <location filename="../src/SpellEditor.cpp" line="807"/>
         <source>Ler em voz alta a partir daqui</source>
         <translation>Lire à voix haute à partir d&apos;ici</translation>
     </message>

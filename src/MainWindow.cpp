@@ -826,6 +826,11 @@ private:
 };
 
 MainWindow::~MainWindow() {
+    // O editor morre depois dos membros desta janela (é filho dela) e, ao
+    // perder o foco na desmontagem, avisa "apaga o realce" — o aviso caía num
+    // MainWindow já meio desmontado (crash no fechamento, achado na cobaia de
+    // cenas em 18/12). Daqui pra frente a janela não escuta mais o editor.
+    if (editor) disconnect(editor, nullptr, this, nullptr);
     // mainMenuDialog é criado sem parent (pra ter taskbar entry própria),
     // então não morre junto com o MainWindow — temos que deletar à mão.
     delete mainMenuDialog;
@@ -3636,7 +3641,11 @@ void MainWindow::setupEditor()
         if (!editor || !editor->isVisible()) return QRect();
         QWidget* vp = editor->viewport();
         const QRect t(vp->mapTo(this, QPoint(0, 0)), vp->size());
-        const int top = (toolbarHolder && toolbarHolder->isVisible()) ? toolbarHolder->geometry().bottom() + 16 : 64;
+        int top = (toolbarHolder && toolbarHolder->isVisible()) ? toolbarHolder->geometry().bottom() + 16 : 64;
+        // luz em cima: a haste fica logo abaixo do cabeçalho, que ganha a luz que vaza da lâmpada;
+        // a do mouse também acende nele (19/12), então a zona começa no editor, embaixo dele
+        if (LampChrome::look().side == QLatin1String("emcima"))
+            top = qMax(top, editor->mapTo(this, QPoint(0, 0)).y());
         const int leftEdge = (leftBar && leftBar->isVisible()) ? leftBar->mapTo(this, QPoint(leftBar->width(), 0)).x() : 0;
         const int rightEdge = (rightBar && rightBar->isVisible()) ? rightBar->mapTo(this, QPoint(0, 0)).x() : width();
         const QString side = LampChrome::look().side;
@@ -3719,12 +3728,13 @@ void MainWindow::setupEditor()
     statsPanel->setPresenceProvider(m_presenceProvider);
     connect(statsPanel, &StatsPanel::sceneOpenRequested, this,
             [this](const QString& manuscriptId, const QString& chapterId, int sceneIndex, bool chapterHasScenes) {
+        // como no painel do manuscrito: o capítulo inteiro, já na cena
         EditorHost::ViewMode vm;
-        vm.type = chapterHasScenes ? EditorHost::SceneDoc : EditorHost::ChapterDoc;
+        vm.type = EditorHost::ChapterDoc;
         vm.manuscriptId = manuscriptId;
         vm.chapterId = chapterId;
-        if (chapterHasScenes) vm.sceneIndex = sceneIndex;
-        editorHost->setViewMode(vm);
+        if (editorHost->viewMode() != vm) editorHost->setViewMode(vm);
+        if (chapterHasScenes) editorHost->focusScene(sceneIndex);
     });
     statsPanel->setTopInset(chromeInset(Qt::TopEdge));
     statsPanel->setRightInset(chromeInset(Qt::RightEdge));
@@ -4325,9 +4335,19 @@ void MainWindow::setupEditor()
         vm.chapterId = chapterId;
         editorHost->setViewMode(vm);
     });
+    // Clicar numa cena abre o CAPÍTULO inteiro já nela (Pe, 18/12: ver a cena no meio do capítulo;
+    // a cena sozinha fica pras variações e pro "Abrir só esta cena" do menu).
     connect(manuscriptPanel, &ManuscriptPanel::sceneActivated, this, [this](const QString& manuscriptId, const QString& chapterId, int sceneIndex) {
         if (editorHost->isBook() && editorHost->viewMode().manuscriptId == manuscriptId
             && editorHost->scrollToChapter(chapterId, sceneIndex)) return;
+        EditorHost::ViewMode vm;
+        vm.type = EditorHost::ChapterDoc;
+        vm.manuscriptId = manuscriptId;
+        vm.chapterId = chapterId;
+        if (editorHost->viewMode() != vm) editorHost->setViewMode(vm);
+        editorHost->focusScene(sceneIndex);
+    });
+    connect(manuscriptPanel, &ManuscriptPanel::sceneAloneRequested, this, [this](const QString& manuscriptId, const QString& chapterId, int sceneIndex) {
         EditorHost::ViewMode vm;
         vm.type = EditorHost::SceneDoc;
         vm.manuscriptId = manuscriptId;

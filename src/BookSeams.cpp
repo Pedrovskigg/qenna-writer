@@ -638,20 +638,34 @@ qreal headWidth(Style s, const Head& h, const HeadPalette& pal, qreal height)
 
 QRectF paintHead(QPainter& p, const QRectF& r, Style s, const Head& h, const HeadPalette& pal)
 {
+    // Não coube: a elipse sai das palavras (título e cena), nunca do nó. Antes
+    // só o título encolhia; a linha "CAPÍTULO 1 · cena" ficava inteira, o
+    // conjunto passava da faixa e o nó escorregava pra fora dela ou caía em
+    // cima do nome da cena (bug "THE KNOT", 18/12). Agora corta sempre o mais
+    // comprido dos dois, até caber.
+    Head hh = h;
     QString title = h.title;
-    qreal w = drawHead(nullptr, 0, r.center().y(), s, h, pal, title);
-    if (w > r.width() && !title.isEmpty()) {
-        // a elipse sai do título; o resto do nó fica inteiro
-        const QFont ft = serif(pal.serifFamily, 15 * pal.scale, QFont::Medium);
-        const qreal tw = adv(ft, title);
-        title = QFontMetricsF(ft).elidedText(title, Qt::ElideRight, std::max<qreal>(20.0, tw - (w - r.width()) - 6));
-        w = drawHead(nullptr, 0, r.center().y(), s, h, pal, title);
+    const QString fullTitle = h.title.trimmed(), fullScene = h.scene.trimmed();
+    int nt = int(fullTitle.size()), ns = int(fullScene.size());
+    auto cut = [](const QString& t, int n) {
+        return n >= t.size() ? t : t.left(qMax(1, n)).trimmed() + QStringLiteral("…");
+    };
+    qreal w = drawHead(nullptr, 0, r.center().y(), s, hh, pal, title);
+    constexpr int kMin = 3;
+    while (w > r.width() && (nt > kMin || ns > kMin)) {
+        const int step = qMax(1, int(qMax(nt, ns) / 12));
+        if (ns >= nt && ns > kMin) ns = qMax(kMin, ns - step);
+        else if (nt > kMin) nt = qMax(kMin, nt - step);
+        else ns = qMax(kMin, ns - step);
+        if (!fullTitle.isEmpty()) title = cut(fullTitle, nt);
+        if (!fullScene.isEmpty()) hh.scene = cut(fullScene, ns);
+        w = drawHead(nullptr, 0, r.center().y(), s, hh, pal, title);
     }
-    const qreal x0 = s == Margin ? r.left() : r.center().x() - w / 2.0;
+    const qreal x0 = s == Margin ? r.left() : std::max(r.left(), r.center().x() - w / 2.0);
     p.save();
     p.setRenderHint(QPainter::Antialiasing);
     p.setRenderHint(QPainter::TextAntialiasing);
-    drawHead(&p, x0, r.center().y(), s, h, pal, title);
+    drawHead(&p, x0, r.center().y(), s, hh, pal, title);
     p.restore();
     return QRectF(x0, r.top(), w, r.height());
 }

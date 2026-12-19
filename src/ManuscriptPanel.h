@@ -106,6 +106,7 @@ signals:
     void toolsChanged();
     void chapterActivated(QString manuscriptId, QString chapterId);
     void sceneActivated(QString manuscriptId, QString chapterId, int sceneIndex);
+    void sceneAloneRequested(QString manuscriptId, QString chapterId, int sceneIndex);   // "Abrir só esta cena"
     void newChapterRequested(QString manuscriptId);
     // "Nova cena" (09/12/2026): a quebra de cena onde o cursor está no editor.
     void newSceneRequested();
