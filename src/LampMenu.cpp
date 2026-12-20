@@ -164,10 +164,8 @@ void LampMenuOverlay::tick()
         QWidget* under = QApplication::widgetAt(g);
         const bool in = under && under->window() == m_host;
         const QPoint at = mapFromGlobal(g);
-        // a luzinha do mouse
+        // o mouse entrou ou saiu do menu (saindo, a lâmpada volta a descansar)
         if (in != m_mouseOn || (in && at != m_mouse)) {
-            if (m_mouseOn) update(lightBox(m_mouse));
-            if (in) update(lightBox(at));
             if (!in && m_mouseOn) rest(false);
             m_mouseOn = in;
             m_mouse = at;
@@ -309,17 +307,8 @@ void LampMenuOverlay::paintEvent(QPaintEvent*)
         p.drawRoundedRect(slot, 3, 3);
         p.restore();
     }
-    // a luzinha do mouse, por cima de tudo (igual à do resto do app)
-    if (m_mouseOn) {
-        const QColor lamp = LampChrome::look().lamp;
-        const double r = 150 * LampChrome::look().cursorLight;
-        QRadialGradient g(QPointF(m_mouse), r);
-        g.setColorAt(0, withAlpha(lamp, 0.78));
-        g.setColorAt(0.5, withAlpha(lamp, 0.30));
-        g.setColorAt(1, withAlpha(lamp, 0));
-        p.setCompositionMode(QPainter::CompositionMode_Screen);
-        p.fillRect(QRectF(m_mouse.x() - r, m_mouse.y() - r, 2 * r, 2 * r), g);
-    }
+    // a luzinha do mouse saiu (19/12, pedido do Pe): com as arandelas ela deixou de existir no resto do app,
+    // e aqui quem acende é a lâmpada, que vira pro item embaixo do mouse
 }
 
 bool LampMenuOverlay::eventFilter(QObject* o, QEvent* e)

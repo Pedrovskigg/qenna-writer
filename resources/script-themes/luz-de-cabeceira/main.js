@@ -45,6 +45,10 @@ Qenna.theme({
       opt("embaixo", "Embaixo", "Below", "Abajo", "Sotto", "En bas"),
       opt("emcima", "Em cima", "Above", "Arriba", "Sopra", "En haut"),
     ] },
+    // a luz anda de lado com o cursor de texto (19/12, ideia do Pe). Só existe com a haste deitada;
+    // o número do lado diz o quanto: pouco = a lâmpada só se inclina pro cursor, tudo = vai até ele.
+    { id: "segue", type: "toggle", label: L5("A luz segue o cursor de texto", "The light follows the text cursor", "La luz sigue el cursor de texto", "La luce segue il cursore di testo", "La lumière suit le curseur de texte"), default: false, showWhen: { posicao: ["emcima", "embaixo"] } },
+    { id: "segueForca", type: "slider", label: L5("Quanto a luz anda atrás do cursor", "How far the light goes after the cursor", "Cuánto se mueve la luz tras el cursor", "Quanto si sposta la luce dietro il cursore", "Jusqu'où la lumière suit le curseur"), min: 10, max: 100, default: 60, suffix: "%", enabledBy: "segue" },
     { id: "cabeca", type: "chips", label: L5("Cabeça da luz", "Lamp head", "Cabeza de la lámpara", "Testa della lampada", "Tête de la lampe"), default: "capsula", options: [
       opt("capsula", "Cápsula", "Capsule", "Cápsula", "Capsula", "Capsule"),
       opt("lua", "Meia-lua", "Half moon", "Media luna", "Mezzaluna", "Demi-lune"),
@@ -80,7 +84,7 @@ Qenna.theme({
     { id: "abertura", type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
     { id: "altura", type: "slider", label: L5("Altura da luz", "Light height", "Altura de la luz", "Altezza della luce", "Hauteur de la lumière"), min: 5, max: 150, default: 79, div: 10, decimals: 1, suffix: " cm", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
     { id: "alcance", type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
-    { id: "luzMouse", type: "slider", label: L5("Luz do mouse (fora do editor)", "Mouse light (outside the editor)", "Luz del ratón (fuera del editor)", "Luce del mouse (fuori dall'editor)", "Lumière de la souris (hors de l'éditeur)"), min: 50, max: 300, default: 100, suffix: "%" },
+    { id: "luzMouse", type: "slider", label: L5("Luz do mouse (barra de cima)", "Mouse light (top bar)", "Luz del ratón (barra superior)", "Luce del mouse (barra superiore)", "Lumière de la souris (barre du haut)"), min: 50, max: 300, default: 100, suffix: "%" },
     { id: "adormece", type: "toggle", label: L5("A luz adormece quando você para de escrever", "The light dims when you stop writing", "La luz se apaga cuando dejas de escribir", "La luce si abbassa quando smetti di scrivere", "La lumière baisse quand vous arrêtez d'écrire"), default: false },
   ],
 
@@ -94,6 +98,12 @@ Qenna.theme({
       paper: "#eee7d8",
       ink: "#2b2219",
       side: s.posicao || "esquerda",
+      // a folha onde a luz não chega: o papel na penumbra do quarto (a mesma conta do fundo, pela Sombra).
+      // As gavetas pintam ela de fundo, e a luz da página não passa por baixo delas.
+      sheet: (() => {
+        const sb = (s.sombra == null ? 59 : s.sombra) / 100, k = Math.pow(1 - sb, 1.4) * 0.9;
+        return "#" + [[0xee, 0.7], [0xe7, 0.72], [0xd8, 0.82]].map(([c, r]) => Math.round(c * Math.min(1, r * k)).toString(16).padStart(2, "0")).join("");
+      })(),
       cursorLight: (s.luzMouse == null ? 100 : s.luzMouse) / 100,
     };
   },
@@ -105,7 +115,7 @@ Qenna.theme({
     const mapOrder = [];
     let built = false, lastSettingAt = -1e9, needFine = false, deskSig = "";
     let blendCv = null;
-    let wake = 1, lastKey = -1e9, lampY = null, flick = 0;
+    let wake = 1, lastKey = -1e9, lampY = null, lampDX = null, flick = 0, edgeCv = null;
 
     const num = (v, d) => { const n = Number(v); return v === undefined || v === null || v === "" || !isFinite(n) ? d : n; };
     function look() {
@@ -117,6 +127,8 @@ Qenna.theme({
         cor: s.cor || "dia", pagina: s.pagina || "inteira", linha: s.linha || "cima",
         sombra: num(s.sombra, 59) / 100, forca: ficha ? 3 : num(s.intensidade, 40) / 100, abertura: ficha ? 170 : num(s.abertura, 40),
         altura: num(s.altura, 79) / 10, alcance: ficha ? 3 : num(s.alcance, 209) / 100, dorme: !ficha && s.adormece === true,
+        segue: !ficha && s.segue === true && (s.posicao === "emcima" || s.posicao === "embaixo"),
+        segueK: num(s.segueForca, 60) / 100,
       };
     }
     const live = () => !!(app.live && app.view && app.scale);
@@ -172,6 +184,14 @@ Qenna.theme({
       // a lâmpada nunca sai da tela (fora dela, a luz não cobria a página e "dividia")
       return Math.max(g.view.y + g.fs * 1.5, Math.min(g.view.y + g.view.h - g.fs * 1.5, y));
     }
+    // Luz que segue o cursor (haste deitada): o quanto a lâmpada sai do meio da folha. Ela anda
+    // dentro da área de texto (não passa das margens); sem o cursor à vista, volta pro meio.
+    function followSpan(g) { return Math.max(0, g.pw / 2 - g.margin * 0.6); }
+    function followTarget(g, st) {
+      if (!st.segue || !g.lv || !app.caret || !(app.caret.h > 0) || !caretVisible()) return 0;
+      const span = followSpan(g), dx = app.caret.x - (g.px + g.pw / 2);
+      return Math.max(-span, Math.min(span, dx)) * st.segueK;
+    }
     function lamp(g, st, baseY) {
       const vert = st.posicao === "esquerda" || st.posicao === "direita";
       const dirH = st.posicao === "direita" ? -1 : 1;
@@ -184,13 +204,13 @@ Qenna.theme({
         // parada logo abaixo do título do capítulo, a lâmpada pendurada nela, e a luz desce pela
         // página inteira. Não acompanha o cursor (antes a haste passava pelo meio do texto).
         const rodY = topRod(g);
-        return { vert: false, dirH: 1, down: true, x: g.px + g.pw / 2, y: rodY + g.fs * 0.75, rot: Math.PI, rodY: rodY, top: rodY - g.fs * 0.55 };
+        return { vert: false, dirH: 1, down: true, x: g.px + g.pw / 2 + (lampDX || 0), y: rodY + g.fs * 0.75, rot: Math.PI, rodY: rodY, top: rodY - g.fs * 0.55 };
       }
       // embaixo (19/12, o Pe: "faz ela ficar embaixo mesmo, no fim da página, iluminando de baixo"):
       // a haste fica parada no pé da área de texto (dali pra baixo o editor não escreve) e a
       // lâmpada sentada nela acende a página de baixo pra cima. Não anda mais com o cursor.
       const rodY = bottomRod(g);
-      return { vert: false, dirH: 1, down: false, x: g.px + g.pw / 2, y: rodY - g.fs * 0.75, rot: 0, rodY: rodY };
+      return { vert: false, dirH: 1, down: false, x: g.px + g.pw / 2 + (lampDX || 0), y: rodY - g.fs * 0.75, rot: 0, rodY: rodY };
     }
     // onde a haste de baixo se prende: logo abaixo do fim da área de texto
     function bottomRod(g) {
@@ -243,16 +263,23 @@ Qenna.theme({
         refY = 0;
         refX = L.dirH > 0 ? g.px + g.margin + g.fs * 3 - L.x : L.x - (g.px + g.pw - g.margin - g.fs * 3);
       }
+      // Seguindo o cursor, o mapa não pode depender de onde a lâmpada está (seria um mapa novo a
+      // cada tecla): ele cobre a tela vista de qualquer ponto por onde ela anda, e o esmaecer das
+      // bordas do editor sai do mapa e vai pra hora de desenhar (edged).
+      const wide = st.segue && g.lv && !L.vert;
+      const cx = g.px + g.pw / 2, span = wide ? followSpan(g) : 0;
+      const ax = wide ? cx : L.x;
+      const fade = st.pagina === "inteira" ? Math.min(220, g.view.w * 0.14) : 0;
       return {
         F: mapStep(g), W: g.W, H: g.H, lamp: LUZ.lamp(st.cor), estilo: st.estilo, fs: g.fs, pw: g.pw,
         altura: st.altura, vert: L.vert, dirH: L.dirH, down: L.down, abertura: st.abertura, alcance: st.alcance,
         refX: refX, refY: refY, forca: st.forca, amb: 1 - st.sombra,
         // só a parte que a tela mostra (com um passo de folga)
         // (haste deitada: a lâmpada pode ficar um pouco abaixo do pé da tela, e sobrava uma tarja clara no topo)
-        x0: g.view.x - L.x - 8, x1: g.view.x + g.view.w - L.x + 8, yr: g.view.h + (L.vert ? 0 : g.fs * 4) + 8,
+        x0: g.view.x - ax - span - 8, x1: g.view.x + g.view.w - ax + span + 8, yr: g.view.h + (L.vert ? 0 : g.fs * 4) + 8,
         // na página inteira a luz some macia antes das bordas do lado do editor: fora delas o
         // fundo é só o quarto, e o restinho de luz que chegava até lá virava uma tarja
-        fade: st.pagina === "inteira" ? Math.min(220, g.view.w * 0.14) : 0,
+        fade: wide ? 0 : fade, edgeFade: wide ? fade : 0,
       };
     }
     // O passo do mapa: um ponto de luz a cada ~6 pixels da tela (a luz é macia, não precisa de mais).
@@ -310,6 +337,35 @@ Qenna.theme({
       c.globalAlpha = t; c.drawImage(mb.canvas, 0, 0, w, h); c.globalAlpha = 1;
       const mix = (u, v) => u.map((x, i) => x + (v[i] - x) * t);
       return { canvas: blendCv, box: ma, col: mix(ma.col, mb.col), power: ma.power + (mb.power - ma.power) * t, room: ma.room };
+    }
+    // O esmaecer das bordas do editor, feito em cima do mapa já pronto (o mapa largo, da luz que
+    // segue o cursor): fora da área do editor, só o quarto; nas bordas, a luz some macia até ele.
+    function edged(lt, g, ox, fw) {
+      if (!(fw > 0)) return lt.canvas;
+      const src = lt.canvas, w = src.width, h = src.height, b = lt.box, sx = w / b.w;
+      if (!edgeCv || edgeCv.width !== w || edgeCv.height !== h) edgeCv = Qenna.canvas(w, h);
+      const c = edgeCv.getContext("2d");
+      c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+      c.clearRect(0, 0, w, h);
+      c.drawImage(src, 0, 0);
+      const rm = lt.room.map((v) => Math.round(Math.min(1, v) * 255)).join(",");
+      const at = (X) => (X - ox - b.x) * sx;   // x da tela → coluna do mapa
+      const band = (a, z) => {                  // de a (só o quarto) até z (a luz inteira)
+        const gr = c.createLinearGradient(at(a), 0, at(z), 0);
+        for (let i = 0; i <= 6; i++) {
+          const t = i / 6, k = 1 - t * t * (3 - 2 * t);
+          gr.addColorStop(t, "rgba(" + rm + "," + k.toFixed(3) + ")");
+        }
+        c.fillStyle = gr;
+        c.fillRect(Math.min(at(a), at(z)), 0, Math.abs(at(z) - at(a)), h);
+      };
+      const v0 = g.view.x, v1 = g.view.x + g.view.w;
+      c.fillStyle = "rgb(" + rm + ")";
+      if (at(v0) > 0) c.fillRect(0, 0, at(v0), h);
+      if (at(v1) < w) c.fillRect(at(v1), 0, w - at(v1), h);
+      band(v0, v0 + fw);
+      band(v1, v1 - fw);
+      return edgeCv;
     }
     function headColor(st) {
       const l = LUZ.lamp(st.cor), k = Math.min(1, wake);
@@ -402,17 +458,19 @@ Qenna.theme({
         MESA.front(ctx, g, st.pagina, scrollY());
         const target = lampTarget(g, st);
         if (lampY === null || !g.lv || drag) lampY = target;
+        if (lampDX === null || !g.lv || !st.segue) lampDX = followTarget(g, st);
         const L = lamp(g, st, lampY);
         const p = params(g, st, L), lt = lightNow(p, st);
         const fx = st.estilo === "vela" ? flick * g.fs * 3 : 0;
+        const map = lt ? edged(lt, g, L.x + fx, p.edgeFade) : null;
         ctx.globalCompositeOperation = "multiply";
         if (lt && L.top != null) {
           // em cima: o mapa só da haste pra baixo; acima dela, o que vaza da lâmpada (19/12)
           ctx.save(); ctx.beginPath(); ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY); ctx.clip();
-          ctx.drawImage(lt.canvas, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
+          ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
           ctx.restore();
           leakUp(ctx, g, st, L, lt);
-        } else if (lt) ctx.drawImage(lt.canvas, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
+        } else if (lt) ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
         else { ctx.fillStyle = "rgb(60,60,68)"; ctx.fillRect(v.x, v.y, v.w, v.h); }
         ctx.globalCompositeOperation = "source-over";
         if (L.vert) CORPO.drawRod(ctx, L.rodX, v.y - 10, g.pb + g.fs * 2.4, g.fs);
@@ -452,6 +510,13 @@ Qenna.theme({
           if (Math.abs(target - lampY) > 0.2) { lampY += (target - lampY) * (1 - Math.exp(-dt * 12)); more = true; }
           else lampY = target;
         }
+        // e anda de lado atrás do cursor, deslizando (na quebra de linha volta varrendo, como o carro
+        // da máquina de escrever); mais devagar que o sobe-e-desce, pra não sair aos trancos
+        if (g && lampDX !== null && st.segue) {
+          const tx = followTarget(g, st);
+          if (Math.abs(tx - lampDX) > 0.4) { lampDX += (tx - lampDX) * (1 - Math.exp(-dt * 7)); more = true; }
+          else lampDX = tx;
+        }
         return more;
       },
 
@@ -465,14 +530,21 @@ Qenna.theme({
           const onHead = Math.abs(e.x - L.x) < g.fs * 2.4 && Math.abs(e.y - L.y) < g.fs * 2.4;
           const onRod = Math.abs(e.x - L.rodX) < g.fs * 0.7 && e.y > g.view.y && e.y < g.view.y + g.view.h;
           if (!onHead && !onRod) return false;
-          drag = { y: e.y };
+          // Pegar a lâmpada não rola nada: só o arrasto rola, a partir de onde o texto já está (19/12).
+          // Antes o clique levava a rolagem pra altura do mouse na haste; com o cursor à vista a lâmpada
+          // fica na linha de escrever (no fim da haste), então o clique mandava pro fim da rolagem, e no
+          // capítulo pequeno esse fim é quase todo a folga da linha presa: o texto sumia lá pra cima.
+          const base = lampY === null ? caretBase(g, st) : lampY;
+          drag = { y: base, y0: e.y, base0: base, pos0: app.scroll ? app.scroll.pos : 0 };
+          return true;
         } else if (!drag) return false;
         if (e.type === "up") { drag = null; Qenna.editor.repaint(); return true; }
-        // a lâmpada vai até onde o mouse está, e o texto rola junto
-        const top = trackTop(g), end = trackEnd(g, st);
-        const y = Math.max(top, Math.min(end, e.y));
-        drag.y = y + g.fs * 0.35;   // a lâmpada (que fica 0,35fs acima da linha) debaixo do mouse
-        if (app.scroll && app.scroll.max > 0) Qenna.editor.scrollTo((y - top) / Math.max(1, end - top) * app.scroll.max);
+        const top = trackTop(g), end = trackEnd(g, st), dy = e.y - drag.y0;
+        drag.y = Math.max(top, Math.min(end, drag.base0 + dy));   // a lâmpada anda com o mouse
+        if (app.scroll && app.scroll.max > 0) {
+          const pos = drag.pos0 + dy / Math.max(1, end - top) * app.scroll.max;
+          Qenna.editor.scrollTo(Math.max(0, Math.min(app.scroll.max, pos)));
+        }
         Qenna.editor.repaint();
         return true;
       },
@@ -497,7 +569,7 @@ Qenna.theme({
         if (name === "start" || name === "settings" || name === "layout") {
           if (live()) Qenna.editor.scrollbar(false);   // a haste é a barra de rolagem
           placeLine(true);
-          if (name !== "layout") lampY = null;
+          if (name !== "layout") { lampY = null; lampDX = null; }
           lastKey = Qenna.now();
           if (look().dorme && live()) Qenna.editor.wake(2.9);
           if (live()) Qenna.editor.repaint();

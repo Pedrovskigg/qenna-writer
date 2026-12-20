@@ -105,10 +105,10 @@ protected:
         QLinearGradient sh(QPointF(sx, 0), QPointF(sx + kLabelsShadow, 0));
         sh.setColorAt(m_mirrored ? 1 : 0, QColor(0, 0, 0, 70));
         sh.setColorAt(m_mirrored ? 0 : 1, QColor(0, 0, 0, 0));
-        // a Luz na página inteira: a faixa não tem caixa, os nomes são escritos na própria folha
-        // (a luz do mouse, que passa por baixo, é que acende eles)
+        // a Luz na página inteira: a faixa é um pedaço da mesma folha das gavetas (a folha apagada com a luz
+        // da arandela), pra cobrir o painel aberto embaixo dela; a sombra de fora separa os dois (19/12)
         const bool ink = LampChrome::ink();
-        if (!ink) p.fillRect(QRectF(sx, 8, kLabelsShadow, height() - 16), sh);
+        p.fillRect(QRectF(sx, 8, kLabelsShadow, height() - 16), sh);
 
         // Fundo com os cantos arredondados só do lado de fora; o lado da barra
         // passa por baixo dela, sem borda, pra as duas parecerem uma peça só.
@@ -117,7 +117,12 @@ protected:
         const QRectF shape = m_mirrored ? QRectF(visL, body.top(), shown + 20, body.height())
                                         : QRectF(visL - 20, body.top(), shown + 20, body.height());
         path.addRoundedRect(shape, r, r);
-        if (!ink) {
+        if (ink) {
+            p.save();
+            p.setClipPath(path, Qt::IntersectClip);
+            LampChrome::paintDrawerSheet(p, this);
+            p.restore();
+        } else {
             QColor bg = Theme::toColor(Theme::panelBackground());
             bg.setAlphaF(qMax(bg.alphaF(), 0.97f));
             p.setPen(QPen(Theme::toColor(Theme::panelBorder()), 1));

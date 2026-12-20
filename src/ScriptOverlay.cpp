@@ -412,6 +412,8 @@ void ScriptOverlay::paintEvent(QPaintEvent*)
     ScriptTheme::paintFront(m_dir, p);
     // a luzinha do mouse fora do texto (a Luz na página inteira): por cima da frente, senão a sombra dela apaga
     p.resetTransform();
+    LampChrome::paintSconces(p, this);
+    LampChrome::paintSconceFixtures(p, this);
     LampChrome::paintCursorLight(p, this);
 }
 

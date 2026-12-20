@@ -9,9 +9,9 @@
 //
 //  look "tinta" (a página inteira): a casca é tinta na própria folha escura.
 //   - barras (markBare): sem caixa; a luzinha do mouse acende os botões embaixo dele;
-//   - painéis, menus e fichas (markPanel, QMenu): fundo escuro como a folha, com uma
-//     lâmpada presa numa haste na borda da esquerda que acende boa parte deles (igual ao
-//     editor), e a luzinha do mouse acende o resto.
+//   - menus e fichas (markPanel, QMenu): fundo escuro como a folha, com a folha acesa por
+//     cima, e a luzinha do mouse acende o resto;
+//   - gavetas (markDrawer): sem caixa, como as barras; quem acende é a arandela do lado delas.
 //  Os painéis de verdade (Criador, Timeline, Lousa...) ficam de fora: com um deles
 //  aberto (watchFullPanel), a casca volta ao normal até ele fechar.
 //
@@ -55,7 +55,8 @@ QWidget* openFullPanel();   // o painel de verdade que está aberto (diagnóstic
 
 // Marca um widget da casca.
 void markPanel(QWidget* w);   // menus, listas, fichas: a folha acesa por cima, sem lâmpada
-void markDrawer(QWidget* w);  // gavetas, Pensário, Referência: a lampadinha no topo e a luz caindo dela
+void markDrawer(QWidget* w);  // gavetas, Pensário, Referência: sem caixa, acesas pela arandela do lado delas
+void markOwnLamp(QWidget* w);  // janela solta (a Referência): ficha escura com a arandela dela, presa embaixo do cabeçalho
 void markBare(QWidget* w);    // barra sem caixa (só a luzinha do mouse)
 void markSkip(QWidget* w);    // janela que não ganha fundo (a ficha: quem ganha é o cartão dentro)
 
@@ -74,6 +75,19 @@ void addLightSurface(QWidget* w, int layer);   // camada: 0 o fundo, 2 a frente 
 // das barras): ali a luz do mouse não acende. A MainWindow calcula na hora (a folha anda).
 void setEditorZone(std::function<QRect()> fn);
 void paintCursorLight(QPainter& p, QWidget* w);
+
+// As arandelas (19/12/2026, ideia do Pe): uma lâmpada fixa no alto de cada lado da janela, presa
+// embaixo da barra de cima. Acende quando o mouse vai praquele lado ou quando tem gaveta aberta ali,
+// e ilumina o lado inteiro (forte embaixo dela, caindo até o pé) até a beira da página. As gavetas
+// ficam sem caixa: a luz delas é a da arandela. Cada pedaço do app pinta a parte da luz que cai nele,
+// como a luzinha do mouse (as barras, a frente da folha e o fundo).
+void paintSconces(QPainter& p, QWidget* w);
+void paintSconceFixtures(QPainter& p, QWidget* w);
+void paintDrawerSheet(QPainter& p, QWidget* w);      // gaveta solta ou por cima do texto: a folha + a luz, pintadas por ela
+void setTextColumn(std::function<QRect()> fn);
+// A folha onde a luz da página não chega (vem do tema, pela Sombra). As gavetas pintam ela de fundo e
+// por cima só a arandela: assim a luz da página não atravessa a gaveta e os dois lados ficam iguais (19/12).
+void setSheet(const QColor& c);       // a coluna do texto (em coordenadas globais)   // as duas arandelas em si (só a frente da folha pinta)
 
 class Notifier : public QObject {
     Q_OBJECT

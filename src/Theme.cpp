@@ -22909,8 +22909,10 @@ QJsonObject chromeOverrides(const ScriptTheme::Chrome& c)
         o["textPrimary"] = ink.name();
         o["textBright"] = ink.name();
         // texto e borda em cor cheia: muita gente no app lê essas com QColor(), que não entende rgba()
-        o["textMuted"] = QColor(qRound(ink.red() * 0.6 + lit.red() * 0.4 * 0.62), qRound(ink.green() * 0.6 + lit.green() * 0.4 * 0.62),
-                                qRound(ink.blue() * 0.6 + lit.blue() * 0.4 * 0.62)).name();
+        // o cinza secundário fica bem abaixo do ponto mais fraco da luz das arandelas (o pé, ~100 de 255):
+        // o marrom médio de antes (~80) sumia no fundo aceso lá embaixo (19/12)
+        o["textMuted"] = QColor(qRound(ink.red() * 0.65 + 95 * 0.35), qRound(ink.green() * 0.65 + 88 * 0.35),
+                                qRound(ink.blue() * 0.65 + 80 * 0.35)).name();
         o["iconColor"] = ink.name();
         o["accentDefault"] = ink.name();
         o["hoverOverlay"] = rgba(ink, 0.10);
@@ -22928,7 +22930,7 @@ QJsonObject chromeOverrides(const ScriptTheme::Chrome& c)
         o["accentDanger"] = red.name();
         o["accentDangerSoft"] = rgba(red, 0.12);
         o["accentDangerBorderSoft"] = rgba(red, 0.35);
-        o["disabledText"] = rgba(ink, 0.40);
+        o["disabledText"] = rgba(ink, 0.62);   // 0.40 sumia na luz fraca do pé das gavetas
         o["panelBackground"] = lit.name();
         o["panelBorder"] = QColor(qRound(ink.red() * 0.45 + lit.red() * 0.55 * 0.75), qRound(ink.green() * 0.45 + lit.green() * 0.55 * 0.75),
                                   qRound(ink.blue() * 0.45 + lit.blue() * 0.55 * 0.75)).name();
@@ -22991,6 +22993,7 @@ bool Manager::applyScriptChrome()
         // as cores não mudaram, mas o lado da lâmpada ou o tamanho da luz do mouse podem ter mudado
         if (!want.isEmpty() && (LampChrome::look().side != c.side || !qFuzzyCompare(LampChrome::look().cursorLight, c.cursorLight)))
             LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
+        if (!want.isEmpty()) LampChrome::setSheet(c.sheet);   // a Sombra mudou: o fundo das gavetas acompanha
         return false;
     }
     restoreScriptChrome();
@@ -23003,6 +23006,7 @@ bool Manager::applyScriptChrome()
     m_chromeId = t.id;
     m_chromeKey = key;
     LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
+    LampChrome::setSheet(c.sheet);
     return true;
 }
 
@@ -24316,7 +24320,7 @@ QString globalStyleSheet()
             color: %3;
         }
         QScrollBar:vertical {
-            background: %1;
+            background: @scroll-track;
             width: 10px;
             margin: 0;
         }
@@ -24335,7 +24339,7 @@ QString globalStyleSheet()
             background: transparent;
         }
         QScrollBar:horizontal {
-            background: %1;
+            background: @scroll-track;
             height: 10px;
             margin: 0;
         }
@@ -24373,7 +24377,11 @@ QString globalStyleSheet()
              inputBg)     // %10
         .arg(selBg,       // %11 (não usado; reservado)
              accentBg,    // %12
-             accentBg));  // %13
+             accentBg))   // %13
+        // o trilho da barra de rolagem: na Luz de cabeceira (tinta) não tem trilho, só a alça
+        // (o fundo do app lá é quase preto e virava uma risca no meio da gaveta; 19/12). Marca
+        // própria, não %14: o .arg de cima pula o %11 que não aparece e comeria o %14.
+        .replace(QStringLiteral("@scroll-track"), LampChrome::ink() ? QStringLiteral("transparent") : appBg);
 }
 
 void applyToolTipPalette()

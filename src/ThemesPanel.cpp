@@ -1,4 +1,5 @@
 #include "ThemesPanel.h"
+#include "ColorPopover.h"
 #include "A11y.h"
 
 #include "Theme.h"
@@ -40,6 +41,8 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QSettings>
+#include <QPointer>
+#include <QShortcut>
 #include <QSlider>
 #include <QStackedWidget>
 #include <QStandardPaths>
@@ -2758,7 +2761,7 @@ QWidget* ThemesPanel::buildTypistSection(QWidget* side)
         connect(custom, &QAbstractButton::clicked, this, [this, edit, apply, current, pickTitle]() {
             const QString cur = current();
             const QColor start = cur.startsWith(QLatin1Char('#')) ? QColor(cur) : QColor(QStringLiteral("#806040"));
-            const QColor c = QColorDialog::getColor(start, this, pickTitle);
+            const QColor c = ColorPopover::getColor(start, this, pickTitle);
             if (c.isValid()) edit([&](Typist::Look& l) { apply(l, c.name()); });
             refreshTypist();
         });
@@ -2946,6 +2949,7 @@ QWidget* ThemesPanel::buildScriptSection(QWidget* side)
         if (m_preview) m_preview->update();
         if (m_zoomPreview) m_zoomPreview->update();
     });
+    connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::presetsChanged, this, [this](const QString&) { refreshScript(); });
     connect(ScriptTheme::Notifier::instance(), &ScriptTheme::Notifier::reloaded, this, [this](const QString&) {
         m_scriptBuiltFor.clear();
         if (m_scriptWrap && m_scriptWrap->isVisible()) QTimer::singleShot(0, this, [this]() { rebuildScript(); });
@@ -2982,6 +2986,8 @@ void ThemesPanel::rebuildScript()
     m_scriptError = nullptr;
     m_scriptRetry = nullptr;
     m_scriptReset = nullptr;
+    m_presetPick = nullptr; m_presetSaveRow = nullptr; m_presetEditRow = nullptr; m_presetEdit = nullptr;
+    m_presetNoteRow = nullptr; m_presetNote = nullptr; m_presetUndo = nullptr;
 
     QWidget* body = m_scriptBody;
     auto* v = new QVBoxLayout(body);
@@ -3016,6 +3022,7 @@ void ThemesPanel::rebuildScript()
         v->addWidget(l);
         return;
     }
+    buildPresetRow(body, v, dir);
     auto key = [body](const QString& text) {
         auto* l = new QLabel(text, body);
         l->setObjectName(QStringLiteral("animKey"));
@@ -3050,7 +3057,7 @@ void ThemesPanel::rebuildScript()
                 connect(custom, &QAbstractButton::clicked, this, [this, dir, id, pickTitle]() {
                     const QString cur = ScriptTheme::settingValue(dir, id).toString();
                     const QColor start = cur.startsWith(QLatin1Char('#')) ? QColor(cur) : QColor(QStringLiteral("#806040"));
-                    const QColor c = QColorDialog::getColor(start, this, pickTitle);
+                    const QColor c = ColorPopover::getColor(start, this, pickTitle);
                     if (c.isValid()) ScriptTheme::setSettingValue(dir, id, c.name());
                     refreshScript();
                 });
@@ -3148,10 +3155,25 @@ void ThemesPanel::refreshScript()
     QHash<QString, bool> toggles;
     for (const ScriptTheme::Setting& s : spec)
         if (s.type == QLatin1String("toggle")) toggles.insert(s.id, ScriptTheme::settingValue(dir, s.id).toBool());
+    // o item que só vale com outro numa certa opção some quando não vale (e o slider que mora na
+    // linha de um toggle some junto com ele)
+    auto byId = [&spec](const QString& id) -> const ScriptTheme::Setting* {
+        for (const ScriptTheme::Setting& x : spec) if (x.id == id) return &x;
+        return nullptr;
+    };
+    auto fits = [&dir](const ScriptTheme::Setting& x) {
+        return x.showWhen.isEmpty() || x.showWhenIn.contains(ScriptTheme::settingValue(dir, x.showWhen).toString());
+    };
     for (ScriptRow& row : m_scriptRows) {
-        const ScriptTheme::Setting* s = nullptr;
-        for (const ScriptTheme::Setting& x : spec) if (x.id == row.id) s = &x;
+        const ScriptTheme::Setting* s = byId(row.id);
         if (!s) continue;
+        bool shown = fits(*s);
+        if (const ScriptTheme::Setting* on = s->enabledBy.isEmpty() ? nullptr : byId(s->enabledBy)) shown = shown && fits(*on);
+        if (row.key) row.key->setVisible(shown);
+        for (QAbstractButton* b : row.buttons) b->setVisible(shown);
+        if (row.check) row.check->setVisible(shown);
+        if (row.slider) row.slider->setVisible(shown);
+        if (row.value) row.value->setVisible(shown);
         const QVariant val = ScriptTheme::settingValue(dir, row.id);
         if (row.type == QLatin1String("swatches")) {
             const QString cur = val.toString();
@@ -3184,6 +3206,170 @@ void ThemesPanel::refreshScript()
         }
     }
     if (m_scriptReset) m_scriptReset->setVisible(!ScriptTheme::settingsAtDefault(dir));
+    if (m_presetPick) {
+        const QList<ScriptTheme::Preset> list = ScriptTheme::presets(dir);
+        const int cur = ScriptTheme::currentPreset(dir);
+        m_presetPick->setVisible(!list.isEmpty());   // sem nenhuma salva, só o "Salvar configuração atual"
+        m_presetPick->setText(list.isEmpty() ? QString()
+                              : cur >= 0 ? list.at(cur).name
+                              : tr("Minhas configurações (%1)").arg(list.size()));
+        // a setinha de abrir, desenhada (o "▾" não existe em toda fonte de tema)
+        const qreal dpr = m_presetPick->devicePixelRatioF();
+        QPixmap pm(QSize(10, 10) * dpr);
+        pm.setDevicePixelRatio(dpr);
+        pm.fill(Qt::transparent);
+        {
+            QPainter pp(&pm);
+            pp.setRenderHint(QPainter::Antialiasing);
+            pp.setPen(QPen(QColor(Theme::textMuted()), 1.4, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+            pp.drawPolyline(QPolygonF({ QPointF(2, 3.5), QPointF(5, 6.5), QPointF(8, 3.5) }));
+        }
+        m_presetPick->setIcon(QIcon(pm));
+        m_presetPick->setIconSize(QSize(10, 10));
+        m_presetPick->setToolTip(tr("Abrir as configurações salvas"));
+    }
+}
+
+// A linha das configurações salvas, logo abaixo do título do Personalizar: o botão que abre a
+// lista e o "Salvar configuração atual", que vira um campo de nome na própria linha.
+void ThemesPanel::buildPresetRow(QWidget* body, QVBoxLayout* v, const QString& dir)
+{
+    auto* pickRow = new QHBoxLayout;
+    pickRow->setSpacing(8);
+    m_presetPick = new QPushButton(body);
+    m_presetPick->setObjectName(QStringLiteral("themeFilterChip"));
+    m_presetPick->setCursor(Qt::PointingHandCursor);
+    m_presetPick->setFocusPolicy(Qt::NoFocus);
+    m_presetPick->setLayoutDirection(Qt::RightToLeft);   // a setinha depois do nome
+    connect(m_presetPick, &QPushButton::clicked, this, [this, dir]() { openPresetMenu(dir); });
+    pickRow->addWidget(m_presetPick);
+    pickRow->addStretch(1);
+    v->addLayout(pickRow);
+
+    m_presetSaveRow = new QWidget(body);
+    auto* sr = new QHBoxLayout(m_presetSaveRow);
+    sr->setContentsMargins(-8, 0, 0, 0);
+    auto* save = new QPushButton(tr("Salvar configuração atual"), m_presetSaveRow);
+    save->setObjectName(QStringLiteral("linkBtn"));
+    save->setCursor(Qt::PointingHandCursor);
+    sr->addWidget(save);
+    sr->addStretch(1);
+    v->addWidget(m_presetSaveRow);
+
+    m_presetEditRow = new QWidget(body);
+    auto* er = new QHBoxLayout(m_presetEditRow);
+    er->setContentsMargins(0, 0, 0, 0);
+    er->setSpacing(6);
+    m_presetEdit = new QLineEdit(m_presetEditRow);
+    m_presetEdit->setPlaceholderText(tr("Nome da configuração"));
+    m_presetEdit->setMaxLength(60);
+    m_presetEdit->setFixedWidth(200);
+    auto* ok = new QPushButton(tr("Salvar"), m_presetEditRow);
+    ok->setObjectName(QStringLiteral("linkBtn"));
+    ok->setCursor(Qt::PointingHandCursor);
+    auto* cancel = new QPushButton(tr("Cancelar"), m_presetEditRow);
+    cancel->setObjectName(QStringLiteral("linkBtn"));
+    cancel->setCursor(Qt::PointingHandCursor);
+    er->addWidget(m_presetEdit);
+    er->addWidget(ok);
+    er->addWidget(cancel);
+    er->addStretch(1);
+    m_presetEditRow->hide();
+    v->addWidget(m_presetEditRow);
+
+    m_presetNoteRow = new QWidget(body);
+    auto* nr = new QHBoxLayout(m_presetNoteRow);
+    nr->setContentsMargins(0, 0, 0, 0);
+    nr->setSpacing(4);
+    m_presetNote = new QLabel(m_presetNoteRow);
+    m_presetNote->setObjectName(QStringLiteral("animKey"));
+    m_presetUndo = new QPushButton(tr("Desfazer"), m_presetNoteRow);
+    m_presetUndo->setObjectName(QStringLiteral("linkBtn"));
+    m_presetUndo->setCursor(Qt::PointingHandCursor);
+    nr->addWidget(m_presetNote);
+    nr->addWidget(m_presetUndo);
+    nr->addStretch(1);
+    m_presetNoteRow->hide();
+    v->addWidget(m_presetNoteRow);
+
+    QPointer<QWidget> saveRow = m_presetSaveRow, editRow = m_presetEditRow;
+    QPointer<QLineEdit> edit = m_presetEdit;
+    auto close = [saveRow, editRow]() { if (editRow) editRow->hide(); if (saveRow) saveRow->show(); };
+    connect(save, &QPushButton::clicked, this, [dir, saveRow, editRow, edit]() {
+        if (!edit) return;
+        edit->setText(QCoreApplication::translate("ScriptTheme", "Configuração %1").arg(ScriptTheme::presets(dir).size() + 1));
+        saveRow->hide();
+        editRow->show();
+        edit->setFocus();
+        edit->selectAll();
+    });
+    auto commit = [this, dir, edit, close]() {
+        if (!edit) return;
+        const QString name = ScriptTheme::savePreset(dir, edit->text());
+        close();
+        refreshScript();
+        showPresetNote(tr("Salva como “%1”.").arg(name), false);
+    };
+    connect(ok, &QPushButton::clicked, this, commit);
+    connect(m_presetEdit, &QLineEdit::returnPressed, this, commit);
+    connect(cancel, &QPushButton::clicked, this, close);
+    auto* esc = new QShortcut(QKeySequence(Qt::Key_Escape), m_presetEdit, nullptr, nullptr, Qt::WidgetShortcut);
+    connect(esc, &QShortcut::activated, this, close);
+    connect(m_presetUndo, &QPushButton::clicked, this, [this]() {
+        if (m_presetUndoIndex < 0) return;
+        ScriptTheme::insertPreset(m_presetUndoDir, m_presetUndoIndex, { m_presetUndoName, m_presetUndoValues });
+        m_presetUndoIndex = -1;
+        refreshScript();
+        showPresetNote(tr("“%1” voltou.").arg(m_presetUndoName), false);
+    });
+}
+
+void ThemesPanel::showPresetNote(const QString& text, bool undo)
+{
+    if (!m_presetNoteRow) return;
+    m_presetNote->setText(text);
+    m_presetUndo->setVisible(undo);
+    m_presetNoteRow->show();
+    const int token = ++m_presetNoteToken;
+    QPointer<ThemesPanel> self(this);
+    QTimer::singleShot(undo ? 10000 : 3500, this, [self, token]() {
+        if (self && self->m_presetNoteToken == token && self->m_presetNoteRow) self->m_presetNoteRow->hide();
+    });
+}
+
+// A lista: escolher uma salva aplica ela inteira; "Excluir" tira da lista com Desfazer.
+void ThemesPanel::openPresetMenu(const QString& dir)
+{
+    const QList<ScriptTheme::Preset> list = ScriptTheme::presets(dir);
+    if (list.isEmpty() || !m_presetPick) return;
+    const int cur = ScriptTheme::currentPreset(dir);
+    QMenu menu(this);
+    for (int i = 0; i < list.size(); ++i) {
+        QAction* a = menu.addAction(list.at(i).name);
+        a->setCheckable(true);
+        a->setChecked(i == cur);
+        const ScriptTheme::Preset pr = list.at(i);
+        connect(a, &QAction::triggered, this, [this, dir, pr]() {
+            ScriptTheme::applyPreset(dir, pr);
+            refreshScript();
+        });
+    }
+    menu.addSeparator();
+    QMenu* del = menu.addMenu(tr("Excluir"));
+    for (int i = 0; i < list.size(); ++i) {
+        const ScriptTheme::Preset pr = list.at(i);
+        QAction* a = del->addAction(pr.name);
+        connect(a, &QAction::triggered, this, [this, dir, i, pr]() {
+            ScriptTheme::removePreset(dir, i);
+            m_presetUndoDir = dir;
+            m_presetUndoIndex = i;
+            m_presetUndoName = pr.name;
+            m_presetUndoValues = pr.values;
+            refreshScript();
+            showPresetNote(tr("“%1” excluída.").arg(pr.name), true);
+        });
+    }
+    menu.exec(m_presetPick->mapToGlobal(QPoint(0, m_presetPick->height() + 2)));
 }
 
 void ThemesPanel::editAnim(const std::function<void(AnimBg::Config&)>& change)

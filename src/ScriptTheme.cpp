@@ -15,6 +15,9 @@
 #include <QHash>
 #include <QImage>
 #include <QJSEngine>
+#include <QJsonArray>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QJSValue>
 #include <QJSValueIterator>
 #include <QCoreApplication>
@@ -522,6 +525,61 @@ public:
         q.remove(settingsGroup());
         settingsChanged();
     }
+    // O estado inteiro do Personalizar, com padrão incluído e cada grupo dos itens guardados por
+    // opção (a Luz de cabeceira: a luz de cada posição da haste). É o que um preset guarda (19/12).
+    QVariant normalized(const Setting& s, const QVariant& v) const
+    {
+        if (s.type == QLatin1String("toggle")) return v.toBool();
+        if (s.type == QLatin1String("slider")) return qBound(s.min, int(std::lround(v.toDouble())), s.max);
+        return v.toString();
+    }
+    const Setting* specFor(const QString& key) const
+    {
+        const QString id = key.section(QStringLiteral("__"), 0, 0);
+        for (const Setting& s : m_spec) if (s.id == id) return &s;
+        return nullptr;
+    }
+    QVariantMap fullState() const
+    {
+        QVariantMap m;
+        QSettings q;
+        for (const Setting& s : m_spec) {
+            if (s.per.isEmpty()) { m.insert(s.id, value(s.id)); continue; }
+            const Setting* ps = nullptr;
+            for (const Setting& x : m_spec) if (x.id == s.per) ps = &x;
+            if (!ps) { m.insert(s.id, value(s.id)); continue; }
+            QSet<QString> done;
+            for (const Option& o : ps->options) {
+                const QString g = s.perKey.contains(o.id) ? s.perKey.value(o.id) : o.id;
+                if (done.contains(g)) continue;
+                done.insert(g);
+                const QString key = s.id + (g.isEmpty() ? QString() : QStringLiteral("__") + g);
+                const QVariant stored = q.value(settingsGroup() + QLatin1Char('/') + key);
+                QVariant def = s.def;
+                if (s.perDefault.contains(g)) def = s.perDefault.value(g);
+                else if (s.perDefault.contains(o.id)) def = s.perDefault.value(o.id);
+                m.insert(key, normalized(s, stored.isValid() ? stored : def));
+            }
+        }
+        return m;
+    }
+    QVariantMap normalizedState(const QVariantMap& in) const
+    {
+        QVariantMap m;
+        for (auto it = in.begin(); it != in.end(); ++it)
+            if (const Setting* s = specFor(it.key())) m.insert(it.key(), normalized(*s, it.value()));
+        return m;
+    }
+    void applyState(const QVariantMap& in)
+    {
+        const QVariantMap m = normalizedState(in);
+        QSettings q;
+        q.remove(settingsGroup());
+        for (auto it = m.begin(); it != m.end(); ++it) q.setValue(settingsGroup() + QLatin1Char('/') + it.key(), it.value());
+        settingsChanged();
+    }
+    QString presetsKey() const { return QStringLiteral("scriptThemePresets/") + QFileInfo(m_dir).fileName(); }
+
     bool atDefault() const
     {
         for (const Setting& s : m_spec)
@@ -699,6 +757,19 @@ private:
             s.custom = o.property(QStringLiteral("custom")).toBool();
             s.page = o.property(QStringLiteral("page")).toBool();
             s.enabledBy = o.property(QStringLiteral("enabledBy")).toString();
+            {   // showWhen: { idDeUmChips: ["opção", ...] } (só a primeira chave conta)
+                QJSValueIterator wi(o.property(QStringLiteral("showWhen")));
+                if (wi.hasNext()) {
+                    wi.next();
+                    if (idRe.match(wi.name()).hasMatch() && wi.name() != s.id) {
+                        const QJSValue list = wi.value();
+                        const int nw = qMin(24, list.property(QStringLiteral("length")).toInt());
+                        for (int k = 0; k < nw; ++k) s.showWhenIn.append(list.property(quint32(k)).toString());
+                        if (list.isString()) s.showWhenIn.append(list.toString());
+                        if (!s.showWhenIn.isEmpty()) s.showWhen = wi.name();
+                    }
+                }
+            }
             const QJSValue mn = o.property(QStringLiteral("min")), mx = o.property(QStringLiteral("max"));
             if (mn.isNumber()) s.min = mn.toInt();
             if (mx.isNumber()) s.max = qMax(s.min + 1, mx.toInt());
@@ -1107,6 +1178,82 @@ bool settingsAtDefault(const QString& dir) { return dir.isEmpty() || Engine::for
 
 QString settingsTitle(const QString& dir) { return dir.isEmpty() ? QString() : Engine::forDir(dir)->title(); }
 
+// ---- configurações salvas (presets), 19/12/2026 ----
+namespace {
+void writePresets(const QString& dir, const QList<Preset>& list)
+{
+    QJsonArray arr;
+    for (const Preset& p : list) {
+        QJsonObject o;
+        o.insert(QStringLiteral("name"), p.name);
+        o.insert(QStringLiteral("values"), QJsonObject::fromVariantMap(p.values));
+        arr.append(o);
+    }
+    QSettings().setValue(Engine::forDir(dir)->presetsKey(), QString::fromUtf8(QJsonDocument(arr).toJson(QJsonDocument::Compact)));
+    emit Notifier::instance()->presetsChanged(dir);
+}
+}
+
+QList<Preset> presets(const QString& dir)
+{
+    QList<Preset> out;
+    if (dir.isEmpty()) return out;
+    Engine* e = Engine::forDir(dir);
+    const QJsonArray arr = QJsonDocument::fromJson(QSettings().value(e->presetsKey()).toString().toUtf8()).array();
+    for (const QJsonValue& v : arr) {
+        const QJsonObject o = v.toObject();
+        Preset p;
+        p.name = o.value(QStringLiteral("name")).toString();
+        p.values = e->normalizedState(o.value(QStringLiteral("values")).toObject().toVariantMap());
+        if (!p.name.isEmpty()) out.append(p);
+    }
+    return out;
+}
+
+QString savePreset(const QString& dir, const QString& wanted)
+{
+    if (dir.isEmpty()) return {};
+    QList<Preset> list = presets(dir);
+    QString base = wanted.trimmed();
+    if (base.isEmpty()) base = QCoreApplication::translate("ScriptTheme", "Configuração %1").arg(list.size() + 1);
+    // nome repetido não apaga a outra: ganha um número
+    QString name = base;
+    auto taken = [&](const QString& n) { for (const Preset& p : list) if (p.name.compare(n, Qt::CaseInsensitive) == 0) return true; return false; };
+    for (int i = 2; taken(name); ++i) name = QStringLiteral("%1 (%2)").arg(base).arg(i);
+    list.append({ name, Engine::forDir(dir)->fullState() });
+    writePresets(dir, list);
+    return name;
+}
+
+void applyPreset(const QString& dir, const Preset& p)
+{
+    if (!dir.isEmpty()) Engine::forDir(dir)->applyState(p.values);
+}
+
+void removePreset(const QString& dir, int index)
+{
+    QList<Preset> list = presets(dir);
+    if (index < 0 || index >= list.size()) return;
+    list.removeAt(index);
+    writePresets(dir, list);
+}
+
+void insertPreset(const QString& dir, int index, const Preset& p)
+{
+    QList<Preset> list = presets(dir);
+    list.insert(qBound(0, index, int(list.size())), p);
+    writePresets(dir, list);
+}
+
+int currentPreset(const QString& dir)
+{
+    if (dir.isEmpty()) return -1;
+    const QVariantMap now = Engine::forDir(dir)->fullState();
+    const QList<Preset> list = presets(dir);
+    for (int i = 0; i < list.size(); ++i) if (list.at(i).values == now) return i;
+    return -1;
+}
+
 QString stateKey(const QString& dir)
 {
     if (dir.isEmpty()) return {};
@@ -1128,6 +1275,7 @@ Chrome chrome(const QString& dir)
     c.paper = QColor(m.value(QStringLiteral("paper")).toString());
     c.ink = QColor(m.value(QStringLiteral("ink")).toString());
     c.side = m.value(QStringLiteral("side")).toString();
+    c.sheet = QColor(m.value(QStringLiteral("sheet")).toString());
     if (m.contains(QStringLiteral("cursorLight"))) c.cursorLight = m.value(QStringLiteral("cursorLight")).toDouble();
     if (!(c.cursorLight > 0)) c.cursorLight = 1.0;
     if (!c.lamp.isValid()) c.lamp = QColor(0xff, 0xf1, 0xd9);

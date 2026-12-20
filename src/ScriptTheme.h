@@ -159,6 +159,10 @@ struct Setting {
     bool custom = false;          // swatches: bolinha de cor livre no fim
     int min = 0, max = 100;       // slider
     QString enabledBy;            // id de um toggle que liga este
+    // Só aparece com outro item (um chips) numa destas opções (19/12/2026, a Luz de cabeceira:
+    // "a luz segue o cursor" só existe com a haste em cima ou embaixo). Vazio = sempre.
+    QString showWhen;
+    QStringList showWhenIn;
     bool page = false;            // swatches: a cor da folha
     double div = 1;               // slider: o número mostrado é o valor / div
     int decimals = 0;             // slider: casas do número mostrado
@@ -175,6 +179,18 @@ QVariant settingValue(const QString& dir, const QString& id);
 void setSettingValue(const QString& dir, const QString& id, const QVariant& value);
 void resetSettings(const QString& dir);
 bool settingsAtDefault(const QString& dir);
+// Configurações salvas (19/12/2026, o Pe: "um botão de salvar configuração atual que a coloca
+// dentro de uma lista"). Cada uma guarda o Personalizar inteiro, inclusive os grupos por opção.
+struct Preset {
+    QString name;
+    QVariantMap values;
+};
+QList<Preset> presets(const QString& dir);
+QString savePreset(const QString& dir, const QString& name);   // devolve o nome usado (repetido ganha número)
+void applyPreset(const QString& dir, const Preset& p);
+void removePreset(const QString& dir, int index);
+void insertPreset(const QString& dir, int index, const Preset& p);   // o Desfazer do excluir
+int currentPreset(const QString& dir);   // a salva que bate com o estado de agora (-1 = nenhuma)
 // O título da seção do Personalizar (Qenna.theme({ settingsTitle: ... })); vazio = "Personalizar".
 QString settingsTitle(const QString& dir);
 // Muda quando o desenho do tema pode ter mudado (Personalizar, roteiro recarregado): chave de cache das prévias.
@@ -189,10 +205,11 @@ QString pageColor(const QString& dir);
 struct Chrome {
     QString look;
     QColor lamp, paper, ink;
+    QColor sheet;   // a folha onde a luz não chega (a penumbra do quarto, da Sombra): o fundo das gavetas
     double cursorLight = 1.0;   // tamanho da luz do mouse fora do editor (1 = o do Lab)
     QString side;   // de que lado a lâmpada se prende na folha: "esquerda" (padrão), "direita" ou "emcima"
     bool isEmpty() const { return look.isEmpty(); }
-    bool operator==(const Chrome& o) const { return look == o.look && lamp == o.lamp && paper == o.paper && ink == o.ink && side == o.side && qFuzzyCompare(cursorLight, o.cursorLight); }
+    bool operator==(const Chrome& o) const { return look == o.look && lamp == o.lamp && paper == o.paper && ink == o.ink && sheet == o.sheet && side == o.side && qFuzzyCompare(cursorLight, o.cursorLight); }
     bool operator!=(const Chrome& o) const { return !(*this == o); }
 };
 Chrome chrome(const QString& dir);
@@ -218,6 +235,7 @@ public:
     static Notifier* instance();
 signals:
     void settingsChanged(const QString& dir);
+    void presetsChanged(const QString& dir);
     void jitterChanged();
     void reloaded(const QString& dir);
     // Qenna.editor.repaintDesk(): a mesa parada (still) mudou e precisa ser repintada.

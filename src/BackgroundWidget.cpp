@@ -158,6 +158,7 @@ void BackgroundWidget::paintEvent(QPaintEvent* event)
     BackgroundOverlay::paint(p, QRectF(rect()), Theme::Manager::instance()->current());
     if (m_anim || m_paintShadow) paintSheetShadow(p);
     // 5) A luzinha do mouse da Luz de cabeceira, onde nenhuma barra nem a folha cobrem (os cantos de cima).
+    LampChrome::paintSconces(p, this);
     LampChrome::paintCursorLight(p, this);
 }
 

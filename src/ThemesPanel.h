@@ -196,6 +196,22 @@ private:
     QLabel* m_scriptError = nullptr;
     QPushButton* m_scriptRetry = nullptr;
     QPushButton* m_scriptReset = nullptr;
+    // Configurações salvas do tema de roteiro (19/12/2026)
+    void buildPresetRow(QWidget* body, class QVBoxLayout* v, const QString& dir);
+    void openPresetMenu(const QString& dir);
+    void showPresetNote(const QString& text, bool undo);
+    QPushButton* m_presetPick = nullptr;
+    QWidget* m_presetSaveRow = nullptr;
+    QWidget* m_presetEditRow = nullptr;
+    class QLineEdit* m_presetEdit = nullptr;
+    QWidget* m_presetNoteRow = nullptr;
+    QLabel* m_presetNote = nullptr;
+    QPushButton* m_presetUndo = nullptr;
+    QString m_presetUndoDir;
+    int m_presetUndoIndex = -1;
+    QString m_presetUndoName;
+    QVariantMap m_presetUndoValues;
+    int m_presetNoteToken = 0;
 
     // Rodapé
     QLabel* m_usingLabel = nullptr;

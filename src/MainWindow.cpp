@@ -2782,7 +2782,8 @@ void MainWindow::setupEditor()
 
     // Lembretes: store (sidecar JSON) + painel flutuante + polling de notificações.
     remindersStore = new RemindersStore(this);
-    remindersPanel = new RemindersPanel(remindersStore, this); LampChrome::watchFullPanel(remindersPanel);
+    remindersPanel = new RemindersPanel(remindersStore, this);
+    LampChrome::markDrawer(remindersPanel);   // na Luz de cabeceira: sem caixa, acesa pela arandela (19/12)
     PanelMotion::installFromEdge(remindersPanel,
         [this]() { return (toolbar && toolbar->barSide() == Qt::RightEdge) ? Qt::RightEdge : Qt::TopEdge; },
         [this]() { PanelMotion::autoCascade(remindersPanel,
@@ -3632,6 +3633,8 @@ void MainWindow::setupEditor()
     // painéis ganham o fundo escuro com a lâmpada do lado (LampChrome.h).
     for (QWidget* w : std::initializer_list<QWidget*>{ toolbar, leftBar, rightBar })
         LampChrome::markBare(w);
+    // a barra de cima é a única que fica com a luzinha do mouse: as arandelas não chegam nela
+    toolbar->setProperty("lampCursorKeeps", true);
     // a luzinha do mouse acende as bordas da folha (perto das barras) e os cantos do fundo
     if (m_scriptOverlay) LampChrome::addLightSurface(m_scriptOverlay, 2);
     LampChrome::addLightSurface(backgroundWidget, 0);
@@ -3654,9 +3657,15 @@ void MainWindow::setupEditor()
         else if (side != QLatin1String("emcima") && side != QLatin1String("embaixo")) r = qMax(r, rightEdge - 128);
         return QRect(mapToGlobal(QPoint(l, top)), mapToGlobal(QPoint(r, height())));
     });
+    LampChrome::setTextColumn([this]() -> QRect {
+        if (!editor || !editor->isVisible()) return QRect();
+        QWidget* vp = editor->viewport();
+        return QRect(vp->mapToGlobal(QPoint(0, 0)), vp->size());
+    });
     for (QWidget* w : std::initializer_list<QWidget*>{ drawerListPanel, manuscriptPanel, projectDrawerPanel, pensarioPanel })
         LampChrome::markDrawer(w);
-    if (auto* frame = refMenuPanel->findChild<QWidget*>(QStringLiteral("refFrame"))) LampChrome::markDrawer(frame);
+    // a Referência é janela solta: na Luz de cabeceira vira ficha escura com a arandela dela (B do Lab, 19/12)
+    if (auto* frame = refMenuPanel->findChild<QWidget*>(QStringLiteral("refFrame"))) LampChrome::markOwnLamp(frame);
     for (QWidget* w : wordCountPanel->findChildren<QWidget*>()) {
         if (w->objectName() == QLatin1String("wcpBody") || w->objectName() == QLatin1String("wcpFullBody")
             || w->inherits("MiniCounterWidget"))
@@ -3720,7 +3729,8 @@ void MainWindow::setupEditor()
         if (pensarioPanel) pensarioPanel->togglePanel();
     });
 
-    statsPanel = new StatsPanel(projectModel, elementsStore, container); LampChrome::watchFullPanel(statsPanel);
+    statsPanel = new StatsPanel(projectModel, elementsStore, container);
+    LampChrome::markDrawer(statsPanel);   // na Luz de cabeceira: sem caixa, acesa pela arandela (19/12)
     statsPanel->setDocCache(docCache);
     statsPanel->setDialogueStore(dialogueStore);
     statsPanel->setTerritorioStore(territorioStore);
