@@ -5,14 +5,14 @@ var MESA = (function () {
   const N = 12, STEP = 1.25, EXT = N * STEP;   // a pilha de folhas que aparece nas bordas
 
   // o papel em ladrilho (a textura do Lab assada em tex/papel.jpg, 768 px = 384 unidades)
-  function paper(ctx, img, x, y, w, h) {
-    if (!img) { ctx.fillStyle = "#eee7d8"; ctx.fillRect(x, y, w, h); return; }
+  function paper(ctx, img, x, y, w, h, fill) {
+    if (!img) { ctx.fillStyle = fill || "#eee7d8"; ctx.fillRect(x, y, w, h); return; }
     const T = 384;
     ctx.save();
     ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     // fundo na cor média do papel + ladrilhos sobrepostos em 2 px: com a tela em escala
     // fracionária, a borda de cada ladrilho saía meio transparente e virava uma linha escura
-    ctx.fillStyle = "#e9e2d2"; ctx.fillRect(x, y, w, h);
+    ctx.fillStyle = fill || "#e9e2d2"; ctx.fillRect(x, y, w, h);
     for (let ty = Math.floor(y / T) * T; ty < y + h; ty += T)
       for (let tx = Math.floor(x / T) * T; tx < x + w; tx += T) ctx.drawImage(img, tx, ty, T + 2, T + 2);
     ctx.restore();

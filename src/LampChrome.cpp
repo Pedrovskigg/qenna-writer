@@ -12,6 +12,7 @@
 #include <QLinearGradient>
 #include <QMenu>
 #include <QPainter>
+#include <QPaintEvent>
 #include <QPainterPath>
 #include <QPointer>
 #include <QRadialGradient>
@@ -206,6 +207,8 @@ void placeOwnFixture(QWidget* w)
     f->raise();
 }
 
+void syncVeils();   // o véu das barras na folha escura (mais abaixo)
+
 class Hub : public QObject {
 public:
     static Hub* instance()
@@ -250,8 +253,12 @@ public:
     void lookChanged()
     {
         for (const auto& d : std::as_const(drawers)) if (d) setDrawerBare(d);
-        if (g_look.ink) m_poll.start();
-        else {
+        if (g_look.ink) {
+            m_poll.start();
+            for (Sconce& a : sc) a.light = QImage();   // a folha ou a lâmpada podem ter mudado: a luz pronta refaz
+            syncVeils();
+        } else {
+            syncVeils();
             m_poll.stop(); g_light = Light(); m_last = QPoint();
             for (Sconce& a : sc) { a.s = 0; a.valid = false; a.light = QImage(); }
         }
@@ -287,6 +294,7 @@ public:
             if (w && w->isVisible() && !(g_look.ink && w->property("lampInkKeeps").toBool())) { any = true; break; }
         if (any == g_suspended) return;
         g_suspended = any;
+        syncVeils();
         emit Notifier::instance()->suspendedChanged();
     }
 
@@ -419,6 +427,17 @@ public:
         for (const auto& w : std::as_const(drawers)) if (w && w->isVisible()) w->update();
     }
 
+    // A cor que a arandela soma na folha. No creme, a da lâmpada (a folha escura de trás clareia até o
+    // papel aceso). Numa folha escura (20/12) a luz não clareia o papel além dele mesmo: soma a lâmpada
+    // já tingida pelo papel, pra gaveta acender até a cor da folha acesa na página, e não virar laranja.
+    static QColor sconceTint()
+    {
+        if (!g_look.darkPaper()) return g_look.lamp;
+        const QColor& l = g_look.lamp; const QColor& pp = g_look.paper;
+        auto ch = [](int a, int b) { return qBound(0, qRound(a * b / 255.0 * 1.25), 255); };
+        return QColor(ch(l.red(), pp.red()), ch(l.green(), pp.green()), ch(l.blue(), pp.blue()));
+    }
+
     // A luz de uma arandela no pedaço dela: forte embaixo da lâmpada, caindo até o pé sem apagar
     // de todo, nascendo logo abaixo dela e parando na beira da página (a conta do Lab, luz.py).
     static QImage buildLight(const Sconce& a, bool left)
@@ -433,7 +452,7 @@ public:
         for (int i = 0; i <= 40; ++i) {
             const double f = double(i) / 40, pos = f * f;   // mais pontos perto da lâmpada, onde a luz muda rápido
             const double v = 0.28 + 0.6 * std::exp(-std::pow(R * pos / 200.0, 1.5));
-            g.setColorAt(pos, withAlpha(g_look.lamp, qMin(1.0, 0.92 * 1.15 * v)));   // +15% (pedido do Pe, 19/12)
+            g.setColorAt(pos, withAlpha(sconceTint(), qMin(1.0, 0.92 * 1.15 * v)));   // +15% (pedido do Pe, 19/12)
         }
         QBrush b(g);
         b.setTransform(QTransform().translate(a.at.x(), a.at.y()).scale(1, 1 / 0.55));
@@ -502,6 +521,12 @@ Notifier* Notifier::instance()
 
 const Look& look() { return g_look; }
 
+QColor Look::darkFor(const QColor& paper)
+{
+    if (!paper.isValid() || paper.lightness() >= 128) return QColor(0x2b, 0x2b, 0x2d);
+    return QColor(qRound(paper.red() * 0.48), qRound(paper.green() * 0.48), qRound(paper.blue() * 0.5));
+}
+
 QColor Look::litAt(double x) const
 {
     const double m = qMax(0.01, qMax(lamp.redF(), qMax(lamp.greenF(), lamp.blueF())));
@@ -524,7 +549,7 @@ void setLook(const QString& look, const QColor& lamp, const QColor& paper, const
     l.side = side;
     l.cursorLight = qBound(0.5, cursorLight > 0 ? cursorLight : 1.0, 3.0);
     kLightR = qRound(150 * l.cursorLight);
-    l.dark = QColor(0x2b, 0x2b, 0x2d);
+    l.dark = Look::darkFor(l.paper);
     // A folha acesa com a mesma curva da luz da página (luz.js): cada canal satura em 1 - e^(-x·cor),
     // então a lâmpada colorida clareia pro papel no miolo em vez de virar a cor pura.
     l.lit1 = l.litAt(2.3);
@@ -578,12 +603,120 @@ void markOwnLamp(QWidget* w)
     markDrawer(w);
     placeOwnFixture(w);
 }
+namespace {
+// O véu das barras numa folha escura (20/12, o Pe: "as barras não estão respondendo igual respondem
+// com a página creme. Os ícones ficam muito realçados"). No creme, a tinta é escura: no escuro ela some
+// na folha apagada e a luz (do mouse, das arandelas) clareia o fundo atrás dela, que aparece. Na folha
+// escura a tinta é clara e brilhava sempre. O véu fica por cima de tudo na barra e segura o claro
+// (Darken: cada ponto fica com o menor dos dois): no escuro, no máximo a tinta na penumbra do quarto
+// (a mesma do texto da página fora da luz); onde a luz bate, a tinta inteira. O fundo, mais escuro que
+// isso, passa intacto.
+class InkVeil : public QWidget {
+public:
+    explicit InkVeil(QWidget* bar) : QWidget(bar)
+    {
+        setObjectName(QStringLiteral("lampInkVeil"));
+        setProperty(kKind, int(Skip));
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_NoSystemBackground);
+        setFocusPolicy(Qt::NoFocus);
+        bar->installEventFilter(this);
+        sync();
+    }
+    static bool wanted() { return g_look.ink && g_look.darkPaper() && !g_suspended; }
+    void sync()
+    {
+        if (!wanted()) { if (isVisible()) hide(); return; }
+        setGeometry(parentWidget()->rect());
+        raise();
+        if (!isVisible()) show();
+        update();
+    }
+
+protected:
+    bool eventFilter(QObject* o, QEvent* e) override
+    {
+        if (o == parentWidget() && isVisible()) {
+            const QEvent::Type t = e->type();
+            if (t == QEvent::Resize) setGeometry(parentWidget()->rect());
+            else if (t == QEvent::ChildAdded || t == QEvent::Show) QTimer::singleShot(0, this, [this]() { if (isVisible()) raise(); });
+        }
+        return false;
+    }
+
+    void paintEvent(QPaintEvent* ev) override
+    {
+        if (!wanted()) return;
+        const QRect r = ev->rect() & rect();
+        if (r.isEmpty()) return;
+        const QColor ink = g_look.inkColor;
+        // a penumbra do quarto: o quanto a folha apaga longe da luz (a folha apagada sobre a folha)
+        auto shade = [&](int c, int sh, int pp) { return qBound(0, qRound(c * qMin(1.0, pp > 0 && sh >= 0 ? double(sh) / pp : 0.3)), 255); };
+        const QColor sh = g_sheet.isValid() ? g_sheet : QColor(qRound(g_look.paper.red() * 0.3), qRound(g_look.paper.green() * 0.3), qRound(g_look.paper.blue() * 0.3));
+        const QColor dim(shade(ink.red(), sh.red(), g_look.paper.red()), shade(ink.green(), sh.green(), g_look.paper.green()),
+                         shade(ink.blue(), sh.blue(), g_look.paper.blue()));
+        const qreal dpr = devicePixelRatioF();
+        QImage cap((QSizeF(r.size()) * dpr).toSize(), QImage::Format_ARGB32_Premultiplied);
+        cap.setDevicePixelRatio(dpr);
+        cap.fill(dim);
+        {
+            QPainter q(&cap);
+            q.setRenderHint(QPainter::Antialiasing, true);
+            q.translate(-r.topLeft());
+            // a luzinha do mouse (só na barra de cima)
+            QWidget* bar = parentWidget();
+            if (g_light.on && g_light.owner == bar) {
+                const QPoint at = mapFromGlobal(g_light.pos);
+                QRadialGradient g(QPointF(at), kLightR);
+                g.setColorAt(0, ink);
+                g.setColorAt(0.5, withAlpha(ink, 0.55));
+                g.setColorAt(1, withAlpha(ink, 0));
+                q.fillRect(r, g);
+            }
+            // as arandelas, com a mesma forma da luz delas
+            Hub* h = Hub::instance();
+            QWidget* main = h->mainWindow();
+            if (main && window() == main) {
+                const QPoint wo = mapTo(main, QPoint(0, 0));
+                for (int i = 0; i < 2; ++i) {
+                    Hub::Sconce& a = h->sc[i];
+                    if (!a.valid || a.s < 0.004) continue;
+                    const QRect inter = r.translated(wo) & a.box;
+                    if (inter.isEmpty()) continue;
+                    if (a.light.isNull()) a.light = Hub::buildLight(a, i == 0);
+                    if (a.light.isNull()) continue;
+                    QImage piece = a.light.copy(inter.translated(-a.box.topLeft()));
+                    {
+                        QPainter t(&piece);
+                        t.setCompositionMode(QPainter::CompositionMode_SourceIn);
+                        t.fillRect(piece.rect(), ink);
+                    }
+                    q.setOpacity(qMin(1.0, a.s * 1.1));
+                    q.drawImage(inter.topLeft() - wo, piece);
+                    q.setOpacity(1);
+                }
+            }
+        }
+        QPainter p(this);
+        p.setCompositionMode(QPainter::CompositionMode_Darken);
+        p.drawImage(r.topLeft(), cap);
+    }
+};
+QList<QPointer<InkVeil>> g_veils;
+
+void syncVeils()
+{
+    for (const auto& v : std::as_const(g_veils)) if (v) v->sync();
+}
+} // namespace
+
 void markBare(QWidget* w)
 {
     if (!w) return;
     Hub* h = Hub::instance();
     w->setProperty(kKind, int(Bare));
     h->bares.append(w);
+    if (!w->property("lampHasVeil").toBool()) { w->setProperty("lampHasVeil", true); g_veils.append(new InkVeil(w)); }
 }
 void markSelf(QWidget* w) { if (w) { Hub::instance(); w->setProperty(kKind, int(Self)); } }
 void addLightSurface(QWidget* w, int layer)
@@ -625,7 +758,7 @@ void paintDrawerSheet(QPainter& p, QWidget* w)
         if (img.size() != w->size() || img.text(QStringLiteral("y")) != QString::number(at.y())) {
             img = QImage(w->size(), QImage::Format_ARGB32_Premultiplied);
             img.setText(QStringLiteral("y"), QString::number(at.y()));
-            img.fill(QColor(0x2e, 0x2d, 0x2e));
+            img.fill(g_look.darkPaper() && g_sheet.isValid() ? g_sheet : QColor(0x2e, 0x2d, 0x2e));
             QImage light(w->size(), QImage::Format_ARGB32_Premultiplied);
             light.fill(Qt::transparent);
             QPainter q(&light);
@@ -634,7 +767,7 @@ void paintDrawerSheet(QPainter& p, QWidget* w)
             for (int i = 0; i <= 40; ++i) {
                 const double f = double(i) / 40, pos = f * f;
                 const double v = 0.28 + 0.6 * std::exp(-std::pow(R * pos / 200.0, 1.5));
-                g.setColorAt(pos, withAlpha(g_look.lamp, qMin(1.0, 0.92 * 1.2 * v)));   // +20% (pedido do Pe, 19/12)
+                g.setColorAt(pos, withAlpha(Hub::sconceTint(), qMin(1.0, 0.92 * 1.2 * v)));   // +20% (pedido do Pe, 19/12)
             }
             QBrush b(g);
             b.setTransform(QTransform().translate(at.x(), at.y()).scale(1, 1 / 0.55));
@@ -703,6 +836,8 @@ void setSheet(const QColor& c)
 {
     if (c == g_sheet) return;
     g_sheet = c;
+    Hub::m_ownLight.clear();   // a ficha da Referência numa folha escura tem a folha de fundo (20/12)
+    for (const auto& v : std::as_const(g_veils)) if (v && v->isVisible()) v->update();   // a penumbra da tinta segue a Sombra
     for (const auto& d : std::as_const(Hub::instance()->drawers)) if (d) d->update();
 }
 
@@ -755,9 +890,10 @@ void paintCursorLight(QPainter& p, QWidget* w)
     const QRegion reg = ownPart(w, box);
     if (reg.isEmpty()) return;
     QRadialGradient g(QPointF(at), kLightR);
-    g.setColorAt(0, withAlpha(g_look.lamp, 0.78));
-    g.setColorAt(0.5, withAlpha(g_look.lamp, 0.30));
-    g.setColorAt(1, withAlpha(g_look.lamp, 0));
+    const QColor tint = Hub::sconceTint();   // na folha escura, a lâmpada no papel (20/12)
+    g.setColorAt(0, withAlpha(tint, 0.78));
+    g.setColorAt(0.5, withAlpha(tint, 0.30));
+    g.setColorAt(1, withAlpha(tint, 0));
     p.save();
     p.setClipRegion(reg, Qt::IntersectClip);
     p.setCompositionMode(QPainter::CompositionMode_Screen);

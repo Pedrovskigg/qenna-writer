@@ -331,7 +331,7 @@ private:
     bool markerAtViewportPos(const QPoint& viewportPos, QString& outId,
                              QRect& outBoundsGlobal) const;
 
-    void showReminderToast(const QString& title, const QString& body);
+    void showReminderToast(const QString& title, const QString& body, const QString& reminderId = QString());
     // Atualiza o texto "Último backup: ..." e o estado do botão "Fazer backup
     // agora" no SettingsPanel a partir do projeto aberto no momento.
     void refreshBackupStatusLabel();
@@ -804,6 +804,8 @@ private:
     QLabel  *m_reminderToastTitle = nullptr;
     QLabel  *m_reminderToastBody  = nullptr;
     QTimer  *m_reminderToastTimer = nullptr;
+    QWidget *m_reminderToastActions = nullptr;   // "Feito" e "Adiar 10 min" (só no aviso de um lembrete)
+    QString  m_reminderToastId;
 
     UpdateChecker *m_updateChecker = nullptr;
     QFrame      *m_updateToast         = nullptr;

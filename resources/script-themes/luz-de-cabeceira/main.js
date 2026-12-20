@@ -26,6 +26,18 @@ var CORES = {
   lilas: L5("Lilás", "Lilac", "Lila", "Lilla", "Lilas"),
 };
 
+// As folhas (20/12, Lab "Folha escura": o Pe quis as três escuras, além do creme). Cada uma tem o
+// papel (a cor média, e a textura do creme recolorida em volta dela), a tinta do texto e o quanto a
+// fibra do papel aparece. A luz é a mesma conta: multiplica, então na folha escura a lâmpada não
+// clareia o papel, ela acende a tinta clara, e fora dela a letra apaga com a página.
+var FOLHAS = {
+  creme: { paper: "#eee7d8", ink: "#2b2219", base: null, tex: 1 },
+  preto: { paper: "#2c2825", ink: "#ede4d0", base: [44, 40, 37], tex: 0.32 },
+  kraft: { paper: "#4c3c2c", ink: "#f5e9cf", base: [76, 60, 44], tex: 0.7 },
+  noite: { paper: "#222a38", ink: "#ece7dc", base: [34, 42, 56], tex: 0.32 },
+};
+function folhaOf(s) { return FOLHAS[(s && s.folha) || "creme"] || FOLHAS.creme; }
+
 // Cada posição da haste guarda os ajustes da luz dela (18/12, o Pe: "a configuração que serve pra uma
 // posição não necessariamente funciona pra outra"). Esquerda e direita dividem os mesmos (é só espelhar)
 // e ficam na chave de sempre; embaixo e em cima têm os seus, com um padrão próprio (o facho bem aberto,
@@ -67,12 +79,11 @@ Qenna.theme({
     ] },
     { id: "cor", type: "swatches", label: L5("Cor da luz", "Light color", "Color de la luz", "Colore della luce", "Couleur de la lumière"), custom: true, default: "dia",
       options: LUZ.LAMPS.map((l) => ({ id: l.id, color: LUZ.swatch(l), label: CORES[l.id] })) },
-    { id: "pagina", type: "chips", label: L5("Página", "Page", "Página", "Pagina", "Page"), default: "inteira", options: [
-      opt("inteira", "Página inteira", "Full page", "Página entera", "Pagina intera", "Page entière"),
-      opt("solta", "Folha solta", "Loose sheet", "Hoja suelta", "Foglio sciolto", "Feuille volante"),
-      opt("caderno", "Caderno", "Notebook", "Cuaderno", "Quaderno", "Cahier"),
-      opt("bloco", "Bloco", "Notepad", "Bloc", "Blocco", "Bloc-notes"),
-      opt("aberto", "Capa dura aberto", "Open hardcover", "Tapa dura abierto", "Copertina rigida aperta", "Carnet relié ouvert"),
+    { id: "folha", type: "chips", label: L5("Folha", "Page", "Hoja", "Foglio", "Feuille"), default: "creme", options: [
+      opt("creme", "Creme", "Cream", "Crema", "Crema", "Crème"),
+      opt("preto", "Caderno preto", "Black notebook", "Cuaderno negro", "Quaderno nero", "Carnet noir"),
+      opt("kraft", "Kraft escuro", "Dark kraft", "Kraft oscuro", "Kraft scuro", "Kraft foncé"),
+      opt("noite", "Azul-noite", "Midnight blue", "Azul noche", "Blu notte", "Bleu nuit"),
     ] },
     { id: "linha", type: "chips", label: L5("Onde se escreve", "Where you write", "Dónde se escribe", "Dove si scrive", "Où l'on écrit"), default: "cima", options: [
       opt("cima", "Começa em cima", "Starts at the top", "Empieza arriba", "Inizia in alto", "Commence en haut"),
@@ -93,16 +104,18 @@ Qenna.theme({
   chrome(s) {
     s = s || {};
     return {
-      look: (s.pagina || "inteira") === "inteira" ? "tinta" : "vidro",
+      // só a página inteira (20/12, o Pe tirou as outras folhas do Personalizar): a casca é sempre tinta
+      look: "tinta",
       lamp: LUZ.swatch(LUZ.lamp(s.cor || "dia")),
-      paper: "#eee7d8",
-      ink: "#2b2219",
+      paper: folhaOf(s).paper,
+      ink: folhaOf(s).ink,
       side: s.posicao || "esquerda",
       // a folha onde a luz não chega: o papel na penumbra do quarto (a mesma conta do fundo, pela Sombra).
       // As gavetas pintam ela de fundo, e a luz da página não passa por baixo delas.
       sheet: (() => {
         const sb = (s.sombra == null ? 59 : s.sombra) / 100, k = Math.pow(1 - sb, 1.4) * 0.9;
-        return "#" + [[0xee, 0.7], [0xe7, 0.72], [0xd8, 0.82]].map(([c, r]) => Math.round(c * Math.min(1, r * k)).toString(16).padStart(2, "0")).join("");
+        const pp = folhaOf(s).paper, ch = [1, 3, 5].map((i) => parseInt(pp.substr(i, 2), 16));
+        return "#" + [[ch[0], 0.7], [ch[1], 0.72], [ch[2], 0.82]].map(([c, r]) => Math.round(c * Math.min(1, r * k)).toString(16).padStart(2, "0")).join("");
       })(),
       cursorLight: (s.luzMouse == null ? 100 : s.luzMouse) / 100,
     };
@@ -110,6 +123,38 @@ Qenna.theme({
 
   create(app) {
     const paperImg = Qenna.image("tex/papel.jpg");
+    // a textura de cada folha: a do creme, com o desvio de cada ponto em volta da cor média do
+    // papel novo (a fibra continua a mesma; só a cor e o quanto ela aparece mudam). Uma vez por folha.
+    const paperFor = {};
+    let texMean = null;
+    function folhaImg(id) {
+      const f = FOLHAS[id] || FOLHAS.creme;
+      if (!f.base || !paperImg) return paperImg;
+      if (paperFor[id]) return paperFor[id];
+      const w = paperImg.width, h = paperImg.height;
+      if (!(w > 0 && h > 0)) return paperImg;
+      const cv = Qenna.canvas(w, h), c = cv.getContext("2d");
+      c.drawImage(paperImg, 0, 0, w, h);
+      const d = c.getImageData(0, 0, w, h);
+      if (!d) return paperImg;
+      const a = d.data, n = w * h;
+      if (!texMean) {
+        let m0 = 0, m1 = 0, m2 = 0;
+        for (let i = 0; i < n * 4; i += 4) { m0 += a[i]; m1 += a[i + 1]; m2 += a[i + 2]; }
+        texMean = (m0 + m1 + m2) / (3 * n);
+      }
+      const b0 = f.base[0], b1 = f.base[1], b2 = f.base[2], t = f.tex / 3, m3 = texMean * 3;
+      // uma linha por chamada, como no luz.js: o motor só compila de verdade o que é chamado várias vezes
+      function row(j) {
+        for (let o = j * w * 4, e = o + w * 4; o < e; o += 4) {
+          const dev = (a[o] + a[o + 1] + a[o + 2] - m3) * t;
+          a[o] = b0 + dev; a[o + 1] = b1 + dev; a[o + 2] = b2 + dev; a[o + 3] = 255;
+        }
+      }
+      for (let j = 0; j < h; j++) row(j);
+      c.putImageData(d, 0, 0);
+      return (paperFor[id] = cv);
+    }
     let deskCv = null, deskKey = "";
     const maps = {};        // os mapas prontos, pela chave inteira (a prévia e a miniatura do painel têm os delas)
     const mapOrder = [];
@@ -121,10 +166,10 @@ Qenna.theme({
     function look() {
       const s = app.settings || {};
       // ficha de personagem aberta (Página inteira): a lâmpada vira pra ela e a página acende inteira
-      const ficha = !!app.characterSheet && (s.pagina || "inteira") === "inteira";
+      const ficha = !!app.characterSheet;
       return {
         posicao: s.posicao || "esquerda", cabeca: s.cabeca || "capsula", estilo: s.estilo || "presilha",
-        cor: s.cor || "dia", pagina: s.pagina || "inteira", linha: s.linha || "cima",
+        cor: s.cor || "dia", pagina: "inteira", linha: s.linha || "cima", folha: FOLHAS[s.folha] ? s.folha : "creme",
         sombra: num(s.sombra, 59) / 100, forca: ficha ? 3 : num(s.intensidade, 40) / 100, abertura: ficha ? 170 : num(s.abertura, 40),
         altura: num(s.altura, 79) / 10, alcance: ficha ? 3 : num(s.alcance, 209) / 100, dorme: !ficha && s.adormece === true,
         segue: !ficha && s.segue === true && (s.posicao === "emcima" || s.posicao === "embaixo"),
@@ -374,7 +419,7 @@ Qenna.theme({
 
     // ---- a mesa (assada) ----
     function bakeDesk(g, st, pr) {
-      const key = [g.W.toFixed(1), g.H, pr.toFixed(2), g.px.toFixed(1), g.pw.toFixed(1), g.pb.toFixed(1), g.top.toFixed(1), g.fs.toFixed(2), st.pagina, st.posicao, st.linha, g.lv, paperImg ? 1 : 0].join("|");
+      const key = [g.W.toFixed(1), g.H, pr.toFixed(2), g.px.toFixed(1), g.pw.toFixed(1), g.pb.toFixed(1), g.top.toFixed(1), g.fs.toFixed(2), st.pagina, st.posicao, st.linha, st.folha, g.lv, paperImg ? 1 : 0].join("|");
       if (key === deskKey && deskCv) return deskCv;
       deskKey = key;
       const cw = Math.max(1, Math.ceil(g.W * pr)), ch = Math.max(1, Math.ceil(g.H * pr));
@@ -383,18 +428,18 @@ Qenna.theme({
       c.scale(pr, pr);
       if (st.pagina === "inteira") {
         // o papel ocupa tudo; embaixo, a borda escura onde a luz se prende
-        MESA.paper(c, paperImg, 0, 0, g.W, g.H);   // o papel ocupa tudo
+        MESA.paper(c, folhaImg(st.folha), 0, 0, g.W, g.H, FOLHAS[st.folha].base ? FOLHAS[st.folha].paper : null);   // o papel ocupa tudo
       } else {
         MESA.desk(c, g.W, g.H);
         MESA.props(c, g, st.pagina, st.posicao === "direita");
-        MESA.back(c, g, st.pagina, paperImg);
+        MESA.back(c, g, st.pagina, folhaImg(st.folha));
       }
       return deskCv;
     }
     // Em cima, a lâmpada fica no meio da haste, logo abaixo do título do capítulo: um pouco da luz
     // vaza pra cima e acende o cabeçalho, mais forte junto da lâmpada e sumindo na penumbra do
     // quarto (19/12, o Pe: "o doc header ficou mt escuro"). Antes, acima da haste só havia sombra.
-    function leakUp(ctx, g, st, L, lt) {
+    function leakUp(ctx, g, st, L, lt, r0, r1) {
       // vai até a própria haste: ela cobre a emenda com o mapa de baixo (senão sobrava um degrau)
       const v = g.view, top = L.rodY;
       if (!(top > v.y + 1)) return;
@@ -405,19 +450,30 @@ Qenna.theme({
         return Math.round(Math.max(0, Math.min(1, room[i] + (lit - room[i]) * k * s)) * 255);
       }).join(",") + ")";
       const ry = Math.max(g.fs * 3, (L.rodY - v.y) * 1.35), rx = Math.max(ry * 1.6, g.pw * 0.62);
-      ctx.save();
-      ctx.beginPath(); ctx.rect(v.x, v.y, v.w, top - v.y); ctx.clip();
-      ctx.translate(L.x, L.rodY);
-      ctx.scale(rx / ry, 1);
-      const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
-      gr.addColorStop(0, at(1));
-      gr.addColorStop(0.3, at(0.8));
-      gr.addColorStop(0.62, at(0.42));
-      gr.addColorStop(0.85, at(0.13));
-      gr.addColorStop(1, at(0));
-      ctx.fillStyle = gr;
-      ctx.fillRect(-(L.x - v.x) * ry / rx - 2, v.y - L.rodY - 2, v.w * ry / rx + 4, top - v.y + 4);
-      ctx.restore();
+      // só em cima da haste (da largura da página), e cada metade some até a ponta dela: na ponta,
+      // o vazamento chega no quarto e emenda sem degrau com o mapa de fora
+      const half = (a, b, rxh) => {
+        if (!(b > a)) return;
+        rxh = Math.max(g.fs, rxh);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(a, v.y, b - a, top - v.y); ctx.clip();
+        ctx.translate(L.x, L.rodY);
+        ctx.scale(rxh / ry, 1);
+        const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, ry);
+        gr.addColorStop(0, at(1));
+        gr.addColorStop(0.3, at(0.8));
+        gr.addColorStop(0.62, at(0.42));
+        gr.addColorStop(0.85, at(0.13));
+        gr.addColorStop(1, at(0));
+        ctx.fillStyle = gr;
+        ctx.fillRect((a - L.x) * ry / rxh - 2, v.y - L.rodY - 2, (b - a) * ry / rxh + 4, top - v.y + 4);
+        ctx.restore();
+      };
+      // a costura das duas metades cai num pixel inteiro da tela (senão sobrava um risco claro)
+      const pr = app.pixelRatio || 1;
+      const a0 = Math.max(v.x, r0), a1 = Math.min(v.x + v.w, r1), cx = Math.round(Math.max(a0, Math.min(a1, L.x)) * pr) / pr;
+      half(a0, cx, Math.min(rx, cx - a0));
+      half(cx, a1, Math.min(rx, a1 - cx));
     }
     function scrollY() {
       return live() && app.caret ? app.caret.docY - (app.caret.y - (app.text ? app.text.y : 0)) : 0;
@@ -466,15 +522,23 @@ Qenna.theme({
         ctx.globalCompositeOperation = "multiply";
         if (lt && L.top != null) {
           // em cima: o mapa só da haste pra baixo; acima dela, o que vaza da lâmpada (19/12)
-          ctx.save(); ctx.beginPath(); ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY); ctx.clip();
+          // A haste tem a largura da página (19/12): do lado de fora dela, acima da linha da haste,
+          // continua o mapa (senão a emenda com o vazamento aparecia na ponta da haste).
+          const r0 = MESA.leftEdge(g, st.pagina), r1 = MESA.rightEdge(g, st.pagina);
+          ctx.save(); ctx.beginPath();
+          ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY);
+          if (r0 > v.x) ctx.rect(v.x, v.y, r0 - v.x, L.rodY - v.y);
+          if (r1 < v.x + v.w) ctx.rect(r1, v.y, v.x + v.w - r1, L.rodY - v.y);
+          ctx.clip();
           ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
           ctx.restore();
-          leakUp(ctx, g, st, L, lt);
+          leakUp(ctx, g, st, L, lt, r0, r1);
         } else if (lt) ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
         else { ctx.fillStyle = "rgb(60,60,68)"; ctx.fillRect(v.x, v.y, v.w, v.h); }
         ctx.globalCompositeOperation = "source-over";
         if (L.vert) CORPO.drawRod(ctx, L.rodX, v.y - 10, g.pb + g.fs * 2.4, g.fs);
-        else CORPO.drawHRod(ctx, L.rodY, v.x, v.x + v.w, g.fs);
+        // a haste deitada tem a largura da página, não da tela (19/12, o Pe: "tô achando ela mt longa")
+        else CORPO.drawHRod(ctx, L.rodY, MESA.leftEdge(g, st.pagina), MESA.rightEdge(g, st.pagina), g.fs);
         const power = 0.08 + 0.92 * Math.pow(Math.min(1, wake), 1.6);
         const glow = Math.min(1, power * (1 + flick * 3));
         // em cima: o que passa pra trás da haste some atrás do título (não cobre o nome do capítulo)

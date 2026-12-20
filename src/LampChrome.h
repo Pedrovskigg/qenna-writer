@@ -36,6 +36,10 @@ struct Look {
     double cursorLight = 1.0;        // tamanho da luz do mouse (1 = 150 px de raio)
     QString side;                    // de que lado a lâmpada se prende na folha ("esquerda", "direita", "emcima")
     QColor litAt(double exposure) const;   // a folha com tanta luz (mesma curva da luz da página)
+    // a folha no escuro: no creme, o cinza quente de sempre; numa folha escura (20/12, caderno preto,
+    // kraft, azul-noite), o próprio papel na penumbra (o cinza fixo era mais claro que ela)
+    static QColor darkFor(const QColor& paper);
+    bool darkPaper() const { return paper.lightness() < 128; }
 };
 const Look& look();
 inline bool ink() { return look().ink; }

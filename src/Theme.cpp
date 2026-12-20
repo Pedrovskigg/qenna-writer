@@ -22885,6 +22885,7 @@ const ChromeStr kChromeStr[] = {
     { "selectionRing", &MiraTheme::selectionRing }, { "panelBackground", &MiraTheme::panelBackground },
     { "panelBorder", &MiraTheme::panelBorder }, { "iconColor", &MiraTheme::iconColor },
     { "panelBorderGradient", &MiraTheme::panelBorderGradient },
+    { "editorTextColor", &MiraTheme::editorTextColor }, { "editorBackground", &MiraTheme::editorBackground },
     { "accentDanger", &MiraTheme::accentDanger }, { "accentDangerSoft", &MiraTheme::accentDangerSoft },
     { "accentDangerBorderSoft", &MiraTheme::accentDangerBorderSoft },
 };
@@ -22904,8 +22905,11 @@ QJsonObject chromeOverrides(const ScriptTheme::Chrome& c)
         // tudo vira tinta; o que não ganha fundo próprio (os popups) sai em papel aceso, pra nunca sumir no escuro
         const QColor ink = c.ink;
         LampChrome::Look lk;   // o papel aceso com a mesma curva da luz da página
-        lk.lamp = c.lamp; lk.paper = c.paper; lk.dark = QColor(0x2b, 0x2b, 0x2d);
+        lk.lamp = c.lamp; lk.paper = c.paper; lk.dark = LampChrome::Look::darkFor(c.paper);
         const QColor lit = lk.litAt(2.3);
+        // a folha e a tinta do editor são as da folha escolhida (20/12: creme, caderno preto, kraft, azul-noite)
+        o["editorTextColor"] = ink.name();
+        o["editorBackground"] = c.paper.name();
         o["textPrimary"] = ink.name();
         o["textBright"] = ink.name();
         // texto e borda em cor cheia: muita gente no app lê essas com QColor(), que não entende rgba()
@@ -22984,16 +22988,25 @@ bool Manager::applyScriptChrome()
     if (m_currentIndex < 0 || m_currentIndex >= m_themes.size()) return false;
     const MiraTheme& cur = m_themes.at(m_currentIndex);
     ScriptTheme::Chrome c;
-    if (!cur.scriptDir.isEmpty() && cur.animScene == ScriptTheme::kScene && !LampChrome::suspended())
+    if (!cur.scriptDir.isEmpty() && cur.animScene == ScriptTheme::kScene)
         c = ScriptTheme::chrome(cur.scriptDir);
-    const QJsonObject want = c.isEmpty() ? QJsonObject() : chromeOverrides(c);
+    // Painel de verdade aberto (Temas, Configurações): a casca descansa, mas a folha e a tinta do
+    // editor continuam as da folha escolhida (20/12, o Pe: com a folha escura, a letra ficava escura
+    // até fechar o painel de temas e "dá um susto")
+    const bool rest = LampChrome::suspended();
+    QJsonObject want = c.isEmpty() ? QJsonObject() : chromeOverrides(c);
+    if (rest && !want.isEmpty()) {
+        QJsonObject keep;
+        for (const char* k : { "editorTextColor", "editorBackground" }) keep[QLatin1String(k)] = want.value(QLatin1String(k));
+        want = keep;
+    }
     const QString key = want.isEmpty() ? QString()
-        : cur.id + QLatin1Char('|') + QString::fromUtf8(QJsonDocument(want).toJson(QJsonDocument::Compact));
+        : cur.id + (rest ? QStringLiteral("|rest|") : QStringLiteral("|")) + QString::fromUtf8(QJsonDocument(want).toJson(QJsonDocument::Compact));
     if (key == m_chromeKey) {
         // as cores não mudaram, mas o lado da lâmpada ou o tamanho da luz do mouse podem ter mudado
-        if (!want.isEmpty() && (LampChrome::look().side != c.side || !qFuzzyCompare(LampChrome::look().cursorLight, c.cursorLight)))
+        if (!want.isEmpty() && !rest && (LampChrome::look().side != c.side || !qFuzzyCompare(LampChrome::look().cursorLight, c.cursorLight)))
             LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
-        if (!want.isEmpty()) LampChrome::setSheet(c.sheet);   // a Sombra mudou: o fundo das gavetas acompanha
+        if (!want.isEmpty() && !rest) LampChrome::setSheet(c.sheet);   // a Sombra mudou: o fundo das gavetas acompanha
         return false;
     }
     restoreScriptChrome();
@@ -23005,8 +23018,10 @@ bool Manager::applyScriptChrome()
     }
     m_chromeId = t.id;
     m_chromeKey = key;
-    LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
-    LampChrome::setSheet(c.sheet);
+    if (!rest) {
+        LampChrome::setLook(c.look, c.lamp, c.paper, c.ink, c.side, c.cursorLight);
+        LampChrome::setSheet(c.sheet);
+    }
     return true;
 }
 

@@ -236,6 +236,7 @@
 #include "IconUtils.h"
 #include "WordCounter.h"
 #include "Theme.h"
+#include "ScriptTheme.h"
 #include "TopToolbar.h"
 #include "VariationBar.h"
 
@@ -2782,22 +2783,10 @@ void MainWindow::setupEditor()
 
     // Lembretes: store (sidecar JSON) + painel flutuante + polling de notificações.
     remindersStore = new RemindersStore(this);
-    remindersPanel = new RemindersPanel(remindersStore, this);
-    LampChrome::markDrawer(remindersPanel);   // na Luz de cabeceira: sem caixa, acesa pela arandela (19/12)
-    PanelMotion::installFromEdge(remindersPanel,
-        [this]() { return (toolbar && toolbar->barSide() == Qt::RightEdge) ? Qt::RightEdge : Qt::TopEdge; },
-        [this]() { PanelMotion::autoCascade(remindersPanel,
-                       (toolbar && toolbar->barSide() == Qt::RightEdge) ? Qt::RightEdge : Qt::TopEdge); });
-
+    // o painel nasce mais abaixo, junto dos Ganchos (filho do container, como os outros painéis)
     connect(toolbar, &TopToolbar::reminderRequested, this, [this]() {
-        if (!remindersPanel || !toolbar) return;
-        if (remindersPanel->isVisible()) {
-            remindersPanel->hide();
-            return;
-        }
-        Qt::Edge remSide = toolbar->barSide();
-        const QRect remAnchor = reminderAnchor(&remSide);
-        remindersPanel->showNear(remAnchor, remSide);
+        updatePanelInsets();
+        if (remindersPanel) remindersPanel->togglePanel();
     });
     connect(remindersStore, &RemindersStore::changed, this, [this]() {
         if (!remindersStore) return;
@@ -2813,10 +2802,10 @@ void MainWindow::setupEditor()
         const qint64 now = QDateTime::currentMSecsSinceEpoch();
         bool anyFired = false;
         for (const Reminder& r : remindersStore->all()) {
-            if (r.completedAt != 0 || !r.notify || r.dueAt == 0 || r.notifiedAt != 0) continue;
+            if (r.completedAt != 0 || r.trashedAt != 0 || !r.notify || r.dueAt == 0 || r.notifiedAt != 0) continue;
             if (r.dueAt <= now) {
                 remindersStore->markNotified(r.id);
-                showReminderToast(tr("Lembrete"), r.text);
+                showReminderToast(tr("Lembrete"), r.text, r.id);
                 anyFired = true;
             }
         }
@@ -3769,6 +3758,16 @@ void MainWindow::setupEditor()
         updatePanelInsets();
         if (ganchosPanel) ganchosPanel->togglePanel();
     });
+
+    // Lembretes (20/12, Lab "Lembretes de novo", E): painel como os Ganchos, ancorado à direita;
+    // na Luz de cabeceira, gaveta acesa pela arandela
+    remindersPanel = new RemindersPanel(remindersStore, container);
+    LampChrome::markDrawer(remindersPanel);
+    remindersPanel->setTopInset(chromeInset(Qt::TopEdge));
+    remindersPanel->setRightInset(chromeInset(Qt::RightEdge));
+    remindersPanel->raise();
+    PanelMotion::installFromEdge(remindersPanel, []() { return Qt::RightEdge; },
+        [this]() { PanelMotion::autoCascade(remindersPanel, Qt::RightEdge); });
     // Prazo dos ganchos: confere ao trocar de capítulo (inclusive andando pelo
     // livro inteiro), ao criar ou reordenar capítulos e ao mudar um prazo.
     {
@@ -4099,14 +4098,8 @@ void MainWindow::setupEditor()
     });
     auto* remindersShortcut = new QShortcut(QKeySequence(Qt::Key_F7), this);
     connect(remindersShortcut, &QShortcut::activated, this, [this]() {
-        if (!remindersPanel || !toolbar) return;
-        if (remindersPanel->isVisible()) {
-            remindersPanel->hide();
-            return;
-        }
-        Qt::Edge remSide = toolbar->barSide();
-        const QRect remAnchor = reminderAnchor(&remSide);
-        remindersPanel->showNear(remAnchor, remSide);
+        updatePanelInsets();
+        if (remindersPanel) remindersPanel->togglePanel();
     });
     auto* homeShortcut = new QShortcut(QKeySequence(Qt::Key_F12), this);
     connect(homeShortcut, &QShortcut::activated, this, [this]() {
@@ -8613,7 +8606,7 @@ void MainWindow::saveRecentProjects(const QStringList& list)
     settings.setValue(QStringLiteral("recentProjects/list"), list);
 }
 
-void MainWindow::showReminderToast(const QString& title, const QString& body)
+void MainWindow::showReminderToast(const QString& title, const QString& body, const QString& reminderId)
 {
     // Constrói o widget na primeira chamada.
     if (!m_reminderToast) {
@@ -8650,6 +8643,33 @@ void MainWindow::showReminderToast(const QString& title, const QString& body)
         m_reminderToastBody->setWordWrap(true);
         root->addWidget(m_reminderToastBody);
 
+        // aviso de um lembrete (20/12): resolve dali mesmo
+        m_reminderToastActions = new QWidget(m_reminderToast);
+        auto* ar = new QHBoxLayout(m_reminderToastActions);
+        ar->setContentsMargins(0, 4, 0, 0);
+        ar->setSpacing(4);
+        auto* doneBtn = new QToolButton(m_reminderToastActions);
+        doneBtn->setObjectName(QStringLiteral("rtAction"));
+        doneBtn->setText(tr("Feito"));
+        doneBtn->setCursor(Qt::PointingHandCursor);
+        connect(doneBtn, &QToolButton::clicked, this, [this]() {
+            if (remindersStore && !m_reminderToastId.isEmpty()) remindersStore->complete(m_reminderToastId);
+            m_reminderToast->hide();
+        });
+        auto* laterBtn = new QToolButton(m_reminderToastActions);
+        laterBtn->setObjectName(QStringLiteral("rtAction"));
+        laterBtn->setText(tr("Adiar 10 min"));
+        laterBtn->setCursor(Qt::PointingHandCursor);
+        connect(laterBtn, &QToolButton::clicked, this, [this]() {
+            if (remindersStore && !m_reminderToastId.isEmpty())
+                remindersStore->setDue(m_reminderToastId, QDateTime::currentMSecsSinceEpoch() + 10 * 60 * 1000, true);
+            m_reminderToast->hide();
+        });
+        ar->addWidget(doneBtn);
+        ar->addWidget(laterBtn);
+        ar->addStretch(1);
+        root->addWidget(m_reminderToastActions);
+
         m_reminderToastTimer = new QTimer(this);
         m_reminderToastTimer->setSingleShot(true);
         connect(m_reminderToastTimer, &QTimer::timeout,
@@ -8670,6 +8690,11 @@ void MainWindow::showReminderToast(const QString& title, const QString& body)
         "  color: %4; font-size: 16px; font-weight: 300;"
         "}"
         "QToolButton#rtClose:hover { color: %3; }"
+        "QToolButton#rtAction {"
+        "  background: transparent; border: 1px solid %2; border-radius: 11px;"
+        "  color: %3; font-size: 12px; padding: 3px 10px;"
+        "}"
+        "QToolButton#rtAction:hover { border-color: %4; }"
     ).arg(Theme::panelBackground(),
          Theme::panelBorder(),
          Theme::textPrimary(),
@@ -8678,12 +8703,14 @@ void MainWindow::showReminderToast(const QString& title, const QString& body)
     m_reminderToastTitle->setText(title);
     m_reminderToastBody->setText(body);
     m_reminderToastBody->setVisible(!body.isEmpty());
+    m_reminderToastId = reminderId;
+    m_reminderToastActions->setVisible(!reminderId.isEmpty());
 
     m_reminderToast->adjustSize();
     positionReminderToast();
     m_reminderToast->show();
     m_reminderToast->raise();
-    m_reminderToastTimer->start(5000);
+    m_reminderToastTimer->start(reminderId.isEmpty() ? 5000 : 30000);   // com botões, dá tempo de resolver
 }
 
 void MainWindow::positionReminderToast()
@@ -10400,6 +10427,7 @@ void MainWindow::updatePanelInsets()
     if (pensarioPanel) { pensarioPanel->setTopInset(top); pensarioPanel->setRightInset(right); }
     if (statsPanel)    { statsPanel->setTopInset(top);    statsPanel->setRightInset(right); }
     if (ganchosPanel)  { ganchosPanel->setTopInset(top);  ganchosPanel->setRightInset(right); }
+    if (remindersPanel) { remindersPanel->setTopInset(top); remindersPanel->setRightInset(right); }
     if (aiChatPanel)   { aiChatPanel->setTopInset(top);   aiChatPanel->setRightInset(right); }
     // RefMenu e janela propria: so guarda o valor e se afasta quando for abrir.
     if (refMenuPanel)  { refMenuPanel->setRightInset(right); }
@@ -11222,9 +11250,18 @@ QString MainWindow::editorPageCss() const
     } else if (side < 100) {
         padding = QStringLiteral(" padding: %1px %2px;").arg(qMax(40, 80 * side / 100)).arg(side);
     }
+    // Luz de cabeceira numa folha escura (20/12): a seleção é um véu da tinta clara, e a letra continua
+    // a mesma (a seleção cheia da tinta, com letra branca por cima, apagava o que está selecionado)
+    // (pela folha do tema, não pela casca: com o painel de temas aberto a casca descansa e a folha fica)
+    QString sel = Theme::accentDefault();
+    if (Theme::Manager::instance()->current().id == ScriptTheme::kBedsideId
+        && QColor(Theme::editorBackground()).lightness() < 128) {
+        const QColor ink(Theme::editorTextColor());
+        sel = QStringLiteral("rgba(%1,%2,%3,0.26); selection-color: %4").arg(ink.red()).arg(ink.green()).arg(ink.blue()).arg(ink.name());
+    }
     return QStringLiteral(
         "QTextEdit { background-color: %1; selection-background-color: %2;%3 }")
-        .arg(paged ? QStringLiteral("transparent") : m_editorPageBgCss, Theme::accentDefault(), padding);
+        .arg(paged ? QStringLiteral("transparent") : m_editorPageBgCss, sel, padding);
 }
 
 void MainWindow::applyEditorLayout()

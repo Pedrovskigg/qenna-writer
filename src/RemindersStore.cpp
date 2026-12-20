@@ -56,6 +56,7 @@ bool RemindersStore::load()
         r.notify      = o.value(QStringLiteral("notify")).toBool();
         r.completedAt = qint64(o.value(QStringLiteral("completedAt")).toDouble());
         r.notifiedAt  = qint64(o.value(QStringLiteral("notifiedAt")).toDouble());
+        r.trashedAt   = qint64(o.value(QStringLiteral("trashedAt")).toDouble());
         if (r.id.isEmpty() || r.text.isEmpty()) continue;
         m_reminders.append(r);
     }
@@ -78,6 +79,7 @@ bool RemindersStore::save() const
         o.insert(QStringLiteral("notify"),      r.notify);
         o.insert(QStringLiteral("completedAt"), double(r.completedAt));
         o.insert(QStringLiteral("notifiedAt"),  double(r.notifiedAt));
+        if (r.trashedAt) o.insert(QStringLiteral("trashedAt"), double(r.trashedAt));
         arr.append(o);
     }
 
@@ -91,7 +93,7 @@ QVector<Reminder> RemindersStore::active() const
 {
     QVector<Reminder> result;
     for (const Reminder& r : m_reminders)
-        if (r.completedAt == 0) result.append(r);
+        if (r.completedAt == 0 && r.trashedAt == 0) result.append(r);
     return result;
 }
 
@@ -99,14 +101,22 @@ QVector<Reminder> RemindersStore::completed() const
 {
     QVector<Reminder> result;
     for (const Reminder& r : m_reminders)
-        if (r.completedAt != 0) result.append(r);
+        if (r.completedAt != 0 && r.trashedAt == 0) result.append(r);
+    return result;
+}
+
+QVector<Reminder> RemindersStore::trashed() const
+{
+    QVector<Reminder> result;
+    for (const Reminder& r : m_reminders)
+        if (r.trashedAt != 0) result.append(r);
     return result;
 }
 
 bool RemindersStore::hasActive() const
 {
     for (const Reminder& r : m_reminders)
-        if (r.completedAt == 0) return true;
+        if (r.completedAt == 0 && r.trashedAt == 0) return true;
     return false;
 }
 
@@ -147,6 +157,57 @@ bool RemindersStore::remove(const QString& id)
     if (m_reminders.size() == before) return false;
     emit changed();
     return true;
+}
+
+bool RemindersStore::trash(const QString& id)
+{
+    for (Reminder& r : m_reminders) {
+        if (r.id == id && r.trashedAt == 0) {
+            r.trashedAt = QDateTime::currentMSecsSinceEpoch();
+            emit changed();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool RemindersStore::restore(const QString& id)
+{
+    for (Reminder& r : m_reminders) {
+        if (r.id == id && r.trashedAt != 0) {
+            r.trashedAt = 0;
+            emit changed();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool RemindersStore::uncomplete(const QString& id)
+{
+    for (Reminder& r : m_reminders) {
+        if (r.id == id && r.completedAt != 0) {
+            r.completedAt = 0;
+            emit changed();
+            return true;
+        }
+    }
+    return false;
+}
+
+bool RemindersStore::setText(const QString& id, const QString& text)
+{
+    const QString t = text.trimmed();
+    if (t.isEmpty()) return false;
+    for (Reminder& r : m_reminders) {
+        if (r.id == id) {
+            if (r.text == t) return false;
+            r.text = t;
+            emit changed();
+            return true;
+        }
+    }
+    return false;
 }
 
 bool RemindersStore::setDue(const QString& id, qint64 dueAt, bool notify)
