@@ -77,6 +77,9 @@ public:
     void syncFromModel();
     // Na coluna do Criador a folha cabe no espaço (no editor, a ficha de personagem tem a largura da página).
     void setFitWidth(bool on) { m_fit = on; }
+    // Folha sólida mesmo com o editor translúcido (20/12/2026): fora do editor (no Criador) não há
+    // página por baixo, e o índice grudado deixava o texto aparecer através dele e rastro ao rolar.
+    void setOpaquePaper(bool on) { m_opaquePaper = on; applyStyle(); }
 
 signals:
     void edited();        // disparado (com debounce) quando algo muda — pede save
@@ -184,4 +187,5 @@ private:
     QList<FindMatch> m_matches;
     int m_activeMatch = -1;
     bool m_fit = false;
+    bool m_opaquePaper = false;
 };

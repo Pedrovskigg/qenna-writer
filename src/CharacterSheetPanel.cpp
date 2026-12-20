@@ -519,7 +519,8 @@ void CharacterSheetPanel::setLayout(const QString& id)
 
 void CharacterSheetPanel::applyStyle()
 {
-    const Colors c = Colors::now();
+    Colors c = Colors::now();
+    if (m_opaquePaper) c.paper.setAlpha(255);
     QPalette pal = palette();
     pal.setColor(QPalette::PlaceholderText, alpha(c.dim, 0.85));
     pal.setColor(QPalette::Text, c.ink);

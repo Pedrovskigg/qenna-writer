@@ -22888,6 +22888,7 @@ const ChromeStr kChromeStr[] = {
     { "editorTextColor", &MiraTheme::editorTextColor }, { "editorBackground", &MiraTheme::editorBackground },
     { "accentDanger", &MiraTheme::accentDanger }, { "accentDangerSoft", &MiraTheme::accentDangerSoft },
     { "accentDangerBorderSoft", &MiraTheme::accentDangerBorderSoft },
+    { "appBackground", &MiraTheme::appBackground },
 };
 struct ChromeInt { const char* key; int MiraTheme::* m; };
 const ChromeInt kChromeInt[] = { { "panelOpacity", &MiraTheme::panelOpacity }, { "panelBlur", &MiraTheme::panelBlur } };
@@ -22955,6 +22956,67 @@ QJsonObject chromeOverrides(const ScriptTheme::Chrome& c)
     return o;
 }
 
+// A casca "de fora" (20/12/2026, ideia do Pe): com a casca descansando (Criador, Linha do tempo,
+// Lousa, Configurações, Temas...), o app não volta pro Grace Dark, que não tinha nada a ver com a
+// folha. Cada folha tem a sua: a creme, uma casca clara de cinza e tinta preta ("acinzentados e
+// pretos", "barras brancas"); as escuras, a própria cor da folha mais funda, com a letra clara.
+QJsonObject restOverrides(const ScriptTheme::Chrome& c)
+{
+    QJsonObject o;
+    if (c.look != QLatin1String("tinta")) return o;
+    auto mix = [](const QColor& a, const QColor& b, double t) {
+        return QColor(qRound(a.red() * (1 - t) + b.red() * t), qRound(a.green() * (1 - t) + b.green() * t),
+                      qRound(a.blue() * (1 - t) + b.blue() * t));
+    };
+    auto scale = [](const QColor& a, double k) {
+        return QColor(qBound(0, qRound(a.red() * k), 255), qBound(0, qRound(a.green() * k), 255), qBound(0, qRound(a.blue() * k), 255));
+    };
+    const bool light = c.paper.lightness() >= 128;
+    QColor app, panel, text, bright, muted, accent, danger;
+    if (light) {
+        app = QColor(QStringLiteral("#d6d5d1"));
+        panel = QColor(QStringLiteral("#eeedea"));
+        text = QColor(QStringLiteral("#23211e"));
+        bright = QColor(QStringLiteral("#0d0c0b"));
+        muted = QColor(QStringLiteral("#6c6a65"));
+        accent = QColor(QStringLiteral("#23211e"));
+        danger = QColor(QStringLiteral("#b3402c"));
+    } else {
+        panel = scale(c.paper, 0.70);
+        app = scale(c.paper, 0.52);
+        bright = c.ink;
+        text = mix(c.ink, panel, 0.14);
+        muted = mix(c.ink, panel, 0.45);
+        accent = c.ink;
+        danger = QColor(QStringLiteral("#e0705c"));
+    }
+    const QColor line = light ? text : c.ink;   // as transparências saem da tinta
+    o["appBackground"] = app.name();
+    o["panelBackground"] = panel.name();
+    o["panelBorder"] = mix(panel, line, light ? 0.22 : 0.16).name();
+    o["panelBorderGradient"] = QString();
+    o["textPrimary"] = text.name();
+    o["textBright"] = bright.name();
+    o["textMuted"] = muted.name();
+    o["iconColor"] = text.name();
+    o["accentDefault"] = accent.name();
+    o["hoverOverlay"] = rgba(line, 0.07);
+    o["pressedOverlay"] = rgba(line, 0.05);
+    o["hoverStrong"] = rgba(line, 0.12);
+    o["subtleBorder"] = rgba(line, light ? 0.14 : 0.11);
+    o["borderStrong"] = rgba(line, light ? 0.28 : 0.22);
+    o["focusBorder"] = rgba(line, 0.40);
+    o["selectionRing"] = bright.name();
+    o["inputBackground"] = light ? QStringLiteral("rgba(255,255,255,0.60)") : QStringLiteral("rgba(0,0,0,0.24)");
+    o["disabledText"] = rgba(line, 0.32);
+    o["accentDanger"] = danger.name();
+    o["accentDangerSoft"] = rgba(danger, 0.14);
+    o["accentDangerBorderSoft"] = rgba(danger, 0.5);
+    o["panelOpacity"] = 100;
+    o["panelBlur"] = 0;
+    return o;
+}
+
 QJsonValue chromeRead(const MiraTheme& t, const QString& key)
 {
     for (const auto& f : kChromeStr) if (key == QLatin1String(f.key)) return t.*(f.m);
@@ -22996,7 +23058,7 @@ bool Manager::applyScriptChrome()
     const bool rest = LampChrome::suspended();
     QJsonObject want = c.isEmpty() ? QJsonObject() : chromeOverrides(c);
     if (rest && !want.isEmpty()) {
-        QJsonObject keep;
+        QJsonObject keep = restOverrides(c);   // a casca de fora, da cor da folha
         for (const char* k : { "editorTextColor", "editorBackground" }) keep[QLatin1String(k)] = want.value(QLatin1String(k));
         want = keep;
     }

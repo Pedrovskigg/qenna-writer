@@ -21,6 +21,8 @@
 #include <QCoreApplication>
 #include <QDir>
 #include <QFileDialog>
+#include <memory>
+#include <QFileInfo>
 #include <QFrame>
 #include <QGraphicsOpacityEffect>
 #include <QGridLayout>
@@ -3031,7 +3033,62 @@ void ThemesPanel::rebuildScript()
     };
     // os toggles que ligam um slider levam o slider na mesma linha (como o som do Penina)
     QHash<QString, QHBoxLayout*> toggleRows;
+    // Abas (20/12/2026, a Luz de cabeceira, Lab "Personalizar" opção B): o item com `tab` mora na
+    // aba dela, uma de cada vez, no visual das abas Escrita/Gavetas/Editor. O que não tem aba fica
+    // em cima. A aba escolhida fica guardada por tema.
+    QVBoxLayout* const mainV = v;
+    QStringList tabNames;
+    for (const ScriptTheme::Setting& s : spec)
+        if (!s.tab.isEmpty() && !tabNames.contains(s.tab)) tabNames.append(s.tab);
+    QHash<QString, QVBoxLayout*> tabLayouts;
+    QVBoxLayout* common = mainV;
+    if (tabNames.size() > 1) {
+        common = new QVBoxLayout;
+        common->setContentsMargins(0, 0, 0, 0);
+        common->setSpacing(6);
+        mainV->addLayout(common);
+        auto* bar = new QHBoxLayout;
+        bar->setContentsMargins(0, 4, 0, 2);
+        bar->setSpacing(18);
+        auto tabs = std::make_shared<QList<QPushButton*>>();
+        auto pages = std::make_shared<QList<QWidget*>>();
+        const QString tabKey = QStringLiteral("themes/scriptTab/") + QFileInfo(dir).fileName();
+        auto pick = [tabs, pages, tabKey](int i, bool save) {
+            for (int k = 0; k < pages->size(); ++k) {
+                pages->at(k)->setVisible(k == i);
+                tabs->at(k)->setChecked(k == i);
+            }
+            if (save) QSettings().setValue(tabKey, i);
+        };
+        for (int i = 0; i < tabNames.size(); ++i) {
+            auto* b = new QPushButton(tabNames.at(i), body);
+            b->setObjectName(QStringLiteral("sceneTab"));
+            b->setCheckable(true);
+            b->setCursor(Qt::PointingHandCursor);
+            b->setFocusPolicy(Qt::NoFocus);
+            connect(b, &QPushButton::clicked, this, [pick, i]() { pick(i, true); });
+            tabs->append(b);
+            bar->addWidget(b);
+            auto* page = new QWidget(body);
+            auto* pl = new QVBoxLayout(page);
+            pl->setContentsMargins(0, 0, 0, 0);
+            pl->setSpacing(6);
+            pages->append(page);
+            tabLayouts.insert(tabNames.at(i), pl);
+        }
+        bar->addStretch(1);
+        auto* line = new QFrame(body);
+        line->setFrameShape(QFrame::HLine);
+        line->setFixedHeight(1);
+        line->setStyleSheet(QStringLiteral("background: %1; border: none;").arg(Theme::subtleBorder()));
+        mainV->addLayout(bar);
+        mainV->addWidget(line);
+        mainV->addSpacing(2);
+        for (QWidget* page : std::as_const(*pages)) mainV->addWidget(page);
+        pick(qBound(0, QSettings().value(tabKey, 0).toInt(), int(tabNames.size()) - 1), false);
+    }
     for (const ScriptTheme::Setting& s : spec) {
+        v = tabLayouts.value(s.tab, common);
         ScriptRow row;
         row.id = s.id;
         row.type = s.type;
@@ -3064,6 +3121,41 @@ void ThemesPanel::rebuildScript()
                 row.buttons.append(custom);
                 h->addWidget(custom);
             }
+            h->addStretch(1);
+            v->addLayout(h);
+        } else if (s.type == QLatin1String("chips") && s.options.size() > 4) {
+            // Mais de 4 opções vira lista (regra do Pe; 20/12/2026, na Luz: "nem o Trump na ilha do
+            // Epstein tomava tanta pílula assim"): uma pílula com a escolha e ▾, como o "Ordem".
+            row.key = key(s.label);
+            v->addWidget(row.key);
+            auto* b = new QPushButton(body);
+            b->setObjectName(QStringLiteral("themeFilterChip"));
+            b->setCursor(Qt::PointingHandCursor);
+            b->setFocusPolicy(Qt::NoFocus);
+            b->setAccessibleName(s.label);
+            b->setProperty("scriptList", true);
+            const ScriptTheme::Setting spec = s;
+            connect(b, &QPushButton::clicked, this, [this, dir, spec, b]() {
+                auto* menu = new QMenu(this);
+                menu->setAttribute(Qt::WA_DeleteOnClose);
+                auto* group = new QActionGroup(menu);
+                const QString cur = ScriptTheme::settingValue(dir, spec.id).toString();
+                for (const ScriptTheme::Option& o : spec.options) {
+                    QAction* a = menu->addAction(o.label);
+                    a->setCheckable(true);
+                    a->setChecked(o.id == cur);
+                    group->addAction(a);
+                    const QString val = o.id, id = spec.id;
+                    connect(a, &QAction::triggered, this, [this, dir, id, val]() {
+                        ScriptTheme::setSettingValue(dir, id, val);
+                        refreshScript();
+                    });
+                }
+                menu->popup(b->mapToGlobal(QPoint(0, b->height() + 4)));
+            });
+            row.buttons.append(b);
+            auto* h = new QHBoxLayout;
+            h->addWidget(b);
             h->addStretch(1);
             v->addLayout(h);
         } else if (s.type == QLatin1String("chips")) {
@@ -3134,6 +3226,7 @@ void ThemesPanel::rebuildScript()
         }
         m_scriptRows.append(row);
     }
+    v = mainV;
     m_scriptReset = new QPushButton(tr("Voltar ao padrão do tema"), body);
     m_scriptReset->setObjectName(QStringLiteral("linkBtn"));
     m_scriptReset->setCursor(Qt::PointingHandCursor);
@@ -3194,7 +3287,10 @@ void ThemesPanel::refreshScript()
             }
             if (row.key) row.key->setText(tr("%1: %2").arg(row.label, ScriptTheme::optionLabel(*s, cur)));
         } else if (row.type == QLatin1String("chips")) {
-            for (QAbstractButton* b : row.buttons) b->setChecked(b->property("scriptValue").toString() == val.toString());
+            for (QAbstractButton* b : row.buttons) {
+                if (b->property("scriptList").toBool()) b->setText(ScriptTheme::optionLabel(*s, val.toString()) + QStringLiteral("  ▾"));
+                else b->setChecked(b->property("scriptValue").toString() == val.toString());
+            }
         } else if (row.check) {
             const QSignalBlocker block(row.check);
             row.check->setChecked(val.toBool());

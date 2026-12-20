@@ -476,6 +476,9 @@ private:
     RefDividers* m_dividers = nullptr;     // divisórias do Fichário
     QWidget* m_floatBand = nullptr;        // faixa colorida no topo da divisória aberta
     QFrame* m_floatHost = nullptr;
+    // O vidro fosco atrás da lista flutuante (20/12/2026): foto borrada do que está embaixo + a cor do painel.
+    class QLabel* m_floatGlass = nullptr;
+    void updateFloatGlass();
     QVBoxLayout* m_floatLay = nullptr;
     QWidget* m_scrim = nullptr;
 

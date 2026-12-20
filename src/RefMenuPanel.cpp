@@ -1321,7 +1321,7 @@ void RefMenuPanel::applyMainStyleSheet()
         QWidget#refMillerRow { border-radius: @radius-item; }
         QWidget#refMillerRow:hover { background: %8; }
         QWidget#refMillerRow[sel="true"] { background: %9; }
-        QFrame#refFloat { background: %1; border: 1px solid %3; }
+        QFrame#refFloat { background: {floatBg}; border: 1px solid %3; }
         QWidget#refReaderBar { background: %2; border-bottom: 1px solid %4; }
         QToolButton#refChip {
             background: transparent; color: %5;
@@ -1392,7 +1392,10 @@ void RefMenuPanel::applyMainStyleSheet()
         .arg(accentBd,   // 10
              Theme::accentDefault(),  // 11
              Theme::accentInfo(),     // 12
-             Theme::inputBackground())); // 13
+             Theme::inputBackground())   // 13
+        // a lista que abre por cima do documento é sempre sólida: na cor translúcida do painel
+        // o texto de baixo aparecia através dela, e com um tema por trás ela sumia (20/12/2026)
+        .replace(QStringLiteral("{floatBg}"), QStringLiteral("transparent")));   // o vidro (updateFloatGlass) é o fundo
 }
 
 void RefMenuPanel::layoutResizeHandles()
@@ -5310,6 +5313,99 @@ void RefMenuPanel::layoutFloat()
     m_floatHost->setGeometry(g);
     m_scrim->raise();
     m_floatHost->raise();
+    updateFloatGlass();
+}
+
+namespace {
+// "#rrggbb", nome ou "rgba(r,g,b,a)" (o QColor não entende o rgba() do QSS)
+QColor refCssColor(const QString& css)
+{
+    const QString t = css.trimmed();
+    if (t.startsWith(QLatin1String("rgba("), Qt::CaseInsensitive)) {
+        const QStringList p = t.mid(5).chopped(1).split(QLatin1Char(','));
+        if (p.size() == 4)
+            return QColor(p[0].trimmed().toInt(), p[1].trimmed().toInt(), p[2].trimmed().toInt(),
+                          qBound(0, qRound(p[3].trimmed().toDouble() * 255), 255));
+    }
+    return QColor(t);
+}
+
+// Desfoque barato: reduz, borra em caixa (3 passadas) e o QLabel estica de volta, suave.
+QImage refBlur(const QImage& src, int radius)
+{
+    QImage img = src.convertToFormat(QImage::Format_RGB32);
+    const int w = img.width(), h = img.height();
+    if (w < 2 || h < 2 || radius < 1) return img;
+    QVector<QRgb> line(qMax(w, h));
+    for (int pass = 0; pass < 3; ++pass) {
+        for (int y = 0; y < h; ++y) {           // horizontal
+            QRgb* row = reinterpret_cast<QRgb*>(img.scanLine(y));
+            for (int x = 0; x < w; ++x) line[x] = row[x];
+            for (int x = 0; x < w; ++x) {
+                int r = 0, g = 0, b = 0, n = 0;
+                for (int k = qMax(0, x - radius); k <= qMin(w - 1, x + radius); ++k) { r += qRed(line[k]); g += qGreen(line[k]); b += qBlue(line[k]); ++n; }
+                row[x] = qRgb(r / n, g / n, b / n);
+            }
+        }
+        for (int x = 0; x < w; ++x) {           // vertical
+            for (int y = 0; y < h; ++y) line[y] = reinterpret_cast<const QRgb*>(img.constScanLine(y))[x];
+            for (int y = 0; y < h; ++y) {
+                int r = 0, g = 0, b = 0, n = 0;
+                for (int k = qMax(0, y - radius); k <= qMin(h - 1, y + radius); ++k) { r += qRed(line[k]); g += qGreen(line[k]); b += qBlue(line[k]); ++n; }
+                reinterpret_cast<QRgb*>(img.scanLine(y))[x] = qRgb(r / n, g / n, b / n);
+            }
+        }
+    }
+    return img;
+}
+} // namespace
+
+// A lista que abre por cima do documento vira vidro fosco (20/12/2026, o Pe: "não existe só um blur
+// e a gente vai dormir feliz?"): a foto do que está atrás, borrada, com a cor do painel por cima.
+// Sólida demais escondia o tema; translúcida, o texto de baixo brigava com o da lista.
+void RefMenuPanel::updateFloatGlass()
+{
+    if (!m_floatHost || !m_floatHost->isVisible() || m_floatHost->width() < 4 || m_floatHost->height() < 4) return;
+    if (!m_floatGlass) {
+        m_floatGlass = new QLabel(m_floatHost);   // fora do layout: só o fundo
+        m_floatGlass->setObjectName(QStringLiteral("refFloatGlass"));
+        m_floatGlass->setAttribute(Qt::WA_TransparentForMouseEvents, true);
+        m_floatGlass->setScaledContents(true);
+    }
+    // a foto do que está embaixo, sem a lista e sem o véu
+    QWidget* top = window();
+    const QRect area(m_floatHost->mapTo(top, QPoint(0, 0)), m_floatHost->size());
+    const bool scrimOn = m_scrim && m_scrim->isVisible();
+    QPointer<QWidget> focus = QApplication::focusWidget();   // esconder rouba o foco (a busca do Leitor mora aqui)
+    if (focus && !m_floatHost->isAncestorOf(focus)) focus = nullptr;
+    m_floatHost->setVisible(false);
+    if (scrimOn) m_scrim->setVisible(false);
+    const QImage shot = top->grab(area).toImage();
+    m_floatHost->setVisible(true);
+    if (scrimOn) m_scrim->setVisible(true);
+    m_floatHost->raise();
+    if (focus) focus->setFocus(Qt::OtherFocusReason);
+
+    // a cor do vidro: a do painel, mas sempre contrastando com a letra
+    const QColor text = refCssColor(Theme::textPrimary());
+    QColor tint = refCssColor(Theme::panelBackgroundFor(Theme::PanelKey::RefMenu));
+    if (!tint.isValid() || tint.alpha() < 40) tint = refCssColor(Theme::panelBackground());
+    if (!tint.isValid() || tint.alpha() < 40 || qAbs(tint.lightness() - text.lightness()) < 110)
+        tint = text.lightness() < 128 ? QColor(QStringLiteral("#f1ede5")) : QColor(QStringLiteral("#1c1b1a"));
+    tint.setAlpha(184);   // ~72%: o fundo aparece borrado, a letra continua firme
+
+    const QSize small = (QSizeF(shot.size()) / 6.0).toSize().expandedTo(QSize(2, 2));
+    QImage glass = refBlur(shot.scaled(small, Qt::IgnoreAspectRatio, Qt::SmoothTransformation), 3)
+                       .scaled(shot.size(), Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    {
+        QPainter p(&glass);
+        p.fillRect(glass.rect(), tint);
+    }
+    glass.setDevicePixelRatio(shot.devicePixelRatio());
+    m_floatGlass->setPixmap(QPixmap::fromImage(glass));
+    m_floatGlass->setGeometry(m_floatHost->rect());
+    m_floatGlass->lower();
+    m_floatGlass->show();
 }
 
 // ---- Quem está na cena ----

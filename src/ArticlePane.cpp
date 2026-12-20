@@ -668,6 +668,7 @@ void ArticlePane::loadArticle()
             m_sheet = new CharacterSheetPanel(src.project, src.elements, m_col);
             m_sheet->setContentFont(QFont(QStringLiteral("Georgia")));
             m_sheet->setFitWidth(true);
+            m_sheet->setOpaquePaper(true);
             if (auto* cl = qobject_cast<QVBoxLayout*>(m_col->layout())) cl->insertWidget(cl->indexOf(m_editor) + 1, m_sheet, 1);
             connect(m_sheet, &CharacterSheetPanel::edited, this, [this]() {
                 if (m_cat->sources().saveProject) m_cat->sources().saveProject();

@@ -12,6 +12,10 @@ Qenna.include("cabecas.js");
 Qenna.include("mesa.js");
 
 function L5(pt, en, es, it, fr) { return { pt: pt, en: en, es: es, it: it, fr: fr }; }
+// as abas do Personalizar (20/12, Lab "Personalizar", o Pe escolheu a B: um grupo de cada vez)
+var TAB_LAMPADA = L5("Lâmpada", "Lamp", "Lámpara", "Lampada", "Lampe");
+var TAB_LUZ = L5("Luz", "Light", "Luz", "Luce", "Lumière");
+var TAB_FOLHA = L5("Folha", "Page", "Hoja", "Foglio", "Feuille");
 function opt(id, pt, en, es, it, fr) { return { id: id, label: L5(pt, en, es, it, fr) }; }
 
 var CORES = {
@@ -51,7 +55,7 @@ Qenna.theme({
   still: true,        // a mesa é parada: o app não repinta ela a cada quadro
   quietFront: true,   // a frente só repinta quando a luz muda (tecla não repinta o editor inteiro)
   settings: [
-    { id: "posicao", type: "chips", label: L5("Posição da haste", "Stand position", "Posición del soporte", "Posizione dell'asta", "Position de la tige"), default: "esquerda", options: [
+    { id: "posicao", tab: TAB_LAMPADA, type: "chips", label: L5("Posição da haste", "Stand position", "Posición del soporte", "Posizione dell'asta", "Position de la tige"), default: "esquerda", options: [
       opt("esquerda", "Esquerda", "Left", "Izquierda", "Sinistra", "Gauche"),
       opt("direita", "Direita", "Right", "Derecha", "Destra", "Droite"),
       opt("embaixo", "Embaixo", "Below", "Abajo", "Sotto", "En bas"),
@@ -59,9 +63,9 @@ Qenna.theme({
     ] },
     // a luz anda de lado com o cursor de texto (19/12, ideia do Pe). Só existe com a haste deitada;
     // o número do lado diz o quanto: pouco = a lâmpada só se inclina pro cursor, tudo = vai até ele.
-    { id: "segue", type: "toggle", label: L5("A luz segue o cursor de texto", "The light follows the text cursor", "La luz sigue el cursor de texto", "La luce segue il cursore di testo", "La lumière suit le curseur de texte"), default: false, showWhen: { posicao: ["emcima", "embaixo"] } },
-    { id: "segueForca", type: "slider", label: L5("Quanto a luz anda atrás do cursor", "How far the light goes after the cursor", "Cuánto se mueve la luz tras el cursor", "Quanto si sposta la luce dietro il cursore", "Jusqu'où la lumière suit le curseur"), min: 10, max: 100, default: 60, suffix: "%", enabledBy: "segue" },
-    { id: "cabeca", type: "chips", label: L5("Cabeça da luz", "Lamp head", "Cabeza de la lámpara", "Testa della lampada", "Tête de la lampe"), default: "capsula", options: [
+    { id: "segue", tab: TAB_LAMPADA, type: "toggle", label: L5("A luz segue o cursor de texto", "The light follows the text cursor", "La luz sigue el cursor de texto", "La luce segue il cursore di testo", "La lumière suit le curseur de texte"), default: false, showWhen: { posicao: ["emcima", "embaixo"] } },
+    { id: "segueForca", tab: TAB_LAMPADA, type: "slider", label: L5("Quanto a luz anda atrás do cursor", "How far the light goes after the cursor", "Cuánto se mueve la luz tras el cursor", "Quanto si sposta la luce dietro il cursore", "Jusqu'où la lumière suit le curseur"), min: 10, max: 100, default: 60, suffix: "%", enabledBy: "segue" },
+    { id: "cabeca", tab: TAB_LAMPADA, type: "chips", label: L5("Cabeça", "Head", "Cabeza", "Testa", "Tête"), default: "capsula", options: [
       opt("capsula", "Cápsula", "Capsule", "Cápsula", "Capsula", "Capsule"),
       opt("lua", "Meia-lua", "Half moon", "Media luna", "Mezzaluna", "Demi-lune"),
       opt("banqueiro", "Banqueiro", "Banker's", "Banquero", "Banchiere", "Banquier"),
@@ -70,33 +74,33 @@ Qenna.theme({
       opt("filamento", "Lâmpada exposta", "Bare bulb", "Bombilla al aire", "Lampadina nuda", "Ampoule nue"),
       opt("lampvela", "Lâmpada de vela", "Candle bulb", "Bombilla de vela", "Lampadina a candela", "Ampoule flamme"),
     ] },
-    { id: "estilo", type: "chips", label: L5("Jeito da luz", "Light style", "Tipo de luz", "Tipo di luce", "Style de lumière"), default: "presilha", options: [
+    { id: "estilo", tab: TAB_LAMPADA, type: "chips", label: L5("Jeito", "Style", "Tipo", "Tipo", "Style"), default: "presilha", options: [
       opt("presilha", "Leque macio", "Soft fan", "Abanico suave", "Ventaglio morbido", "Éventail doux"),
       opt("clipe", "Cone firme", "Firm cone", "Cono firme", "Cono deciso", "Cône net"),
       opt("lanterna", "Facho com anéis", "Ringed beam", "Haz con anillos", "Fascio ad anelli", "Faisceau à anneaux"),
       opt("abajur", "Abajur", "Lampshade", "Lámpara", "Abat-jour", "Abat-jour"),
       opt("vela", "Vela", "Candle", "Vela", "Candela", "Bougie"),
     ] },
-    { id: "cor", type: "swatches", label: L5("Cor da luz", "Light color", "Color de la luz", "Colore della luce", "Couleur de la lumière"), custom: true, default: "dia",
+    { id: "cor", tab: TAB_LAMPADA, type: "swatches", label: L5("Cor", "Color", "Color", "Colore", "Couleur"), custom: true, default: "dia",
       options: LUZ.LAMPS.map((l) => ({ id: l.id, color: LUZ.swatch(l), label: CORES[l.id] })) },
-    { id: "folha", type: "chips", label: L5("Folha", "Page", "Hoja", "Foglio", "Feuille"), default: "creme", options: [
+    { id: "intensidade", tab: TAB_LUZ, type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
+    { id: "abertura", tab: TAB_LUZ, type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
+    { id: "alcance", tab: TAB_LUZ, type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
+    { id: "altura", tab: TAB_LUZ, type: "slider", label: L5("Altura da luz", "Light height", "Altura de la luz", "Altezza della luce", "Hauteur de la lumière"), min: 5, max: 150, default: 79, div: 10, decimals: 1, suffix: " cm", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
+    { id: "sombra", tab: TAB_LUZ, type: "slider", label: L5("Sombra", "Shadow", "Sombra", "Ombra", "Ombre"), min: 0, max: 100, default: 59, suffix: "%" },
+    { id: "luzMouse", tab: TAB_LUZ, type: "slider", label: L5("Luz do mouse na barra de cima", "Mouse light on the top bar", "Luz del ratón en la barra superior", "Luce del mouse sulla barra superiore", "Lumière de la souris sur la barre du haut"), min: 50, max: 300, default: 100, suffix: "%" },
+    { id: "adormece", tab: TAB_LUZ, type: "toggle", label: L5("A luz adormece quando você para de escrever", "The light dims when you stop writing", "La luz se apaga cuando dejas de escribir", "La luce si abbassa quando smetti di scrivere", "La lumière baisse quand vous arrêtez d'écrire"), default: false },
+    { id: "folha", tab: TAB_FOLHA, type: "chips", label: L5("Cor da folha", "Page color", "Color de la hoja", "Colore del foglio", "Couleur de la feuille"), default: "creme", options: [
       opt("creme", "Creme", "Cream", "Crema", "Crema", "Crème"),
       opt("preto", "Caderno preto", "Black notebook", "Cuaderno negro", "Quaderno nero", "Carnet noir"),
       opt("kraft", "Kraft escuro", "Dark kraft", "Kraft oscuro", "Kraft scuro", "Kraft foncé"),
       opt("noite", "Azul-noite", "Midnight blue", "Azul noche", "Blu notte", "Bleu nuit"),
     ] },
-    { id: "linha", type: "chips", label: L5("Onde se escreve", "Where you write", "Dónde se escribe", "Dove si scrive", "Où l'on écrit"), default: "cima", options: [
+    { id: "linha", tab: TAB_FOLHA, type: "chips", label: L5("Onde se escreve", "Where you write", "Dónde se escribe", "Dove si scrive", "Où l'on écrit"), default: "cima", options: [
       opt("cima", "Começa em cima", "Starts at the top", "Empieza arriba", "Inizia in alto", "Commence en haut"),
       opt("baixo", "Fica embaixo", "Stays at the bottom", "Se queda abajo", "Resta in basso", "Reste en bas"),
       opt("maquina", "Máquina de escrever", "Typewriter", "Máquina de escribir", "Macchina da scrivere", "Machine à écrire"),
     ] },
-    { id: "sombra", type: "slider", label: L5("Sombra", "Shadow", "Sombra", "Ombra", "Ombre"), min: 0, max: 100, default: 59, suffix: "%" },
-    { id: "intensidade", type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
-    { id: "abertura", type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
-    { id: "altura", type: "slider", label: L5("Altura da luz", "Light height", "Altura de la luz", "Altezza della luce", "Hauteur de la lumière"), min: 5, max: 150, default: 79, div: 10, decimals: 1, suffix: " cm", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
-    { id: "alcance", type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
-    { id: "luzMouse", type: "slider", label: L5("Luz do mouse (barra de cima)", "Mouse light (top bar)", "Luz del ratón (barra superior)", "Luce del mouse (barra superiore)", "Lumière de la souris (barre du haut)"), min: 50, max: 300, default: 100, suffix: "%" },
-    { id: "adormece", type: "toggle", label: L5("A luz adormece quando você para de escrever", "The light dims when you stop writing", "La luz se apaga cuando dejas de escribir", "La luce si abbassa quando smetti di scrivere", "La lumière baisse quand vous arrêtez d'écrire"), default: false },
   ],
 
   // A casca do app (17/12): na página inteira as barras viram tinta e os painéis ganham a

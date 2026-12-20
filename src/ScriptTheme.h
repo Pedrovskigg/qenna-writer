@@ -170,6 +170,9 @@ struct Setting {
     // Guardado à parte por opção de outro item (18/12/2026, a Luz de cabeceira: cada posição da
     // haste com os seus ajustes). per = id de um chips; perKey: opção → grupo que divide o mesmo
     // valor ("" = a chave de sempre); perDefault: grupo (ou opção) → o padrão dele.
+    // A aba do Personalizar onde o item mora (20/12/2026, a Luz de cabeceira: Lâmpada · Luz · Folha).
+    // Vazio = acima das abas. Sem nenhum item com aba, a lista é corrida como antes.
+    QString tab;
     QString per;
     QHash<QString, QString> perKey;
     QHash<QString, QVariant> perDefault;

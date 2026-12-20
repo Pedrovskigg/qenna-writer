@@ -754,6 +754,7 @@ private:
                 continue;
             }
             s.label = localized(o.property(QStringLiteral("label")));
+            s.tab = localized(o.property(QStringLiteral("tab"))).left(40);
             s.custom = o.property(QStringLiteral("custom")).toBool();
             s.page = o.property(QStringLiteral("page")).toBool();
             s.enabledBy = o.property(QStringLiteral("enabledBy")).toString();
