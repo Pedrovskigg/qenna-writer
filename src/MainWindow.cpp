@@ -9878,24 +9878,30 @@ void MainWindow::resumeAt(const QString& manuscriptId, const QString& chapterId,
         ed->setFocus();
         return;
     }
+    // Como o clique na cena da gaveta (18/12): o CAPÍTULO inteiro, já na
+    // cena. Antes o "Continuar" abria a cena sozinha, e ao reabrir o projeto
+    // pelo menu a pessoa caía fora do capítulo.
     EditorHost::ViewMode vm;
     vm.manuscriptId = manuscriptId;
     vm.chapterId = chapterId;
-    if (sceneIndex >= 0 && c->scenes.size() > 1) {
-        vm.type = EditorHost::SceneDoc;
-        vm.sceneIndex = sceneIndex;
-    } else {
-        vm.type = EditorHost::ChapterDoc;
-    }
+    vm.type = EditorHost::ChapterDoc;
     if (projectModel->activeManuscriptId() != manuscriptId) projectModel->setActiveManuscriptId(manuscriptId);
-    editorHost->setViewMode(vm);
+    if (editorHost->viewMode() != vm) editorHost->setViewMode(vm);
     QTextEdit* ed = editorHost->editor();
     if (!ed) return;
+    const bool inScene = sceneIndex > 0 && c->scenes.size() > 1 && editorHost->focusScene(sceneIndex);
+    // a frase é procurada a partir da cena (a mesma frase pode existir antes)
+    const QTextCursor sceneStart = inScene ? ed->textCursor() : QTextCursor(ed->document());
     QTextCursor found;
-    if (!sentence.trimmed().isEmpty()) found = ed->document()->find(sentence.trimmed());
+    if (!sentence.trimmed().isEmpty()) {
+        found = ed->document()->find(sentence.trimmed(), sceneStart);
+        if (found.isNull()) found = ed->document()->find(sentence.trimmed());
+    }
     QTextCursor place(ed->document());
     if (!found.isNull()) place.setPosition(found.selectionEnd());
-    else if (position >= 0) place.setPosition(qBound(0, position, ed->document()->characterCount() - 1));
+    // a posição guardada conta do começo do capítulo (recordResumePoint com o capítulo aberto)
+    else if (position >= 0 && !inScene) place.setPosition(qBound(0, position, ed->document()->characterCount() - 1));
+    else if (inScene) place = sceneStart;
     else place.movePosition(QTextCursor::End);
     ed->setTextCursor(place);
     ed->ensureCursorVisible();
@@ -9922,6 +9928,17 @@ void MainWindow::restoreLastDocFor(const QString& root)
     if (vm.type == EditorHost::Disabled) return;
     // o livro inteiro volta aberto (se o livro ainda existir e tiver capítulos)
     if (vm.type == EditorHost::BookDoc) { editorHost->openBook(vm.manuscriptId); return; }
+    // Cena sozinha volta como o clique na gaveta (18/12): o capítulo inteiro,
+    // já na cena. Antes o projeto reabria só com a cena (o "Continuar" abria
+    // a cena sozinha e ela ficava guardada como o último documento).
+    if (vm.type == EditorHost::SceneDoc) {
+        const int scene = vm.sceneIndex;
+        vm.type = EditorHost::ChapterDoc;
+        vm.sceneIndex = -1;
+        editorHost->setViewMode(vm);
+        if (scene > 0) editorHost->focusScene(scene);
+        return;
+    }
     // EditorHost valida IDs e cai pra Disabled se não conseguir resolver — ok.
     // Se for uma ficha (DrawerDoc isSheet), o handler de viewModeChanged abre o
     // painel; showCharacterSheet adia sozinho se a janela ainda não está visível.
