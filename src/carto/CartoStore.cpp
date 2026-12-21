@@ -45,8 +45,9 @@ void unpackDelta(std::vector<float>& base, const QByteArray& packed, double q)
 
 QStringList imageFilesOf(const QString& mapPath)
 {
-    const QFileInfo fi(mapPath);
     QStringList out;
+    if (mapPath.isEmpty()) return out;   // sem caminho não é pasta nenhuma (nunca a do programa)
+    const QFileInfo fi(mapPath);
     for (const QFileInfo& f : QDir(fi.absolutePath()).entryInfoList({ fi.completeBaseName() + QStringLiteral("-*.png") }, QDir::Files))
         out << f.absoluteFilePath();
     return out;
@@ -71,6 +72,9 @@ void Store::setProjectRoot(const QString& root)
 QString Store::manifestPath() const { return QDir::cleanPath(m_root + QStringLiteral("/mapas.json")); }
 QString Store::pathOf(const QString& id) const
 {
+    // Sem projeto (ideia ainda sem pasta): sem caminho. Antes virava
+    // "/mapas/x.qmap", e o mapa era gravado na raiz do disco.
+    if (m_root.isEmpty()) return QString();
     const int i = indexOf(id);
     return i >= 0 ? QDir::cleanPath(m_root + QLatin1Char('/') + m_maps[i].file) : QString();
 }
@@ -120,7 +124,7 @@ MapMeta Store::createMap(const QString& name, const QString& kind)
     m.name = name;
     m.kind = kind;
     m.file = (kind == QLatin1String("galaxy") ? QStringLiteral("mapas/%1.qgal") : kind == QLatin1String("real") ? QStringLiteral("mapas/%1.qreal") : QStringLiteral("mapas/%1.qmap")).arg(m.id);
-    QDir(m_root).mkpath(QStringLiteral("mapas"));
+    if (!m_root.isEmpty()) QDir(m_root).mkpath(QStringLiteral("mapas"));
     m_maps.append(m);
     m_activeId = m.id;
     saveManifest();

@@ -1043,6 +1043,64 @@ void runCvdSmoke(const QString &dir)
     });
 }
 
+// QENNA_SMOKE_CLOSEPROJ=<pasta>, QENNA_SMOKE_PROJECT=<projeto (uma CÓPIA)>:
+// abre o projeto pelo menu, volta pro menu e pede "Nova ideia". Antes, com
+// projeto aberto atrás do menu, o botão não fazia nada (não existia "fechar
+// projeto"). Fotografa cada passo e anota em closeproj.txt.
+void runCloseProjectSmoke(const QString &dir, const QString &project)
+{
+    auto log = std::make_shared<QStringList>();
+    auto find = [](const char *cls) -> QWidget * {
+        for (QWidget *w : QApplication::topLevelWidgets())
+            if (w->inherits(cls)) return w;
+        return nullptr;
+    };
+    auto note = [log](const QString &l) { log->append(l); qInfo("closeproj: %s", qUtf8Printable(l)); };
+    auto finish = [dir, log]() {
+        QDir().mkpath(dir);
+        QFile out(dir + QStringLiteral("/closeproj.txt"));
+        if (out.open(QIODevice::WriteOnly | QIODevice::Text)) QTextStream(&out) << log->join(QLatin1Char('\n'));
+        qApp->quit();
+    };
+    auto state = [find, note](const QString &tag) {
+        QWidget *mw = find("MainWindow");
+        QWidget *menu = find("MainMenuDialog");
+        note(QStringLiteral("%1: editor %2 \"%3\" | menu %4").arg(tag,
+             mw && mw->isVisible() ? QStringLiteral("visível") : QStringLiteral("escondido"),
+             mw ? mw->windowTitle() : QString(),
+             menu && menu->isVisible() ? QStringLiteral("visível") : QStringLiteral("fechado")));
+    };
+    QTimer::singleShot(8000, qApp, [=]() {
+        state(QStringLiteral("0 início"));
+        QWidget *menu = find("MainMenuDialog");
+        if (!menu) { note(QStringLiteral("menu NAO achado")); finish(); return; }
+        QMetaObject::invokeMethod(menu, "openRecentRequested", Q_ARG(QString, project));
+        QTimer::singleShot(6000, qApp, [=]() {
+            state(QStringLiteral("1 projeto aberto"));
+            grabTopLevels(dir, QStringLiteral("1-projeto"));
+            QWidget *mw = find("MainWindow");
+            QObject *bar = nullptr;
+            if (mw) for (QObject *o : mw->findChildren<QObject *>()) if (o->inherits("TopToolbar")) { bar = o; break; }
+            if (!bar) { note(QStringLiteral("toolbar NAO achada")); finish(); return; }
+            QMetaObject::invokeMethod(bar, "mainMenuRequested");
+            QTimer::singleShot(4000, qApp, [=]() {
+                state(QStringLiteral("2 menu com projeto atrás"));
+                grabTopLevels(dir, QStringLiteral("2-menu"));
+                QWidget *menu2 = find("MainMenuDialog");
+                if (menu2) QMetaObject::invokeMethod(menu2, "newIdeaRequested");
+                QTimer::singleShot(5000, qApp, [=]() {
+                    state(QStringLiteral("3 depois do Nova ideia"));
+                    grabTopLevels(dir, QStringLiteral("3-ideia"));
+                    for (const char *f : { "C:/lousas.json", "C:/mapas.json", "C:/timeline.json", "C:/canvas.json", "C:/mapas" })
+                        if (QFileInfo::exists(QString::fromLatin1(f))) note(QStringLiteral("ARQUIVO NA RAIZ: %1").arg(QString::fromLatin1(f)));
+                    note(QStringLiteral("fim"));
+                    finish();
+                });
+            });
+        });
+    });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -1294,6 +1352,8 @@ int main(int argc, char *argv[])
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_STATS")) runStatsSmoke(qEnvironmentVariable("QENNA_SMOKE_STATS"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_CVD")) runCvdSmoke(qEnvironmentVariable("QENNA_SMOKE_CVD"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SCENEBTN")) runSceneBtnSmoke(qEnvironmentVariable("QENNA_SMOKE_SCENEBTN"));
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_CLOSEPROJ"))
+        runCloseProjectSmoke(qEnvironmentVariable("QENNA_SMOKE_CLOSEPROJ"), qEnvironmentVariable("QENNA_SMOKE_PROJECT"));
 #ifdef Q_OS_LINUX
     // Teste da atualização pelo .deb (linux-build.yml): QENNA_TEST_DEB_UPDATE=
     // <arquivo.deb> instala esse .deb como se fosse a versão nova baixada.

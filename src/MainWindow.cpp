@@ -8233,7 +8233,8 @@ void MainWindow::applyProjectRoot(const QString& root)
     unloadMesa();   // grava a do projeto que sai, antes de os stores trocarem
     projectRoot = root;
     QString err;
-    ProjectStorage::ensureProjectDirs(root, &err);
+    // Raiz vazia = fechar o projeto (closeProject): nada de criar pastas.
+    if (!root.isEmpty()) ProjectStorage::ensureProjectDirs(root, &err);
     if (editorHost) editorHost->setProjectRoot(root);
     if (projectSaver) projectSaver->setProjectRoot(root);
     if (drawerListPanel) drawerListPanel->setProjectRoot(root);
@@ -8344,7 +8345,7 @@ void MainWindow::applyProjectRoot(const QString& root)
     }
     loadMesa();   // por último: os Recentes leem os stores já carregados
     // Atualiza o título com o nome da pasta do projeto.
-    const QString name = QDir(root).dirName();
+    const QString name = root.isEmpty() ? QString() : QDir(root).dirName();   // sem projeto: QDir("") dá "."
     baseWindowTitle = name.isEmpty() ? tr("Qenna Writer") : tr("Qenna Writer — %1").arg(name);
     setWindowTitle(baseWindowTitle);
     armToolTips();   // dicas das ferramentas ainda devendo (Tutorial Lab 2)
@@ -10027,12 +10028,34 @@ bool MainWindow::seedFirstChapter()
     return true;
 }
 
+// Fecha o projeto (ou a ideia sem pasta) e deixa o app como quando acaba de
+// abrir: nenhum projeto, memória vazia, todas as partes sem endereço. Quem
+// chama já perguntou se salva ou descarta (o openMainMenu pergunta ao sair
+// do editor). Antes não existia: o app só sabia trocar um projeto por outro,
+// e o "Nova ideia" com um projeto aberto atrás do menu não fazia nada.
+void MainWindow::closeProject()
+{
+    if (!hasProjectLoaded() && !m_ideaDraftActive) return;
+    if (editorHost) editorHost->disable();
+    if (docCache) docCache->clear();
+    if (projectModel) projectModel->clear();
+    if (elementsStore) elementsStore->clear();
+    m_ideaDraftActive = false;
+    m_ideaDraftChapterId.clear();
+    detectionNeverIds.clear();
+    detectionRejectedKeys.clear();
+    // Cada parte grava o que tinha pendente no projeto que sai e fica sem
+    // endereço (sem endereço, nenhuma grava nada).
+    applyProjectRoot(QString());
+}
+
 void MainWindow::onNewIdeaRequested()
 {
-    // Só faz sentido vindo da Biblioteca (nenhum projeto aberto ainda) — se
-    // por algum motivo chegar aqui com um projeto real carregado, ignora.
-    if (hasProjectLoaded()) return;
     if (!projectModel || !editorHost) return;
+    // Com um projeto (ou outra ideia) aberto atrás do menu: fecha antes. A
+    // pergunta de salvar já veio ao sair do editor.
+    const bool wasMaximized = m_editorHiddenForMenu && m_editorWasMaximized;
+    closeProject();
 
     Chapter c;
     c.id = ProjectModel::uid();
@@ -10053,7 +10076,8 @@ void MainWindow::onNewIdeaRequested()
     editorHost->setViewMode(vm);
 
     if (mainMenuDialog && mainMenuDialog->isVisible()) mainMenuDialog->accept();
-    if (!isVisible()) show();
+    m_editorHiddenForMenu = false;
+    if (!isVisible()) { if (wasMaximized) showMaximized(); else show(); }
     raise();
     activateWindow();
     maybeOfferThemeWelcome();

@@ -654,6 +654,7 @@ QString LousaPanel::pickBoard(QWidget* parent, const QPoint& globalPos) const
 
 QString LousaPanel::boardsManifestPath() const
 {
+    if (m_projectRoot.isEmpty()) return QString();   // sem projeto: nada de C:/lousas.json
     return QDir::cleanPath(m_projectRoot + QStringLiteral("/lousas.json"));
 }
 
@@ -3679,14 +3680,17 @@ void LousaPanel::setProjectRoot(const QString& root)
 
 void LousaPanel::load()
 {
-    if (m_projectRoot.isEmpty() || !m_scene || !m_view) return;
-    const QString path = QDir::cleanPath(m_projectRoot + QStringLiteral("/") + activeBoardFile());
+    if (!m_scene || !m_view) return;
+    // Sem projeto (ideia ainda sem pasta): lousa em branco, como board novo.
+    // Antes voltava aqui e o quadro do projeto anterior ficava na tela.
+    const QString path = m_projectRoot.isEmpty() ? QString()
+        : QDir::cleanPath(m_projectRoot + QStringLiteral("/") + activeBoardFile());
     QJsonObject root;
     QFile f(path);
     // Board novo, ainda sem arquivo: segue com `root` vazio — os valores
     // default produzem uma lousa em branco, e é preciso mesmo assim limpar a
     // cena (pode estar vindo de outro board com conteúdo).
-    if (f.exists() && f.open(QIODevice::ReadOnly)) {
+    if (!path.isEmpty() && f.exists() && f.open(QIODevice::ReadOnly)) {
         root = QJsonDocument::fromJson(f.readAll()).object();
         f.close();
     }

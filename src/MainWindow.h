@@ -309,6 +309,7 @@ private:
     void resumeAt(const QString& manuscriptId, const QString& chapterId, int sceneIndex,
                   const QString& sentence, int position);
     void applyProjectRoot(const QString& root);
+    void closeProject();
 
     // Pensário: abre o documento de um comentário e salta até o trecho.
     void openMarkerInEditor(const QString& docKey, int start, int end, const QString& text);

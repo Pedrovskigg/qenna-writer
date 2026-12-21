@@ -1829,10 +1829,28 @@ void TimelinePanel::save() const
 void TimelinePanel::load()
 {
     CrashLogger::log("tlLoad");
-    if (m_projectRoot.isEmpty()) return;
-
+    // Sem projeto (ideia ainda sem pasta) ou projeto sem timeline.json: a
+    // linha do tempo fica vazia. Antes ela voltava sem mexer em nada e o
+    // projeto novo mostrava os eventos do anterior (e os gravava no 1º save).
     QFile f(m_projectRoot + QStringLiteral("/timeline.json"));
-    if (!f.open(QIODevice::ReadOnly)) return;
+    if (m_projectRoot.isEmpty() || !f.open(QIODevice::ReadOnly)) {
+        m_timelines.clear();
+        m_events.clear();
+        m_connections.clear();
+        m_laneOverrides.clear();
+        m_sel.clear();
+        if (m_scene) {
+            m_scene->setTimelines(m_timelines);
+            m_scene->clearEvents();
+            m_scene->clearConnections();
+            m_scene->relayout();
+        }
+        rebuildFocusMenu();
+        refreshFocusButtons();
+        setCharFilter(QString());
+        m_staleWhileHidden = true;
+        return;
+    }
 
     const QJsonObject root = QJsonDocument::fromJson(f.readAll()).object();
 
