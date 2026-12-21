@@ -57,6 +57,9 @@
 #include <QListWidget>
 #include <QTextBrowser>
 #include "HelpPanel.h"
+#include "GanchoFios.h"
+#include "StatsPartitura.h"
+#include "ScreenplayBreakdown.h"
 #include <QTextEdit>
 #include "LousaView.h"
 #include "LousaTypes.h"
@@ -844,6 +847,8 @@ void runStatsSmoke(const QString &dir)
         QTimer::singleShot(3000, qApp, [dir, sp]() {
             QDir().mkpath(dir);
             if (sp) sp->grab().save(dir + QStringLiteral("/stats.png"));
+            if (sp) for (StatsPartitura *pt : sp->findChildren<StatsPartitura *>())
+                if (pt->isVisible()) a11yDescribe(dir, QStringLiteral("Estatisticas, partitura"), pt);
             grabTopLevels(dir, QStringLiteral("stats-win"));
             qInfo("smoke: fim");
         });
@@ -1222,6 +1227,78 @@ static void runHelpSmoke(const QString &dir)
     });
 }
 
+// QENNA_SMOKE_A11Y2=1 (21/12/2026): Ganchos, Partitura e roteiro das Estatísticas com dados de teste;
+// Tab, setas e Enter, e o que o leitor anunciaria vai pro a11y.txt.
+static void runA11ySmoke2(const QString &dir)
+{
+    auto tabIn = [](QWidget *w) { w->show(); w->activateWindow(); w->setFocus(Qt::TabFocusReason); QApplication::processEvents(); };
+    auto key = [](QWidget *w, int k) { QKeyEvent e(QEvent::KeyPress, k, Qt::NoModifier); QCoreApplication::sendEvent(w, &e); QApplication::processEvents(); };
+
+    // Ganchos
+    auto *fios = new GanchoFios(nullptr);
+    fios->resize(560, 200);
+    QString clicked;
+    fios->onClick = [&clicked, fios](const QString &id) { clicked = id; fios->setSelected(id); };
+    GanchoFios::Row g1; g1.id = QStringLiteral("g1"); g1.name = QStringLiteral("O envelope"); g1.sub = QStringLiteral("em aberto há 3 capítulos");
+    g1.plant = 0; g1.due = 2; g1.overdue = true;
+    GanchoFios::Row g2; g2.id = QStringLiteral("g2"); g2.name = QStringLiteral("A chave do carro"); g2.sub = QStringLiteral("cumprido no cap. 3");
+    g2.state = GanchoStore::State::Paid; g2.plant = 1; g2.pay = 2;
+    fios->setData({ g1, g2 }, { QStringLiteral("A corrida"), QStringLiteral("Alto Leste"), QStringLiteral("A delegacia"), QStringLiteral("Miya") }, QStringLiteral("g1"));
+    tabIn(fios);
+    a11yDescribe(dir, QStringLiteral("Ganchos, Tab"), fios);
+    key(fios, Qt::Key_Down);
+    a11yDescribe(dir, QStringLiteral("Ganchos, seta pra baixo"), fios);
+    a11yLog(dir, QStringLiteral("   clique feito pela seta: %1").arg(clicked));
+    fios->grab().save(dir + QStringLiteral("/a11y2-ganchos.png"));
+    fios->close();
+
+    // Partitura: lombada e linhas
+    QVector<StatsPartitura::ChapterCol> chs;
+    for (int i = 0; i < 4; ++i) { StatsPartitura::ChapterCol c; c.id = QString::number(i); c.title = QStringLiteral("Capítulo %1").arg(i + 1); c.words = 1200 + i * 300; c.dialoguePct = 20 + i * 5; c.scenes = 2; chs << c; }
+    auto *lomb = new StatsPartitura(StatsPartitura::Mode::Lombada);
+    lomb->resize(560, 80);
+    lomb->setChapters(chs);
+    int hovered = -2;
+    QObject::connect(lomb, &StatsPartitura::chapterHovered, [&hovered](int i) { hovered = i; });
+    tabIn(lomb);
+    key(lomb, Qt::Key_Right);
+    a11yDescribe(dir, QStringLiteral("Lombada, Tab + seta"), lomb);
+    a11yLog(dir, QStringLiteral("   capitulo mostrado no painel: %1").arg(hovered));
+    lomb->grab().save(dir + QStringLiteral("/a11y2-lombada.png"));
+    lomb->close();
+    auto *rows = new StatsPartitura(StatsPartitura::Mode::Rows);
+    rows->resize(560, 120);
+    rows->setChapters(chs);
+    StatsPartitura::Row r1; r1.elementId = QStringLiteral("k"); r1.name = QStringLiteral("Klara"); r1.perChapter = { 2, 1, 0, 2 }; r1.pct = 62; r1.color = Qt::red;
+    StatsPartitura::Row r2; r2.elementId = QStringLiteral("m"); r2.name = QStringLiteral("Miya"); r2.perChapter = { 0, 0, 1, 2 }; r2.pct = 38; r2.color = Qt::blue;
+    rows->setRows({ r1, r2 });
+    QString opened;
+    QObject::connect(rows, &StatsPartitura::rowClicked, [&opened](const QString &id) { opened = id; });
+    tabIn(rows);
+    key(rows, Qt::Key_Down);
+    a11yDescribe(dir, QStringLiteral("Personagens, Tab + seta"), rows);
+    key(rows, Qt::Key_Return);
+    a11yLog(dir, QStringLiteral("   Enter abriu: %1").arg(opened));
+    rows->grab().save(dir + QStringLiteral("/a11y2-linhas.png"));
+    rows->close();
+
+    // Roteiro
+    ScreenplayBreakdownData::Data d;
+    ScreenplayBreakdownData::SceneRow s1; s1.number = 1; s1.heading = QStringLiteral("INT. DELEGACIA - NOITE"); s1.interior = true; s1.night = true; s1.speakers = { QStringLiteral("KLARA"), QStringLiteral("WALLISON") }; s1.pages = 1.625;
+    ScreenplayBreakdownData::SceneRow s2; s2.number = 2; s2.heading = QStringLiteral("EXT. RUA DO ALTO LESTE - DIA"); s2.exterior = true; s2.pages = 0.375;
+    d.scenes = { s1, s2 };
+    auto *bd = new ScreenplayBreakdown;
+    bd->resize(560, 300);
+    bd->setData(d);
+    tabIn(bd);
+    key(bd, Qt::Key_Down);
+    a11yDescribe(dir, QStringLiteral("Roteiro, Tab + seta"), bd);
+    bd->grab().save(dir + QStringLiteral("/a11y2-roteiro.png"));
+    bd->close();
+    qInfo("smoke: fim");
+    QTimer::singleShot(300, qApp, []() { qApp->quit(); });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -1240,6 +1317,7 @@ void runSmokeTest(const QString &dir)
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_A11Y")) { runA11ySmoke(dir); return; }
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_TOUR")) { runTourSmoke(dir); return; }
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_HELP")) { runHelpSmoke(dir); return; }
+            if (qEnvironmentVariableIsSet("QENNA_SMOKE_A11Y2")) { runA11ySmoke2(dir); return; }
             // tema escuro, pra conferir a barra de título nos prints da tela
             Theme::Manager::instance()->setCurrent(QStringLiteral("grace-dark"));
             QTimer::singleShot(3000, qApp, [dir]() {

@@ -5,6 +5,8 @@
 // pra digitar ("tá meio contra intuitivo"). Aqui é só clicar (segurar repete)
 // ou girar a rodinha em cima do número. 0 = sem prazo.
 
+#include "A11y.h"
+
 #include <QCoreApplication>
 #include <QHBoxLayout>
 #include <QLabel>
@@ -71,12 +73,20 @@ private:
         b->setFixedSize(26, 26);
         return b;
     }
-    void step(int d) { setValue(m_n + d, true); }
+    void step(int d)
+    {
+        const int before = m_n;
+        setValue(m_n + d, true);
+        // Leitor de tela: os botões dizem "um a mais"; o número novo é anunciado.
+        if (m_n != before && A11y::screenReaderOn()) A11y::announce(this, m_value->text());
+    }
     void refresh()
     {
         if (m_n == 0) m_value->setText(QCoreApplication::translate("GanchoDueStepper", "Sem prazo"));
         else if (m_n == 1) m_value->setText(QCoreApplication::translate("GanchoDueStepper", "1 capítulo"));
         else m_value->setText(QCoreApplication::translate("GanchoDueStepper", "%1 capítulos").arg(m_n));
+        m_minus->setAccessibleDescription(m_value->text());
+        m_plus->setAccessibleDescription(m_value->text());
         m_minus->setEnabled(m_n > 0);
         m_plus->setEnabled(m_n < 99);
     }

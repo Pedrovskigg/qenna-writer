@@ -1,5 +1,7 @@
 #pragma once
 
+#include "A11y.h"
+
 #include <QHash>
 #include <QList>
 #include <QSet>
@@ -67,11 +69,21 @@ QString eighths(qreal pages);
 
 }
 
-class ScreenplayBreakdown : public QWidget {
+// Leitor de tela (21/12/2026): cada linha da aba aberta (cena, personagem,
+// local) é um item; setas andam, Enter abre a cena ou acende o personagem.
+class ScreenplayBreakdown : public QWidget, public A11yItemSource {
     Q_OBJECT
 public:
     explicit ScreenplayBreakdown(QWidget* parent = nullptr);
     void setData(const ScreenplayBreakdownData::Data& data);
+
+    int a11yCount() const override { return int(m_rowRects.size()); }
+    QString a11yName(int i) const override;
+    QString a11yDescription(int i) const override;
+    QRect a11yRect(int i) const override { return m_rowRects.value(i); }
+    bool a11ySelected(int i) const override { return m_view == View::Cast && i == m_focusCast; }
+    int a11yFocus() const override { return m_rowRects.isEmpty() ? -1 : qBound(0, m_kb, int(m_rowRects.size()) - 1); }
+    void a11yActivate(int i) override;
 
 signals:
     void sceneActivated(QString manuscriptId, QString chapterId, int sceneIndex, bool chapterHasScenes);
@@ -82,10 +94,14 @@ protected:
     void mouseMoveEvent(QMouseEvent* event) override;
     void leaveEvent(QEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
+    void focusInEvent(QFocusEvent* event) override;
+    void focusOutEvent(QFocusEvent* event) override;
 
 private:
     enum class View { Cast, Scenes, Locations };
     void setView(View v);
+    void paintBody();
     void relayout();
     int contentHeight() const;
 
@@ -100,4 +116,6 @@ private:
     int m_focusCast = -1;
     int m_hover = -1;
     QList<QRect> m_rowRects;
+    int m_kb = 0;
+    bool m_keyboard = false;
 };

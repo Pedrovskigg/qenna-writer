@@ -1,5 +1,7 @@
 #pragma once
 
+#include "A11y.h"
+
 #include <QColor>
 #include <QPixmap>
 #include <QSet>
@@ -15,7 +17,10 @@
 //  - Lombada de um personagem: a mesma fita, pintada só onde ele está.
 // Desenho todo em QPainter: as três partes precisam dividir exatamente as
 // mesmas colunas, e com widgets soltos isso não fecha no pixel.
-class StatsPartitura : public QWidget {
+// Leitor de tela (21/12/2026): os capítulos da lombada e as linhas dos
+// personagens viram itens (nome, palavras, diálogo, cenas). Tab chega, as setas
+// andam (como passar o mouse: o painel mostra o capítulo), Enter abre.
+class StatsPartitura : public QWidget, public A11yItemSource {
     Q_OBJECT
 public:
     struct ChapterCol {
@@ -48,6 +53,13 @@ public:
     void setReserveColumns(bool on);
 
     static constexpr int kAvatar = 24;
+
+    int a11yCount() const override;
+    QString a11yName(int i) const override;
+    QString a11yDescription(int i) const override;
+    QRect a11yRect(int i) const override;
+    int a11yFocus() const override;
+    void a11yActivate(int i) override;
     static QString shortNameFor(const QString& fullName);
 
 signals:
@@ -57,6 +69,9 @@ signals:
 
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void keyPressEvent(QKeyEvent* event) override;
+    void focusInEvent(QFocusEvent* event) override;
+    void focusOutEvent(QFocusEvent* event) override;
     void mouseMoveEvent(QMouseEvent* event) override;
     void mouseReleaseEvent(QMouseEvent* event) override;
     void leaveEvent(QEvent* event) override;
@@ -67,6 +82,8 @@ private:
     int chapterAt(const QPoint& p) const;
     int rowAt(const QPoint& p) const;
     void updateHeight();
+    void paintBody();
+    void moveKeyboard(int to);
 
     Mode m_mode;
     bool m_reserve = false;
@@ -76,4 +93,6 @@ private:
     QSet<QString> m_dimmed;
     int m_hoverChapter = -1;
     int m_hoverRow = -1;
+    int m_kb = 0;              // item do teclado
+    bool m_keyboard = false;   // o foco chegou pelo teclado: anel tracejado
 };

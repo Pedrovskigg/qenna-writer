@@ -4,11 +4,15 @@
 // próprio só pra cobaia (output/ganchos-check.cpp) enxergar as linhas; quem
 // usa é o GanchosPanel.
 
+#include "A11y.h"
 #include "GanchoStore.h"
 #include "LampChrome.h"
 #include "Theme.h"
 
+#include <QCoreApplication>
 #include <QEvent>
+#include <QFocusEvent>
+#include <QKeyEvent>
 #include <QHelpEvent>
 #include <QMouseEvent>
 #include <QPainter>
@@ -28,7 +32,11 @@ inline QColor withAlpha(QColor c, double a) { c.setAlphaF(qBound(0.0, a, 1.0)); 
 
 // Desenho dos fios: eixo de capítulos em cima e uma linha por gancho. Pintado
 // à mão (QPainter), como a Partitura das Estatísticas.
-class GanchoFios : public QWidget {
+// Leitor de tela (21/12/2026): cada fio é um item da lista ("nome, em aberto há
+// 3 capítulos", com onde começa e o prazo na descrição). Tab chega na lista,
+// as setas andam pelos fios (e abrem o gancho embaixo, como o clique), e o
+// anel tracejado só aparece quando o foco chegou pelo teclado.
+class GanchoFios : public QWidget, public A11yItemSource {
 public:
     struct Row {
         QString id, name, sub;
@@ -45,6 +53,40 @@ public:
     {
         setMouseTracking(true);
         setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+        setFocusPolicy(Qt::TabFocus);
+        setAccessibleName(QCoreApplication::translate("GanchoFios", "Ganchos"));
+    }
+
+    // ── leitor de tela
+    int a11yCount() const override { return int(m_rows.size()); }
+    QString a11yName(int i) const override
+    {
+        if (i < 0 || i >= m_rows.size()) return {};
+        const Row& r = m_rows.at(i);
+        return r.sub.isEmpty() ? r.name : r.name + QStringLiteral(", ") + r.sub;
+    }
+    QString a11yDescription(int i) const override
+    {
+        if (i < 0 || i >= m_rows.size()) return {};
+        const Row& r = m_rows.at(i);
+        QStringList out;
+        if (r.plant >= 0 && r.plant < m_chapters.size())
+            out << QCoreApplication::translate("GanchoFios", "Começa em: %1.").arg(m_chapters.at(r.plant));
+        if (r.state == GanchoStore::State::Open && r.due >= 0 && r.due < m_chapters.size())
+            out << (r.overdue ? QCoreApplication::translate("GanchoFios", "Prazo: %1, já passou.")
+                              : QCoreApplication::translate("GanchoFios", "Prazo: %1.")).arg(m_chapters.at(r.due));
+        return out.join(QLatin1Char(' '));
+    }
+    QRect a11yRect(int i) const override { return QRect(0, kAxisH + i * kRowH, width(), kRowH); }
+    bool a11ySelected(int i) const override { return i >= 0 && i < m_rows.size() && m_rows.at(i).id == m_selected; }
+    int a11yFocus() const override
+    {
+        for (int i = 0; i < m_rows.size(); ++i) if (m_rows.at(i).id == m_selected) return i;
+        return m_rows.isEmpty() ? -1 : 0;
+    }
+    void a11yActivate(int i) override
+    {
+        if (i >= 0 && i < m_rows.size() && onClick) onClick(m_rows.at(i).id);
     }
 
     std::function<void(const QString&)> onClick;
@@ -57,6 +99,7 @@ public:
         m_hover = -1;
         setFixedHeight(kAxisH + qMax(1, int(m_rows.size())) * kRowH + 6);
         update();
+        A11y::itemsChanged(this);
     }
     void setSelected(const QString& id) { m_selected = id; update(); }
     void setLabels(const QString& axis, const QString& end) { m_axisLabel = axis; m_endLabel = end; }
@@ -198,6 +241,45 @@ protected:
                 if (row.plant >= 0) dot(p, QPointF(x0, cy), muted, bg, true);
             }
         }
+        if (m_keyboard && hasFocus()) {
+            const int f = a11yFocus();
+            if (f >= 0) {
+                QPen ring(accent, 1.6, Qt::DashLine);
+                p.setPen(ring);
+                p.setBrush(Qt::NoBrush);
+                p.drawRoundedRect(QRectF(a11yRect(f)).adjusted(2.5, 2.5, -2.5, -2.5), 7, 7);
+            }
+        }
+    }
+
+    void focusInEvent(QFocusEvent* e) override
+    {
+        m_keyboard = e->reason() == Qt::TabFocusReason || e->reason() == Qt::BacktabFocusReason
+            || e->reason() == Qt::ShortcutFocusReason;
+        QWidget::focusInEvent(e);
+        update();
+        if (m_keyboard) A11y::itemFocused(this, a11yFocus());
+    }
+    void focusOutEvent(QFocusEvent* e) override { m_keyboard = false; QWidget::focusOutEvent(e); update(); }
+    void keyPressEvent(QKeyEvent* e) override
+    {
+        const int n = int(m_rows.size());
+        if (n == 0) { QWidget::keyPressEvent(e); return; }
+        const int f = a11yFocus();
+        int to = -1;
+        switch (e->key()) {
+        case Qt::Key_Down: case Qt::Key_Right: to = qMin(n - 1, f + 1); break;
+        case Qt::Key_Up: case Qt::Key_Left: to = qMax(0, f - 1); break;
+        case Qt::Key_Home: to = 0; break;
+        case Qt::Key_End: to = n - 1; break;
+        case Qt::Key_Return: case Qt::Key_Enter: case Qt::Key_Space: to = qMax(0, f); break;
+        default: QWidget::keyPressEvent(e); return;
+        }
+        m_keyboard = true;
+        a11yActivate(to);   // abre o gancho embaixo, como o clique
+        update();
+        A11y::itemFocused(this, to);
+        e->accept();
     }
 
     void mouseMoveEvent(QMouseEvent* e) override
@@ -258,5 +340,6 @@ private:
     QString m_selected;
     QString m_axisLabel, m_endLabel;
     int m_hover = -1;
+    bool m_keyboard = false;   // o foco chegou pelo teclado: mostra o anel
 };
 

@@ -9418,29 +9418,52 @@ No cierres el programa si deja de responder.</translation>
 <context>
     <name>GanchoDueStepper</name>
     <message>
-        <location filename="../src/GanchoDueStepper.h" line="24"/>
+        <location filename="../src/GanchoDueStepper.h" line="26"/>
         <source>Um capítulo a menos</source>
         <translation>Un capítulo menos</translation>
     </message>
     <message>
-        <location filename="../src/GanchoDueStepper.h" line="29"/>
+        <location filename="../src/GanchoDueStepper.h" line="31"/>
         <source>Um capítulo a mais</source>
         <translation>Un capítulo más</translation>
     </message>
     <message>
-        <location filename="../src/GanchoDueStepper.h" line="77"/>
+        <location filename="../src/GanchoDueStepper.h" line="85"/>
         <source>Sem prazo</source>
         <translation>Sin plazo</translation>
     </message>
     <message>
-        <location filename="../src/GanchoDueStepper.h" line="78"/>
+        <location filename="../src/GanchoDueStepper.h" line="86"/>
         <source>1 capítulo</source>
         <translation>1 capítulo</translation>
     </message>
     <message>
-        <location filename="../src/GanchoDueStepper.h" line="79"/>
+        <location filename="../src/GanchoDueStepper.h" line="87"/>
         <source>%1 capítulos</source>
         <translation>%1 capítulos</translation>
+    </message>
+</context>
+<context>
+    <name>GanchoFios</name>
+    <message>
+        <location filename="../src/GanchoFios.h" line="57"/>
+        <source>Ganchos</source>
+        <translation>Ganchos</translation>
+    </message>
+    <message>
+        <location filename="../src/GanchoFios.h" line="74"/>
+        <source>Começa em: %1.</source>
+        <translation>Empieza en: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/GanchoFios.h" line="76"/>
+        <source>Prazo: %1, já passou.</source>
+        <translation>Plazo: %1, ya pasó.</translation>
+    </message>
+    <message>
+        <location filename="../src/GanchoFios.h" line="77"/>
+        <source>Prazo: %1.</source>
+        <translation>Plazo: %1.</translation>
     </message>
 </context>
 <context>
@@ -40718,94 +40741,123 @@ No es algo 100% preciso, pero te da una buena idea. Si quieres el e-pub real de 
 <context>
     <name>ScreenplayBreakdown</name>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="219"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="199"/>
+        <source>Roteiro: cenas, elenco e locais</source>
+        <translation>Guion: escenas, reparto y locaciones</translation>
+    </message>
+    <message>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="223"/>
         <source>Elenco</source>
         <translation>Reparto</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="220"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="224"/>
         <source>Cenas</source>
         <translation>Escenas</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="221"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="225"/>
         <source>Locais</source>
         <translation>Locaciones</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="232"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="236"/>
         <source>%1 cenas · %2 págs · %3 falas</source>
         <translation>%1 escenas · %2 págs. · %3 parlamentos</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="303"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="321"/>
         <source>Nenhuma cena ainda. Comece um cabeçalho com INT. ou EXT.</source>
         <translation>Aún no hay escenas. Empieza un encabezado con INT. o EXT.</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="335"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="353"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="518"/>
         <source>sem falas</source>
         <translation>sin parlamentos</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="345"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="363"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="517"/>
         <source>INT dia</source>
         <translation>INT día</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="345"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="363"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="516"/>
         <source>EXT dia</source>
         <translation>EXT día</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="346"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="364"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="517"/>
         <source>INT noite</source>
         <translation>INT noche</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="346"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="364"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="516"/>
         <source>EXT noite</source>
         <translation>EXT noche</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="404"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="422"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="527"/>
         <source>1 fala</source>
         <translation>1 parlamento</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="404"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="422"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="527"/>
         <source>%1 falas</source>
         <translation>%1 parlamentos</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="405"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="423"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="528"/>
         <source>cenas %1</source>
         <translation>escenas %1</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="420"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="438"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="533"/>
+        <location filename="../src/StatsPartitura.cpp" line="401"/>
         <source>1 cena</source>
         <translation>1 escena</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="420"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="438"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="533"/>
+        <location filename="../src/StatsPartitura.cpp" line="402"/>
         <source>%1 cenas</source>
         <translation>%1 escenas</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="421"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="439"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="534"/>
         <source>%1 de dia</source>
         <translation>%1 de día</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="422"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="440"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="535"/>
         <source>%1 à noite</source>
         <translation>%1 de noche</translation>
     </message>
     <message>
-        <location filename="../src/ScreenplayBreakdown.cpp" line="444"/>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="462"/>
         <source>Abrir a cena %1</source>
         <translation>Abrir la escena %1</translation>
+    </message>
+    <message>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="504"/>
+        <source>Cena %1: %2</source>
+        <translation>Escena %1: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/ScreenplayBreakdown.cpp" line="519"/>
+        <source>%1 pág.</source>
+        <translation>%1 pág.</translation>
     </message>
 </context>
 <context>
@@ -42484,7 +42536,7 @@ Si no tienes una clave de API o simplemente no quieres usar el asistente, no hay
         <translation>Ficha: campos y secciones opcionales que puedes editar, añadir o eliminar. Documento libre: una página en blanco.</translation>
     </message>
     <message>
-        <location filename="../src/main.cpp" line="1039"/>
+        <location filename="../src/main.cpp" line="1042"/>
         <location filename="../src/SettingsPanel.cpp" line="260"/>
         <source>Acessibilidade</source>
         <translation>Accesibilidad</translation>
@@ -43693,14 +43745,50 @@ Si no tienes una clave de API o simplemente no quieres usar el asistente, no hay
 <context>
     <name>StatsPartitura</name>
     <message>
-        <location filename="../src/StatsPartitura.cpp" line="293"/>
+        <location filename="../src/StatsPartitura.cpp" line="40"/>
+        <source>Personagens por capítulo</source>
+        <translation>Personajes por capítulo</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="41"/>
+        <source>Capítulos do livro</source>
+        <translation>Capítulos del libro</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="41"/>
+        <source>Capítulos em que aparece</source>
+        <translation>Capítulos en los que aparece</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="315"/>
         <source>%1 · cap. %2, %3: %4 de %5 cena(s)</source>
         <translation>%1 · cap. %2, %3: %4 de %5 escena(s)</translation>
     </message>
     <message>
-        <location filename="../src/StatsPartitura.cpp" line="312"/>
+        <location filename="../src/StatsPartitura.cpp" line="334"/>
+        <location filename="../src/StatsPartitura.cpp" line="383"/>
         <source>Cap. %1 · %2: %3 de %4 cena(s)</source>
         <translation>Cap. %1 · %2: %3 de %4 escena(s)</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="378"/>
+        <source>%1, %2% das cenas</source>
+        <translation>%1, %2% de las escenas</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="385"/>
+        <source>Cap. %1 · %2: %3 palavras, %4% de diálogo</source>
+        <translation>Cap. %1 · %2: %3 palabras, %4% de diálogo</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="396"/>
+        <source>Não aparece em nenhum capítulo.</source>
+        <translation>No aparece en ningún capítulo.</translation>
+    </message>
+    <message>
+        <location filename="../src/StatsPartitura.cpp" line="397"/>
+        <source>Aparece em %1 de %2 capítulos: %3.</source>
+        <translation>Aparece en %1 de %2 capítulos: %3.</translation>
     </message>
 </context>
 <context>

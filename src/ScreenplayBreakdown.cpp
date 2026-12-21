@@ -11,6 +11,8 @@
 #include <QLabel>
 #include <QLocale>
 #include <QMap>
+#include <QFocusEvent>
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -193,6 +195,8 @@ ScreenplayBreakdown::ScreenplayBreakdown(QWidget* parent)
     : QWidget(parent)
 {
     setMouseTracking(true);
+    setFocusPolicy(Qt::TabFocus);
+    setAccessibleName(tr("Roteiro: cenas, elenco e locais"));
     auto* lay = new QVBoxLayout(this);
     lay->setContentsMargins(0, 0, 0, 0);
     lay->setSpacing(0);
@@ -267,8 +271,9 @@ void ScreenplayBreakdown::relayout()
     const int n = m_view == View::Scenes ? int(m_data.scenes.size())
                 : m_view == View::Cast ? int(m_data.cast.size()) : int(m_data.locations.size());
     for (int i = 0; i < n; ++i) m_rowRects.append(QRect(0, m_headerH + i * (rh + kGap), width(), rh));
-    m_hover = -1;
+    m_hover = m_keyboard ? qBound(0, m_kb, qMax(0, n - 1)) : -1;
     update();
+    A11y::itemsChanged(this);
 }
 
 void ScreenplayBreakdown::resizeEvent(QResizeEvent* event)
@@ -278,6 +283,19 @@ void ScreenplayBreakdown::resizeEvent(QResizeEvent* event)
 }
 
 void ScreenplayBreakdown::paintEvent(QPaintEvent*)
+{
+    paintBody();
+    if (!m_keyboard || !hasFocus()) return;
+    const QRect r = a11yRect(a11yFocus());
+    if (r.isNull()) return;
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    p.setPen(QPen(Theme::toColor(Theme::accentDefault()), 1.6, Qt::DashLine));
+    p.setBrush(Qt::NoBrush);
+    p.drawRoundedRect(QRectF(r).adjusted(0.5, 0.5, -0.5, -0.5), 5, 5);
+}
+
+void ScreenplayBreakdown::paintBody()
 {
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
@@ -460,6 +478,12 @@ void ScreenplayBreakdown::mousePressEvent(QMouseEvent* event)
     for (int i = 0; i < m_rowRects.size(); ++i)
         if (m_rowRects.at(i).contains(event->pos())) { hit = i; break; }
     if (hit < 0) { QWidget::mousePressEvent(event); return; }
+    a11yActivate(hit);
+}
+
+void ScreenplayBreakdown::a11yActivate(int hit)
+{
+    if (hit < 0 || hit >= m_rowRects.size()) return;
     if (m_view == View::Scenes) {
         const SceneRow& s = m_data.scenes.at(hit);
         emit sceneActivated(s.manuscriptId, s.chapterId, s.sceneIndex, s.chapterHasScenes);
@@ -468,4 +492,87 @@ void ScreenplayBreakdown::mousePressEvent(QMouseEvent* event)
         m_focusCast = (m_focusCast == hit) ? -1 : hit;
         setView(View::Scenes);
     }
+}
+
+// ── Leitor de tela ───────────────────────────────────────────────────────────
+
+QString ScreenplayBreakdown::a11yName(int i) const
+{
+    if (i < 0 || i >= m_rowRects.size()) return {};
+    if (m_view == View::Scenes && i < m_data.scenes.size()) {
+        const SceneRow& s = m_data.scenes.at(i);
+        return tr("Cena %1: %2").arg(s.number).arg(s.heading);
+    }
+    if (m_view == View::Cast && i < m_data.cast.size()) return m_data.cast.at(i).name;
+    if (m_view == View::Locations && i < m_data.locations.size()) return m_data.locations.at(i).location;
+    return {};
+}
+
+QString ScreenplayBreakdown::a11yDescription(int i) const
+{
+    if (i < 0 || i >= m_rowRects.size()) return {};
+    if (m_view == View::Scenes && i < m_data.scenes.size()) {
+        const SceneRow& s = m_data.scenes.at(i);
+        const QString when = s.exterior ? (s.night ? tr("EXT noite") : tr("EXT dia"))
+                                        : (s.night ? tr("INT noite") : tr("INT dia"));
+        const QString who = s.speakers.isEmpty() ? tr("sem falas") : s.speakers.join(QStringLiteral(", "));
+        return QStringLiteral("%1 · %2 · %3").arg(when, tr("%1 pág.").arg(ScreenplayBreakdownData::eighths(s.pages)), who);
+    }
+    if (m_view == View::Cast && i < m_data.cast.size()) {
+        const CastRow& c = m_data.cast.at(i);
+        QList<int> sc(c.scenes.begin(), c.scenes.end());
+        std::sort(sc.begin(), sc.end());
+        QStringList scs;
+        for (int v : sc) scs << QString::number(v);
+        return (c.lines == 1 ? tr("1 fala") : tr("%1 falas").arg(c.lines))
+            + QStringLiteral(" · ") + tr("cenas %1").arg(scs.join(QStringLiteral(", ")));
+    }
+    if (m_view == View::Locations && i < m_data.locations.size()) {
+        const LocationRow& l = m_data.locations.at(i);
+        QStringList parts;
+        parts << (l.scenes == 1 ? tr("1 cena") : tr("%1 cenas").arg(l.scenes));
+        if (l.day > 0) parts << tr("%1 de dia").arg(l.day);
+        if (l.night > 0) parts << tr("%1 à noite").arg(l.night);
+        return parts.join(QStringLiteral(" · "));
+    }
+    return {};
+}
+
+void ScreenplayBreakdown::keyPressEvent(QKeyEvent* event)
+{
+    const int n = int(m_rowRects.size());
+    if (n == 0) { QWidget::keyPressEvent(event); return; }
+    const int f = a11yFocus();
+    int to = f;
+    switch (event->key()) {
+    case Qt::Key_Down: case Qt::Key_Right: to = qMin(n - 1, f + 1); break;
+    case Qt::Key_Up: case Qt::Key_Left: to = qMax(0, f - 1); break;
+    case Qt::Key_Home: to = 0; break;
+    case Qt::Key_End: to = n - 1; break;
+    case Qt::Key_Return: case Qt::Key_Enter: case Qt::Key_Space:
+        a11yActivate(f);
+        event->accept();
+        return;
+    default: QWidget::keyPressEvent(event); return;
+    }
+    m_kb = to;
+    m_keyboard = true;
+    m_hover = to;
+    update();
+    A11y::itemFocused(this, to);
+    event->accept();
+}
+
+void ScreenplayBreakdown::focusInEvent(QFocusEvent* event)
+{
+    QWidget::focusInEvent(event);
+    const auto why = event->reason();
+    m_keyboard = why == Qt::TabFocusReason || why == Qt::BacktabFocusReason || why == Qt::ShortcutFocusReason;
+    if (m_keyboard) { m_hover = a11yFocus(); update(); A11y::itemFocused(this, a11yFocus()); }
+}
+
+void ScreenplayBreakdown::focusOutEvent(QFocusEvent* event)
+{
+    QWidget::focusOutEvent(event);
+    if (m_keyboard) { m_keyboard = false; m_hover = -1; update(); }
 }

@@ -2,6 +2,9 @@
 
 #include "Theme.h"
 
+#include <QCoreApplication>
+#include <QFocusEvent>
+#include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPainterPath>
@@ -33,6 +36,9 @@ StatsPartitura::StatsPartitura(Mode mode, QWidget* parent)
 {
     setMouseTracking(true);
     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    setFocusPolicy(Qt::TabFocus);
+    setAccessibleName(mode == Mode::Rows ? tr("Personagens por capítulo")
+                      : mode == Mode::Lombada ? tr("Capítulos do livro") : tr("Capítulos em que aparece"));
     updateHeight();
 }
 
@@ -61,6 +67,7 @@ void StatsPartitura::setChapters(const QVector<ChapterCol>& chapters)
     m_chapters = chapters;
     m_hoverChapter = -1;
     update();
+    if (m_mode != Mode::Rows) A11y::itemsChanged(this);
 }
 
 void StatsPartitura::setRows(const QVector<Row>& rows)
@@ -69,12 +76,14 @@ void StatsPartitura::setRows(const QVector<Row>& rows)
     m_hoverRow = -1;
     updateHeight();
     update();
+    if (m_mode == Mode::Rows) A11y::itemsChanged(this);
 }
 
 void StatsPartitura::setFocusRow(const Row& row)
 {
     m_focus = row;
     update();
+    A11y::itemsChanged(this);
 }
 
 void StatsPartitura::setDimmed(const QSet<QString>& elementIds)
@@ -153,6 +162,19 @@ int StatsPartitura::rowAt(const QPoint& p) const
 }
 
 void StatsPartitura::paintEvent(QPaintEvent*)
+{
+    paintBody();
+    if (!m_keyboard || !hasFocus()) return;
+    const int f = a11yFocus();
+    if (f < 0) return;
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    p.setPen(QPen(Theme::toColor(Theme::accentDefault()), 1.6, Qt::DashLine));
+    p.setBrush(Qt::NoBrush);
+    p.drawRoundedRect(QRectF(a11yRect(f)).adjusted(0.5, 0.5, -0.5, -0.5), 4, 4);
+}
+
+void StatsPartitura::paintBody()
 {
     QPainter p(this);
     p.setRenderHint(QPainter::Antialiasing, true);
@@ -339,4 +361,114 @@ void StatsPartitura::leaveEvent(QEvent* event)
         emit chapterHovered(-1);
     }
     QToolTip::hideText();
+}
+
+// ── Leitor de tela ───────────────────────────────────────────────────────────
+
+int StatsPartitura::a11yCount() const
+{
+    return m_mode == Mode::Rows ? int(m_rows.size()) : int(m_chapters.size());
+}
+
+QString StatsPartitura::a11yName(int i) const
+{
+    if (i < 0 || i >= a11yCount()) return {};
+    if (m_mode == Mode::Rows) {
+        const Row& r = m_rows[i];
+        return tr("%1, %2% das cenas").arg(r.name).arg(r.pct);
+    }
+    const ChapterCol& c = m_chapters[i];
+    if (m_mode == Mode::CharacterLombada) {
+        const int v = i < m_focus.perChapter.size() ? m_focus.perChapter[i] : 0;
+        return tr("Cap. %1 · %2: %3 de %4 cena(s)").arg(i + 1).arg(c.title).arg(v).arg(c.scenes);
+    }
+    return tr("Cap. %1 · %2: %3 palavras, %4% de diálogo").arg(i + 1).arg(c.title).arg(c.words).arg(c.dialoguePct);
+}
+
+QString StatsPartitura::a11yDescription(int i) const
+{
+    if (i < 0 || i >= a11yCount()) return {};
+    if (m_mode == Mode::Rows) {
+        const Row& r = m_rows[i];
+        QStringList in;
+        for (int c = 0; c < r.perChapter.size() && c < m_chapters.size(); ++c)
+            if (r.perChapter[c] > 0) in << QString::number(c + 1);
+        if (in.isEmpty()) return tr("Não aparece em nenhum capítulo.");
+        return tr("Aparece em %1 de %2 capítulos: %3.").arg(in.size()).arg(m_chapters.size()).arg(in.join(QStringLiteral(", ")));
+    }
+    if (m_mode == Mode::Lombada) {
+        const int n = m_chapters[i].scenes;
+        return n == 1 ? QCoreApplication::translate("ScreenplayBreakdown", "1 cena")
+                      : QCoreApplication::translate("ScreenplayBreakdown", "%1 cenas").arg(n);
+    }
+    return {};
+}
+
+QRect StatsPartitura::a11yRect(int i) const
+{
+    if (i < 0 || i >= a11yCount()) return {};
+    if (m_mode == Mode::Rows) return QRect(0, i * (kRowH + kRowGap), width(), kRowH);
+    const QVector<QRectF> cols = columns(trackRect());
+    if (i >= cols.size()) return {};
+    return QRectF(cols[i].left() - 1, 0, cols[i].width() + 2, kLombadaH + kNumbersH).toAlignedRect();
+}
+
+int StatsPartitura::a11yFocus() const
+{
+    const int n = a11yCount();
+    return n == 0 ? -1 : qBound(0, m_kb, n - 1);
+}
+
+void StatsPartitura::a11yActivate(int i)
+{
+    if (i < 0 || i >= a11yCount()) return;
+    if (m_mode == Mode::Rows) emit rowClicked(m_rows[i].elementId);
+    else emit chapterClicked(m_chapters[i].manuscriptId, m_chapters[i].id);
+}
+
+void StatsPartitura::moveKeyboard(int to)
+{
+    const int n = a11yCount();
+    if (n == 0) return;
+    m_kb = qBound(0, to, n - 1);
+    m_keyboard = true;
+    // Como passar o mouse: acende o item e o painel mostra o capítulo.
+    if (m_mode == Mode::Rows) m_hoverRow = m_kb;
+    else { m_hoverChapter = m_kb; emit chapterHovered(m_kb); }
+    update();
+    A11y::itemFocused(this, m_kb);
+}
+
+void StatsPartitura::keyPressEvent(QKeyEvent* event)
+{
+    const int n = a11yCount();
+    if (n == 0) { QWidget::keyPressEvent(event); return; }
+    const int f = a11yFocus();
+    switch (event->key()) {
+    case Qt::Key_Right: case Qt::Key_Down: moveKeyboard(f + 1); break;
+    case Qt::Key_Left: case Qt::Key_Up: moveKeyboard(f - 1); break;
+    case Qt::Key_Home: moveKeyboard(0); break;
+    case Qt::Key_End: moveKeyboard(n - 1); break;
+    case Qt::Key_Return: case Qt::Key_Enter: case Qt::Key_Space: a11yActivate(f); break;
+    default: QWidget::keyPressEvent(event); return;
+    }
+    event->accept();
+}
+
+void StatsPartitura::focusInEvent(QFocusEvent* event)
+{
+    QWidget::focusInEvent(event);
+    const auto why = event->reason();
+    if (why == Qt::TabFocusReason || why == Qt::BacktabFocusReason || why == Qt::ShortcutFocusReason)
+        moveKeyboard(m_kb);
+}
+
+void StatsPartitura::focusOutEvent(QFocusEvent* event)
+{
+    QWidget::focusOutEvent(event);
+    if (!m_keyboard) return;
+    m_keyboard = false;
+    m_hoverRow = -1;
+    if (m_hoverChapter != -1) { m_hoverChapter = -1; emit chapterHovered(-1); }
+    update();
 }
