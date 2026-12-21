@@ -80,6 +80,8 @@ private:
     QString decorate(const QString& id, const QString& html, QStringList* steps) const;
     bool isNew(const QString& id) const;
     void openImageZoom(const QString& resourcePath);
+    static QString describeShots(const QString& html, const QString& topicTitle);   // leitor de tela
+    void focusForReader();
     QString contentFor(const QString& id) const;
     QString startHereContent() const;
     QString barsContent() const;

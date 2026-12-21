@@ -49,4 +49,13 @@ namespace A11y {
 void installItemFactory();
 void itemFocused(QWidget* w, int index);
 void itemsChanged(QWidget* w);
+// Tem um leitor de tela ligado agora? (21/12/2026, tutoriais.) No Windows pergunta ao sistema
+// (SPI_GETSCREENREADER, que NVDA, Narrador e JAWS acendem); fora dele, QAccessible::isActive. O que só
+// faz sentido pra quem ouve a tela (levar o foco pro balão, prender o Tab nele) passa por aqui, pra
+// quem enxerga não sentir diferença. QENNA_A11Y_FORCE_SR=1 finge que tem (teste).
+bool screenReaderOn();
+// O leitor fala esta frase agora, sem mexer no foco (troca de passo do tutorial, "Isso. ...").
+void announce(QWidget* w, const QString& text);
+// QENNA_A11Y_SPEECH=<arquivo>: o que o leitor ouviria (anúncios e foco) vai pra esse arquivo (teste).
+void speechLog(const QString& line);
 }

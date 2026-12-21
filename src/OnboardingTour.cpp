@@ -1,5 +1,6 @@
 #include "OnboardingTour.h"
 
+#include "A11y.h"
 #include "Theme.h"
 
 #include <QAbstractSpinBox>
@@ -15,6 +16,7 @@
 #include <QPixmap>
 #include <QPlainTextEdit>
 #include <QStyle>
+#include <QTextDocumentFragment>
 #include <QTextEdit>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -226,6 +228,7 @@ OnboardingTour::OnboardingTour(QWidget* host, const QStringList& sections, const
     m_shade = new TourShade(host);
     m_card = new TourCard(host);
     m_card->setProperty("tourCard", true);   // o Contador não encolhe com clique no balão
+    m_card->setAccessibleName(tr("Tutorial"));
 
     auto* lay = new QVBoxLayout(m_card);
     lay->setSpacing(0);
@@ -251,7 +254,9 @@ OnboardingTour::OnboardingTour(QWidget* host, const QStringList& sections, const
     m_text->setObjectName(QStringLiteral("tourText"));
     m_text->setWordWrap(true);
     m_text->setTextFormat(Qt::RichText);
-    m_text->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
+    // Com leitor de tela, o link do Painel de Ajuda (último balão) também abre no teclado.
+    m_text->setTextInteractionFlags(A11y::screenReaderOn() ? (Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard)
+                                                           : Qt::LinksAccessibleByMouse);
     m_text->setOpenExternalLinks(false);
     connect(m_text, &QLabel::linkActivated, this, [this](const QString& href) {
         if (href == QLatin1String("qenna-help")) openHelp();
@@ -314,6 +319,7 @@ OnboardingTour::OnboardingTour(QWidget* host, const QStringList& sections, const
     });
     connect(m_later, &QToolButton::clicked, this, [this]() {
         emit inviteAnswered(false, m_noAsk->isChecked());
+        releaseFocus();
         m_state = Idle;
         m_shade->hide();
         m_card->hide();
@@ -500,6 +506,7 @@ void OnboardingTour::back()
 
 void OnboardingTour::close(bool completed)
 {
+    releaseFocus();
     m_state = Idle;
     m_clock.stop();
     m_pulse.stop();
@@ -523,6 +530,7 @@ QRect OnboardingTour::currentTarget() const
 void OnboardingTour::refresh(bool force)
 {
     if (!m_host || m_state == Idle) return;
+    const bool hadFocus = cardHasFocus();
     bool changed = trackPanels() || force;
 
     if (m_state == Tour) {
@@ -607,6 +615,115 @@ void OnboardingTour::refresh(bool force)
     }
     place();
     ensureOnTop();
+    speak(hadFocus);
+}
+
+namespace {
+QString sentence(QString s)
+{
+    s = s.simplified();
+    if (s.isEmpty()) return s;
+    const QChar last = s.back();
+    if (last != QLatin1Char('.') && last != QLatin1Char('!') && last != QLatin1Char('?') && last != QLatin1Char(':')
+        && last != QChar(0x2026))
+        s += QLatin1Char('.');
+    return s;
+}
+}
+
+bool OnboardingTour::cardHasFocus() const
+{
+    QWidget* f = QApplication::focusWidget();
+    return f && m_card && (f == m_card || m_card->isAncestorOf(f));
+}
+
+QList<QWidget*> OnboardingTour::focusChain() const
+{
+    QList<QWidget*> out;
+    // Na ordem em que se lê: o link da Ajuda (no texto), a caixinha, depois o rodapé.
+    const bool link = m_text->textInteractionFlags().testFlag(Qt::LinksAccessibleByKeyboard)
+        && m_text->text().contains(QLatin1String("qenna-help"));
+    for (QWidget* w : { link ? static_cast<QWidget*>(m_text) : nullptr, static_cast<QWidget*>(m_noAsk),
+                        static_cast<QWidget*>(m_skip), static_cast<QWidget*>(m_later), static_cast<QWidget*>(m_back),
+                        static_cast<QWidget*>(m_next) })
+        if (w && !w->isHidden() && w->isEnabled()) out << w;
+    return out;
+}
+
+void OnboardingTour::releaseFocus()
+{
+    if (!m_srFocused || !cardHasFocus()) return;   // sem leitor, o foco nunca foi mexido
+    if (m_returnFocus && m_returnFocus->isVisible() && m_returnFocus->isEnabled()) m_returnFocus->setFocus(Qt::OtherFocusReason);
+    else if (m_host) m_host->setFocus(Qt::OtherFocusReason);
+}
+
+QString OnboardingTour::targetName() const
+{
+    const QRect t = currentTarget();
+    if (t.isNull() || !m_host) return QString();
+    // O maior widget visível que cabe no anel e tem nome. Um botão pequeno no
+    // meio de uma barra inteira não serve (diria "Salvar" num passo sobre a
+    // barra toda): precisa cobrir boa parte do anel. Camada por cima de tudo
+    // (do tamanho da janela) não cabe no anel e fica de fora sozinha.
+    const QRect fit = t.adjusted(-2 * kHolePad, -2 * kHolePad, 2 * kHolePad, 2 * kHolePad);
+    const qint64 area = qint64(t.width()) * t.height();
+    QString best;
+    qint64 bestArea = 0;
+    std::function<void(QWidget*)> walk = [&](QWidget* parent) {
+        for (QObject* o : parent->children()) {
+            auto* w = qobject_cast<QWidget*>(o);
+            if (!w || w == m_card || w == m_shade || w->isWindow() || w->isHidden()) continue;
+            const QRect r(w->mapTo(m_host.data(), QPoint(0, 0)), w->size());
+            if (!r.intersects(t)) continue;
+            const qint64 a = qint64(r.width()) * r.height();
+            if (fit.contains(r) && a * 10 >= area * 4 && a > bestArea) {
+                QAccessibleInterface* ai = QAccessible::queryAccessibleInterface(w);
+                const QString n = ai ? ai->text(QAccessible::Name).simplified() : QString();
+                if (!n.isEmpty()) { best = n; bestArea = a; }
+            }
+            walk(w);
+        }
+    };
+    walk(m_host.data());
+    return best;
+}
+
+void OnboardingTour::speak(bool hadFocus)
+{
+    if (!A11y::screenReaderOn() || m_state == Idle) return;
+    QStringList parts;
+    if (!m_where->isHidden()) parts << sentence(m_where->text());
+    parts << sentence(m_title->text());
+    parts << sentence(QTextDocumentFragment::fromHtml(m_text->text()).toPlainText());
+    const QString target = targetName();
+    if (!target.isEmpty()) parts << tr("Aponta para: %1.").arg(target);
+    const bool done = m_state == Tour && m_step >= 0 && m_step < m_done.size() && m_done.at(m_step);
+    const QString act = m_actionRow->isHidden() ? QString() : sentence(m_action->text());
+    if (!act.isEmpty()) parts << act;
+    parts.removeAll(QString());
+    const QString full = parts.join(QLatin1Char(' '));
+    m_card->setAccessibleDescription(full);
+    m_next->setAccessibleDescription(full);
+
+    const QString key = QString::number(int(m_state)) + QLatin1Char('|') + QString::number(m_step) + QLatin1Char('|')
+        + m_title->text() + QLatin1Char('|') + m_text->text();
+    const QString did = done ? act : QString();
+    if (!hadFocus && !m_srFocused) {
+        // 1ª vez: o foco vem pro balão. O leitor lê o botão e a explicação.
+        QWidget* f = QApplication::focusWidget();
+        if (f && !cardHasFocus()) m_returnFocus = f;
+        m_srFocused = true;
+        m_next->setFocus(Qt::TabFocusReason);
+        A11y::speechLog(QStringLiteral("FOCO: %1 | %2").arg(m_next->text(), full));
+    } else if (key != m_spokenKey) {
+        A11y::announce(m_card, full);
+    } else if (!did.isEmpty() && did != m_spokenDid) {
+        A11y::announce(m_card, did);
+    }
+    // O botão que tinha o foco sumiu (o Voltar no primeiro passo): o foco fica no balão.
+    if (hadFocus && !cardHasFocus()) m_next->setFocus(Qt::TabFocusReason);
+    m_spokenKey = key;
+    m_spokenDid = did;
 }
 
 void OnboardingTour::place()
@@ -765,6 +882,26 @@ bool OnboardingTour::eventFilter(QObject* watched, QEvent* e)
     }
     if (e->type() == QEvent::KeyPress && m_state != Idle) {
         auto* ke = static_cast<QKeyEvent*>(e);
+        // Leitor de tela no balão: o Tab gira só pelos botões dele (como numa
+        // janelinha), e o Enter aperta o botão com foco (o Qt só aperta no Espaço).
+        if (cardHasFocus() && !(ke->modifiers() & (Qt::ControlModifier | Qt::AltModifier))) {
+            if ((ke->key() == Qt::Key_Tab || ke->key() == Qt::Key_Backtab) && A11y::screenReaderOn()) {
+                const QList<QWidget*> chain = focusChain();
+                if (!chain.isEmpty()) {
+                    const bool backward = ke->key() == Qt::Key_Backtab || (ke->modifiers() & Qt::ShiftModifier);
+                    int i = int(chain.indexOf(QApplication::focusWidget()));
+                    i = i < 0 ? 0 : (i + (backward ? -1 : 1) + int(chain.size())) % int(chain.size());
+                    chain.at(i)->setFocus(backward ? Qt::BacktabFocusReason : Qt::TabFocusReason);
+                    A11y::speechLog(QStringLiteral("TAB: %1").arg(chain.at(i)->accessibleName().isEmpty()
+                        ? (qobject_cast<QAbstractButton*>(chain.at(i)) ? qobject_cast<QAbstractButton*>(chain.at(i))->text() : QStringLiteral("texto"))
+                        : chain.at(i)->accessibleName()));
+                }
+                return true;
+            }
+            if ((ke->key() == Qt::Key_Return || ke->key() == Qt::Key_Enter) && !ke->isAutoRepeat()) {
+                if (auto* b = qobject_cast<QToolButton*>(QApplication::focusWidget())) { b->click(); return true; }
+            }
+        }
         if (ke->key() == Qt::Key_Escape && !ke->isAutoRepeat()
             && !QApplication::activePopupWidget() && !QApplication::activeModalWidget()
             && QApplication::activeWindow() == (m_host ? m_host->window() : nullptr)) {

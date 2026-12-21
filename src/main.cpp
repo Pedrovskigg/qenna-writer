@@ -53,6 +53,11 @@
 #include "LousaScene.h"
 #include <QMouseEvent>
 #include <QToolButton>
+#include <QAbstractButton>
+#include <QListWidget>
+#include <QTextBrowser>
+#include "HelpPanel.h"
+#include <QTextEdit>
 #include "LousaView.h"
 #include "LousaTypes.h"
 #include "MapPinsStore.h"
@@ -1101,6 +1106,122 @@ void runCloseProjectSmoke(const QString &dir, const QString &project)
     });
 }
 
+// QENNA_SMOKE_TOUR=1 (21/12/2026): abre o passeio pela Ajuda, como o leitor de tela faria anda de Tab e
+// Enter por ele, e escreve no a11y.txt onde o foco está. Com QENNA_A11Y_FORCE_SR=1 + QENNA_A11Y_SPEECH, o
+// que o leitor falaria vai pro arquivo de fala.
+static QString tourFocusName()
+{
+    QWidget *f = QApplication::focusWidget();
+    if (!f) return QStringLiteral("(nenhum)");
+    QString n = f->metaObject()->className();
+    if (auto *b = qobject_cast<QAbstractButton *>(f)) n += QStringLiteral(" \"%1\"").arg(b->text());
+    if (!f->objectName().isEmpty()) n += QStringLiteral(" #") + f->objectName();
+    return n;
+}
+static void runTourSmoke(const QString &dir)
+{
+    QWidget *mw = nullptr;
+    for (QWidget *w : QApplication::topLevelWidgets())
+        if (w->isVisible() && w->inherits("MainWindow")) mw = w;
+    if (!mw) { a11yLog(dir, QStringLiteral("Passeio: janela NAO achada")); qApp->quit(); return; }
+    mw->activateWindow();
+    QWidget *editor = nullptr;
+    for (QTextEdit *t : mw->findChildren<QTextEdit *>()) if (!editor && t->isVisible() && !t->isReadOnly()) editor = t;
+    if (editor) editor->setFocus(Qt::MouseFocusReason);
+    QApplication::processEvents();
+    a11yLog(dir, QStringLiteral("Passeio, antes: foco em %1").arg(tourFocusName()));
+    QObject *help = nullptr;
+    for (QObject *o : mw->findChildren<QObject *>()) if (o->inherits("HelpPanel")) help = o;
+    const bool ok = help && QMetaObject::invokeMethod(help, "tourRequested");
+    a11yLog(dir, QStringLiteral("Passeio pedido pela Ajuda: %1").arg(ok ? QStringLiteral("sim") : QStringLiteral("NAO")));
+    QTimer::singleShot(1500, qApp, [dir, mw]() {
+        a11yLog(dir, QStringLiteral("Passeio aberto: foco em %1").arg(tourFocusName()));
+        grabTopLevels(dir, QStringLiteral("tour-1"));
+        auto key = [](int k, Qt::KeyboardModifiers m = Qt::NoModifier) {
+            QWidget *f = QApplication::focusWidget();
+            if (!f) return;
+            QKeyEvent press(QEvent::KeyPress, k, m);
+            QCoreApplication::sendEvent(f, &press);
+            QApplication::processEvents();
+        };
+        for (int i = 0; i < 3; ++i) { key(Qt::Key_Tab); a11yLog(dir, QStringLiteral("  Tab: foco em %1").arg(tourFocusName())); }
+        key(Qt::Key_Backtab, Qt::ShiftModifier);
+        a11yLog(dir, QStringLiteral("  Shift+Tab: foco em %1").arg(tourFocusName()));
+        for (QToolButton *b : mw->findChildren<QToolButton *>(QStringLiteral("tourPrimary"))) if (b->isVisible()) b->setFocus(Qt::TabFocusReason);
+        for (int i = 0; i < 3; ++i) {
+            key(Qt::Key_Return);
+            QApplication::processEvents();
+            a11yLog(dir, QStringLiteral("  Enter: foco em %1").arg(tourFocusName()));
+        }
+        grabTopLevels(dir, QStringLiteral("tour-2"));
+        QTimer::singleShot(800, qApp, [dir, key]() {
+            key(Qt::Key_Escape);
+            QTimer::singleShot(300, qApp, [dir]() {
+                a11yLog(dir, QStringLiteral("Esc: foco em %1").arg(tourFocusName()));
+                qInfo("smoke: fim");
+                QTimer::singleShot(300, qApp, []() { qApp->quit(); });
+            });
+        });
+    });
+}
+
+// QENNA_SMOKE_HELP=1 (21/12/2026): abre a Ajuda como o F1, diz onde o foco caiu, o que a lista
+// anuncia e, em todos os tópicos, quantos prints o leitor ouve com o passo ("Imagem: ...").
+static void runHelpSmoke(const QString &dir)
+{
+    QWidget *mw = nullptr;
+    for (QWidget *w : QApplication::topLevelWidgets())
+        if (w->isVisible() && w->inherits("MainWindow")) mw = w;
+    QObject *bar = nullptr;
+    if (mw) for (QObject *o : mw->findChildren<QObject *>()) if (o->inherits("TopToolbar")) bar = o;
+    const bool ok = bar && QMetaObject::invokeMethod(bar, "helpRequested");
+    a11yLog(dir, QStringLiteral("Ajuda pedida (F1): %1").arg(ok ? QStringLiteral("sim") : QStringLiteral("NAO")));
+    QTimer::singleShot(1500, qApp, [dir]() {
+        HelpPanel *help = nullptr;
+        for (QWidget *w : QApplication::topLevelWidgets()) if (auto *h = qobject_cast<HelpPanel *>(w)) if (h->isVisible()) help = h;
+        if (!help) { a11yLog(dir, QStringLiteral("Ajuda: NAO abriu")); qApp->quit(); return; }
+        a11yLog(dir, QStringLiteral("Ajuda aberta: foco em %1").arg(tourFocusName()));
+        if (QWidget *f = QApplication::focusWidget()) {
+            if (QAccessibleInterface *ai = QAccessible::queryAccessibleInterface(f)) {
+                QAccessibleInterface *fc = ai->focusChild();
+                a11yLog(dir, QStringLiteral("   o leitor diz: \"%1\"").arg(fc ? fc->text(QAccessible::Name) : ai->text(QAccessible::Name)));
+            }
+        }
+        if (auto *list = help->findChild<QListWidget *>(QStringLiteral("helpList")))
+            if (QAccessibleInterface *ai = QAccessible::queryAccessibleInterface(list))
+                for (int i = 0; i < ai->childCount(); ++i)
+                    if (QAccessibleInterface *c = ai->child(i)) a11yLog(dir, QStringLiteral("   lista [%1]: \"%2\"").arg(i).arg(c->text(QAccessible::Name)));
+        auto *content = help->findChild<QTextBrowser *>(QStringLiteral("helpContent"));
+        const QStringList ids { QStringLiteral("comece-aqui"), QStringLiteral("barras"), QStringLiteral("manuscritos"), QStringLiteral("gavetas"),
+            QStringLiteral("exportacao"), QStringLiteral("editor"), QStringLiteral("meta-diaria-contador"), QStringLiteral("menu-referencia"),
+            QStringLiteral("marcadores"), QStringLiteral("memorias"), QStringLiteral("funcao-timeline"), QStringLiteral("criar-capas"),
+            QStringLiteral("criar-documentos"), QStringLiteral("funcao-temas"), QStringLiteral("construtor"), QStringLiteral("pensario"),
+            QStringLiteral("ganchos"), QStringLiteral("outline"), QStringLiteral("criador-artigos"), QStringLiteral("criador-vistas"),
+            QStringLiteral("criador-sistemas"), QStringLiteral("criador-mapa"), QStringLiteral("lousa"), QStringLiteral("mesa"),
+            QStringLiteral("vinculos"), QStringLiteral("mapa-mundi"), QStringLiteral("mapa"), QStringLiteral("galaxy-maps"),
+            QStringLiteral("glossario"), QStringLiteral("som-imersivo"), QStringLiteral("lembretes"), QStringLiteral("variacao-cenas") };
+        int shots = 0, named = 0;
+        for (const QString &id : ids) {
+            help->openTopic(id);
+            QApplication::processEvents();
+            QAccessibleInterface *ai = content ? QAccessible::queryAccessibleInterface(content) : nullptr;
+            QAccessibleTextInterface *ti = ai ? ai->textInterface() : nullptr;
+            const QString text = ti ? ti->text(0, ti->characterCount()) : QString();
+            const int n = int(content->toHtml().count(QStringLiteral("zoom:")));
+            const int k = int(text.count(QStringLiteral("Imagem: ")));
+            shots += n; named += k;
+            QString sample;
+            const int at = text.indexOf(QStringLiteral("Imagem: "));
+            if (at >= 0) sample = text.mid(at, 90).replace(QChar(0xFFFC), QStringLiteral("[img]")).replace(QLatin1Char('\n'), QLatin1Char(' '));
+            a11yLog(dir, QStringLiteral("   %1: %2 prints, %3 com passo  %4").arg(id).arg(n).arg(k).arg(sample));
+        }
+        a11yLog(dir, QStringLiteral("Total: %1 prints, %2 com passo").arg(shots).arg(named));
+        help->grab().save(dir + QStringLiteral("/help.png"));
+        qInfo("smoke: fim");
+        QTimer::singleShot(300, qApp, []() { qApp->quit(); });
+    });
+}
+
 void runSmokeTest(const QString &dir)
 {
     QTimer::singleShot(10000, qApp, [dir]() {
@@ -1117,6 +1238,8 @@ void runSmokeTest(const QString &dir)
             grabTopLevels(dir, QStringLiteral("2-editor"));
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_TYPIST")) { runTypistSmoke(dir); return; }
             if (qEnvironmentVariableIsSet("QENNA_SMOKE_A11Y")) { runA11ySmoke(dir); return; }
+            if (qEnvironmentVariableIsSet("QENNA_SMOKE_TOUR")) { runTourSmoke(dir); return; }
+            if (qEnvironmentVariableIsSet("QENNA_SMOKE_HELP")) { runHelpSmoke(dir); return; }
             // tema escuro, pra conferir a barra de título nos prints da tela
             Theme::Manager::instance()->setCurrent(QStringLiteral("grace-dark"));
             QTimer::singleShot(3000, qApp, [dir]() {

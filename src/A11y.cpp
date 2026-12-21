@@ -531,3 +531,39 @@ void A11y::itemsChanged(QWidget* w)
         QAccessible::updateAccessibility(&ev);
     }
 }
+
+// ---------------------------------------------------------------- leitor ligado + anúncio
+#ifdef Q_OS_WIN
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
+bool A11y::screenReaderOn()
+{
+    if (qEnvironmentVariableIsSet("QENNA_A11Y_FORCE_SR")) return true;
+#ifdef Q_OS_WIN
+    BOOL on = FALSE;
+    return SystemParametersInfoW(SPI_GETSCREENREADER, 0, &on, 0) && on;
+#else
+    return QAccessible::isActive();
+#endif
+}
+
+void A11y::speechLog(const QString& line)
+{
+    const QString file = qEnvironmentVariable("QENNA_A11Y_SPEECH");
+    if (file.isEmpty()) return;
+    QFile f(file);
+    if (f.open(QIODevice::Append | QIODevice::Text)) QTextStream(&f) << line << Qt::endl;
+}
+
+void A11y::announce(QWidget* w, const QString& text)
+{
+    if (!w || text.trimmed().isEmpty()) return;
+    speechLog(QStringLiteral("ANUNCIO: ") + text);
+    if (!QAccessible::isActive()) return;
+    QAccessibleAnnouncementEvent ev(w, text);
+    QAccessible::updateAccessibility(&ev);
+}

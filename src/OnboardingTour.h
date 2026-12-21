@@ -105,6 +105,14 @@ private:
     void applyStyle();
     QString helpNote() const;
     void openHelp();
+    // Leitor de tela (21/12/2026): o balão fala. Na 1ª vez o foco vai pro
+    // Próximo (o leitor lê o botão e a explicação); depois, cada passo novo e
+    // cada "Isso. ..." é anunciado. Só com leitor ligado (A11y::screenReaderOn).
+    void speak(bool hadFocus);
+    QString targetName() const;   // nome do que o anel aponta (pro leitor)
+    bool cardHasFocus() const;
+    QList<QWidget*> focusChain() const;   // o Tab anda só por aqui
+    void releaseFocus();          // o foco volta pra onde estava antes do balão
 
     QPointer<QWidget> m_host;
     TourShade* m_shade = nullptr;
@@ -126,6 +134,10 @@ private:
     std::function<QRect()> m_dimArea;
     QString m_helpTopic;
     int m_cardWidth = 0;
+    QPointer<QWidget> m_returnFocus;
+    bool m_srFocused = false;
+    QString m_spokenKey;
+    QString m_spokenDid;
     QTimer m_clock;
     QVariantAnimation m_pulse;
 

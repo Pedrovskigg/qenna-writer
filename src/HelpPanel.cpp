@@ -1,5 +1,6 @@
 #include <QApplication>
 #include "HelpPanel.h"
+#include "A11y.h"
 #include "AnchorUtils.h"
 #include "IconUtils.h"
 
@@ -16,6 +17,7 @@
 #include <QListWidget>
 #include <QPainter>
 #include <QPixmap>
+#include <QPointer>
 #include <QScreen>
 #include <QTextBrowser>
 #include <QTextDocument>
@@ -531,6 +533,10 @@ void HelpPanel::rebuildList()
         item->setData(Qt::UserRole, id);
         item->setData(Qt::UserRole + 1, -1);
         item->setData(HelpListDelegate::NewRole, isNew(id));
+        // O selo "NOVO" é só desenho: o leitor de tela ouve junto do nome.
+        if (isNew(id))
+            item->setData(Qt::AccessibleTextRole, labelOf(id) + QStringLiteral(", ")
+                                                      + QCoreApplication::translate("HelpPanel", "NOVO").toLower());
         if (id == m_selectedId) m_list->setCurrentItem(item);
     }
     m_filling = false;
@@ -561,7 +567,10 @@ void HelpPanel::selectTopic(const QString& id, int step)
         QSettings().setValue(QStringLiteral("help/seen/") + id, helpChangedIn(id));
         for (int i = 0; i < m_list->count(); ++i)
             if (m_list->item(i)->data(Qt::UserRole).toString() == id)
+            {
                 m_list->item(i)->setData(HelpListDelegate::NewRole, false);
+                m_list->item(i)->setData(Qt::AccessibleTextRole, QVariant());
+            }
     }
     if (step >= 0) {
         // O layout do documento só existe depois do setHtml assentar.
@@ -3725,6 +3734,45 @@ QString HelpPanel::decorate(const QString& id, const QString& html, QStringList*
     return head + out;
 }
 
+// Leitor de tela (21/12/2026): cada print da Ajuda é um link com a legenda
+// "Clique para expandir", e era só isso que o leitor falava, 95 vezes, sem
+// dizer do que era a imagem. Com o leitor ligado, a legenda ganha o passo a
+// que o print pertence ("Imagem: Calendário. Clique para expandir"). Sem
+// leitor, a Ajuda fica como sempre foi.
+QString HelpPanel::describeShots(const QString& html, const QString& topicTitle)
+{
+    static const QRegularExpression re(
+        QStringLiteral("<a name=\"step-\\d+\"></a><span[^>]*>\\d+</span>&nbsp;&nbsp;<span[^>]*>([^<]*)</span>"
+                       "|(<a href='zoom:[^']*'[^>]*>)(.*?)(</a>)"),
+        QRegularExpression::DotMatchesEverythingOption);
+    static const QRegularExpression caption(QStringLiteral("<span([^>]*)>([^<]*)</span>\\s*$"));
+    QString out;
+    QString where = topicTitle;
+    int last = 0;
+    auto it = re.globalMatch(html);
+    while (it.hasNext()) {
+        const auto m = it.next();
+        out += html.mid(last, m.capturedStart() - last);
+        last = m.capturedEnd();
+        if (!m.captured(1).isNull() && m.captured(2).isNull()) {   // um passo novo
+            where = m.captured(1).trimmed();
+            out += m.captured(0);
+            continue;
+        }
+        QString inner = m.captured(3);
+        const QString said = tr("Imagem: %1.").arg(where);
+        const auto c = caption.match(inner);
+        if (c.hasMatch())
+            inner.replace(c.capturedStart(), c.capturedLength(),
+                          QStringLiteral("<span%1>%2 %3</span>").arg(c.captured(1), said, c.captured(2)));
+        else
+            inner += QStringLiteral("<br>") + said;
+        out += m.captured(2) + inner + m.captured(4);
+    }
+    out += html.mid(last);
+    return out;
+}
+
 void HelpPanel::updateContent()
 {
     if (!m_content) return;
@@ -3749,6 +3797,7 @@ void HelpPanel::updateContent()
                 .arg(prev.isEmpty() ? QStringLiteral("<td width=\"50%\"></td>") : link(prev, tr("‹ ANTERIOR"), false),
                      link(next, tr("PRÓXIMO ›"), true));
 
+    if (A11y::screenReaderOn()) html = describeShots(html, labelOf(m_selectedId));
     m_content->setHtml(html);
     m_content->verticalScrollBar()->setValue(0);
     rebuildToc(steps);
@@ -3882,6 +3931,7 @@ void HelpPanel::openTopic(const QString& id)
     show();
     raise();
     activateWindow();
+    focusForReader();
 }
 
 void HelpPanel::openNear(const QRect& anchorGlobal, Qt::Edge barSide)
@@ -3907,6 +3957,19 @@ void HelpPanel::openNear(const QRect& anchorGlobal, Qt::Edge barSide)
     show();
     raise();
     activateWindow();
+    focusForReader();
+}
+
+// Com leitor de tela, a Ajuda abre com o foco na lista de tópicos (o leitor
+// diz o tópico aberto), e não no primeiro botão do trilho, a vários Tabs dela.
+void HelpPanel::focusForReader()
+{
+    if (!A11y::screenReaderOn() || !m_list) return;
+    QWidget* target = m_searchMode && m_searchEdit && m_searchEdit->isVisible() ? static_cast<QWidget*>(m_searchEdit)
+                                                                                : static_cast<QWidget*>(m_list);
+    QTimer::singleShot(0, this, [target = QPointer<QWidget>(target)]() {
+        if (target && target->isVisible()) target->setFocus(Qt::TabFocusReason);
+    });
 }
 
 void HelpPanel::hideEvent(QHideEvent* e)
