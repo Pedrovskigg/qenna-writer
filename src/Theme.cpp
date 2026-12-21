@@ -21726,7 +21726,10 @@ void Manager::loadBundled()
         for (const MiraTheme& x : std::as_const(m_themes))
             if (x.id == QLatin1String("grace-dark")) { t = x; break; }
         t.id = ScriptTheme::kBedsideId;
-        t.name = QStringLiteral("Luz de cabeceira");
+        // 20/12/2026: o Pe batizou de Night Session E Light Session ao mesmo tempo: no painel de Temas a
+        // primeira letra pisca como lâmpada falhando e troca N ↔ L (ThemesPanel, bedsideFlicker). Onde o
+        // nome é texto parado, fica Night Session. O id continua luz-de-cabeceira (os ajustes salvos dependem dele).
+        t.name = QStringLiteral("Night Session");
         t.bundled = true;
         t.editorBackground = QStringLiteral("#eee7d8");
         t.editorTextColor = QStringLiteral("#2b2219");
@@ -22974,8 +22977,9 @@ QJsonObject restOverrides(const ScriptTheme::Chrome& c)
     const bool light = c.paper.lightness() >= 128;
     QColor app, panel, text, bright, muted, accent, danger;
     if (light) {
-        app = QColor(QStringLiteral("#d6d5d1"));
-        panel = QColor(QStringLiteral("#eeedea"));
+        // um degrau abaixo do quase branco (20/12, o Pe: "branco demais, dá uma nerfadinha, só um pouco")
+        app = QColor(QStringLiteral("#cac8c3"));
+        panel = QColor(QStringLiteral("#e2e0db"));
         text = QColor(QStringLiteral("#23211e"));
         bright = QColor(QStringLiteral("#0d0c0b"));
         muted = QColor(QStringLiteral("#6c6a65"));
@@ -23007,24 +23011,33 @@ QJsonObject restOverrides(const ScriptTheme::Chrome& c)
     o["borderStrong"] = rgba(line, light ? 0.28 : 0.22);
     o["focusBorder"] = rgba(line, 0.40);
     o["selectionRing"] = bright.name();
-    o["inputBackground"] = light ? QStringLiteral("rgba(255,255,255,0.60)") : QStringLiteral("rgba(0,0,0,0.24)");
+    o["inputBackground"] = light ? QStringLiteral("rgba(255,255,255,0.42)") : QStringLiteral("rgba(0,0,0,0.24)");
     o["disabledText"] = rgba(line, 0.32);
     o["accentDanger"] = danger.name();
     o["accentDangerSoft"] = rgba(danger, 0.14);
     o["accentDangerBorderSoft"] = rgba(danger, 0.5);
     o["panelOpacity"] = 100;
     o["panelBlur"] = 0;
+    if (light) {
+        // as barras no cinza do fundo, não no do painel: em volta da janela de Temas (que é do fundo)
+        // a barra de cima ficava um degrau mais branca (20/12, o Pe: "joga nas barras também")
+        for (const QString& k : { Theme::PanelKey::TopToolbar, Theme::PanelKey::LeftBar, Theme::PanelKey::RightBar, Theme::PanelKey::Counter })
+            o[QStringLiteral("panel:") + k] = app.name();
+    }
     return o;
 }
 
 QJsonValue chromeRead(const MiraTheme& t, const QString& key)
 {
+    // "panel:<chave>" = a cor própria de um painel (as barras da casca de fora)
+    if (key.startsWith(QLatin1String("panel:"))) return t.panelColors.value(key.mid(6)).background;
     for (const auto& f : kChromeStr) if (key == QLatin1String(f.key)) return t.*(f.m);
     for (const auto& f : kChromeInt) if (key == QLatin1String(f.key)) return t.*(f.m);
     return {};
 }
 void chromeWrite(MiraTheme& t, const QString& key, const QJsonValue& v)
 {
+    if (key.startsWith(QLatin1String("panel:"))) { t.panelColors[key.mid(6)].background = v.toString(); return; }
     for (const auto& f : kChromeStr) if (key == QLatin1String(f.key)) { t.*(f.m) = v.toString(); return; }
     for (const auto& f : kChromeInt) if (key == QLatin1String(f.key)) { t.*(f.m) = v.toInt(); return; }
 }

@@ -139,12 +139,46 @@ bool isSpecial(const Theme::MiraTheme& t)
 int specialNumber(const QString& id) { return id == Typist::kThemeId ? 1 : id == ScriptTheme::kBedsideId ? 2 : 0; }
 const QColor kSpecialGold(201, 162, 74);
 const QColor kSpecialGoldLight(241, 212, 138);
+// O dourado foi pensado pra fundo escuro; no painel claro (a casca de fora do Night Session na
+// folha creme, os temas claros) ele sumia: "amarelo + branco = difícil de ler" (o Pe, 20/12/2026).
+// Com fundo claro, o texto e o filete viram um dourado antigo fundo.
+bool specialOnLight()
+{
+    QColor bg(Theme::panelBackground());
+    if (!bg.isValid()) bg = QColor(Theme::appBackground());
+    return bg.isValid() && bg.lightness() >= 150;
+}
+QColor specialGoldText() { return specialOnLight() ? QColor(118, 86, 18) : kSpecialGoldLight; }
+QColor specialGoldLine() { return specialOnLight() ? QColor(150, 112, 34) : kSpecialGold; }
 QFont specialTitleFont(const Theme::MiraTheme& t, int pxSize)
 {
     QFont f(t.docHeaderFont.isEmpty() ? QStringLiteral("Special Elite") : t.docHeaderFont);
     f.setPixelSize(pxSize);
     return f;
 }
+
+// Night Session e Light Session ao mesmo tempo (20/12/2026, ideia do Pe): a primeira letra fica
+// acesa uns 3 s, falha como lâmpada com mau contato e volta trocada, N ↔ L. Ciclo de 8 s.
+struct NameFlicker { QChar letter; qreal alpha; };
+NameFlicker bedsideFlicker()
+{
+    constexpr int kHold = 3400, kBlink = 600, kCycle = 2 * (kHold + kBlink);
+    // o mau contato: (ms dentro do pisca, brilho); a letra troca no escuro, aos 390 ms
+    static const struct { int at; qreal a; } kSteps[] = {
+        { 0, 1.0 }, { 60, 0.18 }, { 120, 0.95 }, { 190, 0.08 }, { 300, 0.75 }, { 360, 0.04 }, { 470, 0.04 }, { 600, 1.0 } };
+    const int t = int(QDateTime::currentMSecsSinceEpoch() % kCycle);
+    const bool secondHalf = t >= kHold + kBlink;
+    const int u = secondHalf ? t - (kHold + kBlink) : t;
+    const QChar from = secondHalf ? QLatin1Char('L') : QLatin1Char('N');
+    const QChar to = secondHalf ? QLatin1Char('N') : QLatin1Char('L');
+    if (u < kHold) return { from, 1.0 };
+    const int b = u - kHold;
+    qreal a = 1.0;
+    for (size_t i = 0; i + 1 < std::size(kSteps); ++i)
+        if (b >= kSteps[i].at && b < kSteps[i + 1].at) { a = kSteps[i].a; if (i == 6) a = 0.04 + 0.96 * (b - 470) / 130.0; break; }
+    return { b < 390 ? from : to, a };
+}
+bool isBedsideTheme(const QString& id) { return id == ScriptTheme::kBedsideId; }
 
 // O adorno embaixo do nome de um Theme Especial: filete dourado com losangos
 // nas pontas e "Tema especial nº 1" no meio, como o decalque da máquina.
@@ -166,20 +200,20 @@ protected:
         const QFontMetricsF fm(f);
         const double cy = height() / 2.0, tw = fm.horizontalAdvance(text), x0 = 4, x1 = width() - 4;
         const double tl = (width() - tw) / 2 - 10, tr = (width() + tw) / 2 + 10;
-        QColor line = kSpecialGold;
+        QColor line = specialGoldLine();
         line.setAlphaF(0.75);
         p.setPen(QPen(line, 1));
         p.drawLine(QPointF(x0 + 8, cy), QPointF(tl, cy));
         p.drawLine(QPointF(tr, cy), QPointF(x1 - 8, cy));
         p.setPen(Qt::NoPen);
-        p.setBrush(kSpecialGold);
+        p.setBrush(specialGoldLine());
         for (double x : { x0 + 4, x1 - 4 }) {
             QPolygonF d;
             d << QPointF(x, cy - 4) << QPointF(x + 4, cy) << QPointF(x, cy + 4) << QPointF(x - 4, cy);
             p.drawPolygon(d);
         }
         p.setFont(f);
-        p.setPen(kSpecialGoldLight);
+        p.setPen(specialGoldText());
         p.drawText(QRectF(0, 0, width(), height()), Qt::AlignCenter, text);
     }
 private:
@@ -488,10 +522,25 @@ protected:
             const bool special = isSpecial(t);
             const QFont nf = special ? specialTitleFont(t, 13) : px(11, sel ? QFont::DemiBold : QFont::Normal);
             p.setFont(nf);
-            if (special) p.setPen((hover || sel) ? kSpecialGoldLight : kSpecialGold);
+            if (special) p.setPen((hover || sel) ? specialGoldText() : specialGoldLine());
             else p.setPen((hover || sel) ? c(Theme::textBright()) : c(Theme::textMuted()));
-            p.drawText(nr, Qt::AlignLeft | Qt::AlignVCenter,
-                       QFontMetricsF(nf).elidedText(name, Qt::ElideRight, nr.width()));
+            if (isBedsideTheme(t.id) && name.size() > 1) {
+                // a primeira letra pisca entre N e L (Night/Light Session)
+                const NameFlicker fl = bedsideFlicker();
+                const QFontMetricsF fm(nf);
+                const QColor ink = p.pen().color();
+                QColor lit = ink;
+                lit.setAlphaF(ink.alphaF() * fl.alpha);
+                const qreal lw = qMax(fm.horizontalAdvance(QLatin1Char('N')), fm.horizontalAdvance(QLatin1Char('L')));
+                p.setPen(lit);
+                p.drawText(QRectF(nr.left(), nr.top(), lw, nr.height()), Qt::AlignLeft | Qt::AlignVCenter, QString(fl.letter));
+                p.setPen(ink);
+                const QRectF rest(nr.left() + fm.horizontalAdvance(QLatin1Char('N')), nr.top(), nr.width() - lw, nr.height());
+                p.drawText(rest, Qt::AlignLeft | Qt::AlignVCenter, fm.elidedText(name.mid(1), Qt::ElideRight, rest.width()));
+            } else {
+                p.drawText(nr, Qt::AlignLeft | Qt::AlignVCenter,
+                           QFontMetricsF(nf).elidedText(name, Qt::ElideRight, nr.width()));
+            }
         }
     }
 
@@ -1139,9 +1188,39 @@ ThemesPanel::ThemesPanel(QWidget* parent)
     refreshAutoSwitchUi();
 }
 
+// O pisca do Night Session: o título (se é ele que está à mostra) e o cartão na grade. Só roda com o
+// painel aberto; para sozinho quando ele some.
+void ThemesPanel::tickFlicker()
+{
+    if (!m_flickerTimer) {
+        m_flickerTimer = new QTimer(this);
+        m_flickerTimer->setInterval(40);
+        connect(m_flickerTimer, &QTimer::timeout, this, &ThemesPanel::tickFlicker);
+    }
+    if (!isVisible()) { m_flickerTimer->stop(); return; }
+    if (!m_flickerTimer->isActive()) m_flickerTimer->start();
+    const NameFlicker fl = bedsideFlicker();
+    if (m_nameLabel && isBedsideTheme(shownId())) {
+        const Theme::MiraTheme* t = themeById(shownId());
+        if (t && t->name.size() > 1) {
+            QColor gold = specialGoldText();
+            const QString rest = t->name.mid(1).toHtmlEscaped();
+            m_nameLabel->setTextFormat(Qt::RichText);
+            m_nameLabel->setText(QStringLiteral("<span style=\"color: rgba(%1,%2,%3,%4)\">%5</span>%6")
+                .arg(gold.red()).arg(gold.green()).arg(gold.blue()).arg(QString::number(fl.alpha, 'f', 2))
+                .arg(QString(fl.letter), rest));
+        }
+    }
+    if (m_grid) {
+        const QRect r = m_grid->itemRect(QString(ScriptTheme::kBedsideId));
+        if (!r.isEmpty()) m_grid->update(r.adjusted(-4, -6, 4, 30));
+    }
+}
+
 void ThemesPanel::showEvent(QShowEvent* event)
 {
     QDialog::showEvent(event);
+    tickFlicker();
     refreshAnim();
     if (m_scrolledToCurrent) return;
     m_scrolledToCurrent = true;
@@ -1841,7 +1920,9 @@ void ThemesPanel::refreshSide()
     m_zoomNames->setText(QStringLiteral("%1 <span style='color:%3'>|</span> %2")
                              .arg(cur.name.toHtmlEscaped(), shown->name.toHtmlEscaped(), Theme::subtleBorder()));
 
+    m_nameLabel->setTextFormat(Qt::PlainText);
     m_nameLabel->setText(shown->name);
+    tickFlicker();   // Night Session: a letra que pisca já entra certa
     // Theme Especial: o nome na fonte do tema, dourado, com o adorno embaixo.
     {
         const bool special = isSpecial(*shown);
@@ -1849,7 +1930,7 @@ void ThemesPanel::refreshSide()
         nf.setPixelSize(19);
         nf.setWeight(QFont::DemiBold);
         m_nameLabel->setFont(special ? specialTitleFont(*shown, 24) : nf);
-        m_nameLabel->setStyleSheet(special ? QStringLiteral("color: %1;").arg(kSpecialGoldLight.name()) : QString());
+        m_nameLabel->setStyleSheet(special ? QStringLiteral("color: %1;").arg(specialGoldText().name()) : QString());
         static_cast<SpecialOrnament*>(m_specialOrnament)->setNumber(specialNumber(shown->id));
         m_specialOrnament->setVisible(special);
     }

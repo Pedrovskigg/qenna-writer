@@ -50,7 +50,7 @@ function folhaOf(s) { return FOLHAS[(s && s.folha) || "creme"] || FOLHAS.creme; 
 const SIDES = { esquerda: "", direita: "" };
 
 Qenna.theme({
-  settingsTitle: L5("Luz de cabeceira", "Bedside light", "Luz de cabecera", "Luce da comodino", "Lampe de chevet"),
+  settingsTitle: "Night Session",   // o nome do tema (20/12, o Pe: Night Session e Light Session; a letra pisca no painel de Temas)
   keySounds: false,
   still: true,        // a mesa é parada: o app não repinta ela a cada quadro
   quietFront: true,   // a frente só repinta quando a luz muda (tecla não repinta o editor inteiro)

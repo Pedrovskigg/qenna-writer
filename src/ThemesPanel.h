@@ -142,6 +142,9 @@ private:
     QList<QPushButton*> m_sceneTabs;
     ThemesPanelDetail::ComparePreview* m_preview = nullptr;
     QLabel* m_nameLabel = nullptr;
+    // A primeira letra do Night Session pisca e vira L (20/12/2026): o relógio do pisca
+    class QTimer* m_flickerTimer = nullptr;
+    void tickFlicker();
     QWidget* m_specialOrnament = nullptr;   // adorno dos Themes Especiais
     QToolButton* m_favButton = nullptr;
     QLabel* m_recBadge = nullptr;
