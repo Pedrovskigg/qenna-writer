@@ -359,12 +359,15 @@ DrawerListPanel::DrawerListPanel(ProjectModel* model, QWidget* parent)
     connect(m_searchBtn, &QToolButton::toggled, this, &DrawerListPanel::setSearchActive);
     headerLayout->addWidget(m_searchBtn);
 
-    m_moreBtn = makeMiniBtn(QStringLiteral("⋯"), tr("Estilo, exibição, ordem e ferramentas"));
+    // Ícones de verdade (eram "⋯" e "📌" em texto, que a fonte desenhava como
+    // pontinhos). O de exibição é o mesmo layout.svg do Manuscrito, da
+    // Referência e do Pensário; a cor entra em refreshHeaderIcons().
+    m_moreBtn = makeMiniBtn(QString(), tr("Estilo, exibição, ordem e ferramentas"));
     m_moreBtn->setFixedWidth(28);
     connect(m_moreBtn, &QToolButton::clicked, this, &DrawerListPanel::showMoreMenu);
     headerLayout->addWidget(m_moreBtn);
 
-    m_pinBtn = makeMiniBtn(QStringLiteral("📌"), tr("Fixar painel"), /*checkable=*/true);
+    m_pinBtn = makeMiniBtn(QString(), tr("Fixar painel"), /*checkable=*/true);
     m_pinBtn->setFixedWidth(28);
     connect(m_pinBtn, &QToolButton::toggled, this, [this](bool on) {
         m_pinned = on;
@@ -385,6 +388,7 @@ DrawerListPanel::DrawerListPanel(ProjectModel* model, QWidget* parent)
 
     root->addWidget(header);
     m_header = header;
+    refreshHeaderIcons();
 
     // ---- "Nesta cena" (LeftBar que lê a cena): escondida até ter o que mostrar ----
     m_sceneStrip = new QWidget(this);
@@ -600,9 +604,24 @@ void DrawerListPanel::setSceneHighlight(const QString& heading, const QList<QPai
     m_sceneStrip->show();
 }
 
+void DrawerListPanel::refreshHeaderIcons() {
+    const QColor ic(Theme::textMuted());
+    const QColor ih(Theme::textBright());
+    if (m_searchBtn)
+        m_searchBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/search.svg"),
+                                                        QColor(Theme::textPrimary()), ih, ih, QSize(13, 13)));
+    if (m_moreBtn)
+        m_moreBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/layout.svg"), ic, ih, ih, QSize(15, 15)));
+    // Fixado, o alfinete acende na cor de destaque do tema.
+    if (m_pinBtn)
+        m_pinBtn->setIcon(IconUtils::loadToolbarIcon(QStringLiteral(":/icons/elements/pin.svg"), ic, ih,
+                                                     QColor(Theme::accentDefault()), QSize(15, 15)));
+}
+
 void DrawerListPanel::applyTheme() {
     setStyleSheet(Theme::panelQss(QStringLiteral("drawerListPanel"), Theme::PanelKey::Drawers));
     applyHeaderLook();
+    refreshHeaderIcons();
     // Os elementos internos (header, cards, chips, action bar) são reconstruídos
     // ao reabrir o painel — basta reaplicar a base do painel pro background/border
     // novo aparecerem imediatamente.

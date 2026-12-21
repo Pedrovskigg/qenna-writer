@@ -210,6 +210,7 @@ private:
     QWidget* m_header = nullptr;
     bool m_headerTint = false;
     void applyHeaderLook();
+    void refreshHeaderIcons();
     QWidget* m_sceneStrip = nullptr;
     class QLayout* m_sceneStripLayout = nullptr;
     QVBoxLayout* m_listLayout;
