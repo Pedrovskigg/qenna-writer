@@ -2826,6 +2826,13 @@ void MainWindow::setupEditor()
         const qint64 intervalMs = qint64(s.intervalMinutes) * 60'000;
         const qint64 lastBackup = BackupService::lastBackupAt(projectRoot);
         if (now - lastBackup < intervalMs) return;
+        // Nada mudou desde o último: não empilha zip igual (com backup de 20 em
+        // 20 minutos, o projeto parado lotaria a pasta). Olha de novo em 5 min.
+        if (now < m_backupNextCheckAt) return;
+        if (!BackupService::changedSince(projectRoot, s.folder, lastBackup)) {
+            m_backupNextCheckAt = now + 5 * 60'000;
+            return;
+        }
 
         if (s.mode == BackupService::Mode::Automatic) {
             startBackup(/*automatic=*/true);
@@ -6693,6 +6700,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     }
 
     if (!projectSaver->hasDirtyContent() && !projectSaver->isSaving()) {
+        if (backupBeforeClose(event)) return;
         QMainWindow::closeEvent(event);
         return;
     }
@@ -6707,6 +6715,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
             return;
         }
     }
+    if (backupBeforeClose(event)) return;
     QMainWindow::closeEvent(event);
 }
 
@@ -8729,7 +8738,7 @@ void MainWindow::positionReminderToast()
         m_backupToast->move(r.right() - m_backupToast->width() - margin, bottom - m_backupToast->height());
 }
 
-void MainWindow::startBackup(bool automatic)
+void MainWindow::startBackup(bool automatic, bool closing)
 {
     if (m_backupJob || projectRoot.isEmpty()) return;
 
@@ -8737,28 +8746,32 @@ void MainWindow::startBackup(bool automatic)
     m_backupJob = job;
     refreshBackupStatusLabel();
 
-    // Automático repetindo depois de já ter avisado da falha: tenta em silêncio.
+    // O automático roda em segundo plano (21/12/2026, com os intervalos de 20
+    // minutos): sem aviso de "fazendo" nem de "pronto". Só a falha aparece, e uma
+    // vez por sessão; repetindo depois disso, tenta em silêncio.
+    const bool silent = automatic;
     const bool quiet = automatic && m_backupFailWarnedThisSession;
 
-    connect(job, &BackupService::Job::progress, this, [this, quiet](int percent, int done, int total) {
-        if (quiet || !m_backupToast) return;
+    connect(job, &BackupService::Job::progress, this, [this, silent](int percent, int done, int total) {
+        if (silent || !m_backupToast) return;
         m_backupToastBody->setText(tr("%1 de %2 arquivos · %3%").arg(done).arg(total).arg(percent));
         m_backupToastBar->setValue(percent);
     });
     connect(job, &BackupService::Job::finished, this,
-            [this, job, automatic, quiet](bool ok, const QString& zipPath, const QString& error) {
+            [this, job, automatic, quiet, closing](bool ok, const QString& zipPath, const QString& error) {
         m_backupJob = nullptr;
         job->deleteLater();
         refreshBackupStatusLabel();
 
+        if (closing) { finishCloseBackup(ok, zipPath, error); return; }
+
         const QString saved = tr("Projeto salvo em:\n%1").arg(zipPath);
         if (ok && automatic) {
             m_backupFailWarnedThisSession = false;
-            showBackupToast(tr("Backup automático"), saved, BackupToastState::Done);
         } else if (ok) {
             showBackupToast(tr("Backup concluído"), saved, BackupToastState::Done);
         } else if (error.isEmpty() || quiet) {
-            if (m_backupToast) m_backupToast->hide();
+            if (m_backupToast && !automatic) m_backupToast->hide();
         } else if (!zipPath.isEmpty()) {
             // Arquivo que não deu pra ler: cópia parcial guardada como "(incompleto)".
             if (automatic) m_backupFailWarnedThisSession = true;
@@ -8771,8 +8784,47 @@ void MainWindow::startBackup(bool automatic)
         }
     });
 
-    if (!quiet) showBackupToast(tr("Fazendo backup…"), tr("Preparando os arquivos"), BackupToastState::Working);
+    if (closing)
+        showBackupToast(tr("Fazendo backup antes de fechar…"), tr("Preparando os arquivos"), BackupToastState::Working);
+    else if (!silent)
+        showBackupToast(tr("Fazendo backup…"), tr("Preparando os arquivos"), BackupToastState::Working);
     job->start();
+}
+
+// Backup ao fechar o Qenna (21/12/2026, pedido do Pe; o Mira 1 fazia). Chamado
+// no closeEvent depois do salvamento: true = o fechamento ficou esperando o
+// backup (a janela fecha sozinha quando ele acabar).
+bool MainWindow::backupBeforeClose(QCloseEvent* event)
+{
+    if (m_closeBackupDone || projectRoot.isEmpty()) return false;
+    if (m_closeBackupPending) { event->ignore(); return true; }   // já esperando
+    const BackupService::Settings s = BackupService::loadSettings();
+    if (!s.onClose || s.folder.trimmed().isEmpty()) return false;
+    // Nada mudou desde o último backup inteiro: o zip sairia igual, fecha direto.
+    if (!m_backupJob && !BackupService::changedSince(projectRoot, s.folder, BackupService::lastBackupAt(projectRoot)))
+        return false;
+    event->ignore();
+    m_closeBackupPending = true;
+    // Um automático no meio do caminho: para e começa o de fechar, que é o que vale.
+    if (m_backupJob) m_backupJob->cancel();
+    startBackup(/*automatic=*/false, /*closing=*/true);
+    return true;
+}
+
+void MainWindow::finishCloseBackup(bool ok, const QString& zipPath, const QString& error)
+{
+    m_closeBackupPending = false;
+    // Pronto, ou a pessoa clicou em Cancelar no aviso: fecha.
+    const bool cancelled = !ok && error.isEmpty() && zipPath.isEmpty();
+    if (!ok && !cancelled) {
+        if (m_backupToast) m_backupToast->hide();
+        const auto choice = QMessageBox::question(this, tr("Backup ao fechar"),
+            tr("O backup antes de fechar não deu certo:\n\n%1\n\nFechar mesmo assim?").arg(error),
+            QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
+        if (choice != QMessageBox::Yes) return;
+    }
+    m_closeBackupDone = true;
+    QTimer::singleShot(0, this, &QWidget::close);
 }
 
 void MainWindow::showBackupToast(const QString& title, const QString& body, BackupToastState state)

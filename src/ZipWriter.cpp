@@ -44,6 +44,8 @@ constexpr quint16 kDosDate = ((2020 - 1980) << 9) | (1 << 5) | 1;
 
 } // namespace
 
+quint32 ZipWriter::checksum(const QByteArray& data) { return crc32(data); }
+
 void ZipWriter::addFile(const QString& path, const QByteArray& data, bool compress) {
     Entry e;
     e.name = path.toUtf8();

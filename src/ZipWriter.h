@@ -25,6 +25,9 @@ public:
     // Monta e devolve o arquivo .zip completo. Com dispositivo, grava o final
     // nele e devolve vazio.
     QByteArray finish();
+    // O mesmo CRC-32 do zip (o backup guarda o de cada arquivo pra saber depois
+    // se algo mudou de verdade, e não só a data).
+    static quint32 checksum(const QByteArray& data);
 
 private:
     void flushToDevice(const QByteArray& bytes);

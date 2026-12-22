@@ -57,6 +57,7 @@
 #include <QListWidget>
 #include <QTextBrowser>
 #include "HelpPanel.h"
+#include "BackupService.h"
 #include "GanchoFios.h"
 #include "StatsPartitura.h"
 #include "ScreenplayBreakdown.h"
@@ -803,6 +804,29 @@ void runSpellSmoke(const QString &outPath)
     QTimer::singleShot(1500, qApp, [=]() { (*next)(); });
 }
 
+// QENNA_SMOKE_BACKUPUI=<pasta> (21/12/2026): fotografa a seção Backup das Configurações ligada.
+void runBackupUiSmoke(const QString &dir)
+{
+    QTimer::singleShot(4000, qApp, [dir]() {
+        auto *panel = new SettingsPanel(nullptr);
+        panel->resize(900, 760);
+        panel->setBackupMode(1);
+        panel->setBackupFolder(QStringLiteral("D:/Backups do Qenna"));
+        panel->setBackupIntervalMinutes(20);
+        panel->setBackupStatusText(QStringLiteral("Último backup: há 3 minutos"));
+        panel->show();
+        for (QComboBox *c : panel->findChildren<QComboBox *>())
+            if (c->findData(50) >= 0 && c->itemText(0) == QCoreApplication::translate("SettingsPanel", "Todos")) c->setCurrentIndex(c->findData(10));
+        for (QAbstractButton *b : panel->findChildren<QAbstractButton *>())
+            if (b->text().trimmed() == QCoreApplication::translate("SettingsPanel", "Backup")) { b->click(); break; }
+        QTimer::singleShot(1200, qApp, [dir, panel]() {
+            QDir().mkpath(dir);
+            panel->grab().save(dir + QStringLiteral("/backup-ui.png"));
+            qApp->quit();
+        });
+    });
+}
+
 // QENNA_SMOKE_SPELLUI=<pasta>: abre as Configurações e fotografa a lista de idiomas do corretor aberta.
 void runSpellUiSmoke(const QString &dir)
 {
@@ -831,6 +855,68 @@ void runSpellUiSmoke(const QString &dir)
                 });
             });
         });
+    });
+}
+
+// QENNA_SMOKE_BACKUP=<pasta> (21/12/2026): com um projeto que abre sozinho, liga o backup automático
+// de 20 min (sem backup anterior, ele vence na hora) e o "ao fechar", espera o automático rodar em
+// segundo plano (o aviso não pode aparecer), mexe num arquivo e fecha a janela: o backup de fechar
+// tem que sair e o app fechar sozinho. Escreve backup.txt na pasta.
+void runBackupSmoke(const QString &dir)
+{
+    QDir().mkpath(dir + QStringLiteral("/destino"));
+    auto log = [dir](const QString &line) {
+        QFile f(dir + QStringLiteral("/backup.txt"));
+        if (f.open(QIODevice::Append | QIODevice::Text)) QTextStream(&f) << line << Qt::endl;
+    };
+    BackupService::Settings bs;
+    bs.mode = BackupService::Mode::Automatic;
+    bs.folder = dir + QStringLiteral("/destino");
+    bs.intervalMinutes = 20;
+    bs.onClose = true;
+    bs.keep = qEnvironmentVariableIntValue("QENNA_SMOKE_BACKUP_KEEP");
+    BackupService::saveSettings(bs);
+    const bool touch = !qEnvironmentVariableIsSet("QENNA_SMOKE_BACKUP_NOTOUCH");
+    const int wait = qEnvironmentVariableIsSet("QENNA_SMOKE_BACKUP_WAIT") ? qEnvironmentVariableIntValue("QENNA_SMOKE_BACKUP_WAIT") : 95000;
+    auto zips = [dir]() { return QDir(dir + QStringLiteral("/destino")).entryList({ QStringLiteral("*.zip") }, QDir::Files); };
+    auto toastShown = []() {
+        for (QWidget *w : QApplication::topLevelWidgets())
+            if (auto *t = w->findChild<QFrame *>(QStringLiteral("backupToast"))) if (t->isVisible()) return true;
+        return false;
+    };
+    // o relógio do backup olha a cada 60 s: aos 30 s e aos 62-90 s, o aviso não pode ter aparecido
+    auto sawToast = std::make_shared<bool>(false);
+    auto *watch = new QTimer(qApp);
+    QObject::connect(watch, &QTimer::timeout, qApp, [toastShown, sawToast]() { if (toastShown()) *sawToast = true; });
+    watch->start(100);
+    QTimer::singleShot(wait, qApp, [dir, log, zips, sawToast, watch, touch]() {
+        watch->stop();
+        log(QStringLiteral("automatico: %1 zip(s), aviso apareceu: %2").arg(zips().size()).arg(*sawToast ? QStringLiteral("SIM") : QStringLiteral("nao")));
+        QWidget *mw = nullptr;
+        for (QWidget *w : QApplication::topLevelWidgets()) if (w->isVisible() && w->inherits("MainWindow")) mw = w;
+        if (!mw) { log(QStringLiteral("janela NAO achada")); qApp->quit(); return; }
+        // nada mudou: fechar agora nao deveria fazer outro backup. Mexe num arquivo pra ele fazer.
+        const QString proj = QSettings().value(QStringLiteral("autoOpenProject")).toString();
+        QFile mark(proj + QStringLiteral("/smoke-backup-mexeu.txt"));
+        if (touch && mark.open(QIODevice::WriteOnly)) { mark.write(QDateTime::currentDateTime().toString(Qt::ISODateWithMs).toUtf8()); mark.close(); }
+        log(touch ? QStringLiteral("mexi num arquivo, fechando a janela") : QStringLiteral("sem mexer em nada, fechando a janela"));
+        auto *clock = new QElapsedTimer;
+        clock->start();
+        QObject::connect(qApp, &QCoreApplication::aboutToQuit, [log, clock]() {
+            log(QStringLiteral("fechou %1 ms depois do clique").arg(clock->elapsed()));
+        });
+        QObject::connect(qApp, &QCoreApplication::aboutToQuit, [log, zips]() {
+            log(QStringLiteral("app fechou: %1 zip(s): %2").arg(zips().size()).arg(zips().join(QStringLiteral(" | "))));
+        });
+        QMetaObject::invokeMethod(mw, "close", Qt::QueuedConnection);
+        QTimer::singleShot(1500, qApp, [log]() {
+            for (QWidget *w : QApplication::topLevelWidgets())
+                if (auto *t = w->findChild<QFrame *>(QStringLiteral("backupToast"))) if (t->isVisible()) {
+                    const auto labels = t->findChildren<QLabel *>();
+                    log(QStringLiteral("durante o fechamento, aviso: %1").arg(labels.isEmpty() ? QString() : labels.first()->text()));
+                }
+        });
+        QTimer::singleShot(60000, qApp, [log]() { log(QStringLiteral("TEMPO ESGOTADO: o app nao fechou")); qApp->quit(); });
     });
 }
 
@@ -1551,6 +1637,8 @@ int main(int argc, char *argv[])
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELLUI")) runSpellUiSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELLUI"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SPELL")) runSpellSmoke(qEnvironmentVariable("QENNA_SMOKE_SPELL"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_STATS")) runStatsSmoke(qEnvironmentVariable("QENNA_SMOKE_STATS"));
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_BACKUP")) runBackupSmoke(qEnvironmentVariable("QENNA_SMOKE_BACKUP"));
+    if (qEnvironmentVariableIsSet("QENNA_SMOKE_BACKUPUI")) runBackupUiSmoke(qEnvironmentVariable("QENNA_SMOKE_BACKUPUI"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_CVD")) runCvdSmoke(qEnvironmentVariable("QENNA_SMOKE_CVD"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_SCENEBTN")) runSceneBtnSmoke(qEnvironmentVariable("QENNA_SMOKE_SCENEBTN"));
     if (qEnvironmentVariableIsSet("QENNA_SMOKE_CLOSEPROJ"))

@@ -211,6 +211,9 @@ private:
     QPushButton* m_backupRunBtn        = nullptr;
     QLabel*      m_backupStatusLabel   = nullptr;
     QWidget*     m_backupIntervalRow   = nullptr;
+    QCheckBox*   m_backupOnCloseCheck  = nullptr;
+    QComboBox*   m_backupKeepCombo     = nullptr;
+    QWidget*     m_backupKeepRow       = nullptr;
     bool m_blockSignals = false;
     bool m_blockLayoutSignals = false;
 };

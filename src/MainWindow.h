@@ -778,7 +778,12 @@ private:
     // a cada 60s do m_reminderPollTimer, checando se já passou do intervalo
     // configurado desde o último backup/lembrete do projeto aberto agora.
     enum class BackupToastState { Working, Done, Failed };
-    void startBackup(bool automatic);
+    void startBackup(bool automatic, bool closing = false);
+    bool backupBeforeClose(QCloseEvent* event);
+    void finishCloseBackup(bool ok, const QString& zipPath, const QString& error);
+    bool m_closeBackupPending = false;   // o X foi clicado e o backup de fechar está rodando
+    bool m_closeBackupDone = false;      // já fez (ou a pessoa desistiu): o próximo close fecha
+    qint64 m_backupNextCheckAt = 0;      // projeto parado: só olha de novo depois disto
     void showBackupToast(const QString& title, const QString& body, BackupToastState state);
     QPointer<BackupService::Job> m_backupJob;
     QFrame *m_backupToast = nullptr;

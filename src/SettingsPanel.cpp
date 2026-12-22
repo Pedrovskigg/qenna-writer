@@ -1,4 +1,5 @@
 #include "SettingsPanel.h"
+#include "BackupService.h"
 #include "ColorVision.h"
 
 #include "AiGate.h"
@@ -1128,7 +1129,9 @@ SettingsPanel::SettingsPanel(QWidget* parent)
 
     // ================= Backup =================
     const QString backupHint = tr("Zipa a pasta inteira do projeto (manuscritos, fichas, lousas, tudo) "
-                                  "periodicamente. Escolha uma pasta de destino FORA da pasta do "
+                                  "de tempos em tempos, em segundo plano, e/ou toda vez que você fecha o Qenna. "
+                                  "Se nada mudou desde o último backup, ele não faz outro igual. "
+                                  "Escolha uma pasta de destino FORA da pasta do "
                                   "projeto e, se possível, fora de Documentos — outro disco, pendrive "
                                   "ou uma pasta sincronizada na nuvem protegem de verdade contra "
                                   "perder o projeto e o backup juntos.");
@@ -1152,6 +1155,13 @@ SettingsPanel::SettingsPanel(QWidget* parent)
     addRow(Backup, tr("Pasta de destino"), tr("Fora da pasta do projeto."), folderBox, backupHint);
 
     m_backupIntervalCombo = new QComboBox(this);
+    m_backupIntervalCombo->addItem(tr("20 minutos"), 20);
+    m_backupIntervalCombo->addItem(tr("40 minutos"), 40);
+    m_backupIntervalCombo->addItem(tr("1 hora"), 60);
+    m_backupIntervalCombo->addItem(tr("2 horas"), 120);
+    m_backupIntervalCombo->addItem(tr("4 horas"), 240);
+    m_backupIntervalCombo->addItem(tr("8 horas"), 480);
+    m_backupIntervalCombo->addItem(tr("12 horas"), 720);
     m_backupIntervalCombo->addItem(tr("1 dia"), 1440);
     m_backupIntervalCombo->addItem(tr("2 dias"), 2880);
     m_backupIntervalCombo->addItem(tr("3 dias"), 4320);
@@ -1161,6 +1171,37 @@ SettingsPanel::SettingsPanel(QWidget* parent)
     m_backupIntervalCombo->addItem(tr("7 dias"), 10080);
     m_backupIntervalCombo->setFixedWidth(120);
     m_backupIntervalRow = addRow(Backup, tr("A cada"), QString(), m_backupIntervalCombo, backupHint);
+
+    {
+        const BackupService::Settings bs = BackupService::loadSettings();
+        m_backupOnCloseCheck = new ToggleSwitch(this);
+        m_backupOnCloseCheck->setChecked(bs.onClose);
+        addRow(Backup, tr("Ao fechar o Qenna"), tr("Faz um backup toda vez que você fecha o app."), m_backupOnCloseCheck,
+               tr("Vale mesmo com o backup automático desligado. A janela espera o backup terminar e fecha "
+                  "sozinha; dá pra cancelar no aviso. Se nada mudou desde o último backup, fecha na hora."));
+        connect(m_backupOnCloseCheck, &QCheckBox::toggled, this, [this](bool on) {
+            BackupService::Settings st = BackupService::loadSettings();
+            st.onClose = on;
+            BackupService::saveSettings(st);
+            applyFilter();   // "Guardar" aparece com ele ligado
+        });
+
+        m_backupKeepCombo = new QComboBox(this);
+        m_backupKeepCombo->addItem(tr("Todos"), 0);
+        for (int n : { 5, 10, 20, 50 }) m_backupKeepCombo->addItem(tr("Os %1 mais novos").arg(n), n);
+        m_backupKeepCombo->setFixedWidth(160);
+        const int ki = m_backupKeepCombo->findData(bs.keep);
+        m_backupKeepCombo->setCurrentIndex(ki >= 0 ? ki : 0);
+        m_backupKeepRow = addRow(Backup, tr("Guardar"), tr("Os mais antigos vão pra Lixeira do computador."), m_backupKeepCombo,
+               tr("Quantos backups de cada projeto ficam na pasta de destino. Os que passarem disso vão pra "
+                  "Lixeira do computador, de onde dá pra recuperar; nada é apagado de vez. Com backup de "
+                  "20 em 20 minutos, vale guardar só os mais novos."));
+        connect(m_backupKeepCombo, qOverload<int>(&QComboBox::currentIndexChanged), this, [this](int idx) {
+            BackupService::Settings st = BackupService::loadSettings();
+            st.keep = m_backupKeepCombo->itemData(idx).toInt();
+            BackupService::saveSettings(st);
+        });
+    }
 
     m_backupRunBtn = new QPushButton(tr("Fazer agora"), this);
     m_backupStatusLabel = new QLabel(this);
@@ -1475,6 +1516,7 @@ void SettingsPanel::applyFilter()
         bool vis = !searching || r.haystack.contains(fq);
         if (r.category == Assistant && AiGate::assistantHidden()) vis = false;
         if (r.widget == m_backupIntervalRow && !backupOn) vis = false;
+        if (r.widget == m_backupKeepRow && !backupOn && !(m_backupOnCloseCheck && m_backupOnCloseCheck->isChecked())) vis = false;
         r.widget->setVisible(vis);
         r.title->setText(searching && vis ? highlighted(r.plainTitle, q) : r.plainTitle.toHtmlEscaped());
         if (!r.sub) ++totals[r.category];
