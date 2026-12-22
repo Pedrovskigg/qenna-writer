@@ -1,6 +1,7 @@
 #pragma once
 
 #include <QFont>
+#include <QHash>
 #include <QList>
 #include <QPointer>
 #include <QWidget>
@@ -11,6 +12,7 @@
 
 class ElementsStore;
 class SheetTemplatesStore;
+class WorldStore;
 class SheetPhoto;
 class QScrollArea;
 class QLabel;
@@ -81,6 +83,15 @@ public:
     // página por baixo, e o índice grudado deixava o texto aparecer através dele e rastro ao rolar.
     void setOpaquePaper(bool on) { m_opaquePaper = on; applyStyle(); }
 
+    // Os artigos do Criador de Mundos dentro da ficha (21/12/2026, a "C" do Lab de 14/12): os extras
+    // do personagem ou objeto ("pers:<id>"/"item:<id>" no WorldStore) vêm depois da ficha, como seções
+    // a mais, com pílulas tracejadas; na forma Abas cada artigo vira uma aba. Fonte única: escrever
+    // aqui grava o mesmo artigo que o Criador mostra. Sem store (a coluna do Criador, que já lista os
+    // artigos ao lado), a ficha fica como sempre foi.
+    void setWorldStore(WorldStore* world);
+    // Grava agora o que foi digitado num artigo (sai da ficha, troca de projeto).
+    void flushArticles();
+
 signals:
     void edited();        // disparado (com debounce) quando algo muda — pede save
     void closeRequested();
@@ -90,6 +101,7 @@ signals:
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
+    void hideEvent(QHideEvent* event) override;
 
 private:
     struct Colors;
@@ -140,6 +152,29 @@ private:
     QList<SheetField> fieldsOfKind(const QString& kind) const;
     QFont contentFont(int px, int weight = QFont::Normal, bool italic = false) const;
 
+    // ---- artigos (ver setWorldStore)
+    struct SheetArticle {
+        QString id;          // id do nó no WorldStore (sem o "w:" do Criador)
+        QString name;
+        QString folder;      // pastas acima, "ASOT › Personagens"; vazio = na raiz
+        bool secret = false;
+        QString html;
+    };
+    QString articleOwner() const;          // "pers:<id>" / "item:<id>"; vazio = sem artigos aqui
+    QList<SheetArticle> sheetArticles() const;
+    QString articlesSignature() const;     // muda quando o Criador mexe nos artigos deste dono
+    QWidget* buildArticlesBlock(bool kicker, bool withHeader);   // cabeçalho + os artigos (Dossiê, Infobox, Revista)
+    QWidget* buildArticlesHeader(bool withPills);
+    QPushButton* buildArticlePill(const SheetArticle& a);
+    QPushButton* buildNewArticleButton(bool pill);
+    QWidget* buildArticle(const SheetArticle& a, bool kicker);
+    void scrollToArticle(const QString& id);
+    void addArticle();
+    void setArticleSecret(const QString& id, bool secret);
+    void trashArticle(const QString& id);
+    void openArticleMenu(const QString& id, const QPoint& globalPos);
+    void syncArticles();
+
     ProjectModel* m_model;
     ElementsStore* m_elements;
     SheetTemplatesStore* m_templates = nullptr;
@@ -188,4 +223,11 @@ private:
     int m_activeMatch = -1;
     bool m_fit = false;
     bool m_opaquePaper = false;
+
+    WorldStore* m_world = nullptr;
+    QString m_articlesSig;                 // o que a tela mostra agora
+    QString m_pendingOwner;                // dono do que ainda não foi gravado
+    QHash<QString, QString> m_pendingArticleHtml, m_pendingArticleName;
+    QTimer* m_articleTimer = nullptr;
+    QString m_focusArticle;                // artigo recém-criado: o título ganha o foco
 };

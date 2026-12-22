@@ -16,6 +16,7 @@
 #include "Theme.h"
 #include "LampChrome.h"
 #include "TimelineTracksTypes.h"
+#include "WorldStore.h"
 
 #include <QAbstractTextDocumentLayout>
 #include <QActionGroup>
@@ -45,7 +46,10 @@
 #include <QVariantAnimation>
 #include <QVBoxLayout>
 #include <QHash>
+#include <QIcon>
+#include <QTextFragment>
 #include <QtMath>
+#include <functional>
 #include <utility>
 
 using Tracks::alpha;
@@ -183,6 +187,49 @@ private:
     QList<QLayoutItem*> m_items;
     int m_spacing;
 };
+
+} // namespace
+
+namespace {
+
+// Cadeado pequeno desenhado (o app não usa emoji como ícone).
+QPixmap lockPixmap(const QColor& color, int px, qreal dpr)
+{
+    QPixmap pm(QSize(px, px) * dpr);
+    pm.setDevicePixelRatio(dpr);
+    pm.fill(Qt::transparent);
+    QPainter p(&pm);
+    p.setRenderHint(QPainter::Antialiasing);
+    const qreal s = px / 16.0;
+    p.scale(s, s);
+    QPen pen(color, 1.5, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin);
+    p.setPen(pen);
+    p.setBrush(Qt::NoBrush);
+    p.drawRoundedRect(QRectF(3.5, 7.0, 9.0, 7.0), 1.6, 1.6);
+    QPainterPath arc;
+    arc.moveTo(5.5, 7.0);
+    arc.lineTo(5.5, 5.0);
+    arc.arcTo(QRectF(5.5, 2.0, 5.0, 5.0), 180, -180);
+    arc.lineTo(10.5, 7.0);
+    p.drawPath(arc);
+    return pm;
+}
+
+QColor secretColor(const QColor& ink, const QColor& page)
+{
+    // âmbar do Lab; em tema claro, um âmbar mais escuro (o claro some no creme)
+    Q_UNUSED(ink);
+    return page.lightness() > 150 ? QColor(QStringLiteral("#9a6619")) : QColor(QStringLiteral("#d4a04c"));
+}
+
+// Título que ocupa só a largura do texto: a etiqueta "artigo" fica colada nele, como no Lab.
+void fitTitle(QLineEdit* le)
+{
+    const QString t = le->text().isEmpty() ? le->placeholderText() : le->text();
+    const int w = QFontMetrics(le->font()).horizontalAdvance(t) + 14;
+    le->setMinimumWidth(qMax(80, w));
+    le->setMaximumWidth(qMax(80, w));
+}
 
 } // namespace
 
@@ -585,6 +632,23 @@ void CharacterSheetPanel::applyStyle()
     ).arg(css(c.paper), css(c.ink), css(c.dim), css(c.accent), css(c.hover), css(c.focus),
           css(c.rule), css(alpha(c.ink, 0.4)), css(c.box))
      .arg(css(c.page))));
+    // Artigos do Criador dentro da ficha: pílulas tracejadas e o cadeado âmbar do segredo.
+    {
+        const QColor secret = secretColor(c.ink, c.page);
+        setStyleSheet(styleSheet() + QStringLiteral(
+            "QPushButton#shArtPill { border: 1px dashed %1; border-radius: 12px; background: transparent;"
+            "  color: %2; padding: 3px 11px; font-size: 12px; }"
+            "QPushButton#shArtPill:hover { color: %3; border-color: %4; }"
+            "QPushButton#shArtNew { border: none; background: transparent; color: %5; padding: 3px 6px; font-size: 12px; }"
+            "QPushButton#shArtNew:hover { color: %3; }"
+            "QPushButton#shArtNew[inTabs=\"true\"] { padding: 9px 13px 8px; font-size: 13px; }"
+            "QLabel#shArtKicker { color: %2; }"
+            "QLabel#shArtTag { color: %2; border: 1px dashed %1; border-radius: 9px; padding: 1px 8px; background: transparent; }"
+            "QLabel#shArtSecret, QLabel#shArtBannerText { color: %6; background: transparent; }"
+            "QWidget#shArtBanner { background: %7; border-radius: 6px; }")
+            .arg(css(alpha(c.ink, 0.30)), css(c.dim), css(c.ink), css(alpha(c.ink, 0.5)), css(c.accent),
+                 css(secret), css(alpha(secret, 0.13))));
+    }
     // Página inteira (tinta): a ficha fica na folha acesa e a barra de rolagem vira um traço
     // de tinta, sem a coluna escura do app ao lado da ficha.
     if (LampChrome::ink())
@@ -744,6 +808,7 @@ void CharacterSheetPanel::openItem(const QString& itemId)
     const DrawerItem* item = m_model ? m_model->findDrawerItem(itemId) : nullptr;
     if (!item || !item->isSheet) return;
     if (m_saveTimer->isActive()) { m_saveTimer->stop(); commitNow(); }   // a ficha anterior não perde nada
+    flushArticles();
     m_itemId = itemId;
     m_elementId = item->elementId;
     m_sheet = item->sheet;
@@ -1264,6 +1329,7 @@ void CharacterSheetPanel::rebuild()
     m_stickies.clear();
     m_sections.clear();
     m_dragId.clear();
+    m_articlesSig = articlesSignature();
 
     auto* outer = new QWidget;
     outer->setObjectName(QStringLiteral("sheetOuter"));
@@ -1314,6 +1380,16 @@ void CharacterSheetPanel::rebuild()
 
     QTimer::singleShot(0, this, [this]() {
         updateStickies();
+        if (!m_focusArticle.isEmpty()) {
+            const QString aid = std::exchange(m_focusArticle, QString());
+            for (QLineEdit* le : m_content->findChildren<QLineEdit*>()) {
+                if (le->property("articleTitleFor").toString() != aid) continue;
+                scrollToArticle(aid);
+                le->setFocus();
+                le->selectAll();
+                break;
+            }
+        }
         if (m_focusAfterRebuild.isEmpty()) return;
         const QString id = std::exchange(m_focusAfterRebuild, QString());
         for (QWidget* w : std::as_const(m_searchFields)) {
@@ -1371,6 +1447,7 @@ void CharacterSheetPanel::buildDossie(QWidget* page)
     for (const SheetField& f : fieldsOfKind(QStringLiteral("text"))) sv->addWidget(buildSection(f));
     auto* add = buildAdd(QStringLiteral("text"));
     sv->addWidget(indented(add), 0, Qt::AlignLeft);
+    if (!articleOwner().isEmpty()) sv->addWidget(buildArticlesBlock(false, true));
     root->addWidget(secs);
     root->addStretch();
 }
@@ -1416,6 +1493,7 @@ void CharacterSheetPanel::buildInfobox(QWidget* page)
     bv->addWidget(indented(lead));
     for (const SheetField& f : fieldsOfKind(QStringLiteral("text"))) bv->addWidget(buildSection(f));
     bv->addWidget(indented(buildAdd(QStringLiteral("text"))), 0, Qt::AlignLeft);
+    if (!articleOwner().isEmpty()) bv->addWidget(buildArticlesBlock(false, true));
     bv->addStretch();
 
     auto* root = new QHBoxLayout(page);
@@ -1461,8 +1539,17 @@ void CharacterSheetPanel::buildProntuario(QWidget* page)
     auto* toc = new QWidget(page);
     toc->setObjectName(QStringLiteral("shToc"));
     toc->setAttribute(Qt::WA_StyledBackground, true);
-    auto* flow = new FlowLayout(toc, 6);
-    flow->setContentsMargins(0, 16, 0, 12);
+    auto* tocLay = new QVBoxLayout(toc);
+    tocLay->setContentsMargins(0, 16, 0, 12);
+    tocLay->setSpacing(12);
+    auto* secRow = new QWidget;
+    auto* flow = new FlowLayout(secRow, 6);
+    flow->setContentsMargins(0, 0, 0, 0);
+    tocLay->addWidget(secRow);
+    if (secs.isEmpty()) secRow->hide();
+    // os artigos do Criador: a segunda fileira do índice, com pílulas tracejadas (a "C" do Lab)
+    const bool withArticles = !articleOwner().isEmpty();
+    if (withArticles) tocLay->addWidget(buildArticlesHeader(true));
     for (const SheetField& f : secs) {
         auto* b = new QPushButton(f.label.trimmed().isEmpty() ? tr("Sem título") : f.label.trimmed());
         b->setObjectName(QStringLiteral("shTocBtn"));
@@ -1484,7 +1571,7 @@ void CharacterSheetPanel::buildProntuario(QWidget* page)
     mv->addWidget(indented(tocHolder));   // alinha pelo texto, não pelo ⋮⋮
     mv->addSpacing(24);
     m_stickies << Sticky{ toc, tocHolder, 0 };
-    if (secs.isEmpty()) toc->hide();
+    if (secs.isEmpty() && !withArticles) toc->hide();
 
     auto* list = new QWidget;
     auto* lv = new QVBoxLayout(list);
@@ -1492,6 +1579,7 @@ void CharacterSheetPanel::buildProntuario(QWidget* page)
     lv->setSpacing(34);
     for (const SheetField& f : secs) lv->addWidget(buildSection(f));
     lv->addWidget(indented(buildAdd(QStringLiteral("text"))), 0, Qt::AlignLeft);
+    if (withArticles) lv->addWidget(buildArticlesBlock(false, false));
     mv->addWidget(list);
     mv->addStretch();
 
@@ -1623,6 +1711,7 @@ void CharacterSheetPanel::buildRevista(QWidget* page)
         cv->addWidget(s);
     }
     cv->addWidget(indented(buildAdd(QStringLiteral("text"))), 0, Qt::AlignLeft);
+    if (!articleOwner().isEmpty()) cv->addWidget(buildArticlesBlock(true, true));
     auto* colWrap = new QWidget;
     auto* cw = new QHBoxLayout(colWrap);
     cw->setContentsMargins(qMax(0, hm - kGripW), 0, hm, 0);
@@ -1638,7 +1727,11 @@ QString CharacterSheetPanel::currentTab() const
     const QString t = QSettings().value(QStringLiteral("sheet/tab/") + m_itemId).toString();
     if (t == QLatin1String("all")) return t;
     for (const SheetField& f : m_sheet.fields) if (f.kind == QStringLiteral("text") && f.id == t) return t;
+    if (t.startsWith(QLatin1String("art:")))
+        for (const SheetArticle& a : sheetArticles()) if (QStringLiteral("art:") + a.id == t) return t;
     for (const SheetField& f : m_sheet.fields) if (f.kind == QStringLiteral("text")) return f.id;
+    const QList<SheetArticle> arts = sheetArticles();
+    if (!arts.isEmpty()) return QStringLiteral("art:") + arts.first().id;
     return QStringLiteral("all");
 }
 void CharacterSheetPanel::setCurrentTab(const QString& id)
@@ -1715,9 +1808,10 @@ void CharacterSheetPanel::buildAbas(QWidget* page)
     tabs->setAttribute(Qt::WA_StyledBackground, true);
     auto* flow = new FlowLayout(tabs, 0);
     flow->setContentsMargins(0, 0, 0, 0);
-    const auto addTab = [&](const QString& id, const QString& text) {
+    const auto addTab = [&](const QString& id, const QString& text) -> QPushButton* {
         auto* b = new QPushButton(text);
         b->setObjectName(QStringLiteral("shTab"));
+        b->setProperty("tabId", id);
         b->setCursor(Qt::PointingHandCursor);
         b->setFocusPolicy(Qt::NoFocus);
         b->setProperty("on", id == tab);
@@ -1730,14 +1824,34 @@ void CharacterSheetPanel::buildAbas(QWidget* page)
             });
         });
         flow->addWidget(b);
+        return b;
     };
     for (const SheetField& f : secs) addTab(f.id, f.label.trimmed().isEmpty() ? tr("Sem título") : f.label.trimmed());
-    if (secs.size() > 1) addTab(QStringLiteral("all"), tr("Tudo"));
+    // na forma Abas, cada artigo do Criador vira uma aba (depois das seções da ficha)
+    const bool withArticles = !articleOwner().isEmpty();
+    const QList<SheetArticle> arts = withArticles ? sheetArticles() : QList<SheetArticle>();
+    for (const SheetArticle& a : arts) {
+        QPushButton* b = addTab(QStringLiteral("art:") + a.id, a.name.trimmed().isEmpty() ? tr("Sem título") : a.name.trimmed());
+        b->setProperty("art", true);
+        b->setToolTip(a.folder.isEmpty() ? tr("Artigo") : tr("Artigo · %1").arg(a.folder));
+        if (a.secret) {
+            const Colors c = Colors::now();
+            b->setIcon(QIcon(lockPixmap(secretColor(c.ink, c.page), 12, devicePixelRatioF())));
+            b->setIconSize(QSize(12, 12));
+        }
+    }
+    if (secs.size() + arts.size() > 1) addTab(QStringLiteral("all"), tr("Tudo"));
+    if (withArticles) {
+        QPushButton* nb = buildNewArticleButton(true);
+        nb->setText(tr("+ Artigo"));
+        nb->setProperty("inTabs", true);   // mesma altura das abas
+        flow->addWidget(nb);
+    }
     auto* tabsHolder = new QWidget;
     tabsHolder->installEventFilter(this);
     root->addWidget(indented(tabsHolder));
     m_stickies << Sticky{ tabs, tabsHolder, 0 };
-    if (secs.isEmpty()) tabs->hide();
+    if (secs.isEmpty() && !withArticles) tabs->hide();
     root->addSpacing(26);
 
     auto* panel = new QWidget;
@@ -1747,6 +1861,8 @@ void CharacterSheetPanel::buildAbas(QWidget* page)
     pv->setSpacing(30);
     for (const SheetField& f : secs)
         if (tab == QLatin1String("all") || f.id == tab) pv->addWidget(buildSection(f));
+    for (const SheetArticle& a : arts)
+        if (tab == QLatin1String("all") || QStringLiteral("art:") + a.id == tab) pv->addWidget(buildArticle(a, false));
     pv->addWidget(indented(buildAdd(QStringLiteral("text"))), 0, Qt::AlignLeft);
     root->addWidget(panel);
     root->addStretch();
@@ -1959,4 +2075,429 @@ bool CharacterSheetPanel::eventFilter(QObject* watched, QEvent* event)
             if (w->property("reveal").toBool()) w->setVisible(on || (!m_dragId.isEmpty() && w->property("gripFor").toString() == m_dragId));
     }
     return QWidget::eventFilter(watched, event);
+}
+
+// ---------------------------------------------------------------- artigos do Criador (21/12/2026)
+//
+// A "C" do Lab de 14/12: os artigos extras do personagem (ou objeto) continuam a ficha, como
+// seções a mais, com pílulas tracejadas. O texto mora no WorldStore, o mesmo que o Criador de
+// Mundos mostra: nada é copiado.
+
+
+void CharacterSheetPanel::setWorldStore(WorldStore* world)
+{
+    if (m_world == world) return;
+    if (m_world) disconnect(m_world, nullptr, this, nullptr);
+    m_world = world;
+    if (!m_articleTimer) {
+        m_articleTimer = new QTimer(this);
+        m_articleTimer->setSingleShot(true);
+        m_articleTimer->setInterval(500);
+        connect(m_articleTimer, &QTimer::timeout, this, &CharacterSheetPanel::flushArticles);
+    }
+    if (m_world)
+        connect(m_world, &WorldStore::changed, this, &CharacterSheetPanel::syncArticles, Qt::QueuedConnection);
+    if (!m_itemId.isEmpty()) rebuild();
+}
+
+QString CharacterSheetPanel::articleOwner() const
+{
+    if (!m_world || m_itemId.isEmpty()) return {};
+    const QString type = elementType();
+    if (type == QStringLiteral("character")) return WorldStore::ownerKey(WorldStore::Kind::Character, m_itemId);
+    if (type == QStringLiteral("object")) return WorldStore::ownerKey(WorldStore::Kind::Item, m_itemId);
+    return {};   // cenário mora no Criador como Lugar (território), com artigos próprios
+}
+
+QList<CharacterSheetPanel::SheetArticle> CharacterSheetPanel::sheetArticles() const
+{
+    QList<SheetArticle> out;
+    const QString owner = articleOwner();
+    if (owner.isEmpty()) return out;
+    std::function<void(const QList<WorldStore::ArticleNode>&, const QString&)> walk =
+        [&](const QList<WorldStore::ArticleNode>& list, const QString& folder) {
+            for (const auto& n : list) {
+                if (n.trashedAt) continue;
+                if (n.folder) {
+                    const QString name = n.name.trimmed().isEmpty() ? tr("Pasta") : n.name.trimmed();
+                    walk(n.children, folder.isEmpty() ? name : folder + QStringLiteral(" › ") + name);
+                    continue;
+                }
+                SheetArticle a;
+                a.id = n.id;
+                a.name = n.name;
+                a.folder = folder;
+                a.secret = n.secret;
+                a.html = n.html;
+                // o que ainda não foi gravado vale mais que o do store
+                if (m_pendingOwner == owner) {
+                    a.html = m_pendingArticleHtml.value(n.id, a.html);
+                    a.name = m_pendingArticleName.value(n.id, a.name);
+                }
+                out.append(a);
+            }
+        };
+    walk(m_world->ownerArticles(owner), QString());
+    return out;
+}
+
+QString CharacterSheetPanel::articlesSignature() const
+{
+    QString sig = articleOwner();
+    for (const SheetArticle& a : sheetArticles())
+        sig += QLatin1Char('\x1f') + a.id + QLatin1Char('\x1e') + a.name + QLatin1Char('\x1e') + a.folder
+             + QLatin1Char('\x1e') + (a.secret ? QLatin1Char('1') : QLatin1Char('0')) + QLatin1Char('\x1e') + a.html;
+    return sig;
+}
+
+void CharacterSheetPanel::flushArticles()
+{
+    if (m_articleTimer) m_articleTimer->stop();
+    if (!m_world || m_pendingOwner.isEmpty()) {
+        m_pendingArticleHtml.clear();
+        m_pendingArticleName.clear();
+        return;
+    }
+    const QString owner = std::exchange(m_pendingOwner, QString());
+    const auto names = std::exchange(m_pendingArticleName, {});
+    const auto htmls = std::exchange(m_pendingArticleHtml, {});
+    for (auto it = names.cbegin(); it != names.cend(); ++it) {
+        const QString n = it.value().trimmed();
+        m_world->renameOwnerArticle(owner, it.key(), n.isEmpty() ? tr("Sem título") : n);
+    }
+    for (auto it = htmls.cbegin(); it != htmls.cend(); ++it)
+        m_world->setOwnerArticleHtml(owner, it.key(), it.value());
+    // o eco dessa gravação (WorldStore::changed) não deve refazer a ficha embaixo de quem digita
+    if (owner == articleOwner()) m_articlesSig = articlesSignature();
+}
+
+void CharacterSheetPanel::syncArticles()
+{
+    if (m_itemId.isEmpty() || !isVisible()) return;
+    if (m_articleTimer && m_articleTimer->isActive()) return;   // gravação nossa a caminho
+    const QString sig = articlesSignature();
+    if (sig == m_articlesSig) return;
+    // mudou por outra porta (o Criador): relê sem perder a rolagem
+    const int scroll = m_scroll ? m_scroll->verticalScrollBar()->value() : 0;
+    rebuild();
+    if (m_scroll) QTimer::singleShot(0, this, [this, scroll]() { if (m_scroll) m_scroll->verticalScrollBar()->setValue(scroll); });
+}
+
+void CharacterSheetPanel::hideEvent(QHideEvent* event)
+{
+    flushArticles();
+    QWidget::hideEvent(event);
+}
+
+QPushButton* CharacterSheetPanel::buildArticlePill(const SheetArticle& a)
+{
+    const QString name = a.name.trimmed().isEmpty() ? tr("Sem título") : a.name.trimmed();
+    auto* b = new QPushButton(a.folder.isEmpty() ? name : a.folder + QStringLiteral(" › ") + name);
+    b->setObjectName(QStringLiteral("shArtPill"));
+    b->setCursor(Qt::PointingHandCursor);
+    b->setFocusPolicy(Qt::NoFocus);
+    b->setProperty("articlePill", a.id);
+    b->setProperty("articleFolder", a.folder);
+    if (a.secret) {
+        const Colors c = Colors::now();
+        b->setIcon(QIcon(lockPixmap(secretColor(c.ink, c.page), 12, devicePixelRatioF())));
+        b->setIconSize(QSize(12, 12));
+        b->setToolTip(tr("Artigo secreto"));
+    }
+    const QString id = a.id;
+    connect(b, &QPushButton::clicked, this, [this, id]() { scrollToArticle(id); });
+    return b;
+}
+
+QPushButton* CharacterSheetPanel::buildNewArticleButton(bool pill)
+{
+    auto* b = new QPushButton(tr("+ Novo artigo"));
+    b->setObjectName(pill ? QStringLiteral("shArtNew") : QStringLiteral("shAdd"));
+    b->setCursor(Qt::PointingHandCursor);
+    b->setFocusPolicy(Qt::NoFocus);
+    b->setToolTip(tr("Um texto a mais nesta ficha. Ele também aparece no Criador de Mundos."));
+    connect(b, &QPushButton::clicked, this, &CharacterSheetPanel::addArticle);
+    return b;
+}
+
+// "ARTIGOS", as pílulas tracejadas (uma por artigo, levam até ele) e o "+ Novo artigo".
+QWidget* CharacterSheetPanel::buildArticlesHeader(bool withPills)
+{
+    auto* w = new QWidget;
+    auto* v = new QVBoxLayout(w);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(8);
+    auto* kick = new QLabel(tr("Artigos"));
+    kick->setObjectName(QStringLiteral("shArtKicker"));
+    QFont kf = Tracks::uiFont(10.5, QFont::DemiBold);
+    kf.setCapitalization(QFont::AllUppercase);
+    kf.setLetterSpacing(QFont::AbsoluteSpacing, 1.3);
+    kick->setFont(kf);
+    v->addWidget(kick);
+    auto* row = new QWidget;
+    auto* flow = new FlowLayout(row, 6);
+    flow->setContentsMargins(0, 0, 0, 0);
+    if (withPills)
+        for (const SheetArticle& a : sheetArticles()) flow->addWidget(buildArticlePill(a));
+    flow->addWidget(buildNewArticleButton(true));
+    v->addWidget(row);
+    return w;
+}
+
+QWidget* CharacterSheetPanel::buildArticlesBlock(bool kicker, bool withHeader)
+{
+    auto* w = new QWidget;
+    auto* v = new QVBoxLayout(w);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(30);
+    if (withHeader) {
+        auto* head = new QWidget;
+        auto* hv = new QVBoxLayout(head);
+        hv->setContentsMargins(0, 6, 0, 0);
+        hv->setSpacing(16);
+        hv->addWidget(buildRule());
+        hv->addWidget(buildArticlesHeader(true));
+        v->addWidget(indented(head));
+    }
+    for (const SheetArticle& a : sheetArticles()) v->addWidget(buildArticle(a, kicker));
+    return w;
+}
+
+QWidget* CharacterSheetPanel::buildArticle(const SheetArticle& a, bool kicker)
+{
+    const QString id = a.id;
+    const Colors c = Colors::now();
+    auto* box = new QWidget;
+    box->setProperty("fieldBox", true);
+    box->setProperty("articleId", id);
+    box->installEventFilter(this);
+    auto* g = new QGridLayout(box);
+    g->setContentsMargins(kGripW, 0, 0, 0);
+    g->setHorizontalSpacing(0);
+    g->setVerticalSpacing(6);
+
+    auto* head = new QHBoxLayout;
+    head->setSpacing(8);
+    auto* title = new QLineEdit(a.name);
+    title->setObjectName(QStringLiteral("shSecTitle"));
+    title->setPlaceholderText(tr("Título"));
+    if (kicker) {
+        QFont kf = Tracks::uiFont(11.5, QFont::DemiBold);
+        kf.setCapitalization(QFont::AllUppercase);
+        kf.setLetterSpacing(QFont::AbsoluteSpacing, 2.2);
+        title->setFont(kf);
+        title->setProperty("kicker", true);
+    } else {
+        title->setFont(contentFont(23, QFont::Bold));
+    }
+    title->setProperty("articleTitleFor", id);
+    title->setCursorPosition(0);
+    title->setAccessibleName(tr("Título do artigo"));
+    fitTitle(title);
+    connect(title, &QLineEdit::textEdited, this, [this, id, title](const QString& t) {
+        fitTitle(title);
+        m_pendingOwner = articleOwner();
+        m_pendingArticleName.insert(id, t);
+        // a pílula de cima acompanha
+        for (auto* p : m_content ? m_content->findChildren<QPushButton*>(QStringLiteral("shArtPill")) : QList<QPushButton*>()) {
+            if (p->property("articlePill").toString() != id) continue;
+            const QString f = p->property("articleFolder").toString();
+            const QString n = t.trimmed().isEmpty() ? tr("Sem título") : t.trimmed();
+            p->setText(f.isEmpty() ? n : f + QStringLiteral(" › ") + n);
+        }
+        for (auto* tb : m_content ? m_content->findChildren<QPushButton*>(QStringLiteral("shTab")) : QList<QPushButton*>())
+            if (tb->property("tabId").toString() == QStringLiteral("art:") + id)
+                tb->setText(t.trimmed().isEmpty() ? tr("Sem título") : t.trimmed());
+        if (m_articleTimer) m_articleTimer->start();
+    });
+    head->addWidget(title);
+
+    auto* tag = new QLabel(a.folder.isEmpty() ? tr("artigo") : tr("artigo · %1").arg(a.folder));
+    tag->setObjectName(QStringLiteral("shArtTag"));
+    tag->setFont(Tracks::uiFont(10.5));
+    tag->setToolTip(tr("Artigo do Criador de Mundos: o mesmo texto aparece lá"));
+    head->addWidget(tag, 0, Qt::AlignVCenter);
+    if (a.secret) {
+        auto* lock = new QLabel;
+        lock->setObjectName(QStringLiteral("shArtLock"));
+        lock->setPixmap(lockPixmap(secretColor(c.ink, c.page), 12, devicePixelRatioF()));
+        head->addWidget(lock, 0, Qt::AlignVCenter);
+        auto* sec = new QLabel(tr("segredo"));
+        sec->setObjectName(QStringLiteral("shArtSecret"));
+        sec->setFont(Tracks::uiFont(11));
+        head->addWidget(sec, 0, Qt::AlignVCenter);
+    }
+    head->addStretch(1);
+    auto* more = new QToolButton;
+    more->setObjectName(QStringLiteral("shX"));
+    more->setText(QStringLiteral("⋯"));
+    more->setToolTip(tr("Opções do artigo"));
+    more->setAccessibleName(tr("Opções do artigo"));
+    more->setAutoRaise(true);
+    more->setCursor(Qt::PointingHandCursor);
+    more->setFocusPolicy(Qt::NoFocus);
+    makeReveal(more);
+    connect(more, &QToolButton::clicked, this, [this, id, more]() {
+        openArticleMenu(id, more->mapToGlobal(QPoint(0, more->height())));
+    });
+    head->addWidget(more);
+    g->addLayout(head, 0, 0);
+
+    int row = 1;
+    if (a.secret) {
+        auto* banner = new QWidget;
+        banner->setObjectName(QStringLiteral("shArtBanner"));
+        banner->setAttribute(Qt::WA_StyledBackground, true);
+        auto* bl = new QHBoxLayout(banner);
+        bl->setContentsMargins(12, 7, 12, 7);
+        bl->setSpacing(8);
+        auto* ic = new QLabel;
+        ic->setPixmap(lockPixmap(secretColor(c.ink, c.page), 12, devicePixelRatioF()));
+        bl->addWidget(ic);
+        auto* txt = new QLabel(tr("Artigo secreto: fica fora das exportações."));
+        txt->setObjectName(QStringLiteral("shArtBannerText"));
+        txt->setFont(Tracks::uiFont(11.5));
+        txt->setWordWrap(true);
+        bl->addWidget(txt, 1);
+        g->addWidget(banner, row++, 0);
+    }
+
+    auto* te = new QTextEdit;
+    te->setObjectName(QStringLiteral("shText"));
+    te->setLineWrapMode(QTextEdit::WidgetWidth);
+    te->setAccessibleName(a.name.trimmed().isEmpty() ? tr("Artigo") : tr("Artigo: %1").arg(a.name.trimmed()));
+    const QFont bodyFont = contentFont(17);
+    te->document()->setDefaultFont(bodyFont);
+    te->setHtml(a.html);
+    {
+        // Mesma letra das seções da ficha. Os intertítulos do Criador (maiores que o texto) ficam
+        // maiores aqui também. Só a tela muda: o artigo só é regravado quando alguém digita nele.
+        const qreal pt = 17.0 * 72.0 / qMax(1, logicalDpiY());
+        qreal base = 0;
+        QHash<qreal, int> sizes;
+        for (QTextBlock b = te->document()->begin(); b.isValid(); b = b.next())
+            for (auto it = b.begin(); !it.atEnd(); ++it)
+                if (it.fragment().isValid()) sizes[it.fragment().charFormat().fontPointSize()] += it.fragment().length();
+        int most = -1;
+        for (auto it = sizes.cbegin(); it != sizes.cend(); ++it) if (it.value() > most) { most = it.value(); base = it.key(); }
+        QTextCursor cur(te->document());
+        for (QTextBlock b = te->document()->begin(); b.isValid(); b = b.next()) {
+            for (auto it = b.begin(); !it.atEnd(); ++it) {
+                const QTextFragment fr = it.fragment();
+                if (!fr.isValid()) continue;
+                const qreal s = fr.charFormat().fontPointSize();
+                QTextCharFormat cf;
+                cf.setFontFamilies({ bodyFont.family() });
+                cf.setFontPointSize(base > 0 && s > base * 1.1 ? pt * 1.25 : pt);
+                cur.setPosition(fr.position());
+                cur.setPosition(fr.position() + fr.length(), QTextCursor::KeepAnchor);
+                cur.mergeCharFormat(cf);
+            }
+        }
+        QTextCharFormat cf;
+        cf.setFontFamilies({ bodyFont.family() });
+        cf.setFontPointSize(pt);
+        te->setCurrentCharFormat(cf);
+        te->document()->setModified(false);
+        te->document()->clearUndoRedoStacks();
+    }
+    te->setPlaceholderText(tr("Escreva aqui…"));
+    te->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    te->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    te->document()->setDocumentMargin(2);
+    connect(te->document()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged,
+            te, [te](const QSizeF& s) { te->setFixedHeight(qMax(34, int(s.height()) + 6)); });
+    te->setFixedHeight(34);
+    connect(te, &QTextEdit::textChanged, this, [this, id, te]() {
+        if (!te->document()->isModified()) return;   // a arrumação da letra, acima, não é edição
+        m_pendingOwner = articleOwner();
+        m_pendingArticleHtml.insert(id, te->document()->isEmpty() ? QString() : te->toHtml());
+        if (m_articleTimer) m_articleTimer->start();
+    });
+    m_textEdits << te;
+    m_searchFields << title << te;
+    g->addWidget(te, row, 0);
+    g->setColumnStretch(0, 1);
+    return box;
+}
+
+void CharacterSheetPanel::scrollToArticle(const QString& id)
+{
+    if (!m_content) return;
+    for (QWidget* w : m_content->findChildren<QWidget*>()) {
+        if (w->property("articleId").toString() != id || !w->isVisibleTo(m_content)) continue;
+        // o índice grudado do Prontuário (e a barra de abas) cobre o topo: desconta a altura dele
+        int cover = 0;
+        for (const Sticky& s : std::as_const(m_stickies))
+            if (s.w && s.w->isVisible() && (s.w->objectName() == QStringLiteral("shToc") || s.w->objectName() == QStringLiteral("shTabs")))
+                cover = qMax(cover, s.w->height());
+        const int y = w->mapTo(m_page, QPoint(0, 0)).y();
+        m_scroll->verticalScrollBar()->setValue(y - cover - 14);
+        return;
+    }
+    // Abas: o artigo mora na aba dele
+    if (layoutId() == kAbas) {
+        setCurrentTab(QStringLiteral("art:") + id);
+        rebuild();
+    }
+}
+
+void CharacterSheetPanel::addArticle()
+{
+    const QString owner = articleOwner();
+    if (owner.isEmpty() || !m_world) return;
+    flushArticles();
+    const QString id = m_world->addOwnerArticle(owner, QString(), false, tr("Novo artigo"));
+    if (id.isEmpty()) return;
+    m_focusArticle = id;
+    if (layoutId() == kAbas) setCurrentTab(QStringLiteral("art:") + id);
+    rebuild();
+    showToast(tr("Artigo criado. Ele também aparece no Criador de Mundos."));
+}
+
+void CharacterSheetPanel::setArticleSecret(const QString& id, bool secret)
+{
+    const QString owner = articleOwner();
+    if (owner.isEmpty() || !m_world) return;
+    flushArticles();
+    const int scroll = m_scroll->verticalScrollBar()->value();
+    m_world->setOwnerArticleSecret(owner, id, secret);
+    rebuild();
+    QTimer::singleShot(0, this, [this, scroll]() { m_scroll->verticalScrollBar()->setValue(scroll); });
+}
+
+void CharacterSheetPanel::trashArticle(const QString& id)
+{
+    const QString owner = articleOwner();
+    if (owner.isEmpty() || !m_world) return;
+    flushArticles();
+    QString name;
+    for (const SheetArticle& a : sheetArticles()) if (a.id == id) name = a.name.trimmed();
+    if (name.isEmpty()) name = tr("Artigo");
+    const int scroll = m_scroll->verticalScrollBar()->value();
+    if (!m_world->trashOwnerArticle(owner, id)) return;
+    if (layoutId() == kAbas && currentTab() == QStringLiteral("art:") + id) setCurrentTab(QString());
+    rebuild();
+    setFocus();
+    QTimer::singleShot(0, this, [this, scroll]() { m_scroll->verticalScrollBar()->setValue(scroll); });
+    // Nada é excluído de vez: vai pra Lixeira do Criador, e o aviso desfaz.
+    showToast(tr("\"%1\" foi pra Lixeira").arg(name), [this, owner, id]() {
+        if (!m_world || owner != articleOwner()) return;
+        m_world->restoreOwnerArticle(owner, id);
+        rebuild();
+    });
+}
+
+void CharacterSheetPanel::openArticleMenu(const QString& id, const QPoint& globalPos)
+{
+    bool secret = false;
+    bool found = false;
+    for (const SheetArticle& a : sheetArticles()) if (a.id == id) { secret = a.secret; found = true; }
+    if (!found) return;
+    QMenu m(this);
+    m.addAction(secret ? tr("Deixar de ser segredo") : tr("Marcar como segredo"), this,
+                [this, id, secret]() { setArticleSecret(id, !secret); });
+    m.addSeparator();
+    m.addAction(tr("Mover pra Lixeira"), this, [this, id]() { trashArticle(id); });
+    m.exec(globalPos);
 }

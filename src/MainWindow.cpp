@@ -6670,6 +6670,7 @@ void MainWindow::closeEvent(QCloseEvent *event)
     // O editor do mapa grava com calma: antes de decidir se há o que salvar, o que está na espera entra.
     if (cartoPanel) cartoPanel->flushPending();
     if (criadorWindow) criadorWindow->flushGalaxy();
+    if (characterSheetPanel) characterSheetPanel->flushArticles();
     if (worldStore) worldStore->flush();
     flushMesa();
     if (!projectSaver) {
@@ -8309,6 +8310,7 @@ void MainWindow::applyProjectRoot(const QString& root)
         if (territorioWindow) territorioWindow->setStore(territorioStore);
     }
     if (worldStore) {
+        if (characterSheetPanel) characterSheetPanel->flushArticles();   // artigo digitado na ficha
         worldStore->setProjectRoot(root);   // grava o pendente do projeto anterior antes
         worldStore->load();
     }
@@ -9302,6 +9304,7 @@ void MainWindow::launchDownloadedInstaller(const QString& destPath)
     // O quit() lá embaixo NÃO passa pelo closeEvent — sem isto, o que o
     // autosave ainda não tinha gravado se perdia no update. Mesmo salvamento
     // do fechamento normal; se falhar, não fecha o app.
+    if (characterSheetPanel) characterSheetPanel->flushArticles();
     if (worldStore) worldStore->flush();
     flushMesa();
     if (projectSaver) {
@@ -12265,6 +12268,7 @@ CharacterSheetPanel* MainWindow::ensureCharacterSheetPanel()
     if (!characterSheetPanel) {
         characterSheetPanel = new CharacterSheetPanel(projectModel, elementsStore, editorContainer); LampChrome::watchFullPanel(characterSheetPanel); LampChrome::keepInkFor(characterSheetPanel);
         characterSheetPanel->setTemplatesStore(sheetTemplatesStore);
+        characterSheetPanel->setWorldStore(worldStore);   // os artigos do Criador depois da ficha (21/12)
         characterSheetPanel->hide();
         // Duplo clique no nome da ficha: a mesma folha de editar da gaveta.
         connect(characterSheetPanel, &CharacterSheetPanel::editCharacterRequested, this, [this](const QString& itemId) {
