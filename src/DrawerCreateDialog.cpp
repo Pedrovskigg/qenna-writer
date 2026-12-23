@@ -110,10 +110,13 @@ QString DrawerCreateDialog::autoIconFromTitle(const QString& title) {
         return QStringLiteral("cube");
     if (matchesAny(t, { "lore", "historia", "mitologia", "mito", "religiao", "religion" }))
         return QStringLiteral("book");
-    if (matchesAny(t, { "timeline", "linha do tempo", "evento", "eventos", "plano", "planos" }))
+    if (matchesAny(t, { "timeline", "linha do tempo", "evento", "eventos", "plano", "planos",
+                        "planej", "planning", "planific", "pianific" }))
         return QStringLiteral("pin");
     if (matchesAny(t, { "nota", "notas", "ideia", "ideias", "note", "notes" }))
         return QStringLiteral("file");
+    if (matchesAny(t, { "pesquisa", "research", "investigacion", "ricerca", "recherche" }))
+        return QStringLiteral("flask");
     if (matchesAny(t, { "manuscrito", "manuscritos", "manuscript", "livro", "livros", "book" }))
         return QStringLiteral("manuscript");
     if (matchesAny(t, { "capitulo", "capitulos", "chapter", "chapters" }))

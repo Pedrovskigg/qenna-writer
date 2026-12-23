@@ -5,6 +5,7 @@
 #include "Theme.h"
 #include "ScreenDefaults.h"
 #include "SpellChecker.h"
+#include "DrawerCreateDialog.h" // autoIconFromTitle: ícone das gavetas dos modelos
 
 #include <QDebug>
 #include <QHash>
@@ -422,6 +423,11 @@ Drawer drawerFromJson(const QJsonObject& o) {
     d.drawerIcon = jsonStringOrEmpty(o.value(QStringLiteral("drawerIcon")));
     d.drawerElementType = jsonStringOrEmpty(o.value(QStringLiteral("drawerElementType")));
     d.drawerElementIcon = jsonStringOrEmpty(o.value(QStringLiteral("drawerElementIcon")));
+    // Gaveta sem ícone nenhum só nascia dos modelos de projeto novo (as criadas
+    // pelo autor sempre ganham um), e aparecia como letra na barra. Ganha o
+    // ícone pelo nome, igual à criada à mão (22/12).
+    if (d.drawerIcon.isEmpty() && d.drawerElementIcon.isEmpty())
+        d.drawerIcon = DrawerCreateDialog::autoIconFromTitle(d.title);
     const QJsonArray folders = o.value(QStringLiteral("folders")).toArray();
     for (const auto& fv : folders) d.folders.append(folderFromJson(fv.toObject()));
     d.manualFolderOrder = o.value(QStringLiteral("folderOrder")).toString() == QLatin1String("manual");
@@ -760,6 +766,8 @@ void ProjectModel::seedFromTemplate(const QString& templateId) {
         d.color = color;
         d.drawerElementType = elementType;
         d.drawerElementIcon = elementIcon;
+        // Sem tipo de elemento, o ícone vem do nome (senão a barra mostra letra).
+        if (elementIcon.isEmpty()) d.drawerIcon = DrawerCreateDialog::autoIconFromTitle(title);
         d.items = items;
         return d;
     };
