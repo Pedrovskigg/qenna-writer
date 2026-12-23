@@ -32,6 +32,7 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <functional>
 #include <memory>
 
 namespace {
@@ -1009,15 +1010,43 @@ QString pick(QWidget* parent, const QPoint& globalPos, const QString& projectRoo
         const QString id = b.id;
         QObject::connect(t, &QToolButton::clicked, dlg, [dlg, &picked, id]() { picked = id; dlg->accept(); });
         if (manage) {
-            t->setContextMenuPolicy(Qt::CustomContextMenu);
-            QObject::connect(t, &QToolButton::customContextMenuRequested, dlg, [dlg, t, &picked, id](const QPoint& p) {
+            // O seletor é um Qt::Popup, e janela popup não gera o pedido de menu do botão
+            // direito: o Qt entrega o clique, mas nunca o QContextMenuEvent (conferido numa
+            // cobaia em 22/12; o menu nunca abria). Então o quadradinho escuta o botão
+            // direito ele mesmo, e também a tecla Menu e Shift+F10, pra quem usa teclado.
+            const auto openMenu = [dlg, t, &picked, id](const QPoint& p) {
                 QMenu menu(t);
                 QAction* ren = menu.addAction(QCoreApplication::translate("LousaBoardPicker", "Renomear…"));
                 QAction* del = menu.addAction(QCoreApplication::translate("LousaBoardPicker", "Excluir…"));
                 QAction* ch = menu.exec(t->mapToGlobal(p));
                 if (ch == ren) { picked = QStringLiteral("__rename__:") + id; dlg->accept(); }
                 else if (ch == del) { picked = QStringLiteral("__delete__:") + id; dlg->accept(); }
-            });
+            };
+            class RightClick : public QObject {
+            public:
+                RightClick(QObject* parent, std::function<void(const QPoint&)> fn)
+                    : QObject(parent), m_fn(std::move(fn)) {}
+                bool eventFilter(QObject* o, QEvent* e) override {
+                    auto* w = static_cast<QWidget*>(o);
+                    if (e->type() == QEvent::MouseButtonPress || e->type() == QEvent::MouseButtonRelease) {
+                        auto* me = static_cast<QMouseEvent*>(e);
+                        if (me->button() != Qt::RightButton) return false;
+                        if (e->type() == QEvent::MouseButtonRelease) m_fn(me->position().toPoint());
+                        return true;
+                    }
+                    if (e->type() == QEvent::KeyPress) {
+                        auto* k = static_cast<QKeyEvent*>(e);
+                        if (k->key() == Qt::Key_Menu || (k->key() == Qt::Key_F10 && (k->modifiers() & Qt::ShiftModifier))) {
+                            m_fn(QPoint(w->width() / 2, w->height() / 2));
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+            private:
+                std::function<void(const QPoint&)> m_fn;
+            };
+            t->installEventFilter(new RightClick(t, openMenu));
         }
         grid->addWidget(t, i / cols, i % cols);
     }
