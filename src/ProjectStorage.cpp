@@ -1,5 +1,7 @@
 #include "ProjectStorage.h"
 
+#include "ProjectImages.h"
+
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -86,6 +88,10 @@ bool tryBackup(const QString& absolutePath, const QString& backupRoot, const QSt
     const QString stamp = sanitizeStampForFilename(QDateTime::currentDateTimeUtc().toString(Qt::ISODateWithMs));
     const QString backupAbs = ProjectStorage::joinPath(ProjectStorage::backupsDir(backupRoot), QStringLiteral("%1.%2.bak").arg(relativeForBackup, stamp));
     return writeTextAtomic(backupAbs, prev, error);
+}
+
+bool isHtmlFile(const QString& path) {
+    return path.endsWith(QLatin1String(".html"), Qt::CaseInsensitive);
 }
 
 } // namespace
@@ -251,10 +257,15 @@ ProjectStorage::WriteOutcome ProjectStorage::writeChapter(const QString& root, c
 }
 
 QString ProjectStorage::readChapter(const QString& root, const QString& relativeFile, bool* ok, QString* error) {
-    return readTextSync(joinPath(root, relativeFile), ok, error);
+    return ProjectImages::toDisplay(readTextSync(joinPath(root, relativeFile), ok, error), root);
 }
 
-ProjectStorage::WriteOutcome ProjectStorage::writeTextGuarded(const QString& absolutePath, const QString& content, const QString& backupRoot, const QString& relativeForBackup, QString* error) {
+ProjectStorage::WriteOutcome ProjectStorage::writeTextGuarded(const QString& absolutePath, const QString& contentIn, const QString& backupRoot, const QString& relativeForBackup, QString* error) {
+    // Imagem de dentro do projeto vai pro arquivo com endereço relativo a ele:
+    // o projeto pode mudar de pasta, de PC ou ir pro celular sem perder imagem.
+    const QString content = isHtmlFile(absolutePath)
+        ? ProjectImages::toStorage(contentIn, backupRoot.isEmpty() ? ProjectImages::projectRootFor(absolutePath) : backupRoot)
+        : contentIn;
     const bool incomingBlank = isBlankHtml(content);
     QFile existing(absolutePath);
     if (incomingBlank && existing.exists()) {
@@ -278,7 +289,9 @@ ProjectStorage::WriteOutcome ProjectStorage::writeTextGuarded(const QString& abs
 }
 
 QString ProjectStorage::readText(const QString& absolutePath, bool* ok, QString* error) {
-    return readTextSync(absolutePath, ok, error);
+    const QString text = readTextSync(absolutePath, ok, error);
+    if (!isHtmlFile(absolutePath)) return text;
+    return ProjectImages::toDisplay(text, ProjectImages::projectRootFor(absolutePath));
 }
 
 bool ProjectStorage::writeBinary(const QString& absolutePath, const QByteArray& data, QString* error) {

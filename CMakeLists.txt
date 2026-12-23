@@ -92,6 +92,7 @@ qt_add_executable(qenna-writer
     src/ProjectModel.cpp
     src/ProjectModel.h
     src/ProjectStorage.cpp
+    src/ProjectImages.cpp
     src/ProjectStorage.h
     src/ProjectSaver.cpp
     src/ProjectSaver.h

@@ -149,6 +149,7 @@
 #include "ProjectInfoPanel.h"
 #include "ProjectModel.h"
 #include "ProjectSaver.h"
+#include "ProjectImages.h"
 #include "ProjectStorage.h"
 #include "RefMenuPanel.h"
 #include "PensarioPanel.h"
@@ -6600,9 +6601,10 @@ void MainWindow::onAddImageRequested()
     ImageInsertDialog dialog(path, this);
     if (dialog.exec() != QDialog::Accepted) return;
 
-    // Sem recorte, o comportamento é o de sempre: aponta pro arquivo original,
-    // sem copiar nada. Com recorte, o arquivo novo é o que vai pro documento.
-    QString imageFile = path;
+    // Sem recorte, a foto é copiada pra pasta de imagens do projeto (apontar pro
+    // original deixava a imagem pra trás quando o projeto mudava de PC ou ia pra
+    // nuvem). Com recorte, o arquivo novo, que já nasce no projeto, é o que vai.
+    QString imageFile;
     const QImage cropped = dialog.croppedImage();
     if (!cropped.isNull()) {
         const QString savedPath = saveCroppedImage(cropped, path, projectRoot);
@@ -6614,6 +6616,7 @@ void MainWindow::onAddImageRequested()
             imageFile = savedPath;
         }
     }
+    if (imageFile.isEmpty()) imageFile = ProjectImages::importIntoProject(path, projectRoot);
 
     const QString fileUrl = QUrl::fromLocalFile(imageFile).toString();
     const int w = dialog.width();
@@ -8051,7 +8054,8 @@ bool MainWindow::insertImagesFromMime(const QMimeData *mime)
             continue;
         }
         if (r.transformation() & QImageIOHandler::TransformationRotate90) sz.transpose();
-        items.append({f, sz});
+        // Arrastada ou colada como arquivo: vai pra dentro do projeto também.
+        items.append({ProjectImages::importIntoProject(f, projectRoot), sz});
     }
     if (files.isEmpty() && EditorImages::hasRawImage(mime)) {
         const QImage img = qvariant_cast<QImage>(mime->imageData());
