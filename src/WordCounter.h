@@ -6,6 +6,7 @@
 #include <QObject>
 #include <QString>
 #include <QTime>
+#include <QVector>
 
 #include <functional>
 
@@ -54,6 +55,30 @@ struct WordCounterSettings {
 
     QJsonObject toJson() const;
     static WordCounterSettings fromJson(const QJsonObject& o);
+};
+
+// Meta do mês (Lab "Meta do mês", 22/12/2026): soma dos dias. A meta de cada
+// dia é a que ele tinha (progress[dia].goalTarget*); dia de folga não conta;
+// dia futuro usa a meta de hoje; dia antes do primeiro registro não conta
+// (a pessoa nem usava o Qenna). Valores em palavras, ou em minutos quando a
+// meta é de tempo.
+struct MonthGoal {
+    QDate month;              // 1º dia do mês
+    int days = 0;             // dias do mês
+    int elapsed = 0;          // dias já vividos (mês passado = days; futuro = 0)
+    bool current = false;     // é o mês de hoje
+    bool time = false;        // meta em tempo: valores em minutos
+    int offDays = 0;          // folgas marcadas no mês
+    int activeDays = 0;       // dias do mês que entram na meta (sem folga, depois do 1º registro)
+    double total = 0;         // escrito no mês
+    double target = 0;        // meta do mês
+    QVector<double> actual;   // acumulado: [0] = 0, [d] = até o fim do dia d
+    QVector<double> ideal;    // meta acumulada no mesmo formato
+    double fraction() const { return target > 0 ? total / target : 0; }
+    // Pra onde o ritmo atual leva até o fim do mês (mês fechado: o total).
+    double projection() const { return current && elapsed > 0 ? total / elapsed * days : total; }
+    double remaining() const { return qMax(0.0, target - total); }
+    int daysLeft() const { return current ? days - elapsed + 1 : 0; }  // contando hoje
 };
 
 // Conta palavras por escopo. Mantém cache interno por key (chapter/item) pra
@@ -133,6 +158,13 @@ public:
 
     // Dia bateu meta (considerando snapshot do dia).
     bool dayMetGoal(const QString& dateKey) const;
+
+    // Meta do mês que contém `anyDay` (ver MonthGoal).
+    MonthGoal monthGoal(const QDate& anyDay) const;
+    // Dia da meta de hoje (janela rolante de 24h, não o calendário).
+    QDate goalToday() const;
+    // Primeiro dia com registro (inválido se não há nenhum).
+    QDate firstRecordedDay() const;
 
     // Nome legível de uma chave de doc editado ("ch:ms:chId" / "it:itemId").
     QString docDisplayName(const QString& docKey) const;

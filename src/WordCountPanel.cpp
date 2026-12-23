@@ -503,9 +503,10 @@ QWidget* WordCountPanel::buildGoalPage()
     stripHead->setSpacing(6);
     stripHead->addWidget(makeCap(tr("Últimos 14 dias"), page));
     stripHead->addStretch();
-    auto* monthLink = makeLink(tr("Mês ›"), page);
-    connect(monthLink, &QToolButton::clicked, this, openMonth);
-    stripHead->addWidget(monthLink);
+    // Mostra o mês em andamento ("Dezembro 63% ›"); o texto vem do refresh().
+    m_monthLink = makeLink(tr("Mês ›"), page);
+    connect(m_monthLink, &QToolButton::clicked, this, openMonth);
+    stripHead->addWidget(m_monthLink);
     lay->addLayout(stripHead);
     lay->addSpacing(6);
     m_strip = new CounterDayStrip(page);
@@ -800,7 +801,14 @@ void WordCountPanel::setCompactScale(int percent)
 
 void WordCountPanel::openStatsDialog(QWidget* anchor)
 {
+    // "Estatísticas ›" abre e fecha. O clique fora já fechou a janela no press,
+    // então o clique que veio logo em seguida (o release no próprio link) não
+    // pode reabrir.
+    if (m_statsDlg) { m_statsDlg->close(); return; }
+    if (m_statsClosedAt.isValid() && m_statsClosedAt.elapsed() < 400) return;
     auto* dlg = new WritingStatsDialog(m_counter, this);
+    m_statsDlg = dlg;
+    connect(dlg, &QObject::destroyed, this, [this]() { m_statsClosedAt.start(); });
     dlg->show(); // show() antes de posicionar para ter a altura real do dialog
 
     const QRect screen = anchor->screen()->availableGeometry();
@@ -814,6 +822,7 @@ void WordCountPanel::openStatsDialog(QWidget* anchor)
     x = qBound(screen.left() + 4, x, screen.right()  - dlg->width()  - 4);
     y = qBound(screen.top()  + 4, y, screen.bottom() - dlg->height() - 4);
     dlg->move(x, y);
+    dlg->activateWindow();   // pro Esc fechar sem precisar clicar nela antes
 }
 
 void WordCountPanel::setCompactStyle(const QString& style)
@@ -1264,6 +1273,17 @@ void WordCountPanel::refresh()
             days.append(day);
         }
         m_strip->setDays(days);
+    }
+    if (m_monthLink && m_counter) {
+        const MonthGoal mg = m_counter->monthGoal(m_counter->goalToday());
+        if (mg.target > 0) {
+            QString name = statsLocale().standaloneMonthName(mg.month.month(), QLocale::LongFormat);
+            if (!name.isEmpty()) name[0] = name[0].toUpper();
+            m_monthLink->setText(tr("%1 %2% ›").arg(name).arg(int(mg.fraction() * 100)));
+            m_monthLink->setToolTip(tr("Meta do mês"));
+        } else {
+            m_monthLink->setText(tr("Mês ›"));
+        }
     }
 
     if (m_sprintActive) refreshSprintPage();

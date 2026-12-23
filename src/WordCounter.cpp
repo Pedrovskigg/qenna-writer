@@ -804,6 +804,73 @@ bool WordCounter::dayMetGoal(const QString& dateKey) const {
     return tWords > 0 && day.value(QStringLiteral("words")).toInt(0) >= tWords;
 }
 
+QDate WordCounter::goalToday() const {
+    const QDate d = QDate::fromString(currentGoalDayKey(), Qt::ISODate);
+    return d.isValid() ? d : QDate::currentDate();
+}
+
+QDate WordCounter::firstRecordedDay() const {
+    // Chaves yyyy-MM-dd: a menor em ordem de texto é a mais antiga.
+    QString first;
+    const QJsonObject& prog = activeGoal().progress;
+    for (auto it = prog.begin(); it != prog.end(); ++it) {
+        const QJsonObject day = it.value().toObject();
+        if (day.value(QStringLiteral("words")).toInt(0) <= 0
+            && day.value(QStringLiteral("timeMs")).toDouble(0) <= 0) continue;
+        if (first.isEmpty() || it.key() < first) first = it.key();
+    }
+    return QDate::fromString(first, Qt::ISODate);
+}
+
+MonthGoal WordCounter::monthGoal(const QDate& anyDay) const {
+    MonthGoal mg;
+    const WordCounterSettings& g = activeGoal();
+    mg.month = QDate(anyDay.year(), anyDay.month(), 1);
+    mg.days = mg.month.daysInMonth();
+    mg.time = g.goalType == QLatin1String("time");
+    const QDate today = goalToday();
+    mg.current = (mg.month.year() == today.year() && mg.month.month() == today.month());
+    if (mg.month > today) mg.elapsed = 0;
+    else mg.elapsed = mg.current ? today.day() : mg.days;
+    QDate first = firstRecordedDay();
+    if (!first.isValid() || first > today) first = today;
+
+    mg.actual.fill(0.0, mg.days + 1);
+    mg.ideal.fill(0.0, mg.days + 1);
+    for (int d = 1; d <= mg.days; ++d) {
+        const QDate date(mg.month.year(), mg.month.month(), d);
+        const QString key = date.toString(Qt::ISODate);
+        const QJsonObject day = g.progress.value(key).toObject();
+        double value = 0;
+        if (d <= mg.elapsed && !day.isEmpty()) {
+            if (mg.time) {
+                const qint64 ms = qBound<qint64>(0, static_cast<qint64>(day.value(QStringLiteral("timeMs")).toDouble(0)), kGoalDayMs);
+                value = ms / 60000.0;
+            } else {
+                value = qMax(0, day.value(QStringLiteral("words")).toInt(0));
+            }
+        }
+        double target = 0;
+        const bool off = offDayType(key) != OffDayType::None;
+        if (off) ++mg.offDays;
+        if (!off && date >= first) {
+            // A meta que o dia tinha; dia sem registro (passado ou futuro) usa a de hoje.
+            if (!day.isEmpty() && date < today)
+                target = mg.time ? day.value(QStringLiteral("goalTargetMinutes")).toInt(g.goalTargetMinutes)
+                                 : day.value(QStringLiteral("goalTargetWords")).toInt(g.goalTargetWords);
+            else
+                target = mg.time ? g.goalTargetMinutes : g.goalTargetWords;
+            target = qMax(0.0, target);
+            ++mg.activeDays;
+        }
+        mg.actual[d] = mg.actual[d - 1] + value;
+        mg.ideal[d] = mg.ideal[d - 1] + target;
+    }
+    mg.total = mg.actual[mg.days];
+    mg.target = mg.ideal[mg.days];
+    return mg;
+}
+
 WordCounter::OffDayType WordCounter::offDayType(const QString& dateKey) const {
     const QJsonValue v = activeGoal().offDays.value(dateKey);
     if (v.isUndefined()) return OffDayType::None;

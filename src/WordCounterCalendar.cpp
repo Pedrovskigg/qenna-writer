@@ -20,9 +20,13 @@
 #include <QLocale>
 #include <QMenu>
 #include <QMouseEvent>
+#include <QRegularExpression>
 #include <QSettings>
+#include <QStackedWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
+
+#include <cmath>
 
 namespace {
 QString dayKey(const QDate& d) {
@@ -102,6 +106,49 @@ void WordCounterCalendar::buildUi()
     header->addWidget(m_nextBtn);
     outer->addLayout(header);
 
+    // Meta do mês: total / meta, a porcentagem, a barra e uma linha embaixo.
+    auto* head = new QVBoxLayout();
+    head->setSpacing(5);
+    head->setContentsMargins(0, 0, 0, 3);
+    auto* headTop = new QHBoxLayout();
+    headTop->setSpacing(6);
+    m_monthTotal = new QLabel(this);
+    m_monthTotal->setObjectName(QStringLiteral("wcpCalTotal"));
+    m_monthTotal->setTextFormat(Qt::RichText);
+    m_monthPct = new QLabel(this);
+    m_monthPct->setObjectName(QStringLiteral("wcpCalPct"));
+    headTop->addWidget(m_monthTotal, 1);
+    headTop->addWidget(m_monthPct);
+    head->addLayout(headTop);
+    m_monthBar = new CounterThinBar(this);
+    m_monthBar->setFixedHeight(5);
+    head->addWidget(m_monthBar);
+    auto* headSub = new QHBoxLayout();
+    headSub->setSpacing(6);
+    m_monthSubL = new QLabel(this);
+    m_monthSubL->setObjectName(QStringLiteral("wcpCalSub"));
+    m_monthSubL->setTextFormat(Qt::RichText);
+    m_monthSubR = new QLabel(this);
+    m_monthSubR->setObjectName(QStringLiteral("wcpCalSub"));
+    m_monthSubR->setTextFormat(Qt::RichText);
+    headSub->addWidget(m_monthSubL, 1);
+    headSub->addWidget(m_monthSubR);
+    head->addLayout(headSub);
+    outer->addLayout(head);
+
+    m_viewSeg = new CounterSegmented(this);
+    m_viewSeg->setOptions({ tr("Dias"), tr("Ritmo") },
+                          { tr("O calendário do mês, com as estrelas de cada dia"),
+                            tr("O mês acumulado: o que você escreveu, onde a meta manda estar e pra onde o seu ritmo leva") });
+    outer->addWidget(m_viewSeg);
+
+    m_views = new QStackedWidget(this);
+    m_views->setObjectName(QStringLiteral("wcpCalViews"));
+    auto* daysPage = new QWidget(m_views);
+    auto* daysLay = new QVBoxLayout(daysPage);
+    daysLay->setContentsMargins(0, 0, 0, 0);
+    daysLay->setSpacing(6);
+
     // Grid: 7 cols (D S T Q Q S S) + 6 linhas máx
     m_grid = new QGridLayout();
     m_grid->setSpacing(2);
@@ -126,7 +173,7 @@ void WordCounterCalendar::buildUi()
         lbl->setAlignment(Qt::AlignCenter);
         m_grid->addWidget(lbl, 0, c);
     }
-    outer->addLayout(m_grid);
+    daysLay->addLayout(m_grid);
 
     // Rodapé: quantos dias bateram a meta + legenda das cores.
     auto* foot = new QHBoxLayout();
@@ -148,7 +195,37 @@ void WordCounterCalendar::buildUi()
     auto* more = new QLabel(tr("mais"), this);
     more->setObjectName(QStringLiteral("wcpCalLegend"));
     foot->addWidget(more);
-    outer->addLayout(foot);
+    daysLay->addLayout(foot);
+    m_views->addWidget(daysPage);
+
+    // Ritmo: o gráfico acumulado, a legenda das linhas e a frase do ritmo.
+    auto* rhythmPage = new QWidget(m_views);
+    auto* rhythmLay = new QVBoxLayout(rhythmPage);
+    rhythmLay->setContentsMargins(0, 2, 0, 0);
+    rhythmLay->setSpacing(4);
+    m_chart = new CounterMonthChart(rhythmPage);
+    m_chart->setAccessibleName(tr("Ritmo do mês"));
+    rhythmLay->addWidget(m_chart, 1);
+    m_chartLegend = new QLabel(rhythmPage);
+    m_chartLegend->setObjectName(QStringLiteral("wcpCalLegend"));
+    m_chartLegend->setTextFormat(Qt::RichText);
+    rhythmLay->addWidget(m_chartLegend);
+    m_chartNote = new QLabel(rhythmPage);
+    m_chartNote->setObjectName(QStringLiteral("wcpCalNote"));
+    m_chartNote->setTextFormat(Qt::RichText);
+    m_chartNote->setWordWrap(true);
+    rhythmLay->addWidget(m_chartNote);
+    m_views->addWidget(rhythmPage);
+    outer->addWidget(m_views);
+
+    const int view = qBound(0, QSettings().value(QStringLiteral("wordCounter/monthView"), 0).toInt(), 1);
+    m_viewSeg->setCurrent(view);
+    m_views->setCurrentIndex(view);
+    m_viewSeg->onChanged = [this](int i) {
+        QSettings().setValue(QStringLiteral("wordCounter/monthView"), i);
+        m_views->setCurrentIndex(i);
+        refreshMonthGoal();
+    };
 
     applyThemeStyle();
 }
@@ -170,6 +247,11 @@ void WordCounterCalendar::applyThemeStyle()
             color: %4; font-size: 9px; font-weight: 600;
         }
         QLabel#wcpCalLegend { color: %4; font-size: 10px; }
+        QLabel#wcpCalTotal { color: %5; font-size: 14px; font-weight: 600; }
+        QLabel#wcpCalPct { color: %3; font-size: 12px; font-weight: 600; }
+        QLabel#wcpCalSub { color: %4; font-size: 10px; }
+        QLabel#wcpCalNote { color: %3; font-size: 11px; }
+        QStackedWidget#wcpCalViews { background: transparent; }
         QToolButton#wcpCalNav {
             background: transparent; color: %4; border: none;
             border-radius: @radius-control; font-size: 15px;
@@ -432,7 +514,127 @@ void WordCounterCalendar::refresh()
         if (col >= 7) { col = 0; ++row; }
     }
     if (m_summary) m_summary->setText(tr("%1 de %2 dias com meta").arg(metDays).arg(pastDays));
+    refreshMonthGoal();
     emit geometryChanged();
+}
+
+QString WordCounterCalendar::fmtValue(double v, bool time, bool withUnit) const
+{
+    QLocale loc = statsLocale();
+    if (!time) {
+        const QString n = loc.toString(qRound64(v));
+        return withUnit ? tr("%1 palavras").arg(n) : n;
+    }
+    const int mins = int(qRound64(v));
+    const int h = mins / 60, m = mins % 60;
+    if (h > 0 && m > 0) return tr("%1 h %2 min").arg(h).arg(m);
+    if (h > 0) return tr("%1 h").arg(h);
+    return tr("%1 min").arg(m);
+}
+
+void WordCounterCalendar::refreshMonthGoal()
+{
+    if (!m_counter || !m_monthTotal) return;
+    const MonthGoal mg = m_counter->monthGoal(m_currentMonth);
+    QLocale loc = statsLocale();
+    const QString monthName = loc.monthName(m_currentMonth.month(), QLocale::LongFormat);
+    const QString muted = Theme::toColor(Theme::textMuted()).name();
+    const QString gold = QStringLiteral("#e6c45a");
+    const QString okColor = Theme::toColor(Theme::accentSuccess()).name();
+    const bool done = mg.target > 0 && mg.total >= mg.target;
+    const int pct = mg.target > 0 ? int(mg.fraction() * 100) : 0;
+
+    // Mês fechado e batido ganha a estrela no nome.
+    QString title = tr("%1 de %2").arg(monthName).arg(m_currentMonth.year());
+    if (!mg.current && done)
+        title += QStringLiteral(" <span style='color:%1;'>&#9733;</span>").arg(gold);
+    m_monthLabel->setTextFormat(Qt::RichText);
+    m_monthLabel->setText(title);
+
+    if (mg.target > 0) {
+        m_monthTotal->setText(QStringLiteral("%1 <span style='color:%2; font-weight:400; font-size:12px;'>/ %3</span>")
+            .arg(fmtValue(mg.total, mg.time), muted, fmtValue(mg.target, mg.time, true)));
+        m_monthPct->setText(QStringLiteral("%1%").arg(pct));
+        m_monthPct->setVisible(true);
+    } else {
+        m_monthTotal->setText(fmtValue(mg.total, mg.time, true));
+        m_monthPct->setVisible(false);
+    }
+    m_monthBar->setValue(qMin(1.0, mg.fraction()), done);
+    const QString tip = mg.target > 0
+        ? tr("Meta do mês: a soma da meta de cada dia. Dia de folga não conta, e cada dia vale a meta que tinha.")
+        : QString();
+    m_monthTotal->setToolTip(tip);
+    m_monthBar->setToolTip(tip);
+
+    QString subL, subR;
+    if (mg.target <= 0) {
+        subL = tr("Nenhum dia com meta neste mês");
+    } else if (mg.current) {
+        subL = mg.offDays == 1 ? tr("%1 dias − 1 folga").arg(mg.days)
+             : mg.offDays > 1  ? tr("%1 dias − %2 folgas").arg(mg.days).arg(mg.offDays)
+                               : tr("%1 dias").arg(mg.days);
+        subR = done ? QStringLiteral("<span style='color:%1; font-weight:600;'>%2</span>").arg(okColor, tr("batida"))
+                    : tr("faltam %1").arg(fmtValue(mg.remaining(), mg.time));
+    } else {
+        subL = done ? QStringLiteral("<span style='color:%1; font-weight:600;'>&#9733; %2</span>").arg(gold, tr("meta do mês batida"))
+                    : tr("%1 fechou em %2%").arg(monthName).arg(pct);
+        if (mg.offDays == 1) subR = tr("1 folga");
+        else if (mg.offDays > 1) subR = tr("%1 folgas").arg(mg.offDays);
+    }
+    m_monthSubL->setText(subL);
+    m_monthSubR->setText(subR);
+
+    if (!m_views || m_views->currentIndex() != 1) return;
+
+    // Ritmo: as linhas, a legenda e a frase.
+    const bool showProj = mg.current && mg.elapsed < mg.days && mg.target > 0;
+    QStringList tips;
+    for (int d = 1; d <= mg.days; ++d) {
+        const QDate date(m_currentMonth.year(), m_currentMonth.month(), d);
+        const QString key = dayKey(date);
+        QString t = tr("%1 de %2").arg(d).arg(monthName);
+        if (m_counter->offDayType(key) != WordCounter::OffDayType::None) t += tr(" · folga ☾");
+        if (d <= mg.elapsed)
+            t += QLatin1Char('\n') + tr("No dia: %1 · no mês: %2")
+                     .arg(fmtValue(mg.actual[d] - mg.actual[d - 1], mg.time), fmtValue(mg.actual[d], mg.time));
+        if (mg.target > 0) t += QLatin1Char('\n') + tr("Meta até aqui: %1").arg(fmtValue(mg.ideal[d], mg.time));
+        tips << t;
+    }
+    m_chart->setData(mg.actual, mg.ideal, mg.elapsed, showProj ? mg.projection() : -1, tips);
+
+    const QString acc = Theme::toColor(Theme::accentDefault()).name();
+    QString legend = QStringLiteral("<span style='color:%1;'>&#9473;&#9473;</span> %2 &nbsp; <span style='color:%3;'>&#9549;&#9549;</span> %4")
+        .arg(acc, tr("escrito"), muted, tr("meta"));
+    if (showProj) legend += QStringLiteral(" &nbsp; <span style='color:%1;'>&#8943;</span> %2").arg(acc, tr("no seu ritmo"));
+    m_chartLegend->setText(legend);
+
+    QString note;
+    if (mg.target <= 0) {
+        note = tr("Nenhum dia com meta neste mês.");
+    } else if (mg.current && done) {
+        note = tr("Meta do mês batida. Daqui pra frente é lucro.");
+    } else if (mg.current) {
+        // Palavras: a projeção arredonda pra centena e o "por dia" pra dezena acima.
+        const double proj = mg.time ? mg.projection() : qRound64(mg.projection() / 100.0) * 100.0;
+        const double need = mg.remaining() / qMax(1, mg.daysLeft());
+        const double needR = mg.time ? std::ceil(need) : std::ceil(need / 10.0) * 10.0;
+        note = tr("No seu ritmo, você fecha %1 com <b>~%2</b> (%3% da meta).")
+                   .arg(monthName, fmtValue(proj, mg.time, true))
+                   .arg(int(mg.projection() / mg.target * 100))
+             + QStringLiteral("<br>")
+             + (mg.daysLeft() == 1
+                    ? tr("Pra bater: <b>~%1</b> hoje, o último dia.").arg(fmtValue(needR, mg.time))
+                    : tr("Pra bater: <b>~%1</b> por dia nos %2 dias que faltam.")
+                          .arg(fmtValue(needR, mg.time)).arg(mg.daysLeft()));
+    } else {
+        note = tr("Você fechou %1 com <b>%2</b>, %3% da meta.")
+                   .arg(monthName, fmtValue(mg.total, mg.time, true)).arg(pct);
+    }
+    m_chartNote->setText(note);
+    QString plain = note;
+    plain.remove(QRegularExpression(QStringLiteral("<[^>]*>")));
+    m_chart->setAccessibleDescription(plain);
 }
 
 QString WordCounterCalendar::tooltipForDay(const QString& key) const

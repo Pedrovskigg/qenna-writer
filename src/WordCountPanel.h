@@ -1,5 +1,9 @@
 #pragma once
 
+#include <QDialog>
+#include <QElapsedTimer>
+#include <QPointer>
+
 #include <QWidget>
 
 class QLabel;
@@ -128,6 +132,9 @@ private:
     QLabel* m_statNum[4] = {};
     QLabel* m_statCap[4] = {};
     CounterDayStrip* m_strip = nullptr;
+    QToolButton* m_monthLink = nullptr;  // "Dezembro 63% ›"
+    QPointer<QDialog> m_statsDlg;        // janela de Estatísticas aberta (abre e fecha no mesmo link)
+    QElapsedTimer m_statsClosedAt;
     CounterSegmented* m_goalScopeSeg = nullptr;
     CounterSegmented* m_goalTypeSeg = nullptr;
     QSpinBox* m_goalValueSpin = nullptr;

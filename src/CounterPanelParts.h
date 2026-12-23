@@ -112,3 +112,61 @@ private:
     QRectF barSlot(int i) const;
     QVector<Day> m_days;
 };
+
+// Ritmo do mês (Lab "Meta do mês", opção C): o mês acumulado dia a dia.
+// Tracejada = onde a meta manda estar; cheia = o que foi escrito; pontilhada =
+// pra onde o ritmo atual leva até o fim do mês (só no mês de hoje).
+class CounterMonthChart : public QWidget {
+public:
+    explicit CounterMonthChart(QWidget* parent = nullptr);
+    // actual/ideal: acumulados, [0] = 0 e [d] = até o fim do dia d.
+    // elapsed: dias já vividos; projection < 0 = sem projeção.
+    // tips[d - 1]: o texto que aparece com o mouse em cima do dia d.
+    void setData(const QVector<double>& actual, const QVector<double>& ideal,
+                 int elapsed, double projection, const QStringList& tips);
+    QSize sizeHint() const override { return { 228, 150 }; }
+    QSize minimumSizeHint() const override { return { 120, 90 }; }
+
+protected:
+    bool event(QEvent*) override;
+    void paintEvent(QPaintEvent*) override;
+    void mouseMoveEvent(QMouseEvent*) override;
+    void leaveEvent(QEvent*) override;
+
+private:
+    QRectF plotRect() const;
+    int dayAt(qreal x) const;
+    QVector<double> m_actual, m_ideal;
+    int m_elapsed = 0;
+    double m_projection = -1;
+    QStringList m_tips;
+    int m_hover = -1;
+};
+
+// Barras verticais simples com rótulo embaixo, risquinho opcional da meta e
+// valor escrito em cima só nas que pedem (Estatísticas: mês a mês e dias da semana).
+class CounterBarChart : public QWidget {
+public:
+    enum class Tone { Accent, Success, Muted, Faint, AccentFaded, SuccessFaded };
+    struct Bar {
+        double value = 0;
+        double target = -1;     // < 0: sem risquinho
+        QString label;          // embaixo
+        QString valueText;      // em cima (vazio = nada)
+        bool strongLabel = false;
+        Tone tone = Tone::Accent;
+        QString tooltip;
+    };
+    explicit CounterBarChart(QWidget* parent = nullptr);
+    void setBars(const QVector<Bar>& bars, int height);
+    QSize sizeHint() const override { return { 282, m_height }; }
+
+protected:
+    bool event(QEvent*) override;
+    void paintEvent(QPaintEvent*) override;
+
+private:
+    QRectF slot(int i) const;
+    QVector<Bar> m_bars;
+    int m_height = 100;
+};

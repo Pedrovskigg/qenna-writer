@@ -387,3 +387,250 @@ void CounterDayStrip::mouseReleaseEvent(QMouseEvent* e)
 {
     if (e->button() == Qt::LeftButton && rect().contains(e->pos()) && onClicked) onClicked();
 }
+
+// ------------------------------------------------------- ritmo do mês
+
+CounterMonthChart::CounterMonthChart(QWidget* parent)
+    : QWidget(parent)
+{
+    setMouseTracking(true);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+}
+
+void CounterMonthChart::setData(const QVector<double>& actual, const QVector<double>& ideal,
+                                int elapsed, double projection, const QStringList& tips)
+{
+    m_actual = actual;
+    m_ideal = ideal;
+    m_elapsed = elapsed;
+    m_projection = projection;
+    m_tips = tips;
+    update();
+}
+
+QRectF CounterMonthChart::plotRect() const
+{
+    // Embaixo, espaço pros números dos dias; em cima, folga pro ponto de hoje.
+    return QRectF(rect()).adjusted(4, 8, -4, -16);
+}
+
+int CounterMonthChart::dayAt(qreal x) const
+{
+    const int days = m_ideal.size() - 1;
+    if (days <= 0) return -1;
+    const QRectF pr = plotRect();
+    const int d = qRound((x - pr.left()) / pr.width() * days);
+    return qBound(1, d, days);
+}
+
+bool CounterMonthChart::event(QEvent* e)
+{
+    if (e->type() == QEvent::ToolTip) {
+        auto* he = static_cast<QHelpEvent*>(e);
+        const int d = dayAt(he->pos().x());
+        if (d >= 1 && d <= m_tips.size()) QToolTip::showText(he->globalPos(), m_tips[d - 1], this);
+        else QToolTip::hideText();
+        return true;
+    }
+    return QWidget::event(e);
+}
+
+void CounterMonthChart::mouseMoveEvent(QMouseEvent* e)
+{
+    const int d = dayAt(e->position().x());
+    if (d != m_hover) { m_hover = d; update(); }
+}
+
+void CounterMonthChart::leaveEvent(QEvent*)
+{
+    if (m_hover != -1) { m_hover = -1; update(); }
+}
+
+void CounterMonthChart::paintEvent(QPaintEvent*)
+{
+    const int days = m_ideal.size() - 1;
+    if (days <= 0) return;
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    const QRectF pr = plotRect();
+    const QColor acc = col(Theme::accentDefault());
+    const QColor muted = col(Theme::textMuted());
+    const QColor line = col(Theme::subtleBorder());
+    const int el = qBound(0, m_elapsed, days);
+    const double total = el < m_actual.size() ? m_actual[el] : 0;
+    double ymax = qMax(m_ideal[days], total);
+    if (m_projection > ymax) ymax = m_projection;
+    ymax = qMax(1.0, ymax * 1.06);
+    auto X = [&](double d) { return pr.left() + pr.width() * d / days; };
+    auto Y = [&](double v) { return pr.bottom() - pr.height() * v / ymax; };
+
+    p.setPen(QPen(line, 1));
+    p.drawLine(QPointF(pr.left(), pr.bottom()), QPointF(pr.right(), pr.bottom()));
+
+    if (m_hover >= 1) {
+        QColor h = col(Theme::textBright());
+        h.setAlphaF(0.35);
+        p.setPen(QPen(h, 1));
+        p.drawLine(QPointF(X(m_hover), pr.top()), QPointF(X(m_hover), pr.bottom()));
+    }
+
+    // Meta acumulada (fica reta nas folgas).
+    QPainterPath ideal;
+    for (int d = 0; d <= days; ++d) {
+        const QPointF pt(X(d), Y(m_ideal[d]));
+        if (d == 0) ideal.moveTo(pt); else ideal.lineTo(pt);
+    }
+    QPen ip(muted, 1.5);
+    ip.setDashPattern({ 2.7, 2.0 });
+    p.setPen(ip);
+    p.setBrush(Qt::NoBrush);
+    p.drawPath(ideal);
+
+    // Projeção: de hoje até o fim do mês, no ritmo atual.
+    if (m_projection >= 0 && el > 0 && el < days) {
+        QPen pp(acc, 2, Qt::CustomDashLine, Qt::RoundCap);
+        pp.setDashPattern({ 0.75, 1.75 });
+        p.setPen(pp);
+        p.drawLine(QPointF(X(el), Y(total)), QPointF(X(days), Y(m_projection)));
+    }
+
+    // O que foi escrito.
+    if (el > 0) {
+        QPainterPath act;
+        for (int d = 0; d <= el && d < m_actual.size(); ++d) {
+            const QPointF pt(X(d), Y(m_actual[d]));
+            if (d == 0) act.moveTo(pt); else act.lineTo(pt);
+        }
+        p.setPen(QPen(acc, 2, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+        p.drawPath(act);
+        p.setPen(QPen(col(Theme::panelBackground()), 2));
+        p.setBrush(acc);
+        p.drawEllipse(QPointF(X(el), Y(total)), 3.5, 3.5);
+    }
+
+    // Dias 1, 15 e o último embaixo.
+    p.setPen(muted);
+    p.setFont(pxFont(font(), 9, QFont::Medium));
+    const qreal ty = height() - 3;
+    const QFontMetricsF fm(p.font());
+    const int marks[3] = { 1, 15, days };
+    for (int i = 0; i < 3; ++i) {
+        const QString t = QString::number(marks[i]);
+        const qreal w = fm.horizontalAdvance(t);
+        qreal x = X(marks[i]) - w / 2;
+        if (i == 0) x = X(marks[i]) - 2;
+        if (i == 2) x = X(marks[i]) - w;
+        p.drawText(QPointF(x, ty), t);
+    }
+}
+
+// --------------------------------------------------- barras das estatísticas
+
+CounterBarChart::CounterBarChart(QWidget* parent)
+    : QWidget(parent)
+{
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+}
+
+void CounterBarChart::setBars(const QVector<Bar>& bars, int height)
+{
+    m_bars = bars;
+    m_height = height;
+    setFixedHeight(height);
+    updateGeometry();
+    update();
+}
+
+QRectF CounterBarChart::slot(int i) const
+{
+    const int n = qMax(1, int(m_bars.size()));
+    const qreal gap = n > 6 ? 8 : 10;
+    const qreal bw = (width() - gap * (n - 1)) / n;
+    return QRectF(i * (bw + gap), 0, bw, height());
+}
+
+bool CounterBarChart::event(QEvent* e)
+{
+    if (e->type() == QEvent::ToolTip) {
+        auto* he = static_cast<QHelpEvent*>(e);
+        for (int i = 0; i < m_bars.size(); ++i) {
+            if (slot(i).contains(he->pos()) && !m_bars[i].tooltip.isEmpty()) {
+                QToolTip::showText(he->globalPos(), m_bars[i].tooltip, this);
+                return true;
+            }
+        }
+        QToolTip::hideText();
+        return true;
+    }
+    return QWidget::event(e);
+}
+
+void CounterBarChart::paintEvent(QPaintEvent*)
+{
+    if (m_bars.isEmpty()) return;
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing, true);
+    const QColor acc = col(Theme::accentDefault());
+    const QColor ok = col(Theme::accentSuccess());
+    const QColor muted = col(Theme::textMuted());
+    const QColor bright = col(Theme::textBright());
+    const QFont small = pxFont(font(), 9, QFont::Medium);
+    const QFont strong = pxFont(font(), 9, QFont::DemiBold);
+    const QFontMetricsF fm(strong);
+    const qreal top = 15, bottom = height() - 15;
+    double ymax = 0;
+    for (const Bar& b : m_bars) ymax = qMax(ymax, qMax(b.value, b.target));
+    ymax = qMax(1.0, ymax * 1.05);
+    auto Y = [&](double v) { return bottom - (bottom - top) * v / ymax; };
+
+    for (int i = 0; i < m_bars.size(); ++i) {
+        const Bar& b = m_bars[i];
+        const QRectF s = slot(i);
+        const qreal y = Y(b.value);
+        QColor c;
+        switch (b.tone) {
+        case Tone::Accent:       c = acc; break;
+        case Tone::Success:      c = ok; break;
+        case Tone::AccentFaded:  c = withAlpha(acc, 0.45); break;
+        case Tone::SuccessFaded: c = withAlpha(ok, 0.45); break;
+        case Tone::Muted:        c = withAlpha(muted, 0.45); break;
+        case Tone::Faint:        c = withAlpha(muted, 0.28); break;
+        }
+        if (b.value > 0) {
+            // Ponta arredondada só em cima, apoiada na base.
+            const qreal r = qMin<qreal>(4, s.width() / 4);
+            const qreal h = qMax<qreal>(2, bottom - y);
+            QPainterPath path;
+            path.moveTo(s.left(), bottom);
+            path.lineTo(s.left(), bottom - h + r);
+            path.quadTo(s.left(), bottom - h, s.left() + r, bottom - h);
+            path.lineTo(s.right() - r, bottom - h);
+            path.quadTo(s.right(), bottom - h, s.right(), bottom - h + r);
+            path.lineTo(s.right(), bottom);
+            path.closeSubpath();
+            p.setPen(Qt::NoPen);
+            p.setBrush(c);
+            p.drawPath(path);
+        }
+        if (b.target >= 0) {
+            QColor t = bright;
+            t.setAlphaF(0.55);
+            p.setPen(QPen(t, 1.5));
+            p.drawLine(QPointF(s.left() - 3, Y(b.target)), QPointF(s.right() + 3, Y(b.target)));
+        }
+        p.setFont(b.strongLabel ? strong : small);
+        p.setPen(b.strongLabel ? bright : muted);
+        p.drawText(QRectF(s.left() - 4, bottom + 2, s.width() + 8, 13), Qt::AlignHCenter | Qt::AlignTop, b.label);
+        if (!b.valueText.isEmpty()) {
+            const qreal ty = qMin(y, b.target >= 0 ? Y(b.target) : y) - 3;
+            p.setFont(strong);
+            p.setPen(bright);
+            const qreal w = fm.horizontalAdvance(b.valueText) + 4;
+            qreal x = s.center().x() - w / 2;
+            x = qBound<qreal>(0, x, width() - w);
+            p.drawText(QRectF(x, ty - 12, w, 12), Qt::AlignHCenter | Qt::AlignBottom, b.valueText);
+        }
+    }
+    p.setPen(QPen(col(Theme::subtleBorder()), 1));
+    p.drawLine(QPointF(0, bottom), QPointF(width(), bottom));
+}

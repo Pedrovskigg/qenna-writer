@@ -1327,6 +1327,21 @@ QString HelpPanel::dailyGoalCounterContent() const
         "dia, você vê os detalhes: quantas palavras escreveu e quanto tempo passou escrevendo. "
         "Clicando com o botão direito, você pode marcar ou desmarcar aquele dia como folga, "
         "usando o sistema de folgas (explicado mais abaixo)."));
+    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
+        "Em cima do calendário fica a meta do mês: quanto você escreveu no mês, a meta, a "
+        "porcentagem e uma barra. A meta do mês é a soma da meta de cada dia. Um mês de 31 dias "
+        "com meta de 1.000 palavras por dia tem meta de 31.000. Dia de folga não entra na conta, "
+        "e, se você mudar a meta diária no meio do mês, cada dia continua valendo a meta que "
+        "tinha. Voltando pros meses anteriores, cada um mostra o dele, e o mês em que você bateu "
+        "a meta ganha uma estrela dourada do lado do nome. Na aba Meta, o link do mês mostra a "
+        "porcentagem do mês em andamento."));
+    html += QStringLiteral("<p style='margin-bottom:4px;'>%1</p>").arg(tr(
+        "O botão Dias | Ritmo troca o calendário por um gráfico do mês acumulado. A linha "
+        "tracejada é onde a meta manda você estar em cada dia, a linha cheia é o que você "
+        "escreveu, e a pontilhada mostra até onde o seu ritmo atual leva até o fim do mês. "
+        "Embaixo, uma frase diz com quanto você fecha o mês nesse ritmo e quanto falta por dia "
+        "pra bater a meta. Passe o mouse no gráfico pra ver cada dia. A meta do mês é só pra "
+        "acompanhar: ela não trava nem cobra nada."));
     html += QStringLiteral(
         "<p align='center'>"
         "<a href='zoom:/help/daily-goal-counter/calendar.png' style='text-decoration:none;'>"
@@ -1353,6 +1368,14 @@ QString HelpPanel::dailyGoalCounterContent() const
         "você já escreveu no projeto: dias com meta batida, streak atual e recorde, total de "
         "palavras e tempo de escrita, seu recorde diário, sua média por dia ativo, qual dia da "
         "semana você mais escreve, e qual documento você mais trabalhou."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
+        "Ele também mostra os meses: quantos meses você bateu a meta, sua média por mês e o seu "
+        "melhor mês. Em \"Mês a mês\", os últimos seis meses aparecem em barras, com um "
+        "risquinho na altura da meta de cada um, e uma linha compara este mês com o anterior até "
+        "o mesmo dia (não o mês inteiro contra alguns dias). Em \"Hábitos\", os sete dias da "
+        "semana aparecem em barras, com o dia em que você mais escreve e o em que menos escreve. "
+        "Essa média conta todos os dias desde o seu primeiro registro: dia sem escrita conta "
+        "como zero, e folga fica de fora. Se a janela ficar maior que a tela, ela rola."));
 
     html += QStringLiteral("<p style='margin-bottom:12px;'>%1</p>").arg(tr(
         "Uma coisa importante: os cartões do topo mostram um total acumulado (de onde você "
