@@ -347,6 +347,26 @@ paintings and prints.
   National Gallery of Art, Washington, 1998.20.1. CC0 (Open Access),
   https://www.nga.gov/artworks/104243-cloud-study-stormy-sunset
 
+## Theme background photos (space and city, December 2026)
+
+Photos from Unsplash (Unsplash License, https://unsplash.com/license). Poimandres Tower and
+Kanagawa Dragon Lights are recoloured with a gradient map; Silver Lining is mirrored.
+
+- Carina: photo by NASA, https://unsplash.com/photos/-hI5dX2ObAs
+- Cosmic Cliffs: photo by Mori M, https://unsplash.com/photos/Vvd6huHtHBE
+- Dust Lane: photo by NASA Hubble Space Telescope, https://unsplash.com/photos/pP8l1DIApkc
+- Kanagawa Dragon Lights: photo by Zero Take, https://unsplash.com/photos/YcYUC4e-sbk
+- Milkomeda: photo by NASA Hubble Space Telescope, https://unsplash.com/photos/SkInLcVMCUI
+- Narrowband: photo by Arnaud Girault, https://unsplash.com/photos/Sbdljjw3WBI
+- Overtime: photo by Polina Kuzovkova, https://unsplash.com/photos/zd8v_Ig3ndg
+- Pillars: photo by NASA Hubble Space Telescope, https://unsplash.com/photos/F2Nw-52w9Ek
+- Poimandres Tower: photo by Ethan Lin, https://unsplash.com/photos/AEKdzZn_bBI
+- Sampa: photo by R Spegel, https://unsplash.com/photos/QcJ8CjQEVAE
+- Silver Lining: photo by Jack Taylor, https://unsplash.com/photos/oe8sIOWI9xY
+- Steam World: photo by NASA Hubble Space Telescope, https://unsplash.com/photos/Omo3yQkasdk
+- Victoria Peak: photo by Wong Manho, https://unsplash.com/photos/G-wmyDLUcCg
+- White Dwarf: photo by NASA Hubble Space Telescope, https://unsplash.com/photos/nZF0xFE0Z8o
+
 ## Theme background photos (Tony Silva)
 
 The background image of these themes is a photograph by Tony Silva, sent
