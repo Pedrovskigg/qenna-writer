@@ -267,6 +267,10 @@ protected:
     {
         const qreal s = src(pos.x(), cosOut);
         for (QToolButton *b : m_buttons) {
+            // Botão escondido (os da IA sem chave) guarda o lugar antigo: sem
+            // isso ele roubava o clique e a dica do vizinho que ficou ali
+            // (o Reescrever virava "Revisar com a Mira", print do Pe 24/12).
+            if (!b->isVisibleTo(m_strip)) continue;
             const QRect r(b->mapTo(m_strip, QPoint(0, 0)), b->size());
             if (r.contains(QPoint(qRound(s), pos.y()))) return b;
         }

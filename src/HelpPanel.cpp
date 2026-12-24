@@ -303,6 +303,7 @@ void HelpPanel::buildTopics()
         { QStringLiteral("criador-mapa"), tr("Criador: mapa e galáxia") },
         { QStringLiteral("pensario"), tr("Pensário") },
         { QStringLiteral("ganchos"), tr("Ganchos") },
+        { QStringLiteral("trechos"), tr("Trechos") },
         { QStringLiteral("estatisticas"), tr("Estatísticas") },
         { QStringLiteral("vinculos"), tr("Vínculos") },
         { QStringLiteral("mapa-mundi"), tr("Mapa-múndi") },
@@ -321,7 +322,7 @@ void HelpPanel::buildTopics()
             QStringLiteral("meta-diaria-contador"), QStringLiteral("marcadores"), QStringLiteral("som-imersivo"),
             QStringLiteral("lembretes") } },
         { tr("Organizar"), QStringLiteral(":/icons/pensario.svg"),
-          { QStringLiteral("pensario"), QStringLiteral("ganchos"), QStringLiteral("memorias"), QStringLiteral("glossario"),
+          { QStringLiteral("pensario"), QStringLiteral("ganchos"), QStringLiteral("trechos"), QStringLiteral("memorias"), QStringLiteral("glossario"),
             QStringLiteral("estatisticas"), QStringLiteral("funcao-timeline"), QStringLiteral("outline"), QStringLiteral("mesa"),
             QStringLiteral("lousa"), QStringLiteral("criar-documentos") } },
         { tr("Mundo"),     QStringLiteral(":/icons/worldmap.svg"),
@@ -506,6 +507,7 @@ static QString helpChangedIn(const QString& id)
         { QStringLiteral("outline"),      QStringLiteral("3.0.0") },
         { QStringLiteral("lousa"),        QStringLiteral("3.0.0") },
         { QStringLiteral("mesa"),         QStringLiteral("3.2.0") },
+        { QStringLiteral("trechos"),      QStringLiteral("3.2.0") },
         { QStringLiteral("roteiro"),      QStringLiteral("3.0.0") },
         { QStringLiteral("criador-artigos"), QStringLiteral("3.0.0") },
         { QStringLiteral("criador-vistas"), QStringLiteral("3.0.0") },
@@ -678,6 +680,7 @@ QString HelpPanel::contentFor(const QString& id) const
     if (id == QStringLiteral("construtor")) return builderContent();
     if (id == QStringLiteral("pensario")) return pensarioContent();
     if (id == QStringLiteral("ganchos")) return ganchosContent();
+    if (id == QStringLiteral("trechos")) return trechosContent();
     if (id == QStringLiteral("outline")) return outlineContent();
     if (id == QStringLiteral("criador-artigos")) return criadorArticlesContent();
     if (id == QStringLiteral("criador-vistas")) return criadorViewsContent();
@@ -1866,6 +1869,73 @@ QString HelpPanel::ganchosContent() const
             "atualiza os trechos dos Ganchos."));
     para(tr("Nada é cobrado: um gancho aberto não trava nada, e uma ponta solta no fim do livro também pode ser "
             "escolha sua."));
+    return html;
+}
+
+// Trechos (tópico novo em 23/12/2026, junto com a ferramenta).
+QString HelpPanel::trechosContent() const
+{
+    QString html;
+    auto step = [&html](int n, const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1- %2</b><br>%3</p>").arg(n).arg(title, body);
+    };
+    auto para = [&html](const QString& t) { html += QStringLiteral("<p>%1</p>").arg(t); };
+    auto sub = [&html](const QString& title, const QString& body) {
+        html += QStringLiteral("<p style='margin-bottom:10px;'><b>%1</b><br>%2</p>").arg(title, body);
+    };
+
+    para(tr("Trechos são pedaços do texto que você ainda não decidiu. Uma frase que talvez sobre, um parágrafo que "
+            "pede outra versão, uma passagem pra olhar com calma depois. Você marca o trecho, segue escrevendo, e "
+            "decide quando quiser. São três tipos: <b>Não sei se fica</b>, <b>Reescrever</b> e <b>Revisar depois</b>."));
+
+    step(1, tr("Marcar um trecho."),
+         tr("Selecione o trecho num capítulo ou numa cena. No menu que aparece em cima da seleção, no fim do grupo "
+            "\"Ouvir e revisar\", ficam os três botões. Um trecho fica sempre dentro de um capítulo só; fora do "
+            "manuscrito (numa gaveta, numa ficha) o Qenna avisa que os trechos valem no texto dos capítulos."));
+
+    step(2, tr("Não sei se fica."),
+         tr("O trecho fica apagadinho, com pontinhos embaixo, e continua no texto. Clique nele pra abrir o balão:"));
+    sub(tr("Ler a cena sem este trecho."),
+        tr("O trecho some da tela e, no lugar dele, fica um [...]. É pra ler a cena sem ele e sentir se faz falta. "
+           "Ele continua no texto: o arquivo, a contagem e o salvamento não mudam, e o cursor pula o [...] pra "
+           "ninguém escrever no escuro. Clique no [...] e o trecho volta. Trocar de capítulo também traz tudo de volta."));
+    sub(tr("Contar nas palavras."),
+        tr("Desligado, o trecho sai da contagem de palavras do capítulo, da cena e do livro, mas continua no texto. "
+           "A meta do dia não muda: ela conta o que você escreveu, não o que ficou."));
+    sub(tr("Fica e Sai."),
+        tr("\"Fica\" tira a marca e o trecho volta a ser texto normal. \"Sai\" tira o trecho do texto. Os dois "
+           "se desfazem com Ctrl+Z, e o trecho volta marcado como antes."));
+
+    step(3, tr("Reescrever."),
+         tr("A versão de agora fica guardada, a Versão 2 já abre no lugar e o trecho ganha um fio azul embaixo, "
+            "com um selo do lado (2/2: a versão na página e quantas existem). A seleção continua: é só escrever "
+            "por cima. Clicar no selo passa pra próxima versão. Clique no trecho pra abrir o balão com as versões (Original, Versão 2...): "
+            "clicar numa delas troca o texto na página, e a que saiu fica guardada do jeito que estava. "
+            "\"+ Nova\" começa mais uma versão a partir da que está na página. Com muitas versões, as setas "
+            "passam de uma em uma."));
+    para(tr("Quando decidir, use \"Ficar com esta versão\": a marca sai e a versão da página fica. As outras "
+            "continuam guardadas no arquivo do projeto, nada é apagado."));
+
+    step(4, tr("Revisar depois."),
+         tr("É o marcador com comentário, já marcado como tarefa. Abre a mesma janelinha dos marcadores: escreva o "
+            "que precisa ser revisto e confirme. Ele aparece no Pensário, como todo comentário, e também no painel "
+            "dos Trechos. Quando marcar a tarefa como feita, ele aparece riscado."));
+
+    step(5, tr("O painel dos Trechos."),
+         tr("O botão Trechos fica na barra da direita (ou na de cima, se a da direita estiver desligada). O painel "
+            "mostra tudo o que está marcado, com quatro abas: Tudo, Incerto, Reescrita e Revisar, cada uma com a "
+            "conta. Primeiro vêm os trechos do capítulo aberto, depois os do resto do livro, na ordem dos "
+            "capítulos. Cada linha mostra o começo do trecho, o capítulo e o que importa dele (quantas versões, "
+            "se está fora da conta). Clique numa linha pra ir até o trecho."));
+    para(tr("O painel se arrasta pelo título e muda de tamanho pelas bordas. Um clique duplo no título devolve ele "
+            "pro lugar."));
+
+    step(6, tr("Se o texto mudar."),
+         tr("Pode editar o trecho à vontade: a marca acompanha o texto. Se você apagar o trecho inteiro à mão, ele "
+            "some do painel, mas fica guardado; um Ctrl+Z traz o texto e a marca de volta."));
+
+    para(tr("Os trechos ficam no arquivo trechos.json, dentro da pasta do projeto, e vão junto em qualquer cópia "
+            "ou backup. O texto do capítulo não ganha nada a mais: a marca só existe dentro do Qenna."));
     return html;
 }
 

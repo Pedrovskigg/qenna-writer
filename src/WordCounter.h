@@ -92,6 +92,12 @@ public:
 
     int countScene(const QString& chapterId, int sceneIndex) const;
     int countChapter(const QString& chapterId) const;
+
+    // Trechos incertos fora da conta (texto fantasma, 23/12/2026): quantas
+    // palavras do capítulo (sceneIndex -1) ou da cena não entram no número.
+    // Não mexe na meta do dia (ela conta o que foi escrito, não o que fica).
+    void setExcludedWordsProvider(std::function<int(const QString& chapterId, int sceneIndex)> provider);
+    void refreshExclusions();
     int countManuscript(const QString& manuscriptId) const;
     int countItem(const QString& itemId) const;
     int countDrawer(const QString& drawerKey) const;
@@ -272,6 +278,7 @@ private:
     bool m_unifiedEnabled = false;
     WordCounterSettings m_globalSettings;
     mutable QHash<QString, int> m_chapterCounts;       // chapterId -> words
+    std::function<int(const QString&, int)> m_excludedWords;
     mutable QHash<QString, int> m_itemCounts;          // itemId -> words
     mutable QHash<QString, int> m_chapterCharCounts;   // chapterId -> chars
     mutable QHash<QString, int> m_itemCharCounts;      // itemId -> chars

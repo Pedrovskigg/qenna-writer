@@ -54,6 +54,7 @@ qt_add_executable(qenna-writer
     src/CrashLogger.h
     src/MainWindow.cpp
     src/MainWindowGanchos.cpp
+    src/MainWindowTrechos.cpp
     src/MainWindowTour.cpp
     src/MainWindow.h
     src/ExportPanel.cpp
@@ -378,6 +379,12 @@ qt_add_executable(qenna-writer
     src/GanchosPanel.h
     src/GanchoFios.h
     src/GanchoDueStepper.h
+    src/TrechoStore.cpp
+    src/TrechoStore.h
+    src/TrechoPopup.cpp
+    src/TrechoPopup.h
+    src/TrechosPanel.cpp
+    src/TrechosPanel.h
     src/HelpPanel.cpp
     src/HelpPanel.h
     src/GlossaryAddPopup.cpp

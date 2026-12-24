@@ -101,6 +101,7 @@ private:
     QString builderContent() const;
     QString pensarioContent() const;
     QString ganchosContent() const;
+    QString trechosContent() const;
     QString outlineContent() const;
     QString criadorArticlesContent() const;
     QString criadorViewsContent() const;

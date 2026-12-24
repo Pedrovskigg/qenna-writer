@@ -510,6 +510,13 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
     ganchosButton->setToolTip(tr("Ganchos"));
     connect(ganchosButton, &QToolButton::clicked, this, &TopToolbar::ganchosToggleRequested);
 
+    // Trechos (23/12/2026): incerto, reescrita e revisar. Mesmo caminho dos Ganchos.
+    trechosButton = makeIconButton(this);
+    trechosButton->setObjectName(QStringLiteral("ttbSystem"));
+    bindIcon(trechosButton, QStringLiteral("trechos.svg"));
+    trechosButton->setToolTip(tr("Trechos"));
+    connect(trechosButton, &QToolButton::clicked, this, &TopToolbar::trechosToggleRequested);
+
     construtorButton->setObjectName(QStringLiteral("ttbSystem"));
     bindIcon(construtorButton, QStringLiteral("construtor.svg"));
     construtorButton->setToolTip(tr("Construtor"));
@@ -579,7 +586,7 @@ TopToolbar::TopToolbar(QWidget *parent, Qt::Edge side)
         readModeButton, focusButton,
         searchButton, alignButton, imageButton, m_pageButton, reminderButton,
         immersiveSoundButton, themePanelButton, settingsButton, fullscreenButton,
-        refMenuButton, pensarioButton, ganchosButton, construtorButton, miraButton,
+        refMenuButton, pensarioButton, ganchosButton, trechosButton, construtorButton, miraButton,
         indentButton, m_dropCapButton, m_typewriterButton,
     };
 
@@ -647,6 +654,7 @@ void TopToolbar::buildGroups()
         { QStringLiteral("construtor"),     construtorButton },
         { QStringLiteral("pensario"),       pensarioButton },
         { QStringLiteral("ganchos"),        ganchosButton },
+        { QStringLiteral("trechos"),        trechosButton },
         { QStringLiteral("refMenu"),        refMenuButton },
         { QStringLiteral("statistics"),     statisticsButton },
         { QStringLiteral("readAloud"),      readAloudButton },
@@ -677,7 +685,8 @@ QHash<QString, QStringList> TopToolbar::defaultButtonLayout() const
                                        QStringLiteral("repetitions") } },
         { QStringLiteral("media"),   { QStringLiteral("reminder"), QStringLiteral("immersiveSound") } },
         { QStringLiteral("worldbuilding"), { QStringLiteral("construtor"), QStringLiteral("pensario"),
-                                             QStringLiteral("ganchos"), QStringLiteral("refMenu"), QStringLiteral("statistics"),
+                                             QStringLiteral("ganchos"), QStringLiteral("trechos"),
+                                             QStringLiteral("refMenu"), QStringLiteral("statistics"),
                                              QStringLiteral("mira") } },
         { QStringLiteral("system"),  { QStringLiteral("themePanel"), QStringLiteral("settings"),
                                        QStringLiteral("fullscreen") } },
@@ -1489,7 +1498,7 @@ bool TopToolbar::parkedButton(QToolButton* b) const
 
 void TopToolbar::setProjectButtonsInRightBar(bool on)
 {
-    const QList<QToolButton*> project = { construtorButton, refMenuButton, pensarioButton, ganchosButton,
+    const QList<QToolButton*> project = { construtorButton, refMenuButton, pensarioButton, ganchosButton, trechosButton,
                                           reminderButton, statisticsButton, miraButton };
     QSet<QToolButton*> want;
     if (on) want = QSet<QToolButton*>(project.begin(), project.end());

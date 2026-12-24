@@ -3,6 +3,7 @@
 #include <QRegularExpression>
 #include <QSyntaxHighlighter>
 #include <QTextCharFormat>
+#include <QVector>
 #include <functional>
 
 class SpellChecker;
@@ -37,12 +38,29 @@ public:
     // portão, nenhum. É só aparência: nada entra no documento.
     void setDropCapGate(std::function<bool(const QTextBlock&)> gate) { m_dropCapGate = std::move(gate); }
 
+    // Trecho escondido (Trechos, "Ler a cena sem este trecho", 24/12): as letras
+    // ficam no documento, mas somem da tela. O primeiro caractere vira um vão do
+    // tamanho de "[...]" marcado com HiddenMarkProperty, e quem desenha o [...]
+    // por cima é a MainWindow. Só aparência, como a capitular: nada entra no
+    // arquivo, no desfazer nem na contagem.
+    // tail preenchido = não esconde: abre, depois do caractere em start, um vão do
+    // tamanho do selo (o "2/3" das versões da Reescrita), marcado com TailMarkProperty.
+    struct HiddenSpan { int start = 0; int length = 0; bool head = false; QString tail; };
+    void setHiddenGate(std::function<QVector<HiddenSpan>(const QTextBlock&)> gate) { m_hiddenGate = std::move(gate); }
+    static constexpr int HiddenMarkProperty = 0x100000 + 0xB2;   // QTextFormat::UserProperty + 0xB2
+    static constexpr int TailMarkProperty = 0x100000 + 0xB3;     // o texto do selo
+    // Largura do vão do selo pra um corpo de texto (quem desenha usa a mesma conta).
+    static qreal tailRoom(const QFont& body, const QString& label);
+    static QFont tailFont(const QFont& body);
+    static QString hiddenLabel() { return QStringLiteral("[...]"); }
+
 protected:
     void highlightBlock(const QString& text) override;
 
 private:
     void applyTypist(const QString& text);
     void applyDropCap(const QString& text);
+    void applyHidden(const QString& text);
     void refreshTypist();
 
 private:
@@ -53,6 +71,7 @@ private:
     bool m_suspended = false;
     std::function<bool(const QTextBlock&)> m_gate;
     std::function<bool(const QTextBlock&)> m_dropCapGate;
+    std::function<QVector<HiddenSpan>(const QTextBlock&)> m_hiddenGate;
     bool m_typistAware = false;
     bool m_typistOn = false;
     QColor m_typistInk;

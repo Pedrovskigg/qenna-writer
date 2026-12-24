@@ -221,6 +221,7 @@ signals:
     void refMenuToggleRequested();
     void pensarioToggleRequested();
     void ganchosToggleRequested();
+    void trechosToggleRequested();
     void helpRequested();
     void construtorToggleRequested();
     void miraToggleRequested();
@@ -284,6 +285,7 @@ private:
     QToolButton *refMenuButton;
     QToolButton *pensarioButton;
     QToolButton *ganchosButton = nullptr;
+    QToolButton *trechosButton = nullptr;
     QToolButton *helpButton;
     QToolButton *construtorButton;
     QToolButton *miraButton;

@@ -123,6 +123,8 @@ RightBar::RightBar(QWidget* parent)
     m_layout->addWidget(makeButton(Pensario, QStringLiteral("pensario.svg"), tr("Pensário (F4)")), 0, Qt::AlignHCenter);
     // Ganchos (06/12/2026): as pontas que a história abriu e ainda deve.
     m_layout->addWidget(makeButton(Ganchos, QStringLiteral("gancho.svg"), tr("Ganchos")), 0, Qt::AlignHCenter);
+    // Trechos (23/12/2026): o que você marcou pra decidir depois.
+    m_layout->addWidget(makeButton(Trechos, QStringLiteral("trechos.svg"), tr("Trechos")), 0, Qt::AlignHCenter);
     m_layout->addWidget(makeButton(Reminders, QStringLiteral("reminder.svg"), tr("Lembretes (F7)")), 0, Qt::AlignHCenter);
     sep();
     m_layout->addWidget(makeButton(Statistics, QStringLiteral("stats-chart.svg"), tr("Estatísticas")), 0, Qt::AlignHCenter);
@@ -449,6 +451,7 @@ void RightBar::refreshLabels()
         { Reference,  tr("Referência") },
         { Pensario,   tr("Pensário") },
         { Ganchos,    tr("Ganchos") },
+        { Trechos,    tr("Trechos") },
         { Reminders,  tr("Lembretes") },
         { Statistics, tr("Estatísticas") },
         { Assistant,  miraAssistantName() },

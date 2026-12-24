@@ -201,6 +201,8 @@
 #include "MiraPersonality.h"
 #include "MarkerPickPopup.h"
 #include "MarkerStore.h"
+#include "TrechoStore.h"
+#include "TrechosPanel.h"
 #include "PresenceUndoPopup.h"
 #include "SelectionPopup.h"
 #include "SettingsPanel.h"
@@ -979,6 +981,7 @@ MainWindow::MainWindow(QWidget *parent)
     editor->setImageMimeHandler([this](const QMimeData *m) { return insertImagesFromMime(m); });
     // Imagem selecionada (com as alças): Delete/Backspace apaga, Esc solta.
     editor->setKeyInterceptor([this](QKeyEvent *e) {
+        if (trechoKeyIntercept(e)) return true;   // trecho escondido (Trechos)
         if (!imageHandles || !imageHandles->hasSelection() || m_imgDrag != ImgDrag::None)
             return false;
         if (e->key() == Qt::Key_Escape) { hideOverlay(); return true; }
@@ -1517,6 +1520,13 @@ void MainWindow::setupEditor()
         applyAi(AiGate::enabled());
         connect(AiGate::instance(), &AiGate::enabledChanged, selectionPopup, applyAi);
     }
+    // Trechos (23/12/2026, Lab "Trechos"): no fim da ilha, depois da revisão.
+    selectionPopup->addAction(QStringLiteral("trecho-incerto.svg"), tr("Não sei se fica"),
+        [this]() { markSelectionAsTrecho(false); });
+    selectionPopup->addAction(QStringLiteral("trecho-reescrever.svg"), tr("Reescrever (guarda a versão de agora)"),
+        [this]() { markSelectionAsTrecho(true); });
+    selectionPopup->addAction(QStringLiteral("trecho-revisar.svg"), tr("Revisar depois"),
+        [this]() { markSelectionForReview(); });
 
     selectionPopup->beginGroup(tr("Alinhar"));
     selectionPopup->addAction(QStringLiteral("align-left.svg"), tr("Alinhar à esquerda"),
@@ -1918,6 +1928,7 @@ void MainWindow::setupEditor()
             for (const auto& s : seams) m_seamHits << s.first;
             hits += seams;
         }
+        hits += paintHiddenTrechos(p, clip);   // o [...] dos trechos escondidos
         return hits;
     });
     // Roteiro: cada INT./EXT. vira cena do Qenna assim que a pessoa sai da linha.
@@ -2889,6 +2900,12 @@ void MainWindow::setupEditor()
         QTimer::singleShot(0, this, [this, pos]() {
             if (!markerStore || !editor) return;
             markerStore->stripInheritedMarker(editor->document(), pos, pos + 1);
+            // Reescrita é onde se escreve: o que é digitado na ponta entra na versão.
+            if (trechoStore) {
+                const TrechoStore::Entry* te = trechoStore->find(TrechoStore::idAt(editor->document(), pos));
+                if (!te || te->type != TrechoStore::Type::Reescrita)
+                    TrechoStore::stripInherited(editor->document(), pos, pos + 1);
+            }
         });
     });
 
@@ -3767,6 +3784,9 @@ void MainWindow::setupEditor()
         if (ganchosPanel) ganchosPanel->togglePanel();
     });
 
+    // Trechos (23/12/2026): loja, balão e painel (MainWindowTrechos.cpp).
+    setupTrechos(container);
+
     // Lembretes (20/12, Lab "Lembretes de novo", E): painel como os Ganchos, ancorado à direita;
     // na Luz de cabeceira, gaveta acesa pela arandela
     remindersPanel = new RemindersPanel(remindersStore, container);
@@ -3862,6 +3882,7 @@ void MainWindow::setupEditor()
             case RightBar::Statistics: emit toolbar->statisticsRequested(); break;
             case RightBar::Assistant:  emit toolbar->miraToggleRequested(); break;
             case RightBar::Ganchos:    emit toolbar->ganchosToggleRequested(); break;
+            case RightBar::Trechos:    emit toolbar->trechosToggleRequested(); break;
             }
         });
         rightBar->isToolOpen = [this](RightBar::Tool t) -> bool {
@@ -3873,6 +3894,7 @@ void MainWindow::setupEditor()
             case RightBar::Statistics: return statsPanel && statsPanel->isPanelOpen();
             case RightBar::Assistant:  return aiChatPanel && aiChatPanel->isPanelOpen();
             case RightBar::Ganchos:    return ganchosPanel && ganchosPanel->isPanelOpen();
+            case RightBar::Trechos:    return trechosPanel && trechosPanel->isPanelOpen();
             }
             return false;
         };
@@ -3882,6 +3904,7 @@ void MainWindow::setupEditor()
         rightBar->watchPanel(RightBar::Statistics, statsPanel);
         rightBar->watchPanel(RightBar::Assistant, aiChatPanel);
         rightBar->watchPanel(RightBar::Ganchos, ganchosPanel);
+        rightBar->watchPanel(RightBar::Trechos, trechosPanel);
         if (remindersStore) rightBar->setReminderBadge(remindersStore->hasActive());
     }
     if (markerStore) {
@@ -6743,7 +6766,7 @@ bool MainWindow::chromeBusy() const
 
     const QList<const QWidget*> panels = {
         drawerListPanel, manuscriptPanel, projectDrawerPanel, refMenuPanel, pensarioPanel, statsPanel,
-        ganchosPanel, aiChatPanel, ambiencePanel, helpPanel, remindersPanel, settingsPanel,
+        ganchosPanel, trechosPanel, aiChatPanel, ambiencePanel, helpPanel, remindersPanel, settingsPanel,
         themesPanel, projectInfoPanel, characterSheetPanel, globalSearchPanel,
         timelinePanel, lousaPanel, groupsPanel, bondViewPanel,
         // Abertos pela LeftBar, mas filhos da janela (não são popup): sem eles
@@ -6927,8 +6950,16 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         if (handleImageMouse(event)) return true;
         if (event->type() == QEvent::MouseButtonPress) {
             hideOverlay();
+            trechoHoverAt(QPoint(-1, -1));   // clique fora fecha o balão do trecho
+        } else if (event->type() == QEvent::MouseButtonRelease) {
+            // Clique (sem selecionar) num trecho marcado abre o balão dele, como no Lab.
+            auto *me = static_cast<QMouseEvent*>(event);
+            if (me->button() == Qt::LeftButton && !editor->textCursor().hasSelection()
+                && !trechoHiddenClick(me->pos()) && !trechoChipClick(me->pos()))
+                trechoHoverAt(me->pos());
         } else if (event->type() == QEvent::MouseMove) {
             auto *me = static_cast<QMouseEvent*>(event);
+            trechoHiddenHover(me->pos());
             QString id;
             QRect boundsGlobal;
             if (markerStore && markerAtViewportPos(me->pos(), id, boundsGlobal)) {
@@ -8266,6 +8297,10 @@ void MainWindow::applyProjectRoot(const QString& root)
     if (markerStore) {
         markerStore->setProjectRoot(root);
         markerStore->load();
+    }
+    if (trechoStore) {
+        trechoStore->setProjectRoot(root);
+        trechoStore->load();
     }
     if (notesStore) {
         notesStore->setProjectRoot(root);
@@ -10494,6 +10529,7 @@ void MainWindow::positionExternalScrollBar()
     if (refMenuPanel && refMenuPanel->isVisible()) refMenuPanel->raise();
     if (statsPanel && statsPanel->isVisible()) statsPanel->raise();
     if (ganchosPanel && ganchosPanel->isVisible()) ganchosPanel->raise();
+    if (trechosPanel && trechosPanel->isVisible()) trechosPanel->raise();
     positionAutoNavHint();
 }
 
@@ -10527,6 +10563,7 @@ void MainWindow::updatePanelInsets()
     if (pensarioPanel) { pensarioPanel->setTopInset(top); pensarioPanel->setRightInset(right); }
     if (statsPanel)    { statsPanel->setTopInset(top);    statsPanel->setRightInset(right); }
     if (ganchosPanel)  { ganchosPanel->setTopInset(top);  ganchosPanel->setRightInset(right); }
+    if (trechosPanel)  { trechosPanel->setTopInset(top);  trechosPanel->setRightInset(right); }
     if (remindersPanel) { remindersPanel->setTopInset(top); remindersPanel->setRightInset(right); }
     if (aiChatPanel)   { aiChatPanel->setTopInset(top);   aiChatPanel->setRightInset(right); }
     // RefMenu e janela propria: so guarda o valor e se afasta quando for abrir.

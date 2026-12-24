@@ -18,6 +18,7 @@
 #include "CriadorWindow.h"
 #include "DrawerListPanel.h"
 #include "GanchosPanel.h"
+#include "TrechosPanel.h"
 #include "ManuscriptPanel.h"
 #include "MesaPanel.h"
 #include "OnboardingTour.h"
@@ -40,7 +41,7 @@ namespace {
 
 const QStringList kToolTipIds = { QStringLiteral("criador"), QStringLiteral("manuscritos"), QStringLiteral("personagens"),
                                   QStringLiteral("referencia"), QStringLiteral("pensario"), QStringLiteral("ganchos"),
-                                  QStringLiteral("contador"), QStringLiteral("mesa") };
+                                  QStringLiteral("contador"), QStringLiteral("mesa"), QStringLiteral("trechos") };
 
 // O retângulo dos widgets visíveis, nas coordenadas do host (que pode ser
 // outra janela: vai pelo global).
@@ -103,6 +104,7 @@ bool MainWindow::toolTipToolOpen(const QString& id) const
     if (id == QLatin1String("referencia")) return refMenuPanel && refMenuPanel->isVisible();
     if (id == QLatin1String("pensario")) return pensarioPanel && pensarioPanel->isVisible() && pensarioPanel->isPanelOpen();
     if (id == QLatin1String("ganchos")) return ganchosPanel && ganchosPanel->isPanelOpen();
+    if (id == QLatin1String("trechos")) return trechosPanel && trechosPanel->isPanelOpen();
     if (id == QLatin1String("mesa")) return mesaPanel && mesaPanel->tipsReady();
     if (id == QLatin1String("contador")) return wordCountPanel && wordCountPanel->isVisible() && wordCountPanel->isFullMode();
     return false;
@@ -304,6 +306,19 @@ void MainWindow::startToolTipsFor(const QString& id)
             list, false);
         add(tr("Ele flutua"), tr("Arraste pelo título pra mover. Dois cliques voltam ele pro lugar."),
             [this, p]() { return tipUnite(this, p->tipParts(QStringLiteral("header"))); }, false);
+    } else if (id == QLatin1String("trechos")) {
+        name = tr("Trechos");
+        skipTip = tr("Fecha as dicas dos Trechos.");
+        TrechosPanel* p = trechosPanel;
+        auto list = [this, p]() { return tipTop(tipUnite(this, p->tipParts(QStringLiteral("list"))), 120); };
+        add(tr("O que você ainda não decidiu"),
+            tr("Selecione um trecho no texto. No fim do menu da seleção ficam <b>Não sei se fica</b>, <b>Reescrever</b> e <b>Revisar depois</b>. Tudo o que você marcar aparece aqui."),
+            list, false);
+        add(tr("Uma aba pra cada tipo"), tr("<b>Tudo</b>, <b>Incerto</b>, <b>Reescrita</b> e <b>Revisar</b>, cada uma com a conta."),
+            [this, p]() { return tipUnite(this, p->tipParts(QStringLiteral("tabs"))); }, false);
+        add(tr("Clique pra decidir"),
+            tr("Uma linha aqui leva até o trecho. No texto, clique no trecho pra abrir o balão: ler a cena sem ele, trocar de versão, ficar ou tirar."),
+            list, false);
     } else if (id == QLatin1String("contador")) {
         name = tr("Contador");
         skipTip = tr("Fecha as dicas do Contador.");
@@ -357,6 +372,7 @@ void MainWindow::startToolTipsFor(const QString& id)
             { QStringLiteral("referencia"), QStringLiteral("menu-referencia") },
             { QStringLiteral("pensario"), QStringLiteral("pensario") },
             { QStringLiteral("ganchos"), QStringLiteral("ganchos") },
+            { QStringLiteral("trechos"), QStringLiteral("trechos") },
             { QStringLiteral("contador"), QStringLiteral("meta-diaria-contador") },
             { QStringLiteral("criador"), QStringLiteral("construtor") },
             { QStringLiteral("mesa"), QStringLiteral("mesa") },

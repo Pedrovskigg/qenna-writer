@@ -1030,6 +1030,7 @@ void TopToolbar::rebuildRibbonPages()
             QBoxLayout* anotar = full ? group(tr("Anotar")) : row;
             put(anotar, pensarioButton, r, tr("Pensário"), tab);
             put(anotar, ganchosButton, r, tr("Ganchos"), tab);
+            put(anotar, trechosButton, r, tr("Trechos"), tab);
             put(full ? group(tr("Consultar")) : row, refMenuButton, r, tr("Referência"), tab);
             if (AiGate::enabled())   // sem chave, nem o grupo "Conversar" aparece
                 put(full ? group(tr("Conversar")) : row, miraButton, r, assistant, tab);

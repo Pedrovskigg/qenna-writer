@@ -24,7 +24,7 @@ class LeftBarLabels;
 class RightBar : public QWidget {
     Q_OBJECT
 public:
-    enum Tool { Construtor, Reference, Pensario, Reminders, Statistics, Assistant, Ganchos };
+    enum Tool { Construtor, Reference, Pensario, Reminders, Statistics, Assistant, Ganchos, Trechos };
     Q_ENUM(Tool)
 
     explicit RightBar(QWidget* parent = nullptr);

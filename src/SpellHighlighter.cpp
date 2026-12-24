@@ -135,7 +135,7 @@ void SpellHighlighter::highlightBlock(const QString& text)
         setFormat(frag.position() - blk.position(), frag.length(), fmt);
     }
 
-    if (m_suspended) return;
+    if (m_suspended) { applyHidden(text); return; }
     if (m_enabled && m_checker && m_checker->isEnabled() && !text.isEmpty() && (!m_gate || m_gate(blk))) {
         auto it = m_wordRe.globalMatch(text);
         while (it.hasNext()) {
@@ -150,6 +150,95 @@ void SpellHighlighter::highlightBlock(const QString& text)
     // Por último: as letras da máquina se juntam ao que já foi marcado.
     applyTypist(text);
     applyDropCap(text);
+    applyHidden(text);
+}
+
+QFont SpellHighlighter::tailFont(const QFont& body)
+{
+    QFont f(QStringLiteral("Inter"));
+    if (body.pixelSize() > 0) f.setPixelSize(qMax(8, qRound(body.pixelSize() * 0.72)));
+    else f.setPointSizeF(qMax<qreal>(6.5, body.pointSizeF() * 0.72));
+    f.setWeight(QFont::DemiBold);
+    return f;
+}
+
+qreal SpellHighlighter::tailRoom(const QFont& body, const QString& label)
+{
+    const QFontMetricsF fm(tailFont(body));
+    return fm.horizontalAdvance(label) + fm.height() * 1.1 + 6;   // borda + respiro dos dois lados
+}
+
+// Trecho escondido: as letras vão pra fonte vazia e encolhem até não ocupar
+// nada; o primeiro caractere guarda o lugar do "[...]" (o mesmo truque da
+// capitular). Vem por último pra passar por cima do corretor, da máquina e da letra grande.
+void SpellHighlighter::applyHidden(const QString& text)
+{
+    if (!m_hiddenGate) return;
+    const QTextBlock blk = currentBlock();
+    const QVector<HiddenSpan> spans = m_hiddenGate(blk);
+    if (spans.isEmpty()) return;
+    const int n = text.size();
+    for (const HiddenSpan& sp : spans) {
+        const int a = qBound(0, sp.start, n), b = qBound(0, sp.start + sp.length, n);
+        if (b <= a) continue;
+        if (!sp.tail.isEmpty()) {
+            // Selo depois do caractere: só o espaçamento dele cresce.
+            QFont body = document()->defaultFont();
+            for (auto fi = blk.begin(); !fi.atEnd(); ++fi) {
+                const QTextFragment frag = fi.fragment();
+                if (!frag.isValid()) continue;
+                const int fa = frag.position() - blk.position();
+                if (a >= fa && a < fa + frag.length()) { body = frag.charFormat().font().resolve(body); break; }
+            }
+            QTextCharFormat f = format(a);
+            f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+            f.setFontLetterSpacing(body.letterSpacingType() == QFont::AbsoluteSpacing ? body.letterSpacing() + tailRoom(body, sp.tail)
+                                                                                       : tailRoom(body, sp.tail));
+            f.setProperty(TailMarkProperty, sp.tail);
+            setFormat(a, 1, f);
+            continue;
+        }
+        // O corpo onde o trecho começa (formato do pedaço, senão o do documento).
+        QFont body = document()->defaultFont();
+        for (auto fi = blk.begin(); !fi.atEnd(); ++fi) {
+            const QTextFragment frag = fi.fragment();
+            if (!frag.isValid()) continue;
+            const int fa = frag.position() - blk.position();
+            if (a >= fa && a < fa + frag.length()) { body = frag.charFormat().font().resolve(body); break; }
+        }
+        const bool px = body.pixelSize() > 0;
+        QFont holder = body;
+        holder.setFamilies(QStringList{ DropCap::spacerFamily() });
+        QFont tiny = holder;
+        if (px) tiny.setPixelSize(1); else tiny.setPointSizeF(1.0);
+        const QFontMetricsF holderFm(holder), tinyFm(tiny);
+        const qreal room = QFontMetricsF(body).horizontalAdvance(hiddenLabel()) + QFontMetricsF(body).height() * 0.3;
+        for (int i = a; i < b; ++i) {
+            const QString ch = text.mid(i, 1);
+            const bool head = sp.head && i == a;
+            QTextCharFormat f;
+            f.setVerticalAlignment(QTextCharFormat::AlignBaseline);
+            f.setBaselineOffset(0);
+            f.setFontFamilies(holder.families());
+            f.setForeground(Qt::transparent);
+            f.setUnderlineStyle(QTextCharFormat::NoUnderline);
+            f.setFontUnderline(false);
+            f.setProperty(DropCap::MarkProperty, false);
+            f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+            if (head) {
+                // Do tamanho do corpo, pra linha não encolher: o vão é o do [...].
+                if (px) f.setProperty(QTextFormat::FontPixelSize, holder.pixelSize());
+                else f.setFontPointSize(holder.pointSizeF());
+                f.setFontLetterSpacing(room - holderFm.horizontalAdvance(ch));
+                f.setProperty(HiddenMarkProperty, true);
+            } else {
+                if (px) f.setProperty(QTextFormat::FontPixelSize, 1);
+                else f.setFontPointSize(1.0);
+                f.setFontLetterSpacing(-tinyFm.horizontalAdvance(ch));
+            }
+            setFormat(i, 1, f);
+        }
+    }
 }
 
 // A primeira letra do capítulo cresce e sobe acima da linha (DropCap, "Elevada").

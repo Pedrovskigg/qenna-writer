@@ -303,6 +303,11 @@
         <file alias="pensario.svg">../src/assets/icons/pensario.svg</file>
         <file alias="gancho.svg">../src/assets/icons/gancho.svg</file>
         <file alias="gancho-cumprir.svg">../src/assets/icons/gancho-cumprir.svg</file>
+        <file alias="trechos.svg">../src/assets/icons/trechos.svg</file>
+        <file alias="trechos-tudo.svg">../src/assets/icons/trechos-tudo.svg</file>
+        <file alias="trecho-incerto.svg">../src/assets/icons/trecho-incerto.svg</file>
+        <file alias="trecho-reescrever.svg">../src/assets/icons/trecho-reescrever.svg</file>
+        <file alias="trecho-revisar.svg">../src/assets/icons/trecho-revisar.svg</file>
         <file alias="construtor.svg">../src/assets/icons/constructor.svg</file>
         <file alias="worldmap.svg">../src/assets/icons/worldmap.svg</file>
         <file alias="reminder.svg">../src/assets/icons/reminder.svg</file>

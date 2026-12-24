@@ -320,14 +320,28 @@ QString WordCounter::itemHtml(const QString& itemId) const {
 int WordCounter::countScene(const QString& chapterId, int sceneIndex) const {
     const QString chHtml = chapterHtml(chapterId);
     const QString segment = SceneUtils::getSceneHtml(chHtml, sceneIndex);
-    return countWordsInHtml(segment);
+    const int n = countWordsInHtml(segment);
+    return m_excludedWords ? qMax(0, n - m_excludedWords(chapterId, sceneIndex)) : n;
+}
+
+void WordCounter::setExcludedWordsProvider(std::function<int(const QString&, int)> provider)
+{
+    m_excludedWords = std::move(provider);
+    refreshExclusions();
+}
+
+void WordCounter::refreshExclusions()
+{
+    m_chapterCounts.clear();
+    scheduleEmit();
 }
 
 int WordCounter::countChapter(const QString& chapterId) const {
     auto it = m_chapterCounts.constFind(chapterId);
     if (it != m_chapterCounts.constEnd()) return it.value();
     const QString html = chapterHtml(chapterId);
-    const int n = countWordsInHtml(html);
+    int n = countWordsInHtml(html);
+    if (m_excludedWords) n = qMax(0, n - m_excludedWords(chapterId, -1));
     m_chapterCounts.insert(chapterId, n);
     return n;
 }

@@ -68,7 +68,7 @@ class PensarioPanel;
 class StatsPanel;
 class ElementsStore;
 class SpellChecker;
-class SpellHighlighter;
+#include "SpellHighlighter.h"
 class SpellEditor;
 class SettingsPanel;
 class SelectionPopup;
@@ -438,6 +438,32 @@ private:
     void openGanchoPassage(const GanchoStore::Passage& passage);
     void ganchoNoticeAfterChange(const QString& id);
     void checkGanchoDeadlines();
+    // Trechos (MainWindowTrechos.cpp, 23/12/2026): incerto, reescrita e o painel.
+    void setupTrechos(QWidget* container);
+    void markSelectionAsTrecho(bool reescrita);
+    void markSelectionForReview();
+    void applyTrechosToEditor();
+    void refreshTrechoVisuals();
+    void scheduleTrechoVisuals();
+    bool trechoHoverAt(const QPoint& viewportPos);
+    void onTrechoAction(const QString& id, int action, int arg);
+    // "Ler a cena sem este trecho": o trecho some da tela (fica no arquivo) e vira [...].
+    void setTrechoHidden(const QString& id, bool hidden);
+    void rehighlightTrechoRange(int from, int to);
+    QList<QPair<QRect, QString>> paintHiddenTrechos(class QPainter& p, const QRect& clip);
+    bool trechoHiddenClick(const QPoint& viewportPos);
+    void trechoHiddenHover(const QPoint& viewportPos);
+    void appendTrechoTails(const class QTextBlock& b, QVector<SpellHighlighter::HiddenSpan>& out) const;
+    void paintTrechoChip(class QPainter& p, const class QTextBlock& b, const class QTextLayout* layout, int at,
+                         const QString& label, const QRect& clip, const QPoint& mouse,
+                         QList<QPair<QRect, QString>>& tips);
+    bool trechoChipClick(const QPoint& viewportPos);
+    bool trechoKeyIntercept(class QKeyEvent* e);
+    void guardCursorFromHiddenTrechos();
+    void switchTrechoVersion(const QString& id, int version, bool fresh, bool quiet = false);
+    void openTrechoInEditor(const QString& kind, const QString& docKey, const QString& id);
+    QString trechoDocKeyAt(int position) const;
+    int trechoSceneAt(int position) const;
     // Abre o popup de "Salvar como menção ao sistema…" a partir da seleção atual.
     void addSelectionToConstrutorMention();
     void addSelectionToTerritorioMention();
@@ -685,6 +711,19 @@ private:
     GanchoStore *ganchoStore = nullptr;
     class GanchosPanel *ganchosPanel = nullptr;
     class GanchoPopup *ganchoPopup = nullptr;
+    // Trechos (23/12/2026)
+    class TrechoStore *trechoStore = nullptr;
+    class TrechosPanel *trechosPanel = nullptr;
+    class TrechoPopup *trechoPopup = nullptr;
+    class QTimer *trechoVisualTimer = nullptr;
+    QString trechoHoverId;
+    QRect trechoPopupAnchor;
+    QSet<QString> trechoHiddenIds;
+    QList<QPair<QRect, QString>> trechoHiddenHits;   // onde cada [...] foi desenhado
+    QList<QPair<QRect, QString>> trechoChipHits;     // onde cada selo de versão foi desenhado
+    int trechoLastCursorPos = 0;
+    QRect trechoHiddenHoverRect;
+    bool trechoGuarding = false;
     std::optional<GanchoStore::Passage> m_pendingGancho;
     class Thesaurus *thesaurus = nullptr;
     class ThesaurusPopup *thesaurusPopup = nullptr;
