@@ -2389,6 +2389,38 @@ Disfruta.</translation>
         <source>Nenhum relato aqui.</source>
         <translation>Ningún reporte aquí.</translation>
     </message>
+    <message>
+        <source>Respondeu, esperando você</source>
+        <translation>Respondió, esperando tu respuesta</translation>
+    </message>
+    <message>
+        <source>Responder</source>
+        <translation>Responder</translation>
+    </message>
+    <message>
+        <source>Chegou uma mensagem nova enquanto você escrevia. Leia e envie de novo.</source>
+        <translation>Llegó un mensaje nuevo mientras escribías. Léelo y envía otra vez.</translation>
+    </message>
+    <message>
+        <source>Escreva sua resposta</source>
+        <translation>Escribe tu respuesta</translation>
+    </message>
+    <message>
+        <source>Lembrou de mais alguma coisa? Escreva aqui.</source>
+        <translation>¿Recordaste algo más? Escríbelo aquí.</translation>
+    </message>
+    <message>
+        <source>Todos podem ler, como o resto do relato.</source>
+        <translation>Todos pueden leerlo, como el resto del informe.</translation>
+    </message>
+    <message>
+        <source>A mensagem passou do tamanho máximo.</source>
+        <translation>El mensaje supera el tamaño máximo.</translation>
+    </message>
+    <message>
+        <source>Muitas mensagens seguidas. Tente de novo daqui a pouco.</source>
+        <translation>Demasiados mensajes seguidos. Inténtalo de nuevo en un rato.</translation>
+    </message>
 </context>
 <context>
     <name>CardItem</name>

@@ -59,13 +59,14 @@ BugReport parseBug(const QJsonObject& o)
 
 QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt)
 {
-    static const QRegularExpression mark(QStringLiteral("(?:^|\\n\\s*\\n)— (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}) —\\n"));
+    static const QRegularExpression mark(QStringLiteral("(?:^|\\n\\s*\\n)— (\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2})(?: · ([^\\n]+))? —\\n"));
     QList<BugMessage> out;
     qsizetype from = 0;
     QDateTime at;
+    QString who;
     auto push = [&](qsizetype end) {
         const QString t = reply.mid(from, end - from).trimmed();
-        if (!t.isEmpty()) out.append({ at, t });
+        if (!t.isEmpty()) out.append({ at, t, who });
     };
     auto it = mark.globalMatch(reply);
     while (it.hasNext()) {
@@ -73,6 +74,7 @@ QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt)
         push(m.capturedStart());
         from = m.capturedEnd();
         at = QDateTime::fromString(m.captured(1), QStringLiteral("yyyy-MM-dd HH:mm"));
+        who = m.captured(2);
     }
     push(reply.size());
     if (out.size() == 1 && !out.first().at.isValid()) out.first().at = replyAt;
@@ -82,10 +84,10 @@ QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt)
 QString joinBugReply(const QList<BugMessage>& messages)
 {
     if (messages.isEmpty()) return {};
-    if (messages.size() == 1) return messages.first().text;
+    if (messages.size() == 1 && messages.first().from.isEmpty()) return messages.first().text;
     QStringList parts;
     for (const BugMessage& m : messages)
-        parts << (m.at.isValid() ? QStringLiteral("— %1 —\n").arg(m.at.toLocalTime().toString(QStringLiteral("yyyy-MM-dd HH:mm"))) : QString()) + m.text;
+        parts << (m.at.isValid() ? QStringLiteral("— %1%2 —\n").arg(m.at.toLocalTime().toString(QStringLiteral("yyyy-MM-dd HH:mm")), m.from.isEmpty() ? QString() : QStringLiteral(" · ") + m.from) : QString()) + m.text;
     return parts.join(QStringLiteral("\n\n"));
 }
 
@@ -222,6 +224,9 @@ void BugFeed::update(qint64 id, const QString& stage, const QString& reply, cons
     o.insert(QStringLiteral("stage"), stage);
     o.insert(QStringLiteral("reply"), reply);
     o.insert(QStringLiteral("version"), version);
+    // a conversa que estava na tela: se a pessoa respondeu depois disso, o servidor recusa
+    for (const BugReport& x : m_all)
+        if (x.id == id) o.insert(QStringLiteral("base"), x.replyAt.isValid() ? x.replyAt.toMSecsSinceEpoch() : 0);
     QNetworkReply* r = RecadosFeed::instance()->network()->post(request(QStringLiteral("/bugs/%1").arg(id), true),
                                                                 QJsonDocument(o).toJson(QJsonDocument::Compact));
     connect(r, &QNetworkReply::finished, this, [this, r, id, reply]() {
@@ -229,6 +234,12 @@ void BugFeed::update(qint64 id, const QString& stage, const QString& reply, cons
         const int status = r->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
         if (status == 403) { RecadosFeed::instance()->setAdminKey(QString()); emit adminKeyRejected(); return; }
         const QJsonObject res = QJsonDocument::fromJson(r->readAll()).object();
+        if (res.value(QStringLiteral("error")).toString() == QLatin1String("changed")) {
+            emit updated(id, false);
+            emit conflict(id);
+            fetchAll();
+            return;
+        }
         if (!res.value(QStringLiteral("ok")).toBool()) { emit updated(id, false); return; }
         const BugReport b = parseBug(res.value(QStringLiteral("bug")).toObject());
         for (BugReport& x : m_all) if (x.id == id) x = b;
@@ -238,6 +249,38 @@ void BugFeed::update(qint64 id, const QString& stage, const QString& reply, cons
         emit updated(id, b.reply.size() + 50 >= reply.trimmed().size());   // 50: o que a limpeza de lá tira
         emit changed();
     });
+}
+
+void BugFeed::reply(qint64 id, const QString& text)
+{
+    if (!enabled()) return;
+    QJsonObject o;
+    o.insert(QStringLiteral("client"), RecadosFeed::clientId());
+    o.insert(QStringLiteral("text"), text);
+    QNetworkReply* r = RecadosFeed::instance()->network()->post(request(QStringLiteral("/bugs/%1/reply").arg(id)),
+                                                                QJsonDocument(o).toJson(QJsonDocument::Compact));
+    connect(r, &QNetworkReply::finished, this, [this, r, id]() {
+        r->deleteLater();
+        const QJsonObject res = QJsonDocument::fromJson(r->readAll()).object();
+        const QString err = res.value(QStringLiteral("error")).toString();
+        if (!res.value(QStringLiteral("ok")).toBool() || !res.contains(QStringLiteral("bug"))) {
+            emit replied(id, err.isEmpty() ? QStringLiteral("network") : err);
+            if (err == QLatin1String("changed")) { emit conflict(id); fetchMine(); }
+            return;
+        }
+        const BugReport b = parseBug(res.value(QStringLiteral("bug")).toObject());
+        for (QList<BugReport>* l : { &m_mine, &m_public, &m_all })
+            for (BugReport& x : *l) if (x.id == id) x = b;
+        markSeen();   // a própria resposta não é novidade pra quem escreveu
+        emit replied(id, QString());
+        emit changed();
+    });
+}
+
+bool BugFeed::waitsAuthor(const BugReport& b)
+{
+    const QList<BugMessage> l = splitBugReply(b.reply, b.replyAt);
+    return !l.isEmpty() && !l.last().from.isEmpty();
 }
 
 void BugFeed::remove(qint64 id)
@@ -267,6 +310,12 @@ bool BugFeed::hasNews() const
         if (seen.contains(k)) { if (seen.value(k).toString() != seenKey(b)) return true; }
         else if (b.stage != QLatin1String("sent") || !b.reply.isEmpty()) return true;
     }
+    // no app do autor: alguém respondeu e ele ainda não abriu a Central
+    if (isAuthor()) {
+        const QVariantMap mine = QSettings().value(QStringLiteral("bugs/authorSeen")).toMap();
+        for (const BugReport& b : m_all)
+            if (waitsAuthor(b) && mine.value(QString::number(b.id)).toString() != seenKey(b)) return true;
+    }
     return false;
 }
 
@@ -275,4 +324,8 @@ void BugFeed::markSeen()
     QVariantMap seen;
     for (const BugReport& b : m_mine) seen.insert(QString::number(b.id), seenKey(b));
     QSettings().setValue(QStringLiteral("bugs/seen"), seen);
+    if (!isAuthor() || !m_allLoaded) return;
+    QVariantMap all;
+    for (const BugReport& b : m_all) all.insert(QString::number(b.id), seenKey(b));
+    QSettings().setValue(QStringLiteral("bugs/authorSeen"), all);
 }

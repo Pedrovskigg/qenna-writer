@@ -15,7 +15,9 @@
 //   GET  /bugs/public         → todos os relatos, com nome (público desde 25/11: quem chega vê se o bug já foi contado)
 //   GET  /bugs/resolved       → [{ id, title, version, updated }]
 //   GET  /bugs/all            (chave) → todos, com nome e ambiente
-//   POST /bugs/<id>           (chave) ← { stage?, reply?, version? }
+//   POST /bugs/<id>           (chave) ← { stage?, reply?, version?, base? }  (base = o reply_at que o autor
+//                                     tinha na tela: se chegou mensagem depois, devolve 409 em vez de apagá-la)
+//   POST /bugs/<id>/reply     ← { client, text }  · só quem abriu o relato; entra na mesma conversa
 //   DELETE /bugs/<id>         (chave)
 //
 //   GET    /reactions?me=<id>       → { "<recado>": { heart, fire, clap, laugh, mine: [kinds] }, ... }
@@ -325,6 +327,7 @@ async function updateBug(request, env, id) {
   try { d = await request.json(); } catch { return fail('bad-request'); }
   const b = await env.DB.prepare('SELECT * FROM bugs WHERE id = ?').bind(id).first();
   if (!b) return fail('gone', 404);
+  if (d.base !== undefined && Number(d.base) !== Number(b.reply_at || 0)) return fail('changed', 409);
   const now = Date.now();
   const stage = BUG_STAGES.includes(d.stage) ? d.stage : b.stage;
   const reply = d.reply != null ? clean(d.reply, 12000) : b.reply;
@@ -334,6 +337,40 @@ async function updateBug(request, env, id) {
     .bind(stage, reply, replyAt, version, now, id).run();
   const nb = await env.DB.prepare('SELECT * FROM bugs WHERE id = ?').bind(id).first();
   return json({ ok: true, bug: bugOut(nb, true) });
+}
+
+// Quem abriu o relato responde (26/12). A conversa é um texto só, com uma linha de data por
+// mensagem: "— 2026-12-26 20:10 —" é o autor; "— 2026-12-26 20:10 · Nome —" é quem relatou.
+const MAX_REPLY = 2000, MAX_REPLIES = 10, MAX_THREAD = 12000;   // letras por mensagem, mensagens por hora, letras por relato
+const stamp = (ms) => new Date(ms - 3 * 3600 * 1000).toISOString().slice(0, 16).replace('T', ' ');   // horário de Brasília, como o autor grava
+async function replyBug(request, env, id) {
+  let d;
+  try { d = await request.json(); } catch { return fail('bad-request'); }
+  if (!validClient(d.client)) return fail('bad-request');
+  const b = await env.DB.prepare('SELECT * FROM bugs WHERE id = ?').bind(id).first();
+  if (!b) return fail('gone', 404);
+  if (b.client !== await bugClient(env, d.client)) return fail('forbidden', 403);
+  // linha começando com "— 2026-..." viraria mensagem de outra pessoa: perde o travessão
+  const text = clean(d.text, MAX_REPLY).replace(/^[^\S\n]*—[^\S\n]*(?=\d{4}-\d{2})/gm, '- ');
+  if (!text) return fail('empty');
+  if (LINK.test(text)) return fail('no-links');   // é público
+  if (text.length > MAX_REPLY) return fail('too-long');
+  if (await isBanned(env, await banHashes(env, request, d.client))) return fail('banned', 403);
+  const now = Date.now();
+  const who = 'br:' + await sha256((env.SALT || 'qenna') + '|' + (request.headers.get('CF-Connecting-IP') || 'local'));
+  await env.DB.prepare('DELETE FROM sends WHERE at < ?').bind(now - 24 * 3600 * 1000).run();
+  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM sends WHERE who = ? AND at > ?').bind(who, now - 3600 * 1000).first();
+  if (n >= MAX_REPLIES) return fail('slow-down', 429);
+  // a primeira mensagem do autor é gravada sem data: ganha a dela antes de vir outra embaixo
+  let thread = b.reply;
+  if (thread && !/^— \d{4}-\d{2}-\d{2} \d{2}:\d{2}( · .+)? —\n/.test(thread)) thread = `— ${stamp(b.reply_at || b.updated)} —\n${thread}`;
+  thread += `${thread ? '\n\n' : ''}— ${stamp(now)} · ${b.name} —\n${text}`;
+  if (thread.length > MAX_THREAD) return fail('too-long');
+  // o "AND reply = ?" evita apagar uma mensagem que o autor mandou neste mesmo instante
+  const up = await env.DB.prepare('UPDATE bugs SET reply = ?, reply_at = ?, updated = ? WHERE id = ? AND reply = ?').bind(thread, now, now, id, b.reply).run();
+  if (!up.meta.changes) return fail('changed', 409);
+  await env.DB.prepare('INSERT INTO sends (who, at) VALUES (?, ?)').bind(who, now).run();
+  return json({ ok: true, bug: bugOut({ ...b, reply: thread, reply_at: now, updated: now }, true) }, 201);
 }
 
 async function removeBug(request, env, id) {
@@ -362,6 +399,8 @@ export default {
       if (url.pathname === '/bugs/public' && request.method === 'GET') return await publicBugs(env);
       if (url.pathname === '/bugs/all' && request.method === 'GET') return await allBugs(request, env);
       const mbug = url.pathname.match(/^\/bugs\/(\d+)$/);
+      const mrep = url.pathname.match(/^\/bugs\/(\d+)\/reply$/);
+      if (mrep && request.method === 'POST') return await replyBug(request, env, Number(mrep[1]));
       if (mbug && request.method === 'POST') return await updateBug(request, env, Number(mbug[1]));
       if (mbug && request.method === 'DELETE') return await removeBug(request, env, Number(mbug[1]));
       if (url.pathname === '/reactions' && request.method === 'POST') return await toggleReaction(request, env);

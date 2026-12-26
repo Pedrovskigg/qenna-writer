@@ -26,8 +26,9 @@ struct BugReport {
 
 // As mensagens do autor num relato. O servidor guarda um texto só por relato (e
 // a 3.0 mostra esse texto inteiro), então cada mensagem entra com uma linha de
-// data: "— 2026-12-12 20:28 —".
-struct BugMessage { QDateTime at; QString text; };
+// data: "— 2026-12-12 20:28 —". Quando é a pessoa que relatou, a linha leva o
+// nome dela: "— 2026-12-26 20:10 · Nome —" (quem grava essa é o servidor).
+struct BugMessage { QDateTime at; QString text; QString from; };   // from vazio = o autor
 QList<BugMessage> splitBugReply(const QString& reply, const QDateTime& replyAt);
 QString joinBugReply(const QList<BugMessage>& messages);
 
@@ -57,6 +58,9 @@ public:
                 const QString& steps, const QString& env);
     void update(qint64 id, const QString& stage, const QString& reply, const QString& version);
     void remove(qint64 id);
+    void reply(qint64 id, const QString& text);   // quem abriu o relato responde
+    // A última mensagem é de quem relatou: o relato espera o autor.
+    static bool waitsAuthor(const BugReport& b);
 
     // Algum relato da pessoa mudou de estágio ou ganhou resposta desde a última
     // visita à seção (o pontinho no trilho das Configurações).
@@ -68,6 +72,8 @@ signals:
     void submitted(const QString& code);
     void failed(const QString& reason);   // empty, too-long, no-links, slow-down, banned, network
     void updated(qint64 id, bool ok);     // resposta/estágio do autor: chegou no servidor ou não
+    void replied(qint64 id, const QString& error);   // vazio = foi; senão, os motivos de failed()
+    void conflict(qint64 id);             // chegou mensagem nova enquanto se escrevia: nada foi gravado
     void adminKeyRejected();
 
 private:

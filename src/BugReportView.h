@@ -33,6 +33,7 @@ private:
     QWidget* bugCard(const BugReport& b, bool author, QWidget* parent, bool showName = false, bool mine = false);
     QList<QPushButton*> makeFilters(QWidget* parent, QHBoxLayout* row, QString* target);
     void paintFilters(const QList<QPushButton*>& btns, const QList<BugReport>& list, const QString& current);
+    void addReplyBox(const BugReport& b, class QVBoxLayout* v, QWidget* card, bool answered);
     QWidget* pill(const QString& stage, const QString& version, QWidget* parent);
 
     bool m_author = false;
@@ -55,4 +56,7 @@ private:
     QSet<qint64> m_replySending;            // tinha mensagem no envio (não só o estágio)
     qint64 m_sentId = 0;                    // acabou de ir: mostra "Mensagem enviada"
     bool m_sentMessage = false;
+    qint64 m_conflictId = 0;                // chegou mensagem nova enquanto se escrevia
+    // "Meus bugs": a resposta de quem relatou, que também atravessa a remontagem.
+    QHash<qint64, QString> m_mineDrafts;
 };

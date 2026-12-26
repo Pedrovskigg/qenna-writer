@@ -2389,6 +2389,38 @@ Profitez-en.</translation>
         <source>Nenhum relato aqui.</source>
         <translation>Aucun signalement ici.</translation>
     </message>
+    <message>
+        <source>Respondeu, esperando você</source>
+        <translation>A répondu, en attente de votre réponse</translation>
+    </message>
+    <message>
+        <source>Responder</source>
+        <translation>Répondre</translation>
+    </message>
+    <message>
+        <source>Chegou uma mensagem nova enquanto você escrevia. Leia e envie de novo.</source>
+        <translation>Un nouveau message est arrivé pendant que vous écriviez. Lisez-le et renvoyez le vôtre.</translation>
+    </message>
+    <message>
+        <source>Escreva sua resposta</source>
+        <translation>Écrivez votre réponse</translation>
+    </message>
+    <message>
+        <source>Lembrou de mais alguma coisa? Escreva aqui.</source>
+        <translation>Autre chose vous revient ? Écrivez-le ici.</translation>
+    </message>
+    <message>
+        <source>Todos podem ler, como o resto do relato.</source>
+        <translation>Tout le monde peut le lire, comme le reste du signalement.</translation>
+    </message>
+    <message>
+        <source>A mensagem passou do tamanho máximo.</source>
+        <translation>Le message dépasse la taille maximale.</translation>
+    </message>
+    <message>
+        <source>Muitas mensagens seguidas. Tente de novo daqui a pouco.</source>
+        <translation>Trop de messages à la suite. Réessayez dans un moment.</translation>
+    </message>
 </context>
 <context>
     <name>CardItem</name>

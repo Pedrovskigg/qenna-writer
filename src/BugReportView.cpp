@@ -107,6 +107,8 @@ BugReportView::BugReportView(QWidget* parent)
     BugFeed* feed = BugFeed::instance();
     connect(feed, &BugFeed::changed, this, [this, feed]() {
         refreshLists();
+        // o autor está olhando a Central: o que acabou de chegar já conta como visto
+        if (m_author && isVisible()) feed->markSeen();
         emit newsChanged(feed->hasNews() && !isVisible());
     });
     connect(feed, &BugFeed::updated, this, [this](qint64 id, bool ok) {
@@ -116,7 +118,20 @@ BugReportView::BugReportView(QWidget* parent)
         m_replyEditing.remove(id);
         m_sentId = id;
         m_sentMessage = message;
+        if (m_conflictId == id) m_conflictId = 0;
     });
+    connect(feed, &BugFeed::replied, this, [this](qint64 id, const QString& error) {
+        if (!error.isEmpty()) return;   // o cartão mostra o erro e fica com o texto
+        m_mineDrafts.remove(id);
+        m_sentId = id;
+        m_sentMessage = true;
+        if (m_conflictId == id) m_conflictId = 0;
+    });
+    connect(feed, &BugFeed::conflict, this, [this](qint64 id) {
+        m_conflictId = id;
+        m_replyEditing.remove(id);   // a "última mensagem" que se editava não é mais a última
+    });
+    if (feed->isAuthor()) feed->fetchAll();   // alguém respondeu? também é pontinho
     feed->fetchMine();   // já na abertura das Configurações: o pontinho no trilho
 }
 
@@ -510,6 +525,11 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
     auto* when = new QLabel(dateText(b.at), card);
     when->setObjectName(QStringLiteral("bugMeta"));
     top->addWidget(when, 0, Qt::AlignTop);
+    if (author && BugFeed::waitsAuthor(b)) {
+        auto* w = new QLabel(tr("Respondeu, esperando você"), card);
+        w->setObjectName(QStringLiteral("bugWaits"));
+        top->insertWidget(1, w, 0, Qt::AlignTop);
+    }
     v->addLayout(top);
     auto* prow = new QHBoxLayout();
     prow->setSpacing(6);
@@ -566,17 +586,19 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         rv->setSpacing(3);
         auto* who = new QHBoxLayout();
         who->setSpacing(8);
-        auto* n = new QLabel(QStringLiteral("P.H. Lobato"), rep);
-        n->setObjectName(QStringLiteral("bugReplyName"));
+        auto* n = new QLabel(msg.from.isEmpty() ? QStringLiteral("P.H. Lobato") : msg.from, rep);
+        n->setTextFormat(Qt::PlainText);
+        n->setObjectName(msg.from.isEmpty() ? QStringLiteral("bugReplyName") : QStringLiteral("bugReaderName"));
         who->addWidget(n);
         auto* badge = new QLabel(tr("AUTOR"), rep);
         badge->setObjectName(QStringLiteral("bugBadge"));
         who->addWidget(badge);
+        badge->setVisible(msg.from.isEmpty());
         auto* rw = new QLabel(msg.at.isValid() ? dateText(msg.at) + msg.at.toLocalTime().toString(QStringLiteral(" · HH:mm")) : QString(), rep);
         rw->setObjectName(QStringLiteral("bugReplyWhen"));
         who->addWidget(rw);
         who->addStretch(1);
-        if (author && i == messages.size() - 1) {
+        if (author && i == messages.size() - 1 && msg.from.isEmpty()) {
             editLink = new QLabel(rep);
             editLink->setObjectName(QStringLiteral("bugHint"));
             editLink->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
@@ -591,6 +613,17 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         rv->addWidget(rt);
         wrap->addWidget(rep, 1);
         v->addLayout(wrap);
+    }
+
+    if (!author && !showName) addReplyBox(b, v, card, !messages.isEmpty());   // "Meus bugs"
+    if (!author && mine) {
+        // nos relatos de todos, o seu leva pra "Meus bugs", onde se responde
+        auto* go = new QPushButton(tr("Responder"), card);
+        go->setObjectName(QStringLiteral("bugLink"));
+        go->setCursor(Qt::PointingHandCursor);
+        go->setFlat(true);
+        connect(go, &QPushButton::clicked, this, [this]() { showTab(2); }, Qt::QueuedConnection);
+        v->addWidget(go, 0, Qt::AlignLeft);
     }
 
     if (author) {
@@ -705,15 +738,16 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
                 status->setStyleSheet(QString());
             });
         }
+        if (m_conflictId == id) say(tr("Chegou uma mensagem nova enquanto você escrevia. Leia e envie de novo."), true);
         connect(save, &QPushButton::clicked, card, [this, id, chosen, reply, ver, save, say, status, messages, b]() {
             const QString text = reply->toPlainText().trimmed();
             const bool editing = m_replyEditing.contains(id);
             QList<BugMessage> out = messages;
             if (editing) {
                 out.removeLast();
-                if (!text.isEmpty()) out.append({ messages.last().at, text });
+                if (!text.isEmpty()) out.append({ messages.last().at, text, QString() });
             } else if (!text.isEmpty()) {
-                out.append({ QDateTime::currentDateTime(), text });
+                out.append({ QDateTime::currentDateTime(), text, QString() });
             }
             const bool message = editing || !text.isEmpty();
             const QString version = *chosen == QLatin1String("done") ? ver->text().trimmed() : QString();
@@ -743,6 +777,63 @@ QWidget* BugReportView::bugCard(const BugReport& b, bool author, QWidget* parent
         connect(del, &QPushButton::clicked, card, [id]() { BugFeed::instance()->remove(id); });
     }
     return card;
+}
+
+// A resposta de quem abriu o relato (26/12). Antes só o autor escrevia aqui, e quem recebia uma
+// pergunta não tinha onde responder.
+void BugReportView::addReplyBox(const BugReport& b, QVBoxLayout* v, QWidget* card, bool answered)
+{
+    const qint64 id = b.id;
+    auto* edit = new QPlainTextEdit(card);
+    edit->setObjectName(QStringLiteral("bugEdit"));
+    edit->setPlaceholderText(answered ? tr("Escreva sua resposta") : tr("Lembrou de mais alguma coisa? Escreva aqui."));
+    edit->setAccessibleName(edit->placeholderText());
+    edit->setPlainText(m_mineDrafts.value(id));
+    growWithText(edit, 2, 14);
+    edit->setTabChangesFocus(true);
+    v->addSpacing(4);
+    v->addWidget(edit);
+    auto* row = new QHBoxLayout();
+    row->setSpacing(8);
+    auto* status = new QLabel(card);
+    status->setObjectName(QStringLiteral("bugHint"));
+    status->setWordWrap(true);
+    row->addWidget(status, 1);
+    auto* send = new QPushButton(tr("Enviar"), card);
+    send->setObjectName(QStringLiteral("bugSend"));
+    send->setCursor(Qt::PointingHandCursor);
+    send->setEnabled(!edit->toPlainText().trimmed().isEmpty());
+    row->addWidget(send);
+    v->addLayout(row);
+    auto say = [status](const QString& t, bool err) {
+        status->setText(t);
+        status->setProperty("err", err);
+        repolish(status);
+    };
+    const QString hint = tr("Todos podem ler, como o resto do relato.");
+    say(m_conflictId == id ? tr("Chegou uma mensagem nova enquanto você escrevia. Leia e envie de novo.")
+        : m_sentId == id ? tr("Mensagem enviada") : hint, m_conflictId == id);
+    connect(edit, &QPlainTextEdit::textChanged, this, [this, id, edit, send, say, hint]() {
+        m_mineDrafts.insert(id, edit->toPlainText());
+        send->setEnabled(!edit->toPlainText().trimmed().isEmpty());
+        say(hint, false);
+    });
+    connect(send, &QPushButton::clicked, card, [id, edit, send, say]() {
+        const QString text = edit->toPlainText().trimmed();
+        if (text.size() > 2000) { say(tr("A mensagem passou do tamanho máximo."), true); return; }
+        send->setEnabled(false);
+        say(tr("Enviando…"), false);
+        BugFeed::instance()->reply(id, text);
+    });
+    connect(BugFeed::instance(), &BugFeed::replied, card, [id, send, say](qint64 which, const QString& why) {
+        if (which != id || why.isEmpty()) return;
+        send->setEnabled(true);
+        if (why == QLatin1String("no-links")) say(tr("Links não são aceitos nos relatos (eles ficam públicos)."), true);
+        else if (why == QLatin1String("too-long")) say(tr("A mensagem passou do tamanho máximo."), true);
+        else if (why == QLatin1String("slow-down")) say(tr("Muitas mensagens seguidas. Tente de novo daqui a pouco."), true);
+        else if (why == QLatin1String("banned")) say(tr("Você não pode mais enviar relatos."), true);
+        else say(tr("Não foi possível enviar. O texto continua aqui: tente de novo."), true);
+    });
 }
 
 void BugReportView::refreshLists()
@@ -842,6 +933,8 @@ void BugReportView::applyTheme()
         QLabel#bugMeta { color: %4; font-size: 11.5px; background: transparent; }
         QWidget#bugReply { border-left: 2px solid %6; background: transparent; }
         QLabel#bugReplyName { color: %5; font-family: 'Crimson Pro', Georgia, serif; font-size: 15px; font-weight: 700; background: transparent; }
+        QLabel#bugReaderName { color: %3; font-family: 'Crimson Pro', Georgia, serif; font-size: 15px; font-weight: 700; background: transparent; }
+        QLabel#bugWaits { color: %5; border: 1px solid %5; border-radius: 9px; padding: 1px 9px; font-size: 11px; font-weight: 600; background: transparent; }
         QLabel#bugBadge { background: %5; color: %7; border-radius: 8px; padding: 1px 8px; font-size: 10px; font-weight: 700; letter-spacing: 1px; }
         QLabel#bugReplyWhen { color: %4; font-family: 'Crimson Pro', Georgia, serif; font-size: 12px; background: transparent; }
         QLabel#bugReplyText { color: %2; font-family: 'Crimson Pro', Georgia, serif; font-size: 16px; background: transparent; }
