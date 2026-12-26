@@ -8,6 +8,7 @@
 //  front(ctx) = por cima do texto: a mola do caderno, a luz (multiplicada, então
 //               escurece o papel e a tinta juntos) e a haste com a cabeça acesa.
 Qenna.include("luz.js");
+Qenna.include("janela.js");
 Qenna.include("cabecas.js");
 Qenna.include("mesa.js");
 
@@ -15,6 +16,7 @@ function L5(pt, en, es, it, fr) { return { pt: pt, en: en, es: es, it: it, fr: f
 // as abas do Personalizar (20/12, Lab "Personalizar", o Pe escolheu a B: um grupo de cada vez)
 var TAB_LAMPADA = L5("Lâmpada", "Lamp", "Lámpara", "Lampada", "Lampe");
 var TAB_LUZ = L5("Luz", "Light", "Luz", "Luce", "Lumière");
+var TAB_JANELA = L5("Janela", "Window", "Ventana", "Finestra", "Fenêtre");
 var TAB_FOLHA = L5("Folha", "Page", "Hoja", "Foglio", "Feuille");
 function opt(id, pt, en, es, it, fr) { return { id: id, label: L5(pt, en, es, it, fr) }; }
 
@@ -74,6 +76,8 @@ Qenna.theme({
       opt("filamento", "Lâmpada exposta", "Bare bulb", "Bombilla al aire", "Lampadina nuda", "Ampoule nue"),
       opt("lampvela", "Lâmpada de vela", "Candle bulb", "Bombilla de vela", "Lampadina a candela", "Ampoule flamme"),
     ] },
+    // os quatro temperos (25/12, Lab aprovado pelo Pe): acender, janela, relógio e ritmo
+    { id: "ritual", tab: TAB_LAMPADA, type: "toggle", label: L5("Acende quando você abre o texto", "Lights up when you open your text", "Se enciende cuando abres el texto", "Si accende quando apri il testo", "S'allume quand vous ouvrez le texte"), default: true },
     { id: "estilo", tab: TAB_LAMPADA, type: "chips", label: L5("Jeito", "Style", "Tipo", "Tipo", "Style"), default: "presilha", options: [
       opt("presilha", "Leque macio", "Soft fan", "Abanico suave", "Ventaglio morbido", "Éventail doux"),
       opt("clipe", "Cone firme", "Firm cone", "Cono firme", "Cono deciso", "Cône net"),
@@ -83,6 +87,8 @@ Qenna.theme({
     ] },
     { id: "cor", tab: TAB_LAMPADA, type: "swatches", label: L5("Cor", "Color", "Color", "Colore", "Couleur"), custom: true, default: "dia",
       options: LUZ.LAMPS.map((l) => ({ id: l.id, color: LUZ.swatch(l), label: CORES[l.id] })) },
+    // só a cor "Luz do dia" segue o relógio: quem escolhe outra cor fica com a que escolheu
+    { id: "noite", tab: TAB_LAMPADA, type: "toggle", label: L5("A cor Luz do dia acompanha o relógio", "The Daylight color follows the clock", "El color Luz del día sigue el reloj", "Il colore Luce del giorno segue l'orologio", "La couleur Lumière du jour suit l'horloge"), default: true },
     { id: "intensidade", tab: TAB_LUZ, type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
     { id: "abertura", tab: TAB_LUZ, type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
     { id: "alcance", tab: TAB_LUZ, type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
@@ -90,6 +96,17 @@ Qenna.theme({
     { id: "sombra", tab: TAB_LUZ, type: "slider", label: L5("Sombra", "Shadow", "Sombra", "Ombra", "Ombre"), min: 0, max: 100, default: 59, suffix: "%" },
     { id: "luzMouse", tab: TAB_LUZ, type: "slider", label: L5("Luz do mouse na barra de cima", "Mouse light on the top bar", "Luz del ratón en la barra superior", "Luce del mouse sulla barra superiore", "Lumière de la souris sur la barre du haut"), min: 50, max: 300, default: 100, suffix: "%" },
     { id: "adormece", tab: TAB_LUZ, type: "toggle", label: L5("A luz adormece quando você para de escrever", "The light dims when you stop writing", "La luz se apaga cuando dejas de escribir", "La luce si abbassa quando smetti di scrivere", "La lumière baisse quand vous arrêtez d'écrire"), default: false },
+    { id: "ritmo", tab: TAB_LUZ, type: "toggle", label: L5("A luz sente o ritmo da escrita", "The light feels your writing rhythm", "La luz siente el ritmo de la escritura", "La luce sente il ritmo della scrittura", "La lumière sent le rythme de l'écriture"), default: true },
+    { id: "ritmoForca", tab: TAB_LUZ, type: "slider", label: L5("Quanto ela reage", "How much it reacts", "Cuánto reacciona", "Quanto reagisce", "À quel point elle réagit"), min: 10, max: 200, default: 50, suffix: "%", enabledBy: "ritmo" },
+    { id: "janela", tab: TAB_JANELA, type: "chips", label: L5("O que entra pela janela", "What comes through the window", "Lo que entra por la ventana", "Cosa entra dalla finestra", "Ce qui entre par la fenêtre"), default: "galho", options: [
+      opt("nada", "Nada", "Nothing", "Nada", "Niente", "Rien"),
+      opt("lua", "Só a luz", "Just the light", "Solo la luz", "Solo la luce", "Juste la lumière"),
+      opt("persiana", "Persiana", "Blinds", "Persiana", "Veneziana", "Store"),
+      opt("galho", "Galho", "Branch", "Rama", "Ramo", "Branche"),
+      opt("chuva", "Chuva", "Rain", "Lluvia", "Pioggia", "Pluie"),
+    ] },
+    { id: "janelaForca", tab: TAB_JANELA, type: "slider", label: L5("Força da janela", "Window strength", "Fuerza de la ventana", "Forza della finestra", "Force de la fenêtre"), min: 10, max: 200, default: 100, suffix: "%", showWhen: { janela: ["lua", "persiana", "galho", "chuva"] } },
+    { id: "janelaSuave", tab: TAB_JANELA, type: "slider", label: L5("Suavidade da sombra", "Shadow softness", "Suavidad de la sombra", "Morbidezza dell'ombra", "Douceur de l'ombre"), min: 0, max: 100, default: 35, suffix: "%", showWhen: { janela: ["lua", "persiana", "galho", "chuva"] } },
     { id: "folha", tab: TAB_FOLHA, type: "chips", label: L5("Cor da folha", "Page color", "Color de la hoja", "Colore del foglio", "Couleur de la feuille"), default: "creme", options: [
       opt("creme", "Creme", "Cream", "Crema", "Crema", "Crème"),
       opt("preto", "Caderno preto", "Black notebook", "Cuaderno negro", "Quaderno nero", "Carnet noir"),
@@ -110,7 +127,7 @@ Qenna.theme({
     return {
       // só a página inteira (20/12, o Pe tirou as outras folhas do Personalizar): a casca é sempre tinta
       look: "tinta",
-      lamp: LUZ.swatch(LUZ.lamp(s.cor || "dia")),
+      lamp: LUZ.swatch(s.noite !== false && (s.cor || "dia") === "dia" ? { k: JANELA.kelvin(JANELA.clock()) } : LUZ.lamp(s.cor || "dia")),
       paper: folhaOf(s).paper,
       ink: folhaOf(s).ink,
       side: s.posicao || "esquerda",
@@ -165,6 +182,13 @@ Qenna.theme({
     let built = false, lastSettingAt = -1e9, needFine = false, deskSig = "";
     let blendCv = null;
     let wake = 1, lastKey = -1e9, lampY = null, lampDX = null, flick = 0, edgeCv = null;
+    let lit = true, since = -1e9, litFrom = 0;       // a lâmpada: acesa ou apagada, e desde quando
+    let heat = 0, heatStep = 0, heatAt = 0;                      // o ritmo da escrita (0 a 1), em degraus que não se veem
+    let kelvinNow = 0, kelvinAt = -1e9;              // a cor pelo relógio
+    let lightCv = null, lightKey = "", win = null, winAt = -1e9, winKey = "", winN = 0, winCost = 0;
+    const windowOf = JANELA.maker();
+    const HEAT = 24;
+    let heatCv = null;
 
     const num = (v, d) => { const n = Number(v); return v === undefined || v === null || v === "" || !isFinite(n) ? d : n; };
     function look() {
@@ -178,9 +202,39 @@ Qenna.theme({
         altura: num(s.altura, 79) / 10, alcance: ficha ? 3 : num(s.alcance, 209) / 100, dorme: !ficha && s.adormece === true,
         segue: !ficha && s.segue === true && (s.posicao === "emcima" || s.posicao === "embaixo"),
         segueK: num(s.segueForca, 60) / 100,
+        ritual: s.ritual !== false, noite: s.noite !== false,
+        ritmo: !ficha && s.ritmo !== false ? num(s.ritmoForca, 50) / 100 : 0,
+        janela: ficha ? "nada" : s.janela || "galho", janelaForca: num(s.janelaForca, 100) / 100, janelaSuave: num(s.janelaSuave, 35) / 100,
+        ficha: ficha,
       };
     }
     const live = () => !!(app.live && app.view && app.scale);
+
+    const secs = () => Qenna.now() / 1000;
+    // a lâmpada de agora: a cor escolhida, ou (na Luz do dia) a do relógio; hot = 0 a 1, o ritmo
+    function bulb(st, hot) {
+      const l = LUZ.lamp(st.cor);
+      if (l.tint) return l;
+      let k = l.k;
+      if (st.noite && st.cor === "dia") k = live() && kelvinNow ? kelvinNow : JANELA.kelvin(JANELA.clock());
+      if (hot) k = Math.round(k * (1 - 0.17 * Math.min(1.6, st.ritmo)) / 50) * 50;
+      return k === l.k ? l : { id: "k" + k, k: k, fil: k < 3600 };
+    }
+    // o quanto a lâmpada está acesa (acender e apagar)
+    function lampOn(st) {
+      if (!live() || st.ficha) return 1;
+      const t = secs() - since;
+      if (!st.ritual) return lit ? 1 : 0;
+      return lit ? Math.max(ACENDER.on(st.cabeca, t), litFrom * Math.exp(-Math.max(0, t) * 20)) : litFrom * ACENDER.off(st.cabeca, t);
+    }
+    function flip(on, wait) {
+      litFrom = lampOn(look()); lit = on; since = secs() + (wait || 0);
+      if (wait) litFrom = 0;
+      Qenna.editor.repaint();
+    }
+    const windowMoves = (st) => live() && (st.janela === "galho" || st.janela === "chuva");
+    // o próximo quadro da janela: uns 15 por segundo; num PC lento, espaça sozinho
+    const windowEvery = () => Math.max(66, Math.min(400, winCost * 6));
 
     // A geometria: a folha de verdade (ou a da prévia) e o tamanho da letra, que é a régua de tudo.
     function geo(st) {
@@ -222,7 +276,7 @@ Qenna.theme({
       const c = app.caret, t = app.text;
       return c.y + c.h > t.y + 1 && c.y < t.y + t.h - 1;
     }
-    let drag = null;
+    let drag = null, press = null;
     function lampTarget(g, st) {
       let y = caretBase(g, st);
       if (vertical(st) && drag) y = drag.y;
@@ -320,7 +374,7 @@ Qenna.theme({
       const ax = wide ? cx : L.x;
       const fade = st.pagina === "inteira" ? Math.min(220, g.view.w * 0.14) : 0;
       return {
-        F: mapStep(g), W: g.W, H: g.H, lamp: LUZ.lamp(st.cor), estilo: st.estilo, fs: g.fs, pw: g.pw,
+        F: mapStep(g), W: g.W, H: g.H, lamp: bulb(st, 0), estilo: st.estilo, fs: g.fs, pw: g.pw,
         altura: st.altura, vert: L.vert, dirH: L.dirH, down: L.down, abertura: st.abertura, alcance: st.alcance,
         refX: refX, refY: refY, forca: st.forca, amb: 1 - st.sombra,
         // só a parte que a tela mostra (com um passo de folga)
@@ -362,6 +416,24 @@ Qenna.theme({
       const m = LUZ.build(p, k);
       remember(fine, m);
       return m;
+    }
+    // a luz com o ritmo da escrita: a de sempre misturada com a quente (as duas ficam prontas)
+    function lightHeat(p, st) {
+      const cold = lightNow(p, st);
+      if (!cold || !(st.ritmo > 0) || !(heatStep > 0) || !live()) return cold;
+      const q = {}, r = Math.min(1.6, st.ritmo);
+      for (const key in p) q[key] = p[key];
+      q.lamp = bulb(st, 1); q.forca = p.forca * (1 + 0.6 * r); q.alcance = p.alcance * (1 + 0.14 * r);
+      // a mistura da vela usa a mesma tela: guarda a fria antes de pedir a quente
+      const w = cold.canvas.width, h = cold.canvas.height;
+      if (!heatCv || heatCv.width !== w || heatCv.height !== h) heatCv = Qenna.canvas(w, h);
+      const c = heatCv.getContext("2d");
+      c.globalCompositeOperation = "source-over"; c.globalAlpha = 1; c.drawImage(cold.canvas, 0, 0);
+      const hot = lightNow(q, st);
+      if (!hot || hot.partial) return { canvas: heatCv, box: cold.box, col: cold.col, power: cold.power, room: cold.room, partial: true };
+      const t = heatStep / HEAT, mix = (u, v) => u.map((x, i) => x + (v[i] - x) * t);
+      c.globalAlpha = t; c.drawImage(hot.canvas, 0, 0, w, h); c.globalAlpha = 1;
+      return { canvas: heatCv, box: cold.box, col: mix(cold.col, hot.col), power: cold.power, room: cold.room, partial: cold.partial };
     }
     // a luz de agora: entre os dois mapas mais perto, misturados (multiplicar uma mistura = misturar os multiplicados)
     function lightNow(p, st) {
@@ -417,7 +489,7 @@ Qenna.theme({
       return edgeCv;
     }
     function headColor(st) {
-      const l = LUZ.lamp(st.cor), k = Math.min(1, wake);
+      const l = bulb(st, 0), k = Math.min(1, wake) * Math.min(1, lampOn(st));
       return l.tint ? l.tint : LUZ.kelvin(l.fil ? l.k * (0.62 + 0.38 * k) : l.k);
     }
 
@@ -443,7 +515,7 @@ Qenna.theme({
     // Em cima, a lâmpada fica no meio da haste, logo abaixo do título do capítulo: um pouco da luz
     // vaza pra cima e acende o cabeçalho, mais forte junto da lâmpada e sumindo na penumbra do
     // quarto (19/12, o Pe: "o doc header ficou mt escuro"). Antes, acima da haste só havia sombra.
-    function leakUp(ctx, g, st, L, lt, r0, r1) {
+    function leakUp(ctx, g, st, L, lt, r0, r1, pr) {
       // vai até a própria haste: ela cobre a emenda com o mapa de baixo (senão sobrava um degrau)
       const v = g.view, top = L.rodY;
       if (!(top > v.y + 1)) return;
@@ -474,10 +546,28 @@ Qenna.theme({
         ctx.restore();
       };
       // a costura das duas metades cai num pixel inteiro da tela (senão sobrava um risco claro)
-      const pr = app.pixelRatio || 1;
       const a0 = Math.max(v.x, r0), a1 = Math.min(v.x + v.w, r1), cx = Math.round(Math.max(a0, Math.min(a1, L.x)) * pr) / pr;
       half(a0, cx, Math.min(rx, cx - a0));
       half(cx, a1, Math.min(rx, a1 - cx));
+    }
+    // a luz da lâmpada na área do editor (ctx: a página, multiplicando; ou a tela da soma)
+    function lampLight(ctx, g, st, L, lt, p, fx, pr) {
+      const v = g.view;
+      if (!lt) { ctx.fillStyle = "rgb(60,60,68)"; ctx.fillRect(v.x, v.y, v.w, v.h); return; }
+      const map = edged(lt, g, L.x + fx, p.edgeFade), b = lt.box;
+      if (L.top == null) { ctx.drawImage(map, L.x + fx + b.x, L.y + b.y, b.w, b.h); return; }
+      // em cima: o mapa só da haste pra baixo; acima dela, o que vaza da lâmpada (19/12)
+      // A haste tem a largura da página (19/12): do lado de fora dela, acima da linha da haste,
+      // continua o mapa (senão a emenda com o vazamento aparecia na ponta da haste).
+      const r0 = MESA.leftEdge(g, st.pagina), r1 = MESA.rightEdge(g, st.pagina);
+      ctx.save(); ctx.beginPath();
+      ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY);
+      if (r0 > v.x) ctx.rect(v.x, v.y, r0 - v.x, L.rodY - v.y);
+      if (r1 < v.x + v.w) ctx.rect(r1, v.y, v.x + v.w - r1, L.rodY - v.y);
+      ctx.clip();
+      ctx.drawImage(map, L.x + fx + b.x, L.y + b.y, b.w, b.h);
+      ctx.restore();
+      leakUp(ctx, g, st, L, lt, r0, r1, pr);
     }
     function scrollY() {
       return live() && app.caret ? app.caret.docY - (app.caret.y - (app.text ? app.text.y : 0)) : 0;
@@ -520,30 +610,47 @@ Qenna.theme({
         if (lampY === null || !g.lv || drag) lampY = target;
         if (lampDX === null || !g.lv || !st.segue) lampDX = followTarget(g, st);
         const L = lamp(g, st, lampY);
-        const p = params(g, st, L), lt = lightNow(p, st);
+        const p = params(g, st, L), lt = lightHeat(p, st), on = lampOn(st), t0 = Qenna.now();
         const fx = st.estilo === "vela" ? flick * g.fs * 3 : 0;
-        const map = lt ? edged(lt, g, L.x + fx, p.edgeFade) : null;
-        ctx.globalCompositeOperation = "multiply";
-        if (lt && L.top != null) {
-          // em cima: o mapa só da haste pra baixo; acima dela, o que vaza da lâmpada (19/12)
-          // A haste tem a largura da página (19/12): do lado de fora dela, acima da linha da haste,
-          // continua o mapa (senão a emenda com o vazamento aparecia na ponta da haste).
-          const r0 = MESA.leftEdge(g, st.pagina), r1 = MESA.rightEdge(g, st.pagina);
-          ctx.save(); ctx.beginPath();
-          ctx.rect(v.x, L.rodY, v.w, v.y + v.h - L.rodY);
-          if (r0 > v.x) ctx.rect(v.x, v.y, r0 - v.x, L.rodY - v.y);
-          if (r1 < v.x + v.w) ctx.rect(r1, v.y, v.x + v.w - r1, L.rodY - v.y);
-          ctx.clip();
-          ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
-          ctx.restore();
-          leakUp(ctx, g, st, L, lt, r0, r1);
-        } else if (lt) ctx.drawImage(map, L.x + fx + lt.box.x, L.y + lt.box.y, lt.box.w, lt.box.h);
-        else { ctx.fillStyle = "rgb(60,60,68)"; ctx.fillRect(v.x, v.y, v.w, v.h); }
-        ctx.globalCompositeOperation = "source-over";
+        // a janela: refeita no ritmo dela, não a cada repintura
+        const wn = st.janela === "nada" ? null : { W: v.w, H: v.h, kind: st.janela, hour: st.noite ? Math.round(JANELA.clock() * 20) / 20 : 23,
+          t: g.lv ? t0 / 1000 : 4, forca: st.janelaForca, soft: st.janelaSuave, flip: st.posicao === "direita", dark: !!FOLHAS[st.folha].base };
+        if (wn) {
+          const wk = [v.w, v.h, wn.kind, wn.hour, wn.forca, wn.soft, wn.flip, wn.dark].join("|");
+          if (wk !== winKey || !win || (windowMoves(st) && t0 - winAt >= windowEvery() - 8)) {
+            win = windowOf(wn); winKey = wk; winAt = t0; winN++;
+            winCost += (Qenna.now() - t0 - winCost) * 0.2;
+          }
+        }
+        if (!wn && on >= 1) {
+          ctx.globalCompositeOperation = "multiply";
+          lampLight(ctx, g, st, L, lt, p, fx, app.pixelRatio || 1);
+          ctx.globalCompositeOperation = "source-over";
+        } else {
+          // lâmpada e janela se somam numa tela à parte (metade dos pontos: a luz é macia), e só
+          // a soma se multiplica na página
+          const q = Math.max(0.25, (app.pixelRatio || 1) * 0.5), ox = Math.floor(v.x * q) / q, oy = Math.floor(v.y * q) / q;
+          const cw = Math.ceil((v.x + v.w - ox) * q) + 1, ch = Math.ceil((v.y + v.h - oy) * q) + 1;
+          const key = [cw, ch, ox, oy, L.x + fx, L.y, on.toFixed(3), heatStep, wake.toFixed(3), flick.toFixed(4), wn ? winN : 0, mapOrder.length ? mapOrder[mapOrder.length - 1] : "", p.lamp.id, st.sombra, lt && lt.partial].join("|");
+          if (!lightCv || lightCv.width !== cw || lightCv.height !== ch) { lightCv = Qenna.canvas(cw, ch); lightKey = ""; }
+          if (key !== lightKey || !g.lv) {
+            lightKey = key;
+            const c = lightCv.getContext("2d"), rm = lt ? lt.room.map((x) => Math.round(Math.min(1, x) * 255)).join(",") : "60,60,68";
+            c.setTransform(q, 0, 0, q, -ox * q, -oy * q);
+            c.globalCompositeOperation = "source-over"; c.globalAlpha = 1;
+            c.fillStyle = "rgb(" + rm + ")"; c.fillRect(ox, oy, cw / q, ch / q);
+            if (on > 0.004) lampLight(c, g, st, L, lt, p, fx, q);
+            if (on < 1) { c.globalAlpha = 1 - on; c.fillStyle = "rgb(" + rm + ")"; c.fillRect(ox, oy, cw / q, ch / q); c.globalAlpha = 1; }
+            if (wn) { c.globalCompositeOperation = "lighter"; c.drawImage(win, v.x, v.y, v.w, v.h); c.globalCompositeOperation = "source-over"; }
+          }
+          ctx.globalCompositeOperation = "multiply";
+          ctx.drawImage(lightCv, ox, oy, cw / q, ch / q);
+          ctx.globalCompositeOperation = "source-over";
+        }
         if (L.vert) CORPO.drawRod(ctx, L.rodX, v.y - 10, g.pb + g.fs * 2.4, g.fs);
         // a haste deitada tem a largura da página, não da tela (19/12, o Pe: "tô achando ela mt longa")
         else CORPO.drawHRod(ctx, L.rodY, MESA.leftEdge(g, st.pagina), MESA.rightEdge(g, st.pagina), g.fs);
-        const power = 0.08 + 0.92 * Math.pow(Math.min(1, wake), 1.6);
+        const power = (0.08 + 0.92 * Math.pow(Math.min(1, wake), 1.6)) * Math.min(1, on);
         const glow = Math.min(1, power * (1 + flick * 3));
         // em cima: o que passa pra trás da haste some atrás do título (não cobre o nome do capítulo)
         if (L.top != null) { ctx.save(); ctx.beginPath(); ctx.rect(v.x, L.top, v.w, v.y + v.h - L.top); ctx.clip(); }
@@ -551,6 +658,9 @@ Qenna.theme({
         if (L.top != null) ctx.restore();
         ctx.restore();
         if ((!lt || lt.partial) && g.lv) Qenna.editor.repaint();   // ainda falta mapa: o próximo quadro faz
+        // a janela que se mexe pede o próximo quadro daqui: com a janela do app escondida nada é
+        // pintado, ninguém pede, e ela para sozinha
+        if (windowMoves(st)) Qenna.editor.wake(windowEvery() / 1000);
       },
 
       tick(dt) {
@@ -569,6 +679,30 @@ Qenna.theme({
           flick = 0.05 * Math.sin(t * 9.1) + 0.035 * Math.sin(t * 23.3 + 1) + 0.025 * Math.sin(t * 4.7 + 2);
           more = true;
         } else flick = 0;
+        // acendendo ou apagando
+        const fl = secs() - since;
+        if (fl < ACENDER.LONGO) more = true;
+        // o ritmo: a luz sobe com as teclas e, quando a mão para, desce devagar. Em degraus de 1/24:
+        // cada um pede uma repintura só, em vez de repintar a folha sem parar
+        // (o tempo é medido aqui: entre uma acordada e outra o relógio dos quadros fica parado)
+        const nowS = secs(), cool = Math.min(1, nowS - heatAt); heatAt = nowS;
+        if (heat > 0 && idle > 1.1) { heat *= Math.exp(-cool * 0.55); if (heat < 0.02) heat = 0; }
+        const hs = st.ritmo > 0 ? Math.round(heat * HEAT) : 0;
+        if (hs !== heatStep) { heatStep += hs > heatStep ? 1 : -1; Qenna.editor.repaint(); }
+        if (live() && !windowMoves(st)) {   // quem acorda o próximo tick (a janela que se mexe já acorda)
+          if (heat > 0 || heatStep > 0) Qenna.editor.wake(idle > 1.1 ? 0.12 : 1.15 - idle);
+          else if (st.dorme && idle < 2.9) Qenna.editor.wake(2.95 - idle);
+        }
+        // o relógio: um degrau de cor por vez (cada um é um mapa novo), pra nunca dar salto
+        if (st.noite && st.cor === "dia" && live()) {
+          const want = JANELA.kelvin(JANELA.clock());
+          if (!kelvinNow) kelvinNow = want;
+          else if (want !== kelvinNow && Qenna.now() - kelvinAt > 1500) {
+            kelvinNow += Math.max(-50, Math.min(50, want - kelvinNow)); kelvinAt = Qenna.now(); Qenna.editor.repaint();
+          }
+        }
+        // a janela que se mexe
+        if (windowMoves(st) && Qenna.now() - winAt >= windowEvery()) Qenna.editor.repaint();
         // a mão parou no slider: agora o mapa fino
         if (needFine && Qenna.now() - lastSettingAt >= 400) { needFine = false; Qenna.editor.repaint(); }
         // a luz sobe e desce com a linha, presa na haste
@@ -590,10 +724,21 @@ Qenna.theme({
 
       pointer(e) {
         const st = look();
-        if (!live() || !vertical(st)) return false;
+        if (!live()) return false;
         const g = geo(st);
         if (!g) return false;
-        if (e.type === "down" && e.button === 0) {
+        // clicar na lâmpada apaga e acende (arrastar, na haste em pé, continua rolando o texto)
+        if (e.type === "up" && press) { const p0 = press; press = null; if (!p0.moved) flip(!lit); if (!drag) return true; }
+        if (e.type === "move" && press && Math.abs(e.x - press.x) + Math.abs(e.y - press.y) > g.fs * 0.35) press.moved = true;
+        if (e.type === "down" || e.type === "dbl") {
+          press = null;
+          if (e.button === 0 && !st.ficha) {
+            const L = lamp(g, st, lampY === null ? caretBase(g, st) : lampY);
+            if (Math.abs(e.x - L.x) < g.fs * (L.vert ? 1.3 : 2) && Math.abs(e.y - L.y) < g.fs * (L.vert ? 2 : 1.3)) press = { x: e.x, y: e.y, moved: false };
+          }
+        }
+        if (!vertical(st)) return !!press;
+        if ((e.type === "down" || (e.type === "dbl" && press)) && e.button === 0) {
           const L = lamp(g, st, lampY === null ? caretBase(g, st) : lampY);
           const onHead = Math.abs(e.x - L.x) < g.fs * 2.4 && Math.abs(e.y - L.y) < g.fs * 2.4;
           const onRod = Math.abs(e.x - L.rodX) < g.fs * 0.7 && e.y > g.view.y && e.y < g.view.y + g.view.h;
@@ -607,6 +752,7 @@ Qenna.theme({
           return true;
         } else if (!drag) return false;
         if (e.type === "up") { drag = null; Qenna.editor.repaint(); return true; }
+        if (press && !press.moved) return true;   // a mão ainda não arrastou: pode ser só um clique
         const top = trackTop(g), end = trackEnd(g, st), dy = e.y - drag.y0;
         drag.y = Math.max(top, Math.min(end, drag.base0 + dy));   // a lâmpada anda com o mouse
         if (app.scroll && app.scroll.max > 0) {
@@ -619,8 +765,9 @@ Qenna.theme({
 
       key(e) {
         lastKey = Qenna.now();
+        if (look().ritmo > 0 && e.kind !== "other" && !e.repeat) heat = Math.min(1, heat + 0.03);
         if (look().linha !== "cima" && e.kind !== "other") placeLine(!canHold);   // com holdLine, o editor já puxa a linha
-        if (look().dorme && live()) Qenna.editor.wake(2.9);   // o tick acorda a luz (e repinta só se ela mudar)
+        if (look().dorme && live() && !windowMoves(look())) Qenna.editor.wake(2.9);   // o tick acorda a luz (e repinta só se ela mudar)
       },
 
       event(name) {
@@ -633,13 +780,19 @@ Qenna.theme({
           if (sig !== deskSig && live()) Qenna.editor.repaintDesk();
           deskSig = sig;
         }
+        // abriu um texto: o quarto escuro um instante, e a lâmpada acende do jeito dela
+        if ((name === "start" || name === "document") && live()) {
+          if (name === "start") kelvinNow = 0;
+          if (look().ritual) flip(true, name === "start" ? 0.7 : 0.35);
+          else if (!lit) flip(true);
+        }
         if (name === "characterSheet") { lastKey = Qenna.now(); if (live()) Qenna.editor.repaint(); }
         if (name === "start" || name === "settings" || name === "layout") {
           if (live()) Qenna.editor.scrollbar(false);   // a haste é a barra de rolagem
           placeLine(true);
           if (name !== "layout") { lampY = null; lampDX = null; }
           lastKey = Qenna.now();
-          if (look().dorme && live()) Qenna.editor.wake(2.9);
+          if (look().dorme && live() && !windowMoves(look())) Qenna.editor.wake(2.9);
           if (live()) Qenna.editor.repaint();
         } else if (name === "scroll") {
           readMode();
