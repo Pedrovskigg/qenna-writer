@@ -43,13 +43,164 @@ var JANELA = (function () {
   for (let i = 0; i < 230; i++) GOTAS.push([rnd(), rnd(), 0.0022 + rnd() * rnd() * 0.0055]);
   for (let i = 0; i < 26; i++) FIOS.push({ x: (i + rnd()) / 26, v: 0.16 + rnd() * 0.34, o: rnd() * 20, w: 0.0022 + rnd() * 0.0026, a: rnd() * 6, l: 0.18 + rnd() * 0.4 });
 
-  function vidros(c, kind, dark) {
+  // ---- as sete de 27/12/2026 (Lab "Janelas da Light Session") ----
+  // A janela é um quadrado de 0 a 1 deitado na folha: 1 na altura vale 1,32 na largura (AR).
+  // propria = a luz tem cor dela (não a do céu); inteira = a mancha sai do lugar; corta = nada passa da moldura.
+  // escuro = quanto a mais na folha escura, onde sombra fina e luz tímida somem (a lição da chuva, 26/12).
+  // De noite, acima de ~1,1 o azul estoura e a luz esverdeia: dali em diante, clarear o desenho.
+  const AR = 1.32;
+  const JEITO = {
+    persiana: { sua: 1 }, galho: { sua: 0.6, move: true }, chuva: { sua: 0.2, move: true, corta: true, escuro: 1.4 },
+    cortina: { sua: 0.5, move: true, corta: true, escuro: 1.1 },
+    neve: { sua: 0.3, move: true, corta: true, escuro: 1.08 }, cobogo: { sua: 0.3 }, vitral: { sua: 0.22, propria: true, ganho: 1.25 },
+    escotilha: { sua: 0.24, move: true, escuro: 1.1 }, farois: { sua: 0.7, move: true, propria: true, inteira: true }, neon: { sua: 0.45, move: true, propria: true, ganho: 1.15, escuro: 1.25 },
+  };
+  const jeito = (k) => JEITO[k] || { sua: 1 };
+  const rgb = (c, f) => "rgb(" + c.map((v) => Math.round(cl(v * f, 0, 1) * 255)).join(",") + ")";
+  const hash = (n) => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+  const suave = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+  function folhas(c) { for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) c.fillRect(i * 0.52, j * 0.345, 0.48, 0.31); }
+  function madeira(c) { c.fillStyle = "#000000"; c.fillRect(0.48, 0, 0.04, 1); c.fillRect(0, 0.31, 1, 0.035); c.fillRect(0, 0.655, 1, 0.035); }
+
+  // Cortina: tecido fino dos dois lados, com pregas, respirando com o vento
+  function cortina(c, t, dark) {
+    const N = 11, M = 9, gust = 0.5 + 0.5 * Math.sin(t * 0.21) * Math.sin(t * 0.13 + 1);
+    for (let lado = 0; lado < 2; lado++) {
+      const X = (i, y) => {
+        const u = i / N, abre = lado ? 0.4 : 0.47, sopro = (0.03 + 0.15 * gust) * Math.pow(y, 1.6) * (0.75 + 0.25 * Math.sin(t * 0.9 + lado * 2.2));
+        const x = u * (abre - 0.07 * Math.sin(y * Math.PI * 0.9) + sopro) + 0.011 * u * Math.sin(y * 5 - t * 1.25 + i * 0.9 + lado);
+        return lado ? 1 - x : x;
+      };
+      for (let i = 0; i < N; i++) {
+        const prega = 0.5 + 0.5 * Math.sin(i * 2.4 + lado * 1.3 + 0.35 * Math.sin(t * 0.5 + i));
+        c.fillStyle = "rgba(0,0,0," + (dark ? 0.12 + 0.7 * prega : 0.44 + 0.4 * prega).toFixed(3) + ")";
+        c.beginPath();
+        for (let k = 0; k <= M; k++) c.lineTo(X(i, k / M), k / M);
+        for (let k = M; k >= 0; k--) c.lineTo(X(i + 1, k / M), k / M);
+        c.closePath(); c.fill();
+      }
+    }
+  }
+
+  // Neve: flocos sem pressa, e um montinho no canto de cada vidro
+  const FLOCOS = [];
+  for (let i = 0; i < 130; i++) FLOCOS.push({ x: hash(i), o: hash(i + 100), v: 0.028 + 0.05 * hash(i + 200), r: 0.0032 + 0.0052 * hash(i + 300), a: hash(i + 400) * 6 });
+  function montinhos(c) {
+    c.fillStyle = "#000000";
+    for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) {
+      const x = i * 0.52, y = j * 0.345 + 0.315, h = 0.05 + 0.045 * hash(i * 3 + j + 9), q = i ? 1 : 0;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - h * (q ? 0.35 : 1));
+      c.bezierCurveTo(x + 0.12, y - h * (q ? 0.3 : 0.95), x + 0.3, y - h * (q ? 0.55 : 0.25), x + 0.48, y - h * (q ? 1 : 0.4)); c.lineTo(x + 0.48, y); c.closePath(); c.fill();
+    }
+  }
+  function neve(c, t, dark) {
+    for (const f of FLOCOS) {
+      const y = (f.o + t * f.v) % 1.08 - 0.04, x = f.x + 0.022 * Math.sin(t * 0.55 + f.a) + 0.008 * Math.sin(t * 1.3 + f.a * 3);
+      c.fillStyle = "rgba(0,0,0," + ((dark ? 0.92 : 0.36) * (0.6 + 0.4 * hash(f.a))).toFixed(2) + ")";
+      const z = f.r * (dark ? 1.22 : 1.1);
+      c.beginPath(); c.ellipse(x, y, z * AR, z, 0, 0, Math.PI * 2); c.fill();
+    }
+    madeira(c);
+  }
+
+  // Cobogó: o tijolo vazado, círculos que se cruzam
+  function cobogo(c) {
+    c.fillStyle = "#ffffff"; c.fillRect(0, 0, 1, 1);
+    const n = 4, a = 1 / n, m = 5, b = 1 / m;
+    for (const s of [[0.011, 0.011, "rgba(0,0,0,.55)"], [0, 0, "#000000"]]) {   // a parede é grossa: a sombra tem um degrau
+      c.strokeStyle = s[2]; c.lineWidth = 0.0165;
+      for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) { c.beginPath(); c.ellipse(i * a + s[0], j * b + s[1], a * 0.707, b * 0.707, 0, 0, Math.PI * 2); c.stroke(); }
+    }
+    c.fillStyle = "#000000"; c.fillRect(0, 0, 1, 0.012); c.fillRect(0, 0.988, 1, 0.012); c.fillRect(0, 0, 0.012, 1); c.fillRect(0.988, 0, 0.012, 1);
+  }
+
+  // Vitral: dois arcos e uma rosácea, vidro colorido e chumbo
+  const VIDRO = ["#ff2a2f", "#2f62ff", "#ffb01e", "#17b56a", "#8a3dff", "#ff6a1c", "#1fb9e6"];
+  function vitral(c) {
+    const arco = (x, y, w, h) => { const t = w * 0.85 / AR; c.beginPath(); c.moveTo(x, y + h); c.lineTo(x, y + t); c.quadraticCurveTo(x + w * 0.06, y + t * 0.3, x + w / 2, y); c.quadraticCurveTo(x + w * 0.94, y + t * 0.3, x + w, y + t); c.lineTo(x + w, y + h); c.closePath(); };
+    c.save(); arco(0, 0, 1, 1); c.clip();
+    c.lineJoin = "round";
+    for (let l = 0; l < 2; l++) {
+      const x = 0.05 + l * 0.475, w = 0.425, y = 0.4, h = 0.58;
+      c.save(); arco(x, y, w, h); c.clip();
+      c.fillStyle = VIDRO[1]; c.fillRect(x, y, w, h);
+      const n = 3, dx = w / n, dy = dx * 1.25 / AR;
+      c.lineWidth = 0.009; c.strokeStyle = "#000000";
+      for (let j = -1; j < 16; j++) for (let i = -1; i <= n; i++) {   // losangos
+        const cx = x + (i + (j % 2 ? 1 : 0.5)) * dx, cy = y + j * dy * 0.5 + dy * 0.4;
+        c.fillStyle = VIDRO[j % 4 === 0 ? 0 : j % 4 === 2 ? [2, 3, 4, 2, 6][Math.floor(hash(i * 5 + j * 11 + l * 3) * 5)] : hash(i * 9 + j * 4 + l) < 0.3 ? 4 : 1];
+        c.beginPath(); c.moveTo(cx, cy - dy / 2); c.lineTo(cx + dx / 2, cy); c.lineTo(cx, cy + dy / 2); c.lineTo(cx - dx / 2, cy); c.closePath(); c.fill(); c.stroke();
+      }
+      c.restore();
+      c.lineWidth = 0.02; arco(x, y, w, h); c.stroke();
+    }
+    c.save(); c.translate(0.5, 0.21); c.scale(AR, 1);   // a rosácea
+    const R = 0.165;
+    c.strokeStyle = "#000000"; c.lineWidth = 0.007;
+    for (let i = 0; i < 12; i++) {   // o anel de fora
+      c.fillStyle = VIDRO[i % 2 ? 1 : 0]; c.beginPath(); c.arc(0, 0, R, i * Math.PI / 6, (i + 1) * Math.PI / 6); c.arc(0, 0, R * 0.7, (i + 1) * Math.PI / 6, i * Math.PI / 6, true); c.closePath(); c.fill(); c.stroke();
+    }
+    for (let i = 0; i < 6; i++) {
+      c.fillStyle = VIDRO[i % 2 ? 4 : 1]; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, R * 0.7, i * Math.PI / 3, (i + 1) * Math.PI / 3); c.closePath(); c.fill(); c.stroke();
+      const g = (i + 0.5) * Math.PI / 3; c.fillStyle = VIDRO[i % 2 ? 2 : 0]; c.beginPath(); c.arc(Math.cos(g) * R * 0.45, Math.sin(g) * R * 0.45, R * 0.17, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+    c.fillStyle = VIDRO[2]; c.beginPath(); c.arc(0, 0, R * 0.17, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore(); c.restore();
+  }
+
+  // Escotilha: a janela redonda de um barco, com a água lá fora devolvendo a luz
+  function escotilha(c, t, dark) {
+    c.save(); c.translate(0.5, 0.5); c.scale(AR * 0.4, 0.4); c.beginPath(); c.arc(0, 0, 1, 0, Math.PI * 2); c.clip();
+    // fios de luz deitados, um subindo quando o vizinho desce: eles se encostam e se soltam, e a rede anda
+    const N = 10, M = 30, d = 2.3 / N, linha = (i, x) => (i - N / 2) * d + d * 0.62 * Math.sin(x * 4.6 + i * Math.PI + 0.9 * Math.sin(i * 1.7 + t * 0.21) + t * 0.34)
+      + d * 0.3 * Math.sin(x * 2.1 - t * 0.47 + i * 2.3) + d * 0.16 * Math.sin(x * 9.5 + t * 0.8 + i * 4.1);
+    c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#ffffff";
+    for (const q of dark ? [[0.17, 0.36], [0.066, 1]] : [[0.1, 0.2], [0.036, 0.95]]) {
+      for (let i = 0; i <= N; i++) {
+        c.lineWidth = q[0] * (0.8 + 0.35 * Math.sin(i * 2.9 + t * 0.5)); c.globalAlpha = q[1] * (0.72 + 0.28 * Math.sin(i * 1.9 + t * 0.6));
+        c.beginPath(); for (let k = 0; k <= M; k++) { const x = -1.05 + 2.1 * k / M; c.lineTo(x, linha(i, x)); } c.stroke();
+      }
+    }
+    c.globalAlpha = 1;
+    c.restore();
+  }
+
+  // Faróis: a janela quase apagada; de vez em quando passa um carro e a luz atravessa a folha
+  const CARROS = 233;   // o sorteio do lado: com este, os primeiros já se alternam
+  function carro(t) {
+    const P = 12, n = Math.floor(t / P), e = t - n * P, ini = 1 + 3.5 * hash(n), dura = 3.4 + 1.6 * hash(n + 50);
+    const u = (e - ini) / dura;
+    return u <= 0 || u >= 1 ? null : { u: u, dir: hash(n + CARROS) < 0.5 ? 1 : -1 };
+  }
+
+  // Neon: o letreiro do outro lado da rua, atravessando a persiana. Rosa e azul, um de cada vez.
+  function neon(c, t) {
+    const vez = 0.5 + 0.5 * Math.sin(t * 0.42), rosa = 0.2 + 0.8 * suave(0.25, 0.75, vez), azul = 0.2 + 0.8 * suave(0.25, 0.75, 1 - vez);
+    const q = t % 19, falha = q > 11 && q < 12.2 ? 0.72 + 0.28 * Math.cos((q - 11) / 1.2 * Math.PI * 4) : 1;   // o tubo cansado: duas piscadas mansas
+    c.save(); c.globalCompositeOperation = "lighter";
+    for (const l of [[[1, 0.22, 0.56], rosa * falha, -0.012, 0.016], [[0.1, 0.62, 1], azul, 0.012, -0.012]]) {
+      c.fillStyle = rgb(l[0], l[1]);
+      for (let i = 0; i < 13; i++) c.fillRect(l[2], (i + 0.24) / 13 + l[3], 1, 0.44 / 13);
+    }
+    c.restore();
+    c.fillStyle = "#000000"; c.fillRect(0.2, -0.05, 0.012, 1.1); c.fillRect(0.79, -0.05, 0.012, 1.1);
+  }
+
+  function vidros(c, kind, dark, cor) {
+    if (kind === "neon") return;   // tudo dele se mexe
+    if (kind === "cobogo") { cobogo(c); return; }
+    if (kind === "vitral") { vitral(c); return; }
+    if (kind === "escotilha") {
+      c.fillStyle = dark ? "#3c3c3c" : "#4a4a4a"; c.beginPath(); c.ellipse(0.5, 0.5, 0.4 * AR, 0.4, 0, 0, Math.PI * 2); c.fill(); return;
+    }
+    if (kind === "farois") { c.fillStyle = rgb(cor, dark ? 0.4 : 0.24); folhas(c); return; }
     // na folha escura quem desenha a chuva é a sombra: vidro claro, água escura e mais grossa
     c.fillStyle = kind === "chuva" ? (dark ? "#f0f0f0" : "#d2d2d2") : "#ffffff";
     if (kind === "persiana") {
       for (let i = 0; i < 13; i++) c.fillRect(0, (i + 0.2) / 13, 1, 0.5 / 13);
       c.fillStyle = "#000000"; c.fillRect(0.2, 0, 0.012, 1); c.fillRect(0.79, 0, 0.012, 1);
     } else for (let i = 0; i < 2; i++) for (let j = 0; j < 3; j++) c.fillRect(i * 0.52, j * 0.345, 0.48, 0.31);
+    if (kind === "neve") montinhos(c);
     if (kind === "chuva") {
       // a água entorta a luz: cada gota faz sombra, com um fiapo de claro na beirada de baixo
       for (const q of GOTAS) {
@@ -127,19 +278,20 @@ var JANELA = (function () {
         c.setTransform(m * ux, uy, m * vx, vy, (o.flip ? w - cx : cx) - m * (ux + vx) / 2, cy - (uy + vy) / 2);
         if (cut) { c.beginPath(); c.rect(0, 0, 1, 1); c.clip(); }   // o corte não é suavizado: só nos fios, que passam da borda
       };
-      const key = [w, h, o.kind, p.toFixed(3), m, !!o.dark].join("|");
+      const J = jeito(o.kind), key = [w, h, o.kind, p.toFixed(3), m, !!o.dark].join("|");
       if (key !== baseKey) {   // o que não se mexe (os vidros, as gotas paradas) fica pronto
         baseKey = key;
         const b = base.getContext("2d");
         b.setTransform(1, 0, 0, 1, 0, 0); b.fillStyle = "#000000"; b.fillRect(0, 0, w, h);
-        b.save(); place(b); vidros(b, o.kind, o.dark); b.restore();
+        b.save(); place(b); vidros(b, o.kind, o.dark, tab(COR, o.hour)); b.restore();
       }
       // daqui pra baixo só o retângulo em volta da mancha: o resto da folha é preto mesmo
-      const blur = 0.016 * o.soft * S * (o.kind === "chuva" ? 0.2 : o.kind === "galho" ? 0.6 : 1), pad = Math.ceil(blur * 3) + 2;
-      const hw = (ux + Math.abs(vx)) / 2 + pad, hh = (uy + vy) / 2 + pad, mx = o.flip ? w - cx : cx;
+      const blur = 0.016 * o.soft * S * J.sua, pad = Math.ceil(blur * 3) + 2;
+      const car = o.kind === "farois" ? carro(o.t) : null;
+      const hw = car ? w * 2 : (ux + Math.abs(vx)) / 2 + pad, hh = car ? h * 2 : (uy + vy) / 2 + pad, mx = o.flip ? w - cx : cx;
       const bx = Math.max(0, Math.floor(mx - hw)), by = Math.max(0, Math.floor(cy - hh));
       const bw = Math.min(w, Math.ceil(mx + hw)) - bx, bh = Math.min(h, Math.ceil(cy + hh)) - by;
-      const cor = tab(COR, o.hour), f = (o.dark ? 1.15 : 0.42) * tab(FORCA, o.hour) * o.forca * (o.dark && o.kind === "chuva" ? 1.4 : 1);
+      const cor = J.propria ? [1, 1, 1] : tab(COR, o.hour), f = (o.dark ? 1.15 : 0.42) * (J.propria ? 0.8 * (J.ganho || 1) : tab(FORCA, o.hour)) * o.forca * (o.dark ? J.escuro || 1 : 1);
       const tk = [key, bx, by, bw, bh, cor, f].join("|");
       if (tk !== tomKey) {   // a cor e as beiradas não mudam de um quadro pro outro: ficam prontas numa tela só
         tomKey = tk;
@@ -161,7 +313,25 @@ var JANELA = (function () {
       }
       const c = raw.getContext("2d");
       c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.drawImage(base, bx, by, bw, bh, bx, by, bw, bh);
-      if (o.kind === "galho" || o.kind === "chuva") { c.save(); place(c, o.kind === "chuva"); if (o.kind === "galho") galhos(c, o.t); else fios(c, o.t, o.dark); c.restore(); }
+      if (car) {   // a mancha do farol corre de um lado pro outro, entortando no caminho
+        const e = car.dir * (car.u * 2 - 1), forte = Math.pow(Math.sin(Math.PI * car.u), 0.7);
+        c.fillStyle = "rgba(0,0,0," + (0.85 * forte).toFixed(3) + ")"; c.fillRect(bx, by, bw, bh);   // o farol apaga a luz fraca da noite: duas grades juntas viravam bagunça
+        c.save(); c.globalCompositeOperation = "lighter"; c.fillStyle = rgb([1, 0.86, 0.62], forte);
+        c.setTransform(m * ux * 0.9, uy * (1 - e), m * e * -0.55 * S, vy * 0.9, w / 2 + e * w * 0.78 - m * (ux * 0.9 + e * -0.55 * S) / 2, cy - (uy + vy) / 2);
+        folhas(c); c.restore();
+      }
+      if (J.move && o.kind !== "farois") {
+        c.save(); place(c, J.corta);
+        switch (o.kind) {
+          case "galho": galhos(c, o.t); break;
+          case "chuva": fios(c, o.t, o.dark); break;
+          case "cortina": cortina(c, o.t, o.dark); break;
+          case "neve": neve(c, o.t, o.dark); break;
+          case "escotilha": escotilha(c, o.t, o.dark); break;
+          case "neon": neon(c, o.t); break;
+        }
+        c.restore();
+      }
 
       const d = out.getContext("2d");
       d.setTransform(1, 0, 0, 1, 0, 0); d.globalCompositeOperation = "source-over";
@@ -173,7 +343,11 @@ var JANELA = (function () {
       return out;
     };
   }
-  return { maker: maker, clock: clock, kelvin: (h) => Math.round(tab(KELVIN, h) / 50) * 50 };
+  return { maker: maker, clock: clock, move: (k) => !!jeito(k).move,
+    // de quanto em quanto tempo (ms) a janela que se mexe pede um quadro: o farol passando corre mais; sem carro, quase nada
+    passo: (k, t) => k !== "farois" ? 66 : carro(t) ? 33 : 180,
+    PARADA: 28.6,   // o instante da prévia, que não anda (nos Faróis, com o carro no meio do caminho)
+   kelvin: (h) => Math.round(tab(KELVIN, h) / 50) * 50 };
 })();
 
 // Como cada cabeça acende e apaga (0 = apagada, 1 = acesa; passa um pouquinho de 1 no estalo).

@@ -18,6 +18,8 @@ var TAB_LAMPADA = L5("Lâmpada", "Lamp", "Lámpara", "Lampada", "Lampe");
 var TAB_LUZ = L5("Luz", "Light", "Luz", "Luce", "Lumière");
 var TAB_JANELA = L5("Janela", "Window", "Ventana", "Finestra", "Fenêtre");
 var TAB_FOLHA = L5("Folha", "Page", "Hoja", "Foglio", "Feuille");
+// as que têm ajustes (todas menos "Nada")
+var JANELAS = ["lua", "persiana", "galho", "chuva", "neve", "cortina", "cobogo", "vitral", "escotilha", "farois", "neon"];
 function opt(id, pt, en, es, it, fr) { return { id: id, label: L5(pt, en, es, it, fr) }; }
 
 var CORES = {
@@ -87,8 +89,9 @@ Qenna.theme({
     ] },
     { id: "cor", tab: TAB_LAMPADA, type: "swatches", label: L5("Cor", "Color", "Color", "Colore", "Couleur"), custom: true, default: "dia",
       options: LUZ.LAMPS.map((l) => ({ id: l.id, color: LUZ.swatch(l), label: CORES[l.id] })) },
-    // só a cor "Luz do dia" segue o relógio: quem escolhe outra cor fica com a que escolheu
-    { id: "noite", tab: TAB_LAMPADA, type: "toggle", label: L5("A cor Luz do dia acompanha o relógio", "The Daylight color follows the clock", "El color Luz del día sigue el reloj", "Il colore Luce del giorno segue l'orologio", "La couleur Lumière du jour suit l'horloge"), default: true },
+    // só a cor "Luz do dia" segue o relógio: quem escolhe outra cor fica com a que escolheu.
+    // Vem desligada (26/12, o Pe: a luz branca "tá amarela demais"): de noite ela descia pra ~2900 K com a bolinha branca
+    { id: "noite", tab: TAB_LAMPADA, type: "toggle", label: L5("A cor Luz do dia acompanha o relógio", "The Daylight color follows the clock", "El color Luz del día sigue el reloj", "Il colore Luce del giorno segue l'orologio", "La couleur Lumière du jour suit l'horloge"), default: false },
     { id: "intensidade", tab: TAB_LUZ, type: "slider", label: L5("Intensidade", "Intensity", "Intensidad", "Intensità", "Intensité"), min: 10, max: 300, default: 40, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 45, emcima: 45 } },
     { id: "abertura", tab: TAB_LUZ, type: "slider", label: L5("Abertura", "Spread", "Apertura", "Apertura", "Ouverture"), min: 40, max: 170, default: 40, suffix: "°", per: "posicao", perKey: SIDES, perDefault: { embaixo: 170, emcima: 170 } },
     { id: "alcance", tab: TAB_LUZ, type: "slider", label: L5("Alcance", "Reach", "Alcance", "Portata", "Portée"), min: 40, max: 300, default: 209, suffix: "%", per: "posicao", perKey: SIDES, perDefault: { embaixo: 180, emcima: 180 } },
@@ -104,9 +107,16 @@ Qenna.theme({
       opt("persiana", "Persiana", "Blinds", "Persiana", "Veneziana", "Store"),
       opt("galho", "Galho", "Branch", "Rama", "Ramo", "Branche"),
       opt("chuva", "Chuva", "Rain", "Lluvia", "Pioggia", "Pluie"),
+      opt("neve", "Neve", "Snow", "Nieve", "Neve", "Neige"),
+      opt("cortina", "Cortina", "Curtain", "Cortina", "Tenda", "Rideau"),
+      opt("cobogo", "Cobogó", "Breeze block", "Celosía", "Gelosia", "Claustra"),
+      opt("vitral", "Vitral", "Stained glass", "Vitral", "Vetrata", "Vitrail"),
+      opt("escotilha", "Escotilha", "Porthole", "Ojo de buey", "Oblò", "Hublot"),
+      opt("farois", "Faróis", "Headlights", "Faros", "Fari", "Phares"),
+      opt("neon", "Neon", "Neon", "Neón", "Neon", "Néon"),
     ] },
-    { id: "janelaForca", tab: TAB_JANELA, type: "slider", label: L5("Força da janela", "Window strength", "Fuerza de la ventana", "Forza della finestra", "Force de la fenêtre"), min: 10, max: 200, default: 100, suffix: "%", showWhen: { janela: ["lua", "persiana", "galho", "chuva"] } },
-    { id: "janelaSuave", tab: TAB_JANELA, type: "slider", label: L5("Suavidade da sombra", "Shadow softness", "Suavidad de la sombra", "Morbidezza dell'ombra", "Douceur de l'ombre"), min: 0, max: 100, default: 35, suffix: "%", showWhen: { janela: ["lua", "persiana", "galho", "chuva"] } },
+    { id: "janelaForca", tab: TAB_JANELA, type: "slider", label: L5("Força da janela", "Window strength", "Fuerza de la ventana", "Forza della finestra", "Force de la fenêtre"), min: 10, max: 200, default: 100, suffix: "%", showWhen: { janela: JANELAS } },
+    { id: "janelaSuave", tab: TAB_JANELA, type: "slider", label: L5("Suavidade da sombra", "Shadow softness", "Suavidad de la sombra", "Morbidezza dell'ombra", "Douceur de l'ombre"), min: 0, max: 100, default: 35, suffix: "%", showWhen: { janela: JANELAS } },
     { id: "folha", tab: TAB_FOLHA, type: "chips", label: L5("Cor da folha", "Page color", "Color de la hoja", "Colore del foglio", "Couleur de la feuille"), default: "creme", options: [
       opt("creme", "Creme", "Cream", "Crema", "Crema", "Crème"),
       opt("preto", "Caderno preto", "Black notebook", "Cuaderno negro", "Quaderno nero", "Carnet noir"),
@@ -127,7 +137,7 @@ Qenna.theme({
     return {
       // só a página inteira (20/12, o Pe tirou as outras folhas do Personalizar): a casca é sempre tinta
       look: "tinta",
-      lamp: LUZ.swatch(s.noite !== false && (s.cor || "dia") === "dia" ? { k: JANELA.kelvin(JANELA.clock()) } : LUZ.lamp(s.cor || "dia")),
+      lamp: LUZ.swatch(s.noite === true && (s.cor || "dia") === "dia" ? { k: JANELA.kelvin(JANELA.clock()) } : LUZ.lamp(s.cor || "dia")),
       paper: folhaOf(s).paper,
       ink: folhaOf(s).ink,
       side: s.posicao || "esquerda",
@@ -202,7 +212,7 @@ Qenna.theme({
         altura: num(s.altura, 79) / 10, alcance: ficha ? 3 : num(s.alcance, 209) / 100, dorme: !ficha && s.adormece === true,
         segue: !ficha && s.segue === true && (s.posicao === "emcima" || s.posicao === "embaixo"),
         segueK: num(s.segueForca, 60) / 100,
-        ritual: s.ritual !== false, noite: s.noite !== false,
+        ritual: s.ritual !== false, noite: s.noite === true,
         ritmo: !ficha && s.ritmo !== false ? num(s.ritmoForca, 50) / 100 : 0,
         janela: ficha ? "nada" : s.janela || "galho", janelaForca: num(s.janelaForca, 100) / 100, janelaSuave: num(s.janelaSuave, 35) / 100,
         ficha: ficha,
@@ -232,9 +242,9 @@ Qenna.theme({
       if (wait) litFrom = 0;
       Qenna.editor.repaint();
     }
-    const windowMoves = (st) => live() && (st.janela === "galho" || st.janela === "chuva");
+    const windowMoves = (st) => live() && JANELA.move(st.janela);
     // o próximo quadro da janela: uns 15 por segundo; num PC lento, espaça sozinho
-    const windowEvery = () => Math.max(66, Math.min(400, winCost * 6));
+    const windowEvery = () => Math.max(JANELA.passo(look().janela, Qenna.now() / 1000), Math.min(400, winCost * 6));
 
     // A geometria: a folha de verdade (ou a da prévia) e o tamanho da letra, que é a régua de tudo.
     function geo(st) {
@@ -613,8 +623,8 @@ Qenna.theme({
         const p = params(g, st, L), lt = lightHeat(p, st), on = lampOn(st), t0 = Qenna.now();
         const fx = st.estilo === "vela" ? flick * g.fs * 3 : 0;
         // a janela: refeita no ritmo dela, não a cada repintura
-        const wn = st.janela === "nada" ? null : { W: v.w, H: v.h, kind: st.janela, hour: st.noite ? Math.round(JANELA.clock() * 20) / 20 : 23,
-          t: g.lv ? t0 / 1000 : 4, forca: st.janelaForca, soft: st.janelaSuave, flip: st.posicao === "direita", dark: !!FOLHAS[st.folha].base };
+        const wn = st.janela === "nada" ? null : { W: v.w, H: v.h, kind: st.janela, hour: Math.round(JANELA.clock() * 20) / 20,
+          t: g.lv ? t0 / 1000 : JANELA.PARADA, forca: st.janelaForca, soft: st.janelaSuave, flip: st.posicao === "direita", dark: !!FOLHAS[st.folha].base };
         if (wn) {
           const wk = [v.w, v.h, wn.kind, wn.hour, wn.forca, wn.soft, wn.flip, wn.dark].join("|");
           if (wk !== winKey || !win || (windowMoves(st) && t0 - winAt >= windowEvery() - 8)) {
