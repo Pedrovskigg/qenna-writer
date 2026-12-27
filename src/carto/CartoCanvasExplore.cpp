@@ -2,6 +2,7 @@
 // a contagem de documentos embaixo do nome e os arcos das conexões, com o
 // nome no meio (clicável). Quem decide o que mostrar é o painel (ExploreView).
 #include "CartoCanvas.h"
+#include "CartoProf.h"
 
 #include <QPainter>
 #include <QPainterPath>
@@ -104,6 +105,104 @@ void Canvas::flyStart(double z, double px, double py, double refX, double refY)
     m_fly[6] = refX; m_fly[7] = refY;
     m_flyClock.restart();
     m_flyTimer->start();
+}
+
+// ── pintar por dado da ficha ──
+void Canvas::setTint(Tint t)
+{
+    if (t == m_tint) return;
+    m_tint = std::move(t);
+    if (!m_tint.on()) m_tintBase = m_tintDetail = m_tintLive = TintLayer();
+    m_fadeArm = isVisible();   // a cor nova entra se desfazendo da de antes, como na troca de detalhe
+    update();
+}
+
+// a tinta de uma pintura, refeita só no que mudou: a pintura (máscara), o zoom (espessura da beira) ou as cores.
+// Com a mão mexendo vale a que já existe, esticada; parou, vem a certa
+const QImage& Canvas::tintLayer(TintLayer& l, const std::shared_ptr<void>& src, const Geom& g, const Aux& aux, const QRect& r, double zoom, int sub, bool moving)
+{
+    const bool same = !l.mask.id.empty() && l.src.lock() == src && l.infoVer == m_doc->infoVer && l.rev == m_sceneRev;
+    const bool stale = !same || l.sub != sub || std::abs(l.zoom / zoom - 1) > 0.04 || l.line != m_opts.outlineScale;
+    if (stale && same && moving) {
+        if (!m_tintPoke) {
+            m_tintPoke = true;
+            QTimer::singleShot(150, this, [this]() { m_tintPoke = false; update(); });
+        }
+        if (l.tint == m_tint) return l.img;
+        l.img = tintImage(l.mask, m_tint, 1.7 * l.line / (l.zoom * g.step * l.sub), 1.9 * l.line / (l.zoom * g.step * l.sub), 13 * std::max(0.5, l.line) / (l.zoom * g.step * l.sub));
+        l.tint = m_tint;
+        return l.img;
+    }
+    if (!same || l.sub != sub) {
+        CARTO_PROF("tinta: máscara");
+        l.mask = tintMask(m_doc->world, *m_doc->info, g, aux, r.width(), r.height(), r.left(), r.top(), sub);
+        l.src = src; l.infoVer = m_doc->infoVer; l.rev = m_sceneRev; l.sub = sub;
+    }
+    if (stale || l.tint != m_tint) {
+        CARTO_PROF("tinta: cor");
+        l.line = m_opts.outlineScale; l.zoom = zoom;
+        const double k = 1 / (zoom * g.step * sub);   // px da máscara por px da tela
+        l.img = tintImage(l.mask, m_tint, 1.7 * l.line * k, 1.9 * l.line * k, 13 * std::max(0.5, l.line) * k);
+        l.tint = m_tint;
+    }
+    return l.img;
+}
+
+void Canvas::drawTint(QPainter& p, bool exporting)
+{
+    if (!m_tint.on() || !m_doc || !m_doc->info || !infoOn() || !m_base) return;
+    const double dpr = devicePixelRatioF();
+    const bool moving = !exporting && m_lastMove.elapsed() < 130;
+    auto draw = [&p](const QImage& img, int sub, const QTransform& t) {
+        if (img.isNull()) return;
+        p.save();
+        p.setTransform(QTransform::fromScale(sub, sub) * t, true);
+        p.setRenderHint(QPainter::SmoothPixmapTransform);
+        p.drawImage(QPointF(0, 0), img);
+        p.restore();
+    };
+    if (liveOn() && !exporting) {
+        // girando: o pedaço da tela, numa malha mais grossa (é refeito a cada quadro)
+        const std::shared_ptr<LiveTile> L = m_liveTile;
+        const double s = L->g.step, zz = m_liveSpin ? L->zoom : m_zoom, px = m_liveSpin ? L->panX : m_panX, py = m_liveSpin ? L->panY : m_panY;
+        const int sub = std::max(1, static_cast<int>(std::ceil(std::sqrt(double(L->g.W) * L->g.H / 350000))));
+        const QImage& img = tintLayer(m_tintLive, L, L->g, L->aux, QRect(0, 0, L->g.W, L->g.H), zz, sub, false);
+        draw(img, sub, QTransform::fromScale(s, s) * QTransform::fromTranslate(-L->g.cu * s, -L->g.cv * s)
+                           * QTransform::fromScale(zz, zz * L->g.sq) * QTransform::fromTranslate(px, py));
+        return;
+    }
+    // a de perto, quando ela já chegou, no pedaço dela; no resto, a da pintura inteira
+    const bool near = m_detail && !m_detail->img.isNull() && m_detail->g.ang == m_ang && m_detail->g.sq == sq();
+    auto subFor = [&](double step) { return std::clamp(static_cast<int>(1 / (m_zoom * step * dpr) + 0.2), 1, 6); };
+    QTransform dt;
+    QPolygonF hole;
+    if (near) {
+        const Geom& dg = m_detail->g;
+        const double s = dg.step;
+        dt = QTransform::fromTranslate(m_detail->r.left(), m_detail->r.top()) * QTransform::fromScale(s, s) * QTransform::fromTranslate(-dg.cu * s, -dg.cv * s)
+           * QTransform::fromScale(m_zoom, m_zoom * dg.sq) * QTransform::fromTranslate(m_panX, m_panY);
+        hole = dt.map(QPolygonF(QRectF(0, 0, m_detail->r.width(), m_detail->r.height())));
+    }
+    if (!near || !hole.boundingRect().contains(QRectF(rect()))) {
+        const Geom& g = m_base->g;
+        const int sub = m_tintBase.src.lock() == m_base && moving ? m_tintBase.sub : subFor(g.step);
+        const QImage& img = tintLayer(m_tintBase, m_base, g, m_base->aux, QRect(0, 0, g.W, g.H), m_zoom, sub, moving);
+        p.save();
+        if (near) {
+            QPainterPath out;
+            out.addRect(QRectF(rect()));
+            QPainterPath in;
+            in.addPolygon(hole);
+            p.setClipPath(out.subtracted(in), Qt::IntersectClip);
+        }
+        draw(img, m_tintBase.sub, baseTransform());
+        p.restore();
+    }
+    if (near) {
+        const int sub = m_tintDetail.src.lock() == m_detail && moving ? m_tintDetail.sub : subFor(m_detail->g.step);
+        const QImage& img = tintLayer(m_tintDetail, m_detail, m_detail->g, m_detail->aux, m_detail->r, m_zoom, sub, moving);
+        draw(img, m_tintDetail.sub, dt);
+    }
 }
 
 QString Canvas::exploreLinkAt(QPointF s) const

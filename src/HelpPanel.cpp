@@ -2888,6 +2888,16 @@ QString HelpPanel::criadorMapContent() const
     para(tr("A barra em cima do mapa tem Explorar, Terreno, Territórios, Construções e Nomes. Com Explorar, clicar num "
             "território abre a ficha dele ao lado. As outras abrem o Mapa grande já com aquela ferramenta na mão. Embaixo, "
             "\"Voltar ao minimapa\", Edição e Vista."));
+    sub(tr("Pintar."), tr("A gota, no cabeçalho do minimapa e embaixo do mapa na Mesa, pinta cada território com a cor de um dado "
+                          "da ficha dele: Controle, Religião oficial, Povos, Idiomas ou um dos seus sistemas. O controle e os "
+                          "sistemas seguem a régua do ano: arraste pra 310 e as Marcas de Cinza ficam com a cor do Clã Korr. "
+                          "Dois valores no mesmo lugar viram listras, e um lugar sem o dado fica apagado."));
+    para(tr("Na Mesa, a legenda diz de quem é cada cor e em quantos territórios ela aparece. Passe o mouse numa linha pra destacar "
+            "só aquela cor, e clique pra abrir a ficha. O ×, o Esc ou \"Nada, só o mapa\" param de pintar. A escolha fica "
+            "guardada em cada projeto."));
+    sub(tr("O mapa que acende sozinho."), tr("Abra a ficha de um sistema ou de uma religião e o mapa mostra onde ela vale, sem você "
+                                             "escolher nada. Nos sistemas, os lugares que ficam dentro de um lugar onde ele vale "
+                                             "aparecem mais claros."));
 
     step(4, tr("Edição."),
          tr("O lápis de Edição, no minimapa ou na Mesa, abre o Mapa na janela dele, com todas as ferramentas de pintar terreno, "
@@ -2977,6 +2987,9 @@ QString HelpPanel::criadorSystemsContent() const
     sub(tr("Surge em e Deixa de valer."), tr("Os anos em que o sistema começa e termina. Fora desse período, ele aparece "
                                              "tracejado no Perfil do mundo."));
     sub(tr("Vale em."), tr("Os lugares onde ele vale. Vazio quer dizer o mundo todo."));
+    sub(tr("Pela ficha do lugar."), tr("Todo lugar tem uma seção Sistemas, com os que valem ali, separados por área, os que vêm do lugar "
+                                       "de cima e os que valem no mundo todo. Clique num deles pra ler as regras. \"+ ligar "
+                                       "sistema\" liga um que já existe ou cria outro na hora, e o × desliga."));
     sub(tr("Quem pode."), tr("As espécies que podem usar. Se alguém de outra espécie usar, a Coerência avisa."));
     sub(tr("Depende de."), tr("Outros sistemas em que ele se apoia."));
     sub(tr("Quem usa, Quem controla e Fé ligada."), tr("Os personagens que usam o sistema (o nome do campo muda com a área: "

@@ -1026,6 +1026,7 @@ void CriadorWindow::applyTheme()
         "QLabel#crMapTitle{color:%4;font-size:12.5px;font-weight:600;}"
         "QToolButton#crMapBtn2{background:transparent;border:1px solid %6;border-radius:6px;color:%4;font-size:12.5px;padding:2px 6px;}"
         "QToolButton#crMapBtn2:hover{color:%3;border-color:%10;}"
+        "QToolButton#crMapBtn2[on=\"true\"]{border-color:%10;background:%8;}"
         "QSplitter#crLeftSplit::handle{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 %1,stop:0.42 %1,stop:0.43 %5,stop:0.57 %5,stop:0.58 %1,stop:1 %1);}"
         "QSplitter#crLeftSplit::handle:hover{background:qlineargradient(x1:0,y1:0,x2:0,y2:1,stop:0 %1,stop:0.36 %1,stop:0.37 %10,stop:0.63 %10,stop:0.64 %1,stop:1 %1);}"
         "#crNav[floating=\"true\"]{background:%1;border:1px solid %6;border-radius:12px;}"
@@ -1036,6 +1037,15 @@ void CriadorWindow::applyTheme()
         "#crCartoBar QToolButton:checked{color:%10;background:%8;}"
         "QToolButton#crCartoBtn{background:rgba(20,20,19,.82);border:1px solid rgba(236,233,225,.18);border-radius:8px;color:#ece9e1;font-size:13px;padding:5px 10px;}"
         "QToolButton#crCartoBtn:hover{border-color:%10;}"
+        "QToolButton#crCartoBtn[on=\"true\"]{color:%10;border-color:%10;}"
+        // Pintar: a legenda no mapa e a caixinha do "+ ligar sistema"
+        "#crPaintLegend{background:rgba(20,20,19,.88);border:1px solid rgba(236,233,225,.14);border-radius:10px;}"
+        "QLabel#crPaintTitle{color:#ece9e1;font-size:13px;font-weight:700;background:transparent;}"
+        "QLabel#crPaintNone{color:#aca69a;font-size:12.5px;padding:4px 8px;background:transparent;}"
+        "QToolButton#crPaintX{background:transparent;border:0;color:#aca69a;font-size:15px;padding:2px 8px;}"
+        "QToolButton#crPaintX:hover{color:#ece9e1;}"
+        "#crPaintScroll,#crPaintScroll>QWidget,#crPaintScroll>QWidget>QWidget{background:transparent;}"
+        "#crSysPick{background:%2;border:1px solid %6;border-radius:10px;}"
         // a casa da galáxia
         "#crTree{background:transparent;border:0;}"
         "QToolButton#crAstro{background:%2;border:1px solid %5;border-radius:9px;color:%3;font-size:14px;padding:3px 10px 3px 5px;}"
@@ -2776,6 +2786,7 @@ void CriadorWindow::keyPressEvent(QKeyEvent* event)
 {
     // chega aqui quando ninguém de dentro quis a tecla (as caixas de texto desfazem o próprio texto)
     if (event->matches(QKeySequence::Undo) && undoFicha()) { event->accept(); return; }
+    if (event->key() == Qt::Key_Escape && m_inCarto && !m_paint.isEmpty()) { setPaint(QString()); event->accept(); return; }
     QWidget::keyPressEvent(event);
 }
 
@@ -3227,6 +3238,8 @@ QWidget* CriadorWindow::buildBacklinks(const WorldCatalog::Entry& e)
 {
     auto backs = m_catalog.backlinks(e.key());
     if (m_hideSecrets) backs.erase(std::remove_if(backs.begin(), backs.end(), [](const auto& b) { return b.secret; }), backs.end());
+    // os sistemas do lugar já estão na seção deles, lá em cima
+    if (e.kind == K::Place) backs.erase(std::remove_if(backs.begin(), backs.end(), [](const auto& b) { return b.ownerKey.startsWith(WorldStore::ownerKey(K::System, QString())); }), backs.end());
     const auto mentions = m_book.mentionsTo(e.key(), m_hideSecrets);
     auto* sec = new QWidget;
     sec->setObjectName(QStringLiteral("crSection"));
@@ -3494,6 +3507,12 @@ void CriadorWindow::buildMapDock(QWidget* parent)
     eye->setCursor(Qt::PointingHandCursor);
     connect(eye, &QToolButton::clicked, this, [this, eye]() { if (m_map) m_map->showViewMenu(eye); });
     h->addWidget(eye);
+    m_paintMini = new QToolButton(head);
+    m_paintMini->setObjectName(QStringLiteral("crMapBtn2"));
+    m_paintMini->setCursor(Qt::PointingHandCursor);
+    m_paintMini->setAccessibleName(tr("Pintar"));
+    connect(m_paintMini, &QToolButton::clicked, this, [this]() { showPaintMenu(m_paintMini); });
+    h->addWidget(m_paintMini);
     m_mapPosBtn = new QToolButton(head);
     m_mapPosBtn->setObjectName(QStringLiteral("crMapBtn2"));
     m_mapPosBtn->setCursor(Qt::PointingHandCursor);
@@ -3637,10 +3656,27 @@ void CriadorWindow::updateMinimap(const std::optional<WorldCatalog::Entry>& e)
             title = e->kind == K::Place ? tr("Onde fica") : e->kind == K::Character ? tr("De onde vem") : tr("Onde aconteceu");
         }
     }
+    // Pintar: por um dado, ou onde vale o sistema e a religião da ficha aberta. Antes do voo: pintado, o mapa abre inteiro
+    const QString painted = syncPaint(e);
+    const bool own = m_paint.isEmpty() && !painted.isEmpty();   // aceso pela própria ficha
+    if (own) title = tr("Onde vale");
     m_mapTitle->setText(title);
     m_mapFocus = focus;
+    if (m_inCarto) layoutCarto();   // o texto do botão Pintar muda de tamanho
     // a Vinheta: o nome do lugar embaixo do minimapa e a linha dele no ano do mundo ("Em 316: governado por...")
-    if (focus.isEmpty()) map->setCaption(QString(), QString());
+    if (own) {
+        // o nome do sistema ou da religião e os lugares onde vale
+        QStringList where;
+        const auto colors = colorsForPaint(painted);
+        const bool sys = e->kind == K::System;
+        if (!sys) { for (const auto& p : m_catalog.entries(K::Place)) if (!paintValues(painted, p.id, colors).isEmpty()) where << p.name; }
+        else if (!m_catalog.systemGone(e->id, m_year)) for (const QString& pid : systemPlaces(e->id)) where << m_catalog.name(K::Place, pid);
+        const QString sub = sys && m_catalog.systemGone(e->id, m_year) ? tr("não vale em %1").arg(m_year)
+                          : sys && where.isEmpty() ? tr("vale no mundo todo")
+                          : where.isEmpty() ? tr("em nenhum lugar ainda") : where.join(QStringLiteral(", "));
+        map->setCaption(e->name, sub);
+    }
+    else if (focus.isEmpty()) map->setCaption(QString(), QString());
     else if (const auto pe = m_catalog.entry(K::Place, focus))
     {
         // "Em 316: governado por Ilyra Valdren, sob Casa Valdren." vira "governado por Ilyra Valdren, sob Casa Valdren"
@@ -3730,6 +3766,7 @@ void CriadorWindow::buildCartoPage()
     back->setIcon(CriadorMap::glyph(QStringLiteral("back"), ic, dpr));
     back->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     back->setCursor(Qt::PointingHandCursor);
+    back->setToolTip(tr("Voltar ao minimapa"));
     connect(back, &QToolButton::clicked, this, [this]() { setView(QStringLiteral("ficha")); });
     auto* full = new QToolButton(m_cartoBtns);
     full->setObjectName(QStringLiteral("crCartoBtn"));
@@ -3751,6 +3788,14 @@ void CriadorWindow::buildCartoPage()
     bb->addWidget(back);
     bb->addWidget(full);
     bb->addWidget(eye);
+    m_paintBtn = new QToolButton(m_cartoBtns);
+    m_paintBtn->setObjectName(QStringLiteral("crCartoBtn"));
+    m_paintBtn->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
+    m_paintBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_paintBtn, &QToolButton::clicked, this, [this]() { showPaintMenu(m_paintBtn); });
+    bb->addWidget(m_paintBtn);
+    buildPaintLegend();
+    syncPaint(m_catalog.entry(m_kind, m_selected));
 }
 
 void CriadorWindow::enterCarto()
@@ -3839,9 +3884,8 @@ void CriadorWindow::layoutCarto()
     m_cartoBar->adjustSize();
     m_cartoBar->move(qMax(m_navHidden ? 50 : navW + 60, r.width() - m_cartoBar->width() - 12), 10);
     m_cartoBar->raise();
-    m_cartoBtns->adjustSize();
-    m_cartoBtns->move(m_navHidden ? 10 : navW + 18, r.height() - m_cartoBtns->height() - 12);
-    m_cartoBtns->raise();
+    layoutCartoBtns();
+    layoutPaintLegend();
     if (m_map) m_map->setCover(real ? m_navShut->geometry().right() + 8 : m_navHidden ? 0 : navW + 14);
 }
 
@@ -3901,6 +3945,7 @@ QWidget* CriadorWindow::buildFicha(const WorldCatalog::Entry& e)
         if (!m_galaxy->nav() || !m_galaxy->looseMine().isEmpty()) vl->addWidget(buildInside(astro, tr("Fora de território"), m_galaxy->looseMine()));
     }
     for (const auto& section : sections(e.kind)) {
+        if (e.kind == K::Place && &section == &sections(e.kind).at(1)) if (QWidget* sys = buildPlaceSystems(e)) vl->addWidget(sys);   // depois de Geografia
         auto* sec = new QWidget(body);
         sec->setObjectName(QStringLiteral("crSection"));
         auto* sv = new QVBoxLayout(sec);

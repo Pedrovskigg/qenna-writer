@@ -206,6 +206,7 @@ public:
     explicit Vignette(QWidget* parent) : QWidget(parent) { setAttribute(Qt::WA_TransparentForMouseEvents); }
     QColor page = QColor(13, 14, 16), text = QColor(233, 220, 192), muted = QColor(139, 135, 124);
     QString name, sub;
+    QList<QPair<QColor, QString>> legend;   // Pintar: as cores que estão no mapa
     bool mini = true;
     double ang = 0, squash = 1;
     // onde a rosa mora: no minimapa, no canto de cima; na Mesa, maior, no canto de baixo à direita
@@ -237,6 +238,34 @@ protected:
         p.fillRect(QRectF(0, h * 0.76, w, h * 0.24), b);
         // a rosa no canto de cima
         drawCompass(p, compassRect(), ang, squash);
+        // a legenda do Pintar, no canto oposto ao da rosa
+        if (!legend.isEmpty()) {
+            QFont lf = font();
+            lf.setPixelSize(11);
+            p.setFont(lf);
+            const QFontMetricsF fm(lf);
+            const int most = std::max(2, int((h * 0.5 - 8) / 17)), n = int(legend.size());
+            const int rows = n <= most ? n : most - 1;
+            const double lw = compassRect().left() - 30;
+            for (int i = 0; i < rows + (rows < n ? 1 : 0); ++i) {
+                const double y = 8 + i * 17;
+                const bool more = i == rows;
+                const QString t = more ? QCoreApplication::translate("CriadorMap", "e mais %1").arg(n - rows) : fm.elidedText(legend[i].second, Qt::ElideRight, lw);
+                QPainterPath tp;
+                tp.addText(QPointF(more ? 10 : 23, y + fm.ascent() + (15 - fm.height()) / 2), lf, t);
+                p.setBrush(Qt::NoBrush);
+                p.setPen(QPen(at(page, 0.8), 3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+                p.drawPath(tp);
+                p.setPen(Qt::NoPen);
+                p.setBrush(text);
+                p.drawPath(tp);
+                if (more) continue;
+                p.setBrush(at(page, 0.8));
+                p.drawEllipse(QPointF(14, y + 7.5), 5.2, 5.2);
+                p.setBrush(legend[i].first);
+                p.drawEllipse(QPointF(14, y + 7.5), 3.8, 3.8);
+            }
+        }
         // o nome, em letra de mapa, com o subtítulo em itálico e uma régua fina por cima
         const bool hasSub = !sub.isEmpty();
         const double nameBase = h - (hasSub ? 26 : 16);
@@ -323,7 +352,7 @@ CriadorMap::CriadorMap(QWidget* parent) : QWidget(parent)
     connect(m_canvas, &carto::Canvas::exploreClicked, this, [this](int realm, const QString&) {
         const QString pid = placeOfRealm(realm);
         if (pid.isEmpty()) return;
-        if (pid == m_focus) flyNow(true);   // o mesmo território de novo: volta o zoom pra ele (a ficha já é essa)
+        if (pid == m_focus) flyNow(true, true);   // o mesmo território de novo: volta o zoom pra ele (a ficha já é essa)
         else emit placeClicked(pid);
     });
     connect(m_canvas, &carto::Canvas::exploreHover, this, [this](int realm, const QString&, QPoint) {
@@ -331,7 +360,9 @@ CriadorMap::CriadorMap(QWidget* parent) : QWidget(parent)
         v.sel = m_sel;
         v.hov = placeOfRealm(realm).isEmpty() ? -1 : realm;
         m_canvas->setExplore(v);
-        m_canvas->setToolTip(v.hov >= 0 && m_doc && m_doc->info ? m_doc->info->defs[v.hov].name : QString());
+        QString tip = v.hov >= 0 && m_doc && m_doc->info ? m_doc->info->defs[v.hov].name : QString();
+        if (v.hov >= 0 && tipFor) { const QString t = tipFor(placeOfRealm(v.hov)); if (!t.isEmpty()) tip = t; }
+        if (tip != m_canvas->toolTip()) m_canvas->setToolTip(tip);
     });
 
     m_shade = new Shade(this);
@@ -538,6 +569,7 @@ void CriadorMap::adopt(std::shared_ptr<carto::Doc> doc, const QString& id, const
     m_canvas->presetView(0, 90);
     m_canvas->setDoc(m_doc.get(), true);
     m_ok = true;
+    applyTint();
     syncVignette();
     m_flown = false;
     if (again) {
@@ -677,6 +709,15 @@ QIcon CriadorMap::glyph(const QString& name, const QColor& color, qreal dpr)
         lid.moveTo(1.8, 8); lid.quadTo(8, 1.6, 14.2, 8); lid.quadTo(8, 14.4, 1.8, 8);
         p.drawPath(lid);
         p.drawEllipse(QPointF(8, 8), 2.3, 2.3);
+    } else if (name == QLatin1String("paint")) {
+        // a gota: pintar o mapa por um dado da ficha
+        QPainterPath drop;
+        drop.moveTo(8, 1.8);
+        drop.cubicTo(9.4, 4, 12.6, 7, 12.6, 9.9);
+        drop.cubicTo(12.6, 12.5, 10.5, 14.3, 8, 14.3);
+        drop.cubicTo(5.5, 14.3, 3.4, 12.5, 3.4, 9.9);
+        drop.cubicTo(3.4, 7, 6.6, 4, 8, 1.8);
+        p.drawPath(drop);
     } else if (name == QLatin1String("back")) {
         // a seta de volta pro canto (o mapa encolhe pro minimapa)
         p.drawLine(QPointF(12.5, 3.5), QPointF(4, 12));
@@ -706,6 +747,51 @@ void CriadorMap::syncVignette()
     vig->name = !m_capName.isEmpty() ? m_capName : m_realMode ? m_realName : m_doc ? m_doc->displayTitle() : QString();
     vig->sub = m_capName.isEmpty() ? QString() : m_capSub;
     layoutOverlays();
+}
+
+void CriadorMap::setPaint(const Paint& paint)
+{
+    if (paint.wide != m_paint.wide) m_refly = true;   // pintou: abre no mapa todo; parou: volta pro lugar da ficha
+    m_paint = paint;
+    static_cast<Vignette*>(m_vig)->legend = paint.legend;
+    m_vig->update();
+    if (m_ok) applyTint();
+}
+
+void CriadorMap::applyTint()
+{
+    if (m_realMode) {
+        ::real::Panel::Paint rp;
+        rp.on = m_paint.on;
+        rp.dimRest = m_paint.dimRest;
+        rp.places = m_paint.places;
+        m_real->setPaint(rp);
+        return;
+    }
+    carto::Tint t;
+    if (m_paint.on && m_doc && m_doc->info) {
+        t.dimRest = m_paint.dimRest;
+        const int n = int(m_doc->info->defs.size());
+        for (int r = 0; r < n; ++r) {
+            const auto v = m_paint.places.value(placeOfRealm(r), { {}, 1.0 });
+            carto::Tint::Realm one;
+            one.colors.assign(v.first.begin(), v.first.end());
+            one.k = v.second;
+            t.realms.push_back(one);
+        }
+    }
+    m_canvas->setTint(std::move(t));
+}
+
+QStringList CriadorMap::placesOnMap() const
+{
+    QStringList out;
+    if (m_realMode) {
+        for (const ::real::Item& it : m_real->doc().items) if (m_real->live(it)) out << it.place;
+    } else if (m_doc && m_doc->info) {
+        for (int r = 0; r < int(m_doc->info->defs.size()); ++r) out << placeOfRealm(r);
+    }
+    return out;
 }
 
 void CriadorMap::setPageColor(const QColor& c)
@@ -751,18 +837,23 @@ void CriadorMap::focusPlace(const QString& placeId, const QString& label, bool a
 {
     if (!ensureLoaded()) { m_label = label; return; }
     if (m_realMode) {
-        if (m_flown && placeId == m_focus && !m_pendingFly) { m_label = label; return; }
+        if (m_flown && placeId == m_focus && !m_pendingFly && !m_refly) { m_label = label; return; }
+        const bool stay = m_flown && m_paint.wide && !m_refly && !m_pendingFly;   // pintado: troca o lugar, o mapa não sai de onde está
         m_flown = true;
+        m_refly = false;
         m_focus = placeId;
         m_label = label;
         m_real->highlight(placeId, false);
+        if (stay) return;
         if (width() < 40 || height() < 40 || !isVisible()) { m_pendingFly = true; return; }
         flyNow(animate);
         return;
     }
     // a mesma ficha refeita (mudou um campo): o mapa fica onde o usuário deixou
-    if (m_flown && placeId == m_focus && !m_pendingFly) { m_label = label; syncCrumb(); return; }
+    if (m_flown && placeId == m_focus && !m_pendingFly && !m_refly) { m_label = label; syncCrumb(); return; }
+    const bool stay = m_flown && m_paint.wide && !m_refly && !m_pendingFly;   // pintado: troca o lugar, o mapa não sai de onde está
     m_flown = true;
+    m_refly = false;
     m_focus = placeId;
     m_label = label;
     m_sel = realmOf(placeId);
@@ -770,17 +861,19 @@ void CriadorMap::focusPlace(const QString& placeId, const QString& label, bool a
     v.sel = m_sel;
     m_canvas->setExplore(v);
     syncCrumb();
+    if (stay) return;
     if (width() < 40 || height() < 40 || !isVisible()) { m_pendingFly = true; return; }
     flyNow(animate);
 }
 
-void CriadorMap::flyNow(bool animate)
+void CriadorMap::flyNow(bool animate, bool close)
 {
     // o minimapa nasce sem altura até a divisória da coluna se acomodar: enquadrar num espaço
     // vazio dá zoom infinito (e o desenho do terreno cai). Espera o tamanho de verdade.
     if (width() < 40 || height() < 40) { m_pendingFly = true; return; }
     m_pendingFly = false;
-    if (m_realMode) { m_real->highlight(m_focus, true); return; }
+    const bool whole = m_paint.wide && !close;
+    if (m_realMode) { m_real->highlight(m_focus, true, whole); return; }
     if (!m_doc || !m_doc->info) return;
     const carto::Info& in = *m_doc->info;
     const double W = width(), H = height();
@@ -829,7 +922,7 @@ void CriadorMap::flyNow(bool animate)
         m_canvas->opts().minZoomFit = landZf;
     }
     Box box;
-    if (m_sel < 0 || !boxOf(m_sel, 0.02, box)) {
+    if (whole || m_sel < 0 || !boxOf(m_sel, 0.02, box)) {
         if (!hasLand) { if (animate) m_canvas->flyFit(); else m_canvas->fit(); return; }
         m_canvas->flyTo(land.cx, land.cy, landZf, at);
         if (!animate) QTimer::singleShot(460, m_canvas, [this]() { m_canvas->update(); });
@@ -969,6 +1062,7 @@ bool CriadorMap::openReal(const QString& id, const QString& file, const QString&
     m_canvas->setDoc(nullptr, false);
     m_doc.reset();
     m_sel = -1;
+    applyTint();
     return true;
 }
 

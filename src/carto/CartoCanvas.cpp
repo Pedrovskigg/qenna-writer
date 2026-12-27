@@ -917,6 +917,7 @@ void Canvas::paintMap(QPainter& p, QSize sz, bool exporting)
 
     // nomes por cima de tudo (legíveis até de noite), até do contorno do Explorar
     if (st.info() && steady) {
+        drawTint(p, exporting);   // pintado por dado da ficha: por cima do chão, embaixo dos nomes
         if (!exporting && m_tool == Tool::Explore) drawExploreOutlines(p, st);
         m_scene.drawLabels(p, st);
         if (m_scene.labelsPending()) m_cacheTimer.start();   // nome com carimbo emprestado: o certo vem quando a mão parar
@@ -1441,6 +1442,7 @@ SceneState Canvas::sceneState() const
     if (m_doc) { st.namesAuto = m_doc->labels.autoOn; st.density = m_doc->labels.density; }
     st.namesTool = m_tool == Tool::Names; st.selName = m_selName;
     st.labelScale = m_opts.labelScale;
+    st.plainNames = m_tint.on();
     st.spriteSize = m_opts.spriteSize;
     return st;
 }

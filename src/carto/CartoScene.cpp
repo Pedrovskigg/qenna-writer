@@ -1351,7 +1351,8 @@ void Scene::drawLabels(QPainter& p, const SceneState& st)
         FontEntry& font = fontAt(true, false, size, ls);
         const double w = font.fm.horizontalAdvance(txt);
         const RGB c = r.color;
-        const QColor fill = inkM ? (washed ? rgba(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5, 0.88) : rgbA(P->ink, 0.9)) : atlas ? rgba(c[0] * 0.55, c[1] * 0.55, c[2] * 0.55, 0.85)
+        // pintado por dado da ficha, a cor do nome brigaria com a legenda: fica na tinta dos outros nomes
+        const QColor fill = st.plainNames ? QColor(ink.red(), ink.green(), ink.blue(), 235) : inkM ? (washed ? rgba(c[0] * 0.5, c[1] * 0.5, c[2] * 0.5, 0.88) : rgbA(P->ink, 0.9)) : atlas ? rgba(c[0] * 0.55, c[1] * 0.55, c[2] * 0.55, 0.85)
                                                                      : rgba(std::min(255.0, c[0] + 60), std::min(255.0, c[1] + 60), std::min(255.0, c[2] + 60), 0.9);
         jobs.push_back({ &font, ls, txt, g->X, g->Y, true, 4, flat ? (inkM ? rgbA(P->paper, 0.8) : QColor(246, 240, 224, 191)) : QColor(10, 14, 18, 128), fill, size, true, false });
         hash.add({ textBox(g->X, g->Y, w, size, true) });

@@ -14,7 +14,9 @@
 #include "RealWorld.h"
 #include "TerritorioStore.h"
 
+#include <QColor>
 #include <QDateTime>
+#include <QHash>
 #include <QPointer>
 #include <QSet>
 #include <QWidget>
@@ -63,7 +65,10 @@ public:
     void setMode(Mode mode);
     Mode mode() const { return m_mode; }
     void setCover(int leftPx);                            // quanto da esquerda está coberto (a lista flutuando na Mesa)
-    void highlight(const QString& placeId, bool fly);     // marca o lugar sem avisar ninguém (vazio = o recorte inteiro)
+    void highlight(const QString& placeId, bool fly, bool whole = false);   // marca o lugar sem avisar ninguém (vazio, ou whole = o recorte inteiro)
+    // Pintar por dado da ficha (27/12, só no Criador): a cor de cada lugar no lugar da dele; sem cor, some a tinta
+    struct Paint { bool on = false, dimRest = false; QHash<QString, QPair<QList<QColor>, double>> places; };
+    void setPaint(const Paint& paint) { m_paint = paint; update(); refreshMap(); }
     void removePlace(const QString& placeId);             // "Tirar do mapa": a ficha fica
     void trashPlace(const QString& placeId);              // "Mandar pra lixeira": some do mapa e das listas; volta inteiro
     void showGlobe(bool on);
@@ -140,6 +145,8 @@ private:
     void syncLabels();
     QVector<QRectF> storyLabelRects() const;
 
+    Paint m_paint;
+    void refreshMap();
     MapView* m_map = nullptr;
     QFrame* m_tools = nullptr;
     QList<QToolButton*> m_toolBtns;

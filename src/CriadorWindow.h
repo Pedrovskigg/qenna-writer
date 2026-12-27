@@ -29,6 +29,7 @@ class QTimer;
 class QToolButton;
 class QVBoxLayout;
 class QPropertyAnimation;
+class QFrame;
 class YearRuler;
 class ArticlePane;
 class QSplitter;
@@ -143,6 +144,29 @@ private:
     QWidget* buildSystemQuotes(const WorldCatalog::Entry& e);
     void rebuildPerfil();
     void rebuildNovo();
+    // Dados dos territórios (27/12, CriadorWindowPaint.cpp): Pintar no mapa e Sistemas na ficha do lugar
+    struct PaintVal { QString key; QString name; QColor color; double k = 1; };
+    QStringList systemPlaces(const QString& systemId) const;      // "Vale em" que ainda existe; vazio = o mundo todo
+    QStringList placesAbove(const QString& placeId) const;        // sobe pelo "Fica em"
+    QHash<QString, QColor> paintColors(WorldStore::Kind kind) const;
+    QHash<QString, QColor> colorsForPaint(const QString& mode) const;
+    QList<PaintVal> paintValues(const QString& mode, const QString& placeId, const QHash<QString, QColor>& colors) const;
+    QString paintName(const QString& mode) const;
+    void setPaint(const QString& mode);   // control · religion · peoples · languages · system:<id> · "" = nada
+    QString syncPaint(const std::optional<WorldCatalog::Entry>& e);
+    void buildPaintLegend();
+    void layoutPaintLegend();
+    void layoutCartoBtns();
+    void showPaintMenu(QWidget* anchor);
+    QWidget* buildPlaceSystems(const WorldCatalog::Entry& e);
+    void linkSystem(const QString& systemId, const QString& placeId);
+    void openSystemPicker(QWidget* anchor, const QString& placeId);
+    QString m_paint, m_paintHot, m_paintRoot, m_paintSig;
+    QToolButton* m_paintMini = nullptr;
+    QToolButton* m_paintBtn = nullptr;
+    QFrame* m_paintLegend = nullptr;
+    QLabel* m_paintTitle = nullptr;
+    QScrollArea* m_paintScroll = nullptr;
     void openNovo(const QString& categoryId);
     QWidget* m_perfPage = nullptr;
     QScrollArea* m_perfScroll = nullptr;

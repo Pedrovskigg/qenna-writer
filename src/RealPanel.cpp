@@ -295,13 +295,15 @@ void Panel::setCover(int leftPx)
     layoutOverlays();
 }
 
-void Panel::highlight(const QString& placeId, bool fly)
+void Panel::refreshMap() { if (m_map) m_map->update(); }
+
+void Panel::highlight(const QString& placeId, bool fly, bool whole)
 {
     const int i = m_doc.indexOfPlace(placeId);
     m_sel = i >= 0 ? placeId : QString();
     m_hasPeek = false;
     if (fly && isOpen()) {
-        QRectF b = i >= 0 ? itemBounds(m_doc.items[i]) : scopeBounds(m_doc.scope);
+        QRectF b = i >= 0 && !whole ? itemBounds(m_doc.items[i]) : scopeBounds(m_doc.scope);
         if (b.isNull()) b = QRectF(-180, -60, 360, 140);
         m_map->flyToBounds(b);
     }
@@ -909,6 +911,34 @@ void Panel::paintOverlay(QPainter& p)
             for (const QPolygonF& r : itemRings(it)) { const QPolygonF s = m_map->screenRing(r); if (s.size() >= 3) path.addPolygon(s); }
             if (path.isEmpty()) continue;
             const bool sel = it.place == m_sel, terr = pass == 1;
+            if (m_paint.on) {
+                // pintado por dado da ficha: a cor do valor (duas viram listras); sem o dado, cinza; o escolhido, contorno claro
+                const auto v = m_paint.places.value(it.place, { {}, 1.0 });
+                const QList<QColor>& cs = v.first;
+                const double k = v.second;
+                const QPen edge = sel ? QPen(QColor(252, 248, 238), 2.6) : cs.isEmpty() ? QPen(QColor(236, 233, 225, 90), 1.2) : QPen(alpha(cs.first(), .95 * k), 2.0);
+                if (cs.isEmpty()) p.setBrush(m_paint.dimRest ? QColor(58, 56, 52, 128) : QColor(0, 0, 0, 0));
+                else p.setBrush(alpha(cs.first(), .5 * k));
+                p.setPen(cs.size() > 1 ? QPen(Qt::NoPen) : edge);
+                if (cs.size() > 1) {
+                    p.save();
+                    p.setClipPath(path, Qt::IntersectClip);
+                    const QRectF b = path.boundingRect().intersected(QRectF(rect()));
+                    const double w = 13 * M_SQRT2;
+                    const int n = int(cs.size());
+                    p.setPen(Qt::NoPen);
+                    for (int i = int(std::floor((b.left() + b.top()) / w)); i * w < b.right() + b.bottom(); ++i) {
+                        const double a = i * w, y0 = b.top(), y1 = b.bottom();
+                        p.setBrush(alpha(cs[((i % n) + n) % n], .5 * k));
+                        p.drawPolygon(QPolygonF({ { a - y0, y0 }, { a + w - y0, y0 }, { a + w - y1, y1 }, { a - y1, y1 } }));
+                    }
+                    p.restore();
+                    p.setBrush(Qt::NoBrush);
+                    p.setPen(edge);
+                }
+                p.drawPath(path);
+                continue;
+            }
             p.setBrush(alpha(it.color, terr ? (sel ? .5 : .38) : (sel ? .2 : .12)));
             p.setPen(QPen(alpha(it.color, sel ? 1.0 : .85), terr ? (sel ? 2.6 : 2.0) : (sel ? 2.4 : 1.6)));
             p.drawPath(path);
@@ -958,7 +988,12 @@ void Panel::paintOverlayTop(QPainter& p)
         if (!vis || !QRectF(rect()).adjusted(-20, -20, 20, 20).contains(s)) continue;
         const bool sel = it.place == m_sel;
         p.setPen(QPen(QColor(255, 255, 255, 235), sel ? 2.2 : 1.6));
-        p.setBrush(it.color);
+        QColor dot = it.color;
+        if (m_paint.on) {
+            const auto v = m_paint.places.value(it.place, { {}, 1.0 });
+            dot = v.first.isEmpty() ? QColor(120, 116, 108) : v.first.first();
+        }
+        p.setBrush(dot);
         if (it.kind == QLatin1String("point")) {
             // alfinete: gota com o furo
             QPainterPath pin;

@@ -9,8 +9,11 @@
 // dele; arrastar move, a roda aproxima.
 // O widget é um só e muda de faixa a cada ficha (a faixa é refeita, o mapa não).
 
+#include <QColor>
 #include <QDateTime>
+#include <QHash>
 #include <QIcon>
+#include <QPair>
 #include <QWidget>
 
 #include <memory>
@@ -65,6 +68,16 @@ public:
     bool isReal() const { return m_realMode; }
     ::real::Panel* realPanel() const { return m_realMode ? m_real : nullptr; }
     void setDesk(bool on);
+    // Pintar (27/12, Lab "Dados dos territórios"): cada lugar do mapa na cor de um dado da ficha dele. Quem decide as
+    // cores é o Criador. wide = mostra o mapa inteiro em vez de voar pro lugar da ficha; legend = a do minimapa
+    struct Paint {
+        bool on = false, dimRest = false, wide = false;
+        QHash<QString, QPair<QList<QColor>, double>> places;   // lugar -> cores e força
+        QList<QPair<QColor, QString>> legend;
+    };
+    void setPaint(const Paint& paint);
+    QStringList placesOnMap() const;                            // um por território do mapa ("" = sem ficha ligada)
+    std::function<QString(const QString& placeId)> tipFor;     // o que a dica do mouse diz do território
 
 signals:
     void placeClicked(const QString& placeId);
@@ -87,7 +100,10 @@ private:
     QString placeOfRealm(int r) const;
     void layoutOverlays();
     void syncCrumb();
-    void flyNow(bool animate);
+    void flyNow(bool animate, bool close = false);   // close = até o lugar, mesmo com o mapa pintado
+    void applyTint();
+    Paint m_paint;
+    bool m_refly = false;
     QString pickMode(const QString& fileMode) const;
     QString m_fileMode;   // a vista gravada no arquivo do mapa
     void syncVignette();

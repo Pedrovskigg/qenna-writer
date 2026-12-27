@@ -10,6 +10,7 @@
 #include "CartoEdit.h"
 #include "CartoPaint.h"
 #include "CartoScene.h"
+#include "CartoTint.h"
 
 #include <QElapsedTimer>
 #include <QHash>
@@ -162,6 +163,7 @@ public:
 
     // Explorar (CartoCanvasExplore.cpp)
     void setExplore(ExploreView v) { m_explore = std::move(v); update(); }
+    void setTint(Tint t);             // pintar os territórios por dado da ficha (vazio = o mapa como ele é)
     int realmAtScreen(QPointF s) const;                    // território em terra embaixo do ponto (−1 = nenhum)
     std::optional<QPointF> realmCenterOnScreen(int r) const;
     std::optional<QPointF> worldOnScreen(double x, double y) const;
@@ -228,6 +230,20 @@ private:
     void sceneChanged() { m_scene.invalidate(); m_sceneRev++; }
     void drawExploreOutlines(QPainter& p, const SceneState& st);   // antes dos nomes
     void drawExplore(QPainter& p, const SceneState& st);
+    // Pintar por dado: a máscara de cada pintura (a inteira, a de perto e a do giro) e a cor por cima
+    struct TintLayer {
+        std::weak_ptr<void> src;
+        int infoVer = -1, rev = -1, sub = 0;
+        double line = 0, zoom = 0;
+        TintMask mask;
+        Tint tint;
+        QImage img;
+    };
+    Tint m_tint;
+    TintLayer m_tintBase, m_tintDetail, m_tintLive;
+    bool m_tintPoke = false;
+    const QImage& tintLayer(TintLayer& l, const std::shared_ptr<void>& src, const Geom& g, const Aux& aux, const QRect& r, double zoom, int sub, bool moving);
+    void drawTint(QPainter& p, bool exporting);
     const std::vector<float>& exploreSegs(int slot, int r);
     QString exploreLinkAt(QPointF s) const;
     void exploreMove(QPointF pos);
