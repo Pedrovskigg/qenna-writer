@@ -95,6 +95,7 @@ void LampMenuOverlay::rest(bool instant)
 {
     QRectF r = m_rest ? m_rest() : QRectF();
     if (r.isEmpty()) r = QRectF(m_rodX + 60, height() * 0.2, width() * 0.3, height() * 0.4);
+    m_target = QRectF();
     aimAt(r);
     if (instant || !m_placed) {
         m_lamp = m_aim;
@@ -149,6 +150,20 @@ QRectF LampMenuOverlay::aimFor(QWidget* under) const
     return QRectF(QPointF(o), QSizeF(c->size()));
 }
 
+void LampMenuOverlay::look(QWidget* under, const QPoint& at)
+{
+    const QRectF r = aimFor(under);
+    if (!r.isNull()) { m_target = r; aimAt(r); return; }
+    const double s = scale(), gap = 24 * s;
+    if (!m_target.isNull() && m_target.adjusted(-gap, -gap, gap, gap).contains(at)) return;
+    m_target = QRectF();
+    // em cima da haste não tem lado: fica no que já estava (senão ela girava a cada pixel)
+    const double lampX = m_rodX + 14 * s, near = 40 * s;
+    double x = at.x();
+    if (std::abs(x - lampX) < near) x = lampX + (std::cos(m_aim.a) < 0 ? -near : near);
+    aimAt(QRectF(x - 0.5, at.y() - 0.5, 1, 1));
+}
+
 void LampMenuOverlay::tick()
 {
     if (!isVisible() || !m_host->isVisible() || m_host->isMinimized()) return;
@@ -171,10 +186,7 @@ void LampMenuOverlay::tick()
             m_mouse = at;
         }
         // pra onde a lâmpada olha
-        if (in) {
-            const QRectF r = aimFor(under);
-            if (!r.isNull()) aimAt(r);
-        }
+        if (in) look(under, at);
     }
 
     // a lâmpada anda e vira até o alvo

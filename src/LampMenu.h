@@ -11,9 +11,12 @@
 //
 // Quem diz pra onde mirar:
 //  - um widget com a propriedade "lampAim" (QRectF, nas coordenadas dele) manda no próprio
-//    alvo: retângulo vazio = o mouse não está em nada dele, a lâmpada fica onde está;
+//    alvo: retângulo vazio = o mouse não está em nada dele;
 //  - os outros: o widget embaixo do mouse, subindo até o maior pedaço "pequeno" (um cartão,
-//    um botão), sem passar das paradas (a coluna, a área da Biblioteca...).
+//    um botão), sem passar das paradas (a coluna, a área da Biblioteca...);
+//  - no vazio (margem, vão, um quadro grande) ela acompanha o próprio mouse. Antes ficava parada
+//    esperando um alvo, e parecia travada (o Pe, 26/12/2026). Num vão colado ao último alvo ela
+//    continua nele, pra não balançar entre um livro e outro.
 //  - em descanso (menu abrindo, mouse fora da janela), o retângulo que o menu der.
 
 #include <QElapsedTimer>
@@ -44,6 +47,7 @@ private:
     void tick();
     QRectF aimFor(QWidget* under) const;
     void aimAt(const QRectF& r);
+    void look(QWidget* under, const QPoint& at);          // o mouse está em `at`: escolhe o alvo
     double scale() const;
     QRect lightBox(const QPoint& at) const;
     void buildLight();
@@ -53,6 +57,7 @@ private:
     std::function<QRectF()> m_rest;
     int m_rodX = 380;
     Aim m_lamp, m_aim;
+    QRectF m_target;         // o último pedaço mirado pelo mouse (vazio = nenhum)
     bool m_placed = false;
     QTimer m_tick;
     QElapsedTimer m_clock;
