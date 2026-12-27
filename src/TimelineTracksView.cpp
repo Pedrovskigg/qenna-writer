@@ -1166,7 +1166,7 @@ TimelineTracksView::TimelineTracksView(QWidget* parent)
 
     m_hbarRow = new HbarRow(this);
     m_hbarRow->setObjectName(QStringLiteral("tlTracksHbarRow"));
-    m_hbarRow->setFixedHeight(12);
+    m_hbarRow->setFixedHeight(16);
     auto* hl = new QHBoxLayout(m_hbarRow);
     hl->setContentsMargins(kGutter, 0, 0, 0);
     hl->setSpacing(0);
@@ -1176,11 +1176,14 @@ TimelineTracksView::TimelineTracksView(QWidget* parent)
     root->addWidget(m_hbarRow);
     connect(m_hbar, &QScrollBar::valueChanged, this, [this]() { repaintAll(); });
 
+    // A margem fina fica na alça, nunca na barra: margem da barra não segura o
+    // clique, e sobravam 4 px agarráveis (dois relatos no blog, 26/12/2026).
     auto applyTheme = [this]() {
         const Palette pal = Palette::onPanels();
         setStyleSheet(QStringLiteral(R"(
-            QScrollBar#tlTracksHbar:horizontal { background: transparent; height: 8px; margin: 2px 0; }
-            QScrollBar#tlTracksHbar::handle:horizontal { background: %1; border-radius: 3px; min-width: 40px; }
+            QScrollBar#tlTracksHbar:horizontal { background: transparent; height: 16px; margin: 0; }
+            QScrollBar#tlTracksHbar::handle:horizontal { background: %1; border-radius: 3px; min-width: 40px; margin: 5px 0; }
+            QScrollBar#tlTracksHbar::handle:horizontal:hover, QScrollBar#tlTracksHbar::handle:horizontal:pressed { background: %3; }
             QScrollBar#tlTracksHbar::add-line, QScrollBar#tlTracksHbar::sub-line { width: 0; height: 0; }
             QScrollBar#tlTracksHbar::add-page, QScrollBar#tlTracksHbar::sub-page { background: transparent; }
             QScrollArea#tlTracksBand { background: %2; }
@@ -1188,7 +1191,7 @@ TimelineTracksView::TimelineTracksView(QWidget* parent)
             QScrollArea#tlTracksBand QScrollBar::handle:vertical { background: %1; border-radius: 3px; min-height: 30px; }
             QScrollArea#tlTracksBand QScrollBar::add-line, QScrollArea#tlTracksBand QScrollBar::sub-line { height: 0; }
             QScrollArea#tlTracksBand QScrollBar::add-page, QScrollArea#tlTracksBand QScrollBar::sub-page { background: transparent; }
-        )").arg(pal.border.name(), pal.page.name()));
+        )").arg(pal.border.name(), pal.page.name(), pal.dim.name()));
         repaintAll();
         m_split->update();
         m_hbarRow->update();
