@@ -155,6 +155,8 @@ qt_add_executable(qenna-writer
     src/ElementCreateDialog.h
     src/ImageCropDialog.cpp
     src/ImageCropDialog.h
+    src/PhotoOriginals.cpp
+    src/PhotoOriginals.h
     src/ImageGenClient.cpp
     src/ImageGenClient.h
     src/CharacterImageGenService.cpp

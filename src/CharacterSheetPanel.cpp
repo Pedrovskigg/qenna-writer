@@ -259,12 +259,12 @@ struct CharacterSheetPanel::Colors {
 };
 
 // A foto da ficha. Com imagem: o retrato preenche o quadro (corte puxado pro
-// terço de cima) e, com o mouse em cima, aparecem Trocar · Gerar · Remover.
+// terço de cima) e, com o mouse em cima, aparecem Trocar · Ajustar · Gerar · Remover.
 // Sem imagem: o mesmo quadrado com silhueta do Novo personagem, apagado até o
 // mouse passar, com Escolher · Gerar.
 class SheetPhoto : public QWidget {
 public:
-    std::function<void()> onPick, onGenerate, onRemove;
+    std::function<void()> onPick, onAdjust, onGenerate, onRemove;
     QString elementType = QStringLiteral("character");
 
     explicit SheetPhoto(const QSize& size, QWidget* parent = nullptr) : QWidget(parent)
@@ -399,6 +399,7 @@ protected:
         if (h <= 0.01) return;
         QStringList labels = has
             ? QStringList{ QCoreApplication::translate("CharacterSheetPanel", "Trocar"),
+                           QCoreApplication::translate("CharacterSheetPanel", "Ajustar"),
                            QCoreApplication::translate("CharacterSheetPanel", "Gerar"),
                            QCoreApplication::translate("CharacterSheetPanel", "Remover") }
             : QStringList{ QCoreApplication::translate("CharacterSheetPanel", "Escolher"),
@@ -441,8 +442,8 @@ private:
     QList<std::function<void()>> pillActions() const
     {
         if (!canGenerate()) return m_pix.isNull() ? QList<std::function<void()>>{ onPick }
-                                             : QList<std::function<void()>>{ onPick, onRemove };
-        if (!m_pix.isNull()) return { onPick, onGenerate, onRemove };
+                                             : QList<std::function<void()>>{ onPick, onAdjust, onRemove };
+        if (!m_pix.isNull()) return { onPick, onAdjust, onGenerate, onRemove };
         return { onPick, onGenerate };
     }
     void animateTo(qreal v)
@@ -978,10 +979,27 @@ void CharacterSheetPanel::saveAsTemplate()
 void CharacterSheetPanel::pickPhoto()
 {
     if (m_elementId.isEmpty() || !m_elements) return;
-    const QString dataUrl = ImageCropDialog::pickAndCropImage(this);
+    const QString dataUrl = ImageCropDialog::pickAndCropImage(this, elementType());
     if (dataUrl.isEmpty()) return;
     if (const Element* e = m_elements->findElement(m_elementId)) {
         Element copy = *e;
+        copy.image = dataUrl;
+        m_elements->updateElement(m_elementId, copy);
+    }
+    refreshPhoto();
+    scheduleSave();
+}
+
+// Reabre a foto que já está na ficha: recorte, filtro e cores.
+void CharacterSheetPanel::adjustPhoto()
+{
+    if (m_elementId.isEmpty() || !m_elements) return;
+    const Element* e = m_elements->findElement(m_elementId);
+    if (!e || e->image.isEmpty()) return;
+    const QString dataUrl = ImageCropDialog::adjustPhoto(e->image, this, elementType());
+    if (dataUrl.isEmpty()) return;
+    if (const Element* cur = m_elements->findElement(m_elementId)) {
+        Element copy = *cur;
         copy.image = dataUrl;
         m_elements->updateElement(m_elementId, copy);
     }
@@ -1002,7 +1020,7 @@ void CharacterSheetPanel::generateImage()
     dlg.setProjectRoot(m_projectRoot);
     if (dlg.exec() != QDialog::Accepted) return;
 
-    const QString dataUrl = ImageCropDialog::cropImage(dlg.resultImage(), this);
+    const QString dataUrl = ImageCropDialog::cropImage(dlg.resultImage(), this, elementType());
     if (dataUrl.isEmpty()) return;
     if (const Element* cur = m_elements->findElement(m_elementId)) {
         Element copy = *cur;
@@ -1076,6 +1094,7 @@ QWidget* CharacterSheetPanel::buildPhoto(const QSize& size)
     auto* ph = new SheetPhoto(size);
     ph->elementType = elementType();
     ph->onPick = [this]() { pickPhoto(); };
+    ph->onAdjust = [this]() { adjustPhoto(); };
     ph->onGenerate = [this]() { generateImage(); };
     ph->onRemove = [this]() { removePhoto(); };
     m_photos << ph;

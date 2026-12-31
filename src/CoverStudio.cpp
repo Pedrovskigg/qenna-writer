@@ -1674,7 +1674,7 @@ QWidget* CoverStudio::drawerAjustes()
         for (int i = 0; i < fl.size(); ++i) {
             auto* b = new QToolButton(tiles);
             b->setObjectName(QStringLiteral("csTile"));
-            b->setText(fl.at(i).label);
+            b->setText(QString(fl.at(i).label).replace(QLatin1Char('&'), QLatin1String("&&")));   // "P&B" não é atalho
             b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
             b->setIconSize(QSize(58, 36));
             b->setCheckable(true);

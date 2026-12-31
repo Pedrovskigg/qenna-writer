@@ -306,6 +306,7 @@ public:
         m_add->setFixedSize(58, 58);
         m_add->setToolTip(QCoreApplication::translate("ElementCreateDialog", "Adicionar foto (opcional)"));
         m_swap = pillLink(QCoreApplication::translate("ElementCreateDialog", "trocar"));
+        m_adjust = pillLink(QCoreApplication::translate("ElementCreateDialog", "ajustar"));
         m_sil = pillLink(QCoreApplication::translate("ElementCreateDialog", "silhueta"));
         m_remove = pillLink(QCoreApplication::translate("ElementCreateDialog", "remover"));
         m_shadow = new QGraphicsDropShadowEffect(m_name);
@@ -344,6 +345,7 @@ public:
 
     QAbstractButton* addButton() const { return m_add; }
     QToolButton* swapButton() const { return m_swap; }
+    QToolButton* adjustButton() const { return m_adjust; }
     QToolButton* removeButton() const { return m_remove; }
     QToolButton* silhouetteButton() const { return m_sil; }
     QToolButton* closeButton() const { return m_close; }
@@ -410,6 +412,7 @@ public:
         m_name->setFont(serifFont(on ? 23 : 19));
         m_add->setVisible(!on);
         m_swap->setVisible(on);
+        m_adjust->setVisible(on);
         m_remove->setVisible(on);
         m_sil->setVisible(on);
         relayout();
@@ -440,11 +443,13 @@ public:
         if (on) {
             m_remove->adjustSize();
             m_swap->adjustSize();
+            m_adjust->adjustSize();
             m_sil->adjustSize();
-            // uma linha abaixo do "NOVO PERSONAGEM": três pílulas não cabem ao lado dele
+            // uma linha abaixo do "NOVO PERSONAGEM": as pílulas não cabem ao lado dele
             m_remove->move(W - 12 - m_remove->width(), 36);
             m_sil->move(m_remove->x() - 5 - m_sil->width(), 36);
-            m_swap->move(m_sil->x() - 5 - m_swap->width(), 36);
+            m_adjust->move(m_sil->x() - 5 - m_adjust->width(), 36);
+            m_swap->move(m_adjust->x() - 5 - m_swap->width(), 36);
         }
     }
 
@@ -509,6 +514,7 @@ private:
     QToolButton* m_close = nullptr;
     SilhouetteButton* m_add = nullptr;
     QToolButton* m_swap = nullptr;
+    QToolButton* m_adjust = nullptr;
     QToolButton* m_remove = nullptr;
     QToolButton* m_sil = nullptr;
     QGraphicsDropShadowEffect* m_shadow = nullptr;
@@ -564,6 +570,7 @@ void ElementCreateDialog::buildUi()
         });
         connect(m_poster->silhouetteButton(), &QToolButton::clicked, this, [this]() { pickSilhouette(); });
         connect(m_poster->swapButton(), &QToolButton::clicked, this, [this]() { pickImage(); });
+        connect(m_poster->adjustButton(), &QToolButton::clicked, this, [this]() { adjustImage(); });
         connect(m_poster->removeButton(), &QToolButton::clicked, this, [this]() { m_imageDataUrl.clear(); updatePreview(); });
         body()->setContentsMargins(16, 14, 16, 4);
         body()->setSpacing(9);
@@ -586,13 +593,25 @@ void ElementCreateDialog::buildUi()
         m_photoBtn->setToolTip(tr("Escolher foto (opcional)"));
         connect(m_photoBtn, &QToolButton::clicked, this, [this]() { pickImage(); });
         photoCol->addWidget(m_photoBtn);
+        auto* links = new QHBoxLayout;
+        links->setSpacing(6);
+        m_adjustPhoto = new QToolButton(c);
+        m_adjustPhoto->setObjectName(QStringLiteral("sheetLink"));
+        m_adjustPhoto->setText(tr("ajustar"));
+        m_adjustPhoto->setCursor(Qt::PointingHandCursor);
+        m_adjustPhoto->setFocusPolicy(Qt::NoFocus);
+        connect(m_adjustPhoto, &QToolButton::clicked, this, [this]() { adjustImage(); });
+        links->addStretch(1);
+        links->addWidget(m_adjustPhoto);
         m_removePhoto = new QToolButton(c);
         m_removePhoto->setObjectName(QStringLiteral("sheetLink"));
         m_removePhoto->setText(tr("remover"));
         m_removePhoto->setCursor(Qt::PointingHandCursor);
         m_removePhoto->setFocusPolicy(Qt::NoFocus);
         connect(m_removePhoto, &QToolButton::clicked, this, [this]() { m_imageDataUrl.clear(); updatePreview(); });
-        photoCol->addWidget(m_removePhoto, 0, Qt::AlignHCenter);
+        links->addWidget(m_removePhoto);
+        links->addStretch(1);
+        photoCol->addLayout(links);
         photoCol->addStretch(1);
         row->addLayout(photoCol);
 
@@ -915,6 +934,7 @@ void ElementCreateDialog::updatePreview()
         m_photoBtn->setIcon(QIcon());
         m_photoBtn->setText(tr("+ foto"));
         if (m_removePhoto) m_removePhoto->hide();
+        if (m_adjustPhoto) m_adjustPhoto->hide();
         refreshRoleTag();
         return;
     }
@@ -938,12 +958,21 @@ void ElementCreateDialog::updatePreview()
     m_photoBtn->setIcon(QIcon(out));
     m_photoBtn->setIconSize(QSize(W, H));
     if (m_removePhoto) m_removePhoto->show();
+    if (m_adjustPhoto) m_adjustPhoto->show();
     refreshRoleTag();
 }
 
 void ElementCreateDialog::pickImage()
 {
-    const QString dataUrl = ImageCropDialog::pickAndCropImage(this);
+    const QString dataUrl = ImageCropDialog::pickAndCropImage(this, m_elementType);
+    if (dataUrl.isEmpty()) return;
+    m_imageDataUrl = dataUrl;
+    updatePreview();
+}
+
+void ElementCreateDialog::adjustImage()
+{
+    const QString dataUrl = ImageCropDialog::adjustPhoto(m_imageDataUrl, this, m_elementType);
     if (dataUrl.isEmpty()) return;
     m_imageDataUrl = dataUrl;
     updatePreview();

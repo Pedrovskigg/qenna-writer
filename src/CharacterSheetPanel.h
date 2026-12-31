@@ -136,6 +136,7 @@ private:
     void applyTemplate(const QString& templateId);
     void saveAsTemplate();
     void pickPhoto();
+    void adjustPhoto();
     void generateImage();
     void removePhoto();
     void refreshIdentity();               // nome, apelidos e papel

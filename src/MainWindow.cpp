@@ -136,6 +136,7 @@
 #include "CoverUtils.h"
 #include "DocPreview.h"
 #include "ImageCropDialog.h"
+#include "PhotoOriginals.h"
 #include "ImageInsertDialog.h"
 #include "ImageOverlay.h"
 #include "EditorImages.h"
@@ -3445,7 +3446,8 @@ void MainWindow::setupEditor()
         const DrawerItem* it = projectModel->findDrawerItem(vm.itemId);
         if (!it || it->elementId.isEmpty()) return;
         const QString elementId = it->elementId;
-        const QString dataUrl = ImageCropDialog::pickAndCropImage(this);
+        const Element* before = elementsStore->findElement(elementId);
+        const QString dataUrl = ImageCropDialog::pickAndCropImage(this, before ? before->type : QString());
         if (dataUrl.isEmpty()) return;
         const Element* el = elementsStore->findElement(elementId);
         if (!el) return;
@@ -4962,7 +4964,7 @@ void MainWindow::setupEditor()
         dlg.setProjectRoot(projectRoot);
         if (dlg.exec() != QDialog::Accepted) return;
 
-        const QString dataUrl = ImageCropDialog::cropImage(dlg.resultImage(), this);
+        const QString dataUrl = ImageCropDialog::cropImage(dlg.resultImage(), this, item->elementType);
         if (dataUrl.isEmpty()) return;
         if (const Element* cur = elementsStore->findElement(item->elementId)) {
             Element copy = *cur;
@@ -8293,6 +8295,8 @@ void MainWindow::applyProjectRoot(const QString& root)
     if (characterSheetPanel) characterSheetPanel->setProjectRoot(root);
     if (globalSearchPanel) globalSearchPanel->setProjectRoot(root);
     if (elementsStore) elementsStore->setProjectRoot(root);
+    PhotoOriginals::setProjectRoot(root);
+    ImageCropDialog::setElements(elementsStore);
     if (spellChecker) spellChecker->setProjectRoot(root);
     if (markerStore) {
         markerStore->setProjectRoot(root);

@@ -1180,7 +1180,7 @@ void LousaPanel::useSketchAsPhoto(const QImage& image)
     const int idx = Sheets::askPick(parent, tr("Foto de qual personagem?"), tr("Buscar personagem..."), items,
                                     tr("Usar o desenho"), QString(), tr("Nenhum personagem ainda."));
     if (idx < 0 || idx >= entries.size()) return;
-    const QString dataUrl = ImageCropDialog::cropImage(image, parent, tr("Recortar o rosto"));
+    const QString dataUrl = ImageCropDialog::cropImage(image, parent, QStringLiteral("character"), tr("Recortar o rosto"));
     if (dataUrl.isEmpty()) return;
     const Element* el = m_elementsStore->findElement(entries[idx].elementId);
     if (!el) return;

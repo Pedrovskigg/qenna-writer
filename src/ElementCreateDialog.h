@@ -76,6 +76,7 @@ private:
     void updatePreview();
     void updatePageTypeUi();
     void pickImage();
+    void adjustImage();
     void pickSilhouette();
 
     QString m_elementType;
@@ -86,6 +87,7 @@ private:
     QLineEdit*    m_titleEdit = nullptr;
     QLineEdit*    m_aliasesEdit = nullptr;
     QToolButton*  m_photoBtn = nullptr;
+    QToolButton*  m_adjustPhoto = nullptr;
     QToolButton*  m_removePhoto = nullptr;
     // Papel: uma linha ("Coadjuvante · apoia os principais ▾") que abre, na
     // própria folha, a lista dos papéis com a explicação de cada um. Nada de

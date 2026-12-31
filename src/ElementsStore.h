@@ -54,6 +54,7 @@ public:
     const Element* findElement(const QString& id) const;
     QString addElement(Element e); // retorna id (gera se vazio)
     bool updateElement(const QString& id, const Element& e);
+    bool setImages(const QHash<QString, QString>& images);   // id -> foto; várias de uma vez, um aviso só
     bool removeElement(const QString& id);
     static QJsonObject elementJson(const Element& e);       // a lixeira dos itens guarda o elemento junto
     static Element elementFromJsonObject(const QJsonObject& o);

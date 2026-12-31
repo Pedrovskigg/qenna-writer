@@ -253,6 +253,20 @@ bool ElementsStore::updateElement(const QString& id, const Element& e) {
     return true;
 }
 
+bool ElementsStore::setImages(const QHash<QString, QString>& images) {
+    bool any = false;
+    for (auto it = images.cbegin(); it != images.cend(); ++it) {
+        auto e = m_elements.find(it.key());
+        if (e == m_elements.end() || e->image == it.value()) continue;
+        e->image = it.value();
+        any = true;
+    }
+    if (!any) return false;
+    m_dirty = true;
+    emit changed();
+    return true;
+}
+
 QJsonObject ElementsStore::elementJson(const Element& e) { return elementToJson(e); }
 Element ElementsStore::elementFromJsonObject(const QJsonObject& o) { return elementFromJson(o); }
 

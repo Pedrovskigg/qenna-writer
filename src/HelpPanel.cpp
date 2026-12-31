@@ -1053,6 +1053,15 @@ QString HelpPanel::drawersContent() const
                 "pelo menu ⋯ (\"Ver lixeira\"). De lá ele volta com \"Restaurar\", com o texto, a ficha, "
                 "a foto e os vínculos, pro mesmo lugar. Só \"Excluir de vez\", de dentro da lixeira, "
                 "apaga de verdade. Personagem mandado pra lixeira pelo Criador de Mundos cai na mesma lixeira."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("A foto do elemento."),
+             tr("Ao escolher a foto de um personagem, cenário ou objeto, a janela do recorte também tem filtros "
+                "(P&amp;B, Sépia, Noir...), brilho, contraste, saturação e temperatura. \"Repetir o último visual\" usa "
+                "na foto nova o mesmo visual da anterior. \"Aplicar em todos os personagens\" (ou cenários, ou "
+                "objetos) põe o visual em todas as fotos de uma vez, cada uma com o próprio recorte; se não gostar, "
+                "o Desfazer fica nessa mesma janela. Pra mudar uma foto depois, passe o "
+                "mouse na foto da ficha e clique em Ajustar: a original fica guardada na pasta do projeto, então dá "
+                "pra refazer o recorte ou voltar às cores de antes."));
 
     return html;
 }
