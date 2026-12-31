@@ -1,6 +1,31 @@
 {
   "recados": [
     {
+      "id": "2026-12-feliz-ano-novo",
+      "date": "2026-12-31",
+      "tag": {
+        "pt": "Comunidade",
+        "en": "Community",
+        "es": "Comunidad",
+        "it": "Community",
+        "fr": "Communauté"
+      },
+      "title": {
+        "pt": "Feliz ano novo para todos!",
+        "en": "Happy New Year, everyone!",
+        "es": "¡Feliz año nuevo a todos!",
+        "it": "Felice anno nuovo a tutti!",
+        "fr": "Bonne année à tous !"
+      },
+      "body": {
+        "pt": "Olá, queridos!\nPassando aqui rápido para desejar para vocês um feliz ano novo. Que 2027 traga muita prosperidade, crescimento, aventuras e amor (quem sabe?).\nFoi um prazer gigantesco passar esse ano com vocês e mal posso esperar para ver o que construiremos juntos em 2027! Agradeço o carinho de cada um de vocês e desejo tudo de bom para todos!\nAbraços e beijos,",
+        "en": "Hello, my dears!\nJust stopping by quickly to wish you all a happy new year. May 2027 bring lots of prosperity, growth, adventures and love (who knows?).\nIt was a gigantic pleasure to spend this year with you, and I can't wait to see what we'll build together in 2027! Thank you for the affection of each and every one of you, and I wish you all the very best!\nHugs and kisses,",
+        "es": "¡Hola, queridos!\nPaso rapidito por aquí para desearles un feliz año nuevo. Que 2027 traiga mucha prosperidad, crecimiento, aventuras y amor (¿quién sabe?).\n¡Fue un placer gigantesco pasar este año con ustedes y no veo la hora de ver lo que construiremos juntos en 2027! ¡Agradezco el cariño de cada uno de ustedes y les deseo todo lo mejor a todos!\nAbrazos y besos,",
+        "it": "Ciao, cari!\nPasso di qui al volo per augurarvi un felice anno nuovo. Che il 2027 porti tanta prosperità, crescita, avventure e amore (chissà?).\nÈ stato un piacere enorme passare quest'anno con voi e non vedo l'ora di vedere cosa costruiremo insieme nel 2027! Ringrazio ognuno di voi per l'affetto e auguro tutto il meglio a tutti!\nBaci e abbracci,",
+        "fr": "Bonjour, mes chers !\nJe passe en vitesse pour vous souhaiter une bonne année. Que 2027 vous apporte beaucoup de prospérité, de croissance, d'aventures et d'amour (qui sait ?).\nCe fut un immense plaisir de passer cette année avec vous, et j'ai hâte de voir ce que nous construirons ensemble en 2027 ! Merci à chacun de vous pour votre affection, et je vous souhaite à tous le meilleur !\nCâlins et bisous,"
+      }
+    },
+    {
       "id": "2026-12-tres-ponto-cinco",
       "date": "2026-12-21",
       "tag": {
