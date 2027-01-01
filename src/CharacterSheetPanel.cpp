@@ -57,7 +57,7 @@ using Tracks::mix;
 
 namespace {
 
-// Dados curtos de cenário/objeto quebram linha como no Lab, sem perder texto
+// Dados compactos quebram linha sem perder texto
 // quando o rótulo é estreito. Acima de oito linhas, a edição passa a rolar.
 class SheetDataEdit : public QTextEdit {
 public:
@@ -1169,30 +1169,16 @@ QWidget* CharacterSheetPanel::buildFact(const SheetField& f, FactStyle style)
         scheduleSave();
     });
 
-    QWidget* value = nullptr;
-    if (elementType() == QStringLiteral("character")) {
-        auto* line = new QLineEdit(f.value);
-        line->setObjectName(QStringLiteral("shValue"));
-        line->setPlaceholderText(QStringLiteral("—"));
-        line->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
-        line->setCursorPosition(0);
-        connect(line, &QLineEdit::textEdited, this, [this, id](const QString& t) {
-            setFieldValue(id, t);
-            scheduleSave();
-        });
-        value = line;
-    } else {
-        auto* text = new SheetDataEdit;
-        text->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
-        text->setPlaceholderText(QStringLiteral("—"));
-        text->setPlainText(f.value);
-        connect(text, &QTextEdit::textChanged, this, [this, id, text]() {
-            setFieldValue(id, text->toPlainText());
-            scheduleSave();
-        });
-        m_textEdits << text;
-        value = text;
-    }
+    auto* value = new SheetDataEdit;
+    value->setFont(contentFont(style == FactStyle::Dossie ? 18 : 16));
+    value->setPlaceholderText(QStringLiteral("—"));
+    value->setTabChangesFocus(elementType() == QStringLiteral("character"));
+    value->setPlainText(f.value);
+    connect(value, &QTextEdit::textChanged, this, [this, id, value]() {
+        setFieldValue(id, value->toPlainText());
+        scheduleSave();
+    });
+    m_textEdits << value;
     m_searchFields << label << value;
 
     auto* del = makeRemoveBtn(tr("Remover dado"));
@@ -1786,7 +1772,8 @@ void CharacterSheetPanel::buildAbas(QWidget* page)
     const int besidePhoto = qMin(idCols * 2, int(data.size()));
     const auto makeFact = [&](const SheetField& f) {
         QWidget* fact = buildFact(f, FactStyle::Dossie);
-        if (auto* v = fact->findChild<QLineEdit*>(QStringLiteral("shValue"))) v->setFont(contentFont(16));
+        if (elementType() == QStringLiteral("character"))
+            if (auto* v = fact->findChild<QTextEdit*>(QStringLiteral("shData"))) v->setFont(contentFont(16));
         return fact;
     };
     auto* idGrid = new QGridLayout;
