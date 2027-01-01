@@ -3931,302 +3931,324 @@ Questa azione non può essere annullata.</translation>
 <context>
     <name>CoverStudio</name>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="371"/>
-        <location filename="../src/CoverStudio.cpp" line="427"/>
+        <location filename="../src/CoverStudio.cpp" line="373"/>
+        <location filename="../src/CoverStudio.cpp" line="429"/>
         <source>Capa rápida</source>
         <translation>Copertina rapida</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="431"/>
+        <location filename="../src/CoverStudio.cpp" line="433"/>
         <source>Estúdio</source>
         <translation>Studio</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="449"/>
+        <location filename="../src/CoverStudio.cpp" line="451"/>
         <source>Desfazer (Ctrl+Z)</source>
         <translation>Annulla (Ctrl+Z)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="450"/>
+        <location filename="../src/CoverStudio.cpp" line="452"/>
         <source>Refazer (Ctrl+Y)</source>
         <translation>Ripeti (Ctrl+Y)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="468"/>
+        <location filename="../src/CoverStudio.cpp" line="470"/>
         <source>Salvar como imagem</source>
         <translation>Salva come immagine</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="471"/>
+        <location filename="../src/CoverStudio.cpp" line="473"/>
         <source>Cancelar</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="473"/>
+        <location filename="../src/CoverStudio.cpp" line="475"/>
         <source>Pronto</source>
         <translation>Fatto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="492"/>
-        <location filename="../src/CoverStudio.cpp" line="1260"/>
+        <location filename="../src/CoverStudio.cpp" line="494"/>
+        <location filename="../src/CoverStudio.cpp" line="1268"/>
         <source>Modelos</source>
         <translation>Modelli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="493"/>
+        <location filename="../src/CoverStudio.cpp" line="495"/>
         <source>Títulos</source>
         <translation>Titoli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="494"/>
-        <location filename="../src/CoverStudio.cpp" line="1262"/>
+        <location filename="../src/CoverStudio.cpp" line="496"/>
+        <location filename="../src/CoverStudio.cpp" line="1270"/>
         <source>Fotos</source>
         <translation>Foto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="495"/>
-        <location filename="../src/CoverStudio.cpp" line="797"/>
-        <location filename="../src/CoverStudio.cpp" line="1263"/>
-        <location filename="../src/CoverStudio.cpp" line="1493"/>
-        <location filename="../src/CoverStudio.cpp" line="1966"/>
+        <location filename="../src/CoverStudio.cpp" line="497"/>
+        <location filename="../src/CoverStudio.cpp" line="800"/>
+        <location filename="../src/CoverStudio.cpp" line="1271"/>
+        <location filename="../src/CoverStudio.cpp" line="1502"/>
+        <location filename="../src/CoverStudio.cpp" line="2126"/>
         <source>Texto</source>
         <translation>Testo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="496"/>
+        <location filename="../src/CoverStudio.cpp" line="498"/>
         <source>Símbolo</source>
         <translation>Simbolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="497"/>
-        <location filename="../src/CoverStudio.cpp" line="801"/>
-        <location filename="../src/CoverStudio.cpp" line="1967"/>
-        <location filename="../src/CoverStudio.cpp" line="1971"/>
+        <location filename="../src/CoverStudio.cpp" line="499"/>
+        <location filename="../src/CoverStudio.cpp" line="804"/>
+        <location filename="../src/CoverStudio.cpp" line="2127"/>
+        <location filename="../src/CoverStudio.cpp" line="2131"/>
         <source>Forma</source>
         <translation>Forma</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="498"/>
-        <location filename="../src/CoverStudio.cpp" line="803"/>
-        <location filename="../src/CoverStudio.cpp" line="1266"/>
-        <location filename="../src/CoverStudio.cpp" line="1974"/>
+        <location filename="../src/CoverStudio.cpp" line="500"/>
+        <location filename="../src/CoverStudio.cpp" line="2134"/>
+        <source>Anel</source>
+        <translation>Anello</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="501"/>
+        <location filename="../src/CoverStudio.cpp" line="807"/>
+        <location filename="../src/CoverStudio.cpp" line="1275"/>
+        <location filename="../src/CoverStudio.cpp" line="2136"/>
         <source>Imagem</source>
         <translation>Immagine</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="499"/>
+        <location filename="../src/CoverStudio.cpp" line="502"/>
         <source>Ajustes</source>
         <translation>Impostazioni</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="500"/>
-        <location filename="../src/CoverStudio.cpp" line="1268"/>
+        <location filename="../src/CoverStudio.cpp" line="503"/>
+        <location filename="../src/CoverStudio.cpp" line="1277"/>
         <source>Camadas</source>
         <translation>Livelli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="786"/>
+        <location filename="../src/CoverStudio.cpp" line="789"/>
+        <location filename="../src/CoverStudio.cpp" line="1667"/>
         <source>%1 na capa</source>
         <translation>%1 sulla copertina</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="793"/>
+        <location filename="../src/CoverStudio.cpp" line="796"/>
         <source>Título</source>
         <translation>Titolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="794"/>
+        <location filename="../src/CoverStudio.cpp" line="797"/>
         <source>Autor</source>
         <translation>Autore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="795"/>
+        <location filename="../src/CoverStudio.cpp" line="798"/>
         <source>Símbolo %1</source>
         <translation>Simbolo %1</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="856"/>
+        <location filename="../src/CoverStudio.cpp" line="860"/>
         <source>Pouco contraste com a foto nesse ponto (%1:1). Um contorno, uma sombra ou o degradê resolvem.</source>
         <translation>Poco contrasto con la foto in questo punto (%1:1). Un contorno, un&apos;ombra o la sfumatura risolvono.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="902"/>
+        <location filename="../src/CoverStudio.cpp" line="906"/>
         <source>Guardar as mudanças da capa?</source>
         <translation>Salvare le modifiche alla copertina?</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="913"/>
+        <location filename="../src/CoverStudio.cpp" line="917"/>
         <source>Salvar capa como imagem</source>
         <translation>Salva copertina come immagine</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="915"/>
+        <location filename="../src/CoverStudio.cpp" line="919"/>
         <source>PNG (*.png)</source>
         <translation>PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="919"/>
+        <location filename="../src/CoverStudio.cpp" line="923"/>
         <source>Capa salva em %1</source>
         <translation>Copertina salvata in %1</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="925"/>
+        <location filename="../src/CoverStudio.cpp" line="929"/>
         <source>Escolher foto da capa</source>
         <translation>Scegli la foto della copertina</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="926"/>
-        <location filename="../src/CoverStudio.cpp" line="942"/>
+        <location filename="../src/CoverStudio.cpp" line="930"/>
+        <location filename="../src/CoverStudio.cpp" line="946"/>
         <source>Imagens (*.png *.jpg *.jpeg *.webp *.bmp)</source>
         <translation>Immagini (*.png *.jpg *.jpeg *.webp *.bmp)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="941"/>
+        <location filename="../src/CoverStudio.cpp" line="945"/>
         <source>Escolher imagem</source>
         <translation>Scegli immagine</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1084"/>
+        <location filename="../src/CoverStudio.cpp" line="1088"/>
         <source>Cores da foto</source>
         <translation>Colori della foto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1261"/>
+        <location filename="../src/CoverStudio.cpp" line="1269"/>
         <source>Estilos de título</source>
         <translation>Stili del titolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1264"/>
+        <location filename="../src/CoverStudio.cpp" line="1272"/>
         <source>Símbolos</source>
         <translation>Simboli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1265"/>
+        <location filename="../src/CoverStudio.cpp" line="1273"/>
         <source>Formas</source>
         <translation>Forme</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1267"/>
+        <location filename="../src/CoverStudio.cpp" line="1274"/>
+        <source>Anéis</source>
+        <translation>Anelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1276"/>
         <source>Ajustes do fundo</source>
         <translation>Impostazioni dello sfondo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1290"/>
+        <location filename="../src/CoverStudio.cpp" line="1299"/>
         <source>Cada modelo troca fonte, posição e efeitos do título e do autor, na sua foto. O texto e o que você adicionou ficam.</source>
         <translation>Ogni modello cambia font, posizione ed effetti del titolo e dell&apos;autore, sulla tua foto. Il testo e ciò che hai aggiunto restano.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1311"/>
+        <location filename="../src/CoverStudio.cpp" line="1320"/>
         <source>Modelo %1 aplicado · Ctrl+Z desfaz</source>
         <translation>Modello %1 applicato · Ctrl+Z annulla</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1343"/>
+        <location filename="../src/CoverStudio.cpp" line="1352"/>
         <source>Escolha um texto na capa pra trocar o estilo dele.</source>
         <translation>Scegli un testo sulla copertina per cambiarne lo stile.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1348"/>
+        <location filename="../src/CoverStudio.cpp" line="1357"/>
         <source>Um clique troca fonte, cor e efeitos do &lt;b&gt;título&lt;/b&gt;. O texto e o lugar ficam.</source>
         <translation>Un clic cambia font, colore ed effetti del &lt;b&gt;titolo&lt;/b&gt;. Il testo e la posizione restano.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1349"/>
+        <location filename="../src/CoverStudio.cpp" line="1358"/>
         <source>Um clique troca fonte, cor e efeitos do &lt;b&gt;texto escolhido&lt;/b&gt;. O texto e o lugar ficam.</source>
         <translation>Un clic cambia font, colore ed effetti del &lt;b&gt;testo scelto&lt;/b&gt;. Il testo e la posizione restano.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1368"/>
+        <location filename="../src/CoverStudio.cpp" line="1377"/>
         <source>%1 · Ctrl+Z desfaz</source>
         <translation>%1 · Ctrl+Z annulla</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1426"/>
+        <location filename="../src/CoverStudio.cpp" line="1435"/>
         <source>Do computador</source>
         <translation>Dal computer</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1435"/>
+        <location filename="../src/CoverStudio.cpp" line="1444"/>
         <source>Sem foto:</source>
         <translation>Senza foto:</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1437"/>
+        <location filename="../src/CoverStudio.cpp" line="1446"/>
         <source>Capa só com uma cor de fundo</source>
         <translation>Copertina solo con un colore di sfondo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1440"/>
+        <location filename="../src/CoverStudio.cpp" line="1449"/>
         <source>Cor de fundo</source>
         <translation>Colore di sfondo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1443"/>
+        <location filename="../src/CoverStudio.cpp" line="1452"/>
         <source>As fotos dos temas não foram encontradas.</source>
         <translation>Le foto dei temi non sono state trovate.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1444"/>
+        <location filename="../src/CoverStudio.cpp" line="1453"/>
         <source>%1 fotos dos temas, livres de direitos</source>
         <translation>%1 foto dei temi, libere da diritti</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1490"/>
+        <location filename="../src/CoverStudio.cpp" line="1499"/>
         <source>Clique pra pôr um texto na capa. Depois é só arrastar, escrever e escolher o estilo.</source>
         <translation>Clicca per mettere un testo sulla copertina. Poi basta trascinare, scrivere e scegliere lo stile.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1494"/>
+        <location filename="../src/CoverStudio.cpp" line="1503"/>
         <source>Subtítulo</source>
         <translation>Sottotitolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1494"/>
+        <location filename="../src/CoverStudio.cpp" line="1503"/>
         <source>Um romance</source>
         <translation>Un romanzo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1495"/>
+        <location filename="../src/CoverStudio.cpp" line="1504"/>
         <source>Frase de capa</source>
         <translation>Frase di copertina</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1495"/>
+        <location filename="../src/CoverStudio.cpp" line="1504"/>
         <source>Uma frase que prende o leitor</source>
         <translation>Una frase che cattura il lettore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1496"/>
+        <location filename="../src/CoverStudio.cpp" line="1505"/>
         <source>Série ou volume</source>
         <translation>Serie o volume</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1496"/>
+        <location filename="../src/CoverStudio.cpp" line="1505"/>
         <source>Livro um</source>
         <translation>Libro uno</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1535"/>
+        <location filename="../src/CoverStudio.cpp" line="1544"/>
         <source>Clique num símbolo pra pôr na capa. Ele ganha cor e acabamento como um texto.</source>
         <translation>Clicca su un simbolo per metterlo sulla copertina. Riceve colore e finitura come un testo.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1572"/>
+        <location filename="../src/CoverStudio.cpp" line="1581"/>
         <source>Clique numa forma pra pôr na capa: faixa, moldura, selo, fio. Ela ganha cor, contorno e acabamento.</source>
         <translation>Clicca su una forma per metterla sulla copertina: fascia, cornice, sigillo, filetto. Riceve colore, contorno e finitura.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1617"/>
+        <location filename="../src/CoverStudio.cpp" line="1646"/>
+        <source>O anel entra atrás do título. Com um na capa, clicar em outro troca o desenho.</source>
+        <translation>L&apos;anello sta dietro il titolo. Con uno sulla copertina, cliccando su un altro cambi il disegno.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1672"/>
+        <source>Somar mais um anel</source>
+        <translation>Aggiungi un altro anello</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="1764"/>
         <source>Um PNG com fundo transparente fica por cima da foto: brasão, assinatura, ilustração, o selo de uma editora.</source>
         <translation>Un PNG con sfondo trasparente sta sopra la foto: stemma, firma, illustrazione, il marchio di un editore.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1621"/>
+        <location filename="../src/CoverStudio.cpp" line="1768"/>
         <source>Escolher imagem do computador</source>
         <translation>Scegli immagine dal computer</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/CoverStudio.cpp" line="1632"/>
+        <location filename="../src/CoverStudio.cpp" line="1779"/>
         <source>Na capa: %n imagem(ns). Escolha uma na capa ou nas Camadas pra mexer.</source>
         <translation>
             <numerusform>Sulla copertina: %n immagine. Sceglila sulla copertina o in Livelli per modificarla.</numerusform>
@@ -4234,469 +4256,500 @@ Questa azione non può essere annullata.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1656"/>
+        <location filename="../src/CoverStudio.cpp" line="1803"/>
         <source>Foto</source>
         <translation>Foto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1657"/>
+        <location filename="../src/CoverStudio.cpp" line="1804"/>
         <source>Zoom</source>
         <translation>Zoom</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1658"/>
+        <location filename="../src/CoverStudio.cpp" line="1805"/>
         <source>Foco ↔</source>
         <translation>Fuoco ↔</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1659"/>
+        <location filename="../src/CoverStudio.cpp" line="1806"/>
         <source>Foco ↕</source>
         <translation>Fuoco ↕</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1694"/>
+        <location filename="../src/CoverStudio.cpp" line="1841"/>
         <source>Filtro</source>
         <translation>Filtro</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1696"/>
-        <location filename="../src/CoverStudio.cpp" line="2364"/>
+        <location filename="../src/CoverStudio.cpp" line="1843"/>
+        <location filename="../src/CoverStudio.cpp" line="2545"/>
         <source>Brilho</source>
         <translation>Luminosità</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1697"/>
+        <location filename="../src/CoverStudio.cpp" line="1844"/>
         <source>Contraste</source>
         <translation>Contrasto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1698"/>
+        <location filename="../src/CoverStudio.cpp" line="1845"/>
         <source>Saturação</source>
         <translation>Saturazione</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1699"/>
+        <location filename="../src/CoverStudio.cpp" line="1846"/>
         <source>Temperatura</source>
         <translation>Temperatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1702"/>
+        <location filename="../src/CoverStudio.cpp" line="1849"/>
         <source>Zoom, foco e filtros aparecem quando a capa tem foto (gaveta Fotos).</source>
         <translation>Zoom, fuoco e filtri compaiono quando la copertina ha una foto (cassetto Foto).</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1707"/>
-        <location filename="../src/CoverStudio.cpp" line="2248"/>
-        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <location filename="../src/CoverStudio.cpp" line="1854"/>
+        <location filename="../src/CoverStudio.cpp" line="2416"/>
+        <location filename="../src/CoverStudio.cpp" line="2473"/>
         <source>Degradê</source>
         <translation>Sfumatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1708"/>
+        <location filename="../src/CoverStudio.cpp" line="1855"/>
         <source>Nenhum</source>
         <translation>Nessuno</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1708"/>
+        <location filename="../src/CoverStudio.cpp" line="1855"/>
         <source>Embaixo</source>
         <translation>In basso</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1709"/>
+        <location filename="../src/CoverStudio.cpp" line="1856"/>
         <source>Em cima</source>
         <translation>In alto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1709"/>
+        <location filename="../src/CoverStudio.cpp" line="1856"/>
         <source>Os dois</source>
         <translation>Entrambi</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1710"/>
+        <location filename="../src/CoverStudio.cpp" line="1857"/>
         <source>Vinheta</source>
         <translation>Vignettatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1711"/>
-        <location filename="../src/CoverStudio.cpp" line="1723"/>
-        <location filename="../src/CoverStudio.cpp" line="1932"/>
-        <location filename="../src/CoverStudio.cpp" line="2251"/>
-        <location filename="../src/CoverStudio.cpp" line="2258"/>
-        <location filename="../src/CoverStudio.cpp" line="2312"/>
+        <location filename="../src/CoverStudio.cpp" line="1858"/>
+        <location filename="../src/CoverStudio.cpp" line="1870"/>
+        <location filename="../src/CoverStudio.cpp" line="2092"/>
+        <location filename="../src/CoverStudio.cpp" line="2419"/>
+        <location filename="../src/CoverStudio.cpp" line="2427"/>
+        <location filename="../src/CoverStudio.cpp" line="2481"/>
         <source>Cor</source>
         <translation>Colore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1711"/>
+        <location filename="../src/CoverStudio.cpp" line="1858"/>
         <source>Cor do degradê</source>
         <translation>Colore della sfumatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1712"/>
-        <location filename="../src/CoverStudio.cpp" line="2245"/>
+        <location filename="../src/CoverStudio.cpp" line="1859"/>
+        <location filename="../src/CoverStudio.cpp" line="2413"/>
         <source>Força</source>
         <translation>Intensità</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1713"/>
-        <location filename="../src/CoverStudio.cpp" line="1717"/>
-        <location filename="../src/CoverStudio.cpp" line="2242"/>
-        <location filename="../src/CoverStudio.cpp" line="2326"/>
-        <location filename="../src/CoverStudio.cpp" line="2365"/>
+        <location filename="../src/CoverStudio.cpp" line="1860"/>
+        <location filename="../src/CoverStudio.cpp" line="1864"/>
+        <location filename="../src/CoverStudio.cpp" line="2410"/>
+        <location filename="../src/CoverStudio.cpp" line="2496"/>
+        <location filename="../src/CoverStudio.cpp" line="2507"/>
+        <location filename="../src/CoverStudio.cpp" line="2546"/>
         <source>Tamanho</source>
         <translation>Dimensione</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1715"/>
+        <location filename="../src/CoverStudio.cpp" line="1862"/>
         <source>Grão</source>
         <translation>Grana</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1716"/>
+        <location filename="../src/CoverStudio.cpp" line="1863"/>
         <source>Quanto</source>
         <translation>Quantità</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1719"/>
+        <location filename="../src/CoverStudio.cpp" line="1866"/>
         <source>Moldura</source>
         <translation>Cornice</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1720"/>
+        <location filename="../src/CoverStudio.cpp" line="1867"/>
         <source>Sem moldura</source>
         <translation>Senza cornice</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1720"/>
+        <location filename="../src/CoverStudio.cpp" line="1867"/>
         <source>Com moldura</source>
         <translation>Con cornice</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1723"/>
+        <location filename="../src/CoverStudio.cpp" line="1870"/>
         <source>Cor da moldura</source>
         <translation>Colore della cornice</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1724"/>
-        <location filename="../src/CoverStudio.cpp" line="2318"/>
-        <location filename="../src/CoverStudio.cpp" line="2357"/>
+        <location filename="../src/CoverStudio.cpp" line="1871"/>
+        <location filename="../src/CoverStudio.cpp" line="2487"/>
+        <location filename="../src/CoverStudio.cpp" line="2497"/>
+        <location filename="../src/CoverStudio.cpp" line="2538"/>
         <source>Espessura</source>
         <translation>Spessore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1725"/>
+        <location filename="../src/CoverStudio.cpp" line="1872"/>
         <source>Margem</source>
         <translation>Margine</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1736"/>
+        <location filename="../src/CoverStudio.cpp" line="1883"/>
         <source>De cima pra baixo, como na capa. Arraste pra mudar a ordem; duplo clique renomeia.</source>
         <translation>Dall&apos;alto in basso, come sulla copertina. Trascina per cambiare l&apos;ordine; doppio clic rinomina.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1817"/>
+        <location filename="../src/CoverStudio.cpp" line="1973"/>
         <source>cor</source>
         <translation>colore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1817"/>
+        <location filename="../src/CoverStudio.cpp" line="1973"/>
         <source>foto</source>
         <translation>foto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1818"/>
+        <location filename="../src/CoverStudio.cpp" line="1974"/>
         <source>degradê</source>
         <translation>sfumatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1819"/>
+        <location filename="../src/CoverStudio.cpp" line="1975"/>
         <source>grão</source>
         <translation>grana</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1820"/>
+        <location filename="../src/CoverStudio.cpp" line="1976"/>
         <source>moldura</source>
         <translation>cornice</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1821"/>
+        <location filename="../src/CoverStudio.cpp" line="1977"/>
         <source>Fundo: %1</source>
         <translation>Sfondo: %1</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1840"/>
+        <location filename="../src/CoverStudio.cpp" line="1996"/>
         <source>Pra frente</source>
         <translation>Porta avanti</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1841"/>
+        <location filename="../src/CoverStudio.cpp" line="1997"/>
         <source>Pra trás</source>
         <translation>Porta indietro</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1842"/>
-        <location filename="../src/CoverStudio.cpp" line="1990"/>
+        <location filename="../src/CoverStudio.cpp" line="1998"/>
+        <location filename="../src/CoverStudio.cpp" line="2152"/>
         <source>Duplicar (Ctrl+D)</source>
         <translation>Duplica (Ctrl+D)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1903"/>
+        <location filename="../src/CoverStudio.cpp" line="2059"/>
         <source>Fonte</source>
         <translation>Carattere</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1915"/>
+        <location filename="../src/CoverStudio.cpp" line="2071"/>
         <source>Menor</source>
         <translation>Più piccolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1921"/>
+        <location filename="../src/CoverStudio.cpp" line="2077"/>
         <source>Maior</source>
         <translation>Più grande</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1950"/>
+        <location filename="../src/CoverStudio.cpp" line="2110"/>
         <source>Negrito</source>
         <translation>Grassetto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1951"/>
+        <location filename="../src/CoverStudio.cpp" line="2111"/>
         <source>Itálico</source>
         <translation>Corsivo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1952"/>
+        <location filename="../src/CoverStudio.cpp" line="2112"/>
         <source>Tudo maiúsculo</source>
         <translation>Tutto maiuscolo</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1953"/>
+        <location filename="../src/CoverStudio.cpp" line="2113"/>
         <source>Alinhamento</source>
         <translation>Allineamento</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1966"/>
-        <location filename="../src/CoverStudio.cpp" line="1969"/>
-        <location filename="../src/CoverStudio.cpp" line="1971"/>
+        <location filename="../src/CoverStudio.cpp" line="2126"/>
+        <location filename="../src/CoverStudio.cpp" line="2129"/>
+        <location filename="../src/CoverStudio.cpp" line="2131"/>
+        <location filename="../src/CoverStudio.cpp" line="2134"/>
         <source>Acabamento</source>
         <translation>Finitura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1967"/>
-        <location filename="../src/CoverStudio.cpp" line="1969"/>
-        <location filename="../src/CoverStudio.cpp" line="1972"/>
-        <location filename="../src/CoverStudio.cpp" line="1974"/>
+        <location filename="../src/CoverStudio.cpp" line="2127"/>
+        <location filename="../src/CoverStudio.cpp" line="2129"/>
+        <location filename="../src/CoverStudio.cpp" line="2132"/>
+        <location filename="../src/CoverStudio.cpp" line="2134"/>
+        <location filename="../src/CoverStudio.cpp" line="2136"/>
         <source>Efeitos</source>
         <translation>Effetti</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1969"/>
-        <location filename="../src/CoverStudio.cpp" line="2262"/>
-        <location filename="../src/CoverStudio.cpp" line="2321"/>
-        <location filename="../src/CoverStudio.cpp" line="2327"/>
+        <location filename="../src/CoverStudio.cpp" line="2129"/>
+        <location filename="../src/CoverStudio.cpp" line="2431"/>
+        <location filename="../src/CoverStudio.cpp" line="2490"/>
+        <location filename="../src/CoverStudio.cpp" line="2499"/>
+        <location filename="../src/CoverStudio.cpp" line="2508"/>
         <source>Girar</source>
         <translation>Ruota</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1972"/>
+        <location filename="../src/CoverStudio.cpp" line="2132"/>
         <source>Posição</source>
         <translation>Posizione</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1993"/>
+        <location filename="../src/CoverStudio.cpp" line="2155"/>
         <source>Título e autor não saem; esconda nas Camadas</source>
         <translation>Titolo e autore non si tolgono; nascondili in Livelli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="1993"/>
+        <location filename="../src/CoverStudio.cpp" line="2155"/>
         <source>Apagar (Delete)</source>
         <translation>Elimina (Canc)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2031"/>
+        <location filename="../src/CoverStudio.cpp" line="2193"/>
         <source>Fechar (Esc)</source>
         <translation>Chiudi (Esc)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2135"/>
-        <location filename="../src/CoverStudio.cpp" line="2215"/>
+        <location filename="../src/CoverStudio.cpp" line="2303"/>
+        <location filename="../src/CoverStudio.cpp" line="2383"/>
         <source>buscar fonte (%1)</source>
         <translation>cerca carattere (%1)</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2209"/>
+        <location filename="../src/CoverStudio.cpp" line="2377"/>
         <source>É o título do projeto. Enter quebra a linha só na capa.</source>
         <translation>È il titolo del progetto. Invio va a capo solo sulla copertina.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2210"/>
+        <location filename="../src/CoverStudio.cpp" line="2378"/>
         <source>É o autor do projeto. Enter quebra a linha só na capa.</source>
         <translation>È l&apos;autore del progetto. Invio va a capo solo sulla copertina.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2238"/>
+        <location filename="../src/CoverStudio.cpp" line="2406"/>
         <source>Sem sublinhado</source>
         <translation>Senza sottolineatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2238"/>
+        <location filename="../src/CoverStudio.cpp" line="2406"/>
         <source>Sublinhado</source>
         <translation>Sottolineato</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2248"/>
+        <location filename="../src/CoverStudio.cpp" line="2416"/>
         <source>Cor sólida</source>
         <translation>Colore pieno</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2253"/>
-        <location filename="../src/CoverStudio.cpp" line="2314"/>
+        <location filename="../src/CoverStudio.cpp" line="2421"/>
+        <location filename="../src/CoverStudio.cpp" line="2483"/>
         <source>Segunda cor</source>
         <translation>Secondo colore</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2254"/>
-        <location filename="../src/CoverStudio.cpp" line="2315"/>
+        <location filename="../src/CoverStudio.cpp" line="2422"/>
+        <location filename="../src/CoverStudio.cpp" line="2484"/>
         <source>Direção</source>
         <translation>Direzione</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2257"/>
+        <location filename="../src/CoverStudio.cpp" line="2425"/>
         <source>O metal usa a cor do texto.</source>
         <translation>Il metallo usa il colore del testo.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2257"/>
+        <location filename="../src/CoverStudio.cpp" line="2425"/>
+        <source>O metal usa a cor do anel.</source>
+        <translation>Il metallo usa il colore dell&apos;anello.</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2426"/>
         <source>O metal tem a cor dele.</source>
         <translation>Il metallo ha il suo colore.</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2264"/>
+        <location filename="../src/CoverStudio.cpp" line="2433"/>
         <source>Deitado</source>
         <translation>Orizzontale</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2264"/>
+        <location filename="../src/CoverStudio.cpp" line="2433"/>
         <source>Em pé</source>
         <translation>In piedi</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2268"/>
+        <location filename="../src/CoverStudio.cpp" line="2437"/>
         <source>Curva</source>
         <translation>Curva</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <location filename="../src/CoverStudio.cpp" line="2438"/>
         <source>reto</source>
         <translation>dritto</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <location filename="../src/CoverStudio.cpp" line="2438"/>
         <source>arco</source>
         <translation>arco</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2269"/>
+        <location filename="../src/CoverStudio.cpp" line="2438"/>
         <source>tigela</source>
         <translation>coppa</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2273"/>
+        <location filename="../src/CoverStudio.cpp" line="2442"/>
         <source>Entrelinha</source>
         <translation>Interlinea</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2274"/>
+        <location filename="../src/CoverStudio.cpp" line="2443"/>
         <source>Espaço letras</source>
         <translation>Spaziatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2275"/>
-        <location filename="../src/CoverStudio.cpp" line="2322"/>
+        <location filename="../src/CoverStudio.cpp" line="2444"/>
+        <location filename="../src/CoverStudio.cpp" line="2491"/>
         <source>Largura</source>
         <translation>Larghezza</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2277"/>
-        <location filename="../src/CoverStudio.cpp" line="2324"/>
-        <location filename="../src/CoverStudio.cpp" line="2353"/>
+        <location filename="../src/CoverStudio.cpp" line="2446"/>
+        <location filename="../src/CoverStudio.cpp" line="2493"/>
+        <location filename="../src/CoverStudio.cpp" line="2502"/>
+        <location filename="../src/CoverStudio.cpp" line="2534"/>
         <source>Opacidade</source>
         <translation>Opacità</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <location filename="../src/CoverStudio.cpp" line="2473"/>
         <source>Cheia</source>
         <translation>Piena</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2304"/>
+        <location filename="../src/CoverStudio.cpp" line="2473"/>
         <source>Vazada</source>
         <translation>Vuota</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2317"/>
-        <location filename="../src/CoverStudio.cpp" line="2356"/>
+        <location filename="../src/CoverStudio.cpp" line="2486"/>
+        <location filename="../src/CoverStudio.cpp" line="2537"/>
         <source>Contorno</source>
         <translation>Contorno</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2317"/>
-        <location filename="../src/CoverStudio.cpp" line="2356"/>
+        <location filename="../src/CoverStudio.cpp" line="2486"/>
+        <location filename="../src/CoverStudio.cpp" line="2537"/>
         <source>Cor do contorno</source>
         <translation>Colore del contorno</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2319"/>
+        <location filename="../src/CoverStudio.cpp" line="2488"/>
         <source>Cantos</source>
         <translation>Angoli</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2323"/>
+        <location filename="../src/CoverStudio.cpp" line="2492"/>
         <source>Altura</source>
         <translation>Altezza</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2332"/>
+        <location filename="../src/CoverStudio.cpp" line="2500"/>
+        <source>Sumir embaixo</source>
+        <translation>Sfuma in basso</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2501"/>
+        <source>não</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2503"/>
+        <source>Anel inteiro</source>
+        <translation>Anello intero</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2503"/>
+        <source>Abre pro título</source>
+        <translation>Apri al titolo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverStudio.cpp" line="2513"/>
         <source>Espelhar</source>
         <translation>Specchia</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2349"/>
+        <location filename="../src/CoverStudio.cpp" line="2530"/>
         <source>Espelhar na horizontal</source>
         <translation>Rifletti in orizzontale</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2350"/>
+        <location filename="../src/CoverStudio.cpp" line="2531"/>
         <source>Espelhar na vertical</source>
         <translation>Rifletti in verticale</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2360"/>
+        <location filename="../src/CoverStudio.cpp" line="2541"/>
         <source>Sombra</source>
         <translation>Ombra</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2360"/>
+        <location filename="../src/CoverStudio.cpp" line="2541"/>
         <source>Cor da sombra</source>
         <translation>Colore dell&apos;ombra</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2361"/>
+        <location filename="../src/CoverStudio.cpp" line="2542"/>
         <source>Desfoque</source>
         <translation>Sfocatura</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2362"/>
+        <location filename="../src/CoverStudio.cpp" line="2543"/>
         <source>Distância ↔</source>
         <translation>Distanza ↔</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2363"/>
+        <location filename="../src/CoverStudio.cpp" line="2544"/>
         <source>Distância ↕</source>
         <translation>Distanza ↕</translation>
     </message>
     <message>
-        <location filename="../src/CoverStudio.cpp" line="2364"/>
+        <location filename="../src/CoverStudio.cpp" line="2545"/>
         <source>Cor do brilho</source>
         <translation>Colore del bagliore</translation>
     </message>
@@ -10828,7 +10881,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
     <name>HelpPanel</name>
     <message>
         <location filename="../src/HelpPanel.cpp" line="253"/>
-        <location filename="../src/HelpPanel.cpp" line="4011"/>
+        <location filename="../src/HelpPanel.cpp" line="4018"/>
         <source>Ajuda</source>
         <translation>Guida</translation>
     </message>
@@ -11080,30 +11133,30 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <location filename="../src/HelpPanel.cpp" line="2061"/>
         <location filename="../src/HelpPanel.cpp" line="2084"/>
         <location filename="../src/HelpPanel.cpp" line="2101"/>
-        <location filename="../src/HelpPanel.cpp" line="2377"/>
-        <location filename="../src/HelpPanel.cpp" line="2398"/>
-        <location filename="../src/HelpPanel.cpp" line="3222"/>
-        <location filename="../src/HelpPanel.cpp" line="3244"/>
-        <location filename="../src/HelpPanel.cpp" line="3252"/>
-        <location filename="../src/HelpPanel.cpp" line="3275"/>
-        <location filename="../src/HelpPanel.cpp" line="3291"/>
-        <location filename="../src/HelpPanel.cpp" line="3315"/>
-        <location filename="../src/HelpPanel.cpp" line="3327"/>
-        <location filename="../src/HelpPanel.cpp" line="3347"/>
-        <location filename="../src/HelpPanel.cpp" line="3371"/>
-        <location filename="../src/HelpPanel.cpp" line="3387"/>
-        <location filename="../src/HelpPanel.cpp" line="3402"/>
-        <location filename="../src/HelpPanel.cpp" line="3422"/>
-        <location filename="../src/HelpPanel.cpp" line="3498"/>
-        <location filename="../src/HelpPanel.cpp" line="3588"/>
-        <location filename="../src/HelpPanel.cpp" line="3609"/>
-        <location filename="../src/HelpPanel.cpp" line="3624"/>
-        <location filename="../src/HelpPanel.cpp" line="3705"/>
-        <location filename="../src/HelpPanel.cpp" line="3741"/>
-        <location filename="../src/HelpPanel.cpp" line="3756"/>
-        <location filename="../src/HelpPanel.cpp" line="3784"/>
-        <location filename="../src/HelpPanel.cpp" line="3796"/>
-        <location filename="../src/HelpPanel.cpp" line="3807"/>
+        <location filename="../src/HelpPanel.cpp" line="2384"/>
+        <location filename="../src/HelpPanel.cpp" line="2405"/>
+        <location filename="../src/HelpPanel.cpp" line="3229"/>
+        <location filename="../src/HelpPanel.cpp" line="3251"/>
+        <location filename="../src/HelpPanel.cpp" line="3259"/>
+        <location filename="../src/HelpPanel.cpp" line="3282"/>
+        <location filename="../src/HelpPanel.cpp" line="3298"/>
+        <location filename="../src/HelpPanel.cpp" line="3322"/>
+        <location filename="../src/HelpPanel.cpp" line="3334"/>
+        <location filename="../src/HelpPanel.cpp" line="3354"/>
+        <location filename="../src/HelpPanel.cpp" line="3378"/>
+        <location filename="../src/HelpPanel.cpp" line="3394"/>
+        <location filename="../src/HelpPanel.cpp" line="3409"/>
+        <location filename="../src/HelpPanel.cpp" line="3429"/>
+        <location filename="../src/HelpPanel.cpp" line="3505"/>
+        <location filename="../src/HelpPanel.cpp" line="3595"/>
+        <location filename="../src/HelpPanel.cpp" line="3616"/>
+        <location filename="../src/HelpPanel.cpp" line="3631"/>
+        <location filename="../src/HelpPanel.cpp" line="3712"/>
+        <location filename="../src/HelpPanel.cpp" line="3748"/>
+        <location filename="../src/HelpPanel.cpp" line="3763"/>
+        <location filename="../src/HelpPanel.cpp" line="3791"/>
+        <location filename="../src/HelpPanel.cpp" line="3803"/>
+        <location filename="../src/HelpPanel.cpp" line="3814"/>
         <source>Clique para expandir</source>
         <translation>Clicca per espandere</translation>
     </message>
@@ -11694,7 +11747,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
     </message>
     <message>
         <location filename="../src/HelpPanel.cpp" line="1334"/>
-        <location filename="../src/HelpPanel.cpp" line="3080"/>
+        <location filename="../src/HelpPanel.cpp" line="3087"/>
         <source>Calendário.</source>
         <translation>Calendario.</translation>
     </message>
@@ -12364,87 +12417,87 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">&quot;Fatto&quot; riporta ai campi del foglio, e la copertina viene salvata quando salvi il progetto. La prossima volta, la copertina rapida si apre da dove avevi lasciato. &quot;Salva come immagine&quot; scarica la copertina in PNG (1600×2400) da usare fuori da Qenna: le foto e i font sono liberi da diritti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2427"/>
+        <location filename="../src/HelpPanel.cpp" line="2434"/>
         <source>O Qenna Writer vem com mais de 500 temas prontos, e você ainda pode criar os seus. Pra abrir, vá na seção Ambiente da barra de cima e clique em Temas (ou em Configurações → Aparência → Tema).</source>
         <translation>Qenna Writer include più di 500 temi pronti, e puoi anche crearne di tuoi. Per aprirli, vai nella sezione Ambiente della barra in alto e fai clic su Temi (oppure in Impostazioni → Aspetto → Tema).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2433"/>
+        <location filename="../src/HelpPanel.cpp" line="2440"/>
         <source>Categorias.</source>
         <translation>Categorie.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2434"/>
+        <location filename="../src/HelpPanel.cpp" line="2441"/>
         <source>Na coluna da esquerda: Claros, Amarelados, Escuros, Coloridos, Estampados (com foto ou pintura de fundo) e Animados (com clima na mesa: chuva, neve, cidade, vela...). Embaixo ficam os Favoritos, os Meus temas e o Dia e noite. A busca no topo acha um tema pelo nome.</source>
         <translation>Nella colonna di sinistra: Chiari, Giallastri, Scuri, Colorati, Con motivi (con una foto o un dipinto di sfondo) e Animati (con il meteo sulla scrivania: pioggia, neve, città, candela...). Sotto ci sono Preferiti, I miei temi e Giorno e notte. La ricerca in alto trova un tema per nome.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2439"/>
+        <location filename="../src/HelpPanel.cpp" line="2446"/>
         <source>A grade.</source>
         <translation>La griglia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2440"/>
+        <location filename="../src/HelpPanel.cpp" line="2447"/>
         <source>Em cima dela, Tudo, Novidades (os temas desta versão e da anterior) e Últimos usados, e a ordem: a do Qenna, os mais novos, os mais antigos ou pelo nome. Na ordem do Qenna, as recomendações de cada categoria vêm primeiro.</source>
         <translation>Sopra: Tutto, Novità (i temi di questa versione e della precedente) e Usati di recente, più l&apos;ordine: quello di Qenna, i più nuovi, i più vecchi o per nome. Nell&apos;ordine di Qenna, i consigliati di ogni categoria vengono per primi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2445"/>
+        <location filename="../src/HelpPanel.cpp" line="2452"/>
         <source>O tema escolhido.</source>
         <translation>Il tema scelto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2446"/>
+        <location filename="../src/HelpPanel.cpp" line="2453"/>
         <source>À direita, o tema aparece vestindo o app de verdade, nas cenas Escrita, Gavetas e Editor. Arraste a linha da prévia pra comparar com o tema que você usa agora.</source>
         <translation>A destra, il tema veste l&apos;app vera, nelle scene Scrittura, Cassetti ed Editor. Trascina la linea dell&apos;anteprima per confrontarlo con il tema che usi adesso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2449"/>
+        <location filename="../src/HelpPanel.cpp" line="2456"/>
         <source>Embaixo do nome vêm o autor do tema, quando ele tem um, e o crédito da foto de fundo (o nome abre a foto no site de origem). O selo &quot;Recomendação do desenvolvedor&quot; marca os favoritos do criador do Qenna. O coração guarda o tema nos Favoritos.</source>
         <translation>Sotto il nome compaiono l&apos;autore del tema, quando c&apos;è, e il credito della foto di sfondo (il nome apre la foto sul sito d&apos;origine). Il bollino &quot;Consigliato dallo sviluppatore&quot; segna i preferiti del creatore di Qenna. Il cuore salva il tema nei Preferiti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2453"/>
+        <location filename="../src/HelpPanel.cpp" line="2460"/>
         <source>Contraste diz se o texto fica confortável de ler, e Parecidos com este sugere temas da mesma família. &quot;Aplicar&quot; usa o tema.</source>
         <translation>Contrasto dice se il testo si legge comodamente, e Simili a questo suggerisce temi della stessa famiglia. &quot;Applica&quot; usa il tema.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2458"/>
+        <location filename="../src/HelpPanel.cpp" line="2465"/>
         <source>Escolha um tema pra começar e clique em &quot;Personalizar&quot;. Abre o Criador de Temas:</source>
         <translation>Scegli un tema da cui partire e fai clic su &quot;Personalizza&quot;. Si apre il Creatore di Temi:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2461"/>
+        <location filename="../src/HelpPanel.cpp" line="2468"/>
         <source>O app ocupa quase o Criador inteiro, e a faixa embaixo guarda os controles. Clique em qualquer parte do app (fundo, painéis e barras, ícones, folha, título do capítulo, texto, destaque) e a faixa vira os controles daquilo; as pílulas da esquerda fazem o mesmo sem clicar. Um painel pode ter cor só dele.</source>
         <translation>L&apos;app occupa quasi tutto il Creatore, e la striscia in basso contiene i controlli. Fai clic su qualsiasi parte dell&apos;app (sfondo, pannelli e barre, icone, foglio, titolo del capitolo, testo, colore d&apos;accento) e la striscia diventa i suoi controlli; le pillole a sinistra fanno lo stesso senza clic. Un pannello può avere un colore tutto suo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2466"/>
+        <location filename="../src/HelpPanel.cpp" line="2473"/>
         <source>No Fundo, a aba &quot;Cor e foto&quot; põe uma imagem sua, e &quot;Degradê e grão&quot; escurece as bordas e dá textura. Com foto, todo seletor de cor abre com as cores tiradas da imagem, prontas pra clicar.</source>
         <translation>In Sfondo, la scheda &quot;Colore e foto&quot; mette un&apos;immagine tua, e &quot;Sfumatura e grana&quot; scurisce i bordi e aggiunge texture. Con una foto, ogni selettore di colore si apre con i colori presi dall&apos;immagine, pronti da cliccare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2469"/>
+        <location filename="../src/HelpPanel.cpp" line="2476"/>
         <source>&quot;Antes e depois&quot; compara com o tema de partida, e Desfazer volta um passo. Salvar grava o tema em Meus temas. Pelo &quot;…&quot; do lado de Personalizar, você exporta um tema seu pra mandar pra alguém, e &quot;Importar…&quot;, no pé do painel, traz o tema que alguém te mandou.</source>
         <translation>&quot;Prima e dopo&quot; confronta con il tema di partenza, e Annulla torna indietro di un passo. Salva registra il tema in I miei temi. Con il &quot;…&quot; accanto a Personalizza esporti un tuo tema per mandarlo a qualcuno, e &quot;Importa…&quot;, in fondo al pannello, porta il tema che qualcuno ti ha mandato.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2475"/>
+        <location filename="../src/HelpPanel.cpp" line="2482"/>
         <source>Em Dia e noite, a troca automática alterna sozinha entre um tema diurno e um noturno, nos horários que você escolher. Se você aplicar um tema na mão com ela ligada, ela se desliga sozinha: o app não fica passando por cima de uma escolha sua.</source>
         <translation>In Giorno e notte, il cambio automatico alterna da solo un tema diurno e uno notturno, negli orari che scegli. Se applichi un tema a mano mentre è attivo, si disattiva da solo: l&apos;app non scavalca una tua scelta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3424"/>
+        <location filename="../src/HelpPanel.cpp" line="3431"/>
         <source>O Mapa é onde o mundo da sua história ganha forma: continentes, serras, rios, climas, reinos, castelos, estradas e o nome de cada lugar. Ele gera um mundo inteiro a partir de uma semente, e você pode deixar como veio, mexer em tudo ou desenhar do zero. Não confunda com o Mapa-múndi do Pensário, que é a Terra de verdade: este aqui é o seu mundo.</source>
         <translation>La Mappa è dove il mondo della tua storia prende forma: continenti, catene montuose, fiumi, climi, regni, castelli, strade e il nome di ogni luogo. Genera un mondo intero da un seme, e puoi lasciarlo così com&apos;è, cambiare tutto o disegnare da zero. Non confonderla con il Mappamondo del Pensário, che è la vera Terra: questo è il tuo mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3425"/>
+        <location filename="../src/HelpPanel.cpp" line="3432"/>
         <source>Parece muito na primeira vez, mas dá pra começar só arrastando pra mover e usando a rodinha pra chegar perto. O resto você pega quando precisar. Tudo se salva sozinho no projeto, e Ctrl+Z desfaz o que você desenha, constrói e nomeia no mapa.</source>
         <translation>La prima volta sembra tanto, ma puoi iniziare solo trascinando per spostarti e usando la rotella per avvicinarti. Il resto lo impari quando serve. Tutto si salva da solo nel progetto, e Ctrl+Z annulla ciò che disegni, costruisci e nomini sulla mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3427"/>
+        <location filename="../src/HelpPanel.cpp" line="3434"/>
         <source>Criando um mapa.</source>
         <translation>Creare una mappa.</translation>
     </message>
@@ -12453,33 +12506,33 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Clicca sul pulsante Mappa nella barra laterale. Per la prima mappa del progetto, la finestra Nuova mappa si apre da sola: dalle un nome e scegli la dimensione, lo stile (Continente, Arcipelago, Oceanico o Vuoto, che è solo mare da disegnare a mano), il bioma dominante e quanto è oceano. L&apos;anteprima segue le tue scelte, e lo stesso seme dà sempre lo stesso mondo. &quot;Genera territori e luoghi&quot; porta regni, città, strade e nomi; se deselezionato, arriva solo il rilievo e il resto spetta a te. La freccetta accanto al titolo cambia mappa, ne crea un&apos;altra, rigenera, rinomina o elimina. Un progetto può avere più mappe. Se la tua storia si svolge nello spazio, il selettore Galassia, in alto nella finestra, crea un altro tipo di mappa (vedi l&apos;argomento Galaxy Maps).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3431"/>
+        <location filename="../src/HelpPanel.cpp" line="3438"/>
         <source>Já tem um mapa desenhado?</source>
         <translation>Hai già una mappa disegnata?</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3432"/>
+        <location filename="../src/HelpPanel.cpp" line="3439"/>
         <source>Na janela Novo mapa, escolha Imagem pronta na chave de cima e abra a imagem (PNG ou JPG), ou arraste o arquivo pra janela. Ela vira o chão do mapa: gira e inclina com a mesa, e dá pra pôr territórios, construções e nomes e usar o Explorar em cima dela. O Qenna acha o mar pela cor da borda da imagem e, na prévia, pinta de azul o que entendeu como mar, pra os territórios ficarem só na terra. Se pegou terra ou deixou mar de fora, ajuste o Mar. Quanto maior o tamanho, mais nítida a imagem fica de perto. Nesse mapa, Área, Pincel e Clima ficam desligados, porque o terreno é a imagem. Pra trocar a imagem ou ajustar o Mar depois, use Gerar: se o tamanho não mudar, os territórios, as construções e os nomes ficam.</source>
         <translation>Nella finestra Nuova mappa, scegli Immagine tua nel selettore in alto e apri l&apos;immagine (PNG o JPG), oppure trascina il file sulla finestra. Diventa il terreno della mappa: ruota e si inclina con il tavolo, e puoi mettere territori, costruzioni e nomi e usare Esplora sopra di essa. Qenna trova il mare dal colore del bordo dell&apos;immagine e, nell&apos;anteprima, colora di blu ciò che ha letto come mare, così i territori restano solo sulla terra. Se ha preso terra o lasciato fuori del mare, regola Mare. Più è grande la dimensione, più l&apos;immagine è nitida da vicino. In questa mappa, Area, Pennello e Clima sono disattivati, perché il terreno è l&apos;immagine. Per cambiare l&apos;immagine o regolare il Mare dopo, usa Genera: se la dimensione non cambia, territori, costruzioni e nomi restano.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3438"/>
+        <location filename="../src/HelpPanel.cpp" line="3445"/>
         <source>Arraste com o botão esquerdo pra mover e use a rodinha pra aproximar. Arrastar com o botão direito gira e inclina, Q e E giram de 15 em 15 graus, e a tecla F enquadra o mapa inteiro de novo. Com um pincel ou outra ferramenta na mão, o botão do meio (ou Alt + arrastar) continua movendo.</source>
         <translation>Trascina con il tasto sinistro per spostarti e usa la rotella per avvicinarti. Trascinare con il tasto destro ruota e inclina, Q ed E ruotano di 15 gradi alla volta, e il tasto F inquadra di nuovo tutta la mappa. Con un pennello o un altro strumento in mano, il tasto centrale (o Alt + trascina) continua a spostare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3442"/>
+        <location filename="../src/HelpPanel.cpp" line="3449"/>
         <source>Um clique com o botão direito, sem arrastar, abre o anel: Mover, Gerar, Área, Pincel, Clima, Territórios, Construir, Nomes e Explorar. A pílula no canto de baixo mostra o que está na sua mão e abre o mesmo anel. Pelo teclado: H move, A área, B pincel, C clima, T territórios, K construir, N nomes, X explorar e R régua. Cada ferramenta leva o mapa pra vista em que ela funciona, e as opções aparecem numa doca que dá pra arrastar pelo título. Esc fecha uma coisa de cada vez e, no fim, volta pro Mover.</source>
         <translation>Un clic destro, senza trascinare, apre l&apos;anello: Sposta, Genera, Area, Pennello, Clima, Territori, Costruisci, Nomi ed Esplora. La pillola nell&apos;angolo in basso mostra cosa hai in mano e apre lo stesso anello. Da tastiera: H sposta, A area, B pennello, C clima, T territori, K costruisci, N nomi, X esplora e R righello. Ogni strumento porta la mappa alla vista in cui funziona, e le sue opzioni appaiono in un pannello che si trascina dal titolo. Esc chiude una cosa per volta e, alla fine, torna a Sposta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3446"/>
+        <location filename="../src/HelpPanel.cpp" line="3453"/>
         <source>O instrumento no canto de baixo junta o que muda o jeito de ver. No disco ficam as vistas: Completo (o terreno com tudo em cima), Atlas (cores lisas, cada reino com a sua), Terreno (só o chão, onde se desenha) e as seis de arte: Tinta, Pergaminho, Carta náutica, Topográfico, Aquarela e Planta de guerra. Clicar de novo na vista de arte abre a lista. O Completo abre quando o mapa tem um território, uma construção ou um nome. Arraste o meio pra girar, clique na agulha pro norte e use o arco da direita pra inclinar. Quem preferir botões pode trocar pra Cartela nos Ajustes (a engrenagem na barra da direita), onde também dá pra trocar o visual do terreno e esconder árvores, casas e castelos.</source>
         <translation>Lo strumento nell&apos;angolo in basso riunisce ciò che cambia il modo di vedere. Sul disco ci sono le viste: Completa (il terreno con tutto sopra), Atlante (colori piatti, ogni regno con il suo), Terreno (solo il suolo, dove si disegna) e le sei artistiche: Inchiostro, Pergamena, Carta nautica, Topografico, Acquerello e Piano di guerra. Cliccando di nuovo sulla vista artistica si apre l&apos;elenco. La Completa si apre quando la mappa ha un territorio, una costruzione o un nome. Trascina il centro per ruotare, clicca sull&apos;ago per il nord e usa l&apos;arco a destra per inclinare. Se preferisci i pulsanti, passa a Cartiglio nelle Impostazioni (l&apos;ingranaggio nella barra a destra), dove puoi anche cambiare l&apos;aspetto del terreno e nascondere alberi, case e castelli.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2474"/>
-        <location filename="../src/HelpPanel.cpp" line="3449"/>
+        <location filename="../src/HelpPanel.cpp" line="2481"/>
+        <location filename="../src/HelpPanel.cpp" line="3456"/>
         <source>Dia e noite.</source>
         <translation>Giorno e notte.</translation>
     </message>
@@ -12508,22 +12561,22 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation>Tutto il libro, dalla copertina al glossario, come lo vedrà chi legge: scegli il dispositivo (e-reader a inchiostro, telefono o tablet), il colore della carta, la dimensione e il carattere, e il testo si ridispone come sul Kindle. Sotto, la barra porta subito alla copertina, all&apos;indice o a qualsiasi capitolo. &quot;Capolettera&quot; attiva la prima lettera grande di ogni capitolo, e &quot;Apri l&apos;anteprima grande&quot; apre la sala di lettura a schermo intero (la stessa di &quot;Leggi come e-book&quot; nel menu della Q, o F8).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3450"/>
+        <location filename="../src/HelpPanel.cpp" line="3457"/>
         <source>O sol anda pelo aro do Astrolábio: arraste pra mudar a hora, ou aperte P pra passar o dia sozinho. A hora muda a luz do relevo, e de noite as janelas, as tochas e os faróis acendem.</source>
         <translation>Il sole percorre il bordo dell&apos;Astrolabio: trascinalo per cambiare l&apos;ora, o premi P per far scorrere il giorno da solo. L&apos;ora cambia la luce sul rilievo, e di notte si accendono finestre, torce e fari.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3453"/>
+        <location filename="../src/HelpPanel.cpp" line="3460"/>
         <source>Desenhando o terreno.</source>
         <translation>Disegnare il terreno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3454"/>
+        <location filename="../src/HelpPanel.cpp" line="3461"/>
         <source>Área: arraste um retângulo e nasce terra ali dentro. Pincel: Terra, Mar, Montanha, Suavizar e Rio mexem no relevo. Clima: mostra o mapa de clima por cima e dá os pincéis Úmido, Seco e Frio, que decidem o que a terra vira em cada lugar. Shift inverte o pincel (Terra vira Mar), [ e ] mudam o tamanho, e as teclas de 1 a 8 escolhem o pincel. Desenhar é sempre na vista Terreno, e a ferramenta leva você pra lá.</source>
         <translation>Area: trascina un rettangolo e dentro nasce la terra. Pennello: Terra, Mare, Montagna, Leviga e Fiume cambiano il rilievo. Clima: mostra sopra la mappa del clima e dà i pennelli Umido, Secco e Freddo, che decidono cosa diventa la terra in ogni luogo. Maiusc inverte il pennello (Terra diventa Mare), [ e ] cambiano la dimensione, e i tasti da 1 a 8 scelgono il pennello. Si disegna sempre nella vista Terreno, e lo strumento ti porta lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3458"/>
+        <location filename="../src/HelpPanel.cpp" line="3465"/>
         <source>Com &quot;Gerar territórios e locais&quot;, os reinos nascem do terreno, e você edita do seu jeito. Semear: clique no mapa pra plantar o território selecionado, e ele cresce pelo terreno, com a fronteira caindo nas serras, nos vales e na costa; arraste a semente pra mover, e Shift+clique apaga. Pintar: pinte uma área pro território, e a borda continua seguindo o relevo. Neutro: pinte terra sem dono, que vira barreira. O Alcance controla até onde cada um chega. Na lista, você troca a cor e o nome ou apaga, e &quot;+ Novo território&quot; cria outro.</source>
         <translation>Con &quot;Genera territori e luoghi&quot;, i regni nascono dal terreno, e li modifichi a modo tuo. Semina: clicca sulla mappa per piantare il territorio selezionato, e cresce sul terreno, con il confine che cade su catene, valli e costa; trascina il seme per spostarlo, e Maiusc+clic lo elimina. Dipingi: dipingi un&apos;area per il territorio, e il bordo segue il rilievo. Neutro: dipingi terra senza padrone, che diventa barriera. La Portata controlla fin dove arriva ciascuno. Nell&apos;elenco cambi colore e nome o elimini, e &quot;+ Nuovo territorio&quot; ne crea un altro.</translation>
     </message>
@@ -12532,52 +12585,52 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Con Costruisci, il catalogo si apre in basso: Castelli (uno stile per popolo, dall&apos;umano all&apos;elfico, nanico e oscuro), Unici, Pennelli (villaggio, città, piantagione, foresta, rocce, mura, strada e cancella), Altro, Leggende, Mare e Monumenti. Scegli una carta e clicca sulla mappa. Con la freccia, clicca su una costruzione per selezionarla: la pillola sopra dà il nome, la rotazione, la dimensione e l&apos;elimina, e trascinare la sposta. Q ed E ruotano, [ e ] cambiano la dimensione, e Canc elimina. La strada va &quot;Per la valle&quot;, trovando il percorso tra due clic, o &quot;A mano&quot;. L&apos;ingranaggio ha la Scala delle costruzioni (lo stesso continente sembra più grande) e l&apos;opzione di nascondere le città e le strade suggerite.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3465"/>
+        <location filename="../src/HelpPanel.cpp" line="3472"/>
         <source>Nomes.</source>
         <translation>Nomi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3466"/>
+        <location filename="../src/HelpPanel.cpp" line="3473"/>
         <source>O mapa sugere nomes pelo relevo: oceano, mares, serras, florestas, ilhas. Clique num nome pra trocar o texto ou o tamanho e arraste pra mover. &quot;Sugestão&quot; volta pro nome que o mapa deu, e Esconder tira ele do mapa. Clique num lugar vazio pra criar um nome seu; se arrastar enquanto clica, ele segue o traço, ótimo pra rio e serra. Dá pra escolher letras de terra ou de água e quantos nomes o mapa sugere.</source>
         <translation>La mappa suggerisce nomi dal rilievo: oceano, mari, catene, foreste, isole. Clicca su un nome per cambiare il testo o la dimensione e trascina per spostarlo. &quot;Suggerimento&quot; torna al nome dato dalla mappa, e Nascondi lo toglie dalla mappa. Clicca su un punto vuoto per creare un nome tuo; se trascini mentre clicchi, segue il tratto, ottimo per fiumi e catene. Puoi scegliere lettere di terra o d&apos;acqua e quanti nomi suggerisce la mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3469"/>
+        <location filename="../src/HelpPanel.cpp" line="3476"/>
         <source>Explorar: os documentos no mapa.</source>
         <translation>Esplora: i documenti sulla mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3470"/>
+        <location filename="../src/HelpPanel.cpp" line="3477"/>
         <source>Com Explorar (X), cada território vira um lugar da sua história. O cartão mostra uma árvore: o mapa, os territórios e, dentro deles, as construções que você batizou e os grupos que criar. Clicar no território leva o mapa até ele e mostra os documentos: &quot;Novo documento&quot; cria um numa gaveta ou no Criador de Mundos, e &quot;Adicionar existente&quot; traz um do projeto. Dá pra arrastar um documento pra outro grupo da árvore. &quot;Grupo dentro de…&quot; cria uma cidade ou uma família. &quot;Filtrar por tag&quot; mostra só o que tem aquela tag e onde está no mapa. Os territórios são os mesmos grupos da barra lateral.</source>
         <translation>Con Esplora (X), ogni territorio diventa un luogo della tua storia. La scheda mostra un albero: la mappa, i territori e, al loro interno, le costruzioni che hai battezzato e i gruppi che crei. Cliccando sul territorio la mappa ci arriva e mostra i documenti: &quot;Nuovo documento&quot; ne crea uno in un cassetto o nel Creatore di Mondi, e &quot;Aggiungi esistente&quot; ne porta uno dal progetto. Puoi trascinare un documento in un altro gruppo dell&apos;albero. &quot;Gruppo dentro…&quot; crea una città o una famiglia. &quot;Filtra per tag&quot; mostra solo ciò che ha quel tag e dove si trova sulla mappa. I territori sono gli stessi gruppi della barra laterale.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3473"/>
+        <location filename="../src/HelpPanel.cpp" line="3480"/>
         <source>O leitor e as conexões.</source>
         <translation>Il lettore e le connessioni.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3474"/>
+        <location filename="../src/HelpPanel.cpp" line="3481"/>
         <source>Clicar num documento abre o leitor ao lado do mapa, onde dá pra ler, editar, ampliar ou abrir no editor principal. O botão de conexões liga um território a outro: a ligação vira um arco no mapa, e clicar nela abre os dois lados e o texto da conexão lado a lado, bom pra guerras, tratados e rotas.</source>
         <translation>Cliccando su un documento si apre il lettore accanto alla mappa, dove puoi leggere, modificare, ingrandire o aprirlo nell&apos;editor principale. Il pulsante delle connessioni lega un territorio a un altro: il legame diventa un arco sulla mappa, e cliccandolo si aprono i due lati e il testo della connessione affiancati, utile per guerre, trattati e rotte.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3477"/>
+        <location filename="../src/HelpPanel.cpp" line="3484"/>
         <source>Régua e imagem pro livro.</source>
         <translation>Righello e immagine per il libro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3478"/>
+        <location filename="../src/HelpPanel.cpp" line="3485"/>
         <source>A régua (R) mede o caminho: clique pra marcar e dê um duplo clique pra terminar. Ela mostra a distância em léguas e quilômetros e quanto tempo leva a pé, a cavalo ou de barco. O botão de imagem, na barra da direita, exporta a vista de agora como PNG, sem os botões, em 1×, 2× ou 3×, com ou sem a Cartela. Na vista Tinta, vira o mapa das primeiras páginas do livro.</source>
         <translation>Il righello (R) misura il percorso: clicca per segnare e fai doppio clic per finire. Mostra la distanza in leghe e chilometri e quanto ci vuole a piedi, a cavallo o in barca. Il pulsante immagine, nella barra a destra, esporta la vista attuale come PNG, senza i pulsanti, a 1×, 2× o 3×, con o senza il Cartiglio. Nella vista Inchiostro, diventa la mappa delle prime pagine del libro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3500"/>
+        <location filename="../src/HelpPanel.cpp" line="3507"/>
         <source>O Galaxy Maps é o mapa de quem escreve no espaço: uma galáxia inteira que você atravessa com a rodinha do mouse, do braço espiral até a lua de um planeta. Os planetas têm temperatura, ano e atmosfera calculados pela estrela deles, e cada lugar pode guardar os documentos da sua história.</source>
         <translation>Galaxy Maps è la mappa di chi scrive nello spazio: un&apos;intera galassia da attraversare con la rotella del mouse, da un braccio a spirale fino alla luna di un pianeta. I pianeti hanno temperatura, anno e atmosfera calcolati dalla loro stella, e ogni luogo può custodire i documenti della tua storia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3501"/>
+        <location filename="../src/HelpPanel.cpp" line="3508"/>
         <source>Parece muito na primeira vez, mas dá pra começar só com duas coisas: arrastar pra mover e usar a rodinha pra chegar perto. O resto você pega quando precisar. Colocar, mover e apagar voltam com Ctrl+Z, e a galáxia se salva sozinha.</source>
         <translation>La prima volta sembra tanto, ma puoi iniziare con due cose sole: trascinare per spostarti e usare la rotella per avvicinarti. Il resto lo impari quando serve. Mettere, spostare ed eliminare si annullano con Ctrl+Z, e la galassia si salva da sola.</translation>
     </message>
@@ -12594,7 +12647,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Lo strumento nell&apos;angolo in basso riunisce tutto ciò che cambia il modo di vedere. Sul disco ci sono le viste: Completa, Atlante, Cielo (solo il cielo, senza nomi né orbite) e le sei artistiche (Inchiostro, Pergamena, Carta stellare, Topografica, Acquerello e Piano di guerra), che si aprono in un elenco cliccando di nuovo. Trascina il centro per ruotare, clicca sull&apos;ago per tornare al nord, usa l&apos;arco a destra per inclinare e l&apos;indicatore sul bordo per far avanzare il tempo. P mette in pausa i pianeti. Se preferisci i pulsanti a uno strumento, passa a Cartiglio nelle Impostazioni (l&apos;ingranaggio nella barra a destra).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3541"/>
+        <location filename="../src/HelpPanel.cpp" line="3548"/>
         <source>Conexões e personagens.</source>
         <translation>Connessioni e personaggi.</translation>
     </message>
@@ -12603,7 +12656,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Su un territorio o sistema, &quot;+ Nuova connessione…&quot; lo collega a un altro: clicca sulla mappa o scegli dall&apos;elenco. La connessione diventa un arco sulla mappa e apre la vista affiancata: i due luoghi alle estremità e, al centro, il testo di ciò che li lega, utile per guerre, trattati e rotte. In qualsiasi luogo, &quot;+ Personaggio&quot; porta una scheda in Personaggi di qui, come chi vive lì o è nato lì. Questo resta nella scheda stessa, in Posizione attuale e Origine, e tutto appare anche nel Creatore di Mondi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3550"/>
+        <location filename="../src/HelpPanel.cpp" line="3557"/>
         <source>Com Construir (K), o catálogo abre embaixo: astros, luas e cometas, estações, mundos e megaestruturas. Pegue uma peça e aproxime até um sistema abrir: a sombra da peça mostra onde ela vai cair, e a dica diz o que falta. Clique pra pôr. Perto de um planeta, a peça fica em volta dele; longe, em órbita da estrela. Anel orbital e elevador pedem um planeta, e a Esfera de Dyson vai na estrela. Sem peça na mão, clique pra selecionar e arraste pra mudar de órbita. Q e E giram, [ e ] mudam o tamanho e Delete apaga. Estrela nova pode ser posta em qualquer lugar da galáxia.</source>
         <translation>Con Costruisci (K), il catalogo si apre in basso: astri, lune e comete, stazioni, mondi e megastrutture. Prendi un pezzo e avvicinati finché un sistema non si apre: l&apos;ombra del pezzo mostra dove cadrà, e il suggerimento dice cosa manca. Clicca per metterlo. Vicino a un pianeta, il pezzo gli sta attorno; lontano, in orbita attorno alla stella. Anello orbitale e ascensore chiedono un pianeta, e la Sfera di Dyson va sulla stella. Senza pezzi in mano, clicca per selezionare e trascina per cambiare orbita. Q ed E ruotano, [ e ] cambiano la dimensione e Canc elimina. Una stella nuova si può mettere ovunque nella galassia.</translation>
     </message>
@@ -12694,67 +12747,67 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Il Cover Creator non è difficile da usare: se hai già dimestichezza con gli editor di immagini di base, ti sentirai a casa. Se no, esploralo. Non te ne pentirai.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2359"/>
+        <location filename="../src/HelpPanel.cpp" line="2366"/>
         <source>Às vezes você escreve algo no meio de um capítulo — uma descrição, uma fala marcante, um trecho de worldbuilding solto — e percebe depois que aquilo merece virar um documento próprio numa gaveta, em vez de ficar perdido no meio do texto. Pra isso, você não precisa copiar, colar e reescrever nada na mão: o app faz isso por você.</source>
         <translation>A volte scrivi qualcosa nel mezzo di un capitolo — una descrizione, una battuta memorabile, un pezzo di worldbuilding sparso — e poi ti accorgi che merita di diventare un documento a sé in un cassetto, invece di restare perso nel testo. Per farlo non devi copiare, incollare e riscrivere niente a mano: ci pensa l&apos;app.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2366"/>
+        <location filename="../src/HelpPanel.cpp" line="2373"/>
         <source>Selecione o trecho que quer transformar (pode ser uma frase, um parágrafo, ou vários parágrafos — com ou sem marcador/comentário aplicado neles, tanto faz) e escolha &quot;Criar documento disso...&quot; no menu flutuante de seleção.</source>
         <translation>Seleziona il passaggio da trasformare (una frase, un paragrafo o più paragrafi — con o senza marcatore/commento, non importa) e scegli &quot;Crea documento da questo...&quot; nel menu fluttuante di selezione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2379"/>
+        <location filename="../src/HelpPanel.cpp" line="2386"/>
         <source>É necessário ter pelo menos uma gaveta criada no projeto — se não tiver nenhuma, o app avisa e cancela a ação.</source>
         <translation>Serve almeno un cassetto creato nel progetto — se non ce n&apos;è nessuno, l&apos;app ti avvisa e annulla l&apos;azione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2383"/>
+        <location filename="../src/HelpPanel.cpp" line="2390"/>
         <source>Uma janela abre com:</source>
         <translation>Si apre una finestra con:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2385"/>
+        <location filename="../src/HelpPanel.cpp" line="2392"/>
         <source>Nome do documento.</source>
         <translation>Nome del documento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2386"/>
+        <location filename="../src/HelpPanel.cpp" line="2393"/>
         <source>Já vem sugerido a partir das primeiras palavras do trecho selecionado (até 8 palavras ou ~48 caracteres), mas você pode mudar livremente.</source>
         <translation>Viene già suggerito dalle prime parole del passaggio selezionato (fino a 8 parole o ~48 caratteri), ma puoi cambiarlo liberamente.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2389"/>
+        <location filename="../src/HelpPanel.cpp" line="2396"/>
         <source>Gaveta de destino.</source>
         <translation>Cassetto di destinazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2390"/>
+        <location filename="../src/HelpPanel.cpp" line="2397"/>
         <source>Escolha em qual gaveta o novo documento vai entrar.</source>
         <translation>Scegli in quale cassetto entrerà il nuovo documento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2400"/>
+        <location filename="../src/HelpPanel.cpp" line="2407"/>
         <source>Se a gaveta escolhida for uma gaveta de elemento (Personagens, Cenários ou Objetos), ao confirmar o app abre em seguida o cadastro do elemento (foto, apelido/papel, conforme o tipo) antes de finalizar — o documento nasce já com a ficha certa.</source>
         <translation>Se il cassetto scelto è un cassetto di elemento (Personaggi, Ambientazioni o Oggetti), alla conferma l&apos;app apre subito la registrazione dell&apos;elemento (foto, soprannome/ruolo, a seconda del tipo) prima di concludere — il documento nasce già con la scheda giusta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2406"/>
+        <location filename="../src/HelpPanel.cpp" line="2413"/>
         <source>O texto selecionado vira o conteúdo do documento novo, com os parágrafos preservados (linhas separadas por quebra dupla viram parágrafos separados). O trecho original continua no capítulo de onde veio — criar o documento não remove nem corta nada do texto-fonte, só copia.</source>
         <translation>Il testo selezionato diventa il contenuto del nuovo documento, con i paragrafi conservati (le righe separate da un doppio a capo diventano paragrafi distinti). Il passaggio originale resta nel capitolo da cui proviene — creare il documento non rimuove né taglia nulla dal testo di origine, lo copia soltanto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2412"/>
+        <location filename="../src/HelpPanel.cpp" line="2419"/>
         <source>Em resumo, essa é uma função inestimável para:</source>
         <translation>In breve, è una funzione preziosissima per:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2414"/>
+        <location filename="../src/HelpPanel.cpp" line="2421"/>
         <source>Criar personagens, cenários ou outros elementos diretamente do seu texto, sem sair do seu fluxo.</source>
         <translation>Creare personaggi, ambientazioni o altri elementi direttamente dal testo, senza uscire dal flusso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2417"/>
+        <location filename="../src/HelpPanel.cpp" line="2424"/>
         <source>Gerar documentos de trechos ou passagens importantes da história.</source>
         <translation>Generare documenti da passaggi o brani importanti della storia.</translation>
     </message>
@@ -12815,7 +12868,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Clicca su una scheda per selezionarla, poi clicca su &quot;Applica&quot; per usare quel tema nell&apos;app.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2457"/>
+        <location filename="../src/HelpPanel.cpp" line="2464"/>
         <source>Criar um tema seu.</source>
         <translation>Crea un tema tutto tuo.</translation>
     </message>
@@ -12932,28 +12985,28 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Digitando @ in mezzo al testo, puoi navigare fino a «Costruttore», scegliere un sistema e una sua regola da menzionare; Ctrl+clic sulla menzione apre il Creatore di Mondi proprio lì. Anche il Menu di Riferimento mostra territori e sistemi mentre scrivi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3255"/>
+        <location filename="../src/HelpPanel.cpp" line="3262"/>
         <source>Toda fala que você escreve com travessão, hífen, aspas ou « » é detectada alguns segundos depois que você para de digitar. O detector lê a cena como uma conversa: quando a tag diz o nome (&quot;— Não. — Klara disse.&quot;), a fala é daquele personagem; quando não diz, ele deduz por quem falou antes e por quem foi chamado pelo nome, e marca a fala como &quot;provável&quot;. Essa aba lista tudo, com um filtro &quot;Fala: Todos ▾&quot; e chips que deixam filtrar por quem mais fala na mesma cena.</source>
         <translation>Ogni battuta che scrivi con lineetta, trattino, virgolette o « » viene rilevata pochi secondi dopo che smetti di scrivere. Il rilevatore legge la scena come una conversazione: quando l&apos;inciso dice il nome («No» disse Klara), la battuta è di quel personaggio; quando non lo dice, lo deduce da chi ha parlato prima e da chi è stato chiamato per nome, e segna la battuta come &quot;probabile&quot;. Questa scheda elenca tutto, con un filtro &quot;Parla: Tutti ▾&quot; e chip per filtrare chi altro parla nella stessa scena.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3262"/>
+        <location filename="../src/HelpPanel.cpp" line="3269"/>
         <source>Fala provável pode estar errada, principalmente em cena com três pessoas conversando. Clique direito no card pra confirmar ou trocar o locutor: o que você corrige nunca é desfeito. Fala de quem não está no elenco (&quot;o porteiro&quot;) fica em Figurantes; atribuir uma delas a um personagem pode transformar a tag em apelido dele. E o × tira uma linha que não é fala, sem ela voltar depois.</source>
         <translation>Una battuta probabile può essere sbagliata, soprattutto in una scena con tre persone che parlano. Clic destro sulla scheda per confermare o cambiare chi parla: quello che correggi non viene mai annullato. Le battute di chi non è nel cast (&quot;il portiere&quot;) vanno in Comparse; assegnarne una a un personaggio può trasformare l&apos;inciso in un suo alias. E la × toglie una riga che non è una battuta, e non torna più.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3502"/>
+        <location filename="../src/HelpPanel.cpp" line="3509"/>
         <source>O Galaxy Maps tem dois modos, e você escolhe um ao criar a galáxia: o Astrônomo, pra quem quer escrever, e o Navegador, pra quem quer explorar.</source>
         <translation>Galaxy Maps ha due modalità, e ne scegli una quando crei la galassia: Astronomo, per chi vuole scrivere, e Navigatore, per chi vuole esplorare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3504"/>
+        <location filename="../src/HelpPanel.cpp" line="3511"/>
         <source>Criando uma galáxia.</source>
         <translation>Creare una galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3437"/>
-        <location filename="../src/HelpPanel.cpp" line="3522"/>
+        <location filename="../src/HelpPanel.cpp" line="3444"/>
+        <location filename="../src/HelpPanel.cpp" line="3529"/>
         <source>Andando pelo mapa.</source>
         <translation>Muoversi sulla mappa.</translation>
     </message>
@@ -12962,24 +13015,24 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">I fumetti di ogni strumento (cassetti, Riferimento, Creatore, Pensarium, Ganci, Contatore, Board, Mappa, Timeline e Outline) ricompaiono la prossima volta che apri ciascuno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3441"/>
-        <location filename="../src/HelpPanel.cpp" line="3525"/>
+        <location filename="../src/HelpPanel.cpp" line="3448"/>
+        <location filename="../src/HelpPanel.cpp" line="3532"/>
         <source>O anel de ferramentas.</source>
         <translation>L&apos;anello degli strumenti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3505"/>
+        <location filename="../src/HelpPanel.cpp" line="3512"/>
         <source>No Criador de Mundos, clique no botão do mapa à direita das abas (&quot;Criar mapa&quot;, ou &quot;Novo mapa…&quot; na lista). Na janela que abre, escolha o modo da galáxia nos dois cartões: passe o mouse em cima de um deles pra ver os prós e os contras. Em Galáxia pronta há a Via Láctea, com o Sistema Solar no lugar dele, e outras galáxias reais; ou invente a sua com estilo, braços e tamanho. No Navegador, você também define a quantidade de sistemas e a mistura de mundos, e pode marcar &quot;Definir o espaço de cada classe&quot; pra dizer quanto a galáxia vai ter de cada classe de planeta: arraste as divisórias da barra ou digite a porcentagem. A prévia acompanha o que você escolhe. A mesma semente sempre dá a mesma galáxia.</source>
         <translation>Nel Creatore di Mondi, clicca il pulsante della mappa a destra delle schede (&quot;Crea mappa&quot;, o &quot;Nuova mappa…&quot; nell&apos;elenco). Nella finestra che si apre, scegli la modalità della galassia sulle due schede: passa il mouse su una per vederne pro e contro. In Galassia pronta trovi la Via Lattea, con il Sistema Solare al suo posto, e altre galassie reali; oppure inventa la tua con stile, bracci e dimensioni. Nel Navigatore definisci anche il numero di sistemi e la miscela di mondi, e puoi attivare &quot;Definisci lo spazio di ogni classe&quot; per dire quanto avrà la galassia di ogni classe di pianeta: trascina i divisori della barra o scrivi la percentuale. L&apos;anteprima segue le tue scelte. Lo stesso seme dà sempre la stessa galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3526"/>
+        <location filename="../src/HelpPanel.cpp" line="3533"/>
         <source>Um clique com o botão direito, sem arrastar, abre o anel com as ferramentas: Mover, Territórios, Construir, Nomes, Explorar, Editar e Tráfego. A pílula no canto de baixo mostra qual está na sua mão e abre o mesmo anel. Se preferir o teclado: H move, T territórios, K construir, N nomes, X explorar, R régua e C o Caderno. Esc desfaz uma coisa de cada vez: fecha o que está aberto, solta a peça da mão e, no fim, volta pro Mover.</source>
         <translation>Un clic destro, senza trascinare, apre l&apos;anello con gli strumenti: Sposta, Territori, Costruisci, Nomi, Esplora, Modifica e Traffico. La pillola nell&apos;angolo in basso mostra quale hai in mano e apre lo stesso anello. Se preferisci la tastiera: H sposta, T territori, K costruisci, N nomi, X esplora, R righello e C il Quaderno. Esc annulla una cosa per volta: chiude ciò che è aperto, lascia il pezzo in mano e, alla fine, torna a Sposta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3445"/>
-        <location filename="../src/HelpPanel.cpp" line="3529"/>
+        <location filename="../src/HelpPanel.cpp" line="3452"/>
+        <location filename="../src/HelpPanel.cpp" line="3536"/>
         <source>O Astrolábio e as vistas.</source>
         <translation>L&apos;Astrolabio e le viste.</translation>
     </message>
@@ -13586,7 +13639,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
     </message>
     <message>
         <location filename="../src/HelpPanel.cpp" line="1871"/>
-        <location filename="../src/HelpPanel.cpp" line="3687"/>
+        <location filename="../src/HelpPanel.cpp" line="3694"/>
         <source>Mover e redimensionar.</source>
         <translation>Spostare e ridimensionare.</translation>
     </message>
@@ -13725,7 +13778,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
     </message>
     <message>
         <location filename="../src/HelpPanel.cpp" line="1970"/>
-        <location filename="../src/HelpPanel.cpp" line="3652"/>
+        <location filename="../src/HelpPanel.cpp" line="3659"/>
         <source>O topo.</source>
         <translation>La parte in alto.</translation>
     </message>
@@ -14075,9 +14128,8 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation>Lo Studio.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2300"/>
         <source>A capa fica no meio da janela, grande. À esquerda, o trilho com as gavetas: Modelos, Títulos, Fotos, Texto, Símbolo, Forma, Imagem, Ajustes e Camadas. Em cima, desfazer e refazer, &quot;Salvar como imagem&quot;, Cancelar e Pronto.</source>
-        <translation>La copertina sta grande al centro della finestra. A sinistra, la barra con i cassetti: Modelli, Titoli, Foto, Testo, Simbolo, Forma, Immagine, Impostazioni e Livelli. In alto, annulla e ripeti, &quot;Salva come immagine&quot;, Annulla e Fatto.</translation>
+        <translation type="vanished">La copertina sta grande al centro della finestra. A sinistra, la barra con i cassetti: Modelli, Titoli, Foto, Testo, Simbolo, Forma, Immagine, Impostazioni e Livelli. In alto, annulla e ripeti, &quot;Salva come immagine&quot;, Annulla e Fatto.</translation>
     </message>
     <message>
         <location filename="../src/HelpPanel.cpp" line="2305"/>
@@ -14180,67 +14232,67 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation>Testo aggiunge una riga nuova (testo, sottotitolo, frase di copertina, serie o volume). Simbolo ha decine di icone che prendono colore e finitura come un testo. Forma aggiunge fasce, cornici, sigilli e filetti. Immagine mette un PNG con sfondo trasparente sopra la foto: uno stemma, una firma, il marchio di un editore, e si può specchiare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2341"/>
+        <location filename="../src/HelpPanel.cpp" line="2348"/>
         <source>Camadas.</source>
         <translation>Livelli.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2342"/>
+        <location filename="../src/HelpPanel.cpp" line="2349"/>
         <source>A lista de tudo que está na capa, de cima pra baixo, como na capa. Arraste pra mudar a ordem, dois cliques renomeiam, e dá pra esconder ou travar cada camada. Título e autor não saem da capa, mas podem ser escondidos aqui.</source>
         <translation>L&apos;elenco di tutto quello che c&apos;è sulla copertina, dall&apos;alto in basso, come sulla copertina. Trascina per cambiare l&apos;ordine, doppio clic per rinominare, e puoi nascondere o bloccare ogni livello. Titolo e autore non si possono togliere dalla copertina, ma si possono nascondere qui.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2346"/>
+        <location filename="../src/HelpPanel.cpp" line="2353"/>
         <source>O título e o autor da capa são os mesmos do projeto: mudou num, muda no outro. Quer o nome em duas linhas na capa? Aperte Enter na caixa do texto. A quebra fica só na capa.</source>
         <translation>Il titolo e l&apos;autore della copertina sono gli stessi del progetto: cambiandone uno cambia l&apos;altro. Vuoi il nome su due righe in copertina? Premi Invio nella casella del testo. L&apos;a capo resta solo in copertina.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2348"/>
+        <location filename="../src/HelpPanel.cpp" line="2355"/>
         <source>&quot;Pronto&quot; guarda a capa (ela é gravada quando você salva o projeto) e, na próxima vez, o Estúdio abre de onde você parou. &quot;Salvar como imagem&quot; baixa a capa em PNG (1600×2400) pra usar fora do Qenna: as fotos e as fontes são livres de direitos.</source>
         <translation>&quot;Fatto&quot; conserva la copertina (viene salvata quando salvi il progetto) e, la volta dopo, lo Studio si apre da dove avevi lasciato. &quot;Salva come immagine&quot; scarica la copertina in PNG (1600×2400) da usare fuori da Qenna: le foto e i font sono liberi da diritti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2496"/>
+        <location filename="../src/HelpPanel.cpp" line="2503"/>
         <source>O Criador de Mundos é onde o seu mundo vira um lugar de verdade: os reinos e cidades, as pessoas, as facções, os povos, as religiões, os idiomas, os objetos, os sistemas (de magia, de leis, de moeda...) e os acontecimentos. Cada coisa tem uma ficha, as fichas se ligam umas às outras e tudo anda junto com o ano do mundo.</source>
         <translation>Il Creatore di Mondi è dove il tuo mondo diventa un posto vero: i regni e le città, le persone, le fazioni, i popoli, le religioni, le lingue, gli oggetti, i sistemi (di magia, di leggi, di moneta...) e gli avvenimenti. Ogni cosa ha una scheda, le schede si collegano tra loro e tutto va avanti con l&apos;anno del mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2500"/>
+        <location filename="../src/HelpPanel.cpp" line="2507"/>
         <source>Ele abre pelo botão do Criador de Mundos, na barra da direita (ou na barra de cima, se a da direita estiver desligada). Este tópico explica a janela e as fichas. Os artigos, as vistas (Família, Facções, Calendário, Coerência), o mapa e os sistemas têm tópicos próprios, logo abaixo deste na lista.</source>
         <translation>Si apre dal pulsante del Creatore di Mondi, nella barra di destra (o in quella in alto, se la destra è disattivata). Questo argomento spiega la finestra e le schede. Gli articoli, le viste (Famiglia, Fazioni, Calendario, Coerenza), la mappa e i sistemi hanno argomenti propri, subito sotto questo nella lista.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2505"/>
+        <location filename="../src/HelpPanel.cpp" line="2512"/>
         <source>Os tipos e a lista.</source>
         <translation>I tipi e la lista.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2506"/>
+        <location filename="../src/HelpPanel.cpp" line="2513"/>
         <source>A coluna fina da esquerda tem um ícone por tipo: Lugares, Personagens, Facções, Espécies, Religiões, Itens, Idiomas, Sistemas e Eventos. Clique num tipo e a lista ao lado mostra as fichas dele, com retrato e uma linha curta embaixo do nome (o ano da morte, a gaveta de onde veio, o subtítulo). A busca no topo da lista filtra pelo nome.</source>
         <translation>La colonna stretta a sinistra ha un&apos;icona per tipo: Luoghi, Personaggi, Fazioni, Specie, Religioni, Oggetti, Lingue, Sistemi ed Eventi. Fai clic su un tipo e la lista accanto mostra le sue schede, con ritratto e una riga breve sotto il nome (l&apos;anno della morte, il cassetto da cui viene, il sottotitolo). La ricerca in cima alla lista filtra per nome.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2517"/>
+        <location filename="../src/HelpPanel.cpp" line="2524"/>
         <source>Clique com o botão direito numa ficha e escolha &quot;Mandar pra lixeira&quot; (ou aperte Delete). Com Ctrl ou Shift+clique dá pra escolher várias e mandar todas de uma vez. Nada some de vez: o botão &quot;Lixeira&quot;, embaixo da lista, mostra o que foi pra lá e traz de volta com um clique. Personagens e itens voltam pra gaveta com os vínculos deles.</source>
         <translation>Fai clic destro su una scheda e scegli &quot;Sposta nel cestino&quot; (o premi Canc). Con Ctrl o Shift+clic puoi sceglierne diverse e spostarle tutte insieme. Niente sparisce per sempre: il pulsante &quot;Cestino&quot;, sotto l&apos;elenco, mostra cosa è finito lì e lo recupera con un clic. Personaggi e oggetti tornano nel cassetto con i loro legami.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2521"/>
+        <location filename="../src/HelpPanel.cpp" line="2528"/>
         <source>Desfazer.</source>
         <translation>Annulla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2521"/>
+        <location filename="../src/HelpPanel.cpp" line="2528"/>
         <source>Tirar uma ligação no ×, um período ou uma linha do calendário, ou mandar algo pra lixeira, mostra um aviso com &quot;Desfazer&quot;. O Ctrl+Z faz o mesmo, um passo de cada vez. No mapa do mundo real, o Ctrl+Z desfaz o que você fez no mapa.</source>
         <translation>Togliere un collegamento con la ×, un periodo o una riga del calendario, o spostare qualcosa nel cestino, mostra un avviso con &quot;Annulla&quot;. Ctrl+Z fa lo stesso, un passo alla volta. Sulla mappa del mondo reale, Ctrl+Z annulla quello che hai fatto sulla mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3349"/>
+        <location filename="../src/HelpPanel.cpp" line="3356"/>
         <source>Nessa visão, você pode editar o vínculo (lápis), criar um documento a partir dele — já sugerindo o nome &quot;Fulano ↔ Beltrana&quot; e pedindo a gaveta de destino —, excluir ou fechar. Mandar um personagem pra lixeira leva junto os vínculos dele, e eles voltam se ele for restaurado.</source>
         <translation>In questa vista puoi modificare il legame (matita), creare un documento a partire da esso (con il nome già suggerito &quot;Tizio ↔ Caia&quot; e la richiesta del cassetto di destinazione), eliminarlo o chiuderlo. Spostare un personaggio nel cestino porta con sé i suoi legami, che tornano se viene ripristinato.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3684"/>
+        <location filename="../src/HelpPanel.cpp" line="3691"/>
         <source>Os vínculos dele (que se criam na gaveta ou no Criador de Mundos) e o texto da ficha ou do documento, ali mesmo, sem abrir a gaveta.</source>
         <translation>I suoi legami (che si creano nel cassetto o nel Creatore di Mondi) e il testo della scheda o del documento, lì stesso, senza aprire il cassetto.</translation>
     </message>
@@ -14261,7 +14313,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Personaggi e Oggetti sono gli stessi dei tuoi cassetti: non è una copia, è la stessa scheda. Se hai più di un cassetto di personaggi, compaiono tutti insieme, con il nome del cassetto sotto. &quot;apri nel cassetto&quot; ti porta lì. Gli Eventi sono quelli della Timeline: creali lì, o dal Calendario, e compaiono qui.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2517"/>
+        <location filename="../src/HelpPanel.cpp" line="2524"/>
         <source>Lixeira.</source>
         <translation>Cestino.</translation>
     </message>
@@ -14270,22 +14322,22 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Fai clic destro su una scheda creata nel Creatore e scegli &quot;Sposta nel cestino&quot;. Niente sparisce per sempre: il pulsante &quot;Cestino&quot;, sotto la lista, mostra cosa ci è finito e lo riporta indietro con un clic.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2525"/>
+        <location filename="../src/HelpPanel.cpp" line="2532"/>
         <source>O cabeçalho da ficha.</source>
         <translation>L&apos;intestazione della scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2526"/>
+        <location filename="../src/HelpPanel.cpp" line="2533"/>
         <source>Em cima, uma faixa com a imagem da ficha, o retrato, o nome, o tipo e uma frase que resume a situação no ano escolhido: &quot;Em 316: governado por Ilyra Valdren&quot;, &quot;Em 316: vive, 15 anos&quot;, &quot;Acontece neste ano&quot;. Os nomes nessa frase são links pras fichas deles.</source>
         <translation>In alto, una fascia con l&apos;immagine della scheda, il ritratto, il nome, il tipo e una frase che riassume la situazione nell&apos;anno scelto: &quot;Nel 316: governato da Ilyra Valdren&quot;, &quot;Nel 316: vivo, 15 anni&quot;, &quot;Accade quest&apos;anno&quot;. I nomi in quella frase sono link alle loro schede.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2529"/>
+        <location filename="../src/HelpPanel.cpp" line="2536"/>
         <source>&quot;trocar imagem&quot; abre o recorte: a mesma imagem serve de faixa larga e de retrato redondo (o centro dela). &quot;tirar imagem&quot; tira. Personagem sem foto ganha uma silhueta pintada na cor da facção dele.</source>
         <translation>&quot;cambia immagine&quot; apre il ritaglio: la stessa immagine fa da fascia larga e da ritratto rotondo (il suo centro). &quot;togli immagine&quot; la toglie. Un personaggio senza foto riceve una silhouette dipinta nel colore della sua fazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2532"/>
+        <location filename="../src/HelpPanel.cpp" line="2539"/>
         <source>Os campos e as ligações.</source>
         <translation>I campi e i collegamenti.</translation>
     </message>
@@ -14294,17 +14346,17 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Sotto l&apos;intestazione ci sono i campi, in sezioni che cambiano col tipo. Un luogo ha Geografia (si trova in, clima, popolazione), Potere (governanti, controllo, religione ufficiale) e Popoli. Un personaggio ha Vita (nascita, morte, specie, origine), Famiglia e Lealtà (fazioni, fede, mentore). Una fazione ha sede, guida e religione, e un evento ha anno, data, luogo, partecipanti e schieramenti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2538"/>
+        <location filename="../src/HelpPanel.cpp" line="2545"/>
         <source>A maioria dos campos é uma ligação com outra ficha: aparece como um nome com um pontinho da cor dela. Clique no nome pra abrir a ficha. &quot;+ ligar&quot; escolhe uma ficha do tipo certo, e o × que aparece com o mouse em cima tira a ligação.</source>
         <translation>La maggior parte dei campi è un collegamento a un&apos;altra scheda: compare come un nome con un pallino del suo colore. Fai clic sul nome per aprire la scheda. &quot;+ collega&quot; sceglie una scheda del tipo giusto, e la × che compare passando il mouse toglie il collegamento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2541"/>
+        <location filename="../src/HelpPanel.cpp" line="2548"/>
         <source>Ligações nos dois sentidos.</source>
         <translation>Collegamenti nei due sensi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2541"/>
+        <location filename="../src/HelpPanel.cpp" line="2548"/>
         <source>Quando você diz que Ilyra governa Valdren, a ficha da Ilyra ganha &quot;Governa: Reino de Valdren&quot; sozinha. Isso aparece na seção &quot;Ligações que o mundo fez sozinho&quot;: ninguém digitou, vem dos campos das outras fichas. Ali também fica &quot;Mencionado em&quot;, com os artigos que citam o nome dela.</source>
         <translation>Quando dici che Ilyra governa Valdren, la scheda di Ilyra riceve da sola &quot;Governa: Kingdom of Valdren&quot;. Compare nella sezione &quot;Collegamenti che il mondo ha fatto da solo&quot;: nessuno l&apos;ha scritto, viene dai campi delle altre schede. Lì c&apos;è anche &quot;Citato in&quot;, con gli articoli che fanno il suo nome.</translation>
     </message>
@@ -14317,249 +14369,249 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Alcuni campi appartengono alla scheda originale e compaiono solo qui: popolazione e clima vengono dalla scheda del territorio, la famiglia dai legami del cassetto, l&apos;origine dalla scheda del cassetto e il luogo dell&apos;evento dalla Timeline. Cambiarlo in un posto lo cambia nell&apos;altro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2555"/>
+        <location filename="../src/HelpPanel.cpp" line="2562"/>
         <source>Reinados, lideranças e posses.</source>
         <translation>Regni, guide e possessi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2556"/>
+        <location filename="../src/HelpPanel.cpp" line="2563"/>
         <source>Governantes, controle de um lugar, liderança de uma facção e quem tem um objeto são períodos: cada um com um ano de começo e, se já acabou, de fim. A ficha desenha uma barra com todos, na ordem, e um risco no ano escolhido. Embaixo, a lista com os anos e um &quot;agora&quot; em quem está no comando naquele ano. &quot;+ novo a partir de 316&quot; começa um período novo no ano em que você está.</source>
         <translation>Governanti, controllo di un luogo, guida di una fazione e chi ha un oggetto sono periodi: ognuno con un anno di inizio e, se è finito, di fine. La scheda disegna una barra con tutti, in ordine, e un segno nell&apos;anno scelto. Sotto, la lista con gli anni e un &quot;ora&quot; su chi comanda in quell&apos;anno. &quot;+ nuovo dal 316&quot; inizia un periodo nuovo nell&apos;anno in cui ti trovi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2562"/>
+        <location filename="../src/HelpPanel.cpp" line="2569"/>
         <source>A régua do ano.</source>
         <translation>Il righello dell&apos;anno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2563"/>
+        <location filename="../src/HelpPanel.cpp" line="2570"/>
         <source>A barra do alto mostra o nome do mundo, o ano escolhido (com a sigla da era, se o calendário tiver eras) e a régua. Arraste a bolinha, clique num ponto da régua, gire a roda do mouse em cima dela ou use as setas ← e → (com Shift, de dez em dez). Os risquinhos embaixo da régua são os eventos, e as faixas são os que duram mais de um ano, como uma guerra.</source>
         <translation>La barra in alto mostra il nome del mondo, l&apos;anno scelto (con la sigla dell&apos;era, se il calendario ha delle ere) e il righello. Trascina il pallino, clicca un punto del righello, gira la rotella del mouse sopra o usa le frecce ← e → (con Shift, di dieci in dieci). Le tacche sotto il righello sono gli eventi, e le fasce sono quelli che durano più di un anno, come una guerra.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2568"/>
+        <location filename="../src/HelpPanel.cpp" line="2575"/>
         <source>Tudo segue o ano: quem governa, quem está vivo e com quantos anos, quem controla cada lugar, a população, a árvore da família, a teia das facções e a legenda embaixo do minimapa. Volte pro ano 310 e as Marcas de Cinza aparecem nas mãos do Clã Korr; volte pra 316 e elas são de Valdren de novo.</source>
         <translation>Tutto segue l&apos;anno: chi governa, chi è vivo e quanti anni ha, chi controlla ogni luogo, la popolazione, l&apos;albero genealogico, la rete delle fazioni e la didascalia sotto la minimappa. Torna all&apos;anno 310 e le Ashen Marches sono nelle mani del Clan Korr; torna al 316 e sono di nuovo di Valdren.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2572"/>
+        <location filename="../src/HelpPanel.cpp" line="2579"/>
         <source>O painel do mundo.</source>
         <translation>Il pannello del mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2573"/>
+        <location filename="../src/HelpPanel.cpp" line="2580"/>
         <source>Clique no nome do mundo, no canto de cima, pra abrir o painel dele: o nome, o ano de referência e a população total naquele ano.</source>
         <translation>Fai clic sul nome del mondo, nell&apos;angolo in alto, per aprire il suo pannello: il nome, l&apos;anno di riferimento e la popolazione totale in quell&apos;anno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2576"/>
+        <location filename="../src/HelpPanel.cpp" line="2583"/>
         <source>Ano de referência.</source>
         <translation>Anno di riferimento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2576"/>
+        <location filename="../src/HelpPanel.cpp" line="2583"/>
         <source>É o ano em que os números que você digita valem. A régua abre nele.</source>
         <translation>È l&apos;anno in cui valgono i numeri che scrivi. Il righello si apre lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2577"/>
+        <location filename="../src/HelpPanel.cpp" line="2584"/>
         <source>População.</source>
         <translation>Popolazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2577"/>
+        <location filename="../src/HelpPanel.cpp" line="2584"/>
         <source>A barra divide a população do mundo entre os territórios que não ficam dentro de outro, e o que sobra é &quot;Fora desses lugares&quot;. Nos outros anos, os números variam um pouco sozinhos, pra cima e pra baixo, e uma guerra pesa onde acontece. Na ficha de cada lugar, a população vem com uma linha do tempo pequena, a parte que ela é do lugar de cima e a divisão entre os lugares de dentro. Se os de dentro somarem mais gente que o lugar, a Coerência avisa.</source>
         <translation>La barra divide la popolazione del mondo tra i territori che non stanno dentro un altro, e quello che avanza è &quot;Fuori da questi luoghi&quot;. Negli altri anni i numeri oscillano un po&apos; da soli, su e giù, e una guerra pesa dove succede. Nella scheda di ogni luogo, la popolazione arriva con una piccola linea del tempo, la parte che rappresenta del luogo sopra e la divisione tra i luoghi interni. Se quelli interni sommano più gente del luogo, la Coerenza avvisa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2583"/>
+        <location filename="../src/HelpPanel.cpp" line="2590"/>
         <source>Ficha e artigo lado a lado.</source>
         <translation>Scheda e articolo affiancati.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2588"/>
+        <location filename="../src/HelpPanel.cpp" line="2595"/>
         <source>Avisos na ficha.</source>
         <translation>Avvisi nella scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2589"/>
+        <location filename="../src/HelpPanel.cpp" line="2596"/>
         <source>Se alguma coisa na ficha não bate (alguém governando depois de morrer, um personagem num capítulo que se passa antes de ele nascer), um aviso aparece no alto dela, com &quot;abrir Coerência&quot; e &quot;É de propósito, ignorar&quot;. O número do lado da aba Coerência conta quantos avisos estão abertos no mundo todo.</source>
         <translation>Se qualcosa nella scheda non torna (qualcuno che governa dopo essere morto, un personaggio in un capitolo ambientato prima della sua nascita), in alto compare un avviso, con &quot;apri Coerenza&quot; e &quot;È voluto, ignora&quot;. Il numero accanto alla scheda Coerenza conta quanti avvisi sono aperti in tutto il mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2593"/>
+        <location filename="../src/HelpPanel.cpp" line="2600"/>
         <source>O Criador grava sozinho, logo depois que você para de digitar. Os dados do mundo ficam no arquivo world.json, e as imagens na pasta world-images, dentro da pasta do projeto.</source>
         <translation>Il Creatore salva da solo, appena smetti di scrivere. I dati del mondo stanno nel file world.json, e le immagini nella cartella world-images, dentro la cartella del progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2698"/>
+        <location filename="../src/HelpPanel.cpp" line="2705"/>
         <source>Clique num dos bloquinhos do canto pra pôr uma nota nova, ou arraste uma folha dele até onde quiser. Um clique na nota já escreve; arrastar por qualquer ponto muda ela de lugar; o canto de baixo muda o tamanho. Ctrl+V cola um texto como nota.</source>
         <translation>Fai clic su uno dei blocchetti nell&apos;angolo per mettere una nota nuova, o trascina un foglio dove vuoi. Un clic sulla nota e stai già scrivendo; trascinandola da qualsiasi punto si sposta; l&apos;angolo in basso cambia la dimensione. Ctrl+V incolla un testo come nota.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2701"/>
+        <location filename="../src/HelpPanel.cpp" line="2708"/>
         <source>Texto solto.</source>
         <translation>Testo libero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2701"/>
+        <location filename="../src/HelpPanel.cpp" line="2708"/>
         <source>Dois cliques num vazio do tampo escrevem direto na mesa, sem papel, como um título ou um lembrete grande. A barrinha dele troca a cor, a fonte, o negrito e o itálico; a bolinha de cima gira e o canto muda o tamanho da letra. Texto que fica vazio some sozinho.</source>
         <translation>Il doppio clic in un punto vuoto del piano scrive direttamente sulla scrivania, senza carta, come un titolo o un promemoria grande. La sua barretta cambia il colore, il font, il grassetto e il corsivo; il pallino in alto lo ruota e l&apos;angolo cambia la dimensione delle lettere. Il testo che resta vuoto sparisce da solo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2704"/>
+        <location filename="../src/HelpPanel.cpp" line="2711"/>
         <source>Várias de uma vez.</source>
         <translation>Più di una alla volta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2704"/>
+        <location filename="../src/HelpPanel.cpp" line="2711"/>
         <source>Segure Shift (ou Ctrl) e clique nas notas, fotos e textos que quiser: todas ficam marcadas, andam juntas quando você arrasta uma delas e vão juntas pra lixeira com Delete.</source>
         <translation>Tieni premuto Shift (o Ctrl) e fai clic sulle note, foto e testi che vuoi: restano tutti selezionati, si spostano insieme quando ne trascini uno e finiscono insieme nel cestino con Canc.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2706"/>
+        <location filename="../src/HelpPanel.cpp" line="2713"/>
         <source>Espaço sem fim.</source>
         <translation>Spazio senza fine.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2706"/>
+        <location filename="../src/HelpPanel.cpp" line="2713"/>
         <source>O tampo não acaba na beirada da janela. Segure num vazio da mesa e arraste pra andar por ele, como quem empurra os papéis pro lado. A rodinha do mouse fora das notas também anda (com Shift, pros lados), e o botão do meio arrasta até por cima de uma nota. Longe do começo, aparece em cima o botão &quot;Voltar ao começo&quot;.</source>
         <translation>Il piano non finisce al bordo della finestra. Tieni premuto un punto vuoto della scrivania e trascina per muoverti, come chi sposta i fogli di lato. Anche la rotellina del mouse fuori dalle note lo sposta (con Shift, di lato), e il tasto centrale trascina anche sopra una nota. Lontano dall&apos;inizio, in alto compare il pulsante &quot;Torna all&apos;inizio&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2723"/>
+        <location filename="../src/HelpPanel.cpp" line="2730"/>
         <source>O botão acima dos bloquinhos põe uma imagem na mesa como foto revelada. Também dá pra arrastar o arquivo pra cima da barra fechada (a Mesa abre pra receber) ou colar com Ctrl+V. Dois cliques mostram a foto grande, um clique embaixo escreve a legenda, e a presilha pode ser fita adesiva, clipe ou nenhuma. Com a foto escolhida, a bolinha em cima dela gira (com Shift, de 15 em 15 graus; dois cliques na bolinha endireitam).</source>
         <translation>Il pulsante sopra i blocchetti mette un&apos;immagine sulla scrivania come foto stampata. Puoi anche trascinare il file sulla barra chiusa (la Scrivania si apre per riceverlo) o incollarla con Ctrl+V. Il doppio clic mostra la foto in grande, un clic in basso scrive la didascalia, e può essere fissata con nastro adesivo, graffetta o niente. Con la foto selezionata, il pallino sopra di essa la ruota (con Shift, di 15 gradi alla volta; il doppio clic sul pallino la raddrizza).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2727"/>
+        <location filename="../src/HelpPanel.cpp" line="2734"/>
         <source>Adesivos.</source>
         <translation>Adesivi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2727"/>
+        <location filename="../src/HelpPanel.cpp" line="2734"/>
         <source>PNG com fundo transparente entra como adesivo: a figura solta, sem papel, com um recorte branco em volta, igual aos da Lousa. Gira pela bolinha, muda de tamanho pelos cantos e pode ser espelhado. &quot;Virar adesivo&quot;, na barrinha da foto, faz o mesmo com qualquer imagem, e &quot;Virar foto revelada&quot; desfaz.</source>
         <translation>Un PNG con sfondo trasparente entra come adesivo: la figura da sola, senza carta, con un ritaglio bianco intorno, come quelli della Board. Ruota con il pallino, cambia dimensione dagli angoli e si può specchiare. &quot;Trasforma in adesivo&quot;, nella barretta della foto, fa lo stesso con qualsiasi immagine, e &quot;Trasforma in foto stampata&quot; lo annulla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2733"/>
+        <location filename="../src/HelpPanel.cpp" line="2740"/>
         <source>A lista da direita junta, por dia, o que você fez por último no projeto: capítulos, cenas e livros novos, fichas e documentos das gavetas, eventos da Timeline, o que nasceu no Criador de Mundos, marcadores, comentários, notas do Pensário, trechos guardados, ganchos, lembretes, termos do glossário e post-its da Lousa. Os filtros de cima separam: Novos é o que foi criado, Marcações são os marcadores e comentários, e Notas é o que está no Pensário.</source>
         <translation>La lista a destra raccoglie, giorno per giorno, le ultime cose che hai fatto nel progetto: capitoli, scene e libri nuovi, schede e documenti dei cassetti, eventi della Timeline, ciò che è nato nel Creatore di Mondi, marcatori, commenti, note del Pensarium, brani salvati, ganci, promemoria, termini del glossario e post-it della Board. I filtri in alto separano: Nuovi è ciò che è stato creato, Segni sono i marcatori e i commenti, e Note è ciò che sta nel Pensarium.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2742"/>
+        <location filename="../src/HelpPanel.cpp" line="2749"/>
         <source>Abrir e recolher a lista.</source>
         <translation>Aprire e richiudere la lista.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2742"/>
+        <location filename="../src/HelpPanel.cpp" line="2749"/>
         <source>A Mesa chega com a lista guardada no botão Recentes, no canto de cima, pra sobrar espaço. Um clique abre; o botão no canto dela recolhe de novo. Nota solta em cima da lista chega pro lado sozinha.</source>
         <translation>La Scrivania arriva con la lista raccolta nel pulsante Recenti, nell&apos;angolo in alto, per lasciare più spazio. Un clic la apre; il pulsante nel suo angolo la richiude. Una nota lasciata sopra la lista si sposta di lato da sola.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2745"/>
+        <location filename="../src/HelpPanel.cpp" line="2752"/>
         <source>Muita coisa já tinha data, então a lista vem cheia até em projeto antigo. Livros, capítulos, cenas, documentos das gavetas, eventos da Timeline e post-its da Lousa não guardavam a data: só entram os criados a partir desta versão. Ficam de fora os diálogos e o que chega de uma vez numa importação.</source>
         <translation>Molte cose avevano già una data, quindi la lista è piena anche in un progetto vecchio. Libri, capitoli, scene, documenti dei cassetti, eventi della Timeline e post-it della Board non la conservavano: entrano solo quelli creati da questa versione in poi. Restano fuori i dialoghi e ciò che arriva tutto insieme in un&apos;importazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3054"/>
+        <location filename="../src/HelpPanel.cpp" line="3061"/>
         <source>A árvore genealógica, montada com os vínculos de família dos personagens (pai, mãe, filho, cônjuge). Ela começa pelo personagem que está aberto. Clique em qualquer pessoa pra abrir a ficha dela.</source>
         <translation>L&apos;albero genealogico, costruito con i legami di famiglia dei personaggi (padre, madre, figlio, coniuge). Parte dal personaggio aperto. Clicca su chiunque per aprirne la scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3060"/>
+        <location filename="../src/HelpPanel.cpp" line="3067"/>
         <source>O vínculo criado na gaveta diz que duas pessoas são pai e filho, mas não diz quem é quem. O Criador descobre pelas datas de nascimento. Quando falta uma data, ele chuta e põe um &quot;?&quot; na linha: um clique inverte, e a escolha fica guardada. Criado no Criador, o vínculo já sabe quem é o pai.</source>
         <translation>Il legame creato nel cassetto dice che due persone sono genitore e figlio, ma non chi è chi. Il Creatore lo scopre dalle date di nascita. Quando manca una data, tira a indovinare e mette un &quot;?&quot; sulla linea: un clic la inverte, e la scelta resta salvata. Creato nel Creatore, il legame sa già chi è il genitore.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3064"/>
+        <location filename="../src/HelpPanel.cpp" line="3071"/>
         <source>Pra criar um vínculo, abra o personagem, vá em Família e use &quot;+ vínculo de família&quot;: escolha o tipo (pai, mãe, irmã, cônjuge...) e a pessoa. Na gaveta também dá.</source>
         <translation>Per creare un legame, apri il personaggio, vai su Famiglia e usa &quot;+ legame di famiglia&quot;: scegli il tipo (padre, madre, sorella, coniuge...) e la persona. Si può anche dal cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3144"/>
+        <location filename="../src/HelpPanel.cpp" line="3151"/>
         <source>Toda ficha do Criador de Mundos tem, do lado direito, um artigo: o lugar de escrever a história, a lore e os detalhes que não cabem num campo. Uma ficha pode ter vários artigos, em pastas, e qualquer trecho pode virar marcador, comentário, memória ou segredo.</source>
         <translation>Ogni scheda del Creatore di Mondi ha, a destra, un articolo: il posto dove scrivere la storia, la lore e i dettagli che non stanno in un campo. Una scheda può avere più articoli, in cartelle, e qualsiasi passaggio può diventare marcatore, commento, memoria o segreto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3012"/>
-        <location filename="../src/HelpPanel.cpp" line="3148"/>
+        <location filename="../src/HelpPanel.cpp" line="3019"/>
+        <location filename="../src/HelpPanel.cpp" line="3155"/>
         <source>Escrever.</source>
         <translation>Scrivere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3149"/>
+        <location filename="../src/HelpPanel.cpp" line="3156"/>
         <source>Clique no texto e escreva. A barrinha no alto do artigo tem Negrito, Itálico, Sublinhado, Título e Lista. O nome do artigo fica logo abaixo: clique nele pra renomear. Tudo grava sozinho, um instante depois que você para de digitar.</source>
         <translation>Fai clic sul testo e scrivi. La barretta in cima all&apos;articolo ha Grassetto, Corsivo, Sottolineato, Titolo ed Elenco. Il nome dell&apos;articolo è subito sotto: cliccaci per rinominarlo. Tutto si salva da solo, un attimo dopo che smetti di scrivere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3152"/>
+        <location filename="../src/HelpPanel.cpp" line="3159"/>
         <source>O artigo de quem vem das gavetas.</source>
         <translation>L&apos;articolo di ciò che viene dai cassetti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3152"/>
+        <location filename="../src/HelpPanel.cpp" line="3159"/>
         <source>Num personagem ou num item, o artigo principal é o próprio documento da gaveta: o que você escreve aqui aparece lá, e o contrário também. Num lugar, é o texto do território.</source>
         <translation>In un personaggio o in un oggetto, l&apos;articolo principale è il documento stesso del cassetto: quello che scrivi qui compare lì, e viceversa. In un luogo, è il testo del territorio.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3156"/>
+        <location filename="../src/HelpPanel.cpp" line="3163"/>
         <source>Vários artigos e pastas.</source>
         <translation>Più articoli e cartelle.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3157"/>
+        <location filename="../src/HelpPanel.cpp" line="3164"/>
         <source>A tira fina na borda direita tem os botões da coluna. O primeiro abre a árvore com os artigos e as pastas da ficha. Clique num artigo pra abrir. &quot;+ Artigo&quot; e &quot;+ Pasta&quot; criam dentro da pasta escolhida (ou na raiz, se nenhuma estiver escolhida). Dois cliques renomeiam, e o botão direito manda pra lixeira.</source>
         <translation>La striscia sottile sul bordo destro ha i pulsanti della colonna. Il primo apre l&apos;albero con gli articoli e le cartelle della scheda. Fai clic su un articolo per aprirlo. &quot;+ Articolo&quot; e &quot;+ Cartella&quot; creano dentro la cartella scelta (o nella radice, se non ne è scelta nessuna). Doppio clic per rinominare; il clic destro sposta nel cestino.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3161"/>
+        <location filename="../src/HelpPanel.cpp" line="3168"/>
         <source>O número em cima do botão conta quantos artigos a ficha tem. Os dois botões logo abaixo criam um artigo ou uma pasta direto, sem abrir a árvore.</source>
         <translation>Il numero sul pulsante conta quanti articoli ha la scheda. I due pulsanti subito sotto creano un articolo o una cartella direttamente, senza aprire l&apos;albero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3164"/>
+        <location filename="../src/HelpPanel.cpp" line="3171"/>
         <source>O menu da seleção.</source>
         <translation>Il menu della selezione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3165"/>
+        <location filename="../src/HelpPanel.cpp" line="3172"/>
         <source>Selecione um trecho do artigo e aparece um menu em cima dele, com quatro opções:</source>
         <translation>Seleziona un passaggio dell&apos;articolo e sopra compare un menu, con quattro opzioni:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3167"/>
+        <location filename="../src/HelpPanel.cpp" line="3174"/>
         <source>Marcador.</source>
         <translation>Marcatore.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3167"/>
+        <location filename="../src/HelpPanel.cpp" line="3174"/>
         <source>Grifa o trecho, pra achar depois.</source>
         <translation>Evidenzia il passaggio, per ritrovarlo dopo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3168"/>
+        <location filename="../src/HelpPanel.cpp" line="3175"/>
         <source>Comentário.</source>
         <translation>Commento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3168"/>
+        <location filename="../src/HelpPanel.cpp" line="3175"/>
         <source>Abre uma caixinha pra escrever uma nota sobre o trecho. Clique no trecho comentado pra ler ou mudar a nota, ou pra excluir o comentário.</source>
         <translation>Apre una casella per scrivere una nota sul passaggio. Fai clic sul passaggio commentato per leggere o cambiare la nota, o per eliminare il commento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3170"/>
+        <location filename="../src/HelpPanel.cpp" line="3177"/>
         <source>Memória.</source>
         <translation>Memoria.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3170"/>
+        <location filename="../src/HelpPanel.cpp" line="3177"/>
         <source>Manda o trecho pro Pensário do projeto, como uma Memória. O aviso diz &quot;Guardado no Pensário&quot;.</source>
         <translation>Manda il passaggio nel Pensarium del progetto, come Memoria. L&apos;avviso dice &quot;Salvato nel Pensarium&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3017"/>
-        <location filename="../src/HelpPanel.cpp" line="3172"/>
+        <location filename="../src/HelpPanel.cpp" line="3024"/>
+        <location filename="../src/HelpPanel.cpp" line="3179"/>
         <source>Segredo.</source>
         <translation>Segreto.</translation>
     </message>
@@ -14950,232 +15002,247 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation>Per crearne una, seleziona il passaggio nell&apos;editor e scegli &quot;Aggiungi alla memoria&quot; nel menu fluttuante di selezione, o premi Ctrl+Shift+L.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2510"/>
+        <location filename="../src/HelpPanel.cpp" line="2300"/>
+        <source>A capa fica no meio da janela, grande. À esquerda, o trilho com as gavetas: Modelos, Títulos, Fotos, Texto, Símbolo, Forma, Anel, Imagem, Ajustes e Camadas. Em cima, desfazer e refazer, &quot;Salvar como imagem&quot;, Cancelar e Pronto.</source>
+        <translation>La copertina sta grande al centro della finestra. A sinistra, la barra con i cassetti: Modelli, Titoli, Foto, Testo, Simbolo, Forma, Anello, Immagine, Impostazioni e Livelli. In alto, annulla e ripeti, &quot;Salva come immagine&quot;, Annulla e Fatto.</translation>
+    </message>
+    <message>
+        <location filename="../src/HelpPanel.cpp" line="2341"/>
+        <source>Anel.</source>
+        <translation>Anello.</translation>
+    </message>
+    <message>
+        <location filename="../src/HelpPanel.cpp" line="2342"/>
+        <source>São 60 ornamentos pra ficar atrás do título, separados por clima: runas, dragão, louros, guirlanda, teia, relógio, buraco negro... Clique num pra pôr na capa; com um na capa, clicar em outro troca o desenho, e &quot;Somar mais um anel&quot; põe outro junto. No painel Anel você regula o tamanho, a espessura, a quantidade (de folhas, raios, espadas, o que aquele anel tiver) e o giro, pode fazer ele sumir embaixo e abrir espaço pro título. Em Acabamento, ouro, prata, cobre ou relevo; em Efeitos, o brilho.</source>
+        <translation>Sono 60 ornamenti da mettere dietro il titolo, divisi per atmosfera: rune, drago, allori, ghirlanda, ragnatela, orologio, buco nero... Clicca su uno per metterlo sulla copertina; con uno sulla copertina, cliccando su un altro cambi il disegno, e &quot;Aggiungi un altro anello&quot; ne mette un altro insieme. Nel pannello Anello regoli la dimensione, lo spessore, la quantità (di foglie, raggi, spade, quello che ha quell&apos;anello) e la rotazione, e puoi farlo sfumare in basso e aprire spazio per il titolo. In Finitura, oro, argento, rame o rilievo; in Effetti, il bagliore.</translation>
+    </message>
+    <message>
+        <location filename="../src/HelpPanel.cpp" line="2517"/>
         <source>Tudo nasce ali mesmo.</source>
         <translation>Tutto nasce lì stesso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2510"/>
+        <location filename="../src/HelpPanel.cpp" line="2517"/>
         <source>Qualquer tipo se cria no &quot;+ Novo&quot; do lado da busca, sem sair do Criador. A ficha nova já abre com o nome selecionado, pronto pra trocar.</source>
         <translation>Qualsiasi tipo si crea con &quot;+ Nuovo&quot; accanto alla ricerca, senza uscire dal Creatore. La scheda nuova si apre con il nome selezionato, pronto da cambiare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2512"/>
+        <location filename="../src/HelpPanel.cpp" line="2519"/>
         <source>Personagens, Itens e Eventos são os mesmos do projeto.</source>
         <translation>Personaggi, Oggetti ed Eventi sono gli stessi del progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2513"/>
+        <location filename="../src/HelpPanel.cpp" line="2520"/>
         <source>Não é cópia: é a mesma ficha. Um personagem ou item criado aqui aparece na gaveta também (se o projeto ainda não tem uma gaveta daquele tipo, ela nasce junto), e trocar o nome aqui troca lá. Se você tem mais de uma gaveta de personagens, todas aparecem juntas, com o nome da gaveta embaixo; &quot;abrir na gaveta&quot; leva até lá. Um evento novo abre a janela de evento da Linha do Tempo e fica nela também.</source>
         <translation>Non è una copia: è la stessa scheda. Un personaggio o un oggetto creato qui compare anche nel cassetto (se il progetto non ha ancora un cassetto di quel tipo, nasce insieme), e cambiare il nome qui lo cambia lì. Se hai più di un cassetto di personaggi, compaiono tutti insieme, con il nome del cassetto sotto; &quot;apri nel cassetto&quot; ti porta lì. Un evento nuovo apre la finestra di evento della Timeline e resta anche lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2533"/>
+        <location filename="../src/HelpPanel.cpp" line="2540"/>
         <source>Embaixo do cabeçalho ficam os campos, em seções que mudam com o tipo. Um lugar tem Geografia (fica em, clima, população), Poder (governo, liderança, governantes, controle, religião oficial), Povos (com as culturas) e Recursos (economia e forças militares). Um personagem tem Vida (nascimento, morte, espécie, origem, onde está e estado), Família e Lealdades (facções, fé, mentor). Uma facção tem sede, liderança e religião, e um evento tem ano, data, lugar, participantes e lados.</source>
         <translation>Sotto l&apos;intestazione ci sono i campi, in sezioni che cambiano con il tipo. Un luogo ha Geografia (si trova in, clima, popolazione), Potere (governo, guida, governanti, controllo, religione ufficiale), Popoli (con le culture) e Risorse (economia e forze militari). Un personaggio ha Vita (nascita, morte, specie, origine, dove si trova e condizione), Famiglia e Lealtà (fazioni, fede, mentore). Una fazione ha sede, guida e religione, e un evento ha anno, data, luogo, partecipanti e schieramenti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2546"/>
+        <location filename="../src/HelpPanel.cpp" line="2553"/>
         <source>Um dado, um lugar só.</source>
         <translation>Un dato, un posto solo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2546"/>
+        <location filename="../src/HelpPanel.cpp" line="2553"/>
         <source>Alguns campos são guardados junto com a ficha original, mas se editam ali mesmo: o clima, o governo, as culturas, a economia e as forças militares do território; a origem, onde o personagem está agora, o estado dele e os vínculos de família; o lugar do evento. Mudar no Criador muda na gaveta, no mapa e na Linha do Tempo, e o contrário também.</source>
         <translation>Alcuni campi sono salvati insieme alla scheda originale, ma si modificano lì stesso: il clima, il governo, le culture, l&apos;economia e le forze militari del territorio; l&apos;origine, dove si trova ora il personaggio, la sua condizione e i legami di famiglia; il luogo dell&apos;evento. Cambiarlo nel Creatore lo cambia nel cassetto, sulla mappa e nella Timeline, e anche al contrario.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2551"/>
+        <location filename="../src/HelpPanel.cpp" line="2558"/>
         <source>A ficha da gaveta no Visão geral.</source>
         <translation>La scheda del cassetto nella Panoramica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2551"/>
+        <location filename="../src/HelpPanel.cpp" line="2558"/>
         <source>Se o personagem ou o item é uma ficha da gaveta, o Visão geral mostra a própria ficha, e dá pra preencher ali. O que você escreve aparece no editor também, e vice-versa.</source>
         <translation>Se il personaggio o l&apos;oggetto è una scheda del cassetto, la Panoramica mostra la scheda stessa, e si può compilare lì. Quello che scrivi compare anche nell&apos;editor, e viceversa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2584"/>
+        <location filename="../src/HelpPanel.cpp" line="2591"/>
         <source>À direita da ficha fica o artigo, onde você escreve a história e a lore daquela coisa (o tópico &quot;Criador: artigos&quot; explica tudo dele). A divisória entre os dois se arrasta, e dois cliques nela voltam ao meio a meio.</source>
         <translation>A destra della scheda c&apos;è l&apos;articolo, dove scrivi la storia e la lore di quella cosa (l&apos;argomento &quot;Creatore: articoli&quot; spiega tutto). Il divisore tra i due si trascina, e un doppio clic lo riporta a metà e metà.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2611"/>
+        <location filename="../src/HelpPanel.cpp" line="2618"/>
         <source>A Lousa é um quadro sem fim pra pensar a história do jeito que a cabeça pensa: post-its, fichas, fotos, personagens e documentos espalhados, ligados por linhas, agrupados em áreas e rabiscados à mão. Abra pelo botão Lousa, na barra da esquerda. Tudo grava sozinho: não precisa salvar.</source>
         <translation>La Board è una lavagna senza fine per pensare la storia come la pensa la testa: post-it, schede, foto, personaggi e documenti sparsi, uniti da linee, raggruppati in aree e scarabocchiati a mano. Aprila con il pulsante Board, nella barra di sinistra. Tutto si salva da solo: non serve salvare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2616"/>
+        <location filename="../src/HelpPanel.cpp" line="2623"/>
         <source>Várias lousas.</source>
         <translation>Più board.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2617"/>
+        <location filename="../src/HelpPanel.cpp" line="2624"/>
         <source>Clique no nome da lousa, no canto de cima à esquerda, pra trocar de lousa, criar uma nova, renomear ou excluir. Do lado ficam desfazer e refazer (até 50 passos). Uma lousa vazia oferece três modelos pra começar: Arco da História (os três atos, com os pontos de virada), Mapa de Personagens (protagonista, antagonista, mentor, aliado...) e Construção de Mundo (geografia, poder, cultura, história).</source>
         <translation>Fai clic sul nome della board, nell&apos;angolo in alto a sinistra, per cambiare board, crearne una nuova, rinominarla o eliminarla. Accanto ci sono annulla e ripeti (fino a 50 passi). Una board vuota offre tre modelli per iniziare: Arco della storia (i tre atti, con i punti di svolta), Mappa dei personaggi (protagonista, antagonista, mentore, alleato...) e Costruzione del mondo (geografia, potere, cultura, storia).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2622"/>
+        <location filename="../src/HelpPanel.cpp" line="2629"/>
         <source>Pôr coisas no quadro.</source>
         <translation>Mettere cose sulla board.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2623"/>
+        <location filename="../src/HelpPanel.cpp" line="2630"/>
         <source>A barra de baixo tem tudo o que vai pro quadro:</source>
         <translation>La barra in basso ha tutto quello che va sulla board:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2624"/>
+        <location filename="../src/HelpPanel.cpp" line="2631"/>
         <source>Post-it, Comentário e Texto.</source>
         <translation>Post-it, Commento e Testo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2624"/>
+        <location filename="../src/HelpPanel.cpp" line="2631"/>
         <source>O post-it é o cartão de ideia, com título e texto (Ctrl+N). O comentário é uma nota menor (Alt+C). Texto é texto solto no quadro, sem cartão (Ctrl+T, ou dois cliques no fundo).</source>
         <translation>Il post-it è la scheda delle idee, con titolo e testo (Ctrl+N). Il commento è una nota più piccola (Alt+C). Testo è testo libero sulla board, senza scheda (Ctrl+T, o doppio clic sullo sfondo).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2627"/>
+        <location filename="../src/HelpPanel.cpp" line="2634"/>
         <source>Imagem, Símbolo e Adesivo.</source>
         <translation>Immagine, Simbolo e Adesivo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2627"/>
+        <location filename="../src/HelpPanel.cpp" line="2634"/>
         <source>Imagem põe uma foto (Ctrl+G); dá pra arrastar ou colar um arquivo direto no quadro, e um PNG de fundo transparente vira adesivo. Símbolos e adesivos vêm prontos, e os PNGs que você usar ficam guardados pra qualquer projeto.</source>
         <translation>Immagine aggiunge una foto (Ctrl+G); puoi trascinare o incollare un file direttamente sulla board, e un PNG con sfondo trasparente diventa un adesivo. Simboli e adesivi sono già pronti, e i PNG che usi restano disponibili per qualsiasi progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2630"/>
+        <location filename="../src/HelpPanel.cpp" line="2637"/>
         <source>Personagem e Documento.</source>
         <translation>Personaggio e Documento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2630"/>
+        <location filename="../src/HelpPanel.cpp" line="2637"/>
         <source>Põem no quadro um personagem ou um documento do seu projeto (Ctrl+H pra documento de gaveta, Ctrl+Shift+C pra personagem), inclusive capítulos. Dois cliques abrem no editor.</source>
         <translation>Mettono sulla board un personaggio o un documento del tuo progetto (Ctrl+H per un documento di cassetto, Ctrl+Shift+C per un personaggio), capitoli compresi. Un doppio clic lo apre nell&apos;editor.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2633"/>
+        <location filename="../src/HelpPanel.cpp" line="2640"/>
         <source>Caneta e Esboço.</source>
         <translation>Penna e Schizzo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2633"/>
+        <location filename="../src/HelpPanel.cpp" line="2640"/>
         <source>Desenham à mão livre por cima do quadro, com cor e espessura. O estabilizador deixa o traço mais liso: quanto maior, mais o traço vem atrás da caneta. Esc sai da caneta.</source>
         <translation>Disegnano a mano libera sopra la board, con colore e spessore. Lo stabilizzatore rende il tratto più liscio: più è alto, più il tratto segue la penna in ritardo. Esc esce dalla penna.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2635"/>
+        <location filename="../src/HelpPanel.cpp" line="2642"/>
         <source>Cada cartão tem a sua barra quando é escolhido: cor, formato (post-it, ficha pautada, folha arrancada, foto...), com o que ele fica preso (alfinete, fita, clipe, grampo, cantoneiras) e a borda. Arraste a bolinha de cima pra girar, o canto pra mudar o tamanho da letra e a lateral pra mudar a largura do texto.</source>
         <translation>Ogni scheda ha la sua barra quando è scelta: colore, formato (post-it, scheda a righe, foglio strappato, foto...), con cosa resta attaccata (puntina, nastro, graffetta, punto metallico, angolari) e il bordo. Trascina il pallino in alto per ruotare, l&apos;angolo per cambiare la dimensione del testo e il lato per cambiarne la larghezza.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2639"/>
+        <location filename="../src/HelpPanel.cpp" line="2646"/>
         <source>Ligar.</source>
         <translation>Collegare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2640"/>
+        <location filename="../src/HelpPanel.cpp" line="2647"/>
         <source>Arraste o alfinete de um cartão até outro pra ligar os dois, ou use Ligar na barra de baixo e clique num cartão e depois no outro. Dois cliques na linha dão um nome a ela (&quot;traiu&quot;, &quot;é filho de&quot;). Segurar um post-it em cima de uma linha por um segundo transforma ele numa parada da linha. A linha pode ser reta ou em curva, e ganha a cor que você quiser.</source>
         <translation>Trascina la puntina di una scheda su un&apos;altra per collegarle, o usa Collegare nella barra in basso e clicca una scheda e poi l&apos;altra. Un doppio clic sulla linea le dà un nome (&quot;ha tradito&quot;, &quot;è figlio di&quot;). Tenere un post-it sopra una linea per un secondo lo trasforma in una fermata di quella linea. La linea può essere dritta o curva, e prende il colore che vuoi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2645"/>
+        <location filename="../src/HelpPanel.cpp" line="2652"/>
         <source>Áreas.</source>
         <translation>Aree.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2646"/>
+        <location filename="../src/HelpPanel.cpp" line="2653"/>
         <source>Área marca um pedaço do quadro com tudo o que está dentro: arrastar a barra de cima dela leva o conteúdo junto. Dê um nome e uma cor. O botão Áreas, no canto de baixo (ou a tecla F), lista todas e leva até elas.</source>
         <translation>Un&apos;area segna un pezzo della board con tutto quello che c&apos;è dentro: trascinarne la barra in alto porta con sé il contenuto. Dalle un nome e un colore. Il pulsante Aree, nell&apos;angolo in basso (o il tasto F), le elenca tutte e ti porta lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2648"/>
+        <location filename="../src/HelpPanel.cpp" line="2655"/>
         <source>Uma área vira gaveta.</source>
         <translation>Un&apos;area diventa un cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2648"/>
+        <location filename="../src/HelpPanel.cpp" line="2655"/>
         <source>Escolha uma área e use &quot;Exportar a área para uma gaveta&quot; (Ctrl+D): os post-its e comentários dela viram documentos numa gaveta nova, com o nome da área. Post-it sem título ganha o nome das primeiras palavras dele.</source>
         <translation>Scegli un&apos;area e usa &quot;Esporta l&apos;area in un cassetto&quot; (Ctrl+D): i suoi post-it e commenti diventano documenti in un cassetto nuovo, con il nome dell&apos;area. Un post-it senza titolo prende il nome dalle sue prime parole.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2652"/>
+        <location filename="../src/HelpPanel.cpp" line="2659"/>
         <source>Andar pelo quadro.</source>
         <translation>Muoversi sulla board.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2653"/>
+        <location filename="../src/HelpPanel.cpp" line="2660"/>
         <source>Arraste o fundo pra mover e use a roda do mouse pra aproximar e afastar. Ctrl+0 mostra tudo. O minimapa, no canto de baixo, leva até qualquer ponto com um clique. Ctrl+F busca um cartão pelo texto: Enter vai pro próximo, Shift+Enter volta.</source>
         <translation>Trascina lo sfondo per muoverti e usa la rotella del mouse per avvicinare e allontanare. Ctrl+0 mostra tutto. La minimappa, nell&apos;angolo in basso, ti porta ovunque con un clic. Ctrl+F cerca una scheda dal testo: Invio va alla successiva, Shift+Invio torna indietro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2657"/>
+        <location filename="../src/HelpPanel.cpp" line="2664"/>
         <source>Escolher, arrumar e guardar.</source>
         <translation>Scegliere, sistemare e mettere da parte.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2658"/>
+        <location filename="../src/HelpPanel.cpp" line="2665"/>
         <source>Shift+clique marca mais de um cartão, e segurar Shift+S vira um pincel que marca tudo o que o mouse tocar. Com vários marcados, dá pra alinhar e espaçar igual. Ctrl+X e Ctrl+V recortam e colam onde o mouse está.</source>
         <translation>Shift+clic seleziona più di una scheda, e tenere premuto Shift+S diventa un pennello che seleziona tutto ciò che il mouse tocca. Con più schede selezionate, puoi allinearle e distanziarle in modo uguale. Ctrl+X e Ctrl+V tagliano e incollano dove si trova il mouse.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2660"/>
+        <location filename="../src/HelpPanel.cpp" line="2667"/>
         <source>Nada se perde.</source>
         <translation>Niente va perso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2660"/>
+        <location filename="../src/HelpPanel.cpp" line="2667"/>
         <source>Delete não apaga: guarda o cartão em Guardados, no canto de baixo, de onde ele volta pro quadro com um clique. Shift+Delete apaga de vez, e Ctrl+Z desfaz enquanto a lousa estiver aberta.</source>
         <translation>Canc non cancella: mette la scheda in Messi da parte, nell&apos;angolo in basso, da dove torna sulla board con un clic. Shift+Canc elimina per sempre, e Ctrl+Z annulla finché la board è aperta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2664"/>
+        <location filename="../src/HelpPanel.cpp" line="2671"/>
         <source>Exportar como imagem.</source>
         <translation>Esportare come immagine.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2665"/>
+        <location filename="../src/HelpPanel.cpp" line="2672"/>
         <source>O botão de exportar, no canto de cima, salva a lousa como imagem: a lousa toda ou só o que está na tela, com o fundo e os cartões ou com fundo transparente, no tamanho que você escolher.</source>
         <translation>Il pulsante di esportazione, nell&apos;angolo in alto, salva la board come immagine: tutta la board o solo quello che c&apos;è sullo schermo, con lo sfondo e le schede o con sfondo trasparente, nella dimensione che scegli.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2668"/>
+        <location filename="../src/HelpPanel.cpp" line="2675"/>
         <source>O ponto de interrogação, no canto de cima, abre a lista de atalhos da Lousa a qualquer hora.</source>
         <translation>Il punto interrogativo, nell&apos;angolo in alto, apre l&apos;elenco delle scorciatoie della Board in qualsiasi momento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2683"/>
+        <location filename="../src/HelpPanel.cpp" line="2690"/>
         <source>A Mesa fica guardada em cima da janela, atrás da barra de ferramentas. Puxe a barra pra baixo e ela vem junto: um tampo com as suas notas e fotos, e a lista do que você mexeu por último. É o lugar do recado rápido, sem sair da página. Cada projeto tem a sua mesa, e tudo grava sozinho.</source>
         <translation>La Scrivania sta sopra la finestra, dietro la barra degli strumenti. Tira la barra verso il basso e arriva con lei: un piano con le tue note e foto, e l&apos;elenco delle ultime cose toccate. È il posto degli appunti veloci, senza uscire dalla pagina. Ogni progetto ha la sua scrivania, e tutto si salva da solo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2688"/>
+        <location filename="../src/HelpPanel.cpp" line="2695"/>
         <source>Puxar e guardar.</source>
         <translation>Tirare fuori e riporre.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2689"/>
+        <location filename="../src/HelpPanel.cpp" line="2696"/>
         <source>Clique num vazio da barra de ferramentas (entre os botões) e arraste pra baixo. Passou da metade da janela, pode soltar: ela fica. Antes disso, ela sobe de volta. Com o mouse na barra aparece um puxador embaixo dela, que abre com um clique ou arrastando. Dois cliques no vazio da barra e a tecla F10 fazem o mesmo.</source>
         <translation>Fai clic su uno spazio vuoto della barra degli strumenti (tra i pulsanti) e trascina verso il basso. Superata la metà della finestra puoi lasciare: resta lì. Prima di quel punto, torna su. Con il mouse sulla barra compare una maniglia sotto di essa, che si apre con un clic o trascinando. Il doppio clic sullo spazio vuoto della barra e il tasto F10 fanno lo stesso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2692"/>
+        <location filename="../src/HelpPanel.cpp" line="2699"/>
         <source>Pra fechar.</source>
         <translation>Per chiuderla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2692"/>
+        <location filename="../src/HelpPanel.cpp" line="2699"/>
         <source>Com a Mesa aberta, dê um puxão pra baixo, como naquelas gavetas que fecham sozinhas: ela solta a trava e sobe. Também vale empurrar a barra pra cima, apertar F10 ou Esc.</source>
         <translation>Con la Scrivania aperta, dai uno strattone verso il basso, come quei cassetti che si chiudono da soli: molla il fermo e sale. Va bene anche spingere la barra verso l&apos;alto, o premere F10 o Esc.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2694"/>
+        <location filename="../src/HelpPanel.cpp" line="2701"/>
         <source>Barra de pé ou escondida.</source>
         <translation>Barra verticale o nascosta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2694"/>
+        <location filename="../src/HelpPanel.cpp" line="2701"/>
         <source>Com a barra de ferramentas na lateral, ou no modo focado, a Mesa desce sozinha do topo com F10, e o puxador fica na beirada dela.</source>
         <translation>Con la barra degli strumenti di lato, o con l&apos;Editor concentrato, la Scrivania scende da sola dall&apos;alto con F10, e la maniglia sta sul suo bordo.</translation>
     </message>
@@ -15184,47 +15251,47 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Fai clic su uno dei blocchetti nell&apos;angolo per mettere una nota nuova, trascina un foglio dove vuoi, o fai doppio clic sul piano. Un clic sulla nota e stai già scrivendo; trascinandola da qualsiasi punto si sposta; l&apos;angolo in basso cambia la dimensione. Ctrl+V incolla un testo come nota.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2710"/>
+        <location filename="../src/HelpPanel.cpp" line="2717"/>
         <source>A barra da nota.</source>
         <translation>La barra della nota.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2710"/>
+        <location filename="../src/HelpPanel.cpp" line="2717"/>
         <source>Aparece quando a nota é escolhida. Muda a cor e o estilo (formato, presilha, borda e cor, os mesmos da Lousa, com a opção de usar nos próximos), guarda a nota no Pensário ou leva pra Lousa. As duas mudanças podem ser desfeitas no aviso que aparece embaixo.</source>
         <translation>Compare quando una nota è selezionata. Cambia il colore e lo stile (forma, fermo, bordo e colore, gli stessi della Board, con l&apos;opzione di usarli nelle prossime), conserva la nota nel Pensarium o la porta sulla Board. I due spostamenti si possono annullare nell&apos;avviso che compare in basso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2713"/>
+        <location filename="../src/HelpPanel.cpp" line="2720"/>
         <source>Cores suas.</source>
         <translation>Colori tuoi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2713"/>
+        <location filename="../src/HelpPanel.cpp" line="2720"/>
         <source>A paleta na barra da nota abre o seletor: qualquer cor serve, e ela aparece na nota enquanto você escolhe. Pra ter um bloquinho inteiro de outra cor, clique nele com o botão direito. As notas novas dele já nascem assim, e &quot;Restaurar padrão&quot; devolve a cor original.</source>
         <translation>La tavolozza nella barra della nota apre il selettore: va bene qualsiasi colore, e la nota lo mostra mentre scegli. Per dare un altro colore a un intero blocchetto, fai clic destro su di esso. Le sue nuove note nascono già così, e &quot;Ripristina predefinito&quot; riporta il colore originale.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2716"/>
+        <location filename="../src/HelpPanel.cpp" line="2723"/>
         <source>O alfinete.</source>
         <translation>Lo spillo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2716"/>
+        <location filename="../src/HelpPanel.cpp" line="2723"/>
         <source>Faz a nota aparecer na mesa de todos os projetos, com um pino dourado. Serve pra lista de compras, pro telefone do revisor, pra frase que você não quer esquecer.</source>
         <translation>Fa comparire la nota sulla scrivania di tutti i progetti, con uno spillo dorato. Utile per la lista della spesa, il telefono del correttore, la frase che non vuoi dimenticare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2718"/>
+        <location filename="../src/HelpPanel.cpp" line="2725"/>
         <source>Jogar fora.</source>
         <translation>Buttare via.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2718"/>
+        <location filename="../src/HelpPanel.cpp" line="2725"/>
         <source>Delete manda a nota pra lixeira da Mesa, que aparece no canto de cima quando tem alguma coisa dentro. De lá ela volta com um clique. Só &quot;Esvaziar a lixeira&quot; apaga de vez. Ctrl+Z e Ctrl+Y desfazem e refazem.</source>
         <translation>Canc manda la nota nel cestino della Scrivania, che compare nell&apos;angolo in alto quando c&apos;è qualcosa dentro. Da lì torna con un clic. Solo &quot;Svuota il cestino&quot; cancella per sempre. Ctrl+Z e Ctrl+Y annullano e ripetono.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2722"/>
+        <location filename="../src/HelpPanel.cpp" line="2729"/>
         <source>Fotos.</source>
         <translation>Foto.</translation>
     </message>
@@ -15233,7 +15300,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Il pulsante sopra i blocchetti mette un&apos;immagine sulla scrivania come foto stampata. Puoi anche trascinare il file sulla barra chiusa (la Scrivania si apre per riceverlo) o incollarla con Ctrl+V. Il doppio clic mostra la foto in grande, un clic in basso scrive la didascalia, e può essere fissata con nastro adesivo, graffetta o niente.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2732"/>
+        <location filename="../src/HelpPanel.cpp" line="2739"/>
         <source>Recentes.</source>
         <translation>Recenti.</translation>
     </message>
@@ -15242,22 +15309,22 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">L&apos;elenco a destra raccoglie, giorno per giorno, le ultime cose fatte nel progetto: marcatori, commenti, note del Pensarium, brani salvati, battute salvate a mano, ganci, promemoria, termini del glossario, schede, eventi della Timeline e post-it della Board. I filtri in alto mostrano solo marcatori, commenti o note.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2738"/>
+        <location filename="../src/HelpPanel.cpp" line="2745"/>
         <source>Clicar leva até lá.</source>
         <translation>Un clic ti porta lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2738"/>
+        <location filename="../src/HelpPanel.cpp" line="2745"/>
         <source>A Mesa sobe e o Qenna abre o lugar: o trecho no texto, a nota no Pensário, o evento na Timeline.</source>
         <translation>La Scrivania sale e Qenna apre il posto: il brano nel testo, la nota nel Pensarium, l&apos;evento nella Timeline.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2740"/>
+        <location filename="../src/HelpPanel.cpp" line="2747"/>
         <source>Arrastar vira nota.</source>
         <translation>Trascinare crea una nota.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2740"/>
+        <location filename="../src/HelpPanel.cpp" line="2747"/>
         <source>Solte um item da lista no tampo e ele vira uma nota com uma etiqueta embaixo, que diz de onde veio. Clicar na etiqueta volta pra origem.</source>
         <translation>Lascia un elemento dell&apos;elenco sul piano e diventa una nota con un&apos;etichetta sotto, che dice da dove viene. Un clic sull&apos;etichetta torna all&apos;origine.</translation>
     </message>
@@ -15270,7 +15337,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Il pulsante nel suo angolo chiude Recenti e libera spazio per altre note. Il pulsante Recenti, nello stesso angolo della scrivania, riporta la lista. Se sotto ci sono delle note, si spostano di lato e tornano al loro posto quando la richiudi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2745"/>
+        <location filename="../src/HelpPanel.cpp" line="2752"/>
         <source>O que entra na lista.</source>
         <translation>Cosa entra nell&apos;elenco.</translation>
     </message>
@@ -15279,686 +15346,686 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Quasi tutto aveva già una data, quindi l&apos;elenco arriva pieno anche in un vecchio progetto. Schede, eventi della Timeline e post-it della Board non conservavano la data: compaiono solo quelli creati da questa versione in poi. Le battute che Qenna trova da solo restano fuori.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2750"/>
+        <location filename="../src/HelpPanel.cpp" line="2757"/>
         <source>O tampo.</source>
         <translation>Il piano.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2751"/>
+        <location filename="../src/HelpPanel.cpp" line="2758"/>
         <source>O botão no canto de cima troca a mesa: madeira, a cor do tema, couro ou um dos fundos da Lousa (pontos, grade, caderno, liso, cortiça e lousa branca). &quot;Outra cor&quot; pinta o tampo da cor que você quiser. A escolha vale pra todos os projetos.</source>
         <translation>Il pulsante nell&apos;angolo in alto cambia la scrivania: legno, il colore del tema, pelle o uno degli sfondi della Board (punti, griglia, quaderno, liscio, sughero e lavagna bianca). &quot;Altro colore&quot; dipinge il piano del colore che vuoi. La scelta vale per tutti i progetti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2754"/>
+        <location filename="../src/HelpPanel.cpp" line="2761"/>
         <source>O ponto de interrogação, no canto de cima, mostra o passo a passo da Mesa a qualquer hora.</source>
         <translation>Il punto interrogativo, nell&apos;angolo in alto, mostra la guida passo passo della Scrivania in qualsiasi momento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2769"/>
+        <location filename="../src/HelpPanel.cpp" line="2776"/>
         <source>O Qenna escreve roteiro no formato da indústria: Courier, uma coluna de 60 caracteres e cada linha no lugar do seu elemento (cena, ação, personagem, diálogo...). Você digita e ele arruma. O resto do app continua igual: gavetas, Criador, Lousa, Linha do Tempo e Outline funcionam do mesmo jeito.</source>
         <translation>Qenna scrive sceneggiature nel formato dell&apos;industria: Courier, una colonna di 60 caratteri e ogni riga al posto del suo elemento (scena, azione, personaggio, dialogo...). Tu scrivi e lui sistema. Il resto dell&apos;app resta uguale: cassetti, Creatore, Board, Timeline e Outline funzionano allo stesso modo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2773"/>
+        <location filename="../src/HelpPanel.cpp" line="2780"/>
         <source>Criar um roteiro.</source>
         <translation>Creare una sceneggiatura.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2774"/>
+        <location filename="../src/HelpPanel.cpp" line="2781"/>
         <source>No Novo projeto, em &quot;É um&quot;, escolha Roteiro. O tipo é escolhido ali, na criação do projeto.</source>
         <translation>In Nuovo progetto, in &quot;È un&quot;, scegli Sceneggiatura. Il tipo si sceglie lì, quando crei il progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2775"/>
+        <location filename="../src/HelpPanel.cpp" line="2782"/>
         <source>Trazer um roteiro que já existe.</source>
         <translation>Portare una sceneggiatura che hai già.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2776"/>
+        <location filename="../src/HelpPanel.cpp" line="2783"/>
         <source>Escrevia em outro programa? Logo embaixo de Roteiro, &quot;escolher arquivo&quot; traz um arquivo Fountain (.fountain). Antes de criar, o Qenna mostra quantas cenas e personagens achou. Cada seção do arquivo vira uma sequência, cada cabeçalho vira uma cena, e quem tem duas falas ou mais vira personagem na gaveta.</source>
         <translation>Scrivevi in un altro programma? Proprio sotto Sceneggiatura, &quot;scegli file&quot; porta un file Fountain (.fountain). Prima di creare, Qenna mostra quante scene e personaggi ha trovato. Ogni sezione del file diventa una sequenza, ogni intestazione diventa una scena, e chi ha due battute o più diventa un personaggio nel cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2780"/>
+        <location filename="../src/HelpPanel.cpp" line="2787"/>
         <source>Os seis elementos.</source>
         <translation>I sei elementi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2781"/>
+        <location filename="../src/HelpPanel.cpp" line="2788"/>
         <source>Cada linha do roteiro é um destes, e o Qenna põe cada um no seu lugar da página:</source>
         <translation>Ogni riga della sceneggiatura è uno di questi, e Qenna mette ognuno al suo posto sulla pagina:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2782"/>
-        <location filename="../src/HelpPanel.cpp" line="2806"/>
-        <location filename="../src/HelpPanel.cpp" line="2818"/>
+        <location filename="../src/HelpPanel.cpp" line="2789"/>
+        <location filename="../src/HelpPanel.cpp" line="2813"/>
+        <location filename="../src/HelpPanel.cpp" line="2825"/>
         <source>Cena.</source>
         <translation>Scena.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2782"/>
+        <location filename="../src/HelpPanel.cpp" line="2789"/>
         <source>O cabeçalho que abre a cena, como &quot;INT. LANCHONETE - NOITE&quot;. Começa com INT., EXT., INT./EXT., I/E, EST., INTERNA ou EXTERNA.</source>
         <translation>L&apos;intestazione che apre la scena, come &quot;INT. TAVOLA CALDA - NOTTE&quot;. Comincia con INT., EXT., INT./EXT., I/E, EST., INTERNA o EXTERNA.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2784"/>
+        <location filename="../src/HelpPanel.cpp" line="2791"/>
         <source>Ação.</source>
         <translation>Azione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2784"/>
+        <location filename="../src/HelpPanel.cpp" line="2791"/>
         <source>O que se vê e se ouve: a descrição, de margem a margem.</source>
         <translation>Quello che si vede e si sente: la descrizione, da margine a margine.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2785"/>
+        <location filename="../src/HelpPanel.cpp" line="2792"/>
         <source>Personagem, Parênteses e Diálogo.</source>
         <translation>Personaggio, Parentetica e Dialogo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2785"/>
+        <location filename="../src/HelpPanel.cpp" line="2792"/>
         <source>O nome de quem fala, mais pro meio da página; embaixo, entre parênteses, como a fala é dita, e depois a fala, numa coluna mais estreita.</source>
         <translation>Il nome di chi parla, più verso il centro della pagina; sotto, tra parentesi, come viene detta la battuta, e poi la battuta, in una colonna più stretta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2788"/>
-        <location filename="../src/HelpPanel.cpp" line="2810"/>
+        <location filename="../src/HelpPanel.cpp" line="2795"/>
+        <location filename="../src/HelpPanel.cpp" line="2817"/>
         <source>Transição.</source>
         <translation>Transizione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2788"/>
+        <location filename="../src/HelpPanel.cpp" line="2795"/>
         <source>&quot;CORTA PARA:&quot;, &quot;FUSÃO:&quot; e afins, encostada na margem da direita.</source>
         <translation>&quot;STACCO SU:&quot;, &quot;DISSOLVENZA A:&quot; e simili, appoggiata al margine destro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2789"/>
+        <location filename="../src/HelpPanel.cpp" line="2796"/>
         <source>Cena, Personagem e Transição ficam em caixa alta sozinhos: pode digitar em minúsculas. No roteiro, o espaçamento e o alinhamento do projeto não valem, porque cada linha segue o seu elemento.</source>
         <translation>Scena, Personaggio e Transizione vanno in maiuscolo da soli: puoi scrivere in minuscolo. Nella sceneggiatura, la spaziatura e l&apos;allineamento del progetto non valgono, perché ogni riga segue il suo elemento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2792"/>
+        <location filename="../src/HelpPanel.cpp" line="2799"/>
         <source>Trocar de elemento pelo teclado.</source>
         <translation>Cambiare elemento dalla tastiera.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2793"/>
+        <location filename="../src/HelpPanel.cpp" line="2800"/>
         <source>Tab troca o elemento da linha pelo próximo da lista (Cena, Ação, Personagem, Diálogo, Parênteses, Transição), e Shift+Tab volta pro anterior.</source>
         <translation>Tab cambia l&apos;elemento della riga con il successivo della lista (Scena, Azione, Personaggio, Dialogo, Parentetica, Transizione), e Shift+Tab torna al precedente.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2795"/>
+        <location filename="../src/HelpPanel.cpp" line="2802"/>
         <source>Enter já sabe o que vem depois.</source>
         <translation>Invio sa già cosa viene dopo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2796"/>
+        <location filename="../src/HelpPanel.cpp" line="2803"/>
         <source>Depois de uma Cena vem Ação; depois de um Personagem, o Diálogo; depois do Diálogo, Ação; depois dos Parênteses, o Diálogo; depois de uma Transição, uma Cena nova. Se o Enter abriu um elemento que você não queria, outro Enter na linha vazia troca ela pra Ação.</source>
         <translation>Dopo una Scena viene Azione; dopo un Personaggio, il Dialogo; dopo il Dialogo, Azione; dopo la Parentetica, il Dialogo; dopo una Transizione, una Scena nuova. Se Invio ha aperto un elemento che non volevi, un altro Invio sulla riga vuota la cambia in Azione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2799"/>
+        <location filename="../src/HelpPanel.cpp" line="2806"/>
         <source>Parênteses.</source>
         <translation>Parentetica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2799"/>
+        <location filename="../src/HelpPanel.cpp" line="2806"/>
         <source>Digitar &quot;(&quot; no começo de uma fala vazia troca a linha pra Parênteses.</source>
         <translation>Scrivere &quot;(&quot; all&apos;inizio di una battuta vuota cambia la riga in Parentetica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2800"/>
+        <location filename="../src/HelpPanel.cpp" line="2807"/>
         <source>Em que elemento estou?</source>
         <translation>In che elemento sono?</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2801"/>
+        <location filename="../src/HelpPanel.cpp" line="2808"/>
         <source>O canto direito da faixa do título, em cima da folha, mostra o elemento da linha do cursor e, embaixo, pra onde o Enter, o Tab e o Shift+Tab levam. Com a janela estreita, fica só o nome do elemento.</source>
         <translation>L&apos;angolo destro della striscia del titolo, sopra il foglio, mostra l&apos;elemento della riga del cursore e, sotto, dove portano Invio, Tab e Shift+Tab. Con la finestra stretta, resta solo il nome dell&apos;elemento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2804"/>
+        <location filename="../src/HelpPanel.cpp" line="2811"/>
         <source>O Qenna reconhece o que você digitou.</source>
         <translation>Qenna riconosce quello che hai scritto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2805"/>
+        <location filename="../src/HelpPanel.cpp" line="2812"/>
         <source>Dá pra escrever tudo como Ação e deixar o Qenna arrumar ao sair da linha (com Enter, clique ou setas):</source>
         <translation>Puoi scrivere tutto come Azione e lasciare che Qenna sistemi quando esci dalla riga (con Invio, un clic o le frecce):</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2806"/>
+        <location filename="../src/HelpPanel.cpp" line="2813"/>
         <source>Uma linha que começa com INT., EXT. ou os outros prefixos vira cabeçalho de cena.</source>
         <translation>Una riga che comincia con INT., EXT. o gli altri prefissi diventa un&apos;intestazione di scena.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2807"/>
-        <location filename="../src/HelpPanel.cpp" line="2816"/>
+        <location filename="../src/HelpPanel.cpp" line="2814"/>
+        <location filename="../src/HelpPanel.cpp" line="2823"/>
         <source>Personagem.</source>
         <translation>Personaggio.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2807"/>
+        <location filename="../src/HelpPanel.cpp" line="2814"/>
         <source>Uma linha curta toda em maiúsculas, como &quot;CIDA&quot; ou &quot;MOTOBOY&quot;, vira o nome de quem fala. O nome de quem já falou é reconhecido mesmo se for comprido. Uma linha que termina em pontuação, como &quot;BUM!&quot;, continua sendo ação.</source>
         <translation>Una riga corta tutta in maiuscolo, come &quot;CIDA&quot; o &quot;FATTORINO&quot;, diventa il nome di chi parla. Il nome di chi ha già parlato viene riconosciuto anche se è lungo. Una riga che finisce con la punteggiatura, come &quot;BUM!&quot;, resta azione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2810"/>
+        <location filename="../src/HelpPanel.cpp" line="2817"/>
         <source>&quot;CORTA PARA:&quot; e as outras transições conhecidas, ou uma linha curta em maiúsculas que termina em dois-pontos.</source>
         <translation>&quot;STACCO SU:&quot; e le altre transizioni conosciute, o una riga corta in maiuscolo che finisce con i due punti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2813"/>
+        <location filename="../src/HelpPanel.cpp" line="2820"/>
         <source>Autocompletar.</source>
         <translation>Completamento automatico.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2814"/>
+        <location filename="../src/HelpPanel.cpp" line="2821"/>
         <source>Com o cursor no fim da linha, o Qenna oferece o resto enquanto você digita. Setas escolhem, Enter ou Tab aceitam, e Esc fecha a lista.</source>
         <translation>Con il cursore alla fine della riga, Qenna propone il resto mentre scrivi. Le frecce scelgono, Invio o Tab accettano, ed Esc chiude la lista.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2816"/>
+        <location filename="../src/HelpPanel.cpp" line="2823"/>
         <source>As primeiras letras já mostram os personagens do projeto, com o nome completo do lado, e quem já falou no documento.</source>
         <translation>Le prime lettere mostrano già i personaggi del progetto, con il nome completo accanto, e chi ha già parlato nel documento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2818"/>
+        <location filename="../src/HelpPanel.cpp" line="2825"/>
         <source>Primeiro INT. e EXT.; depois do prefixo, os locais que você já usou no roteiro inteiro, com quantas cenas cada um tem; depois do &quot; - &quot;, a hora do dia (DIA, NOITE...).</source>
         <translation>Prima INT. ed EXT.; dopo il prefisso, i luoghi che hai già usato in tutta la sceneggiatura, con quante scene ha ognuno; dopo il &quot; - &quot;, l&apos;ora del giorno (GIORNO, NOTTE...).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2821"/>
+        <location filename="../src/HelpPanel.cpp" line="2828"/>
         <source>Sequências e cenas.</source>
         <translation>Sequenze e scene.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2822"/>
+        <location filename="../src/HelpPanel.cpp" line="2829"/>
         <source>Num projeto de roteiro, a gaveta de Manuscritos fala em sequências em vez de capítulos: &quot;Nova sequência&quot; (Ctrl+Shift+N) cria uma, e &quot;Roteiro inteiro&quot; abre todas em ordem no editor. Cada cabeçalho de cena começa uma cena nova sozinho, e o nome da cena na gaveta é o próprio cabeçalho. Por isso o roteiro não usa o ---- nem o botão Nova cena: escrever um INT. ou EXT. já basta.</source>
         <translation>In un progetto di sceneggiatura, il cassetto Manoscritti parla di sequenze invece che di capitoli: &quot;Nuova sequenza&quot; (Ctrl+Shift+N) ne crea una, e &quot;Sceneggiatura intera&quot; le apre tutte in ordine nell&apos;editor. Ogni intestazione di scena comincia una scena nuova da sola, e il nome della scena nel cassetto è l&apos;intestazione stessa. Per questo la sceneggiatura non usa il ---- né il pulsante Nuova scena: basta scrivere un INT. o EXT.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2827"/>
+        <location filename="../src/HelpPanel.cpp" line="2834"/>
         <source>Páginas e minutos.</source>
         <translation>Pagine e minuti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2828"/>
+        <location filename="../src/HelpPanel.cpp" line="2835"/>
         <source>Num roteiro, o Contador já começa com as páginas na frente e as palavras do lado, e as páginas vêm com o tempo de tela (&quot;Páginas · ~12 min&quot;): uma página no formato padrão dá mais ou menos um minuto de filme. As páginas são contadas do mesmo jeito que o PDF exportado, e a conta se refaz logo depois que você para de digitar. Dá pra trocar o que aparece nos espaços do Contador como em qualquer projeto.</source>
         <translation>In una sceneggiatura, il Contatore parte con le pagine davanti e le parole accanto, e le pagine arrivano con il tempo sullo schermo (&quot;Pagine · ~12 min&quot;): una pagina nel formato standard è più o meno un minuto di film. Le pagine vengono contate come nel PDF esportato, e il conto si rifà poco dopo che smetti di scrivere. Puoi cambiare cosa appare negli spazi del Contatore come in qualsiasi progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2833"/>
+        <location filename="../src/HelpPanel.cpp" line="2840"/>
         <source>O breakdown, nas Estatísticas.</source>
         <translation>Lo spoglio, nelle Statistiche.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2834"/>
+        <location filename="../src/HelpPanel.cpp" line="2841"/>
         <source>Num roteiro, o painel de Estatísticas ganha a seção Roteiro, no topo, com um resumo (cenas, páginas e falas) e três vistas:</source>
         <translation>In una sceneggiatura, il pannello Statistiche guadagna la sezione Sceneggiatura, in alto, con un riassunto (scene, pagine e battute) e tre viste:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2836"/>
+        <location filename="../src/HelpPanel.cpp" line="2843"/>
         <source>Elenco.</source>
         <translation>Personaggi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2836"/>
+        <location filename="../src/HelpPanel.cpp" line="2843"/>
         <source>Cada personagem com o número de falas e as cenas em que fala. Clicar num nome leva pra tira de cenas com as cenas dele acesas.</source>
         <translation>Ogni personaggio con il numero di battute e le scene in cui parla. Cliccare su un nome porta alla striscia delle scene con le sue scene accese.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2838"/>
+        <location filename="../src/HelpPanel.cpp" line="2845"/>
         <source>Cenas.</source>
         <translation>Scene.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2838"/>
+        <location filename="../src/HelpPanel.cpp" line="2845"/>
         <source>A tira de produção: cada cena com o número, o cabeçalho, o tamanho em oitavos de página e quem fala nela, nas cores de praxe pra interna ou externa, de dia ou à noite. Clicar numa cena abre ela no editor.</source>
         <translation>La striscia di produzione: ogni scena con il numero, l&apos;intestazione, la lunghezza in ottavi di pagina e chi parla, nei colori consueti per interno o esterno, giorno o notte. Cliccare su una scena la apre nell&apos;editor.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2841"/>
+        <location filename="../src/HelpPanel.cpp" line="2848"/>
         <source>Locais.</source>
         <translation>Luoghi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2841"/>
+        <location filename="../src/HelpPanel.cpp" line="2848"/>
         <source>Cada local com o número de cenas, quantas de dia e quantas à noite.</source>
         <translation>Ogni luogo con il numero di scene, quante di giorno e quante di notte.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2843"/>
+        <location filename="../src/HelpPanel.cpp" line="2850"/>
         <source>Exportar.</source>
         <translation>Esportare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2844"/>
+        <location filename="../src/HelpPanel.cpp" line="2851"/>
         <source>Num roteiro, os formatos na frente são PDF, DOCX e Fountain; ODT e EPUB ficam no &quot;Mais&quot;.</source>
         <translation>In una sceneggiatura, i formati davanti sono PDF, DOCX e Fountain; ODT ed EPUB stanno in &quot;Altro&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2845"/>
+        <location filename="../src/HelpPanel.cpp" line="2852"/>
         <source>PDF e DOCX no formato da indústria.</source>
         <translation>PDF e DOCX nel formato dell&apos;industria.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2846"/>
+        <location filename="../src/HelpPanel.cpp" line="2853"/>
         <source>Courier 12, página Carta, margem larga à esquerda, página de rosto com &quot;Escrito por&quot; e número de página no canto. O nome de quem fala e o cabeçalho de cena nunca ficam sozinhos no pé da página. O contato da página de rosto vem dos dados do autor.</source>
         <translation>Courier 12, pagina Letter, margine largo a sinistra, frontespizio con &quot;Scritto da&quot; e numero di pagina nell&apos;angolo. Il nome di chi parla e l&apos;intestazione di scena non restano mai da soli in fondo alla pagina. Il contatto del frontespizio viene dai dati dell&apos;autore.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2849"/>
+        <location filename="../src/HelpPanel.cpp" line="2856"/>
         <source>Numerar as cenas.</source>
         <translation>Numera le scene.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2849"/>
+        <location filename="../src/HelpPanel.cpp" line="2856"/>
         <source>No lugar do formato de editora, a chave &quot;Numerar as cenas&quot; põe o número de cada cena nas margens, como no roteiro de filmagem, seguindo a ordem do roteiro inteiro.</source>
         <translation>Al posto del formato editoriale, l&apos;interruttore &quot;Numera le scene&quot; mette il numero di ogni scena nei margini, come nella sceneggiatura di ripresa, seguendo l&apos;ordine di tutta la sceneggiatura.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2852"/>
+        <location filename="../src/HelpPanel.cpp" line="2859"/>
         <source>Fountain.</source>
         <translation>Fountain.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2852"/>
+        <location filename="../src/HelpPanel.cpp" line="2859"/>
         <source>O roteiro em texto puro, que abre em outros programas de roteiro. Leva só o manuscrito: as gavetas ficam de fora.</source>
         <translation>La sceneggiatura in testo semplice, che si apre in altri programmi di sceneggiatura. Porta solo il manoscritto: i cassetti restano fuori.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2855"/>
+        <location filename="../src/HelpPanel.cpp" line="2862"/>
         <source>Os atalhos do roteiro também estão no tópico Atalhos de teclado.</source>
         <translation>Le scorciatoie della sceneggiatura sono anche nell&apos;argomento Scorciatoie da tastiera.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2870"/>
+        <location filename="../src/HelpPanel.cpp" line="2877"/>
         <source>O mapa do seu mundo mora dentro do Criador de Mundos, mas sem roubar a cena: no dia a dia ele é um minimapa no canto, e cresce quando você pede. São três degraus: o minimapa, a Mesa do cartógrafo e a Edição. Se o mundo for uma galáxia, o Criador muda de cara (passo 6).</source>
         <translation>La mappa del tuo mondo vive dentro il Creatore di Mondi, ma senza rubare la scena: ogni giorno è una minimappa nell&apos;angolo, e cresce quando lo chiedi. Sono tre gradini: la minimappa, il Tavolo del cartografo e la Modifica. Se il mondo è una galassia, il Creatore cambia aspetto (passo 6).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2874"/>
+        <location filename="../src/HelpPanel.cpp" line="2881"/>
         <source>Criar ou trocar o mapa.</source>
         <translation>Creare o cambiare la mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2875"/>
+        <location filename="../src/HelpPanel.cpp" line="2882"/>
         <source>O botão com o nome do mapa fica no canto de cima, à direita das abas. Clique pra trocar de mapa ou criar outro. Num mundo sem mapa, ele diz &quot;Criar mapa&quot;: uma galáxia se cria ali mesmo, e um mapa de terra abre a janela Novo mapa do Mapa. Sem mapa, a ficha de um lugar mostra &quot;ver no mapa&quot; em vez do minimapa.</source>
         <translation>Il pulsante con il nome della mappa è nell&apos;angolo in alto, a destra delle schede. Fai clic per cambiare mappa o crearne un&apos;altra. In un mondo senza mappa, dice &quot;Crea mappa&quot;: una galassia si crea lì stesso, e una mappa di terra apre la finestra Nuova mappa della Mappa. Senza mappa, la scheda di un luogo mostra &quot;vedi sulla mappa&quot; al posto della minimappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2879"/>
+        <location filename="../src/HelpPanel.cpp" line="2886"/>
         <source>O minimapa.</source>
         <translation>La minimappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2880"/>
+        <location filename="../src/HelpPanel.cpp" line="2887"/>
         <source>Fica embaixo da lista, na coluna da esquerda, e acompanha a ficha aberta: mostra onde fica o lugar, de onde vem o personagem ou onde o evento aconteceu (o título muda com isso). Embaixo dele, o nome do lugar e a frase dele no ano escolhido, como &quot;governado por Ilyra Valdren&quot;. Clique num território pra o mapa voar até ele.</source>
         <translation>Sta sotto la lista, nella colonna di sinistra, e segue la scheda aperta: mostra dove si trova il luogo, da dove viene il personaggio o dove è avvenuto l&apos;evento (il titolo cambia di conseguenza). Sotto, il nome del luogo e la sua frase nell&apos;anno scelto, come &quot;governato da Ilyra Valdren&quot;. Fai clic su un territorio perché la mappa voli fino a lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2884"/>
+        <location filename="../src/HelpPanel.cpp" line="2891"/>
         <source>Os botões do cabeçalho.</source>
         <translation>I pulsanti dell&apos;intestazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2884"/>
+        <location filename="../src/HelpPanel.cpp" line="2891"/>
         <source>O olho escolhe a vista do mapa (Completo, Atlas, Tinta e as outras de arte) só pro Criador, sem mudar a do Mapa grande. A seta leva o minimapa pro canto de cima ou de volta pra baixo da lista. Expandir e Edição são os próximos degraus.</source>
         <translation>L&apos;occhio sceglie la vista della mappa (Completa, Atlante, Inchiostro e le altre artistiche) solo per il Creatore, senza cambiare quella della Mappa grande. La freccia porta la minimappa nell&apos;angolo in alto o di nuovo sotto la lista. Espandi e Modifica sono i gradini successivi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2887"/>
+        <location filename="../src/HelpPanel.cpp" line="2894"/>
         <source>O tamanho.</source>
         <translation>La dimensione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2887"/>
+        <location filename="../src/HelpPanel.cpp" line="2894"/>
         <source>Arraste o canto do minimapa pra mudar a largura e a altura juntas. Dois cliques voltam ao tamanho padrão.</source>
         <translation>Trascina l&apos;angolo della minimappa per cambiare insieme larghezza e altezza. Un doppio clic torna alla dimensione predefinita.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2889"/>
+        <location filename="../src/HelpPanel.cpp" line="2896"/>
         <source>A bússola.</source>
         <translation>La bussola.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2889"/>
+        <location filename="../src/HelpPanel.cpp" line="2896"/>
         <source>A rosa dos ventos gira junto com o mapa, pra você saber de relance o que fica ao norte. Arraste em volta dela pra girar o mapa, e um clique devolve o norte pra cima.</source>
         <translation>La rosa dei venti gira insieme alla mappa, così sai a colpo d&apos;occhio cosa c&apos;è a nord. Trascina intorno a lei per ruotare la mappa, e un clic rimette il nord in alto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2892"/>
+        <location filename="../src/HelpPanel.cpp" line="2899"/>
         <source>A Mesa do cartógrafo.</source>
         <translation>Il Tavolo del cartografo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2893"/>
+        <location filename="../src/HelpPanel.cpp" line="2900"/>
         <source>Expandir (ou a aba Mapa) transforma o Criador numa mesa de cartógrafo: o mapa grande ocupa a janela, a lista flutua por cima dele (a setinha recolhe e mostra) e a ficha fica encaixada à direita, com a faixa, o artigo em cima e os campos embaixo. A divisória entre artigo e campos se arrasta, e dois cliques voltam ao tamanho padrão.</source>
         <translation>Espandi (o la scheda Mappa) trasforma il Creatore in un tavolo da cartografo: la mappa grande occupa la finestra, la lista galleggia sopra (la freccetta la chiude e la riapre) e la scheda resta agganciata a destra, con la fascia, l&apos;articolo in alto e i campi in basso. Il divisore tra articolo e campi si trascina, e un doppio clic torna alla dimensione predefinita.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2897"/>
+        <location filename="../src/HelpPanel.cpp" line="2904"/>
         <source>A barra em cima do mapa tem Explorar, Terreno, Territórios, Construções e Nomes. Com Explorar, clicar num território abre a ficha dele ao lado. As outras abrem o Mapa grande já com aquela ferramenta na mão. Embaixo, &quot;Voltar ao minimapa&quot;, Edição e Vista.</source>
         <translation>La barra sopra la mappa ha Esplora, Terreno, Territori, Costruzioni e Nomi. Con Esplora, cliccare un territorio apre la sua scheda accanto. Gli altri aprono la Mappa grande già con quello strumento in mano. In basso, &quot;Torna alla minimappa&quot;, Modifica e Vista.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2900"/>
+        <location filename="../src/HelpPanel.cpp" line="2907"/>
         <source>Pintar.</source>
         <translation>Dipingi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2900"/>
+        <location filename="../src/HelpPanel.cpp" line="2907"/>
         <source>A gota, no cabeçalho do minimapa e embaixo do mapa na Mesa, pinta cada território com a cor de um dado da ficha dele: Controle, Religião oficial, Povos, Idiomas ou um dos seus sistemas. O controle e os sistemas seguem a régua do ano: arraste pra 310 e as Marcas de Cinza ficam com a cor do Clã Korr. Dois valores no mesmo lugar viram listras, e um lugar sem o dado fica apagado.</source>
         <translation>La goccia, nell&apos;intestazione della minimappa e sotto la mappa sul Tavolo del cartografo, dipinge ogni territorio con il colore di un dato della sua scheda: Controllo, Religione ufficiale, Popoli, Lingue o uno dei tuoi sistemi. Il controllo e i sistemi seguono il righello dell&apos;anno: trascinalo al 310 e le Ashen Marches prendono il colore del Clan Korr. Due valori nello stesso luogo diventano strisce, e un luogo senza il dato resta spento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2904"/>
+        <location filename="../src/HelpPanel.cpp" line="2911"/>
         <source>Na Mesa, a legenda diz de quem é cada cor e em quantos territórios ela aparece. Passe o mouse numa linha pra destacar só aquela cor, e clique pra abrir a ficha. O ×, o Esc ou &quot;Nada, só o mapa&quot; param de pintar. A escolha fica guardada em cada projeto.</source>
         <translation>Sul Tavolo, la legenda dice di chi è ogni colore e in quanti territori compare. Passa il mouse su una riga per evidenziare solo quel colore, e fai clic per aprire la scheda. La ×, Esc o &quot;Niente, solo la mappa&quot; smettono di dipingere. La scelta resta salvata in ogni progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2907"/>
+        <location filename="../src/HelpPanel.cpp" line="2914"/>
         <source>O mapa que acende sozinho.</source>
         <translation>La mappa che si accende da sola.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2907"/>
+        <location filename="../src/HelpPanel.cpp" line="2914"/>
         <source>Abra a ficha de um sistema ou de uma religião e o mapa mostra onde ela vale, sem você escolher nada. Nos sistemas, os lugares que ficam dentro de um lugar onde ele vale aparecem mais claros.</source>
         <translation>Apri la scheda di un sistema o di una religione e la mappa mostra dove vale, senza che tu scelga nulla. Nei sistemi, i luoghi che stanno dentro un luogo in cui vale appaiono più chiari.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2911"/>
+        <location filename="../src/HelpPanel.cpp" line="2918"/>
         <source>Edição.</source>
         <translation>Modifica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2912"/>
+        <location filename="../src/HelpPanel.cpp" line="2919"/>
         <source>O lápis de Edição, no minimapa ou na Mesa, abre o Mapa na janela dele, com todas as ferramentas de pintar terreno, desenhar territórios, construir e exportar. É lá que o mapa se edita. Ao voltar pro Criador, ele já mostra o que mudou. O tópico Mapa, nesta mesma lista, explica cada ferramenta.</source>
         <translation>La matita di Modifica, sulla minimappa o sul Tavolo, apre la Mappa nella sua finestra, con tutti gli strumenti per dipingere il terreno, disegnare territori, costruire ed esportare. È lì che si modifica la mappa. Tornando al Creatore, mostra già cosa è cambiato. L&apos;argomento Mappa, in questa stessa lista, spiega ogni strumento.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2916"/>
+        <location filename="../src/HelpPanel.cpp" line="2923"/>
         <source>Territórios e lugares.</source>
         <translation>Territori e luoghi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2917"/>
+        <location filename="../src/HelpPanel.cpp" line="2924"/>
         <source>Cada território do mapa pode ser ligado a um Lugar do Criador. Ligado, clicar nele abre a ficha, e a ficha mostra ele no minimapa.</source>
         <translation>Ogni territorio della mappa può essere collegato a un Luogo del Creatore. Una volta collegato, cliccarlo apre la scheda, e la scheda lo mostra sulla minimappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2920"/>
+        <location filename="../src/HelpPanel.cpp" line="2927"/>
         <source>Quando o mundo é uma galáxia.</source>
         <translation>Quando il mondo è una galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2921"/>
+        <location filename="../src/HelpPanel.cpp" line="2928"/>
         <source>Com um mapa galáctico ativo, os Lugares viram uma árvore: territórios, e dentro deles os mundos que fazem parte da história. Lugares do projeto que não estão em nenhum astro ficam em &quot;Fora da galáxia&quot;. No alto da ficha, a faixa mostra a galáxia, o sistema (a estrela e os mundos em fila) ou o mundo girando.</source>
         <translation>Con una mappa galattica attiva, i Luoghi diventano un albero: territori, e dentro di loro i mondi che fanno parte della storia. I luoghi del progetto che non stanno su nessun astro finiscono in &quot;Fuori dalla galassia&quot;. In cima alla scheda, la fascia mostra la galassia, il sistema (la stella e i mondi in fila) o il mondo che gira.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2925"/>
+        <location filename="../src/HelpPanel.cpp" line="2932"/>
         <source>Ver de perto.</source>
         <translation>Vedi da vicino.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2925"/>
+        <location filename="../src/HelpPanel.cpp" line="2932"/>
         <source>Num mundo, &quot;Ver de perto&quot; (ou a roda do mouse na faixa, ou puxar a borda dela) abre a faixa até a janela inteira, com o planeta no centro. Arraste pra girar e inclinar, a roda aproxima, Shift + arrastar anda, e Esc ou Afastar volta. A fileira embaixo leva aos vizinhos, e a Página do lado mostra o artigo e a ficha. &quot;Abrir mundos sempre de perto&quot; faz isso virar o padrão.</source>
         <translation>Su un mondo, &quot;Vedi da vicino&quot; (o la rotella del mouse sulla fascia, o tirarne il bordo) apre la fascia su tutta la finestra, con il pianeta al centro. Trascina per ruotare e inclinare, la rotella avvicina, Shift + trascinare sposta, ed Esc o Allontana torna indietro. La fila in basso porta ai vicini, e la Pagina di lato mostra l&apos;articolo e la scheda. &quot;Apri sempre i mondi da vicino&quot; lo rende il comportamento predefinito.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2930"/>
+        <location filename="../src/HelpPanel.cpp" line="2937"/>
         <source>As ferramentas de perto.</source>
         <translation>Gli strumenti da vicino.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2930"/>
+        <location filename="../src/HelpPanel.cpp" line="2937"/>
         <source>A barra da esquerda tem Aparência (tipo, anéis e &quot;Outra cara&quot;, que redesenha continentes e nuvens), Luas (&quot;+ Lua&quot;; arraste a lua pra mudar a órbita), Construções (escolha e clique na órbita), Lugares (&quot;+ Lugar no mundo&quot;; arraste o alfinete) e Ficha técnica (os números do mundo em volta dele). Num sistema, Estrela e Planetas: arraste um planeta pra trocar a ordem das órbitas. Ctrl + Z desfaz.</source>
         <translation>La barra di sinistra ha Aspetto (tipo, anelli e &quot;Nuovo aspetto&quot;, che ridisegna continenti e nuvole), Lune (&quot;+ Luna&quot;; trascina la luna per cambiarne l&apos;orbita), Costruzioni (scegli e clicca sull&apos;orbita), Luoghi (&quot;+ Luogo sul mondo&quot;; trascina lo spillo) e Scheda tecnica (i numeri del mondo intorno a lui). In un sistema, Stella e Pianeti: trascina un pianeta per cambiare l&apos;ordine delle orbite. Ctrl + Z annulla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2936"/>
+        <location filename="../src/HelpPanel.cpp" line="2943"/>
         <source>A aba Galáxia.</source>
         <translation>La scheda Galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2936"/>
+        <location filename="../src/HelpPanel.cpp" line="2943"/>
         <source>Mostra o Mapa Galáctico inteiro, embutido no Criador: girar, aproximar, entrar nos sistemas e ligar o tráfego, sem sair da janela.</source>
         <translation>Mostra l&apos;intera Mappa Galattica, dentro il Creatore: ruotare, avvicinare, entrare nei sistemi e accendere il traffico, senza uscire dalla finestra.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2940"/>
+        <location filename="../src/HelpPanel.cpp" line="2947"/>
         <source>Pintar territórios e proclamar mundos.</source>
         <translation>Dipingere territori e proclamare mondi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2941"/>
+        <location filename="../src/HelpPanel.cpp" line="2948"/>
         <source>&quot;Novo território&quot; cria o território e já entrega o pincel: pinte na galáxia, e os sistemas que ficam dentro da mancha entram nele. Pintar por cima de outro território tira dele. O pincel também aparece na faixa, na ficha do território, na linha dele na árvore e no clique com o botão direito.</source>
         <translation>&quot;Nuovo territorio&quot; crea il territorio e ti mette subito in mano il pennello: dipingi sulla galassia, e i sistemi che restano dentro la macchia ci entrano. Dipingere sopra un altro territorio li toglie a quello. Il pennello compare anche sulla fascia, nella scheda del territorio, nella sua riga dell&apos;albero e nel clic destro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2944"/>
+        <location filename="../src/HelpPanel.cpp" line="2951"/>
         <source>A galáxia vem cheia, mas nem todo mundo dela precisa fazer parte da sua história. Quando um território abraça sistemas novos, abre a janela de escolher mundos: clique nos que fazem parte da história e confirme. Isso é proclamar. Só os proclamados viram ficha e aparecem na árvore. Os outros continuam lá, dentro do território, e aparecem desfocados na faixa: &quot;Está no mapa, mas não na sua história.&quot; A ficha deles tem &quot;Proclamar&quot; pra trazer depois.</source>
         <translation>La galassia arriva piena, ma non tutti i suoi mondi devono far parte della tua storia. Quando un territorio abbraccia nuovi sistemi, si apre la finestra per scegliere i mondi: clicca quelli che fanno parte della storia e conferma. Questo è proclamare. Solo i proclamati diventano schede e compaiono nell&apos;albero. Gli altri restano lì, dentro il territorio, e appaiono sfocati sulla fascia: &quot;È sulla mappa, ma non nella tua storia.&quot; La loro scheda ha &quot;Proclama&quot; per portarli dentro più tardi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2949"/>
+        <location filename="../src/HelpPanel.cpp" line="2956"/>
         <source>Escolher mundos e Perguntar a cada pincelada.</source>
         <translation>Scegli mondi e Chiedi a ogni pennellata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2949"/>
+        <location filename="../src/HelpPanel.cpp" line="2956"/>
         <source>&quot;Escolher mundos&quot; abre a janela de novo a qualquer hora. Com &quot;Perguntar a cada pincelada&quot; desligado, o Criador não interrompe: só junta os sistemas novos num aviso pra você escolher depois.</source>
         <translation>&quot;Scegli mondi&quot; riapre la finestra in qualsiasi momento. Con &quot;Chiedi a ogni pennellata&quot; disattivato, il Creatore non interrompe: raccoglie solo i nuovi sistemi in un avviso perché tu scelga dopo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2953"/>
+        <location filename="../src/HelpPanel.cpp" line="2960"/>
         <source>Tirar da história.</source>
         <translation>Togli dalla storia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2953"/>
+        <location filename="../src/HelpPanel.cpp" line="2960"/>
         <source>Tira um mundo da história sem perder nada: o que você escreveu na ficha continua no projeto.</source>
         <translation>Toglie un mondo dalla storia senza perdere nulla: quello che hai scritto nella scheda resta nel progetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2969"/>
+        <location filename="../src/HelpPanel.cpp" line="2976"/>
         <source>Sistemas são as regras do seu mundo: como a magia funciona e quanto custa, quem herda o trono, o que vale como moeda, até onde vai a tecnologia, o que a fé exige. Eles moram no Criador de Mundos, no tipo Sistemas da coluna da esquerda, e cada um tem uma ficha e uma coluna de regras.</source>
         <translation>I sistemi sono le regole del tuo mondo: come funziona la magia e quanto costa, chi eredita il trono, cosa vale come moneta, fin dove arriva la tecnologia, cosa esige la fede. Vivono nel Creatore di Mondi, nel tipo Sistemi della colonna di sinistra, e ognuno ha una scheda e una colonna di regole.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2974"/>
+        <location filename="../src/HelpPanel.cpp" line="2981"/>
         <source>Criar um sistema.</source>
         <translation>Creare un sistema.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2975"/>
+        <location filename="../src/HelpPanel.cpp" line="2982"/>
         <source>Em Sistemas, clique em &quot;+ Novo&quot;. Dê um nome e escolha a área. São doze: Magia, Política, Religião, Sociedade, Economia, Militar, Tecnologia, Cosmologia, Organização/Facção, Linhagem, Mitologia e Outro. A área decide o espectro e o modelo de regras.</source>
         <translation>In Sistemi, fai clic su &quot;+ Nuovo&quot;. Dagli un nome e scegli l&apos;area. Sono dodici: Magia, Politica, Religione, Società, Economia, Militare, Tecnologia, Cosmologia, Organizzazione/Fazione, Stirpe, Mitologia e Altro. L&apos;area decide lo spettro e il modello di regole.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2979"/>
+        <location filename="../src/HelpPanel.cpp" line="2986"/>
         <source>Com &quot;Começar com o modelo&quot; marcado, o sistema já nasce com seções e regras prontas, cada uma com perguntas pra guiar (de onde vem o poder? quem pode usar? o que custa?). As perguntas aparecem dentro de cada regra vazia e somem quando você escreve. O modelo aparece do lado antes de você criar. Tudo dá pra renomear, mover ou apagar depois.</source>
         <translation>Con &quot;Inizia con il modello&quot; selezionato, il sistema nasce già con sezioni e regole pronte, ognuna con domande per guidarti (da dove viene il potere? chi può usarlo? quanto costa?). Le domande compaiono dentro ogni regola vuota e spariscono quando scrivi. Il modello compare di lato prima di creare. Tutto si può rinominare, spostare o eliminare dopo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2983"/>
+        <location filename="../src/HelpPanel.cpp" line="2990"/>
         <source>Religiões continuam no tipo Religiões. Um sistema da área Religião descreve as regras da fé: o clero, o dogma, as punições.</source>
         <translation>Le religioni restano nel tipo Religioni. Un sistema dell&apos;area Religione descrive le regole della fede: il clero, il dogma, le punizioni.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2986"/>
+        <location filename="../src/HelpPanel.cpp" line="2993"/>
         <source>Área e espectro.</source>
         <translation>Area e spettro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2987"/>
+        <location filename="../src/HelpPanel.cpp" line="2994"/>
         <source>No alto da ficha, a área do sistema. Clique nela pra trocar: trocar a área não mexe nas regras que você já escreveu.</source>
         <translation>In cima alla scheda, l&apos;area del sistema. Cliccaci per cambiarla: cambiare area non tocca le regole che hai già scritto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2990"/>
+        <location filename="../src/HelpPanel.cpp" line="2997"/>
         <source>Embaixo, o espectro da área, com pontos de um extremo ao outro (na Magia, de Soft a Hard; na Política, de Anarquia a Totalitarismo). Escolha onde o seu sistema fica. A ficha explica o ponto escolhido e mostra o que ele favorece e o que ele exige na história, três de cada. &quot;Ver os 10 de cada&quot; mostra a lista inteira.</source>
         <translation>Sotto, lo spettro dell&apos;area, con punti da un estremo all&apos;altro (nella Magia, da Soft a Hard; nella Politica, da Anarchia a Totalitarismo). Scegli dove si colloca il tuo sistema. La scheda spiega il punto scelto e mostra cosa favorisce e cosa richiede nella storia, tre per ciascuno. &quot;Vedi tutti i 10 di ciascuno&quot; mostra l&apos;elenco completo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2994"/>
+        <location filename="../src/HelpPanel.cpp" line="3001"/>
         <source>No mundo e nas pessoas.</source>
         <translation>Nel mondo e tra le persone.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2995"/>
+        <location filename="../src/HelpPanel.cpp" line="3002"/>
         <source>Os campos ligam o sistema ao resto do mundo:</source>
         <translation>I campi collegano il sistema al resto del mondo:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2996"/>
+        <location filename="../src/HelpPanel.cpp" line="3003"/>
         <source>Surge em e Deixa de valer.</source>
         <translation>Nasce nel e Smette di valere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2996"/>
+        <location filename="../src/HelpPanel.cpp" line="3003"/>
         <source>Os anos em que o sistema começa e termina. Fora desse período, ele aparece tracejado no Perfil do mundo.</source>
         <translation>Gli anni in cui il sistema inizia e finisce. Fuori da quel periodo, compare tratteggiato nel Profilo del mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2998"/>
+        <location filename="../src/HelpPanel.cpp" line="3005"/>
         <source>Vale em.</source>
         <translation>Vale in.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2998"/>
+        <location filename="../src/HelpPanel.cpp" line="3005"/>
         <source>Os lugares onde ele vale. Vazio quer dizer o mundo todo.</source>
         <translation>I luoghi dove vale. Vuoto vuol dire tutto il mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2999"/>
+        <location filename="../src/HelpPanel.cpp" line="3006"/>
         <source>Pela ficha do lugar.</source>
         <translation>Dalla scheda del luogo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2999"/>
+        <location filename="../src/HelpPanel.cpp" line="3006"/>
         <source>Todo lugar tem uma seção Sistemas, com os que valem ali, separados por área, os que vêm do lugar de cima e os que valem no mundo todo. Clique num deles pra ler as regras. &quot;+ ligar sistema&quot; liga um que já existe ou cria outro na hora, e o × desliga.</source>
         <translation>Ogni luogo ha una sezione Sistemi con quelli che valgono lì, divisi per area, quelli che vengono dal luogo superiore e quelli che valgono in tutto il mondo. Fai clic su uno per leggerne le regole. &quot;+ collega sistema&quot; ne collega uno esistente o ne crea un altro al volo, e la × lo scollega.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3002"/>
+        <location filename="../src/HelpPanel.cpp" line="3009"/>
         <source>Quem pode.</source>
         <translation>Chi può.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3002"/>
+        <location filename="../src/HelpPanel.cpp" line="3009"/>
         <source>As espécies que podem usar. Se alguém de outra espécie usar, a Coerência avisa.</source>
         <translation>Le specie che possono usarlo. Se qualcuno di un&apos;altra specie lo usa, la Coerenza avvisa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3003"/>
+        <location filename="../src/HelpPanel.cpp" line="3010"/>
         <source>Depende de.</source>
         <translation>Dipende da.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3003"/>
+        <location filename="../src/HelpPanel.cpp" line="3010"/>
         <source>Outros sistemas em que ele se apoia.</source>
         <translation>Altri sistemi su cui si appoggia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3004"/>
+        <location filename="../src/HelpPanel.cpp" line="3011"/>
         <source>Quem usa, Quem controla e Fé ligada.</source>
         <translation>Chi lo usa, Chi controlla e Fede collegata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3004"/>
+        <location filename="../src/HelpPanel.cpp" line="3011"/>
         <source>Os personagens que usam o sistema (o nome do campo muda com a área: Praticantes, Herdeiros, Clero...), as facções que controlam e a religião ligada a ele.</source>
         <translation>I personaggi che usano il sistema (il nome del campo cambia con l&apos;area: Praticanti, Eredi, Clero...), le fazioni che lo controllano e la religione collegata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3007"/>
+        <location filename="../src/HelpPanel.cpp" line="3014"/>
         <source>O cabeçalho resume tudo no ano escolhido: onde vale, há quanto tempo e quantas pessoas usam.</source>
         <translation>L&apos;intestazione riassume tutto nell&apos;anno scelto: dove vale, da quanto tempo e quante persone lo usano.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3009"/>
+        <location filename="../src/HelpPanel.cpp" line="3016"/>
         <source>As regras.</source>
         <translation>Le regole.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3010"/>
+        <location filename="../src/HelpPanel.cpp" line="3017"/>
         <source>A coluna da direita, em Regras, é o código do sistema, organizado como uma lei: seções numeradas em romano (I, II, III), regras em artigos (Art. 1, Art. 2) e sub-regras (1.1, 1.2). A numeração segue sozinha.</source>
         <translation>La colonna di destra, in Regole, è il codice del sistema, organizzato come una legge: sezioni numerate in numeri romani (I, II, III), regole in articoli (Art. 1, Art. 2) e sottoregole (1.1, 1.2). La numerazione va da sola.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3012"/>
+        <location filename="../src/HelpPanel.cpp" line="3019"/>
         <source>Clique no título ou no texto de uma regra e escreva ali mesmo.</source>
         <translation>Fai clic sul titolo o sul testo di una regola e scrivi lì stesso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3013"/>
+        <location filename="../src/HelpPanel.cpp" line="3020"/>
         <source>Criar.</source>
         <translation>Creare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3013"/>
+        <location filename="../src/HelpPanel.cpp" line="3020"/>
         <source>&quot;+ Regra&quot; e &quot;+ Seção&quot;, no fim da coluna. Com o mouse em cima de uma regra aparecem os atalhos dela: &quot;+ abaixo&quot; cria uma regra logo depois, e &quot;+ dentro&quot; cria uma sub-regra.</source>
         <translation>&quot;+ Regola&quot; e &quot;+ Sezione&quot;, in fondo alla colonna. Con il mouse sopra una regola compaiono le sue scorciatoie: &quot;+ sotto&quot; crea una regola subito dopo, e &quot;+ dentro&quot; crea una sottoregola.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3015"/>
+        <location filename="../src/HelpPanel.cpp" line="3022"/>
         <source>Mover e apagar.</source>
         <translation>Spostare ed eliminare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3015"/>
+        <location filename="../src/HelpPanel.cpp" line="3022"/>
         <source>Subir e Descer mudam a ordem. Apagar manda a regra (ou a seção, com as regras dela) pra lixeira, com um &quot;Desfazer&quot; na hora.</source>
         <translation>Sposta su e Sposta giù cambiano l&apos;ordine. Elimina manda la regola (o la sezione, con le sue regole) nel cestino, con un &quot;Annulla&quot; subito.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3017"/>
+        <location filename="../src/HelpPanel.cpp" line="3024"/>
         <source>Uma regra pode ser segredo: a exceção que só a Ordem conhece, por exemplo. Ela aparece hachurada e some no modo &quot;Como o leitor vê&quot; e na bíblia exportada.</source>
         <translation>Una regola può essere segreta: l&apos;eccezione che conosce solo l&apos;Ordine, per esempio. Compare tratteggiata e sparisce nella modalità &quot;Come lo vede il lettore&quot; e nella bibbia esportata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3019"/>
+        <location filename="../src/HelpPanel.cpp" line="3026"/>
         <source>A chave no topo da coluna troca entre Regras e Artigos: o sistema também tem artigos livres, como qualquer ficha.</source>
         <translation>L&apos;interruttore in cima alla colonna passa da Regole ad Articoli: il sistema ha anche articoli liberi, come qualsiasi scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3022"/>
+        <location filename="../src/HelpPanel.cpp" line="3029"/>
         <source>No manuscrito.</source>
         <translation>Nel manoscritto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3023"/>
+        <location filename="../src/HelpPanel.cpp" line="3030"/>
         <source>Uma regra pode mostrar onde ela aparece no livro. No editor, selecione um trecho e escolha &quot;Salvar como menção ao sistema&quot;: dá pra ligar ao sistema todo ou a uma regra. Embaixo da regra aparece &quot;1 trecho no manuscrito&quot;, e a ficha junta todos na seção No manuscrito.</source>
         <translation>Una regola può mostrare dove compare nel libro. Nell&apos;editor, seleziona un passaggio e scegli &quot;Salva come menzione del sistema&quot;: puoi collegarlo a tutto il sistema o a una regola. Sotto la regola compare &quot;1 passaggio nel manoscritto&quot;, e la scheda li riunisce tutti nella sezione Nel manoscritto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3027"/>
+        <location filename="../src/HelpPanel.cpp" line="3034"/>
         <source>O Perfil do mundo.</source>
         <translation>Il Profilo del mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3028"/>
+        <location filename="../src/HelpPanel.cpp" line="3035"/>
         <source>A aba Perfil do mundo mostra as doze áreas, uma por linha, cada uma com o seu espectro. Cada sistema seu é um ponto no lugar dele. Assim dá pra ver de longe o tipo de mundo que você está criando: magia suave, economia liberal, tecnologia medieval. Áreas sem sistema têm um &quot;+ criar&quot; pra começar.</source>
         <translation>La scheda Profilo del mondo mostra le dodici aree, una per riga, ognuna con il suo spettro. Ogni tuo sistema è un punto al suo posto. Così si vede da lontano che tipo di mondo stai creando: magia morbida, economia liberale, tecnologia medievale. Le aree senza sistema hanno un &quot;+ crea&quot; per iniziare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3032"/>
+        <location filename="../src/HelpPanel.cpp" line="3039"/>
         <source>O ponto fica tracejado quando o sistema ainda não existe ou já deixou de valer no ano escolhido na régua.</source>
         <translation>Il punto diventa tratteggiato quando il sistema non esiste ancora o ha già smesso di valere nell&apos;anno scelto sul righello.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3034"/>
+        <location filename="../src/HelpPanel.cpp" line="3041"/>
         <source>Os sistemas ficam no arquivo construtor.json, o mesmo do Construtor antigo. Quem tinha sistemas criados nas versões anteriores encontra tudo aqui.</source>
         <translation>I sistemi stanno nel file construtor.json, lo stesso del vecchio Costruttore. Chi aveva sistemi creati nelle versioni precedenti li ritrova tutti qui.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3050"/>
+        <location filename="../src/HelpPanel.cpp" line="3057"/>
         <source>As abas no alto do Criador de Mundos mostram o mesmo mundo de outros jeitos. Ninguém preenche essas vistas: elas se montam sozinhas com o que já está nas fichas, e todas seguem o ano escolhido na régua.</source>
         <translation>Le schede in cima al Creatore di Mondi mostrano lo stesso mondo in altri modi. Nessuno compila queste viste: si costruiscono da sole con quello che c&apos;è già nelle schede, e seguono tutte l&apos;anno scelto sul righello.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3053"/>
+        <location filename="../src/HelpPanel.cpp" line="3060"/>
         <source>Família.</source>
         <translation>Famiglia.</translation>
     </message>
@@ -15967,17 +16034,17 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">L&apos;albero genealogico, costruito con i legami di famiglia che hai creato nelle schede del cassetto (padre, madre, figlio, coniuge). Parte dal personaggio aperto. Fai clic su chiunque per aprire la sua scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3058"/>
+        <location filename="../src/HelpPanel.cpp" line="3065"/>
         <source>O ano muda a árvore.</source>
         <translation>L&apos;anno cambia l&apos;albero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3058"/>
+        <location filename="../src/HelpPanel.cpp" line="3065"/>
         <source>Quem já tinha morrido no ano escolhido aparece apagado, e quem ainda não tinha nascido aparece com a borda tracejada.</source>
         <translation>Chi era già morto nell&apos;anno scelto appare sbiadito, e chi non era ancora nato appare con il bordo tratteggiato.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3060"/>
+        <location filename="../src/HelpPanel.cpp" line="3067"/>
         <source>O ponto de interrogação.</source>
         <translation>Il punto interrogativo.</translation>
     </message>
@@ -15990,307 +16057,307 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Se nessuno ha ancora una famiglia, la scheda spiega dove creare i legami: nella scheda del personaggio, nel cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3067"/>
+        <location filename="../src/HelpPanel.cpp" line="3074"/>
         <source>Facções.</source>
         <translation>Fazioni.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3068"/>
+        <location filename="../src/HelpPanel.cpp" line="3075"/>
         <source>Uma teia com as facções e as relações entre elas no ano escolhido: guerra, aliança, vassalagem, comércio, hostilidade e trégua, cada uma com sua cor. Arraste o ano e a teia muda: uma guerra que acabou some, uma aliança que ainda não começou não aparece. Clique numa facção pra abrir a ficha.</source>
         <translation>Una rete con le fazioni e le relazioni tra loro nell&apos;anno scelto: guerra, alleanza, vassallaggio, commercio, ostilità e tregua, ognuna con il suo colore. Trascina l&apos;anno e la rete cambia: una guerra finita sparisce, un&apos;alleanza non ancora cominciata non compare. Fai clic su una fazione per aprire la sua scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3072"/>
+        <location filename="../src/HelpPanel.cpp" line="3079"/>
         <source>À direita, a lista com todas as relações do mundo, com os anos de cada uma e se ela está em vigor, já acabou ou ainda não começou.</source>
         <translation>A destra, l&apos;elenco di tutte le relazioni del mondo, con gli anni di ciascuna e se è in vigore, già finita o non ancora cominciata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3074"/>
+        <location filename="../src/HelpPanel.cpp" line="3081"/>
         <source>Criar uma relação.</source>
         <translation>Creare una relazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3074"/>
+        <location filename="../src/HelpPanel.cpp" line="3081"/>
         <source>Abra a ficha de uma facção e desça até a seção Diplomacia. &quot;+ nova relação&quot; escolhe a outra facção, o tipo, um nome se quiser (&quot;Guerra das Cinzas&quot;) e os anos de começo e fim. A relação aparece nas duas facções. Na vassalagem, uma vira &quot;Vassala de&quot; e a outra &quot;Suserana de&quot;. &quot;Desfazer a relação&quot; apaga.</source>
         <translation>Apri la scheda di una fazione e scendi fino alla sezione Diplomazia. &quot;+ nuova relazione&quot; sceglie l&apos;altra fazione, il tipo, un nome se vuoi (&quot;Guerra delle Ceneri&quot;) e gli anni di inizio e fine. La relazione compare in entrambe le fazioni. Nel vassallaggio, una diventa &quot;Vassalla di&quot; e l&apos;altra &quot;Signora di&quot;. &quot;Annulla la relazione&quot; la elimina.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3081"/>
+        <location filename="../src/HelpPanel.cpp" line="3088"/>
         <source>O calendário do seu mundo, com meses, semana, luas e eras próprias. Se o mundo ainda não tem calendário, a aba oferece dois modelos pra começar: um igual ao nosso e um simples.</source>
         <translation>Il calendario del tuo mondo, con mesi, settimana, lune ed ere proprie. Se il mondo non ha ancora un calendario, la scheda offre due modelli per iniziare: uno come il nostro e uno semplice.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3084"/>
+        <location filename="../src/HelpPanel.cpp" line="3091"/>
         <source>A grade mostra um mês do ano escolhido. As setinhas trocam de mês. Os eventos com data aparecem dentro dos dias, e as bolinhas no canto marcam a lua cheia (cheia) e a lua nova (vazada) de cada lua. No alto, a era e os eventos longos que estão acontecendo.</source>
         <translation>La griglia mostra un mese dell&apos;anno scelto. Le frecce cambiano mese. Gli eventi con data compaiono dentro i giorni, e i pallini nell&apos;angolo segnano la luna piena (pieno) e la luna nuova (vuoto) di ogni luna. In alto, l&apos;era e gli eventi lunghi in corso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3087"/>
+        <location filename="../src/HelpPanel.cpp" line="3094"/>
         <source>A página do dia.</source>
         <translation>La pagina del giorno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3087"/>
+        <location filename="../src/HelpPanel.cpp" line="3094"/>
         <source>Clique num dia pra abrir a página dele: a data completa, o dia da semana, a fase de cada lua, os eventos daquele dia com lugar e participantes e os eventos em curso. &quot;+ novo evento neste dia&quot; abre a janela de evento novo da Linha do Tempo, já com a data.</source>
         <translation>Fai clic su un giorno per aprirne la pagina: la data completa, il giorno della settimana, la fase di ogni luna, gli eventi di quel giorno con luogo e partecipanti e gli eventi in corso. &quot;+ nuovo evento in questo giorno&quot; apre la finestra di nuovo evento della Timeline, già con la data.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3090"/>
+        <location filename="../src/HelpPanel.cpp" line="3097"/>
         <source>Ao lado da grade.</source>
         <translation>Accanto alla griglia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3090"/>
+        <location filename="../src/HelpPanel.cpp" line="3097"/>
         <source>Os meses do ano (clique pra ir até um), os eventos daquele ano e um resumo do calendário do mundo.</source>
         <translation>I mesi dell&apos;anno (clicca per andare a uno), gli eventi di quell&apos;anno e un riassunto del calendario del mondo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3093"/>
+        <location filename="../src/HelpPanel.cpp" line="3100"/>
         <source>Editar o calendário.</source>
         <translation>Modificare il calendario.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3094"/>
+        <location filename="../src/HelpPanel.cpp" line="3101"/>
         <source>&quot;Editar calendário&quot; abre o editor do lado, e a grade vira uma prévia que muda enquanto você mexe:</source>
         <translation>&quot;Modifica calendario&quot; apre l&apos;editor di lato, e la griglia diventa un&apos;anteprima che cambia mentre lavori:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3096"/>
+        <location filename="../src/HelpPanel.cpp" line="3103"/>
         <source>Meses.</source>
         <translation>Mesi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3096"/>
+        <location filename="../src/HelpPanel.cpp" line="3103"/>
         <source>Nome e número de dias de cada um. Com o mouse em cima, as setinhas mudam a ordem e o × tira. &quot;+ mês&quot; acrescenta.</source>
         <translation>Nome e numero di giorni di ognuno. Con il mouse sopra, le frecce cambiano l&apos;ordine e la × lo toglie. &quot;+ mese&quot; ne aggiunge uno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3098"/>
+        <location filename="../src/HelpPanel.cpp" line="3105"/>
         <source>Dias fora dos meses.</source>
         <translation>Giorni fuori dai mesi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3098"/>
+        <location filename="../src/HelpPanel.cpp" line="3105"/>
         <source>Dias de festa que não pertencem a mês nenhum, no fim do ano, com o nome que você der. Eles ganham uma página própria na grade.</source>
         <translation>Giorni di festa che non appartengono a nessun mese, alla fine dell&apos;anno, con il nome che gli dai. Hanno una pagina tutta loro nella griglia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3100"/>
+        <location filename="../src/HelpPanel.cpp" line="3107"/>
         <source>Semana.</source>
         <translation>Settimana.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3100"/>
+        <location filename="../src/HelpPanel.cpp" line="3107"/>
         <source>Os nomes dos dias. &quot;+ dia&quot; acrescenta, o × tira.</source>
         <translation>I nomi dei giorni. &quot;+ giorno&quot; ne aggiunge uno, la × lo toglie.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3101"/>
+        <location filename="../src/HelpPanel.cpp" line="3108"/>
         <source>Luas.</source>
         <translation>Lune.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3101"/>
+        <location filename="../src/HelpPanel.cpp" line="3108"/>
         <source>Quantas quiser, cada uma com cor, nome, ciclo em dias e o dia da primeira lua cheia. Um mundo sem lua também vale.</source>
         <translation>Quante ne vuoi, ognuna con colore, nome, ciclo in giorni e il giorno della prima luna piena. Anche un mondo senza luna va bene.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3103"/>
+        <location filename="../src/HelpPanel.cpp" line="3110"/>
         <source>Eras.</source>
         <translation>Ere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3103"/>
+        <location filename="../src/HelpPanel.cpp" line="3110"/>
         <source>Nome, sigla e ano de começo. A contagem dos anos segue reta: a era só muda a sigla que aparece ao lado do ano.</source>
         <translation>Nome, sigla e anno di inizio. Il conteggio degli anni va avanti dritto: l&apos;era cambia solo la sigla che compare accanto all&apos;anno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3105"/>
+        <location filename="../src/HelpPanel.cpp" line="3112"/>
         <source>Começar de um modelo troca o calendário inteiro, mas as datas dos eventos ficam como estão. &quot;Pronto&quot; fecha o editor.</source>
         <translation>Partire da un modello sostituisce tutto il calendario, ma le date degli eventi restano come sono. &quot;Fatto&quot; chiude l&apos;editor.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3108"/>
+        <location filename="../src/HelpPanel.cpp" line="3115"/>
         <source>Coerência.</source>
         <translation>Coerenza.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3109"/>
+        <location filename="../src/HelpPanel.cpp" line="3116"/>
         <source>O Criador cruza as fichas, a família, os eventos e o manuscrito e avisa o que não bate. Ele só avisa: nada é travado. A aba mostra quantas coisas não batem e um cartão pra cada uma, com botões pra abrir as fichas envolvidas.</source>
         <translation>Il Creatore incrocia le schede, la famiglia, gli eventi e il manoscritto e avvisa di quello che non torna. Avvisa soltanto: niente viene bloccato. La scheda mostra quante cose non tornano e una scheda per ciascuna, con pulsanti per aprire le schede coinvolte.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3113"/>
+        <location filename="../src/HelpPanel.cpp" line="3120"/>
         <source>O que é conferido:</source>
         <translation>Cosa viene controllato:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3115"/>
+        <location filename="../src/HelpPanel.cpp" line="3122"/>
         <source>Reinado, liderança ou posse fora da vida da pessoa.</source>
         <translation>Regno, guida o possesso fuori dalla vita della persona.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3116"/>
+        <location filename="../src/HelpPanel.cpp" line="3123"/>
         <source>Pai ou mãe jovem demais, ou filho que nasce depois da morte do pai ou da mãe.</source>
         <translation>Padre o madre troppo giovane, o un figlio che nasce dopo la morte del padre o della madre.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3117"/>
+        <location filename="../src/HelpPanel.cpp" line="3124"/>
         <source>Participante de evento que ainda não tinha nascido ou já tinha morrido.</source>
         <translation>Partecipante a un evento che non era ancora nato o era già morto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3118"/>
+        <location filename="../src/HelpPanel.cpp" line="3125"/>
         <source>Lugares de dentro somando mais gente que o lugar (ou que o mundo).</source>
         <translation>Luoghi interni che sommano più gente del luogo (o del mondo).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3119"/>
+        <location filename="../src/HelpPanel.cpp" line="3126"/>
         <source>Personagem que aparece num capítulo que se passa antes de ele nascer ou depois de morrer (pelo &quot;quando se passa&quot; do capítulo).</source>
         <translation>Personaggio che compare in un capitolo ambientato prima della sua nascita o dopo la sua morte (secondo il &quot;quando si svolge&quot; del capitolo).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3121"/>
+        <location filename="../src/HelpPanel.cpp" line="3128"/>
         <source>Quem usa um sistema sem ser de um povo que pode usar, ou que morreu antes de o sistema existir.</source>
         <translation>Chi usa un sistema senza appartenere a un popolo che può usarlo, o che è morto prima che il sistema esistesse.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3122"/>
+        <location filename="../src/HelpPanel.cpp" line="3129"/>
         <source>É de propósito, ignorar.</source>
         <translation>È voluto, ignora.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3122"/>
+        <location filename="../src/HelpPanel.cpp" line="3129"/>
         <source>Às vezes não é erro: é uma lembrança, um flashback, um fantasma. Esse botão tira o aviso da lista. Os ignorados ficam contados embaixo, com &quot;mostrar de novo&quot;.</source>
         <translation>A volte non è un errore: è un ricordo, un flashback, un fantasma. Questo pulsante toglie l&apos;avviso dalla lista. Quelli ignorati restano contati in fondo, con &quot;mostra di nuovo&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3124"/>
+        <location filename="../src/HelpPanel.cpp" line="3131"/>
         <source>O mesmo aviso aparece no alto da ficha de quem está envolvido, e o número na aba conta os avisos abertos.</source>
         <translation>Lo stesso avviso compare in cima alla scheda di chi è coinvolto, e il numero sulla scheda conta gli avvisi aperti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3126"/>
+        <location filename="../src/HelpPanel.cpp" line="3133"/>
         <source>A cronologia de cada ficha.</source>
         <translation>La cronologia di ogni scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3127"/>
+        <location filename="../src/HelpPanel.cpp" line="3134"/>
         <source>Na ficha de um personagem, de um lugar ou de uma facção, a seção Cronologia lista sozinha o que aconteceu com ela: nascimento, morte, reinados, casamentos, filhos e eventos, na ordem dos anos. Um marcador mostra onde está o ano escolhido.</source>
         <translation>Nella scheda di un personaggio, di un luogo o di una fazione, la sezione Cronologia elenca da sola quello che gli è successo: nascita, morte, regni, matrimoni, figli ed eventi, in ordine di anni. Un segnaposto mostra dov&apos;è l&apos;anno scelto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3172"/>
+        <location filename="../src/HelpPanel.cpp" line="3179"/>
         <source>Esconde o trecho do leitor (veja o passo 6).</source>
         <translation>Nasconde il passaggio al lettore (vedi il passo 6).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3175"/>
+        <location filename="../src/HelpPanel.cpp" line="3182"/>
         <source>As listas da tira.</source>
         <translation>Le liste della striscia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3176"/>
+        <location filename="../src/HelpPanel.cpp" line="3183"/>
         <source>Na mesma tira ficam os botões de Marcadores, Comentários e Memórias, cada um com o número do que tem naquela ficha. Clique pra ver a lista: clicar num item leva até o trecho e faz ele piscar, e o × tira a marca. Tirar uma memória daqui só tira a marca: a memória continua no Pensário.</source>
         <translation>Nella stessa striscia ci sono i pulsanti Marcatori, Commenti e Memorie, ognuno con il numero di quelli presenti in quella scheda. Clicca per vedere la lista: cliccare un elemento porta al passaggio e lo fa lampeggiare, e la × toglie il segno. Togliere una memoria da qui toglie solo il segno: la memoria resta nel Pensarium.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3180"/>
+        <location filename="../src/HelpPanel.cpp" line="3187"/>
         <source>Menções automáticas.</source>
         <translation>Menzioni automatiche.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3181"/>
+        <location filename="../src/HelpPanel.cpp" line="3188"/>
         <source>Você não precisa ligar nada à mão: quando o nome de outra ficha aparece num artigo, ele vira um link sozinho, sublinhado. Personagens também são achados pelo primeiro nome, quando só um tem aquele nome.</source>
         <translation>Non serve collegare niente a mano: quando il nome di un&apos;altra scheda compare in un articolo, diventa da solo un link sottolineato. I personaggi vengono trovati anche dal nome di battesimo, quando solo uno ha quel nome.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3184"/>
+        <location filename="../src/HelpPanel.cpp" line="3191"/>
         <source>Pare o mouse em cima de um nome pra ver o cartão da ficha, com a situação dela no ano escolhido e &quot;Abrir ficha&quot;. Ctrl + clique no nome abre direto. E a ficha citada ganha, na seção &quot;Mencionado em&quot;, o link de volta pra cada artigo que fala dela.</source>
         <translation>Fermati col mouse su un nome per vedere la scheda in miniatura, con la sua situazione nell&apos;anno scelto e &quot;Apri scheda&quot;. Ctrl + clic sul nome la apre direttamente. E la scheda citata riceve, nella sezione &quot;Citato in&quot;, il link di ritorno a ogni articolo che ne parla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3188"/>
+        <location filename="../src/HelpPanel.cpp" line="3195"/>
         <source>Segredos.</source>
         <translation>Segreti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3189"/>
+        <location filename="../src/HelpPanel.cpp" line="3196"/>
         <source>Segredo é o que você sabe e o leitor ainda não pode saber: a reviravolta, a identidade verdadeira, o que aconteceu de verdade naquela noite. O Criador guarda segredo de três jeitos:</source>
         <translation>Un segreto è quello che tu sai e il lettore non può ancora sapere: il colpo di scena, la vera identità, cosa è successo davvero quella notte. Il Creatore custodisce i segreti in tre modi:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3191"/>
+        <location filename="../src/HelpPanel.cpp" line="3198"/>
         <source>Um trecho.</source>
         <translation>Un passaggio.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3191"/>
+        <location filename="../src/HelpPanel.cpp" line="3198"/>
         <source>Selecione e escolha &quot;Segredo&quot; no menu. O trecho fica marcado no texto. Selecionar de novo e escolher &quot;Tirar segredo&quot; desfaz.</source>
         <translation>Selezionalo e scegli &quot;Segreto&quot; nel menu. Il passaggio resta segnato nel testo. Selezionarlo di nuovo e scegliere &quot;Togli segreto&quot; annulla.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3193"/>
+        <location filename="../src/HelpPanel.cpp" line="3200"/>
         <source>Um artigo inteiro.</source>
         <translation>Un articolo intero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3193"/>
+        <location filename="../src/HelpPanel.cpp" line="3200"/>
         <source>Clique em &quot;Segredo&quot;, no canto do título do artigo. Na árvore, ele aparece com um cadeado.</source>
         <translation>Fai clic su &quot;Segreto&quot;, nell&apos;angolo del titolo dell&apos;articolo. Nell&apos;albero, compare con un lucchetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3196"/>
+        <location filename="../src/HelpPanel.cpp" line="3203"/>
         <source>Um campo da ficha.</source>
         <translation>Un campo della scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3196"/>
+        <location filename="../src/HelpPanel.cpp" line="3203"/>
         <source>Passe o mouse no nome de um campo (o mentor de alguém, por exemplo) e clique no cadeado que aparece. O campo fica marcado como segredo.</source>
         <translation>Passa il mouse sul nome di un campo (il mentore di qualcuno, per esempio) e clicca il lucchetto che compare. Il campo resta segnato come segreto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3199"/>
+        <location filename="../src/HelpPanel.cpp" line="3206"/>
         <source>Ver como o leitor vê.</source>
         <translation>Vederlo come lo vede il lettore.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3200"/>
+        <location filename="../src/HelpPanel.cpp" line="3207"/>
         <source>O botão &quot;Segredos à vista&quot;, no canto de cima da janela, troca pra &quot;Como o leitor vê&quot;: o mundo inteiro sem os segredos. Os artigos secretos somem, os trechos secretos saem do texto e os campos secretos ficam escondidos. Enquanto isso, o artigo fica só pra leitura. Clique de novo pra voltar.</source>
         <translation>Il pulsante &quot;Segreti visibili&quot;, nell&apos;angolo in alto della finestra, passa a &quot;Come lo vede il lettore&quot;: tutto il mondo senza i segreti. Gli articoli segreti spariscono, i passaggi segreti escono dal testo e i campi segreti restano nascosti. Intanto, l&apos;articolo è in sola lettura. Clicca di nuovo per tornare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3204"/>
+        <location filename="../src/HelpPanel.cpp" line="3211"/>
         <source>É assim que o mundo sai na bíblia do universo, a exportação do Criador: os segredos ficam de fora dela.</source>
         <translation>È così che il mondo esce nella bibbia dell&apos;universo, l&apos;esportazione del Creatore: i segreti restano fuori.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3411"/>
+        <location filename="../src/HelpPanel.cpp" line="3418"/>
         <source>O mapa também aparece no Criador de Mundos, como minimapa e na Mesa do cartógrafo, ligado às fichas dos lugares (o tópico &quot;Criador: mapa e galáxia&quot; explica). Este tópico é sobre o Mapa em si e as ferramentas dele.</source>
         <translation>La mappa compare anche nel Creatore di Mondi, come minimappa e sul Tavolo del cartografo, collegata alle schede dei luoghi (l&apos;argomento &quot;Creatore: mappa e galassia&quot; lo spiega). Questo argomento parla della Mappa in sé e dei suoi strumenti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3428"/>
+        <location filename="../src/HelpPanel.cpp" line="3435"/>
         <source>O Mapa mora no Criador de Mundos. Pra criar um, use o botão do mapa à direita das abas do Criador (&quot;Criar mapa&quot;, ou &quot;Novo mapa…&quot; na lista) e escolha um mapa de terra. Na janela Novo mapa, dê um nome e escolha o tamanho, o estilo (Continente, Arquipélago, Oceânico ou Vazio, que é só mar pra desenhar à mão), o bioma dominante e quanto é oceano. A prévia acompanha, e a mesma semente sempre dá o mesmo mundo. &quot;Gerar territórios e locais&quot; já traz reinos, cidades, estradas e nomes; desmarcado, vem só o relevo e o resto é com você. A setinha ao lado do título troca de mapa, cria outro, regenera, renomeia ou exclui. Um projeto pode ter vários mapas. Depois, o lápis de Edição, no minimapa do Criador, abre o Mapa com todas as ferramentas (veja o tópico Criador: mapa e galáxia). Se a sua história se passa no espaço, a mesma janela cria uma galáxia (veja o tópico Galaxy Maps).</source>
         <translation>La Mappa vive nel Creatore di Mondi. Per crearne una, usa il pulsante della mappa a destra delle schede del Creatore (&quot;Crea mappa&quot;, o &quot;Nuova mappa…&quot; nell&apos;elenco) e scegli una mappa di terra. Nella finestra Nuova mappa, dalle un nome e scegli la dimensione, lo stile (Continente, Arcipelago, Oceanico o Vuoto, che è solo mare da disegnare a mano), il bioma dominante e quanto è oceano. L&apos;anteprima segue le tue scelte, e lo stesso seme dà sempre lo stesso mondo. &quot;Genera territori e luoghi&quot; porta regni, città, strade e nomi; se deselezionato, arriva solo il rilievo e il resto spetta a te. La freccetta accanto al titolo cambia mappa, ne crea un&apos;altra, rigenera, rinomina o elimina. Un progetto può avere più mappe. Poi, la matita di Modifica, sulla minimappa del Creatore, apre la Mappa con tutti gli strumenti (vedi l&apos;argomento Creatore: mappa e galassia). Se la tua storia si svolge nello spazio, la stessa finestra crea una galassia (vedi l&apos;argomento Galaxy Maps).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3434"/>
+        <location filename="../src/HelpPanel.cpp" line="3441"/>
         <source>A história se passa no mundo real?</source>
         <translation>La storia si svolge nel mondo reale?</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3435"/>
+        <location filename="../src/HelpPanel.cpp" line="3442"/>
         <source>Na janela Novo mapa, escolha Mundo real na chave de cima e decida o que entra: a Terra inteira, um país ou um estado (por enquanto, os estados de nove países). O mapa já vem com os países e as cidades de verdade, e com os estados desses nove. Com Trazer lugar real, clique num estado, país ou cidade: ele entra no mundo com a borda real e com dados como população e área. O que a história inventa, você desenha com Desenhar território ou marca com Marcar lugar, e o mapa descobre em que estado o lugar fica e perto de que cidade. Renomear dá a um lugar real o nome que ele tem na sua história, e o nome real fica guardado. No Criador, a lista de Lugares se divide em Do mundo real e Inventados, a ficha mostra o nome real, com um atalho pra voltar a ele, e Tirar do mapa tira o lugar do mapa sem apagar a ficha.</source>
         <translation>Nella finestra Nuova mappa, scegli Mondo reale nell’interruttore in alto e decidi cosa entra: tutta la Terra, un paese o uno stato (per ora, gli stati di nove paesi). La mappa ha già i paesi e le città reali, e gli stati di quei nove. Con Porta luogo reale, clicca su uno stato, paese o città: entra nel mondo con il confine reale e con dati come popolazione e area. Ciò che la storia inventa lo disegni con Disegna territorio o lo segni con Segna luogo, e la mappa scopre in quale stato si trova il luogo e vicino a quale città. Rinomina dà a un luogo reale il nome che ha nella tua storia, e il nome reale resta salvato. Nel Creatore di Mondi, l’elenco dei Luoghi si divide in Dal mondo reale e Inventati, la scheda mostra il nome reale, con una scorciatoia per tornarci, e Togli dalla mappa toglie il luogo dalla mappa senza cancellare la scheda.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3462"/>
+        <location filename="../src/HelpPanel.cpp" line="3469"/>
         <source>Com Construir, o catálogo abre embaixo: Castelos (um estilo por povo, do humano ao élfico, anão e sombrio), Únicos, Pincéis (vila, cidade, plantação, floresta, rochedos, muralha, estrada e apagar), Mais, Lendas, Mar e Monumentos. Escolha uma cartinha e clique no mapa. Com a setinha, clique numa construção pra selecionar: a pílula em cima dela dá o nome, o giro, o tamanho e o apagar, e arrastar muda de lugar. Q e E giram, [ e ] mudam o tamanho, e Delete apaga. A estrada vai &quot;Pelo vale&quot;, achando o caminho entre dois cliques, ou &quot;À mão&quot;. A engrenagem tem a Escala do mundo (Normal, Menor, Pequena e Mínima: quanto menor, maior o mesmo continente parece) e a opção de esconder as cidades e estradas sugeridas.</source>
         <translation>Con Costruisci, il catalogo si apre in basso: Castelli (uno stile per popolo, dall&apos;umano all&apos;elfico, nanico e oscuro), Unici, Pennelli (villaggio, città, piantagione, foresta, rocce, mura, strada e cancella), Altro, Leggende, Mare e Monumenti. Scegli una carta e clicca sulla mappa. Con la freccia, clicca su una costruzione per selezionarla: la pillola sopra dà il nome, la rotazione, la dimensione e l&apos;elimina, e trascinare la sposta. Q ed E ruotano, [ e ] cambiano la dimensione, e Canc elimina. La strada va &quot;Per la valle&quot;, trovando il percorso tra due clic, o &quot;A mano&quot;. L&apos;ingranaggio ha la Scala del mondo (Normale, Più piccolo, Piccola e Minima: più è piccola, più lo stesso continente sembra grande) e l&apos;opzione di nascondere le città e le strade suggerite.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3487"/>
+        <location filename="../src/HelpPanel.cpp" line="3494"/>
         <source>A galáxia também mora no Criador de Mundos: lá você vê cada mundo de perto, pinta territórios e escolhe quais mundos fazem parte da história (o tópico &quot;Criador: mapa e galáxia&quot; explica).</source>
         <translation>Anche la galassia vive nel Creatore di Mondi: lì vedi ogni mondo da vicino, dipingi territori e scegli quali mondi fanno parte della storia (l&apos;argomento &quot;Creatore: mappa e galassia&quot; lo spiega).</translation>
     </message>
@@ -16299,74 +16366,74 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Apri la Mappa nella barra laterale, clicca la freccetta accanto al titolo e poi &quot;Nuova mappa…&quot;. Nella finestra, scegli Galassia nel selettore in alto (alla prima mappa del progetto, questa finestra si apre da sola) e poi la modalità, sulle due schede: passa il mouse su una per vederne pro e contro. In Galassia pronta trovi la Via Lattea, con il Sistema Solare al suo posto, e altre galassie reali; oppure inventa la tua con stile, bracci e dimensioni. Nel Navigatore definisci anche il numero di sistemi e la miscela di mondi, e puoi attivare &quot;Definisci lo spazio di ogni classe&quot; per dire quanto avrà la galassia di ogni classe di pianeta: trascina i divisori della barra o scrivi la percentuale. L&apos;anteprima segue le tue scelte. Lo stesso seme dà sempre la stessa galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3508"/>
+        <location filename="../src/HelpPanel.cpp" line="3515"/>
         <source>Os dois modos.</source>
         <translation>Le due modalità.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3509"/>
+        <location filename="../src/HelpPanel.cpp" line="3516"/>
         <source>O Navegador já nasce com centenas de sistemas, planetas e luas, e tudo acontece em cima do mapa: você entra nos sistemas, constrói e escreve sobre o que encontrar. O Astrônomo nasce vazio e só existe o que você criar, na ordem que quiser; a tela é feita pra escrever, com o mapa a um clique. O modo é escolhido ao criar: a tela do Astrônomo só existe nas galáxias que nasceram nele. Os passos 3 a 5 são do Astrônomo e, do 6 em diante, do Navegador.</source>
         <translation>Il Navigatore nasce con centinaia di sistemi, pianeti e lune, e tutto accade sulla mappa: entri nei sistemi, costruisci e scrivi di ciò che trovi. L&apos;Astronomo nasce vuoto ed esiste solo ciò che crei, nell&apos;ordine che vuoi; la schermata è fatta per scrivere, con la mappa a un clic. La modalità si sceglie alla creazione: la schermata dell&apos;Astronomo esiste solo nelle galassie nate in essa. I passi da 3 a 5 sono dell&apos;Astronomo e, dal 6 in poi, del Navigatore.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3511"/>
+        <location filename="../src/HelpPanel.cpp" line="3518"/>
         <source>Astrônomo: criando.</source>
         <translation>Astronomo: creare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3512"/>
+        <location filename="../src/HelpPanel.cpp" line="3519"/>
         <source>A coluna da esquerda guarda o que você criou: os territórios, com os mundos e sistemas de cada um, e os mundos soltos. &quot;+ Território&quot; cria um império, e o &quot;+&quot; abre a aba de planeta novo, colada na coluna: nome (o dado sorteia um), tipo e construções. Enter cria e Esc fecha. O botão direito em qualquer coisa mostra o que dá pra fazer com ela: renomear, trocar o tipo, mover, tornar capital, ver no mapa, excluir. O que você cria e muda aqui volta com Ctrl+Z.</source>
         <translation>La colonna di sinistra conserva ciò che hai creato: i territori, con i mondi e i sistemi di ciascuno, e i mondi sparsi. &quot;+ Territorio&quot; crea un impero, e il &quot;+&quot; apre la scheda del nuovo pianeta, accanto alla colonna: nome (il dado ne sorteggia uno), tipo e costruzioni. Invio crea ed Esc chiude. Il tasto destro su qualsiasi cosa mostra ciò che puoi farne: rinominare, cambiare il tipo, spostare, renderla capitale, vedere sulla mappa, eliminare. Ciò che crei e modifichi qui si annulla con Ctrl+Z.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3515"/>
+        <location filename="../src/HelpPanel.cpp" line="3522"/>
         <source>Astrônomo: escrevendo.</source>
         <translation>Astronomo: scrivere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3516"/>
+        <location filename="../src/HelpPanel.cpp" line="3523"/>
         <source>Selecione um lugar e a folha dele abre no meio, com as fontes do app, formatação, corretor, Modo Foco, imagens e menções com @. A direita mostra onde você está e o planeta em 3D: arraste pra girar, use a rodinha pra aproximar e dê dois cliques pra voltar ao normal. &quot;+ Lua&quot; e &quot;+ Construção&quot; ficam ali mesmo, e &quot;Abrir ficha técnica completa&quot; mostra a aparência, a órbita e os outros dados. O app só gera o que você pedir: &quot;Gerar o que está vazio&quot;, na ficha completa, preenche os campos em branco, e você escolhe se fica com o resultado ou dispensa.</source>
         <translation>Seleziona un luogo e la sua pagina si apre al centro, con i font dell&apos;app, la formattazione, il correttore, la Modalità Focus, le immagini e le menzioni con @. La destra mostra dove ti trovi e il pianeta in 3D: trascina per ruotare, usa la rotellina per avvicinare e fai doppio clic per tornare alla normalità. &quot;+ Luna&quot; e &quot;+ Costruzione&quot; sono lì, e &quot;Apri scheda tecnica completa&quot; mostra l&apos;aspetto, l&apos;orbita e gli altri dati. L&apos;app genera solo ciò che chiedi: &quot;Genera ciò che è vuoto&quot;, nella scheda completa, riempie i campi vuoti, e scegli tu se tenere il risultato o scartarlo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3519"/>
+        <location filename="../src/HelpPanel.cpp" line="3526"/>
         <source>Astrônomo: o mapa.</source>
         <translation>Astronomo: la mappa.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3520"/>
+        <location filename="../src/HelpPanel.cpp" line="3527"/>
         <source>No pé da coluna da esquerda fica o minimapa, só com o que você criou: a rodinha aproxima, arrastar move, o botão direito (ou Ctrl) gira, e clicar num lugar leva até ele. &quot;Ver no mapa&quot; abre o mapa da galáxia inteira, o mesmo do Navegador; &quot;Voltar pro Astrônomo&quot;, ao lado do nome da galáxia, traz você de volta, e a tecla W faz o mesmo.</source>
         <translation>In fondo alla colonna di sinistra c&apos;è la minimappa, solo con ciò che hai creato: la rotellina avvicina, trascinare sposta, il tasto destro (o Ctrl) ruota, e cliccare su un luogo ti ci porta. &quot;Vedi sulla mappa&quot; apre la mappa dell&apos;intera galassia, la stessa del Navigatore; &quot;Torna ad Astronomo&quot;, accanto al nome della galassia, ti riporta indietro, e il tasto W fa lo stesso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3530"/>
+        <location filename="../src/HelpPanel.cpp" line="3537"/>
         <source>O instrumento no canto de baixo junta tudo o que muda o jeito de ver. No disco ficam as vistas: Completo, Atlas, Céu (só o céu, sem nomes nem órbitas) e as de arte, que abrem numa lista quando você clica de novo. São oito nascidas do espaço (Holograma, Rotas, Domínios, Gravidade, Harmonia, Infravermelho, Raio-X e Chapa de vidro) e seis de papel, como as do Mapa (Tinta, Pergaminho, Carta estelar, Topográfico, Aquarela e Planta de guerra). Cada uma mostra uma coisa: Rotas, como se vai de um lugar a outro; Domínios, quem manda onde; Infravermelho, a temperatura de cada mundo; Raio-X, onde mora o perigo. Arraste o meio pra girar, clique na agulha pra voltar ao norte, use o arco da direita pra inclinar e o marcador do aro pra adiantar o tempo. P pausa os planetas. Quem preferir botões a um instrumento pode trocar pra Cartela nos Ajustes (a engrenagem na barra da direita).</source>
         <translation>Lo strumento nell&apos;angolo in basso riunisce tutto ciò che cambia il modo di vedere. Sul disco ci sono le viste: Completa, Atlante, Cielo (solo il cielo, senza nomi né orbite) e quelle artistiche, che si aprono in un elenco cliccando di nuovo. Otto sono nate dallo spazio (Ologramma, Rotte, Domini, Gravità, Armonia, Infrarosso, Raggi X e Lastra di vetro) e sei sono su carta, come quelle della Mappa (Inchiostro, Pergamena, Carta stellare, Topografica, Acquerello e Piano di guerra). Ognuna mostra una cosa: Rotte, come si va da un luogo all&apos;altro; Domini, chi comanda dove; Infrarosso, la temperatura di ogni mondo; Raggi X, dove abita il pericolo. Trascina il centro per ruotare, clicca sull&apos;ago per tornare al nord, usa l&apos;arco a destra per inclinare e l&apos;indicatore sul bordo per far avanzare il tempo. P mette in pausa i pianeti. Se preferisci i pulsanti a uno strumento, passa a Cartiglio nelle Impostazioni (l&apos;ingranaggio nella barra a destra).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3537"/>
+        <location filename="../src/HelpPanel.cpp" line="3544"/>
         <source>Escrevendo sobre um lugar.</source>
         <translation>Scrivere di un luogo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3538"/>
+        <location filename="../src/HelpPanel.cpp" line="3545"/>
         <source>Com Explorar (X), clique em qualquer lugar: o painel abre com a foto, os dados e as abas Visão geral, Documentos, Aqui dentro e Dados. A busca no alto leva o mapa até um nome. &quot;Escrever sobre…&quot; abre um documento preso àquele lugar, e &quot;Salvar em&quot; escolhe onde ele mora: numa gaveta ou no Criador de Mundos, numa pasta com o caminho do lugar. Dá pra mudar depois sem perder o texto. &quot;Lugar aqui&quot; e &quot;Grupo social&quot; criam o que não está no mapa, como uma cidade ou uma família. O documento vazio não fica pra trás.</source>
         <translation>Con Esplora (X), clicca su un luogo qualsiasi: il pannello si apre con la foto, i dati e le schede Panoramica, Documenti, Qui dentro e Dati. La ricerca in alto porta la mappa a un nome. &quot;Scrivi di…&quot; apre un documento legato a quel luogo, e &quot;Salva in&quot; sceglie dove vive: in un cassetto o nel Creatore di Mondi, in una cartella con il percorso del luogo. Puoi cambiarlo dopo senza perdere il testo. &quot;Luogo qui&quot; e &quot;Gruppo sociale&quot; creano ciò che non è sulla mappa, come una città o una famiglia. Il documento vuoto non resta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3457"/>
-        <location filename="../src/HelpPanel.cpp" line="3545"/>
+        <location filename="../src/HelpPanel.cpp" line="3464"/>
+        <location filename="../src/HelpPanel.cpp" line="3552"/>
         <source>Territórios.</source>
         <translation>Territori.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3546"/>
+        <location filename="../src/HelpPanel.cpp" line="3553"/>
         <source>Com Territórios (T), crie um em &quot;+ Novo território&quot;, dê um nome e clique num sistema pra plantar: ele leva junto os vizinhos sem dono dentro do Alcance, e Shift+clique tira. Pintar passa o pincel e os sistemas embaixo entram no território; Neutro faz o contrário. Depois, em Explorar, clicar num território aproxima dele e desfoca o resto da galáxia; &quot;Sair do foco&quot; volta.</source>
         <translation>Con Territori (T), creane uno in &quot;+ Nuovo territorio&quot;, dagli un nome e clicca su un sistema per piantarlo: porta con sé i vicini senza padrone a portata, e Maiusc+clic toglie. Dipingi passa il pennello e i sistemi sotto entrano nel territorio; Neutro fa il contrario. Poi, in Esplora, cliccare su un territorio lo avvicina e sfoca il resto della galassia; &quot;Esci dal focus&quot; torna indietro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3461"/>
-        <location filename="../src/HelpPanel.cpp" line="3549"/>
+        <location filename="../src/HelpPanel.cpp" line="3468"/>
+        <location filename="../src/HelpPanel.cpp" line="3556"/>
         <source>Construindo.</source>
         <translation>Costruire.</translation>
     </message>
@@ -16380,7 +16447,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Apri la Mappa nella barra laterale, clicca sulla freccetta accanto al titolo e su &quot;Nuova mappa…&quot;. Nella finestra, scegli Galassia nel selettore in alto (per la prima mappa del progetto, questa finestra si apre da sola). In Galassia pronta trovi la Via Lattea, con il Sistema Solare al suo posto, e altre galassie reali; oppure inventa la tua con stile, bracci, dimensione, numero di sistemi e miscela di mondi. Spunta &quot;Definisci lo spazio di ogni classe&quot; per dire quanto avrà la galassia di ogni classe di pianeta: trascina i divisori della barra o scrivi la percentuale. L&apos;anteprima segue le tue scelte. Lo stesso seme dà sempre la stessa galassia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3523"/>
+        <location filename="../src/HelpPanel.cpp" line="3530"/>
         <source>Arraste com o botão esquerdo pra mover e use a rodinha pra aproximar: de longe cada sistema é um ponto, chegando perto ele abre em órbitas, e o planeta vira uma esfera girando; onde mora gente, as cidades acendem no lado da noite. Arrastar com o botão direito gira e inclina o mapa, e a tecla F enquadra tudo de novo. Com outra ferramenta na mão, o botão do meio (ou Alt + arrastar) continua movendo. Passe o mouse em cima de um sistema, em Mover ou Explorar, e um card no canto mostra os planetas e os dados dele, sem precisar de zoom. Dá pra desligar nos Ajustes.</source>
         <translation>Trascina con il tasto sinistro per spostarti e usa la rotella per avvicinarti: da lontano ogni sistema è un punto, da vicino si apre in orbite, e il pianeta diventa una sfera che gira; dove vive gente, le città si accendono sul lato notturno. Trascinare con il tasto destro ruota e inclina la mappa, e il tasto F inquadra di nuovo tutto. Con un altro strumento in mano, il tasto centrale (o Alt + trascina) continua a spostare. Passa il mouse su un sistema, in Sposta o Esplora, e una scheda nell&apos;angolo mostra i suoi pianeti e i dati, senza zoom. Puoi disattivarla nelle Impostazioni.</translation>
     </message>
@@ -16389,177 +16456,177 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Lo strumento nell&apos;angolo in basso riunisce tutto ciò che cambia il modo di vedere. Sul disco ci sono le viste: Completa, Atlante, Cielo (solo il cielo, senza nomi né orbite) e quelle artistiche, che si aprono in un elenco cliccando di nuovo. Nove sono nate dallo spazio (Ologramma, Rotte, Domini, Gravità, Pulsar, Armonia, Infrarosso, Raggi X e Lastra di vetro) e sei sono su carta, come quelle della Mappa (Inchiostro, Pergamena, Carta stellare, Topografica, Acquerello e Piano di guerra). Ognuna mostra una cosa: Rotte, come si va da un luogo all&apos;altro; Domini, chi comanda dove; Infrarosso, la temperatura di ogni mondo; Raggi X, dove abita il pericolo. Trascina il centro per ruotare, clicca sull&apos;ago per tornare al nord, usa l&apos;arco a destra per inclinare e l&apos;indicatore sul bordo per far avanzare il tempo. P mette in pausa i pianeti. Se preferisci i pulsanti a uno strumento, passa a Cartiglio nelle Impostazioni (l&apos;ingranaggio nella barra a destra).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3533"/>
+        <location filename="../src/HelpPanel.cpp" line="3540"/>
         <source>As classes de planeta.</source>
         <translation>Le classi dei pianeti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3534"/>
+        <location filename="../src/HelpPanel.cpp" line="3541"/>
         <source>Cada mundo tem uma classe, que diz quanto custa viver nele: I Éden, II Áspero, III Marginal, IV Hostil, V Letal e VI Sem chão. A conta sai da temperatura, da gravidade, do ar e da estrela. A tecla L (ou o botão na barra da direita) acende a vista: a galáxia escurece, cada sistema brilha na cor do melhor mundo que tem e, de perto, cada mundo ganha o selo da classe. Clique numa classe no cartão pra ver só ela. O painel e o Caderno mostram a classe e o porquê, e em Editar você escolhe a classe na mão ou marca que dá pra respirar o ar daquele mundo. A sua escolha fica, mesmo se a temperatura mudar depois.</source>
         <translation>Ogni mondo ha una classe, che dice quanto costa viverci: I Eden, II Aspro, III Marginale, IV Ostile, V Letale e VI Senza suolo. Il calcolo nasce da temperatura, gravità, aria e stella. Il tasto L (o il pulsante nella barra a destra) accende la vista: la galassia si scurisce, ogni sistema brilla nel colore del suo mondo migliore e, da vicino, ogni mondo riceve il sigillo della classe. Clicca su una classe nella scheda per vedere solo quella. Il pannello e il Quaderno mostrano la classe e il perché, e in Modifica puoi scegliere la classe a mano o segnare che l&apos;aria di quel mondo è respirabile. La tua scelta resta, anche se poi la temperatura cambia.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3542"/>
+        <location filename="../src/HelpPanel.cpp" line="3549"/>
         <source>Num território ou sistema, &quot;+ Nova conexão…&quot; liga ele a outro: clique no mapa ou escolha na lista. A conexão vira um arco no mapa e abre o lado a lado: os dois lugares nas pontas e, no meio, o texto do que liga os dois, bom pra guerras, tratados e rotas. Em qualquer lugar, &quot;+ Personagem&quot; traz uma ficha pra Personagens daqui, como quem mora ali ou quem nasceu ali. Isso fica na própria ficha, em Origem e &quot;Está em&quot;, e tudo aparece também no Criador de Mundos.</source>
         <translation>Su un territorio o sistema, &quot;+ Nuova connessione…&quot; lo collega a un altro: clicca sulla mappa o scegli dall&apos;elenco. La connessione diventa un arco sulla mappa e apre la vista affiancata: i due luoghi alle estremità e, al centro, il testo di ciò che li lega, utile per guerre, trattati e rotte. In qualsiasi luogo, &quot;+ Personaggio&quot; porta una scheda in Personaggi di qui, come chi vive lì o è nato lì. Questo resta nella scheda stessa, in Origine e &quot;Si trova in&quot;, e tutto appare anche nel Creatore di Mondi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3553"/>
+        <location filename="../src/HelpPanel.cpp" line="3560"/>
         <source>Editando os dados.</source>
         <translation>Modificare i dati.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3554"/>
+        <location filename="../src/HelpPanel.cpp" line="3561"/>
         <source>Editar fica no anel. Clique num planeta e a aba Editar deixa trocar o tipo, a temperatura, a água, a paisagem, a vegetação, as nuvens, a população, os anéis e as luas; num sistema, a estrela, e tudo em volta dela se recalcula. &quot;Gerar outro visual&quot; sorteia outra aparência sem mudar o resto.</source>
         <translation>Modifica è sull&apos;anello. Clicca su un pianeta e la scheda Modifica permette di cambiare tipo, temperatura, acqua, paesaggio, vegetazione, nuvole, popolazione, anelli e lune; su un sistema, la stella, e tutto attorno si ricalcola. &quot;Genera un altro aspetto&quot; sorteggia un nuovo aspetto senza cambiare il resto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3557"/>
+        <location filename="../src/HelpPanel.cpp" line="3564"/>
         <source>O Caderno.</source>
         <translation>Il Quaderno.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3558"/>
+        <location filename="../src/HelpPanel.cpp" line="3565"/>
         <source>A tecla C (ou o livrinho na barra da direita) abre a galáxia como um livro de consulta: a árvore de lugares à esquerda, a página do lugar no meio e, enquanto você escreve, a ficha técnica ao lado, pra não precisar sair do texto pra lembrar quanto dura o ano daquele planeta. &quot;Mostrar&quot; filtra a árvore por habitáveis, gasosos ou pelo que já tem nome ou documento. Esc sobe um nível, e &quot;Voltar pro mapa&quot; sai.</source>
         <translation>Il tasto C (o il libretto nella barra a destra) apre la galassia come un libro di consultazione: l&apos;albero dei luoghi a sinistra, la pagina del luogo al centro e, mentre scrivi, la scheda tecnica a lato, per non uscire dal testo a ricordare quanto dura l&apos;anno di quel pianeta. &quot;Mostra&quot; filtra l&apos;albero per abitabili, gassosi o ciò che ha già un nome o un documento. Esc sale di un livello, e &quot;Torna alla mappa&quot; esce.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3561"/>
+        <location filename="../src/HelpPanel.cpp" line="3568"/>
         <source>Os detalhes.</source>
         <translation>I dettagli.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3562"/>
+        <location filename="../src/HelpPanel.cpp" line="3569"/>
         <source>N põe e troca nomes: clique no vazio pra escrever um nome solto (o nome de um mar de estrelas, por exemplo) e Delete esconde um nome. R mede a distância em anos-luz: clique pra marcar o caminho e dê um duplo clique pra terminar. Tráfego, no anel, enche as rotas e os sistemas de naves. V troca o brilho da galáxia entre Cheio e Limpo, bom pra ler os nomes. E o quadradinho de imagem na barra da direita exporta um PNG da vista de agora, pronto pro livro.</source>
         <translation>N mette e cambia i nomi: clicca sul vuoto per scrivere un nome libero (il nome di un mare di stelle, per esempio) e Canc nasconde un nome. R misura la distanza in anni luce: clicca per segnare il percorso e fai doppio clic per finire. Traffico, sull&apos;anello, riempie rotte e sistemi di navi. V cambia lo splendore della galassia tra Pieno e Pulito, utile per leggere i nomi. E il quadratino con l&apos;immagine nella barra a destra esporta un PNG della vista attuale, pronto per il libro.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3570"/>
+        <location filename="../src/HelpPanel.cpp" line="3577"/>
         <source>O Glossário guarda as palavras que só existem no seu livro: siglas, facções, lugares, títulos, gírias. Ele mora numa aba própria do Pensário (F4 pra abrir), e alimenta o corretor ortográfico, a Mira e a Bíblia do universo.</source>
         <translation>Il Glossario conserva le parole che esistono solo nel tuo libro: sigle, fazioni, luoghi, titoli, gergo. Ha una scheda tutta sua nel Pensarium (F4 per aprirlo), e alimenta il correttore ortografico, Mira e la Bibbia dell’universo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3575"/>
+        <location filename="../src/HelpPanel.cpp" line="3582"/>
         <source>Adicionando pelo texto.</source>
         <translation>Aggiungere dal testo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3576"/>
+        <location filename="../src/HelpPanel.cpp" line="3583"/>
         <source>Selecione a palavra no editor e use &quot;Adicionar ao Glossário&quot; no menu de seleção (o mesmo item aparece no botão direito de uma palavra que o corretor sublinhou). O popup já mostra a frase em que o termo aparece pela primeira vez no livro, quantas vezes ele aparece e em quantos capítulos; &quot;Ir até a primeira vez&quot; leva direto pra lá.</source>
         <translation>Seleziona la parola nell’editor e usa «Aggiungi al Glossario» nel menu di selezione (la stessa voce compare con il tasto destro su una parola sottolineata dal correttore). Il popup mostra già la frase in cui il termine compare per la prima volta nel libro, quante volte compare e in quanti capitoli; «Vai alla prima volta» ti porta dritto lì.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3589"/>
+        <location filename="../src/HelpPanel.cpp" line="3596"/>
         <source>Escolha um tipo (sigla, grupo, lugar, título, objeto ou gíria) e escreva a definição. Se o termo tem outras formas no texto, liste em &quot;Também escrito como&quot;, separadas por vírgula: &quot;CAL&quot; e &quot;Comando Alto Leste&quot; viram um termo só, e as contagens somam. Tudo além do termo é opcional. Selecionando uma palavra que já está no glossário (ou uma das outras grafias dela), o popup abre direto na edição.</source>
         <translation>Scegli un tipo (sigla, gruppo, luogo, titolo, oggetto o gergo) e scrivi la definizione. Se il termine ha altre forme nel testo, elencale in «Scritto anche come», separate da virgole: «RWG» e «River Weavers&apos; Guild» diventano un unico termine, e i conteggi si sommano. Tutto tranne il termine è facoltativo. Selezionando una parola che è già nel glossario (o una delle sue altre grafie), il popup si apre direttamente in modifica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3596"/>
+        <location filename="../src/HelpPanel.cpp" line="3603"/>
         <source>A aba Glossário.</source>
         <translation>La scheda Glossario.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3597"/>
+        <location filename="../src/HelpPanel.cpp" line="3604"/>
         <source>Os termos ficam em ordem alfabética, com o alfabeto na borda direita pra pular de letra. Cada verbete mostra o tipo, as outras grafias, a definição e a primeira vez que o termo aparece. Clique num termo pra editar; o botão direito tem Editar, Ir até a primeira vez e Remover termo. A busca no topo procura nos termos, nas outras grafias e nas definições, e &quot;+ Novo termo&quot; cria um do zero.</source>
         <translation>I termini sono in ordine alfabetico, con l’alfabeto sul bordo destro per saltare da una lettera all’altra. Ogni voce mostra il tipo, le altre grafie, la definizione e la prima volta in cui compare il termine. Clicca su un termine per modificarlo; il tasto destro offre Modifica, Vai alla prima volta e Rimuovi termine. La ricerca in alto cerca nei termini, nelle altre grafie e nelle definizioni, e «+ Nuovo termine» ne crea uno da zero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3611"/>
+        <location filename="../src/HelpPanel.cpp" line="3618"/>
         <source>Termo no texto.</source>
         <translation>Termine nel testo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3612"/>
+        <location filename="../src/HelpPanel.cpp" line="3619"/>
         <source>No editor, os termos do glossário ganham um sublinhado pontilhado discreto. Pare o mouse em cima pra ver a ficha: tipo, definição, a primeira vez e quantas vezes aparece. &quot;1ª vez&quot; leva ao primeiro uso e &quot;Glossário&quot; abre o verbete na aba. Se preferir o texto limpo, desligue em Configurações › Corretor › Termos do glossário no texto.</source>
         <translation>Nell’editor, i termini del glossario hanno una sottolineatura punteggiata discreta. Passaci sopra con il mouse per vedere la scheda: tipo, definizione, la prima volta e quante volte compare. «1ª volta» ti porta al primo uso e «Glossario» apre la voce nella scheda. Se preferisci il testo pulito, disattivala in Impostazioni › Correttore › Termini del glossario nel testo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3625"/>
+        <location filename="../src/HelpPanel.cpp" line="3632"/>
         <source>Uma sigla toda em maiúsculas só é reconhecida em maiúsculas: ROTA é o termo, e &quot;rota&quot; continua sendo palavra comum. E o corretor para de marcar como erro cada termo e cada grafia dele, então vale cadastrar os nomes inventados nem que seja só por isso.</source>
         <translation>Una sigla tutta in maiuscolo viene riconosciuta solo in maiuscolo: PORTA è il termine, e «porta» resta una parola comune. E il correttore smette di segnare come errore ogni termine e ogni sua grafia, quindi vale la pena registrare i nomi inventati anche solo per questo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3647"/>
+        <location filename="../src/HelpPanel.cpp" line="3654"/>
         <source>As Estatísticas mostram o livro como uma partitura: o tamanho de cada capítulo, quanto dele é diálogo e quem aparece em cada um. Abra pelo botão de Estatísticas, na barra da direita (ou na barra de cima, se a da direita estiver desligada).</source>
         <translation>Le Statistiche mostrano il libro come uno spartito: la lunghezza di ogni capitolo, quanto è dialogo e chi compare in ciascuno. Aprile con il pulsante Statistiche, nella barra di destra (o in quella in alto, se la destra è disattivata).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3653"/>
+        <location filename="../src/HelpPanel.cpp" line="3660"/>
         <source>O total de palavras do manuscrito, com capítulos, cenas e páginas estimadas, e a sua sequência de escrita (dias seguidos e o recorde). Se o projeto tiver mais de um manuscrito, o botão no cabeçalho escolhe qual ver.</source>
         <translation>Il totale di parole del manoscritto, con capitoli, scene e pagine stimate, e la tua serie di scrittura (giorni di fila e il record). Se il progetto ha più di un manoscritto, il pulsante nell&apos;intestazione sceglie quale vedere.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3656"/>
+        <location filename="../src/HelpPanel.cpp" line="3663"/>
         <source>A lombada.</source>
         <translation>Il dorso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3657"/>
+        <location filename="../src/HelpPanel.cpp" line="3664"/>
         <source>Cada bloco é um capítulo, na ordem do livro. A largura acompanha as palavras e a parte colorida, subindo do pé, é o diálogo. Passe o mouse num bloco pra ver os números dele (palavras, % de diálogo, cenas). Clique pra abrir as estatísticas completas daquele capítulo.</source>
         <translation>Ogni blocco è un capitolo, nell&apos;ordine del libro. La larghezza segue le parole e la parte colorata, che sale dal fondo, è il dialogo. Passa il mouse su un blocco per vedere i suoi numeri (parole, % di dialogo, scene). Clicca per aprire le statistiche complete di quel capitolo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3661"/>
+        <location filename="../src/HelpPanel.cpp" line="3668"/>
         <source>Quem aparece onde.</source>
         <translation>Chi appare dove.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3662"/>
+        <location filename="../src/HelpPanel.cpp" line="3669"/>
         <source>Uma linha por personagem, alinhada com a lombada: cada bolinha é um capítulo em que ele aparece, e quanto maior a bolinha, mais cenas daquele capítulo ele ocupa. A porcentagem no fim é a parte das cenas do livro em que ele está. Personagem sem foto ganha uma cor própria.</source>
         <translation>Una riga per personaggio, allineata con il dorso: ogni pallino è un capitolo in cui compare, e più è grande il pallino, più scene di quel capitolo occupa. La percentuale alla fine è la parte delle scene del libro in cui c&apos;è. Un personaggio senza foto riceve un colore tutto suo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3665"/>
+        <location filename="../src/HelpPanel.cpp" line="3672"/>
         <source>A presença vem da detecção automática pelo nome (e dos personagens marcados nas cenas). O filtro &quot;Território&quot; mostra só quem é de um lugar. Clique num nome pra abrir a página dele.</source>
         <translation>La presenza viene dal rilevamento automatico del nome (e dai personaggi segnati nelle scene). Il filtro &quot;Territorio&quot; mostra solo chi è di un luogo. Clicca un nome per aprire la sua pagina.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3668"/>
+        <location filename="../src/HelpPanel.cpp" line="3675"/>
         <source>Resumo e vínculos.</source>
         <translation>Riepilogo e legami.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3669"/>
+        <location filename="../src/HelpPanel.cpp" line="3676"/>
         <source>Embaixo, o maior capítulo, o menor e o que tem mais diálogo, e a lista de vínculos do projeto. Num roteiro, o resumo usa os números do roteiro.</source>
         <translation>Sotto, il capitolo più lungo, il più corto e quello con più dialogo, e l&apos;elenco dei legami del progetto. In una sceneggiatura, il riepilogo usa i numeri della sceneggiatura.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3671"/>
+        <location filename="../src/HelpPanel.cpp" line="3678"/>
         <source>A página do personagem.</source>
         <translation>La pagina del personaggio.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3672"/>
+        <location filename="../src/HelpPanel.cpp" line="3679"/>
         <source>O nome, a foto, em quantas cenas e capítulos ele aparece e quantas falas o detector de diálogos achou pra ele. A seta no cabeçalho volta pra visão geral.</source>
         <translation>Il nome, la foto, in quante scene e capitoli compare e quante battute ha trovato per lui il rilevatore di dialoghi. La freccia nell&apos;intestazione torna alla panoramica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3675"/>
+        <location filename="../src/HelpPanel.cpp" line="3682"/>
         <source>Na lombada.</source>
         <translation>Sul dorso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3675"/>
+        <location filename="../src/HelpPanel.cpp" line="3682"/>
         <source>A lombada do livro de novo, agora só com ele: a altura de cada bloco é a parte das cenas do capítulo em que ele aparece.</source>
         <translation>Il dorso del libro di nuovo, ora solo con lui: l&apos;altezza di ogni blocco è la parte delle scene del capitolo in cui compare.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3677"/>
+        <location filename="../src/HelpPanel.cpp" line="3684"/>
         <source>Situação.</source>
         <translation>Situazione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3677"/>
+        <location filename="../src/HelpPanel.cpp" line="3684"/>
         <source>Quatro botões: Status (Feliz, Ferido, Morto, Desaparecido, Preso... ou um seu), Local, Origem e Está em. Clique pra escolher, ou em &quot;Limpar&quot;. Se ele estiver como Morto ou Desaparecido e ainda aparecer em cenas, um aviso chama a atenção.</source>
         <translation>Quattro pulsanti: Stato (Felice, Ferito, Morto, Scomparso, Imprigionato... o uno tuo), Luogo, Origine e Si trova in. Clicca per scegliere, o su &quot;Pulisci&quot;. Se è segnato come Morto o Scomparso e compare ancora nelle scene, un avviso richiama l&apos;attenzione.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3680"/>
+        <location filename="../src/HelpPanel.cpp" line="3687"/>
         <source>Com quem ele mais contracenou, ordenado por cenas em comum, capítulos em comum ou diálogos cruzados (o menu do lado escolhe). Clique num nome pra abrir só os diálogos entre os dois, com um menu pra pular pra um capítulo. Essa janela se arrasta pelo título.</source>
         <translation>Con chi ha condiviso più scene, in ordine di scene in comune, capitoli in comune o dialoghi incrociati (il menu accanto sceglie). Clicca un nome per aprire solo i dialoghi tra i due, con un menu per saltare a un capitolo. Quella finestra si trascina dal titolo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3684"/>
+        <location filename="../src/HelpPanel.cpp" line="3691"/>
         <source>Vínculos e ficha.</source>
         <translation>Legami e scheda.</translation>
     </message>
@@ -16568,47 +16635,47 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">I suoi legami (che si creano nel cassetto) e il testo della scheda o del documento, lì stesso, senza aprire il cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3688"/>
+        <location filename="../src/HelpPanel.cpp" line="3695"/>
         <source>Arraste o painel pelo cabeçalho e puxe as bordas pra mudar o tamanho, que fica lembrado. Um clique duplo no cabeçalho devolve o painel pro lugar.</source>
         <translation>Trascina il pannello dall&apos;intestazione e tira i bordi per cambiare dimensione, che viene ricordata. Un doppio clic sull&apos;intestazione rimette il pannello al suo posto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3707"/>
+        <location filename="../src/HelpPanel.cpp" line="3714"/>
         <source>Os sons ficam em seis cartões: Natureza, Chuva e mar, Lugares, Música calma, Aventura e Suspense. Abra um cartão e clique num som pra tocar. Dá pra misturar: uma música por vez (escolher outra troca a que está tocando) e até 3 sons junto com ela, como chuva, fogueira ou cidade. Clicar de novo num som tira ele da mistura.</source>
         <translation>I suoni stanno in sei schede: Natura, Pioggia e mare, Luoghi, Musica calma, Avventura e Suspense. Apri una scheda e clicca su un suono per riprodurlo. Puoi mixare: un brano alla volta (sceglierne un altro sostituisce quello in riproduzione) e fino a 3 suoni insieme, come pioggia, un falò o la città. Clicca di nuovo su un suono per toglierlo dal mix.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3712"/>
+        <location filename="../src/HelpPanel.cpp" line="3719"/>
         <source>Em Mesa você ajusta o volume de cada som e o volume geral, escolhe uma mistura pronta e pode pedir pro som desligar sozinho em 15, 30 ou 60 minutos. A mistura e os volumes ficam salvos pra próxima vez que você abrir o app.</source>
         <translation>Nel Mixer regoli il volume di ogni suono e il volume generale, scegli un mix pronto e puoi far spegnere il suono da solo dopo 15, 30 o 60 minuti. Il mix e i volumi restano salvati per la prossima volta che apri l&apos;app.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3716"/>
+        <location filename="../src/HelpPanel.cpp" line="3723"/>
         <source>Gostou de uma combinação? Clique em Salvar esta mistura e dê um nome: ela vira uma pílula ao lado das prontas. Salvar com o mesmo nome atualiza a mistura; duplo clique na pílula renomeia, e o × dela exclui (com Desfazer logo em seguida).</source>
         <translation>Ti piace una combinazione? Clicca su Salva questo mix e dagli un nome: diventa una pillola accanto a quelli pronti. Salvare con lo stesso nome aggiorna il mix; doppio clic sulla pillola per rinominarlo, e la sua × lo elimina (con Annulla subito dopo).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3720"/>
+        <location filename="../src/HelpPanel.cpp" line="3727"/>
         <source>Pra usar suas próprias músicas, coloque arquivos .mp3 ou .ogg na pasta de sons (botão Abrir pasta). Elas aparecem num cartão novo, Suas músicas.</source>
         <translation>Per usare la tua musica, metti file .mp3 o .ogg nella cartella dei suoni (pulsante Apri cartella). Compaiono in una nuova scheda, La tua musica.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3878"/>
+        <location filename="../src/HelpPanel.cpp" line="3885"/>
         <source>Imagem: %1.</source>
         <translation>Immagine: %1.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3912"/>
+        <location filename="../src/HelpPanel.cpp" line="3919"/>
         <source>‹ ANTERIOR</source>
         <translation>‹ PRECEDENTE</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3913"/>
+        <location filename="../src/HelpPanel.cpp" line="3920"/>
         <source>PRÓXIMO ›</source>
         <translation>SUCCESSIVO ›</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3932"/>
+        <location filename="../src/HelpPanel.cpp" line="3939"/>
         <source>NESTE TÓPICO</source>
         <translation>IN QUESTO ARGOMENTO</translation>
     </message>
@@ -16685,38 +16752,38 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Scrivendo @ nel mezzo del testo (in qualsiasi capitolo, scena o documento di un cassetto), puoi navigare fino a &quot;Costruttore&quot; e scegliere un sistema, poi un suo nodo, da menzionare — Ctrl+clic sulla menzione apre il Costruttore direttamente su quel nodo. Puoi anche consultarlo (in sola lettura) dal Menu di Riferimento, scegliendo &quot;Costruttore&quot; nel selettore dei cassetti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3211"/>
+        <location filename="../src/HelpPanel.cpp" line="3218"/>
         <source>O Pensário é um painel flutuante que reúne várias ferramentas de apoio à escrita num lugar só — pense nele como uma central de anotações e descobertas sobre o seu projeto. Pra abrir, use o atalho F4 (o mesmo fecha).</source>
         <translation>Il Pensarium è un pannello fluttuante che riunisce diversi strumenti di supporto alla scrittura in un unico posto — pensalo come una centrale di appunti e scoperte sul tuo progetto. Per aprirlo usa la scorciatoia F4 (la stessa lo chiude).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3223"/>
+        <location filename="../src/HelpPanel.cpp" line="3230"/>
         <source>Ele é dividido em abas:</source>
         <translation>È diviso in schede:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3226"/>
+        <location filename="../src/HelpPanel.cpp" line="3233"/>
         <source>Comentários e Memórias.</source>
         <translation>Commenti e Memorie.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3227"/>
+        <location filename="../src/HelpPanel.cpp" line="3234"/>
         <source>Essas duas já têm seção própria aqui no Help Panel — Comentários reúne os marcadores comentados do projeto inteiro, Memórias guarda os trechos que você salvou de lado. Dá uma olhada nas seções &quot;Marcadores e Comentários&quot; e &quot;Memórias&quot; se ainda não viu.</source>
         <translation>Queste due hanno già una sezione dedicata qui nel Pannello Guida — Commenti raccoglie i marcatori con commento dell&apos;intero progetto, Memorie conserva i passaggi che hai messo da parte. Dai un&apos;occhiata alle sezioni &quot;Marcatori e Commenti&quot; e &quot;Memorie&quot; se non l&apos;hai ancora fatto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="2697"/>
-        <location filename="../src/HelpPanel.cpp" line="3232"/>
+        <location filename="../src/HelpPanel.cpp" line="2704"/>
+        <location filename="../src/HelpPanel.cpp" line="3239"/>
         <source>Notas.</source>
         <translation>Note.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3233"/>
+        <location filename="../src/HelpPanel.cpp" line="3240"/>
         <source>Notas são lembretes soltos, sem vínculo com nenhum trecho do texto — diferente de Memórias e Comentários, que sempre vêm de algum lugar do seu manuscrito. Clique em &quot;+ Nova nota&quot; pra criar uma, com cor e título opcionais.</source>
         <translation>Le note sono promemoria liberi, non legati a nessun passaggio del testo — a differenza di Memorie e Commenti, che vengono sempre da qualche punto del tuo manoscritto. Clicca su &quot;+ Nuova nota&quot; per crearne una, con colore e titolo facoltativi.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3254"/>
+        <location filename="../src/HelpPanel.cpp" line="3261"/>
         <source>Diálogos.</source>
         <translation>Dialoghi.</translation>
     </message>
@@ -16729,42 +16796,42 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">L&apos;app salva una quantità enorme di dialoghi del tuo progetto, ma qualcuno può sfuggire — soprattutto le battute isolate senza indicazioni dirette su chi le ha dette, &quot;come questa.&quot; Comunque, la stragrande maggioranza viene salvata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3277"/>
+        <location filename="../src/HelpPanel.cpp" line="3284"/>
         <source>Nomes (o ✦ no canto).</source>
         <translation>Nomi (il ✦ nell&apos;angolo).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3278"/>
+        <location filename="../src/HelpPanel.cpp" line="3285"/>
         <source>Um gerador de nomes pra quando a inspiração não vem: escolha a categoria (Personagens, Lugares ou Armas), um estilo (varia por categoria — inclui desde nomes reais, com opção de gênero, até estilos inventados), e clique em &quot;Gerar&quot;. Pra estilos gerados (não os de nomes reais), dá pra filtrar o resultado por &quot;Começa com...&quot; e &quot;Termina com...&quot;. Clicar num nome da lista copia ele pra área de transferência.</source>
         <translation>Un generatore di nomi per quando l&apos;ispirazione non arriva: scegli la categoria (Personaggi, Luoghi o Armi), uno stile (varia a seconda della categoria — dai nomi reali, con opzione di genere, fino a stili inventati) e clicca su &quot;Genera&quot;. Per gli stili generati (non quelli dei nomi reali) puoi filtrare il risultato con &quot;Inizia con...&quot; e &quot;Finisce con...&quot;. Cliccando su un nome dell&apos;elenco lo copi negli appunti.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3294"/>
+        <location filename="../src/HelpPanel.cpp" line="3301"/>
         <source>Glossário.</source>
         <translation>Glossario.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3295"/>
+        <location filename="../src/HelpPanel.cpp" line="3302"/>
         <source>A aba Glossário guarda os termos do seu mundo: siglas, facções, gírias. Ela tem um tópico só dela aqui na Ajuda.</source>
         <translation>La scheda Glossario conserva i termini del tuo mondo: sigle, fazioni, gergo. Ha un argomento tutto suo qui nella Guida.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3305"/>
+        <location filename="../src/HelpPanel.cpp" line="3312"/>
         <source>Dentro de uma gaveta de Personagens, passe o mouse sobre um card: um botãozinho aparece no canto superior direito dele.</source>
         <translation>Dentro un cassetto di Personaggi, passa il mouse su una scheda: nell&apos;angolo in alto a destra compare un pulsantino.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3317"/>
+        <location filename="../src/HelpPanel.cpp" line="3324"/>
         <source>Arraste esse botão até outro personagem e solte. Se ainda não existir um vínculo entre os dois, abre a criação:</source>
         <translation>Trascina quel pulsante su un altro personaggio e rilascialo. Se tra i due non esiste ancora un legame, si apre la creazione:</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3329"/>
+        <location filename="../src/HelpPanel.cpp" line="3336"/>
         <source>Escolha um tipo (a lista já vem com várias opções prontas, organizadas por categoria — Família, Romântico, Social, Conflito e Poder — com alternância entre versão masculina/feminina, mas você também pode digitar um tipo personalizado), escreva uma descrição/histórico se quiser, e escolha a cor da linha. Note que essa opção só fica disponível quando a gaveta está exibindo os cards numa grade de até 2 colunas (grades mais densas não desenham vínculos).</source>
         <translation>Scegli un tipo (l&apos;elenco ha già varie opzioni pronte, organizzate per categoria — Famiglia, Romantico, Sociale, Conflitto e Potere — con l&apos;alternanza tra versione maschile/femminile, ma puoi anche scrivere un tipo personalizzato), scrivi una descrizione/storia se vuoi e scegli il colore della linea. Nota che questa opzione è disponibile solo quando il cassetto mostra le schede in una griglia fino a 2 colonne (le griglie più fitte non disegnano i legami).</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3337"/>
+        <location filename="../src/HelpPanel.cpp" line="3344"/>
         <source>Feito isso, uma linha conectando os dois cards aparece na gaveta. Passe o mouse sobre a linha pra ver o tipo do vínculo, ou clique nela pra abrir a visão de leitura:</source>
         <translation>Fatto questo, nel cassetto compare una linea che collega le due schede. Passa il mouse sulla linea per vedere il tipo di legame, oppure cliccaci per aprire la vista di lettura:</translation>
     </message>
@@ -16773,17 +16840,17 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">In questa vista puoi modificare il legame (matita), creare un documento a partire da esso — con il nome &quot;Tizio ↔ Caia&quot; già suggerito e la richiesta del cassetto di destinazione —, eliminarlo o chiudere. Eliminare un personaggio rimuove automaticamente tutti i legami che aveva.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3361"/>
+        <location filename="../src/HelpPanel.cpp" line="3368"/>
         <source>Pra acessar, abra o Pensário (F4) e clique no ícone de mapa no cabeçalho dele. Ele abre num painel próprio, flutuante e redimensionável.</source>
         <translation>Per accedervi, apri il Pensarium (F4) e clicca sull&apos;icona della mappa nella sua intestazione. Si apre in un pannello a sé, fluttuante e ridimensionabile.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3373"/>
+        <location filename="../src/HelpPanel.cpp" line="3380"/>
         <source>Você pode navegar por &quot;Ir para local&quot;, escolhendo País, Estado e Cidade em sequência, ou buscar direto pelo nome (a busca sugere países, estados e cidades conforme você digita). Clicar em qualquer lugar do mapa mostra um card com informações dele (capital e população, no caso de países; população, no caso de cidades). Também há uma régua pra medir distância entre dois pontos, e botões pra alternar entre mapa simples ou texturizado, e entre projeção plana ou globo 3D.</source>
         <translation>Puoi navigare con &quot;Vai a un luogo&quot;, scegliendo in sequenza Paese, Stato e Città, oppure cercare direttamente per nome (la ricerca suggerisce paesi, stati e città mentre scrivi). Cliccando in qualsiasi punto della mappa compare una scheda con le sue informazioni (capitale e popolazione per i paesi; popolazione per le città). C&apos;è anche un righello per misurare la distanza tra due punti, e dei pulsanti per passare dalla mappa semplice a quella con texture, e dalla proiezione piana al globo 3D.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3389"/>
+        <location filename="../src/HelpPanel.cpp" line="3396"/>
         <source>Pra fixar um marcador de referência (pin) num local, use o botão de fixar pin na barra de navegação e clique no mapa. O popup do pin pede um nome, uma nota opcional, e permite vincular esse pin a qualquer elemento das suas gavetas (um personagem, por exemplo) — ou deixar sem vínculo. Clicar num pin já existente reabre esse popup pra editar.</source>
         <translation>Per fissare un segnaposto (pin) in un luogo, usa il pulsante del pin nella barra di navigazione e clicca sulla mappa. Il popup del pin chiede un nome, una nota facoltativa e ti permette di collegare quel pin a qualsiasi elemento dei tuoi cassetti (un personaggio, per esempio) — o di lasciarlo senza collegamento. Cliccando su un pin esistente si riapre il popup per modificarlo.</translation>
     </message>
@@ -16844,7 +16911,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Subito sotto, l&apos;elenco dei Legami di quel personaggio (gli stessi legami che crei trascinando un personaggio sopra un altro nel cassetto) — qui è solo consultazione, creare/modificare un legame si fa sempre nel cassetto.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3680"/>
+        <location filename="../src/HelpPanel.cpp" line="3687"/>
         <source>Química.</source>
         <translation>Intesa.</translation>
     </message>
@@ -16865,7 +16932,7 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">Infine, il contenuto effettivo della scheda (o del documento libero, se il personaggio non usa una scheda strutturata) di quel personaggio, mostrato lì stesso — senza dover aprire il cassetto. Solo il testo: le foto dentro la scheda/documento non compaiono qui (la foto del personaggio è già in alto). L&apos;area ha un&apos;altezza limitata e scorre al suo interno se il contenuto è lungo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3696"/>
+        <location filename="../src/HelpPanel.cpp" line="3703"/>
         <source>Fica na barra superior, ao lado do botão de Lembretes.</source>
         <translation>Si trova nella barra superiore, accanto al pulsante Promemoria.</translation>
     </message>
@@ -16874,52 +16941,52 @@ Seleziona un passaggio che apre un filo nella storia e usa &quot;Segna come ganc
         <translation type="vanished">L&apos;app esamina una cartella di suoni sul tuo computer ed elenca i file audio che vi trova. Suona una sola traccia alla volta (sceglierne una nuova sostituisce quella in riproduzione), in loop continuo, con un unico controllo del volume per tutte. La traccia e il volume scelti vengono salvati e tornano uguali la prossima volta che apri l&apos;app.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3731"/>
+        <location filename="../src/HelpPanel.cpp" line="3738"/>
         <source>Fica na barra superior, ao lado do Som Imersivo. Um aviso vermelho aparece no botão quando você tem lembretes ativos.</source>
         <translation>Si trova nella barra superiore, accanto a Suono immersivo. Quando hai promemoria attivi, sul pulsante compare un avviso rosso.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3743"/>
+        <location filename="../src/HelpPanel.cpp" line="3750"/>
         <source>Digite o texto do lembrete e aperte Enter (ou o &quot;+&quot;) pra criá-lo. Se marcar &quot;Notificar às&quot;, escolha um horário do dia — ao chegar nesse horário, um aviso aparece dentro do próprio app (não é uma notificação do Windows). Lembretes não têm data específica (só horário), nem prioridade, nem vínculo com capítulos ou documentos — são só lembretes de texto livre mesmo.</source>
         <translation>Scrivi il testo del promemoria e premi Invio (o il &quot;+&quot;) per crearlo. Se selezioni &quot;Notifica alle&quot;, scegli un orario del giorno — a quell&apos;ora compare un avviso dentro l&apos;app stessa (non è una notifica di Windows). I promemoria non hanno una data specifica (solo l&apos;orario), né priorità, né collegamento a capitoli o documenti — sono semplici promemoria di testo libero.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3758"/>
+        <location filename="../src/HelpPanel.cpp" line="3765"/>
         <source>Marque o quadradinho de um lembrete pra concluí-lo; ele vai pra uma lista de &quot;Concluídos&quot; que pode ser expandida ou escondida, com opção de limpar tudo de uma vez.</source>
         <translation>Spunta la casella di un promemoria per completarlo; passa a un elenco &quot;Completati&quot; che si può espandere o nascondere, con l&apos;opzione di svuotarlo tutto in una volta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3769"/>
+        <location filename="../src/HelpPanel.cpp" line="3776"/>
         <source>Caso você tenha escrito uma cena, gostou dela, mas por algum motivo quer reescrevê-la, dá pra fazer isso sem perder a cena que já escreveu — e é mais simples do que parece.</source>
         <translation>Se hai scritto una scena, ti è piaciuta, ma per qualche motivo vuoi riscriverla, puoi farlo senza perdere la scena già scritta — ed è più semplice di quanto sembri.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3773"/>
+        <location filename="../src/HelpPanel.cpp" line="3780"/>
         <source>No painel de Manuscrito, acesse a sua cena diretamente — essa opção não é acessível em capítulos completos, só em cenas isoladas. Então você precisa abrir a cena sozinha no editor, não o capítulo inteiro.</source>
         <translation>Nel pannello Manoscritto, apri direttamente la tua scena — questa opzione non è disponibile per i capitoli interi, solo per le scene singole. Quindi devi aprire la scena da sola nell&apos;editor, non l&apos;intero capitolo.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3786"/>
+        <location filename="../src/HelpPanel.cpp" line="3793"/>
         <source>Quando a cena abrir sozinha, aparece um botão discreto ao lado do nome dela, na barra superior. Clique nele — sim, ele é bem pequeno e discreto mesmo, é de propósito.</source>
         <translation>Quando la scena si apre da sola, accanto al suo nome nella barra superiore compare un pulsante discreto. Cliccaci — sì, è davvero piccolo e discreto, apposta.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3798"/>
+        <location filename="../src/HelpPanel.cpp" line="3805"/>
         <source>Ao clicar, aparecem três opções: nova, primária e apagar.</source>
         <translation>Cliccando compaiono tre opzioni: nuova, principale ed elimina.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3809"/>
+        <location filename="../src/HelpPanel.cpp" line="3816"/>
         <source>&lt;b&gt;+ nova&lt;/b&gt; cria outra variação da cena: um popup pede um nome pra ela e, ao confirmar, a variação já abre em branco no editor, pronta pra escrever.</source>
         <translation>&lt;b&gt;+ nuova&lt;/b&gt; crea un&apos;altra variante della scena: un popup chiede un nome e, alla conferma, la variante si apre vuota nell&apos;editor, pronta per la scrittura.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3812"/>
+        <location filename="../src/HelpPanel.cpp" line="3819"/>
         <source>&lt;b&gt;★ primária&lt;/b&gt; define qual variação é a principal — é ela que aparece quando o capítulo inteiro é aberto de uma vez e também a que sai na exportação.</source>
         <translation>&lt;b&gt;★ principale&lt;/b&gt; definisce quale variante è quella principale — è quella che compare quando l&apos;intero capitolo viene aperto in una volta ed è anche quella che viene esportata.</translation>
     </message>
     <message>
-        <location filename="../src/HelpPanel.cpp" line="3815"/>
+        <location filename="../src/HelpPanel.cpp" line="3822"/>
         <source>&lt;b&gt;✕ apagar&lt;/b&gt; exclui a variação que está aberta no momento.</source>
         <translation>&lt;b&gt;✕ elimina&lt;/b&gt; cancella la variante aperta in quel momento.</translation>
     </message>
@@ -37721,224 +37788,753 @@ La × toglie una riga che non è una battuta, e non torna più.</translation>
 <context>
     <name>QuickCover</name>
     <message>
-        <location filename="../src/QuickCover.cpp" line="844"/>
+        <location filename="../src/QuickCover.cpp" line="1084"/>
         <source>Texto</source>
         <translation>Testo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1380"/>
-        <location filename="../src/QuickCover.cpp" line="1395"/>
+        <location filename="../src/QuickCover.cpp" line="1686"/>
+        <location filename="../src/QuickCover.cpp" line="1701"/>
         <source>Thriller</source>
         <translation>Thriller</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1381"/>
-        <location filename="../src/QuickCover.cpp" line="1396"/>
+        <location filename="../src/QuickCover.cpp" line="1687"/>
+        <location filename="../src/QuickCover.cpp" line="1702"/>
         <source>Romance</source>
         <translation>Romance</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1382"/>
+        <location filename="../src/CoverRings.cpp" line="81"/>
+        <source>Runas</source>
+        <translation>Rune</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="83"/>
+        <source>Lâmina</source>
+        <translation>Lama</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="83"/>
+        <source>Fios em volta</source>
+        <translation>Fili attorno</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="85"/>
+        <source>Mostrador</source>
+        <translation>Quadrante</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="85"/>
+        <location filename="../src/CoverRings.cpp" line="95"/>
+        <location filename="../src/CoverRings.cpp" line="167"/>
+        <source>Marcas</source>
+        <translation>Tacche</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="87"/>
+        <source>Partido</source>
+        <translation>Spezzato</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="87"/>
+        <source>Quebras</source>
+        <translation>Interruzioni</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="89"/>
+        <location filename="../src/CoverRings.cpp" line="131"/>
+        <source>Fios</source>
+        <translation>Fili</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="91"/>
+        <source>Pincel</source>
+        <translation>Pennello</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="91"/>
+        <source>Cerdas</source>
+        <translation>Setole</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="93"/>
+        <source>Rosácea</source>
+        <translation>Rosone</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="93"/>
+        <location filename="../src/CoverRings.cpp" line="143"/>
+        <source>Pétalas</source>
+        <translation>Petali</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="95"/>
+        <source>Astrolábio</source>
+        <translation>Astrolabio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="97"/>
+        <source>Sol</source>
+        <translation>Sole</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="97"/>
+        <location filename="../src/CoverRings.cpp" line="147"/>
+        <location filename="../src/CoverRings.cpp" line="183"/>
+        <source>Raios</source>
+        <translation>Raggi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="99"/>
+        <source>Louros</source>
+        <translation>Allori</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="99"/>
+        <source>Folhas</source>
+        <translation>Foglie</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="101"/>
+        <location filename="../src/CoverRings.cpp" line="155"/>
+        <source>Espinhos</source>
+        <translation>Spine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="103"/>
+        <source>Trançado</source>
+        <translation>Intreccio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="103"/>
+        <location filename="../src/CoverRings.cpp" line="127"/>
+        <location filename="../src/CoverRings.cpp" line="169"/>
+        <location filename="../src/CoverRings.cpp" line="185"/>
+        <source>Voltas</source>
+        <translation>Giri</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="105"/>
+        <source>Luas</source>
+        <translation>Lune</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="107"/>
+        <source>Relógio</source>
+        <translation>Orologio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="107"/>
+        <source>Minutos</source>
+        <translation>Minuti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="109"/>
+        <source>Serpente</source>
+        <translation>Serpente</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="109"/>
+        <location filename="../src/CoverRings.cpp" line="197"/>
+        <source>Escamas</source>
+        <translation>Squame</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="111"/>
+        <source>Órbitas</source>
+        <translation>Orbite</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="113"/>
+        <source>Selo</source>
+        <translation>Sigillo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="113"/>
+        <location filename="../src/CoverRings.cpp" line="157"/>
+        <source>Pontas</source>
+        <translation>Punte</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="115"/>
+        <source>Asas</source>
+        <translation>Ali</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="115"/>
+        <source>Penas</source>
+        <translation>Piume</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="117"/>
+        <source>Guirlanda</source>
+        <translation>Ghirlanda</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="117"/>
+        <location filename="../src/CoverRings.cpp" line="161"/>
+        <source>Flores</source>
+        <translation>Fiori</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="119"/>
+        <source>Arabesco</source>
+        <translation>Arabesco</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="119"/>
+        <source>Volutas</source>
+        <translation>Volute</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="121"/>
+        <source>Árvore</source>
+        <translation>Albero</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="121"/>
+        <source>Galhos</source>
+        <translation>Rami</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="123"/>
+        <source>Chamas</source>
+        <translation>Fiamme</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="123"/>
+        <source>Labaredas</source>
+        <translation>Vampe</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="125"/>
+        <source>Engrenagens</source>
+        <translation>Ingranaggi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="125"/>
+        <source>Dentes</source>
+        <translation>Denti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="127"/>
+        <source>Labirinto</source>
+        <translation>Labirinto</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="129"/>
+        <source>Digital</source>
+        <translation>Impronta</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="129"/>
+        <source>Linhas</source>
+        <translation>Linee</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="131"/>
+        <source>Teia</source>
+        <translation>Ragnatela</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="133"/>
+        <source>Estilhaços</source>
+        <translation>Schegge</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="133"/>
+        <source>Cacos</source>
+        <translation>Cocci</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="135"/>
+        <source>Revoada</source>
+        <translation>Stormo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="135"/>
+        <source>Pássaros</source>
+        <translation>Uccelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="137"/>
+        <source>Partitura</source>
+        <translation>Spartito</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="137"/>
+        <source>Notas</source>
+        <translation>Note</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="139"/>
+        <source>Corrente</source>
+        <translation>Catena</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="139"/>
+        <source>Elos</source>
+        <translation>Anelli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="141"/>
+        <source>Tentáculos</source>
+        <translation>Tentacoli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="141"/>
+        <source>Braços</source>
+        <translation>Bracci</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="143"/>
+        <source>Mandala</source>
+        <translation>Mandala</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="145"/>
+        <source>Constelação</source>
+        <translation>Costellazione</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="145"/>
+        <source>Estrelas</source>
+        <translation>Stelle</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="147"/>
+        <source>Art déco</source>
+        <translation>Art déco</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="149"/>
+        <source>Cristais</source>
+        <translation>Cristalli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="151"/>
+        <source>Pontos</source>
+        <translation>Punti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="151"/>
+        <source>Pontos por volta</source>
+        <translation>Punti per giro</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="153"/>
+        <source>Espadas</source>
+        <translation>Spade</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="155"/>
+        <source>Dragão</source>
+        <translation>Drago</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="157"/>
+        <source>Coroa</source>
+        <translation>Corona</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="159"/>
+        <source>Caveiras</source>
+        <translation>Teschi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="161"/>
+        <source>Cerejeira</source>
+        <translation>Ciliegio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="163"/>
+        <source>Cogumelos</source>
+        <translation>Funghi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="165"/>
+        <source>Olhos</source>
+        <translation>Occhi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="167"/>
+        <source>Rosa dos ventos</source>
+        <translation>Rosa dei venti</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="169"/>
+        <source>Meandro</source>
+        <translation>Greca</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="171"/>
+        <source>Renda</source>
+        <translation>Pizzo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="171"/>
+        <source>Babados</source>
+        <translation>Balze</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="173"/>
+        <source>Sangue</source>
+        <translation>Sangue</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="173"/>
+        <source>Escorridos</source>
+        <translation>Colature</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="175"/>
+        <source>Portal</source>
+        <translation>Portale</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="175"/>
+        <source>Faíscas</source>
+        <translation>Scintille</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="177"/>
+        <source>Buraco negro</source>
+        <translation>Buco nero</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="177"/>
+        <source>Linhas do disco</source>
+        <translation>Linee del disco</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="179"/>
+        <source>Circuito</source>
+        <translation>Circuito</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="179"/>
+        <source>Trilhas</source>
+        <translation>Piste</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="181"/>
+        <source>Interferência</source>
+        <translation>Interferenza</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="181"/>
+        <source>Cortes</source>
+        <translation>Tagli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="183"/>
+        <source>Elétrico</source>
+        <translation>Elettrico</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="185"/>
+        <source>DNA</source>
+        <translation>DNA</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="187"/>
+        <source>Tambor</source>
+        <translation>Tamburo</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="187"/>
+        <source>Câmaras</source>
+        <translation>Camere</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="189"/>
+        <source>Barbante</source>
+        <translation>Filo rosso</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="189"/>
+        <source>Alfinetes</source>
+        <translation>Spilli</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="191"/>
+        <source>Frequência</source>
+        <translation>Frequenza</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="191"/>
+        <source>Barras</source>
+        <translation>Barre</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="193"/>
+        <source>Violão</source>
+        <translation>Chitarra</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="193"/>
+        <source>Mosaico</source>
+        <translation>Mosaico</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="195"/>
+        <source>Patinhas</source>
+        <translation>Zampette</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="197"/>
+        <source>Ondas</source>
+        <translation>Onde</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="199"/>
+        <source>Película</source>
+        <translation>Pellicola</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="199"/>
+        <source>Quadros</source>
+        <translation>Fotogrammi</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="219"/>
+        <location filename="../src/QuickCover.cpp" line="1688"/>
         <source>Fantasia</source>
         <translation>Fantasy</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1383"/>
+        <location filename="../src/CoverRings.cpp" line="221"/>
+        <source>Sombrio</source>
+        <translation>Oscuro</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="223"/>
+        <source>Romance e época</source>
+        <translation>Romance ed epoca</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="225"/>
+        <source>Suspense e crime</source>
+        <translation>Suspense e crimine</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="227"/>
+        <source>Céu e viagem</source>
+        <translation>Cielo e viaggio</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="229"/>
+        <source>Máquinas e ficção científica</source>
+        <translation>Macchine e fantascienza</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="231"/>
+        <source>Natureza e música</source>
+        <translation>Natura e musica</translation>
+    </message>
+    <message>
+        <location filename="../src/CoverRings.cpp" line="233"/>
+        <source>Simples</source>
+        <translation>Semplici</translation>
+    </message>
+    <message>
+        <location filename="../src/QuickCover.cpp" line="1689"/>
         <source>Literário</source>
         <translation>Letterario</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1384"/>
+        <location filename="../src/QuickCover.cpp" line="1690"/>
         <source>Ficção científica</source>
         <translation>Fantascienza</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1385"/>
+        <location filename="../src/QuickCover.cpp" line="1691"/>
         <source>Terror</source>
         <translation>Horror</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1386"/>
+        <location filename="../src/QuickCover.cpp" line="1692"/>
         <source>Minimalista</source>
         <translation>Minimalista</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1387"/>
+        <location filename="../src/QuickCover.cpp" line="1693"/>
         <source>Título de lado</source>
         <translation>Titolo di lato</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1391"/>
+        <location filename="../src/QuickCover.cpp" line="1697"/>
         <source>Dourado em arco</source>
         <translation>Dorato ad arco</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1392"/>
+        <location filename="../src/QuickCover.cpp" line="1698"/>
         <source>Entalhado na pedra</source>
         <translation>Inciso nella pietra</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1393"/>
+        <location filename="../src/QuickCover.cpp" line="1699"/>
         <source>Relevo clássico</source>
         <translation>Rilievo classico</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1394"/>
+        <location filename="../src/QuickCover.cpp" line="1700"/>
         <source>Neon</source>
         <translation>Neon</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1397"/>
+        <location filename="../src/QuickCover.cpp" line="1703"/>
         <source>Prata fria</source>
         <translation>Argento freddo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1398"/>
+        <location filename="../src/QuickCover.cpp" line="1704"/>
         <source>Gótico</source>
         <translation>Gotico</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1399"/>
+        <location filename="../src/QuickCover.cpp" line="1705"/>
         <source>Máquina de escrever</source>
         <translation>Macchina da scrivere</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1400"/>
+        <location filename="../src/QuickCover.cpp" line="1706"/>
         <source>Só o contorno</source>
         <translation>Solo il contorno</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1401"/>
+        <location filename="../src/QuickCover.cpp" line="1707"/>
         <source>Cobre medieval</source>
         <translation>Rame medievale</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1402"/>
+        <location filename="../src/QuickCover.cpp" line="1708"/>
         <source>Degradê de pôr do sol</source>
         <translation>Sfumatura del tramonto</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1508"/>
+        <location filename="../src/QuickCover.cpp" line="1814"/>
         <source>Detalhe do modelo</source>
         <translation>Dettaglio del modello</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1547"/>
+        <location filename="../src/QuickCover.cpp" line="1853"/>
         <source>Nenhum</source>
         <translation>Nessuno</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1547"/>
+        <location filename="../src/QuickCover.cpp" line="1853"/>
         <source>Relevo</source>
         <translation>Rilievo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1548"/>
+        <location filename="../src/QuickCover.cpp" line="1854"/>
         <source>Entalhe</source>
         <translation>Incisione</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1548"/>
+        <location filename="../src/QuickCover.cpp" line="1854"/>
         <source>Laser</source>
         <translation>Laser</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1549"/>
+        <location filename="../src/QuickCover.cpp" line="1855"/>
         <source>Ouro</source>
         <translation>Oro</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1549"/>
+        <location filename="../src/QuickCover.cpp" line="1855"/>
         <source>Prata</source>
         <translation>Argento</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1550"/>
+        <location filename="../src/QuickCover.cpp" line="1856"/>
         <source>Cobre</source>
         <translation>Rame</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1550"/>
+        <location filename="../src/QuickCover.cpp" line="1856"/>
         <source>Metal na cor</source>
         <translation>Metallo a colore</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1557"/>
+        <location filename="../src/QuickCover.cpp" line="1863"/>
         <source>Original</source>
         <translation>Originale</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1557"/>
+        <location filename="../src/QuickCover.cpp" line="1863"/>
         <source>P&amp;B</source>
         <translation>B/N</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1558"/>
+        <location filename="../src/QuickCover.cpp" line="1864"/>
         <source>P&amp;B quente</source>
         <translation>B/N caldo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1558"/>
+        <location filename="../src/QuickCover.cpp" line="1864"/>
         <source>Sépia</source>
         <translation>Seppia</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1559"/>
+        <location filename="../src/QuickCover.cpp" line="1865"/>
         <source>Vintage</source>
         <translation>Vintage</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1559"/>
+        <location filename="../src/QuickCover.cpp" line="1865"/>
         <source>Desbotado</source>
         <translation>Sbiadito</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1560"/>
+        <location filename="../src/QuickCover.cpp" line="1866"/>
         <source>Quente</source>
         <translation>Caldo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1560"/>
+        <location filename="../src/QuickCover.cpp" line="1866"/>
         <source>Frio</source>
         <translation>Freddo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1561"/>
+        <location filename="../src/QuickCover.cpp" line="1867"/>
         <source>Noir</source>
         <translation>Noir</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1561"/>
+        <location filename="../src/QuickCover.cpp" line="1867"/>
         <source>Dramático</source>
         <translation>Drammatico</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1562"/>
+        <location filename="../src/QuickCover.cpp" line="1868"/>
         <source>Negativo</source>
         <translation>Negativo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1569"/>
+        <location filename="../src/QuickCover.cpp" line="1875"/>
         <source>Retângulo</source>
         <translation>Rettangolo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1569"/>
+        <location filename="../src/QuickCover.cpp" line="1875"/>
         <source>Círculo</source>
         <translation>Cerchio</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1570"/>
+        <location filename="../src/QuickCover.cpp" line="1876"/>
         <source>Triângulo</source>
         <translation>Triangolo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1570"/>
+        <location filename="../src/QuickCover.cpp" line="1876"/>
         <source>Losango</source>
         <translation>Rombo</translation>
     </message>
     <message>
-        <location filename="../src/QuickCover.cpp" line="1571"/>
+        <location filename="../src/QuickCover.cpp" line="1877"/>
         <source>Linha</source>
         <translation>Linea</translation>
     </message>

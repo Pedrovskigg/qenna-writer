@@ -88,7 +88,8 @@ CoverStage::Handles CoverStage::handles(const QuickCover::Layer& l) const
     const qreal k = scale();
     const qreal pad = 6 / k;
     h.box = QuickCover::layerBox(l, m_title, m_author).adjusted(-pad, -pad, pad, pad);
-    h.rot = QPointF(h.box.center().x(), h.box.top() - 22 / k);
+    // no anel a bolinha de girar fica por dentro: em cima dele mora a barra
+    h.rot = QPointF(h.box.center().x(), h.box.top() + (l.isRing() ? 26 : -22) / k);
     h.size = h.box.bottomRight();
     h.shape = l.isShape() && l.shape != QLatin1String("line");
     h.sizeX = QPointF(h.box.right(), h.box.center().y());
@@ -122,6 +123,8 @@ QStringList CoverStage::hits(const QPointF& pt) const
         const QRectF b = QuickCover::layerBox(l, m_title, m_author);
         const QPointF local = rotateAround(pt, QuickCover::pivot(l), -l.angle);
         const qreal pad = qMax(10.0, 8 / scale());
+        // o anel é redondo: nos cantos da caixa dele se clica no que está atrás
+        if (l.isRing() && std::hypot(local.x() - b.center().x(), local.y() - b.center().y()) > b.width() / 2 * 1.08 + pad) continue;
         if (b.adjusted(-pad, -pad, pad, pad).contains(local))
             found.push_back({ l.id, qMax<qreal>(1.0, b.width()) * qMax<qreal>(1.0, b.height()), i });
     }
@@ -211,7 +214,7 @@ void CoverStage::paintEvent(QPaintEvent*)
     if (!l->locked) {
         const QColor ring = mix(pal.app, Qt::black, 0.6);
         const QPointF top(box.center().x(), box.top());
-        const QPointF knob(box.center().x(), box.top() - 22);
+        const QPointF knob(box.center().x(), box.top() + (l->isRing() ? 26 : -22));
         p.setPen(QPen(col, 1.2));
         p.drawLine(top, knob);
         p.setPen(QPen(col, 2));
@@ -317,6 +320,8 @@ void CoverStage::mouseMoveEvent(QMouseEvent* e)
             l->fontSize = qBound(8, qRound(o.fontSize * f), 400);
         } else if (l->isImage()) {
             l->width = qBound(0.04, o.width * f, 1.5);
+        } else if (l->isRing()) {
+            l->width = qBound(0.1, o.width * f, 1.6);
         } else {
             const QPointF local = rotateAround(pt, p, -l->angle) - p;
             const qreal lx = qAbs(local.x()), ly = qAbs(local.y());

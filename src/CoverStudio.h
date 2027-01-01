@@ -2,7 +2,7 @@
 // Estúdio da capa: o editor completo da capa rápida (06/12/2026), portado do
 // Lab "Ferramentas do Cover" (caminho 2, Estúdio). O Pe pediu o trilho com os
 // Elementos desmontados: Modelos, Títulos, Fotos, Texto, Símbolo, Forma,
-// Imagem, Ajustes e Camadas. A gaveta mostra o trilho escolhido; a capa fica
+// Anel (31/12/2026), Imagem, Ajustes e Camadas. A gaveta mostra o trilho escolhido; a capa fica
 // no meio da mesa e a camada escolhida ganha uma barra flutuante em cima dela,
 // que abre um painel com a seção pedida (Texto, Acabamento, Forma, Efeitos...).
 // Desfazer e refazer guardam a capa inteira (Ctrl+Z / Ctrl+Y).
@@ -84,6 +84,7 @@ private:
     QWidget* drawerTexto();
     QWidget* drawerSimbolo();
     QWidget* drawerForma();
+    QWidget* drawerAnel();
     QWidget* drawerImagem();
     QWidget* drawerAjustes();
     QWidget* drawerCamadas();
@@ -104,6 +105,8 @@ private:
     QWidget* colorL(const QString& label, const QString& id, QColor QuickCover::Layer::* m, const QString& title);
     QWidget* section(const QString& id, const QString& title, QWidget* content, bool closedByDefault);
     QWidget* finishTiles(const QString& id);
+    void setRingColor(const QString& id, const QColor& c);
+    QString ringTarget() const;   // o anel que a gaveta troca (vazio = clicar põe um)
     QWidget* hint(const QString& text, QWidget* parent = nullptr);
     void pickColor(QWidget* anchor, std::function<QColor()> get, std::function<void(const QColor&)> set, const QString& title);
 

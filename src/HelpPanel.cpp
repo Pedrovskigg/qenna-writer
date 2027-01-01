@@ -2298,7 +2298,7 @@ QString HelpPanel::coverContent() const
 
     step(1, tr("O Estúdio."),
          tr("A capa fica no meio da janela, grande. À esquerda, o trilho com as gavetas: Modelos, Títulos, Fotos, Texto, "
-            "Símbolo, Forma, Imagem, Ajustes e Camadas. Em cima, desfazer e refazer, \"Salvar como imagem\", Cancelar e "
+            "Símbolo, Forma, Anel, Imagem, Ajustes e Camadas. Em cima, desfazer e refazer, \"Salvar como imagem\", Cancelar e "
             "Pronto."));
     html += helpImage(QStringLiteral("/help/capa/studio.png"), 720);
 
@@ -2338,7 +2338,14 @@ QString HelpPanel::coverContent() const
             "ganham cor e acabamento como um texto. Forma põe faixas, molduras, selos e fios. Imagem põe um PNG com fundo "
             "transparente por cima da foto: um brasão, uma assinatura, o selo de uma editora, e pode ser espelhada."));
 
-    step(7, tr("Camadas."),
+    step(7, tr("Anel."),
+         tr("São 60 ornamentos pra ficar atrás do título, separados por clima: runas, dragão, louros, guirlanda, teia, "
+            "relógio, buraco negro... Clique num pra pôr na capa; com um na capa, clicar em outro troca o desenho, e \"Somar "
+            "mais um anel\" põe outro junto. No painel Anel você regula o tamanho, a espessura, a quantidade (de folhas, "
+            "raios, espadas, o que aquele anel tiver) e o giro, pode fazer ele sumir embaixo e abrir espaço pro título. Em "
+            "Acabamento, ouro, prata, cobre ou relevo; em Efeitos, o brilho."));
+
+    step(8, tr("Camadas."),
          tr("A lista de tudo que está na capa, de cima pra baixo, como na capa. Arraste pra mudar a ordem, dois cliques "
             "renomeiam, e dá pra esconder ou travar cada camada. Título e autor não saem da capa, mas podem ser escondidos "
             "aqui."));

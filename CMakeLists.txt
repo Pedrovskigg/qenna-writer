@@ -445,6 +445,8 @@ qt_add_executable(qenna-writer
     src/NewProjectSheet.h
     src/QuickCover.cpp
     src/QuickCover.h
+    src/CoverRings.cpp
+    src/CoverRings.h
     src/QuickCoverWidgets.cpp
     src/QuickCoverWidgets.h
     src/CoverStage.cpp
@@ -741,6 +743,7 @@ qt_add_executable(qenna-writer
     resources/whatsnew.qrc
     resources/fonts.qrc
     resources/scriptthemes.qrc
+    resources/coverrings.qrc
     $<$<PLATFORM_ID:Windows>:resources/mira.rc>
 )
 
@@ -749,6 +752,8 @@ set_source_files_properties(src/galaxy/GalaxyBlackHole.cpp src/galaxy/GalaxyCanv
 
 # A Mesa pinta o veio da madeira pixel a pixel na primeira vez que abre
 set_source_files_properties(src/MesaDesk.cpp PROPERTIES COMPILE_OPTIONS "-O2")
+# O Estúdio da capa desfoca sombra e brilho pixel a pixel enquanto a pessoa arrasta
+set_source_files_properties(src/QuickCover.cpp PROPERTIES COMPILE_OPTIONS "-O2")
 
 # O planeta do Citadel é pintado pixel a pixel na montagem do tema: otimizado mesmo no Debug, senão trava ~1 s ao trocar de tema
 set_source_files_properties(src/AnimGenresB.cpp PROPERTIES COMPILE_OPTIONS "-O2")

@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/cover-rings">
+        <file alias="pincel.js">cover-rings/pincel.js</file>
+        <file alias="aneis.js">cover-rings/aneis.js</file>
+        <file alias="aneis2.js">cover-rings/aneis2.js</file>
+        <file alias="aneis3.js">cover-rings/aneis3.js</file>
+    </qresource>
+</RCC>

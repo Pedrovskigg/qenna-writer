@@ -2,10 +2,12 @@
 #include "AppPaths.h"
 
 #include "BackgroundOverlay.h"
+#include "CoverRings.h"
 #include "CoverUtils.h"
 #include "Theme.h"
 
 #include <QBuffer>
+#include <QConicalGradient>
 #include <QCoreApplication>
 #include <QDir>
 #include <QFontMetricsF>
@@ -508,7 +510,7 @@ void blurAlpha(std::vector<uchar>& a, int w, int h, int r)
 // Desenha a silhueta de src desfocada, na cor, deslocada. bounds e offset em
 // unidades do painter (que pode estar girado: a máscara segue os eixos dele).
 void drawBlurred(QPainter& p, const QRectF& bounds, qreal blur, const QColor& color, const QPointF& offset,
-                 const std::function<void(QPainter&)>& src)
+                 const std::function<void(QPainter&)>& src, int times = 1)
 {
     if (color.alpha() == 0 || bounds.isEmpty()) return;
     const qreal dev = std::sqrt(qAbs(p.worldTransform().determinant()));
@@ -553,7 +555,7 @@ void drawBlurred(QPainter& p, const QRectF& bounds, qreal blur, const QColor& co
     }
     p.save();
     p.setRenderHint(QPainter::SmoothPixmapTransform);
-    p.drawImage(area.translated(offset), img);
+    for (int i = 0; i < times; ++i) p.drawImage(area.translated(offset), img);
     p.restore();
 }
 
@@ -759,6 +761,244 @@ void paintImage(QPainter& p, const Layer& l)
     p.restore();
 }
 
+// ── anéis ──
+qreal ringD(const Layer& l) { return kW * qBound(0.1, l.width, 1.6); }
+
+QRectF ringBox(const Layer& l)
+{
+    const qreal d = ringD(l);
+    return QRectF(kW * l.x - d / 2, kH * l.y - d / 2, d, d);
+}
+
+// O desenho do anel em branco, já girado e na escala pedida. As coordenadas
+// são as da capa, com (0,0) no centro do anel.
+struct RingMask { QImage img; QPointF origin; };
+
+RingMask ringMask(const Layer& l, qreal k)
+{
+    static QHash<QString, RingMask> cache;
+    static QStringList order;
+    // anel pequeno: o mesmo desenho, reduzido (com traço de tamanho fixo ele
+    // viraria um borrão)
+    const qreal R = ringD(l) / 2, gen = qMax(R, 108.0), shrink = R / gen;
+    const QString key = QStringLiteral("%1|%2|%3|%4|%5|%6").arg(l.ring).arg(R, 0, 'f', 2)
+                            .arg(l.ringWeight, 0, 'f', 3).arg(l.ringCount).arg(l.angle, 0, 'f', 1).arg(k, 0, 'f', 5);
+    if (const auto it = cache.constFind(key); it != cache.constEnd()) return it.value();
+    const CoverRings::Art art = CoverRings::art(l.ring, gen, l.ringWeight, l.ringCount);
+    if (art.ops.isEmpty()) return {};
+    QTransform t;
+    t.rotate(l.angle);
+    t.scale(shrink, shrink);
+    QRectF area = t.mapRect(art.bounds).adjusted(-12, -12, 12, 12);
+    // na capa grande de verdade só interessa o que cai nela
+    const bool huge = ringD(l) * k > 900 && area.width() * k * area.height() * k > 5.0e6;
+    if (huge) area &= QRectF(-kW * l.x, -kH * l.y, kW, kH).adjusted(-40, -40, 40, 40);
+    const QSize sz(qCeil(area.width() * k), qCeil(area.height() * k));
+    if (sz.isEmpty()) return {};
+    RingMask m;
+    m.origin = area.topLeft();
+    m.img = QImage(sz, QImage::Format_ARGB32_Premultiplied);
+    m.img.fill(Qt::transparent);
+    QPainter q(&m.img);
+    q.setRenderHint(QPainter::Antialiasing);
+    q.scale(k, k);
+    q.translate(-area.topLeft());
+    q.setTransform(t, true);
+    for (const CoverRings::Op& op : art.ops) {
+        q.setCompositionMode(op.cut ? QPainter::CompositionMode_DestinationOut : QPainter::CompositionMode_SourceOver);
+        QColor c(Qt::white);
+        c.setAlphaF(op.cut ? 1.0 : op.alpha);
+        if (op.stroke) q.strokePath(op.path, QPen(c, op.width, Qt::SolidLine, op.round ? Qt::RoundCap : Qt::FlatCap, Qt::RoundJoin));
+        else q.fillPath(op.path, c);
+    }
+    q.end();
+    if (!huge) {
+        cache.insert(key, m);
+        order << key;
+        while (order.size() > 5) cache.remove(order.takeFirst());
+    }
+    return m;
+}
+
+// O metal dá a volta no anel, como luz numa aliança (nas outras camadas ele
+// desce de cima pra baixo).
+QBrush ringMetal(const QString& b, const QColor& c)
+{
+    QList<QColor> m;
+    auto six = [&](std::initializer_list<const char*> l) { for (const char* h : l) m << QColor(QLatin1String(h)); };
+    if (b == QLatin1String("gold")) six({ "#7d5310", "#ffe9a3", "#c58f1d", "#fff7d6", "#a8761a", "#f3cf6b" });
+    else if (b == QLatin1String("silver")) six({ "#6f757c", "#ffffff", "#a9afb6", "#f6f8fa", "#838a92", "#e2e6ea" });
+    else if (b == QLatin1String("copper")) six({ "#6d3414", "#ffd0a6", "#b0632f", "#ffe6cf", "#8a441d", "#e79f6b" });
+    else {
+        auto to = [&](int v, qreal f) {
+            auto ch = [&](int x) { return qRound(x + (v - x) * f); };
+            return QColor(ch(c.red()), ch(c.green()), ch(c.blue()));
+        };
+        m << to(0, .35) << to(255, .6) << to(0, 0) << to(255, .8) << to(0, .22) << to(255, .25);
+    }
+    QConicalGradient g(0, 0, 0.9 * 180.0 / M_PI);
+    for (int i = 0; i <= 12; ++i) g.setColorAt(1.0 - i / 12.0, m.at(i % 6));
+    return g;
+}
+
+// O anel pronto: cor, metal, relevo, o que some e o brilho ou a sombra. Só
+// falta pôr no lugar.
+RingMask ringSprite(const Layer& l, qreal k, const QPainterPath* gap)
+{
+    const RingMask m = ringMask(l, k);
+    if (m.img.isNull()) return {};
+    const qreal R = ringD(l) / 2;
+    const QRectF area(m.origin, QSizeF(m.img.width() / k, m.img.height() / k));
+    const QString& b = l.bevel;
+    const bool metal = isMetal(b);
+
+    auto tinted = [&](const QBrush& br) {
+        QImage c = m.img;
+        QPainter q(&c);
+        q.setCompositionMode(QPainter::CompositionMode_SourceIn);
+        q.scale(k, k);
+        q.translate(-m.origin);
+        q.fillRect(area.adjusted(-2, -2, 2, 2), br);
+        return c;
+    };
+    QBrush paint = l.color;
+    if (metal) paint = ringMetal(b, l.color);
+    else if (l.gradient) paint = gradAcross(QRectF(-R, -R, 2 * R, 2 * R), l.gradientAngle, { QGradientStop(0, l.color), QGradientStop(1, l.color2) });
+
+    QImage out = tinted(paint);
+    if (b != QLatin1String("none") && !b.isEmpty()) {
+        const QImage face = out, light = tinted(QColor(Qt::white)), dark = tinted(QColor(Qt::black));
+        out.fill(Qt::transparent);
+        QPainter q(&out);
+        q.setRenderHint(QPainter::SmoothPixmapTransform);
+        auto put = [&](const QImage& img, qreal d, qreal al) {
+            // o 1.0001 obriga o Qt a respeitar deslocamento menor que um pixel
+            q.setTransform(QTransform(1.0001, 0, 0, 1.0001, d * k, d * k));
+            q.setOpacity(qBound(0.0, al, 1.0));
+            q.drawImage(0, 0, img);
+        };
+        if (b == QLatin1String("laser")) {
+            bevelPasses(b, l.bevelStrength, [&](const QColor& c, qreal dx, qreal) { put(c.red() > 128 ? light : dark, dx, c.alphaF()); });
+        } else {
+            const bool in = b == QLatin1String("engrave");
+            for (int i = qCeil(l.bevelStrength * 0.36); i >= 1; --i) {
+                put(in ? dark : light, -i * 0.8, metal ? 0.32 : 0.30);
+                put(in ? light : dark, i * 0.9, in ? 0.30 : 0.42);
+            }
+        }
+        q.resetTransform();
+        q.setOpacity(1);
+        q.drawImage(0, 0, face);
+    }
+    if (l.ringFade > 0 || gap) {
+        QPainter q(&out);
+        q.setRenderHint(QPainter::Antialiasing);
+        q.setCompositionMode(QPainter::CompositionMode_DestinationOut);
+        q.scale(k, k);
+        q.translate(-m.origin);
+        if (l.ringFade > 0) {
+            const qreal low = R * 1.08, top = low - 2.16 * R * l.ringFade;
+            QLinearGradient g(0, top, 0, top + (low - top) * 0.62);
+            g.setColorAt(0, QColor(0, 0, 0, 0));
+            g.setColorAt(1, Qt::black);
+            q.fillRect(QRectF(area.left() - 2, top, area.width() + 4, qMax(0.0, area.bottom() - top) + 4), g);
+        }
+        if (gap) {
+            const QPainterPath& g = *gap;
+            drawBlurred(q, g.boundingRect(), 26 / kFx, Qt::black, QPointF(), [&](QPainter& x) { x.fillPath(g, Qt::black); });
+        }
+    }
+
+    const bool glow = l.glowSize > 0, shade = !glow && hasShadow(l);
+    if (!glow && !shade) return { out, m.origin };
+    const QPointF off(l.shadowX * kFx, l.shadowY * kFx);
+    const qreal reach = (glow ? l.glowSize : l.shadowBlur) * kFx * 1.5 + 4 + (shade ? qMax(qAbs(off.x()), qAbs(off.y())) : 0);
+    const int pad = qCeil(reach * k);
+    RingMask s;
+    s.origin = m.origin - QPointF(pad / k, pad / k);
+    s.img = QImage(out.size() + QSize(2 * pad, 2 * pad), QImage::Format_ARGB32_Premultiplied);
+    s.img.fill(Qt::transparent);
+    QPainter q(&s.img);
+    q.scale(k, k);
+    q.translate(-s.origin);
+    auto src = [&](QPainter& x) { x.setRenderHint(QPainter::SmoothPixmapTransform); x.drawImage(area, out); };
+    if (glow) drawBlurred(q, area, l.glowSize, l.glowColor, QPointF(), src, 2);
+    else drawBlurred(q, area, l.shadowBlur, l.shadowColor, off, src);
+    q.resetTransform();
+    q.drawImage(QPoint(pad, pad), out);
+    return s;
+}
+
+void paintRing(QPainter& p, const Layer& l, const QPainterPath* gap)
+{
+    const qreal k = std::sqrt(qAbs(p.worldTransform().determinant()));
+    if (k <= 0) return;
+    const QPointF centre(kW * l.x, kH * l.y);
+    QPainterPath local;
+    if (gap) local = gap->translated(-centre);
+    // Os últimos ficam guardados: arrastar o anel ou o título não o refaz. O
+    // lugar na capa só entra na conta quando o anel abre espaço pro título ou
+    // é tão grande que foi cortado na borda (ringMask).
+    static QHash<QString, RingMask> cache;
+    static QStringList order;
+    QString key = QStringLiteral("%1|%2|%3|%4|%5|%6|").arg(l.ring).arg(l.width, 0, 'f', 4).arg(l.ringWeight, 0, 'f', 3)
+                      .arg(l.ringCount).arg(l.angle, 0, 'f', 1).arg(k, 0, 'f', 5)
+                + QStringLiteral("%1|%2|%3|%4|%5|%6|%7|").arg(l.bevel).arg(l.bevelStrength).arg(l.color.name(QColor::HexArgb))
+                      .arg(l.gradient ? l.color2.name(QColor::HexArgb) : QString()).arg(l.gradientAngle).arg(l.ringFade, 0, 'f', 3).arg(l.glowSize)
+                + QStringLiteral("%1|%2|%3|%4|%5").arg(l.glowColor.name(QColor::HexArgb), l.shadowColor.name(QColor::HexArgb))
+                      .arg(l.shadowBlur).arg(l.shadowX).arg(l.shadowY);
+    if (gap) for (int i = 0; i < local.elementCount(); ++i)
+        key += QStringLiteral("|%1,%2").arg(local.elementAt(i).x, 0, 'f', 2).arg(local.elementAt(i).y, 0, 'f', 2);
+    const bool big = ringD(l) * k > 900;
+    RingMask s = big ? RingMask() : cache.value(key);
+    if (s.img.isNull()) {
+        s = ringSprite(l, k, gap ? &local : nullptr);
+        if (s.img.isNull()) return;
+        if (!big) {
+            cache.insert(key, s);
+            order << key;
+            while (order.size() > 5) cache.remove(order.takeFirst());
+        }
+    }
+    p.save();
+    p.setOpacity(p.opacity() * qBound(0.0, l.opacity, 1.0));
+    const QPointF at = p.worldTransform().map(s.origin + centre);
+    p.resetTransform();
+    p.drawImage(QPoint(qRound(at.x()), qRound(at.y())), s.img);
+    p.restore();
+}
+
+// O visual com que o anel chega (o aprovado no Lab).
+void ringLook(Layer& l, const CoverRings::Ring& r)
+{
+    const CoverRings::Look& k = r.look;
+    l.width = k.size;
+    l.angle = 0;
+    l.bevel = QLatin1String(k.finish);
+    l.bevelStrength = 5;
+    l.gradient = false;
+    l.color = QColor(QLatin1String(k.color));
+    l.glowSize = qRound(k.glow / kFx);
+    l.glowColor = QColor(QLatin1String(k.glowColor));
+    l.ringWeight = k.weight;
+    l.ringFade = k.fade;
+    l.ringGap = k.gap;
+    l.opacity = k.opacity;
+    l.shadowColor = QColor(0, 0, 0, 153);
+    l.shadowBlur = k.shadow ? 9 : 0;
+    l.shadowX = 0;
+    l.shadowY = k.shadow ? 2 : 0;
+}
+
+bool sameLook(const Layer& a, const Layer& b)
+{
+    auto eq = [](qreal x, qreal y) { return qAbs(x - y) < 0.0005; };
+    return eq(a.width, b.width) && eq(a.angle, b.angle) && a.bevel == b.bevel && a.bevelStrength == b.bevelStrength
+        && a.gradient == b.gradient && a.color == b.color && eq(a.glowSize, b.glowSize) && a.glowColor == b.glowColor
+        && eq(a.ringWeight, b.ringWeight) && eq(a.ringFade, b.ringFade) && a.ringGap == b.ringGap && eq(a.opacity, b.opacity)
+        && a.shadowColor == b.shadowColor && eq(a.shadowBlur, b.shadowBlur) && eq(a.shadowX, b.shadowX) && eq(a.shadowY, b.shadowY);
+}
+
 Layer baseText(const Spec& s)
 {
     Layer l;
@@ -874,6 +1114,36 @@ Layer shapeLayer(const Spec& s, const QString& shape)
     l.strokeWidth = line ? 4 : 0;
     l.y = 0.45;
     return l;
+}
+
+Layer ringLayer(const Spec& s, const QString& key)
+{
+    Layer l;
+    l.id = newId(s);
+    l.kind = QStringLiteral("ring");
+    l.ring = key;
+    if (const CoverRings::Ring* r = CoverRings::find(key)) {
+        ringLook(l, *r);
+        l.y = r->look.y;
+        l.ringCount = r->count;
+    }
+    return l;
+}
+
+void setRing(Layer& l, const QString& key)
+{
+    const CoverRings::Ring* now = CoverRings::find(key);
+    if (!now || l.ring == key) return;
+    if (const CoverRings::Ring* was = CoverRings::find(l.ring)) {
+        Layer fresh = l;
+        ringLook(fresh, *was);
+        if (sameLook(l, fresh)) {
+            ringLook(l, *now);
+            if (qAbs(l.x - 0.5) < 0.0005 && qAbs(l.y - was->look.y) < 0.0005) l.y = now->look.y;
+        }
+    }
+    l.ring = key;
+    l.ringCount = now->count;
 }
 
 Layer imageLayer(const Spec& s, const QString& dataUrl, qreal aspect, const QString& name)
@@ -1006,6 +1276,14 @@ QJsonObject toJson(const Spec& s)
             j.insert(QStringLiteral("hollow"), l.hollow);
             j.insert(QStringLiteral("cornerRadius"), l.cornerRadius);
         }
+        if (l.isRing()) {
+            j.insert(QStringLiteral("ring"), l.ring);
+            j.insert(QStringLiteral("width"), l.width);
+            j.insert(QStringLiteral("ringWeight"), l.ringWeight);
+            j.insert(QStringLiteral("ringCount"), l.ringCount);
+            j.insert(QStringLiteral("ringFade"), l.ringFade);
+            j.insert(QStringLiteral("ringGap"), l.ringGap);
+        }
         arr.append(j);
     }
     o.insert(QStringLiteral("layers"), arr);
@@ -1094,7 +1372,7 @@ Spec fromJson(const QJsonObject& o, const QString& fallbackFamily)
         l.id = readStr(j, "id", QString());
         if (l.id.isEmpty() || s.indexOf(l.id) >= 0) l.id = newId(s);
         l.kind = readStr(j, "kind", QStringLiteral("text"));
-        if (l.kind != QLatin1String("shape") && l.kind != QLatin1String("image")) l.kind = QStringLiteral("text");
+        if (l.kind != QLatin1String("shape") && l.kind != QLatin1String("image") && l.kind != QLatin1String("ring")) l.kind = QStringLiteral("text");
         l.name = readStr(j, "name", QString());
         l.x = readNum(j, "x", 0.5, -0.5, 1.5);
         l.y = readNum(j, "y", 0.5, -0.5, 1.5);
@@ -1138,6 +1416,14 @@ Spec fromJson(const QJsonObject& o, const QString& fallbackFamily)
             l.height = readNum(j, "height", 0.006, 0.001, 1.2);
             l.hollow = readBool(j, "hollow", false);
             l.cornerRadius = readNum(j, "cornerRadius", 0, 0, 120);
+        } else if (l.isRing()) {
+            l.ring = readStr(j, "ring", QString());
+            const CoverRings::Ring* r = CoverRings::find(l.ring);
+            l.width = readNum(j, "width", 0.9, 0.1, 1.6);
+            l.ringWeight = readNum(j, "ringWeight", 1, 0.3, 3);
+            l.ringCount = qRound(r ? readNum(j, "ringCount", r->count, r->min, r->max) : readNum(j, "ringCount", 12, 0, 220));
+            l.ringFade = readNum(j, "ringFade", 0, 0, 0.9);
+            l.ringGap = readBool(j, "ringGap", false);
         } else {
             l.src = readStr(j, "src", QString());
             l.width = readNum(j, "width", 0.4, 0.02, 1.5);
@@ -1162,6 +1448,7 @@ QRectF layerBox(const Layer& l, const QString& title, const QString& author)
 {
     if (l.isText()) return layoutText(l, layerText(l, title, author)).box;
     if (l.isShape()) return shapeBox(l);
+    if (l.isRing()) return ringBox(l);
     return imageBox(l);
 }
 
@@ -1171,7 +1458,7 @@ QPointF pivot(const Layer& l)
     return QPointF(kW * l.x, kH * l.y);
 }
 
-void paintLayer(QPainter& p, const Layer& l, const QString& title, const QString& author)
+void paintLayer(QPainter& p, const Layer& l, const QString& title, const QString& author, const QPainterPath* ringGap)
 {
     if (l.isText()) {
         const QString t = layerText(l, title, author);
@@ -1179,6 +1466,8 @@ void paintLayer(QPainter& p, const Layer& l, const QString& title, const QString
         paintText(p, l, layoutText(l, t));
     } else if (l.isShape()) {
         paintShape(p, l);
+    } else if (l.isRing()) {
+        paintRing(p, l, l.ringGap ? ringGap : nullptr);
     } else {
         paintImage(p, l);
     }
@@ -1283,11 +1572,28 @@ QImage render(const Spec& s, const QSize& size, bool withText,
         p.drawRect(QRectF(i, i, kW - 2 * i, kH - 2 * i));
     }
 
+    // onde o anel abre espaço pro título: a caixa dele, com uma folga. Sem os
+    // textos (a textura do menu) o anel fica inteiro.
+    QPainterPath gap;
+    for (const Layer& l : s.layers) {
+        if (!withText || l.role != QLatin1String("title") || !l.isText() || l.hidden) continue;
+        if (layerText(l, title, author).trimmed().isEmpty()) continue;
+        QPainterPath box;
+        box.addRect(layerBox(l, title, author).adjusted(-16, -1.6, 16, 0));
+        const QPointF c = pivot(l);
+        QTransform t;
+        t.translate(c.x(), c.y());
+        t.rotate(l.angle);
+        t.translate(-c.x(), -c.y());
+        gap = t.map(box);
+        break;
+    }
+
     // 4) camadas, de baixo pra cima
     for (const Layer& l : s.layers) {
         if (l.hidden || l.id == skipId) continue;
         if (!withText && l.isText() && !l.isSymbol()) continue;
-        paintLayer(p, l, title, author);
+        paintLayer(p, l, title, author, gap.isEmpty() ? nullptr : &gap);
     }
 
     // 5) grão por cima de tudo (como no Cover)

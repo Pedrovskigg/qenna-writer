@@ -1,6 +1,7 @@
 #include "CoverStudio.h"
 
 #include "ColorPopover.h"
+#include "CoverRings.h"
 #include "CoverStage.h"
 #include "CoverUtils.h"
 #include "SheetDialogs.h"
@@ -56,6 +57,7 @@ const char* kIco_photo = R"(<rect x="3" y="5" width="18" height="14" rx="2"/><ci
 const char* kIco_text = R"(<path d="M5 6V4h14v2M12 4v16M9 20h6"/>)";
 const char* kIco_sym = R"(<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>)";
 const char* kIco_shape = R"(<circle cx="8" cy="8" r="4.5"/><rect x="11" y="11" width="9" height="9" rx="1"/>)";
+const char* kIco_ring = R"(<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="5"/><path d="M12 1.5V4M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M19.4 4.6l-1.7 1.7M6.3 17.7l-1.7 1.7"/>)";
 const char* kIco_image = R"(<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 5 5M14 13l2-2 5 5"/>)";
 const char* kIco_adjust = R"(<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>)";
 const char* kIco_layers = R"(<path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/>)";
@@ -495,6 +497,7 @@ void CoverStudio::buildUi()
         { "texto", kIco_text, tr("Texto") },
         { "simbolo", kIco_sym, tr("Símbolo") },
         { "forma", kIco_shape, tr("Forma") },
+        { "anel", kIco_ring, tr("Anel") },
         { "imagem", kIco_image, tr("Imagem") },
         { "ajustes", kIco_adjust, tr("Ajustes") },
         { "camadas", kIco_layers, tr("Camadas") },
@@ -800,6 +803,7 @@ QString CoverStudio::layerName(const Layer& l) const
         for (const auto& c : QuickCover::shapes()) if (c.key == l.shape) return c.label;
         return tr("Forma");
     }
+    if (l.isRing()) return CoverRings::name(l.ring);
     return tr("Imagem");
 }
 
@@ -1222,6 +1226,10 @@ QWidget* CoverStudio::finishTiles(const QString& id)
         if (d.isShape()) {
             if (d.shape == QLatin1String("line")) d.shape = QStringLiteral("rect");
             d.x = 0.162; d.y = 0.0586; d.width = 0.12; d.height = 0.04;
+        } else if (d.isRing()) {
+            // um anel inteiro sumiria aqui: aparece o arco de cima, de perto
+            d.x = 0.162; d.y = 0.19; d.width = 0.46; d.ringFade = 0; d.opacity = 1;
+            d.ringWeight = qMax(1.3, base.ringWeight);
         } else if (d.isImage()) {
             d.x = 0.162; d.y = 0.0586; d.width = 0.12;
         } else {
@@ -1263,6 +1271,7 @@ void CoverStudio::rebuildDrawer()
     else if (m_rail == QLatin1String("texto")) { cap = tr("Texto"); content = drawerTexto(); }
     else if (m_rail == QLatin1String("simbolo")) { cap = tr("Símbolos"); content = drawerSimbolo(); }
     else if (m_rail == QLatin1String("forma")) { cap = tr("Formas"); content = drawerForma(); }
+    else if (m_rail == QLatin1String("anel")) { cap = tr("Anéis"); content = drawerAnel(); }
     else if (m_rail == QLatin1String("imagem")) { cap = tr("Imagem"); content = drawerImagem(); }
     else if (m_rail == QLatin1String("ajustes")) { cap = tr("Ajustes do fundo"); content = drawerAjustes(); }
     else { cap = tr("Camadas"); content = drawerCamadas(); }
@@ -1608,6 +1617,144 @@ QWidget* CoverStudio::drawerForma()
     return w;
 }
 
+QString CoverStudio::ringTarget() const
+{
+    const Layer* l = m_sel.isEmpty() ? nullptr : m_spec.find(m_sel);
+    if (l && l->isRing()) return l->locked ? QString() : l->id;
+    for (int i = m_spec.layers.size() - 1; i >= 0; --i)
+        if (m_spec.layers.at(i).isRing() && !m_spec.layers.at(i).locked && !m_spec.layers.at(i).hidden) return m_spec.layers.at(i).id;
+    return QString();
+}
+
+void CoverStudio::setRingColor(const QString& id, const QColor& c)
+{
+    Layer* x = layer(id);
+    if (!x) return;
+    // ouro, prata e cobre têm a cor deles: escolher uma cor vira "Metal na cor".
+    // O brilho acompanha.
+    x->color = c;
+    if (x->glowSize > 0) x->glowColor = c;
+    if (isMetal(x->bevel)) x->bevel = QStringLiteral("custom");
+}
+
+QWidget* CoverStudio::drawerAnel()
+{
+    auto* w = new QWidget;
+    auto* v = new QVBoxLayout(w);
+    v->setContentsMargins(0, 0, 0, 0);
+    v->setSpacing(10);
+    v->addWidget(hint(tr("O anel entra atrás do título. Com um na capa, clicar em outro troca o desenho.")));
+
+    auto put = [this](const QString& key) {
+        Layer n = QuickCover::ringLayer(m_spec, key);
+        // chega em volta do título ou logo acima (ou abaixo) dele, em vez de
+        // passar por cima das letras
+        for (const Layer& t : std::as_const(m_spec.layers)) {
+            if (t.role != QLatin1String("title") || t.hidden || QuickCover::layerText(t, m_title, m_author).trimmed().isEmpty()) continue;
+            const QRectF b = QuickCover::layerBox(t, m_title, m_author);
+            const qreal c = b.center().y() / kH, top = b.top() / kH, low = b.bottom() / kH, rad = n.width * kW / 2 / kH;
+            if (c > 0.56) n.y = qMin(n.y, qMax(rad - 0.01, top + 0.012 - rad));
+            else if (c < 0.24) n.y = qMax(n.y, qMin(1.01 - rad, low - 0.012 + rad));
+            else n.y = c;
+            break;
+        }
+        // logo abaixo do primeiro texto: é fundo
+        int at = 0;
+        while (at < m_spec.layers.size() && !(m_spec.layers.at(at).isText() && !m_spec.layers.at(at).isSymbol())) ++at;
+        m_spec.layers.insert(at, n);
+        select(n.id);
+        change();
+        toast(tr("%1 na capa").arg(layerName(n)));
+    };
+    const Palette pal = Palette::current();
+    auto* more = new QToolButton(w);
+    more->setObjectName(QStringLiteral("csGhost"));
+    more->setText(tr("Somar mais um anel"));
+    more->setFixedHeight(34);
+    more->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+    more->setCursor(Qt::PointingHandCursor);
+    more->setFocusPolicy(Qt::NoFocus);
+    connect(more, &QToolButton::clicked, this, [this, put]() {
+        const Layer* t = m_spec.find(ringTarget());
+        put(t && t->ring == QLatin1String("fios") ? QStringLiteral("pontos") : QStringLiteral("fios"));
+    });
+    v->addWidget(more);
+
+    QVector<QToolButton*> btns;
+    QStringList keys;
+    for (const CoverRings::Group& gr : CoverRings::groups()) {
+        auto* grid = new QWidget;
+        auto* g = new QGridLayout(grid);
+        g->setContentsMargins(0, 0, 0, 0);
+        g->setSpacing(8);
+        for (int i = 0; i < gr.keys.size(); ++i) {
+            const QString key = QLatin1String(gr.keys.at(i));
+            auto* b = new QToolButton(grid);
+            b->setObjectName(QStringLiteral("csTile"));
+            b->setText(CoverRings::name(key));
+            b->setToolTip(CoverRings::name(key));
+            b->setToolButtonStyle(Qt::ToolButtonTextUnderIcon);
+            b->setIconSize(QSize(70, 70));
+            b->setFixedWidth(88);
+            b->setCheckable(true);
+            b->setCursor(Qt::PointingHandCursor);
+            b->setFocusPolicy(Qt::NoFocus);
+            connect(b, &QToolButton::clicked, this, [this, key, put]() {
+                const QString id = ringTarget();
+                if (id.isEmpty()) { put(key); return; }
+                if (Layer* l = layer(id)) QuickCover::setRing(*l, key);
+                if (m_sel != id) select(id);
+                change();
+                m_rebuildTimer->start();   // a barra mostra a quantidade do anel novo
+            });
+            g->addWidget(b, i / 3, i % 3);
+            btns << b;
+            keys << key;
+        }
+        g->setColumnStretch(3, 1);
+        v->addWidget(section(QStringLiteral("anel-") + QLatin1String(gr.title), CoverRings::groupTitle(gr), grid, false));
+    }
+    auto sync = [this, btns, keys, more]() {
+        const Layer* t = m_spec.find(ringTarget());
+        for (int i = 0; i < btns.size(); ++i) btns.at(i)->setChecked(t && t->ring == keys.at(i));
+        more->setVisible(t != nullptr);
+    };
+    sync();
+    if (m_binds) m_binds->append(sync);
+    // as miniaturas ficam guardadas: a gaveta reabre pronta
+    const QColor ink = pal.ink;
+    lazyIcons(w, btns, [keys, ink](int i) {
+        static QHash<QString, QIcon> cache;
+        const QString id = keys.at(i) + ink.name();
+        if (const auto it = cache.constFind(id); it != cache.constEnd()) return it.value();
+        QImage img(140, 140, QImage::Format_ARGB32_Premultiplied);
+        img.fill(Qt::transparent);
+        {
+            QPainter p(&img);
+            p.setRenderHint(QPainter::Antialiasing);
+            Layer d;
+            d.kind = QStringLiteral("ring");
+            d.ring = keys.at(i);
+            const CoverRings::Ring* r = CoverRings::find(d.ring);
+            d.ringCount = r ? r->count : 12;
+            d.ringWeight = d.ring == QLatin1String("pincel") ? 1.2 : 1.8;
+            d.width = 0.8;
+            d.color = ink;
+            // anel com asa, raio ou galho passa do círculo: enquadra o desenho inteiro
+            const QRectF b = CoverRings::art(d.ring, kW * d.width / 2, d.ringWeight, d.ringCount).bounds;
+            const qreal side = qMin(qMax(b.width(), b.height()), kW * 0.98);
+            const QPointF c = b.center();
+            p.scale(140.0 / side, 140.0 / side);
+            p.translate(side / 2 - kW * d.x - c.x(), side / 2 - kH * d.y - c.y());
+            QuickCover::paintLayer(p, d, QString(), QString());
+        }
+        QPixmap pm = QPixmap::fromImage(img);
+        pm.setDevicePixelRatio(2.0);
+        return *cache.insert(id, QIcon(pm));
+    }, 2);
+    return w;
+}
+
 QWidget* CoverStudio::drawerImagem()
 {
     auto* w = new QWidget;
@@ -1772,6 +1919,15 @@ QWidget* CoverStudio::drawerCamadas()
                 else if (l.shape == QLatin1String("triangle")) p.drawPolygon(QPolygonF({ QPointF(28, 13), QPointF(43, 43), QPointF(13, 43) }));
                 else if (l.shape == QLatin1String("diamond")) p.drawPolygon(QPolygonF({ QPointF(28, 11), QPointF(45, 28), QPointF(28, 45), QPointF(11, 28) }));
                 else p.drawRoundedRect(r2, 3, 3);
+            } else if (l.isRing()) {
+                Layer d = l;
+                d.x = d.y = 0.5; d.width = 0.7; d.opacity = 1; d.ringFade = 0; d.ringGap = false;
+                d.glowSize = d.shadowBlur = d.shadowX = d.shadowY = 0;
+                d.ringWeight = qMax(2.0, l.ringWeight);
+                const qreal side = kW * d.width * 1.2;
+                p.scale(56 / side, 56 / side);
+                p.translate(side / 2 - kW / 2, side / 2 - kH / 2);
+                QuickCover::paintLayer(p, d, QString(), QString());
             } else {
                 const QPixmap src = CoverUtils::pixmapFromDataUrl(l.src);
                 if (!src.isNull()) {
@@ -1929,7 +2085,11 @@ void CoverStudio::rebuildBar()
     if (!l.isImage()) {
         sep();
         h->addWidget(colorButton([this, id]() { const Layer* x = layer(id); return x ? x->color : QColor(); },
-                                 [this, id](const QColor& c) { if (Layer* x = layer(id)) x->color = c; }, tr("Cor")));
+                                 [this, id](const QColor& c) {
+                                     Layer* x = layer(id);
+                                     if (x && x->isRing()) setRingColor(id, c);
+                                     else if (x) x->color = c;
+                                 }, tr("Cor")));
         h->addSpacing(4);
     }
     if (kind == QLatin1String("text")) {
@@ -1970,6 +2130,8 @@ void CoverStudio::rebuildBar()
     else if (kind == QLatin1String("shape"))
         secs = { { QStringLiteral("s-shp"), tr("Forma") }, { QStringLiteral("s-fin"), tr("Acabamento") },
                  { QStringLiteral("s-pos"), tr("Posição") }, { QStringLiteral("fx"), tr("Efeitos") } };
+    else if (kind == QLatin1String("ring"))
+        secs = { { QStringLiteral("r-ring"), tr("Anel") }, { QStringLiteral("r-fin"), tr("Acabamento") }, { QStringLiteral("fx"), tr("Efeitos") } };
     else
         secs = { { QStringLiteral("i-pos"), tr("Imagem") }, { QStringLiteral("fx"), tr("Efeitos") } };
     bool valid = false;
@@ -2048,7 +2210,7 @@ void CoverStudio::rebuildBar()
         iv->addStretch(1);
         m_floatScroll->setWidget(inner);
         fv->addWidget(m_floatScroll, 1);
-        const int want = inner->sizeHint().height() + 56;
+        const int want = inner->sizeHint().height() + 66;
         m_float->setFixedHeight(qMin(want, qMin(560, int(m_desk->height() * 0.78))));
         m_float->show();
         m_float->raise();
@@ -2083,6 +2245,10 @@ void CoverStudio::placeBar()
     int y = int(sel.top()) - bh - 40;
     const bool above = y > 10;
     if (!above) y = qMin(desk.height() - bh - 10, int(sel.bottom()) + 16);
+    // o anel ocupa quase a capa toda: a barra vai pra cima dela e o painel, pro lado
+    const Layer* l = cur();
+    const bool ring = l && l->isRing();
+    if (ring) y = qMax(1, int(cb.top()) - bh - 2);
     m_bar->move(x, y);
     if (m_float) {
         m_float->show();
@@ -2093,14 +2259,16 @@ void CoverStudio::placeBar()
         // dela, ao lado da capa e embaixo do elemento. Vale o primeiro que não
         // cobre o elemento escolhido; sem nenhum, o que cobre menos.
         const int ax = qBound(10, x + bw - fw, qMax(10, desk.width() - fw - 10));
-        const QList<QPoint> cand = {
+        const int sideY = ring ? y + bh + 8 : int(sel.top());
+        QList<QPoint> cand = {
             { ax, y + bh + 8 },
             { ax, y - fh - 8 },
-            { int(cb.right()) + 16, int(sel.top()) },
-            { int(cb.left()) - fw - 16, int(sel.top()) },
+            { int(cb.right()) + 16, sideY },
+            { int(cb.left()) - fw - 16, sideY },
             { ax, int(sel.bottom()) + 12 },
             { ax, int(sel.top()) - fh - 12 },
         };
+        if (ring) cand = { cand.at(2) };
         QPoint best = cand.first();
         qreal bestCost = 1e18;
         for (QPoint c : cand) {
@@ -2240,10 +2408,10 @@ QWidget* CoverStudio::sectionContent(const QString& sec, const QString& id)
                                [this, id](const QString& s) { if (Layer* x = layer(id)) x->underline = s == QLatin1String("1"); }));
         }
         v->addWidget(sliderL(tr("Tamanho"), id, &Layer::fontSize, 8, 400, 1));
-    } else if (sec == QLatin1String("t-fin") || sec == QLatin1String("s-fin")) {
+    } else if (sec == QLatin1String("t-fin") || sec == QLatin1String("s-fin") || sec == QLatin1String("r-fin")) {
         v->addWidget(finishTiles(id));
         if (l.bevel != QLatin1String("none")) v->addWidget(sliderLi(tr("Força"), id, &Layer::bevelStrength, 1, 10));
-        if (sec == QLatin1String("t-fin")) {
+        if (sec != QLatin1String("s-fin")) {
             if (!isMetal(l.bevel)) {
                 v->addWidget(pills({ { QStringLiteral("0"), tr("Cor sólida") }, { QStringLiteral("1"), tr("Degradê") } },
                                    [this, id]() { const Layer* x = layer(id); return x && x->gradient ? QStringLiteral("1") : QStringLiteral("0"); },
@@ -2254,7 +2422,8 @@ QWidget* CoverStudio::sectionContent(const QString& sec, const QString& id)
                     v->addWidget(sliderLi(tr("Direção"), id, &Layer::gradientAngle, 0, 360, deg));
                 }
             } else {
-                v->addWidget(hint(l.bevel == QLatin1String("custom") ? tr("O metal usa a cor do texto.") : tr("O metal tem a cor dele.")));
+                v->addWidget(hint(l.bevel == QLatin1String("custom") ? (l.isRing() ? tr("O metal usa a cor do anel.") : tr("O metal usa a cor do texto."))
+                                                                          : tr("O metal tem a cor dele.")));
                 if (l.bevel == QLatin1String("custom")) v->addWidget(colorL(tr("Cor"), id, &Layer::color, tr("Cor")));
             }
         }
@@ -2322,6 +2491,18 @@ QWidget* CoverStudio::sectionContent(const QString& sec, const QString& id)
         v->addWidget(sliderL(tr("Largura"), id, &Layer::width, 0.02, 1.2, 0.005, pct));
         if (l.shape != QLatin1String("line")) v->addWidget(sliderL(tr("Altura"), id, &Layer::height, 0.002, 1.2, 0.002, pct));
         v->addWidget(sliderL(tr("Opacidade"), id, &Layer::opacity, 0, 1, 0.01, pct));
+    } else if (sec == QLatin1String("r-ring")) {
+        const CoverRings::Ring* r = CoverRings::find(l.ring);
+        v->addWidget(sliderL(tr("Tamanho"), id, &Layer::width, 0.1, 1.6, 0.01, pct));
+        v->addWidget(sliderL(tr("Espessura"), id, &Layer::ringWeight, 0.3, 3, 0.05, pct));
+        if (r) v->addWidget(sliderLi(CoverRings::countLabel(l.ring), id, &Layer::ringCount, r->min, r->max));
+        v->addWidget(sliderL(tr("Girar"), id, &Layer::angle, -180, 180, 1, deg));
+        v->addWidget(sliderL(tr("Sumir embaixo"), id, &Layer::ringFade, 0, 0.9, 0.02,
+                             [this, pct](double x) { return x < 0.005 ? tr("não") : pct(x); }));
+        v->addWidget(sliderL(tr("Opacidade"), id, &Layer::opacity, 0, 1, 0.01, pct));
+        v->addWidget(pills({ { QStringLiteral("0"), tr("Anel inteiro") }, { QStringLiteral("1"), tr("Abre pro título") } },
+                           [this, id]() { const Layer* x = layer(id); return x && x->ringGap ? QStringLiteral("1") : QStringLiteral("0"); },
+                           [this, id](const QString& s) { if (Layer* x = layer(id)) x->ringGap = s == QLatin1String("1"); }));
     } else if (sec == QLatin1String("i-pos")) {
         v->addWidget(sliderL(tr("Tamanho"), id, &Layer::width, 0.04, 1.5, 0.01, pct));
         v->addWidget(sliderL(tr("Girar"), id, &Layer::angle, -180, 180, 1, deg));

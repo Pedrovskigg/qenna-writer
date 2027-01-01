@@ -26,6 +26,7 @@
 #include <QVector>
 
 class QPainter;
+class QPainterPath;
 
 namespace QuickCover {
 
@@ -34,7 +35,7 @@ constexpr qreal kH = 1080.0;
 
 struct Layer {
     QString id;
-    QString kind = QStringLiteral("text");    // "text" | "shape" | "image"
+    QString kind = QStringLiteral("text");    // "text" | "shape" | "image" | "ring"
     // texto: "title" | "author" (vêm dos campos do projeto) | "extra" | "symbol"
     QString role = QStringLiteral("extra");
     QString name;                             // o nome dado nas Camadas (vazio = automático)
@@ -92,10 +93,18 @@ struct Layer {
     qreal aspect = 1.0;                       // altura / largura
     bool flipX = false, flipY = false;
 
+    // anel (CoverRings): width é o diâmetro; cor, acabamento e efeitos como os outros
+    QString ring;
+    qreal ringWeight = 1.0;                   // espessura (1 = a do desenho)
+    int ringCount = 12;                       // folhas, raios, runas... conforme o anel
+    qreal ringFade = 0;                       // some embaixo: 0..0.9 da altura
+    bool ringGap = false;                     // abre espaço pro título
+
     bool isText() const { return kind == QLatin1String("text"); }
     bool isSymbol() const { return isText() && role == QLatin1String("symbol"); }
     bool isShape() const { return kind == QLatin1String("shape"); }
     bool isImage() const { return kind == QLatin1String("image"); }
+    bool isRing() const { return kind == QLatin1String("ring"); }
     bool isProjectField() const { return role == QLatin1String("title") || role == QLatin1String("author"); }
 };
 
@@ -132,6 +141,10 @@ QString newId(const Spec& s);
 Layer textLayer(const Spec& s);
 Layer symbolLayer(const Spec& s, const QString& glyph);
 Layer shapeLayer(const Spec& s, const QString& shape);
+Layer ringLayer(const Spec& s, const QString& key);
+// Troca o anel de uma camada. Se o visual ainda é o que veio com o anel
+// anterior, o novo chega com o dele; se a pessoa já mexeu, fica o dela.
+void setRing(Layer& l, const QString& key);
 Layer imageLayer(const Spec& s, const QString& dataUrl, qreal aspect, const QString& name);
 
 // Capa inicial: título grande embaixo, um fio e o autor em versalete no pé.
@@ -150,7 +163,9 @@ QImage render(const Spec& s, const QSize& size, bool withText,
 
 // Desenha uma camada num painter já no espaço da capa (720×1080). Usado nas
 // prévias dos acabamentos e dos estilos.
-void paintLayer(QPainter& p, const Layer& l, const QString& title, const QString& author);
+// ringGap: onde o anel abre espaço (a caixa do título); nulo = anel inteiro.
+void paintLayer(QPainter& p, const Layer& l, const QString& title, const QString& author,
+                const QPainterPath* ringGap = nullptr);
 
 // O texto que a camada mostra (título e autor resolvidos pelos campos).
 QString layerText(const Layer& l, const QString& title, const QString& author);
