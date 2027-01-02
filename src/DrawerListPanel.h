@@ -10,6 +10,7 @@
 #include <QList>
 #include <QPoint>
 #include <QPointF>
+#include <QPointer>
 #include <QString>
 #include <QStringList>
 #include <QWidget>
@@ -72,6 +73,7 @@ public:
 
 protected:
     bool eventFilter(QObject* watched, QEvent* event) override;
+    bool event(QEvent* event) override;
     void resizeEvent(QResizeEvent* event) override;
 
 signals:
@@ -84,6 +86,7 @@ signals:
     void editItemRequested(QString drawerKey, QString itemId);
     void deleteItemRequested(QString drawerKey, QString itemId);   // vai pra lixeira (15/12/2026)
     void restoreItemRequested(QString drawerKey, QString itemId);  // volta da lixeira
+    void deleteItemsRequested(QString drawerKey, QStringList itemIds);   // vários (seleção)
     void purgeItemRequested(QString drawerKey, QString itemId);    // "Excluir de vez", de dentro da lixeira
     void openInRefMenuRequested(QString drawerKey, QString itemId);
     void addElementRequested(QString drawerKey, QString itemId);
@@ -168,7 +171,34 @@ private:
     void updateBreadcrumb();
     void showItemContextMenu(const QString& itemId, const QPoint& globalPos);
     void showFolderContextMenu(const QString& folderId, const QPoint& globalPos);
-    void showNewGroupDialog(const QString& assignItemId = QString());
+    void showNewGroupDialog(const QStringList& assignItemIds = {});
+
+    // ---- seleção de vários (DrawerSelection.cpp) ----
+    void markSelectable(QWidget* w, const QString& itemId);
+    void activateItem(const QString& itemId);          // clique num item: abre, ou marca com Ctrl/Shift
+    bool selectionClick(const QString& itemId);
+    void clearSelection();
+    void selectAllShown();
+    QStringList shownItemIds() const;
+    QStringList selectedIds() const;
+    QStringList dragIds(const QString& itemId) const;
+    void refreshSelection();                           // realce e faixa do pé
+    void buildSelectionBar();
+    void showSelectionMenu(const QPoint& globalPos);
+    void fillMoveMenu(QMenu* menu, const QStringList& ids);
+    void fillGroupMenu(QMenu* menu, const QStringList& ids);
+    void announce(const QString& text, const QList<ProjectModel::ItemPlace>& before);
+    void moveItems(const QStringList& ids, const QString& destKey, const QString& folderId);
+    void groupItems(const QStringList& ids, const QString& groupId);
+    void tagItems(const QStringList& ids);
+    void trashItems(const QStringList& ids);
+    QStringList m_selected;
+    QString m_selAnchor;                               // de onde o Shift + clique conta
+    QList<QPointer<QWidget>> m_selWidgets, m_selMarks;
+    QPointer<class DwBondDragBase> m_selView;
+    QPointer<class QTableWidget> m_selTable;
+    QWidget* m_selBar = nullptr;
+    QLabel* m_selCount = nullptr;
 
     QWidget* makeRow(const QString& label, bool isFolder, const QString& id, const QString& role);
     QWidget* makeElementCard(const QString& itemId, const QString& title, const QString& role, const QString& elementId);

@@ -5004,6 +5004,43 @@ void MainWindow::setupEditor()
                 projectSaver->saveProject();
         });
     });
+    // Vários de uma vez (seleção da gaveta): um salvamento, um aviso e um Desfazer pra todos.
+    connect(drawerListPanel, &DrawerListPanel::deleteItemsRequested, this,
+            [this](const QString& drawerKey, const QStringList& itemIds) {
+        if (projectSaver) projectSaver->saveProject();
+        if (editorHost) {
+            const auto docs = editorHost->openDocs();
+            for (int i = docs.size() - 1; i >= 0; --i)
+                if (docs[i].type == EditorHost::DrawerDoc && itemIds.contains(docs[i].itemId)) editorHost->closeDocAt(i);
+        }
+        if (characterSheetPanel && itemIds.contains(characterSheetPanel->currentItemId())) hideCharacterSheet();
+        const auto places = projectModel->drawerItemPlaces(itemIds);
+        // Cada um avisaria o app inteiro (e a gaveta se redesenharia a cada um): o aviso sai uma vez, no fim.
+        auto quietly = [this](const std::function<void()>& work) {
+            {
+                const QSignalBlocker model(projectModel), elements(elementsStore);
+                work();
+            }
+            emit elementsStore->changed();
+            emit projectModel->characterBondsChanged();
+            emit projectModel->drawersChanged();
+            if (projectSaver) projectSaver->saveProject();
+        };
+        QStringList gone;
+        quietly([&]() {
+            for (const QString& id : itemIds)
+                if (WorldCatalog::trashItem(projectModel, elementsStore, id)) gone << id;
+        });
+        if (gone.isEmpty()) return;
+        drawerListPanel->showToast(tr("%1 itens foram pra lixeira.").arg(gone.size()), [this, drawerKey, gone, places, quietly]() {
+            quietly([&]() {
+                // de trás pra frente: o vínculo entre dois deles só volta quando os dois existem
+                for (int i = gone.size() - 1; i >= 0; --i)
+                    WorldCatalog::restoreItem(projectModel, elementsStore, gone.at(i), drawerKey);
+                projectModel->restoreDrawerItemPlaces(places);
+            });
+        });
+    });
     connect(drawerListPanel, &DrawerListPanel::restoreItemRequested, this,
             [this](const QString& drawerKey, const QString& itemId) {
         QString title;

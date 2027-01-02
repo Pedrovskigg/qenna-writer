@@ -1067,6 +1067,12 @@ QString HelpPanel::drawersContent() const
              tr("Os dados (Nascimento, Profissão...) e as seções ficam na ordem que você quiser. Pra mover um dado, "
                 "clique no rótulo e arraste, ou use o ⋮⋮ que aparece com o mouse em cima; uma linha mostra onde ele "
                 "vai cair. As seções se movem pelo ⋮⋮ ao lado do título."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("Vários de uma vez."),
+             tr("Segure Ctrl e clique nos itens da gaveta pra selecionar quantos quiser; com Shift, vai tudo do "
+                "último marcado até o clicado. Uma faixa aparece embaixo com Tags, Mover, Grupo e Lixeira, e o que "
+                "você escolher vale pra todos. Dá pra arrastar o conjunto pra uma pasta também. Errou? O aviso que "
+                "aparece tem Desfazer. Esc limpa a seleção e Ctrl+A marca todos os que estão aparecendo."));
 
     return html;
 }

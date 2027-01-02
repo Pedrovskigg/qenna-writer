@@ -321,6 +321,7 @@ void DrawerListPanel::wireDocWidget(QWidget* w, const QString& itemId)
     w->setProperty("isItemPhoto", true);
     w->setProperty("itemId", itemId);
     w->setProperty("docId", itemId);
+    markSelectable(w, itemId);
     w->setProperty("on", itemId == m_activeDocId);
     w->setAttribute(Qt::WA_Hover);
     w->setCursor(Qt::PointingHandCursor);

@@ -160,6 +160,13 @@ void DwBondDragBase::mouseReleaseEvent(QMouseEvent* e) {
     }
 }
 
+QList<QPair<QString, QRectF>> DwBondDragBase::spots() const {
+    QList<QPair<QString, QRectF>> out;
+    for (int i = 0; i < itemCount(); ++i)
+        if (const QRectF r = itemRect(i); !r.isEmpty()) out.append({ itemId(i), r });
+    return out;
+}
+
 void DwBondDragBase::leaveEvent(QEvent*) {
     if (m_hover != -1) { m_hover = -1; hoverChanged(); }
     emit itemHovered(QString(), QRect());

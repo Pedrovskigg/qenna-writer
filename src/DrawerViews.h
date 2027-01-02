@@ -48,6 +48,9 @@ public:
     // deslizando da barra, um depois do outro.
     void startIntro(int delayMs);
 
+    // Quem está na tela e onde (a seleção da gaveta marca por aqui).
+    QList<QPair<QString, QRectF>> spots() const;
+
 signals:
     void itemActivated(QString id);
     void itemContextRequested(QString id, QPoint globalPos);
@@ -62,6 +65,7 @@ protected:
     virtual QPointF dragAnchor(int item) const = 0;
     virtual QRectF itemRect(int item) const = 0;
     virtual QString itemId(int item) const = 0;
+    virtual int itemCount() const = 0;
     virtual QString hitBond(const QPointF&) const { return QString(); }
     virtual void hoverChanged() {}
     void paintDragLine(class QPainter& p);
@@ -104,6 +108,7 @@ protected:
     QPointF dragAnchor(int item) const override;
     QRectF itemRect(int item) const override;
     QString itemId(int item) const override;
+    int itemCount() const override { return int(m_entries.size()); }
     void hoverChanged() override { update(); }
 
 private:
@@ -136,6 +141,7 @@ protected:
     QPointF dragAnchor(int item) const override;
     QRectF itemRect(int item) const override;
     QString itemId(int item) const override;
+    int itemCount() const override { return int(m_entries.size()); }
     void hoverChanged() override { update(); }
 
 private:
@@ -167,6 +173,7 @@ protected:
     QPointF dragAnchor(int item) const override;
     QRectF itemRect(int item) const override;
     QString itemId(int item) const override;
+    int itemCount() const override { return int(m_entries.size()); }
     void hoverChanged() override { update(); }
 
 private:
@@ -195,6 +202,7 @@ protected:
     QPointF dragAnchor(int item) const override;
     QRectF itemRect(int item) const override;
     QString itemId(int item) const override;
+    int itemCount() const override { return int(m_entries.size()); }
     void hoverChanged() override { update(); }
 
 private:

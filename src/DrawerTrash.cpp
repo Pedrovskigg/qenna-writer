@@ -116,6 +116,7 @@ void DrawerListPanel::showTrash(bool on)
 {
     if (m_trashView == on) { if (on) rebuildContents(); return; }
     if (on && m_searchBtn && m_searchBtn->isChecked()) m_searchBtn->setChecked(false);
+    clearSelection();
     m_trashView = on;
     PanelMotion::swapOut(motionArea());
     rebuildContents();
@@ -318,5 +319,6 @@ void DrawerListPanel::placeToast()
     const int w = qMax(120, width() - 24);
     m_toast->setFixedWidth(w);
     m_toast->adjustSize();
-    m_toast->move(12, height() - m_toast->height() - 12);
+    const int bar = m_selBar && !m_selBar->isHidden() ? m_selBar->sizeHint().height() : 0;   // não cobre a faixa da seleção
+    m_toast->move(12, height() - m_toast->height() - 12 - bar);
 }

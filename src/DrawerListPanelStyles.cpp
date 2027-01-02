@@ -567,7 +567,8 @@ QList<DwEntry> DrawerListPanel::dwEntries(const QList<DrawerItem>& items) const 
 // ============================================================ Retratos / Polaroid / Crachás / Galeria
 
 void DrawerListPanel::wireView(DwBondDragBase* v) {
-    connect(v, &DwBondDragBase::itemActivated, this, [this](const QString& id) { emit itemActivated(m_currentKey, id); });
+    connect(v, &DwBondDragBase::itemActivated, this, [this](const QString& id) { activateItem(id); });
+    m_selView = v;
     connect(v, &DwBondDragBase::itemContextRequested, this, [this](const QString& id, const QPoint& pos) {
         showItemContextMenu(id, pos);
     });
@@ -737,7 +738,8 @@ void DrawerListPanel::buildDossier(const QList<DrawerItem>& items) {
         });
         row->setContextMenuPolicy(Qt::CustomContextMenu);
         const QString id = it.id;
-        connect(row, &QToolButton::clicked, this, [this, id]() { m_dossierSel = id; rebuildContents(); });
+        connect(row, &QToolButton::clicked, this, [this, id]() { if (selectionClick(id)) return; m_dossierSel = id; rebuildContents(); });
+        markSelectable(row, id);
         connect(row, &QToolButton::customContextMenuRequested, this, [this, row, id](const QPoint& pos) {
             showItemContextMenu(id, row->mapToGlobal(pos));
         });
@@ -1091,7 +1093,7 @@ void DrawerListPanel::buildTable(const QList<DrawerItem>& items) {
     t->setSortingEnabled(true);
     t->horizontalHeader()->setSortIndicatorShown(true);
     connect(t, &QTableWidget::cellClicked, this, [this, t](int r, int) {
-        if (auto* it = t->item(r, 0)) emit itemActivated(m_currentKey, it->data(Qt::UserRole).toString());
+        if (auto* it = t->item(r, 0)) activateItem(it->data(Qt::UserRole).toString());
     });
     connect(t, &QTableWidget::customContextMenuRequested, this, [this, t](const QPoint& pos) {
         if (auto* it = t->itemAt(pos)) showItemContextMenu(it->data(Qt::UserRole).toString(), t->viewport()->mapToGlobal(pos));
@@ -1103,6 +1105,7 @@ void DrawerListPanel::buildTable(const QList<DrawerItem>& items) {
                      QRect(t->viewport()->mapToGlobal(QPoint(0, rr.top())), QSize(t->viewport()->width(), rr.height())));
         }
     });
+    m_selTable = t;
     t->viewport()->setProperty("disarmOnLeave", true);
     t->viewport()->installEventFilter(this);
     m_altLayout->addWidget(t, 1);
@@ -1350,7 +1353,7 @@ void DrawerListPanel::addCompareMenu(QMenu* menu, const QString& itemId) {
 // ============================================================ ficha no hover
 
 void DrawerListPanel::armHover(const QString& itemId, const QRect& globalRect) {
-    if (!m_toolHover || itemId.isEmpty()) return;
+    if (!m_toolHover || itemId.isEmpty() || !m_selected.isEmpty()) return;   // marcando vários, a prévia atrapalha
     m_hoverRect = globalRect;
     if (m_hoverItemId == itemId && m_hoverCard->isVisible()) return;
     m_hoverItemId = itemId;

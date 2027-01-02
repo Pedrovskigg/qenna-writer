@@ -7,6 +7,7 @@
 #include <QJsonArray>
 #include <QPair>
 #include <QStringList>
+#include <functional>
 
 // Fundo da folha (sugestão da Marley, 30/10): uma imagem ou uma cor por baixo
 // do texto, por cima da cor da página. O livro dá o padrão; capítulo e cena
@@ -407,6 +408,13 @@ public:
     QList<QPair<const Group*, int>> groupTree() const;
     bool setDrawerItemGroup(const QString& itemId, const QString& groupId);
     bool setDrawerItemTags(const QString& itemId, const QStringList& tags);
+    // Vários itens de uma vez (seleção da gaveta, 01/01/2027): um aviso só no fim.
+    struct ItemPlace { QString drawerKey; int index = -1; DrawerItem item; };
+    QList<ItemPlace> drawerItemPlaces(const QStringList& ids) const;          // pra desfazer
+    bool restoreDrawerItemPlaces(const QList<ItemPlace>& places);             // pasta, lugar na fila, grupo e tags
+    bool moveDrawerItems(const QStringList& ids, const QString& destDrawerKey, const QString& destFolderId);
+    bool reorderDrawerItems(const QString& drawerKey, const QStringList& ids, int targetIndex);
+    bool editDrawerItems(const QStringList& ids, const std::function<void(DrawerItem&)>& fn);
     bool setDrawerFolderGroup(const QString& drawerKey, const QString& folderId, const QString& groupId);
 
     const QList<CharacterBond>& characterBonds() const { return m_characterBonds; }

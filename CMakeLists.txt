@@ -209,6 +209,7 @@ qt_add_executable(qenna-writer
     src/DrawerListPanelStyles.cpp
     src/DrawerDocStyles.cpp
     src/DrawerTrash.cpp
+    src/DrawerSelection.cpp
     src/ScriptCanvas.cpp
     src/ScriptTheme.cpp
     src/ScriptOverlay.cpp

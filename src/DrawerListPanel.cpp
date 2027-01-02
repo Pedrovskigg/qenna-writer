@@ -44,7 +44,9 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QScrollArea>
+#include <QScopeGuard>
 #include <QSet>
+#include <QTableWidget>
 #include <QSizePolicy>
 #include <QSettings>
 #include <QStyle>
@@ -327,6 +329,7 @@ DrawerListPanel::DrawerListPanel(ProjectModel* model, QWidget* parent)
     m_titleLabel->setTextFormat(Qt::RichText);
     m_titleLabel->setTextInteractionFlags(Qt::LinksAccessibleByMouse);
     connect(m_titleLabel, &QLabel::linkActivated, this, [this](const QString& link) {
+        clearSelection();
         if (link == QStringLiteral("root")) m_currentFolderId.clear();
         else m_currentFolderId = link;
         rebuildContents();
@@ -654,6 +657,7 @@ void DrawerListPanel::openDrawer(const QString& drawerKey, const QString& folder
             m_searchBtn->setChecked(false);
         }
     }
+    if (m_currentKey != drawerKey || (!folderId.isEmpty() && folderId != m_currentFolderId)) clearSelection();
     if (m_currentKey != drawerKey) {
         m_currentKey = drawerKey;
         m_currentFolderId.clear();
@@ -708,6 +712,7 @@ void DrawerListPanel::playIntro(int delayMs) {
 }
 
 void DrawerListPanel::closePanel() {
+    clearSelection();
     disarmHover();
     m_currentKey.clear();
     m_currentFolderId.clear();
@@ -730,6 +735,7 @@ void DrawerListPanel::onDrawersChanged() {
 }
 
 void DrawerListPanel::enterFolder(const QString& folderId) {
+    clearSelection();
     m_currentFolderId = folderId;
     rebuildFolderStrip();
     rebuildContents();
@@ -737,6 +743,7 @@ void DrawerListPanel::enterFolder(const QString& folderId) {
 
 void DrawerListPanel::goUpOneLevel() {
     if (m_currentFolderId.isEmpty() || !m_model) return;
+    clearSelection();
     const Drawer* drawer = m_model->findDrawer(m_currentKey);
     if (!drawer) return;
     QString parent;
@@ -1031,6 +1038,10 @@ void DrawerListPanel::rebuildContents() {
 
     disarmHover();
     m_cardByItemId.clear();
+    m_selWidgets.clear();
+    m_selView = nullptr;
+    m_selTable = nullptr;
+    const auto marks = qScopeGuard([this]() { refreshSelection(); });
     m_bondHintLabel = nullptr;
     if (m_altLayout) {
         while (m_altLayout->count() > 0) {
@@ -1462,6 +1473,7 @@ QWidget* DrawerListPanel::makeElementCard(const QString& itemId, const QString& 
     installDropTargetOnCard(card, itemId);
 
     m_cardByItemId.insert(itemId, card);
+    markSelectable(card, itemId);
 
     return card;
 }
@@ -1558,9 +1570,10 @@ QWidget* DrawerListPanel::makeRow(const QString& label, bool isFolder, const QSt
     }
 
     const QString drawerKey = m_currentKey;
-    connect(btn, &QToolButton::clicked, this, [this, isFolder, id, drawerKey]() {
+    if (!isFolder) markSelectable(wrap, id);
+    connect(btn, &QToolButton::clicked, this, [this, isFolder, id]() {
         if (isFolder) enterFolder(id);
-        else emit itemActivated(drawerKey, id);
+        else activateItem(id);
     });
     connect(btn, &QToolButton::customContextMenuRequested, this, [this, btn, isFolder, id](const QPoint& pos) {
         if (isFolder) showFolderContextMenu(id, btn->mapToGlobal(pos));
@@ -1665,7 +1678,7 @@ bool DrawerListPanel::eventFilter(QObject* watched, QEvent* event)
                     // Clique curto: abre o item como doc.
                     const QString itemId = m_bondDragSource;
                     m_bondDragSource.clear();
-                    emit itemActivated(m_currentKey, itemId);
+                    activateItem(itemId);
                     return true;
                 }
             }
@@ -1763,7 +1776,7 @@ bool DrawerListPanel::eventFilter(QObject* watched, QEvent* event)
             if (me->button() == Qt::LeftButton && !m_pressedItemId.isEmpty()) {
                 const QString itemId = m_pressedItemId;
                 m_pressedItemId.clear();
-                emit itemActivated(m_currentKey, itemId);
+                activateItem(itemId);
                 return true;
             }
             m_pressedItemId.clear();
@@ -1787,8 +1800,7 @@ bool DrawerListPanel::eventFilter(QObject* watched, QEvent* event)
             auto* me = static_cast<QMouseEvent*>(event);
             if (me->button() == Qt::LeftButton) {
                 const QString itemId = w->property("itemId").toString();
-                const QString drawerKey = w->property("drawerKey").toString();
-                if (!itemId.isEmpty()) emit itemActivated(drawerKey, itemId);
+                if (!itemId.isEmpty()) activateItem(itemId);
                 return true;
             }
         }
@@ -1835,7 +1847,7 @@ QStringList DrawerListPanel::ancestorFolderIds(const QString& folderId) const {
     return chain;
 }
 
-void DrawerListPanel::showNewGroupDialog(const QString& assignItemId) {
+void DrawerListPanel::showNewGroupDialog(const QStringList& assignItemIds) {
     if (!m_model) return;
 
     static const QList<QColor> kDefaultColors = {
@@ -1850,10 +1862,9 @@ void DrawerListPanel::showNewGroupDialog(const QString& assignItemId) {
                                                   kDefaultColors, &color, &ok, tr("Criar")).trimmed();
     if (!ok || name.isEmpty()) return;
     // o cartão pode ter sumido enquanto a folha estava aberta
-    if (!assignItemId.isEmpty() && !m_model->findDrawerItem(assignItemId)) return;
+    if (assignItemIds.size() == 1 && !m_model->findDrawerItem(assignItemIds.first())) return;
     const QString id = m_model->addGroup(name, color.name().toUpper());
-    if (!assignItemId.isEmpty())
-        m_model->setDrawerItemGroup(assignItemId, id);
+    groupItems(assignItemIds, id);
 }
 
 void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& globalPos) {
@@ -1883,6 +1894,10 @@ void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& g
     )")).arg(Theme::panelBackground(), Theme::textPrimary(), Theme::panelBorder(),
            Theme::hoverOverlay(), Theme::textBright(), Theme::textMuted()));
 
+    // Botão direito em cima da seleção: o menu dela. Fora, a seleção se desfaz.
+    if (m_selected.size() > 1 && m_selected.contains(itemId)) { showSelectionMenu(globalPos); return; }
+    clearSelection();
+
     auto* editAct = menu.addAction(tr("Editar metadados…"));
     connect(editAct, &QAction::triggered, this, [this, drawerKey, itemId]() {
         emit editItemRequested(drawerKey, itemId);
@@ -1910,39 +1925,7 @@ void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& g
     // ---- Grupos ----
     QMenu* groupMenu = menu.addMenu(tr("Adicionar ao grupo"));
     {
-        const QString curGroupId = item->markerId;
-        bool hasGroups = false;
-        // em ordem de árvore, com recuo (grupo dentro de grupo)
-        for (const auto& [gp, depth] : m_model->groupTree()) {
-            const Group& g = *gp;
-            hasGroups = true;
-            auto* ga = groupMenu->addAction(QString(std::min(depth, 6) * 3, QLatin1Char(' ')) + g.title);
-            ga->setCheckable(true);
-            ga->setChecked(g.id == curGroupId);
-            // o selo do grupo (Lugar cheio, Social em contorno)
-            QPixmap dot(12, 12);
-            dot.fill(Qt::transparent);
-            QPainter p(&dot);
-            GroupBadge::draw(p, QPointF(6, 6), 5.5, QColor(g.color), g.social());
-            p.end();
-            ga->setIcon(QIcon(dot));
-            const QString gid = g.id;
-            const bool alreadyIn = (gid == curGroupId);
-            connect(ga, &QAction::triggered, this, [this, itemId, gid, alreadyIn]() {
-                m_model->setDrawerItemGroup(itemId, alreadyIn ? QString() : gid);
-            });
-        }
-        if (hasGroups) groupMenu->addSeparator();
-        auto* newGroupAct = groupMenu->addAction(tr("Novo grupo..."));
-        connect(newGroupAct, &QAction::triggered, this, [this, itemId]() {
-            showNewGroupDialog(itemId);
-        });
-        if (!curGroupId.isEmpty()) {
-            auto* removeGroupAct = groupMenu->addAction(tr("Remover do grupo"));
-            connect(removeGroupAct, &QAction::triggered, this, [this, itemId]() {
-                m_model->setDrawerItemGroup(itemId, QString());
-            });
-        }
+        fillGroupMenu(groupMenu, { itemId });
     }
 
     auto* refMenuAct = menu.addAction(tr("Abrir no Menu de Referência"));
@@ -1955,54 +1938,16 @@ void DrawerListPanel::showItemContextMenu(const QString& itemId, const QPoint& g
 
     menu.addSeparator();
 
+    auto* selectAct = menu.addAction(tr("Selecionar vários (Ctrl + clique)"));
+    connect(selectAct, &QAction::triggered, this, [this, itemId]() {
+        m_selected = { itemId };
+        m_selAnchor = itemId;
+        setFocus();
+        refreshSelection();
+    });
     QMenu* moveMenu = menu.addMenu(tr("Mover para"));
 
-    // ---- Dentro desta gaveta ----
-    auto* hereLabel = moveMenu->addSection(drawer->title.isEmpty() ? tr("Esta gaveta") : drawer->title);
-    Q_UNUSED(hereLabel);
-    auto* rootAction = moveMenu->addAction(tr("Raiz da gaveta"));
-    connect(rootAction, &QAction::triggered, this, [this, itemId]() {
-        m_model->moveDrawerItem(m_currentKey, itemId, QString());
-    });
-    for (const auto& f : drawer->folders) {
-        const QString fid = f.id;
-        auto* a = moveMenu->addAction(QStringLiteral("📁 %1").arg(f.title));
-        connect(a, &QAction::triggered, this, [this, itemId, fid]() {
-            m_model->moveDrawerItem(m_currentKey, itemId, fid);
-        });
-    }
-
-    // ---- Outras gavetas ----
-    const QString srcKey = m_currentKey;
-    bool firstOther = true;
-    for (const auto& other : m_model->drawers()) {
-        if (other.key == srcKey) continue;
-        if (firstOther) {
-            moveMenu->addSection(tr("Outras gavetas"));
-            firstOther = false;
-        }
-        const QString destKey = other.key;
-        const QString destTitle = other.title.isEmpty() ? tr("(sem nome)") : other.title;
-        if (other.folders.isEmpty()) {
-            auto* a = moveMenu->addAction(destTitle);
-            connect(a, &QAction::triggered, this, [this, srcKey, itemId, destKey]() {
-                m_model->moveDrawerItemToDrawer(srcKey, itemId, destKey, QString());
-            });
-        } else {
-            QMenu* sub = moveMenu->addMenu(destTitle);
-            auto* rootA = sub->addAction(tr("Raiz da gaveta"));
-            connect(rootA, &QAction::triggered, this, [this, srcKey, itemId, destKey]() {
-                m_model->moveDrawerItemToDrawer(srcKey, itemId, destKey, QString());
-            });
-            for (const auto& f : other.folders) {
-                const QString fid = f.id;
-                auto* a = sub->addAction(QStringLiteral("📁 %1").arg(f.title));
-                connect(a, &QAction::triggered, this, [this, srcKey, itemId, destKey, fid]() {
-                    m_model->moveDrawerItemToDrawer(srcKey, itemId, destKey, fid);
-                });
-            }
-        }
-    }
+    fillMoveMenu(moveMenu, { itemId });
 
     menu.addSeparator();
 
@@ -2130,9 +2075,25 @@ void DrawerListPanel::startItemDrag(QWidget* photoLabel, const QString& itemId) 
     const QByteArray payload = (m_currentKey + QLatin1Char('|') + itemId).toUtf8();
     mime->setData(QLatin1String(kItemMime), payload);
     drag->setMimeData(mime);
-    const QPixmap pm = photoLabel->grab();
+    QPixmap pm = photoLabel->grab();
+    if (const int n = int(dragIds(itemId).size()); n > 1) {   // vários: o número vai junto
+        QPainter p(&pm);
+        p.setRenderHint(QPainter::Antialiasing);
+        QFont f = font();
+        f.setPixelSize(12);
+        f.setBold(true);
+        p.setFont(f);
+        const qreal w = qMax(22, QFontMetrics(f).horizontalAdvance(QString::number(n)) + 12);
+        const QRectF r(pm.deviceIndependentSize().width() - w - 2, 2, w, 20);
+        const QColor c(currentDrawerColor());
+        p.setPen(Qt::NoPen);
+        p.setBrush(c);
+        p.drawRoundedRect(r, 10, 10);
+        p.setPen(c.lightnessF() > 0.6f ? QColor(30, 30, 30) : QColor(Qt::white));
+        p.drawText(r, Qt::AlignCenter, QString::number(n));
+    }
     drag->setPixmap(pm);
-    drag->setHotSpot(QPoint(pm.width() / 2, pm.height() / 2));
+    drag->setHotSpot((QPointF(pm.deviceIndependentSize().width(), pm.deviceIndependentSize().height()) / 2).toPoint());
     drag->exec(Qt::MoveAction);
     clearItemDropIndicator();
 }
@@ -2291,7 +2252,7 @@ void DrawerListPanel::installDropTargetOnCard(QWidget* card, const QString& targ
                 if (targetIdx < 0) return false;
                 const bool before = de->position().y() < m_card->height() / 2;
                 if (!before) targetIdx += 1;
-                m_panel->m_model->reorderDrawerItem(m_panel->m_currentKey, srcId, targetIdx);
+                m_panel->m_model->reorderDrawerItems(m_panel->m_currentKey, m_panel->dragIds(srcId), targetIdx);
                 de->acceptProposedAction();
                 return true;
             }
@@ -2495,7 +2456,7 @@ void DrawerListPanel::installDropTargetOnFolderChip(QWidget* chip, const QString
                 if (!de->mimeData()->hasFormat(QLatin1String(kItemMime))) return false;
                 QString srcKey, srcId; parseItemPayload(de->mimeData()->data(QLatin1String(kItemMime)), srcKey, srcId);
                 if (srcKey != m_panel->m_currentKey || !m_panel->m_model) return false;
-                m_panel->m_model->moveDrawerItem(m_panel->m_currentKey, srcId, m_folderId);
+                m_panel->moveItems(m_panel->dragIds(srcId), m_panel->m_currentKey, m_folderId);
                 de->acceptProposedAction();
                 return true;
             }

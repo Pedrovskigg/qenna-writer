@@ -1489,6 +1489,101 @@ bool ProjectModel::setDrawerItemTags(const QString& itemId, const QStringList& t
     return false;
 }
 
+QList<ProjectModel::ItemPlace> ProjectModel::drawerItemPlaces(const QStringList& ids) const {
+    QList<ItemPlace> out;
+    for (const auto& d : m_drawers)
+        for (int i = 0; i < d.items.size(); ++i)
+            if (ids.contains(d.items.at(i).id)) out.append({ d.key, i, d.items.at(i) });
+    return out;
+}
+
+// Só devolve o que a seleção muda (gaveta, pasta, lugar na fila, grupo e tags): o nome, o
+// texto ou a ficha mexidos nesse meio-tempo continuam como estão.
+bool ProjectModel::restoreDrawerItemPlaces(const QList<ItemPlace>& places) {
+    QList<ItemPlace> back;
+    for (const ItemPlace& p : places) {
+        if (!findDrawer(p.drawerKey)) continue;   // a gaveta de antes sumiu: o item fica onde está
+        for (auto& d : m_drawers)
+            for (int i = 0; i < d.items.size(); ++i) {
+                if (d.items.at(i).id != p.item.id) continue;
+                ItemPlace now{ p.drawerKey, p.index, d.items.takeAt(i) };
+                now.item.folderId = p.item.folderId;
+                now.item.markerId = p.item.markerId;
+                now.item.tags = p.item.tags;
+                back.append(now);
+                break;
+            }
+    }
+    if (back.isEmpty()) return false;
+    std::stable_sort(back.begin(), back.end(), [](const ItemPlace& a, const ItemPlace& b) { return a.index < b.index; });
+    for (ItemPlace& p : back)
+        for (auto& d : m_drawers) {
+            if (d.key != p.drawerKey) continue;
+            bool folderOk = p.item.folderId.isEmpty();
+            for (const auto& f : d.folders) if (f.id == p.item.folderId) folderOk = true;
+            if (!folderOk) p.item.folderId.clear();
+            d.items.insert(qBound(0, p.index, int(d.items.size())), p.item);
+        }
+    emit drawersChanged();
+    return true;
+}
+
+bool ProjectModel::moveDrawerItems(const QStringList& ids, const QString& destDrawerKey, const QString& destFolderId) {
+    int dest = -1;
+    for (int i = 0; i < m_drawers.size(); ++i) if (m_drawers.at(i).key == destDrawerKey) dest = i;
+    if (dest < 0) return false;
+    bool changed = false;
+    QList<DrawerItem> arriving;
+    for (int di = 0; di < m_drawers.size(); ++di) {
+        auto& items = m_drawers[di].items;
+        for (int i = 0; i < items.size(); ++i) {
+            if (!ids.contains(items.at(i).id)) continue;
+            if (di == dest) {
+                if (items.at(i).folderId == destFolderId) continue;
+                items[i].folderId = destFolderId;
+            } else {
+                arriving.append(items.takeAt(i--));
+                arriving.last().folderId = destFolderId;
+            }
+            changed = true;
+        }
+    }
+    m_drawers[dest].items.append(arriving);
+    if (changed) emit drawersChanged();
+    return changed;
+}
+
+bool ProjectModel::reorderDrawerItems(const QString& drawerKey, const QStringList& ids, int targetIndex) {
+    for (auto& d : m_drawers) {
+        if (d.key != drawerKey) continue;
+        QList<DrawerItem> moved, rest;
+        int at = 0;
+        for (int i = 0; i < d.items.size(); ++i) {
+            if (ids.contains(d.items.at(i).id)) { moved.append(d.items.at(i)); continue; }
+            if (i < targetIndex) ++at;
+            rest.append(d.items.at(i));
+        }
+        if (moved.isEmpty()) return false;
+        const QList<DrawerItem> next = rest.mid(0, at) + moved + rest.mid(at);
+        bool same = true;
+        for (int i = 0; i < next.size(); ++i) if (next.at(i).id != d.items.at(i).id) same = false;
+        if (same) return true;
+        d.items = next;
+        emit drawersChanged();
+        return true;
+    }
+    return false;
+}
+
+bool ProjectModel::editDrawerItems(const QStringList& ids, const std::function<void(DrawerItem&)>& fn) {
+    bool any = false;
+    for (auto& d : m_drawers)
+        for (auto& it : d.items)
+            if (ids.contains(it.id)) { fn(it); any = true; }
+    if (any) emit drawersChanged();
+    return any;
+}
+
 bool ProjectModel::setDrawerFolderGroup(const QString& drawerKey, const QString& folderId, const QString& groupId) {
     for (auto& d : m_drawers) {
         if (d.key != drawerKey) continue;
