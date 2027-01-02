@@ -1,5 +1,6 @@
 #include "CharacterSheetPanel.h"
 #include "AiGate.h"
+#include <QApplication>
 #include <QTextDocument>
 #include <QTextBlock>
 #include <QRegularExpression>
@@ -911,20 +912,22 @@ void CharacterSheetPanel::removeField(const QString& id)
     }
 }
 
-void CharacterSheetPanel::moveSection(const QString& id, int targetIndex)
+void CharacterSheetPanel::moveField(const QString& id, int targetIndex)
 {
+    bool text = false;
+    for (const auto& f : m_sheet.fields) if (f.id == id) text = f.kind == QStringLiteral("text");
     QStringList order;
-    for (const auto& f : fieldsOfKind(QStringLiteral("text"))) order << f.id;
+    for (const auto& f : fieldsOfKind(text ? QStringLiteral("text") : QStringLiteral("data"))) order << f.id;
     const int from = order.indexOf(id);
     if (from < 0 || targetIndex == from || targetIndex == from + 1) return;
     order.removeAt(from);
     order.insert(targetIndex > from ? targetIndex - 1 : targetIndex, id);
-    // Os dados ficam onde estão; só as seções trocam de lugar entre si.
+    // Seção troca de lugar com seção, e dado com dado: o outro grupo fica onde está.
     QHash<QString, SheetField> byId;
     for (const auto& f : m_sheet.fields) byId.insert(f.id, f);
     int k = 0;
     for (auto& f : m_sheet.fields)
-        if (f.kind == QStringLiteral("text")) f = byId.value(order.at(k++));
+        if ((f.kind == QStringLiteral("text")) == text) f = byId.value(order.at(k++));
     for (int i = 0; i < m_sheet.fields.size(); ++i) m_sheet.fields[i].order = i;
     commitNow();
     rebuild();
@@ -1181,6 +1184,25 @@ QWidget* CharacterSheetPanel::buildFact(const SheetField& f, FactStyle style)
     m_textEdits << value;
     m_searchFields << label << value;
 
+    // O ⋮⋮ divide o lugar com o rótulo e só ocupa espaço com o mouse em cima: nada anda na ficha.
+    box->setProperty("factId", id);
+    m_facts << box;
+    label->setProperty("dragLabelFor", id);
+    auto* grip = new QLabel(QStringLiteral("⋮⋮"));
+    grip->setObjectName(QStringLiteral("shGrip"));
+    grip->setCursor(Qt::OpenHandCursor);
+    grip->setToolTip(tr("Arrastar pra mudar a ordem"));
+    grip->setProperty("gripFor", id);
+    grip->setProperty("reveal", true);
+    grip->installEventFilter(this);
+    grip->hide();
+    auto* head = new QWidget;
+    auto* hh = new QHBoxLayout(head);
+    hh->setContentsMargins(0, 0, 0, 0);
+    hh->setSpacing(2);
+    hh->addWidget(label, 1);
+    hh->addWidget(grip);
+
     auto* del = makeRemoveBtn(tr("Remover dado"));
     connect(del, &QToolButton::clicked, this, [this, id]() { removeField(id); });
 
@@ -1189,17 +1211,18 @@ QWidget* CharacterSheetPanel::buildFact(const SheetField& f, FactStyle style)
     g->setVerticalSpacing(2);
     if (style == FactStyle::Row) {
         g->setContentsMargins(0, 6, 0, 6);
-        label->setFixedWidth(86);
-        g->addWidget(label, 0, 0);
+        head->setFixedWidth(86);
+        g->addWidget(head, 0, 0);
         g->addWidget(value, 0, 1);
         g->addWidget(del, 0, 2);
         g->setColumnStretch(1, 1);
     } else {
         g->setContentsMargins(0, style == FactStyle::Rail ? 9 : 0, 0, 0);
-        g->addWidget(label, 0, 0);
+        g->addWidget(head, 0, 0);
         g->addWidget(del, 0, 1);
         g->addWidget(value, 1, 0, 1, 2);
         g->setColumnStretch(0, 1);
+        g->setRowStretch(2, 1);   // vizinho de um dado com mais linhas fica alinhado pelo topo
     }
     return box;
 }
@@ -1333,7 +1356,9 @@ void CharacterSheetPanel::rebuild()
     m_roles.clear();
     m_stickies.clear();
     m_sections.clear();
+    m_facts.clear();
     m_dragId.clear();
+    m_pressLabel.clear();
     m_articlesSig = articlesSignature();
 
     auto* outer = new QWidget;
@@ -1995,6 +2020,76 @@ void CharacterSheetPanel::openMenu(const QRect& anchorGlobal)
     m.exec(QPoint(anchorGlobal.right() - sz.width() + 1, anchorGlobal.bottom() + 6));
 }
 
+// ---------------------------------------------------------------- arrastar
+
+// A linha mostra onde o campo vai cair: entre seções, entre dados empilhados, ou
+// em pé entre dois dados lado a lado.
+void CharacterSheetPanel::dragTo(const QPoint& globalPos)
+{
+    if (!m_page || !m_dropLine) return;
+    const QPoint at = m_page->mapFromGlobal(globalPos);
+    auto rectOf = [this](const QWidget* w) { return QRect(w->mapTo(m_page, QPoint(0, 0)), w->size()); };
+    QRect line;
+    bool fact = false;
+    for (const auto& f : std::as_const(m_facts)) if (f && f->property("factId").toString() == m_dragId) fact = true;
+
+    if (fact) {
+        // o dado mais perto do mouse, primeiro na altura e depois no lado
+        int best = -1;
+        qint64 bestD = 0;
+        for (int i = 0; i < m_facts.size(); ++i) {
+            if (!m_facts[i]) continue;
+            const QRect r = rectOf(m_facts[i]);
+            const int dy = qMax(0, qMax(r.top() - at.y(), at.y() - r.bottom()));
+            const int dx = qMax(0, qMax(r.left() - at.x(), at.x() - r.right()));
+            const qint64 d = qint64(dy) * 100000 + dx;
+            if (best < 0 || d < bestD) { best = i; bestD = d; }
+        }
+        if (best < 0) return;
+        const QWidget* ref = m_facts[best];
+        const QRect r = rectOf(ref);
+        const bool sideBySide = ref->parentWidget()->width() > ref->width() * 3 / 2;
+        if (sideBySide) {
+            const bool after = at.x() > r.center().x();
+            m_dropIndex = best + (after ? 1 : 0);
+            line = QRect(after ? r.right() + 12 : r.left() - 13, r.top(), 2, r.height());
+        } else {
+            const bool after = at.y() > r.center().y();
+            const int gap = ref->objectName() == QStringLiteral("shRow") ? 0 : 6;   // meio do vão entre dois
+            m_dropIndex = best + (after ? 1 : 0);
+            line = QRect(r.x(), after ? r.bottom() + gap : r.top() - 1 - gap, r.width(), 2);
+        }
+    } else {
+        int idx = m_sections.size();
+        for (int i = 0; i < m_sections.size(); ++i)
+            if (m_sections[i] && at.y() < rectOf(m_sections[i]).center().y()) { idx = i; break; }
+        m_dropIndex = idx;
+        if (const QWidget* ref = m_sections.value(qMin(idx, int(m_sections.size()) - 1))) {
+            const QRect r = rectOf(ref);
+            line = QRect(r.x() + kGripW, idx < m_sections.size() ? r.top() - 15 : r.bottom() + 15, r.width() - kGripW, 2);
+        }
+    }
+    if (!line.isEmpty()) {
+        m_dropLine->setFixedSize(line.size());
+        m_dropLine->move(line.topLeft());
+        m_dropLine->show();
+        m_dropLine->raise();
+    }
+    // Perto da borda, a ficha rola sozinha.
+    const QPoint vp = m_scroll->viewport()->mapFromGlobal(globalPos);
+    QScrollBar* sb = m_scroll->verticalScrollBar();
+    if (vp.y() < 40) sb->setValue(sb->value() - 12);
+    else if (vp.y() > m_scroll->viewport()->height() - 40) sb->setValue(sb->value() + 12);
+}
+
+void CharacterSheetPanel::dropDragged()
+{
+    if (m_dropLine) m_dropLine->hide();
+    const QString id = std::exchange(m_dragId, QString());
+    const int idx = std::exchange(m_dropIndex, -1);
+    if (idx >= 0) QTimer::singleShot(0, this, [this, id, idx]() { moveField(id, idx); });
+}
+
 // ---------------------------------------------------------------- eventos
 
 bool CharacterSheetPanel::eventFilter(QObject* watched, QEvent* event)
@@ -2029,7 +2124,7 @@ bool CharacterSheetPanel::eventFilter(QObject* watched, QEvent* event)
         for (const Sticky& s : std::as_const(m_stickies)) if (s.holder == watched) watch = true;
         if (watch) QTimer::singleShot(0, this, &CharacterSheetPanel::updateStickies);
     }
-    // Arrastar seção pelo ⋮⋮: uma linha mostra onde ela vai cair.
+    // Arrastar seção ou dado pelo ⋮⋮.
     const QString gripFor = watched->property("gripFor").toString();
     if (!gripFor.isEmpty()) {
         auto* me = static_cast<QMouseEvent*>(event);
@@ -2040,37 +2135,49 @@ bool CharacterSheetPanel::eventFilter(QObject* watched, QEvent* event)
             return true;
         }
         if (t == QEvent::MouseMove && !m_dragId.isEmpty() && m_page) {
-            const int y = m_page->mapFromGlobal(me->globalPosition().toPoint()).y();
-            int idx = m_sections.size();
-            for (int i = 0; i < m_sections.size(); ++i) {
-                const QWidget* s = m_sections[i];
-                if (!s) continue;
-                const QRect r(s->mapTo(m_page, QPoint(0, 0)), s->size());
-                if (y < r.center().y()) { idx = i; break; }
-            }
-            m_dropIndex = idx;
-            const QWidget* ref = m_sections.value(qMin(idx, int(m_sections.size()) - 1));
-            if (ref) {
-                const QRect r(ref->mapTo(m_page, QPoint(0, 0)), ref->size());
-                const int ly = idx < m_sections.size() ? r.top() - 15 : r.bottom() + 15;
-                m_dropLine->setGeometry(r.x() + kGripW, ly, r.width() - kGripW, 2);
-                m_dropLine->show();
-                m_dropLine->raise();
-            }
-            // Perto da borda, a ficha rola sozinha.
-            const QPoint vp = m_scroll->viewport()->mapFromGlobal(me->globalPosition().toPoint());
-            QScrollBar* sb = m_scroll->verticalScrollBar();
-            if (vp.y() < 40) sb->setValue(sb->value() - 12);
-            else if (vp.y() > m_scroll->viewport()->height() - 40) sb->setValue(sb->value() + 12);
+            dragTo(me->globalPosition().toPoint());
             return true;
         }
         if (t == QEvent::MouseButtonRelease && !m_dragId.isEmpty()) {
             static_cast<QWidget*>(watched)->setCursor(Qt::OpenHandCursor);
-            if (m_dropLine) m_dropLine->hide();
-            const QString id = std::exchange(m_dragId, QString());
-            const int idx = std::exchange(m_dropIndex, -1);
-            if (idx >= 0) QTimer::singleShot(0, this, [this, id, idx]() { moveSection(id, idx); });
+            dropDragged();
             return true;
+        }
+    }
+    // O rótulo de um dado também é alça (01/01/2027, ideia do Pe): clicar edita, clicar e puxar
+    // arrasta. Com o rótulo já em edição, puxar continua selecionando o texto dele.
+    const QString labelOf = watched->property("dragLabelFor").toString();
+    if (!labelOf.isEmpty()) {
+        auto* label = static_cast<QLineEdit*>(watched);
+        // O Qt dá o foco antes de entregar o clique: é aqui que se sabe que este clique é o primeiro.
+        if (t == QEvent::FocusIn) m_freshLabel = static_cast<QFocusEvent*>(event)->reason() == Qt::MouseFocusReason ? label : nullptr;
+        if (t == QEvent::MouseButtonPress) {
+            auto* me = static_cast<QMouseEvent*>(event);
+            const bool first = m_freshLabel == label || !label->hasFocus();
+            m_freshLabel = nullptr;
+            m_pressLabel = first && me->button() == Qt::LeftButton ? labelOf : QString();
+            m_pressPos = me->globalPosition().toPoint();
+        }
+        if (t == QEvent::MouseMove && !m_pressLabel.isEmpty()) {
+            const QPoint at = static_cast<QMouseEvent*>(event)->globalPosition().toPoint();
+            if (m_dragId.isEmpty() && m_facts.size() > 1
+                && (at - m_pressPos).manhattanLength() >= QApplication::startDragDistance()) {
+                m_dragId = m_pressLabel;
+                m_dropIndex = -1;
+                label->deselect();
+                label->clearFocus();
+                label->setCursor(Qt::ClosedHandCursor);
+            }
+            if (!m_dragId.isEmpty()) dragTo(at);
+            return true;
+        }
+        if (t == QEvent::MouseButtonRelease) {
+            m_pressLabel.clear();
+            if (!m_dragId.isEmpty()) {
+                label->setCursor(Qt::IBeamCursor);
+                dropDragged();
+                return true;
+            }
         }
     }
     // Hover-reveal do × e do ⋮⋮ de cada campo.

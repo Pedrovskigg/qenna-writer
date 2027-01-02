@@ -3,6 +3,7 @@
 #include <QFont>
 #include <QHash>
 #include <QList>
+#include <QPoint>
 #include <QPointer>
 #include <QWidget>
 #include <QString>
@@ -132,7 +133,9 @@ private:
     void setFieldValue(const QString& id, const QString& value);
     void addField(const QString& kind);   // "data" | "text"
     void removeField(const QString& id);
-    void moveSection(const QString& id, int targetIndex);
+    void moveField(const QString& id, int targetIndex);   // seção entre seções, dado entre dados
+    void dragTo(const QPoint& globalPos);
+    void dropDragged();
     void applyTemplate(const QString& templateId);
     void saveAsTemplate();
     void pickPhoto();
@@ -199,8 +202,12 @@ private:
     struct Sticky { QPointer<QWidget> w; QPointer<QWidget> holder; int gap = 0; };
     QList<Sticky> m_stickies;
 
-    // Arrastar seção pelo ⋮⋮
+    // Arrastar seção ou dado pelo ⋮⋮ (o dado, também pelo rótulo)
     QList<QPointer<QWidget>> m_sections;   // na ordem da tela
+    QList<QPointer<QWidget>> m_facts;      // os dados, na ordem da tela
+    QPointer<QLineEdit> m_freshLabel;      // rótulo que acabou de ganhar foco pelo clique
+    QString m_pressLabel;                  // dado cujo rótulo está sendo apertado
+    QPoint m_pressPos;
     QString m_dragId;
     int m_dropIndex = -1;
     QFrame* m_dropLine = nullptr;

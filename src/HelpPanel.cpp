@@ -1062,6 +1062,11 @@ QString HelpPanel::drawersContent() const
                 "o Desfazer fica nessa mesma janela. Pra mudar uma foto depois, passe o "
                 "mouse na foto da ficha e clique em Ajustar: a original fica guardada na pasta do projeto, então dá "
                 "pra refazer o recorte ou voltar às cores de antes."));
+    html += QStringLiteral("<p style='margin-bottom:12px;'><b>%1</b><br>%2</p>")
+        .arg(tr("A ordem da ficha."),
+             tr("Os dados (Nascimento, Profissão...) e as seções ficam na ordem que você quiser. Pra mover um dado, "
+                "clique no rótulo e arraste, ou use o ⋮⋮ que aparece com o mouse em cima; uma linha mostra onde ele "
+                "vai cair. As seções se movem pelo ⋮⋮ ao lado do título."));
 
     return html;
 }
